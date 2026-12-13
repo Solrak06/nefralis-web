@@ -28,3 +28,8 @@ function contarCuenta(raiz){
   const fin=()=>{if(!act)return;act=false;const v=dy/Math.max(1,performance.now()-t0);d.style.transition='';d.style.transform='';if(dy>120||(dy>12&&v>.11))cerrarDialogo()};
   d.addEventListener('pointerup',fin);d.addEventListener('pointercancel',fin);
 })();
+
+/* el buscador se abre muchas veces y desde el teclado: sin animación de entrada ni de salida */
+let dlgRapido=false;
+const _abrirDialogo9=abrirDialogo;abrirDialogo=function(o){if(!dlg.open||dlgRapido)dlg.classList.toggle('rapido',dlgRapido);dlgRapido=false;return _abrirDialogo9(o)};
+const _abrirBuscador9=abrirBuscador;abrirBuscador=function(){dlgRapido=true;try{return _abrirBuscador9.apply(this,arguments)}finally{dlgRapido=false}};

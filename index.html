@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-13 23:13 -->
+<!-- construida 2026-12-13 23:17 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2195,6 +2195,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 /* ── Hoja del móvil: se puede bajar arrastrando la cabecera ── */
 @media (max-width:640px){.dlg-cab{touch-action:none;cursor:grab}.dlg-cab:active{cursor:grabbing}}
 @media (prefers-reduced-motion:reduce){.modulos>*,.planes>*,.principios>*,.glosario>*,.mitos>*,.vitrina>*,.lista-rutinas>*,.ritual>*,.versiones>*,.hist-top>*,.privacidad>.ley{animation:vistaFunde9 .2s ease both}}
+
+/* ── Buscador: instantáneo ── */
+dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg.rapido[open]::backdrop{transition:none}
 
 </style>
 </head>
@@ -6739,6 +6742,11 @@ function contarCuenta(raiz){
   const fin=()=>{if(!act)return;act=false;const v=dy/Math.max(1,performance.now()-t0);d.style.transition='';d.style.transform='';if(dy>120||(dy>12&&v>.11))cerrarDialogo()};
   d.addEventListener('pointerup',fin);d.addEventListener('pointercancel',fin);
 })();
+
+/* el buscador se abre muchas veces y desde el teclado: sin animación de entrada ni de salida */
+let dlgRapido=false;
+const _abrirDialogo9=abrirDialogo;abrirDialogo=function(o){if(!dlg.open||dlgRapido)dlg.classList.toggle('rapido',dlgRapido);dlgRapido=false;return _abrirDialogo9(o)};
+const _abrirBuscador9=abrirBuscador;abrirBuscador=function(){dlgRapido=true;try{return _abrirBuscador9.apply(this,arguments)}finally{dlgRapido=false}};
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();

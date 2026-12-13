@@ -127,3 +127,6 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 /* ── Hoja del móvil: se puede bajar arrastrando la cabecera ── */
 @media (max-width:640px){.dlg-cab{touch-action:none;cursor:grab}.dlg-cab:active{cursor:grabbing}}
 @media (prefers-reduced-motion:reduce){.modulos>*,.planes>*,.principios>*,.glosario>*,.mitos>*,.vitrina>*,.lista-rutinas>*,.ritual>*,.versiones>*,.hist-top>*,.privacidad>.ley{animation:vistaFunde9 .2s ease both}}
+
+/* ── Buscador: instantáneo ── */
+dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg.rapido[open]::backdrop{transition:none}
