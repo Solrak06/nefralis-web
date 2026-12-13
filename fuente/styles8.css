@@ -481,7 +481,7 @@ body:not(.en-portada) .as-boton:not(:hover):not(:focus-visible) .txt{display:non
 .cta-pest button{flex:none;padding:11px 20px;border-radius:13px;border:0;background:none;color:var(--fg-3);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:color .2s,background .25s}
 .cta-pest button:hover{color:var(--fg)}
 .cta-pest button[aria-selected="true"]{color:#06131a;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));box-shadow:0 8px 22px -10px rgba(var(--accent-rgb),.95)}
-.cta-vista{animation:ctaEntra .4s var(--e-out)}
+
 @keyframes ctaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .cta-vista>.cta-caja+.cta-caja,.cta-vista>.cta-barra+.cta-caja,.cta-vista>.podio+.cta-barra{margin-top:14px}
 .cta-vista>.cta-rejilla{margin-top:0}
@@ -620,9 +620,9 @@ dialog.dlg[open]::backdrop{animation:dlgVelo .3s ease-out}
 .dlg-cab{background:none;border-bottom:1px solid rgba(232,234,236,.08);padding:18px 16px 16px 24px}
 .dlg-cab h3{font-family:var(--f-display);font-size:16px;letter-spacing:.14em;font-weight:700}
 .dlg-cab h3::before{content:"";display:inline-block;width:7px;height:7px;margin-right:12px;background:var(--oro);transform:rotate(45deg) translateY(-2px)}
-.dlg-cab button{border-radius:12px;transition:transform .3s var(--e-out),background .2s}.dlg-cab button:hover{transform:rotate(90deg);background:rgba(255,255,255,.08)}
+.dlg-cab button{border-radius:12px;transition:transform .3s var(--e-out),background .2s}.dlg-cab button:hover{background:rgba(255,255,255,.08)}
 .dlg-cuerpo{padding:22px 24px;scrollbar-width:thin;scrollbar-color:rgba(var(--oro-rgb),.4) transparent}
-.dlg-cuerpo>*{animation:dlgHijo .45s var(--e-out) both}.dlg-cuerpo>*:nth-child(2){animation-delay:.05s}.dlg-cuerpo>*:nth-child(3){animation-delay:.1s}.dlg-cuerpo>*:nth-child(n+4){animation-delay:.14s}
+
 @keyframes dlgHijo{from{opacity:0;transform:translateY(10px)}}
 .dlg-pie{background:rgba(0,0,0,.28);border-top:1px solid rgba(232,234,236,.08);padding:14px 20px}
 @media (max-width:640px){dialog.dlg{margin:auto auto 0;max-width:100vw;max-height:92dvh}.dlg-caja{border-radius:26px 26px 0 0;max-height:92dvh}dialog.dlg[open]{animation:dlgHoja .45s var(--e-out)}.dlg-caja::after{content:"";position:absolute;top:7px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:rgba(255,255,255,.22)}.dlg-cab{padding-top:24px}}
@@ -633,12 +633,12 @@ dialog.dlg[open]::backdrop{animation:dlgVelo .3s ease-out}
 .btn-pri{position:relative;overflow:hidden}
 .btn-pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 .btn-pri:hover::after{transform:translateX(120%);transition:transform .8s var(--e-out)}
-:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:8px}
-.vista.activa{animation:vistaEntra .5s var(--e-out)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
 @keyframes vistaEntra{from{opacity:0;transform:translateY(14px)}}
 .tarjeta,.cta-caja,.cifra{transition:transform .35s var(--e-out),border-color .3s,box-shadow .35s}
 .cta-caja:hover{border-color:rgba(var(--oro-rgb),.26)}
-.cta-vista>*{animation:dlgHijo .5s var(--e-out) both}.cta-vista>*:nth-child(2){animation-delay:.06s}.cta-vista>*:nth-child(3){animation-delay:.12s}.cta-vista>*:nth-child(n+4){animation-delay:.18s}
+.cta-vista.entra>*{animation:dlgHijo .3s var(--e-out) both}.cta-vista.entra>*:nth-child(2){animation-delay:.05s}.cta-vista.entra>*:nth-child(3){animation-delay:.09s}.cta-vista.entra>*:nth-child(n+4){animation-delay:.12s}
 ::selection{background:rgba(var(--oro-rgb),.4);color:#fff}
 html{scrollbar-color:rgba(var(--oro-rgb),.35) #08090b;scrollbar-width:thin}
 

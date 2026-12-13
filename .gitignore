@@ -5,3 +5,7 @@ _perfil/
 test.html
 *.log
 .env
+
+.claude/
+PLAN.md
+DONE*.md

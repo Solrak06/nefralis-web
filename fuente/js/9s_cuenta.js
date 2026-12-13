@@ -158,6 +158,10 @@ function chispa(hist,w=92,h=30){if(hist.length<2)return '';const xs=hist.map(p=>
   const pts=hist.map(([x,y])=>`${((x-x0)/((x1-x0)||1)*w).toFixed(1)},${(h-3-(y-y0)/((y1-y0)||1)*(h-6)).toFixed(1)}`);const u=pts[pts.length-1].split(',');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${u[0]}" cy="${u[1]}" r="3" fill="var(--oro)"/></svg>`}
 const PEST=[['resumen','Resumen'],['sesiones','Sesiones'],['marcas','Marcas'],['musculos','Músculos'],['amigos','Amigos'],['muro','Muro'],['entrenador','Entrenador'],['perfil','Perfil']];
+let pestPintada='',pestUlt=null;
+function indPest(raiz){const c=$('.cta-pest',raiz);if(!c)return;const a=$('[aria-selected="true"]',c);if(!a)return;const i=document.createElement('i');i.className='pest-ind';i.setAttribute('aria-hidden','true');c.prepend(i);c.classList.add('con-ind');
+  const pon=(x,w)=>{i.style.width=w+'px';i.style.transform='translateX('+x+'px)'},x=a.offsetLeft,w=a.offsetWidth;
+  if(pestUlt&&pestUlt.x!==x&&!sinMovimiento()){i.style.transition='none';pon(pestUlt.x,pestUlt.w);void i.offsetWidth;i.style.transition='';pon(x,w)}else pon(x,w);pestUlt={x,w}}
 let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30,ctaRank='';
 const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,solicitudes:null,recibidas:null,eventos:null,muro:null,ranking:null});
 const SOCIAL=SOCIAL_VACIO();
@@ -237,7 +241,7 @@ function pintarPanel(raiz){
       :`<div class="cta-rejilla"><div class="esqueleto" style="height:320px"></div><div class="esqueleto" style="height:320px"></div></div>`;
     raiz.innerHTML=h;enlazarPanel(raiz);return}
   const sinSes=!r.sesiones;
-  h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista" id="ctaVista">`;
+  h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista${pestCta!==pestPintada?' entra':''}" id="ctaVista">`;pestPintada=pestCta;
   if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/calendario.webp" alt=""><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns" style="justify-content:center;margin-top:16px"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
   else h+=vistaPest(d,r,demo);
   h+='</div>';
@@ -360,6 +364,7 @@ async function verPersona(uid,rol){
     <span class="sub" style="margin-top:18px">Últimas sesiones</span><div class="sesiones-l" style="margin-top:10px">${d.sesiones.slice(0,8).map(s=>sesionHTML(s,false).replace(/<div class="ses-acc">.*?<\/div>/,'')).join('')}</div>`;
 }
 function enlazarPanel(raiz){
+  indPest(raiz);if(typeof contarCuenta==='function')contarCuenta(raiz);
   const on=(id,f)=>{const b=$('#'+id,raiz);if(b)b.onclick=f};
   on('ctaSalir',async()=>{try{const f=await cargarFirebase();await f.au.signOut(f.auth);toast('Sesión cerrada')}catch(e){toast('No se ha podido cerrar la sesión')}});
   on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO());if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});

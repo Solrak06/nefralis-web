@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-13 22:50 -->
+<!-- construida 2026-12-13 23:13 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -1843,7 +1843,7 @@ body:not(.en-portada) .as-boton:not(:hover):not(:focus-visible) .txt{display:non
 .cta-pest button{flex:none;padding:11px 20px;border-radius:13px;border:0;background:none;color:var(--fg-3);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:color .2s,background .25s}
 .cta-pest button:hover{color:var(--fg)}
 .cta-pest button[aria-selected="true"]{color:#06131a;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));box-shadow:0 8px 22px -10px rgba(var(--accent-rgb),.95)}
-.cta-vista{animation:ctaEntra .4s var(--e-out)}
+
 @keyframes ctaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .cta-vista>.cta-caja+.cta-caja,.cta-vista>.cta-barra+.cta-caja,.cta-vista>.podio+.cta-barra{margin-top:14px}
 .cta-vista>.cta-rejilla{margin-top:0}
@@ -1982,9 +1982,9 @@ dialog.dlg[open]::backdrop{animation:dlgVelo .3s ease-out}
 .dlg-cab{background:none;border-bottom:1px solid rgba(232,234,236,.08);padding:18px 16px 16px 24px}
 .dlg-cab h3{font-family:var(--f-display);font-size:16px;letter-spacing:.14em;font-weight:700}
 .dlg-cab h3::before{content:"";display:inline-block;width:7px;height:7px;margin-right:12px;background:var(--oro);transform:rotate(45deg) translateY(-2px)}
-.dlg-cab button{border-radius:12px;transition:transform .3s var(--e-out),background .2s}.dlg-cab button:hover{transform:rotate(90deg);background:rgba(255,255,255,.08)}
+.dlg-cab button{border-radius:12px;transition:transform .3s var(--e-out),background .2s}.dlg-cab button:hover{background:rgba(255,255,255,.08)}
 .dlg-cuerpo{padding:22px 24px;scrollbar-width:thin;scrollbar-color:rgba(var(--oro-rgb),.4) transparent}
-.dlg-cuerpo>*{animation:dlgHijo .45s var(--e-out) both}.dlg-cuerpo>*:nth-child(2){animation-delay:.05s}.dlg-cuerpo>*:nth-child(3){animation-delay:.1s}.dlg-cuerpo>*:nth-child(n+4){animation-delay:.14s}
+
 @keyframes dlgHijo{from{opacity:0;transform:translateY(10px)}}
 .dlg-pie{background:rgba(0,0,0,.28);border-top:1px solid rgba(232,234,236,.08);padding:14px 20px}
 @media (max-width:640px){dialog.dlg{margin:auto auto 0;max-width:100vw;max-height:92dvh}.dlg-caja{border-radius:26px 26px 0 0;max-height:92dvh}dialog.dlg[open]{animation:dlgHoja .45s var(--e-out)}.dlg-caja::after{content:"";position:absolute;top:7px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:rgba(255,255,255,.22)}.dlg-cab{padding-top:24px}}
@@ -1995,12 +1995,12 @@ dialog.dlg[open]::backdrop{animation:dlgVelo .3s ease-out}
 .btn-pri{position:relative;overflow:hidden}
 .btn-pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 .btn-pri:hover::after{transform:translateX(120%);transition:transform .8s var(--e-out)}
-:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:8px}
-.vista.activa{animation:vistaEntra .5s var(--e-out)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
 @keyframes vistaEntra{from{opacity:0;transform:translateY(14px)}}
 .tarjeta,.cta-caja,.cifra{transition:transform .35s var(--e-out),border-color .3s,box-shadow .35s}
 .cta-caja:hover{border-color:rgba(var(--oro-rgb),.26)}
-.cta-vista>*{animation:dlgHijo .5s var(--e-out) both}.cta-vista>*:nth-child(2){animation-delay:.06s}.cta-vista>*:nth-child(3){animation-delay:.12s}.cta-vista>*:nth-child(n+4){animation-delay:.18s}
+.cta-vista.entra>*{animation:dlgHijo .3s var(--e-out) both}.cta-vista.entra>*:nth-child(2){animation-delay:.05s}.cta-vista.entra>*:nth-child(3){animation-delay:.09s}.cta-vista.entra>*:nth-child(n+4){animation-delay:.12s}
 ::selection{background:rgba(var(--oro-rgb),.4);color:#fff}
 html{scrollbar-color:rgba(var(--oro-rgb),.35) #08090b;scrollbar-width:thin}
 
@@ -2065,6 +2065,136 @@ html{scrollbar-color:rgba(var(--oro-rgb),.35) #08090b;scrollbar-width:thin}
 
 .ahora{font-size:inherit;letter-spacing:0;font-weight:inherit}.ahora::before{content:none}
 .dlg-cuerpo>*{flex:none}
+
+/* ═════════ v5.3 · pulido de movimiento y superficies ═════════
+   Curvas: entra y sale con ease-out fuerte; lo que viaja en pantalla, con la curva de «muelle sin rebote». */
+:root{--e-out:cubic-bezier(.23,1,.32,1);--e-viaja:cubic-bezier(.2,0,0,1);--e-hoja:cubic-bezier(.32,.72,0,1);
+  --sombra-1:0 1px 0 rgba(255,255,255,.045) inset,0 1px 2px rgba(0,0,0,.5),0 14px 34px -20px rgba(0,0,0,.9);
+  --sombra-2:0 1px 0 rgba(255,255,255,.06) inset,0 2px 4px rgba(0,0,0,.5),0 26px 60px -26px #000}
+
+/* ── Diálogo: entra en 350 ms desde .98, sale en 150 ms a .99 ── */
+dialog.dlg,dialog.dlg[open],dialog.dlg[open]::backdrop{animation:none}
+dialog.dlg{opacity:0;transform:translateY(6px) scale(.99);transition:opacity .15s ease-out,transform .15s ease-out,overlay .15s allow-discrete,display .15s allow-discrete}
+dialog.dlg[open]{opacity:1;transform:none;transition:opacity .35s var(--e-out),transform .35s var(--e-out),overlay .35s allow-discrete,display .35s allow-discrete}
+@starting-style{dialog.dlg[open]{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog.dlg::backdrop{opacity:0;transition:opacity .15s ease-out,overlay .15s allow-discrete,display .15s allow-discrete}
+dialog.dlg[open]::backdrop{opacity:1;transition:opacity .3s ease-out,overlay .3s allow-discrete,display .3s allow-discrete}
+@starting-style{dialog.dlg[open]::backdrop{opacity:0}}
+.dlg-cuerpo,.muelle-pop,.as-panel,.as-msgs,.cta-pest{overscroll-behavior:contain}
+.dlg-caja{border:1px solid transparent;border-color:rgba(var(--oro-rgb),.26);box-shadow:var(--sombra-2),0 60px 140px -40px #000,0 0 100px -50px rgba(var(--oro-rgb),.55)}
+.dlg-cab{position:relative}
+.dlg-cab button{width:40px;height:40px}
+.dlg-cuerpo{mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);padding-block:26px}
+.dlg-pie .btn{min-width:120px}
+@media (max-width:640px){
+  dialog.dlg{transform:translateY(100%);opacity:1;transition:transform .2s ease-out,overlay .2s allow-discrete,display .2s allow-discrete}
+  dialog.dlg[open]{transform:none;transition:transform .45s var(--e-hoja),overlay .45s allow-discrete,display .45s allow-discrete}
+  @starting-style{dialog.dlg[open]{transform:translateY(100%);opacity:1}}
+}
+
+/* ── Vista previa del muelle y asistente: nacen del botón que los abre ── */
+.muelle-pop{animation:none;transform-origin:calc(100% - 70px) 100%;transition:opacity .25s var(--e-out),transform .25s var(--e-out),display .25s allow-discrete;box-shadow:var(--sombra-2),0 40px 90px -30px #000}
+.muelle-pop[hidden]{display:none;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .15s ease-out,transform .15s ease-out,display .15s allow-discrete}
+@starting-style{.muelle-pop:not([hidden]){opacity:0;transform:translateY(8px) scale(.96)}}
+.as-panel{transform-origin:calc(100% - 30px) 100%;transition:opacity .3s var(--e-out),transform .3s var(--e-out),display .3s allow-discrete}
+.as-panel[hidden]{display:none;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .15s ease-out,transform .15s ease-out,display .15s allow-discrete}
+@starting-style{.as-panel:not([hidden]){opacity:0;transform:translateY(10px) scale(.97)}}
+.mp-v img,.post-foto,.video-t img,.cap img{outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+
+/* ── Aviso breve ── */
+.toast{border-radius:999px;padding:12px 22px;border-color:rgba(var(--oro-rgb),.45);background:rgba(18,20,24,.92);backdrop-filter:blur(14px);box-shadow:var(--sombra-2);transition:transform .4s ease,opacity .4s ease,visibility 0s .4s}
+.toast.on{transition:transform .4s ease,opacity .4s ease}
+
+/* ── Pestañas de la cuenta: el indicador viaja de una a otra ── */
+.cta-pest.con-ind button{position:relative;z-index:1;transition:color .2s ease}
+.cta-pest.con-ind button[aria-selected="true"]{background:none;box-shadow:none}
+.pest-ind{position:absolute;left:0;top:6px;bottom:6px;border-radius:13px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));box-shadow:0 8px 22px -10px rgba(var(--accent-rgb),.95),0 1px 0 rgba(255,255,255,.4) inset;transition:transform .4s var(--e-viaja),width .4s var(--e-viaja);will-change:transform}
+.segmento button{transition:color .15s ease,background-color .15s ease}
+.segmento button[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 86%,#fff),var(--accent));box-shadow:0 6px 16px -8px rgba(var(--accent-rgb),.9),0 1px 0 rgba(255,255,255,.35) inset}
+
+/* ── Pulsar: 0.96 en 150 ms; lo desactivado no se mueve ── */
+.btn,.icon-btn,.chip,.mu-b,.link-btn{transition:transform .15s var(--e-out),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s ease}
+.btn:not(:disabled):active,.icon-btn:not(:disabled):active,.chip:not(:disabled):active,.mu-b:active,.cta-pest button:active,.segmento button:active{transform:scale(.96)}
+.ej-card:active,.b-t:active,button.persona:active,.ahora:active,.modulo:active,.mp-v:active,.video-t:active,.red-t:active,.ent-u:active,.guia:active,.mentor:active,.insignia:active{transform:scale(.985);transition-duration:.15s}
+.btn:disabled,.btn[disabled]{opacity:.45;filter:saturate(.4)}
+
+/* ── Superficies: elevación con sombras en capas, bordes solo para estructura ── */
+.tarjeta,.cta-caja,.ej-card,.post,.atleta,.ent-poder,.ent-u,.plan-t,.guia,.mentor{box-shadow:var(--sombra-1)}
+.ej-card{border-radius:18px;padding:12px 16px 12px 12px;transition:transform .25s var(--e-out),border-color .2s ease,box-shadow .3s ease,background-color .2s ease}
+.ej-card img{transition:transform .35s var(--e-out);box-shadow:0 0 0 1px rgba(var(--oro-rgb),.35),0 6px 14px -6px #000}
+.chip{transition-property:transform,background-color,border-color,color}
+.chip[aria-pressed="true"],.chip.on{box-shadow:0 6px 16px -10px rgba(var(--accent-rgb),.9)}
+input,select,textarea{transition:border-color .15s ease,box-shadow .2s ease,background-color .15s ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+details>summary{cursor:pointer}
+details>summary svg,.ses summary::after{transition:transform .25s var(--e-out)}
+.cifra b,.atleta-cifras dd,.ranking .marca,.post-serie b,.intro-datos dd,.podio b{font-variant-numeric:tabular-nums}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+
+/* ── Hover solo donde hay puntero de verdad ── */
+@media (hover:hover) and (pointer:fine){
+  .ej-card:hover{transform:translateY(-3px);background:rgba(34,37,42,.96);box-shadow:var(--sombra-2),0 0 40px -22px rgba(var(--accent-rgb),.9)}
+  .ej-card:hover img{transform:scale(1.08)}
+  .cta-caja:hover,.post:hover{box-shadow:var(--sombra-2)}
+  .persona:hover .pf,.ranking li:hover .pf{box-shadow:0 0 0 2px rgba(var(--oro-rgb),.6)}
+  .ranking li{transition:background-color .2s ease,transform .25s var(--e-out)}
+  .ranking li:hover{background:rgba(255,255,255,.05);transform:translateX(3px)}
+  .recibida,.evento{transition:border-color .2s ease,transform .25s var(--e-out)}
+  .recibida:hover,.evento:hover{border-color:rgba(var(--oro-rgb),.4);transform:translateY(-2px)}
+}
+@media (hover:none){
+  .modulo:hover,.ej-card:hover,.insignia:hover,.mentor:hover,.guia:hover,.btn-pri:hover,.icon-btn:hover,.red-ic:hover,.red-t:hover,.video-t:hover,.mu-b:hover,.mp-v:hover,button.persona:hover,.ent-poder:hover,.ent-u:hover,.b-t:hover,.ahora:hover,.nave-cuenta:hover{transform:none}
+  .btn,.mu-b,.icon-btn,.chip,a,button{-webkit-tap-highlight-color:transparent}
+}
+
+/* ── Entrada de cada sección: corta, solo opacidad y 8 px ── */
+.vista.activa{animation:vistaEntra9 .3s var(--e-out)}
+@keyframes vistaEntra9{from{opacity:0;transform:translateY(8px)}}
+
+/* ── Movimiento reducido: se queda el fundido, se va el desplazamiento ── */
+@media (prefers-reduced-motion:reduce){
+  dialog.dlg,dialog.dlg[open]{transform:none!important;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+  @starting-style{dialog.dlg[open]{opacity:0;transform:none}}
+  .muelle-pop,.muelle-pop[hidden],.as-panel,.as-panel[hidden]{transform:none!important}
+  .pest-ind{transition:none}
+  .vista.activa{animation:vistaFunde9 .2s ease}
+  .ej-card:hover,.ranking li:hover,.recibida:hover,.evento:hover{transform:none}
+}
+@keyframes vistaFunde9{from{opacity:0}}
+
+/* ── Luz del cursor: un filo dorado que sigue al puntero por el borde de la tarjeta ── */
+@media (hover:hover) and (pointer:fine){
+  .cta-caja,.ej-card,.post,.ent-poder,.ent-u{position:relative}
+  .cta-caja::after,.ej-card::after,.post::after,.ent-poder::after,.ent-u::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s ease;
+    background:radial-gradient(240px circle at var(--lx,50%) var(--ly,50%),rgba(var(--oro-rgb),.95),rgba(var(--accent-rgb),.35) 40%,transparent 70%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .cta-caja:hover::after,.ej-card:hover::after,.post:hover::after,.ent-poder:hover::after,.ent-u:hover::after{opacity:1}
+}
+
+/* ── Listas: entrada corta y con retardos desiguales; lo que cambia al teclear, solo funde ── */
+.modulos>*,.planes>*,.principios>*,.glosario>*,.mitos>*,.vitrina>*,.lista-rutinas>*,.ritual>*,.versiones>*,.hist-top>*,.privacidad>.ley{animation:subir9 .3s var(--e-out) both}
+@keyframes subir9{from{opacity:0;transform:translateY(12px)}}
+:is(.modulos,.planes,.principios,.glosario,.mitos,.vitrina,.lista-rutinas,.ritual,.versiones,.hist-top,.privacidad)>:nth-child(2){animation-delay:.04s}
+:is(.modulos,.planes,.principios,.glosario,.mitos,.vitrina,.lista-rutinas,.ritual,.versiones,.hist-top,.privacidad)>:nth-child(3){animation-delay:.07s}
+:is(.modulos,.planes,.principios,.glosario,.mitos,.vitrina,.lista-rutinas,.ritual,.versiones,.hist-top,.privacidad)>:nth-child(4){animation-delay:.095s}
+:is(.modulos,.planes,.principios,.glosario,.mitos,.vitrina,.lista-rutinas,.ritual,.versiones,.hist-top,.privacidad)>:nth-child(5){animation-delay:.115s}
+:is(.modulos,.planes,.principios,.glosario,.mitos,.vitrina,.lista-rutinas,.ritual,.versiones,.hist-top,.privacidad)>:nth-child(n+6){animation-delay:.13s}
+.rejilla-ej>*{animation:vistaFunde9 .2s ease both;animation-delay:0s!important}
+.b-t{transition:transform .3s var(--e-out),border-color .2s ease,box-shadow .3s ease}
+.b-t::before{transition:transform .6s var(--e-out),filter .3s ease}
+
+/* ── Tarjetas de plan y de módulo ── */
+.plan{border-radius:20px;transition:transform .25s var(--e-out),border-color .2s ease,box-shadow .3s ease}
+.plan h3{letter-spacing:.05em}
+@media (hover:hover) and (pointer:fine){.plan:hover{transform:translateY(-3px);border-color:rgba(var(--oro-rgb),.4);box-shadow:var(--sombra-2)}}
+.plan:active{transform:scale(.99)}
+.btn-peligro{box-shadow:0 8px 22px -12px rgba(255,90,90,.9)}
+.dlg-cab button:focus-visible{outline:1.5px solid rgba(var(--oro-rgb),.7);outline-offset:1px}
+.pill,.chip{font-variant-numeric:tabular-nums}
+
+/* ── Hoja del móvil: se puede bajar arrastrando la cabecera ── */
+@media (max-width:640px){.dlg-cab{touch-action:none;cursor:grab}.dlg-cab:active{cursor:grabbing}}
+@media (prefers-reduced-motion:reduce){.modulos>*,.planes>*,.principios>*,.glosario>*,.mitos>*,.vitrina>*,.lista-rutinas>*,.ritual>*,.versiones>*,.hist-top>*,.privacidad>.ley{animation:vistaFunde9 .2s ease both}}
 
 </style>
 </head>
@@ -4578,6 +4708,14 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'5.3',f:'14 de diciembre de 2026',t:'Movimiento con oficio',p:[
+  'A:Una curva de animación que nunca llegó a definirse dejaba sin efecto 24 animaciones de las últimas versiones (diálogos, puertas del Inicio, pestañas de la cuenta). Ya funcionan.',
+  'M:Diálogos: entran en 350 ms y ahora también salen animados, más rápido de lo que entran. En el móvil son una hoja que sube desde abajo y se cierra arrastrando la cabecera.',
+  'M:La vista previa de redes y el asistente nacen del botón que los abre y se recogen hacia él.',
+  'M:Pestañas de Mi cuenta: el indicador azul viaja de una pestaña a otra, y las cifras de la cabecera cuentan la primera vez que entras.',
+  'M:Tarjetas: sombras en capas, un filo dorado que sigue al cursor por el borde y respuesta al pulsar en todo lo que se puede tocar.',
+  'M:Las listas entran más rápido y con retardos desiguales; lo que cambia mientras escribes ya no se anima.',
+  'M:En pantallas táctiles los efectos de pasar el ratón ya no se quedan pegados tras tocar. Con «reducir movimiento» se mantiene el fundido y desaparece el desplazamiento.']},
  {v:'5.2',f:'14 de diciembre de 2026',t:'Tu vida social de Nefralis, en la web',p:[
   'N:Amigos en directo: al entrar ves quién está entrenando ahora mismo y con qué rutina, tu gymbro destacado y las solicitudes de amistad pendientes.',
   'N:Muro: tus publicaciones y las últimas de tus amigos (sesiones, series, resúmenes del mes, encuestas y fotos), en orden.',
@@ -6211,6 +6349,10 @@ function chispa(hist,w=92,h=30){if(hist.length<2)return '';const xs=hist.map(p=>
   const pts=hist.map(([x,y])=>`${((x-x0)/((x1-x0)||1)*w).toFixed(1)},${(h-3-(y-y0)/((y1-y0)||1)*(h-6)).toFixed(1)}`);const u=pts[pts.length-1].split(',');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${u[0]}" cy="${u[1]}" r="3" fill="var(--oro)"/></svg>`}
 const PEST=[['resumen','Resumen'],['sesiones','Sesiones'],['marcas','Marcas'],['musculos','Músculos'],['amigos','Amigos'],['muro','Muro'],['entrenador','Entrenador'],['perfil','Perfil']];
+let pestPintada='',pestUlt=null;
+function indPest(raiz){const c=$('.cta-pest',raiz);if(!c)return;const a=$('[aria-selected="true"]',c);if(!a)return;const i=document.createElement('i');i.className='pest-ind';i.setAttribute('aria-hidden','true');c.prepend(i);c.classList.add('con-ind');
+  const pon=(x,w)=>{i.style.width=w+'px';i.style.transform='translateX('+x+'px)'},x=a.offsetLeft,w=a.offsetWidth;
+  if(pestUlt&&pestUlt.x!==x&&!sinMovimiento()){i.style.transition='none';pon(pestUlt.x,pestUlt.w);void i.offsetWidth;i.style.transition='';pon(x,w)}else pon(x,w);pestUlt={x,w}}
 let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30,ctaRank='';
 const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,solicitudes:null,recibidas:null,eventos:null,muro:null,ranking:null});
 const SOCIAL=SOCIAL_VACIO();
@@ -6290,7 +6432,7 @@ function pintarPanel(raiz){
       :`<div class="cta-rejilla"><div class="esqueleto" style="height:320px"></div><div class="esqueleto" style="height:320px"></div></div>`;
     raiz.innerHTML=h;enlazarPanel(raiz);return}
   const sinSes=!r.sesiones;
-  h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista" id="ctaVista">`;
+  h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista${pestCta!==pestPintada?' entra':''}" id="ctaVista">`;pestPintada=pestCta;
   if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/calendario.webp" alt=""><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns" style="justify-content:center;margin-top:16px"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
   else h+=vistaPest(d,r,demo);
   h+='</div>';
@@ -6413,6 +6555,7 @@ async function verPersona(uid,rol){
     <span class="sub" style="margin-top:18px">Últimas sesiones</span><div class="sesiones-l" style="margin-top:10px">${d.sesiones.slice(0,8).map(s=>sesionHTML(s,false).replace(/<div class="ses-acc">.*?<\/div>/,'')).join('')}</div>`;
 }
 function enlazarPanel(raiz){
+  indPest(raiz);if(typeof contarCuenta==='function')contarCuenta(raiz);
   const on=(id,f)=>{const b=$('#'+id,raiz);if(b)b.onclick=f};
   on('ctaSalir',async()=>{try{const f=await cargarFirebase();await f.au.signOut(f.auth);toast('Sesión cerrada')}catch(e){toast('No se ha podido cerrar la sesión')}});
   on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO());if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});
@@ -6565,6 +6708,37 @@ function pintarEntrenadores(){
 }
 alEntrar.entrenadores=pintarEntrenadores;
 {const _ib2=indiceBusqueda;indiceBusqueda=function(){const l=_ib2();l.unshift({tipo:'Sección',t:'Entrenadores',d:'Modo Entrenador Personal: alumnos, comentarios, rutinas y plan',ir:()=>{location.hash='entrenadores'}});return l}}
+
+/* ═════════════ v5.3 · Pulido: luz del cursor en las tarjetas nuevas y cifras de la cuenta que cuentan una vez ═════════════ */
+(function(){
+  if(!conRaton||sinMovimiento())return;
+  const SEL='.cta-caja,.ej-card,.post,.ent-poder,.ent-u';
+  let pend=null,ult=null;
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType&&e.pointerType!=='mouse')return;
+    pend=e;if(ult)return;
+    ult=requestAnimationFrame(()=>{ult=null;const c=pend.target.closest&&pend.target.closest(SEL);if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--lx',(pend.clientX-r.left)+'px');c.style.setProperty('--ly',(pend.clientY-r.top)+'px')});
+  },{passive:true});
+})();
+let cifrasContadas='';
+function contarCuenta(raiz){
+  const quien=(CUENTA.usuario&&CUENTA.usuario.uid)||CUENTA.estado;if(cifrasContadas===quien||sinMovimiento())return;cifrasContadas=quien;
+  $$('.atleta-cifras dd',raiz).forEach((b,i)=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=n.nodeValue.trim().match(/^([\d.]+(?:,\d+)?)$/);if(!m)return;
+    const fin=parseFloat(m[1].replace(/\./g,'').replace(',','.'));if(!isFinite(fin)||fin===0)return;const dec=(m[1].split(',')[1]||'').length,dur=900,t0=performance.now()+i*60,texto=n.nodeValue;
+    const cero=v=>v.toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    const paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur));if(!n.isConnected)return;if(k>=1){n.nodeValue=texto;return}n.nodeValue=cero(fin*(1-Math.pow(1-k,4)));requestAnimationFrame(paso)};
+    n.nodeValue=cero(0);requestAnimationFrame(paso)});
+}
+
+/* hoja del móvil: arrastrar la cabecera hacia abajo cierra el diálogo (distancia o velocidad) */
+(function(){
+  const d=$('#dlg');if(!d)return;let y0=0,t0=0,dy=0,act=false;
+  const movil=()=>matchMedia('(max-width:640px)').matches;
+  d.addEventListener('pointerdown',e=>{const cab=e.target.closest&&e.target.closest('.dlg-cab');if(act||!movil()||!cab||e.target.closest('button'))return;act=true;y0=e.clientY;t0=performance.now();dy=0;d.style.transition='none';try{cab.setPointerCapture(e.pointerId)}catch(x){}});
+  d.addEventListener('pointermove',e=>{if(!act)return;dy=e.clientY-y0;d.style.transform='translateY('+(dy>0?dy:dy*.12)+'px)'});
+  const fin=()=>{if(!act)return;act=false;const v=dy/Math.max(1,performance.now()-t0);d.style.transition='';d.style.transform='';if(dy>120||(dy>12&&v>.11))cerrarDialogo()};
+  d.addEventListener('pointerup',fin);d.addEventListener('pointercancel',fin);
+})();
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
