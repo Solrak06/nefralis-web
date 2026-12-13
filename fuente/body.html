@@ -12,7 +12,7 @@
       <a href="#aprende" data-v="aprende">Aprende</a>
       <a href="#taller" data-v="taller">Taller</a>
       <a href="#app" data-v="app">La app</a>
-      <a href="#cuenta" data-v="cuenta">Mi cuenta</a>
+      <a href="#entrenadores" data-v="entrenadores">Entrenadores</a>
     </nav>
     <div class="acciones">
       <a class="icon-btn" href="#app" id="btnAppMovil" aria-label="La app" title="La app" hidden>
@@ -59,21 +59,37 @@
           <span>Síguenos</span>
           <div class="redes-fila" data-redes="iconos"></div>
         </div>
+      <dl class="intro-datos intro-in" style="--o:7" id="introDatos">
+      <div><dd>273</dd><dt>ejercicios y técnicas</dt></div>
+      <div><dd>39</dd><dt>planes listos</dt></div>
+      <div><dd>XII</dd><dt>escalones, de Iniciado a Titán</dt></div>
+    </dl>
       </div>
     </div>
-    <button class="intro-pausa" id="introPausa" type="button" aria-label="Pausar el vídeo de fondo" aria-pressed="false"></button>
     <a class="intro-baja" href="#h-frase" id="introBaja" aria-label="Seguir bajando"><span></span></a>
   </section>
 
   <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span></div></div>
-  <section class="bloque compacto franja-frase" aria-labelledby="h-frase">
+  <section class="bloque portal" aria-labelledby="h-mod">
     <div class="wrap">
-      <h2 id="h-frase" class="sr">Frase del día</h2>
-      <div class="frase-dia" id="fraseCaja" role="button" tabindex="0" aria-label="Frase del día. Pulsa para verla entera">
-        <div class="cab"><span id="fraseCab">Frase del día</span><button class="link-btn" id="btnOtra" type="button">Otra</button></div>
-        <p class="frase-texto"><span id="fraseTexto">El obstáculo en el camino se convierte en el camino.</span><span class="cursor" aria-hidden="true"></span></p>
-        <p class="frase-autor" id="fraseAutor"><b>Marco Aurelio</b> · Meditaciones V, 20</p>
+      <div class="cabecera centro">
+        <span class="sub">Por dónde empezar</span>
+        <h2 id="h-mod">Un templo, siete puertas</h2>
+        <p class="lead">Diseña una rutina que quepa en tu semana, entiende por qué funciona y mira tu progreso. Sin registros para empezar: se guarda contigo.</p>
       </div>
+      <div class="bento">
+        <a class="b-t b-rutinas rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp)"><span class="b-n">I</span><div><span class="b-ante">Rutinas</span><h3>Crea tu rutina<br>en cinco preguntas</h3><p>Reparto semanal, cada ejercicio editable y el volumen por músculo a la vista. Después la pasas a la app con un código.</p><span class="b-ir">Empezar</span></div></a>
+        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Biblioteca</span><h3>Cada ejercicio, con su ficha</h3><p>Ejecución, errores típicos y niveles de fuerza.</p><span class="b-ir">Explorar</span></div></a>
+        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/olimpia.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, músculos, amigos y entrenador.</p><span class="b-ir">Entrar</span></div></a>
+        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado, calorías y descansos.</p><span class="b-ir">Abrir</span></div></a>
+        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
+        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
+        <a class="b-t rv8" href="#app" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">La app</span><h3>Nefralis, pantalla a pantalla</h3><p>Recorrido interactivo, insignias y preguntas frecuentes.</p><span class="b-ir">Recorrer</span></div></a>
+      </div>
+      <div id="primerosPasos" hidden></div>
+      <div id="tuSemana" hidden></div>
+      <div class="modulos" id="modulos" hidden></div>
+      <div class="cifras-hero" id="cifrasHero"></div>
     </div>
   </section>
 
@@ -90,17 +106,15 @@
       <div class="fila-btns"><button class="icon-btn" type="button" id="carreteAntes" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button class="icon-btn" type="button" id="carreteDespues" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
   </section>
 
-  <section class="bloque" aria-labelledby="h-mod">
+  <section class="bloque escalones-sec" aria-labelledby="h-escal">
     <div class="wrap">
       <div class="cabecera">
-        <span class="sub">Por dónde empezar</span>
-        <h2 id="h-mod">Todo lo que necesitas para entrenar con cabeza</h2>
-        <p><span class="placa">Diseña una rutina que quepa en tu semana, entiende por qué funciona y apunta cada sesión. Sin cuentas ni registros: se guarda contigo.</span></p>
+        <span class="sub">Progreso muscular</span>
+        <h2 id="h-escal">De Iniciado a Titán</h2>
+        <p><span class="placa">Cada músculo sube por los doce escalones de la app según lo que levantas. Pasa por encima de cada figura.</span></p>
       </div>
-      <div id="primerosPasos" hidden></div>
-      <div id="tuSemana" hidden></div>
-      <div class="modulos" id="modulos"></div>
-      <div class="cifras-hero" id="cifrasHero"></div>
+      <ol class="escalones" id="escalones"></ol>
+      <p class="escalon-pie" id="escalonPie" aria-live="polite"></p>
     </div>
   </section>
 
@@ -121,42 +135,23 @@
 
   <section class="bloque compacto" aria-labelledby="h-pasar">
     <div class="wrap">
-      <div class="cabecera"><span class="sub">De la web a tu móvil</span><h2 id="h-pasar">Diseña aquí, entrena en la app</h2>
-        <p><span class="placa">Cada día de tu rutina sale con el mismo código que usa la app para importar y exportar. Sin teclear ejercicio por ejercicio.</span></p></div>
-      <ol class="pasos-pasar">
-        <li class="tarjeta"><span class="n">I</span><h3>Crea o elige</h3><p>Responde cinco preguntas o parte de uno de los planes. Ajusta series, repeticiones y descansos.</p></li>
-        <li class="tarjeta"><span class="n">II</span><h3>Copia el código</h3><p>En la rutina, pulsa <b>A la app</b> y copia el código de cada día.</p><code class="mini-codigo">NEFRALIS_RUTINA_V1/Rutina_Name="Torso A"/…</code></li>
-        <li class="tarjeta"><span class="n">III</span><h3>Pégalo en Nefralis</h3><p>En la app: <b>Rutinas → Importar / Exportar</b>. Se crea con sus ejercicios del catálogo, series, descansos y día de la semana.</p></li>
-      </ol>
-      <div class="cabecera" style="margin:40px 0 18px"><span class="sub">Planes destacados</span></div>
+      <div class="cabecera"><span class="sub">Planes destacados</span><h2 id="h-pasar">Empieza con un plan hecho</h2>
+        <p class="lead">Cárgalo, ajústalo a tu semana y pásalo a la app: en la rutina pulsa <b>A la app</b>, copia el código y pégalo en <b>Rutinas → Importar / Exportar</b>.</p></div>
       <div class="planes" id="planesDestacados"></div>
       <div class="fila-btns" style="margin-top:16px"><a class="btn btn-sec" href="#planes">Ver todos los planes</a></div>
     </div>
   </section>
 
-  <section class="bloque escalones-sec" aria-labelledby="h-escal">
+  <section class="manifiesto v51" aria-labelledby="h-manif">
+    <div class="manif-fondo" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="cabecera">
-        <span class="sub">Progreso muscular</span>
-        <h2 id="h-escal">De Iniciado a Titán</h2>
-        <p><span class="placa">Cada músculo sube por los doce escalones de la app según lo que levantas. Pasa por encima de cada figura.</span></p>
-      </div>
-      <ol class="escalones" id="escalones"></ol>
-      <p class="escalon-pie" id="escalonPie" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <section class="bloque compacto" aria-labelledby="h-ritual">
-    <div class="wrap">
-      <div class="cabecera">
-        <span class="sub">El ritual</span>
-        <h2 id="h-ritual">Menos ruido. Más intención.</h2>
-      </div>
-      <div class="ritual">
-        <div class="tarjeta paso"><span class="n">I</span><h3>Registrar</h3><p>Peso, repeticiones y una nota. Tu memoria no es un registro.</p></div>
-        <div class="tarjeta paso"><span class="n">II</span><h3>Comprender</h3><p>1RM estimado, volumen por músculo y qué cambió respecto a la vez anterior.</p></div>
-        <div class="tarjeta paso"><span class="n">III</span><h3>Ajustar</h3><p>Sube peso cuando completas el rango. Cambia un ejercicio sin romper el plan.</p></div>
-        <div class="tarjeta paso"><span class="n">IV</span><h3>Volver</h3><p>Una semana floja no borra las anteriores. La constancia es encontrar la forma de regresar.</p></div>
+      <div class="manif-txt">
+        <span class="eyebrow-oro">Manifiesto</span>
+        <h2 id="h-manif">No nacimos porque el miedo desapareciera.<br><em>Nacimos porque seguía ahí.</em></h2>
+        <p>En la primera repetición. En el regreso después de parar. En una idea guardada durante meses.</p>
+        <p>No creemos en gritar más fuerte. Creemos en comprender mejor. En registrar lo que importa. En ajustar. En volver.</p>
+        <p>La disciplina no es castigo. No es perfección. Es una dirección elegida más de una vez.</p>
+        <span class="firma">DON’T BE AFRAID.</span>
       </div>
     </div>
   </section>
@@ -182,16 +177,13 @@
     </div>
   </section>
 
-  <section class="manifiesto" aria-labelledby="h-manif">
+  <section class="bloque compacto franja-frase" aria-labelledby="h-frase">
     <div class="wrap">
-      <img src="assets/wallpaper2.webp" alt="Escultura clásica de espaldas en penumbra" width="900" height="1950" loading="lazy">
-      <div class="manif-txt">
-        <h2 id="h-manif" class="sr">Manifiesto</h2>
-        <p>No nacimos porque el miedo desapareciera. Nacimos porque seguía ahí.</p>
-        <p>En la primera repetición. En el regreso después de parar. En una idea guardada durante meses.</p>
-        <p>No creemos en gritar más fuerte. Creemos en comprender mejor. En registrar lo que importa. En ajustar. En volver.</p>
-        <p>La disciplina no es castigo. No es perfección. Es una dirección elegida más de una vez.</p>
-        <span class="firma">DON’T BE AFRAID.</span>
+      <h2 id="h-frase" class="sr">Frase del día</h2>
+      <div class="frase-dia" id="fraseCaja" role="button" tabindex="0" aria-label="Frase del día. Pulsa para verla entera">
+        <div class="cab"><span id="fraseCab">Frase del día</span><button class="link-btn" id="btnOtra" type="button">Otra</button></div>
+        <p class="frase-texto"><span id="fraseTexto">El obstáculo en el camino se convierte en el camino.</span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="frase-autor" id="fraseAutor"><b>Marco Aurelio</b> · Meditaciones V, 20</p>
       </div>
     </div>
   </section>
@@ -217,6 +209,14 @@
       <div class="redes-tarjetas" data-redes="tarjetas"></div>
       <div class="cabecera" style="margin:44px 0 18px"><span class="sub">Últimos vídeos</span></div>
       <div class="videos" id="videos"></div>
+    </div>
+  </section>
+  <section class="cierre-v51" aria-labelledby="h-cierre">
+    <div class="wrap">
+      <img src="assets/busto.webp" alt="" width="220" height="220" loading="lazy">
+      <h2 id="h-cierre">Nadie nace esculpido.</h2>
+      <p>Entrena. Comparte. Progresa.</p>
+      <div class="fila-btns"><a class="btn btn-pri" href="#rutinas">Crea tu rutina</a><a class="btn btn-sec" href="#cuenta">Entrar con mi cuenta</a><button class="btn btn-sec" type="button" data-asistente>Preguntar al asistente</button></div>
     </div>
   </section>
 </div>
@@ -367,6 +367,7 @@
 </div>
 
 <!-- ═══════════════════ MI CUENTA ═══════════════════ -->
+<div class="vista" data-vista="entrenadores" id="v-entrenadores"><div id="entRaiz"></div></div>
 <div class="vista" data-vista="cuenta" id="v-cuenta">
   <section class="bloque compacto">
     <div class="wrap" id="cuentaRaiz"></div>

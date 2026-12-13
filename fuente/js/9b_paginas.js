@@ -2,6 +2,14 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'5.1',f:'14 de diciembre de 2026',t:'Estatuas de mármol, entrenadores y una cuenta con pestañas',p:[
+  'N:Entrenadores: sección nueva para entrenadores personales, con lo que permite el Modo Entrenador de la app y, con tu cuenta, tus alumnos y sus sesiones en pantalla grande.',
+  'N:Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador). Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.',
+  'N:Barra de accesos fija abajo a la derecha: YouTube, TikTok y Google Play abren una vista previa dentro de la web antes de salir, y al lado queda el asistente.',
+  'M:El mapa muscular es ahora una estatua de mármol con laurel y pedestal: los músculos trabajados se iluminan sobre la piedra.',
+  'M:Inicio rediseñado: cifras en la portada, siete puertas con imagen para entrar a cada parte de la web, manifiesto a pantalla completa y un cierre nuevo. Menos bloques repetidos.',
+  'M:«Mi cuenta» sale de la barra superior (ya tiene su botón a la derecha) y entra «Entrenadores».',
+  'M:Se retira el botón de pausa de la portada.']},
  {v:'5.0',f:'13 de diciembre de 2026',t:'Tu cuenta de la app, un asistente y una portada de cine',p:[
   'N:Mi cuenta: entra con la misma cuenta de la app (correo y contraseña, o Google) y mira tus sesiones serie a serie, el volumen por semana, tus mejores marcas con su progresión, la constancia de seis meses y los músculos trabajados. La web solo lee: no cambia nada de tu cuenta.',
   'N:Asistente: un botón siempre a mano al que preguntar por la técnica de un ejercicio, un término, una rutina, una cuenta rápida («1RM 100x5») o cualquier cosa de la app. Contesta al momento con lo que sabe esta web, sin enviar nada a ningún servidor, y si has entrado responde con tus datos.',
@@ -164,7 +172,7 @@ const PRIVACIDAD=[
 /* menú «Más» (móvil) */
 function abrirMas(){
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
-    ${[['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
     <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
     <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
   $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};

@@ -1,0 +1,56 @@
+/* ═════════════ v5.1 · Nefralis para entrenadores personales ═════════════
+   Todo lo que se describe aquí es el Modo Entrenador Personal que ya tiene la app. La web añade,
+   con la cuenta iniciada, la lista de alumnos y sus sesiones en solo lectura. */
+VISTAS.push('entrenadores');
+const ENT_PODERES=[
+ ['resumen','Sus sesiones, serie a serie','Fecha, ejercicios, kilos y repeticiones de cada entreno de tu alumno, en cuanto lo termina.'],
+ ['editar','Comenta cada sesión','Déjale una nota en el entreno. Él la ve en la app y puede responderte.'],
+ ['rutina','Asígnale rutinas','Envíale una de tus rutinas: le llega una notificación y la añade a las suyas.'],
+ ['calendario','Plan y objetivos','Escribe su plan por semanas («Semana 1-2: fuerza…») y lo tendrá siempre a mano.'],
+ ['nutri','Plan de nutrición','Propón un rango de calorías, proteína, hidratos, grasas y agua. Él lo acepta o lo rechaza.'],
+ ['medalla','Revisión técnica','Pídele una revisión y déjale comentarios técnicos sobre la ejecución y las sensaciones.']
+];
+const ENT_PASOS=[
+ ['Activa el modo','En la app: Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).'],
+ ['Tu alumno te lo pide','Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.'],
+ ['Aceptas y empiezas','Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.']
+];
+function pintarEntrenadores(){
+  const raiz=$('#entRaiz');if(!raiz)return;
+  const dentro=CUENTA.estado==='dentro',p=CUENTA.perfil||{},esEnt=dentro&&p.modoEntrenador,al=SOCIAL.alumnos;
+  let panel;
+  if(!dentro)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Entra con tu cuenta de entrenador</h3><p>Verás aquí a tus alumnos, con sus últimas sesiones, su constancia y sus mejores marcas, en una pantalla grande.</p></div><a class="btn btn-pri" href="#cuenta">Entrar</a></div>`;
+  else if(!esEnt)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Tu cuenta no tiene activado el modo entrenador</h3><p>Actívalo en la app (Ajustes → Social → Modo Entrenador Personal) y vuelve: tus alumnos aparecerán aquí.</p></div><a class="btn btn-sec" href="#cuenta">Mi cuenta</a></div>`;
+  else if(al===null)panel=`<div class="ent-panel"><div class="esqueleto" style="height:90px;flex:1"></div></div>`;
+  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
+  raiz.innerHTML=`
+  <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
+    <span class="eyebrow-oro">Para entrenadores personales</span>
+    <h1>Tus alumnos.<br>Sus series.<br><em>Tu criterio.</em></h1>
+    <p>Nefralis tiene un Modo Entrenador Personal: tus alumnos entrenan con la app y tú ves lo que hacen de verdad, sin hojas de cálculo ni capturas por WhatsApp.</p>
+    <div class="fila-btns"><a class="btn btn-pri" href="#cuenta">${dentro?'Mi cuenta':'Entrar como entrenador'}</a><a class="btn btn-sec" href="#rutinas">Crear una rutina para un alumno</a></div>
+  </div></section>
+  <section class="bloque compacto"><div class="wrap">${panel}</div></section>
+  <section class="bloque compacto"><div class="wrap">
+    <div class="cabecera rv8"><span class="sub">Modo Entrenador Personal</span><h2>Lo que puedes hacer con cada alumno</h2></div>
+    <div class="ent-poderes">${ENT_PODERES.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p><i aria-hidden="true">${ROM[i]}</i></article>`).join('')}</div>
+  </div></section>
+  <section class="bloque compacto"><div class="wrap">
+    <div class="cabecera rv8"><span class="sub">Cómo empezar</span><h2>Tres pasos, todos en la app</h2></div>
+    <ol class="ent-pasos">${ENT_PASOS.map(([t,d],i)=>`<li class="rv8" style="--rk:${i}"><span class="n">${ROM[i]}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
+  </div></section>
+  <section class="bloque compacto"><div class="wrap">
+    <div class="cabecera rv8"><span class="sub">Desde esta web</span><h2>Prepara el trabajo en grande</h2><p class="lead">Monta la rutina en el ordenador y pásala a la app con un código. Tu alumno la importa en segundos.</p></div>
+    <div class="ent-util">
+      <a class="ent-u rv8" href="#rutinas"><img src="assets/ilustraciones/entrenamiento.webp" alt=""><div><h3>Constructor de rutinas</h3><p>Cinco preguntas, el volumen por músculo a la vista y cada ejercicio editable.</p></div></a>
+      <a class="ent-u rv8" href="#ejercicios"><img src="assets/ilustraciones/casco.webp" alt=""><div><h3>216 ejercicios con ficha</h3><p>Ejecución, errores típicos y alternativas para explicar la técnica.</p></div></a>
+      <a class="ent-u rv8" href="#taller"><img src="assets/ilustraciones/estadisticas.webp" alt=""><div><h3>Calculadoras</h3><p>1RM y carga del día, calorías y proteína, discos por lado y calentamiento.</p></div></a>
+    </div>
+    <p class="nota" style="margin-top:18px">El alumno decide: es él quien pide vincularse y puede quitarte como entrenador cuando quiera. Desde la web solo se consulta; los comentarios, las rutinas y los planes se envían desde la app.</p>
+  </div></section>`;
+  $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
+  requestAnimationFrame(()=>prepararRv8(raiz));
+  if(esEnt&&al===null)cargarSocial();
+}
+alEntrar.entrenadores=pintarEntrenadores;
+{const _ib2=indiceBusqueda;indiceBusqueda=function(){const l=_ib2();l.unshift({tipo:'Sección',t:'Entrenadores',d:'Modo Entrenador Personal: alumnos, comentarios, rutinas y plan',ir:()=>{location.hash='entrenadores'}});return l}}

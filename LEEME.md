@@ -56,3 +56,13 @@ Para enseñarle algo nuevo, añade una regla a `SABE` (expresión regular sobre 
 El vídeo de fondo es `assets/video/presentacion.mp4` (los 7,5 primeros segundos de
 `videos/001_presentacion/exports/presentacion.mp4`, sin audio y sin la tarjeta final) y su póster `presentacion.jpg`.
 Redes y últimos vídeos: constantes `REDES` y `VIDEOS` en `fuente/js/9q_epico.js` (Instagram está sin enlace).
+
+## Desde la v5.1
+
+- **Mapa muscular** (`fuente/js/9e_mapa.js`): estatua de mármol. Se dibuja media figura y se refleja; cada zona es `[músculo, forma, central]`.
+- **Muelle** (`9t_muelle.js`): barra fija abajo a la derecha. YouTube, TikTok y Google Play abren una vista previa antes de salir.
+  Cuando la ficha de Google Play sea pública, pon `publicada:true` en `PLAY`. Instagram aparece solo si tiene `url` en `REDES`.
+  TikTok no deja leer la lista de vídeos desde fuera: su vista previa usa las mismas miniaturas de `VIDEOS`.
+- **Entrenadores** (`9u_entrenadores.js`): describe el Modo Entrenador Personal de la app y, con la cuenta de un entrenador, lista sus alumnos (`users/{uid}/alumnos`) y sus sesiones.
+- **Mi cuenta** (`9s_cuenta.js`): pestañas Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador. Lee además `friends`, `alumnos`, `mentores` y `planNutricionAsignado`. Sigue siendo solo lectura.
+- Después de publicar, comprueba que GitHub no ha servido archivos vacíos (compara tamaños con `curl`).

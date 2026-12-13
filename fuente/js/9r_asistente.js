@@ -11,7 +11,7 @@ const ASIS=(function(){
   const A={
     rutina:['Crear mi rutina',ir('rutinas',()=>irSub('crear'))], pegar:['Pegar mi rutina',ir('rutinas',()=>irSub('pegar'))], planes:['Ver los planes',ir('rutinas',()=>irSub('planes'))],
     ejercicios:['Abrir la biblioteca',ir('ejercicios')], aprende:['Ir a Aprende',ir('aprende')], taller:['Abrir el taller',ir('taller')], app:['Recorrer la app',ir('app')],
-    cuenta:['Entrar con mi cuenta',ir('cuenta')], privacidad:['Leer la privacidad',ir('privacidad')], versiones:['Ver las versiones',ir('versiones')],
+    cuenta:['Entrar con mi cuenta',ir('cuenta')], entrenadores:['Para entrenadores',ir('entrenadores')], privacidad:['Leer la privacidad',ir('privacidad')], versiones:['Ver las versiones',ir('versiones')],
     redes:['Ver las redes',()=>{location.hash='inicio';setTimeout(()=>$('#redes')?.scrollIntoView({behavior:reducido?'auto':'smooth'}),120)}],
     youtube:['YouTube','https://www.youtube.com/@nefralisapp'], tiktok:['TikTok','https://www.tiktok.com/@nefralis'],
     buscar:['Buscar en la web',()=>abrirBuscador()],
@@ -44,6 +44,8 @@ const ASIS=(function(){
    [/privacidad|mis datos|quien ve|rgpd|seguridad|se guarda|datos personales|borrar mis datos/,
     'Privado por defecto:'+lista(['<b>Diario personal</b>: solo en tu móvil; nunca se sube.','<b>Notas de cada ejercicio</b>: solo tú, salvo que lo actives.','<b>Sesiones</b>: las ven tus amigos, tu gymbro y tu entrenador.','<b>Fotos de comidas</b>: solo en el móvil.','<b>Email y fecha de nacimiento</b>: en un documento privado, separado del perfil.'])+'En esta web, tus rutinas se guardan en tu navegador.',['privacidad']],
    [/notificacion|avisos|recordatorio|me va a llenar/,'No te va a llenar de avisos: hay horas tranquilas, pausa de avisos y, si ya entrenaste hoy, el recordatorio no suena. Si pospones mucho uno, la app te propone cambiarlo de hora; nunca lo cambia sola.',['app']],
+   [/entrenador(es)? personal|soy entrenador|modo entrenador|mis alumnos|alumno|para entrenadores|trainer/,
+    'Nefralis tiene un <b>Modo Entrenador Personal</b>. Se activa en la app (Ajustes → Social → Modo Entrenador Personal; tu nombre debe empezar por «TRAINER »). Tu alumno te lo pide desde tu perfil y, al aceptarlo, ves sus sesiones serie a serie, le dejas comentarios, le asignas rutinas y le propones su plan y su nutrición.\n\nEn esta web, entrando con tu cuenta, tienes a tus alumnos en pantalla grande.',[['Nefralis para entrenadores',ir('entrenadores')],'cuenta']],
    [/gymbro|amigos|social|comunidad|entrenador|compartir|alumno|entrenar juntos/,
     'En <b>Social</b> puedes añadir amigos, elegir un <b>gymbro</b> para entrenar en directo y vincular a tu <b>entrenador</b>, que ve tus sesiones, te deja comentarios y te propone rutinas o un plan de nutrición que tú aceptas o rechazas. También puedes compartir resúmenes de tus entrenos.',['app','cuenta']],
    [/mentor|estoic|filosof|marco aurelio|seneca|epicteto/,

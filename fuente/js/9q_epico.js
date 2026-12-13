@@ -45,16 +45,14 @@ VISTAS.push('cuenta');
 
 /* ───────── vídeo de la presentación ───────── */
 (function(){
-  const v=$('#introVideo'),b=$('#introPausa');if(!v)return;
-  let quiereSonar=!sinMovimiento()&&leerLS('introPausa',false)!==true,visible=true;
-  const pinta=()=>{b.setAttribute('aria-pressed',!quiereSonar);b.setAttribute('aria-label',quiereSonar?'Pausar el vídeo de fondo':'Reproducir el vídeo de fondo')};
-  const ajusta=()=>{if(quiereSonar&&visible&&vistaActual==='inicio'&&!document.hidden){const p=v.play();p&&p.catch(()=>{})}else v.pause()};
-  b.onclick=()=>{quiereSonar=!quiereSonar;guardarLS('introPausa',!quiereSonar);pinta();ajusta()};
+  const v=$('#introVideo');if(!v)return;
+  let visible=true;const quiereSonar=()=>!sinMovimiento();
+  const ajusta=()=>{if(quiereSonar()&&visible&&vistaActual==='inicio'&&!document.hidden){const p=v.play();p&&p.catch(()=>{})}else v.pause()};
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;ajusta()},{threshold:.05}).observe(v);
   document.addEventListener('visibilitychange',ajusta);
   {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
-  pinta();ajusta();
-  $('#introBaja').onclick=e=>{e.preventDefault();$('.franja-frase').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
+  ajusta();
+  $('#introBaja').onclick=e=>{e.preventDefault();$('.portal').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
 })();
 
 /* ───────── polvo de mármol en toda la web ─────────
