@@ -37,8 +37,10 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
 '''
+import datetime
+sello = '<!-- construida ' + datetime.datetime.now().strftime('%Y-%m-%d %H:%M') + ' -->\n'
 partes = [
-    cabeza,
+    cabeza + sello,
     '<style>\n' + '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))) + '\n</style>\n</head>\n<body>\n',
     leer(os.path.join(fuente, 'body.html')),
     '\n<script id="datosFrases" type="application/json">' + leer(os.path.join(datos, 'frases.json')) + '</script>\n',
