@@ -9,6 +9,7 @@ const VERSIONES_WEB=[
   'M:Pestañas de Mi cuenta: el indicador azul viaja de una pestaña a otra, y las cifras de la cabecera cuentan la primera vez que entras.',
   'M:Tarjetas: sombras en capas, un filo dorado que sigue al cursor por el borde y respuesta al pulsar en todo lo que se puede tocar.',
   'M:Las listas entran más rápido y con retardos desiguales; lo que cambia mientras escribes ya no se anima.',
+  'M:Ficha de ejercicio con la técnica en tres tarjetas (preparación, ejecución y errores), panel de apariencia que entra como un cajón y buscador que se abre al instante.',
   'M:En pantallas táctiles los efectos de pasar el ratón ya no se quedan pegados tras tocar. Con «reducir movimiento» se mantiene el fundido y desaparece el desplazamiento.']},
  {v:'5.2',f:'14 de diciembre de 2026',t:'Tu vida social de Nefralis, en la web',p:[
   'N:Amigos en directo: al entrar ves quién está entrenando ahora mismo y con qué rutina, tu gymbro destacado y las solicitudes de amistad pendientes.',

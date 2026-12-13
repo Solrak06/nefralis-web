@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-13 23:17 -->
+<!-- construida 2026-12-13 23:29 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2198,6 +2198,27 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 
 /* ── Buscador: instantáneo ── */
 dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg.rapido[open]::backdrop{transition:none}
+
+/* ── Ficha de ejercicio ── */
+.ficha-top img{box-shadow:0 0 0 1px rgba(var(--oro-rgb),.5),0 0 0 6px rgba(var(--oro-rgb),.07),0 14px 30px -12px #000}
+.ficha-top h2{text-wrap:balance}
+.tecnica{gap:12px}
+.tecnica div{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid rgba(232,234,236,.08);border-radius:16px;padding:18px 16px 16px;overflow:hidden;box-shadow:var(--sombra-1)}
+.tecnica div::before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--accent)}
+.tecnica div:nth-child(2)::before{background:var(--oro)}.tecnica div:nth-child(2) h4{color:var(--oro)}
+.tecnica div.err::before{background:var(--danger)}
+.tecnica ul{list-style:none;padding-left:0}
+.tecnica li{position:relative;padding-left:18px;line-height:1.5}
+.tecnica li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;background:var(--accent);transform:rotate(45deg);opacity:.85}
+.tecnica div:nth-child(2) li::before{background:var(--oro)}
+.tecnica div.err li::before{background:none;width:9px;height:9px;top:.42em;left:0;transform:none;opacity:1;
+  background-image:linear-gradient(45deg,transparent 42%,var(--danger) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--danger) 42% 58%,transparent 58%)}
+
+/* ── Panel lateral: entra como cajón (450 ms) y se va en 200 ms ── */
+.panel{transition:transform .2s ease-out,visibility 0s .2s,box-shadow .2s ease-out;overscroll-behavior:contain}
+.panel.abierto{transition:transform .45s var(--e-hoja),visibility 0s,box-shadow .45s ease-out}
+.velo-fondo{background:rgba(3,4,6,.6);backdrop-filter:blur(6px);transition:opacity .2s ease-out}
+.velo-fondo.on{transition:opacity .35s ease-out}
 
 </style>
 </head>
@@ -4718,6 +4739,7 @@ const VERSIONES_WEB=[
   'M:Pestañas de Mi cuenta: el indicador azul viaja de una pestaña a otra, y las cifras de la cabecera cuentan la primera vez que entras.',
   'M:Tarjetas: sombras en capas, un filo dorado que sigue al cursor por el borde y respuesta al pulsar en todo lo que se puede tocar.',
   'M:Las listas entran más rápido y con retardos desiguales; lo que cambia mientras escribes ya no se anima.',
+  'M:Ficha de ejercicio con la técnica en tres tarjetas (preparación, ejecución y errores), panel de apariencia que entra como un cajón y buscador que se abre al instante.',
   'M:En pantallas táctiles los efectos de pasar el ratón ya no se quedan pegados tras tocar. Con «reducir movimiento» se mantiene el fundido y desaparece el desplazamiento.']},
  {v:'5.2',f:'14 de diciembre de 2026',t:'Tu vida social de Nefralis, en la web',p:[
   'N:Amigos en directo: al entrar ves quién está entrenando ahora mismo y con qué rutina, tu gymbro destacado y las solicitudes de amistad pendientes.',
