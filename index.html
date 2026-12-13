@@ -6266,7 +6266,7 @@ if(leerLS('sesionApp',false))setTimeout(()=>cargarFirebase().catch(()=>{}),600);
 /* ═════════════ v5.1 · Muelle: barra fija de accesos abajo a la derecha ═════════════
    Botones siempre visibles (no se despliegan). YouTube, TikTok y Google Play abren primero una
    vista previa dentro de la web; desde ahí se decide abrir la pestaña. El último es el asistente. */
-const PLAY={url:'https://play.google.com/store/apps/details?id=com.carlosrodriguezromero.nefralis',publicada:false};   /* pon publicada:true cuando la ficha sea pública */
+const PLAY={url:'',publicada:false};   /* cuando la ficha sea pública: pon su dirección en url y publicada:true */
 const IC_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.600 2.300c-.4.300-.6.800-.6 1.400v16.600c0 .6.2 1.100.6 1.400l9.300-9.700-9.300-9.700Zm10.700 8.300L5.700 1.800l11.300 6.500-2.700 2.300Zm0 2.800 2.700 2.300-11.300 6.500 8.600-8.800Zm4.100-4 3 1.700c.9.500.9 1.300 0 1.800l-3 1.700-3-3.100 3-2.100Z"/></svg>';
 const MUELLE=(function(){
   const yt=REDES.find(r=>r.id==='youtube'),tk=REDES.find(r=>r.id==='tiktok'),ig=REDES.find(r=>r.id==='instagram');

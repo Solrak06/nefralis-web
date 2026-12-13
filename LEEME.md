@@ -61,7 +61,7 @@ Redes y últimos vídeos: constantes `REDES` y `VIDEOS` en `fuente/js/9q_epico.j
 
 - **Mapa muscular** (`fuente/js/9e_mapa.js`): estatua de mármol. Se dibuja media figura y se refleja; cada zona es `[músculo, forma, central]`.
 - **Muelle** (`9t_muelle.js`): barra fija abajo a la derecha. YouTube, TikTok y Google Play abren una vista previa antes de salir.
-  Cuando la ficha de Google Play sea pública, pon `publicada:true` en `PLAY`. Instagram aparece solo si tiene `url` en `REDES`.
+  Cuando la ficha de Google Play sea pública, pon su dirección en `PLAY.url` y `publicada:true`. Instagram aparece solo si tiene `url` en `REDES`.
   TikTok no deja leer la lista de vídeos desde fuera: su vista previa usa las mismas miniaturas de `VIDEOS`.
 - **Entrenadores** (`9u_entrenadores.js`): describe el Modo Entrenador Personal de la app y, con la cuenta de un entrenador, lista sus alumnos (`users/{uid}/alumnos`) y sus sesiones.
 - **Mi cuenta** (`9s_cuenta.js`): pestañas Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador. Lee además `friends`, `alumnos`, `mentores` y `planNutricionAsignado`. Sigue siendo solo lectura.
