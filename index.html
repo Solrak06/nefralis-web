@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-13 22:32 -->
+<!-- construida 2026-12-13 22:50 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -1971,6 +1971,101 @@ button.persona:hover{border-color:rgba(var(--oro-rgb),.6);transform:translateY(-
 @media (max-width:640px){.bento>.b-t:nth-child(n+6){grid-column:auto}}
 @media (max-width:900px){.mu-b{width:36px;height:36px}.mu-b svg{width:17px;height:17px}.mu-asis{width:40px;height:40px}}
 
+/* ═════════ v5.2 · pulido general: diálogos, pulsaciones, entradas ═════════ */
+dialog.dlg::backdrop{background:radial-gradient(120% 90% at 50% 40%,rgba(8,10,14,.62),rgba(2,3,5,.9));backdrop-filter:blur(10px) saturate(.8)}
+dialog.dlg[open]{animation:dlgSube .42s var(--e-out)}
+dialog.dlg[open]::backdrop{animation:dlgVelo .3s ease-out}
+@keyframes dlgSube{from{opacity:0;transform:translateY(22px) scale(.965)}}
+@keyframes dlgVelo{from{opacity:0}}
+.dlg-caja{position:relative;border-radius:26px;border-color:rgba(var(--oro-rgb),.3);background:linear-gradient(180deg,#15171c,#0d0e12);box-shadow:0 50px 120px -30px #000,0 0 0 1px rgba(255,255,255,.03) inset,0 0 90px -40px rgba(var(--oro-rgb),.5)}
+.dlg-caja::before{content:"";position:absolute;left:26px;right:26px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--oro-rgb),.9),transparent);z-index:2}
+.dlg-cab{background:none;border-bottom:1px solid rgba(232,234,236,.08);padding:18px 16px 16px 24px}
+.dlg-cab h3{font-family:var(--f-display);font-size:16px;letter-spacing:.14em;font-weight:700}
+.dlg-cab h3::before{content:"";display:inline-block;width:7px;height:7px;margin-right:12px;background:var(--oro);transform:rotate(45deg) translateY(-2px)}
+.dlg-cab button{border-radius:12px;transition:transform .3s var(--e-out),background .2s}.dlg-cab button:hover{transform:rotate(90deg);background:rgba(255,255,255,.08)}
+.dlg-cuerpo{padding:22px 24px;scrollbar-width:thin;scrollbar-color:rgba(var(--oro-rgb),.4) transparent}
+.dlg-cuerpo>*{animation:dlgHijo .45s var(--e-out) both}.dlg-cuerpo>*:nth-child(2){animation-delay:.05s}.dlg-cuerpo>*:nth-child(3){animation-delay:.1s}.dlg-cuerpo>*:nth-child(n+4){animation-delay:.14s}
+@keyframes dlgHijo{from{opacity:0;transform:translateY(10px)}}
+.dlg-pie{background:rgba(0,0,0,.28);border-top:1px solid rgba(232,234,236,.08);padding:14px 20px}
+@media (max-width:640px){dialog.dlg{margin:auto auto 0;max-width:100vw;max-height:92dvh}.dlg-caja{border-radius:26px 26px 0 0;max-height:92dvh}dialog.dlg[open]{animation:dlgHoja .45s var(--e-out)}.dlg-caja::after{content:"";position:absolute;top:7px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:rgba(255,255,255,.22)}.dlg-cab{padding-top:24px}}
+@keyframes dlgHoja{from{transform:translateY(100%)}}
+.btn,.mu-b,.cta-pest button,.persona,.b-t,.link-btn{-webkit-tap-highlight-color:transparent}
+.btn:active,.mu-b:active,.cta-pest button:active{transform:scale(.96)}
+.btn{transition:transform .22s var(--e-out),box-shadow .3s,background .25s,border-color .25s,color .2s}
+.btn-pri{position:relative;overflow:hidden}
+.btn-pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.btn-pri:hover::after{transform:translateX(120%);transition:transform .8s var(--e-out)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:8px}
+.vista.activa{animation:vistaEntra .5s var(--e-out)}
+@keyframes vistaEntra{from{opacity:0;transform:translateY(14px)}}
+.tarjeta,.cta-caja,.cifra{transition:transform .35s var(--e-out),border-color .3s,box-shadow .35s}
+.cta-caja:hover{border-color:rgba(var(--oro-rgb),.26)}
+.cta-vista>*{animation:dlgHijo .5s var(--e-out) both}.cta-vista>*:nth-child(2){animation-delay:.06s}.cta-vista>*:nth-child(3){animation-delay:.12s}.cta-vista>*:nth-child(n+4){animation-delay:.18s}
+::selection{background:rgba(var(--oro-rgb),.4);color:#fff}
+html{scrollbar-color:rgba(var(--oro-rgb),.35) #08090b;scrollbar-width:thin}
+
+/* ═════════ v5.2 · cuenta social ═════════ */
+.pf{position:relative}
+.pf img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.cta-aviso{display:flex;flex-direction:column;gap:3px;padding:14px 18px;margin-bottom:14px;border-radius:16px;border:1px solid rgba(var(--oro-rgb),.45);background:linear-gradient(90deg,rgba(var(--oro-rgb),.14),transparent 70%)}
+.cta-aviso b{color:var(--oro)}.cta-aviso span{color:var(--fg-2);font-size:14px}
+.vivo-caja{border-color:rgba(74,222,128,.35)!important;background:linear-gradient(120deg,rgba(74,222,128,.08),transparent 55%),var(--card)}
+.vivos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ahora{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid rgba(74,222,128,.3);background:rgba(0,0,0,.3);color:inherit;text-align:left;transition:transform .3s var(--e-out),border-color .2s}
+.ahora:hover{transform:translateY(-2px);border-color:rgba(74,222,128,.8)}
+.ahora .vf{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1b1e24;font-family:var(--f-display);font-weight:800;color:var(--oro);flex:none}
+.ahora .vf img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ahora .vf i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#4ade80;border:2px solid #0d0e12;animation:late 1.6s ease-out infinite}
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.ahora b{display:block;font-size:14px}.ahora small{color:var(--fg-3);font-size:12px}
+.en-vivo{font-style:normal;color:#4ade80;font-weight:700}
+.persona.gymbro{border-color:rgba(var(--oro-rgb),.5)}
+.ranking{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ranking li{display:grid;grid-template-columns:44px 40px 1fr auto;align-items:center;gap:12px;padding:10px 16px 10px 8px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid transparent;animation:dlgHijo .45s var(--e-out) both}
+.ranking li:nth-child(2){animation-delay:.05s}.ranking li:nth-child(3){animation-delay:.1s}.ranking li:nth-child(n+4){animation-delay:.15s}
+.ranking li.yo{border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.08)}
+.ranking .pos{font-family:var(--f-display);font-weight:900;font-size:18px;text-align:center;color:var(--fg-3)}
+.ranking .pos.p1{color:var(--oro);font-size:24px;text-shadow:0 0 18px rgba(var(--oro-rgb),.7)}.ranking .pos.p2{color:#cfd3d8}.ranking .pos.p3{color:#b98a5e}
+.ranking .pf{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1b1e24;font-family:var(--f-display);font-weight:800;color:var(--oro)}
+.ranking b i,.post header b i{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-left:6px;padding:2px 7px;border:1px solid rgba(var(--accent-rgb),.5);border-radius:99px}
+.ranking .marca{font-family:var(--f-display);font-weight:800;font-size:17px;color:var(--ivory);white-space:nowrap}
+.muro{display:grid;gap:14px;max-width:680px;margin-inline:auto}
+.post{padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#14161b,#0e0f13);transition:border-color .3s,transform .4s var(--e-out)}
+.post:hover{border-color:rgba(var(--oro-rgb),.3)}
+.post.mio{border-color:rgba(var(--accent-rgb),.3)}
+.post header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.post header .pf{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1b1e24;font-family:var(--f-display);font-weight:800;color:var(--oro);flex:none;box-shadow:0 0 0 1px rgba(var(--oro-rgb),.4)}
+.post header small{display:block;color:var(--fg-3);font-size:12px}
+.post>p{font-size:16px;line-height:1.55;margin-bottom:10px;overflow-wrap:anywhere}
+.post-foto{width:100%;max-height:520px;object-fit:cover;border-radius:16px;margin:4px 0 10px}
+.post-serie{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(var(--oro-rgb),.07);border:1px solid rgba(var(--oro-rgb),.25);margin-top:6px}
+.post-serie span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
+.post-serie b{font-family:var(--f-display);font-size:24px;font-weight:900}.post-serie small{color:var(--fg-3);margin-left:auto}
+.post-ses{margin-top:6px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.post-ses summary{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}.post-ses summary::-webkit-details-marker{display:none}
+.post-ses summary small{color:var(--fg-3)}.post-ses .ses-cuerpo{padding:0 16px 14px}
+.post-mes{margin-top:6px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25)}.post-mes .etq{display:block;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.post-enc{margin-top:6px;display:grid;gap:6px}.post-enc>b{margin-bottom:4px}
+.enc-o{position:relative;display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.enc-o i{position:absolute;inset:0 auto 0 0;background:rgba(var(--accent-rgb),.18);transition:width .8s var(--e-out)}.enc-o span,.enc-o em{position:relative;font-style:normal}.enc-o em{color:var(--fg-3);font-weight:700}
+.recibidas,.eventos{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.recibida{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.recibida header b{display:block;font-family:var(--f-display);letter-spacing:.06em}.recibida header small{color:var(--fg-3);font-size:12px}
+.recibida ul{list-style:none;padding:0;margin:10px 0}.recibida li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:14px}.recibida li span{color:var(--fg-3);white-space:nowrap}
+.evento{display:flex;gap:14px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.evento .dia{flex:none;width:56px;height:60px;border-radius:14px;display:grid;place-content:center;text-align:center;background:linear-gradient(180deg,rgba(var(--oro-rgb),.28),rgba(var(--oro-rgb),.08));border:1px solid rgba(var(--oro-rgb),.5)}
+.evento .dia b{font-family:var(--f-display);font-size:22px;line-height:1}.evento .dia small{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.evento small{display:block;color:var(--fg-3);font-size:12.5px;margin-top:2px}.evento p{font-size:14px;color:var(--fg-2);margin-top:6px}
+.ficha-cta{margin:12px 0 0;display:grid}
+.ficha-cta>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.ficha-cta dt{color:var(--fg-3);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.ficha-cta dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.lee-lista{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.lee-lista li{position:relative;padding-left:20px;color:var(--fg-2);font-size:14.5px}
+.lee-lista li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;background:var(--oro);transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){dialog.dlg[open],.dlg-cuerpo>*,.vista.activa,.cta-vista>*,.ranking li,.ahora .vf i{animation:none!important}}
+
+.ahora{font-size:inherit;letter-spacing:0;font-weight:inherit}.ahora::before{content:none}
+.dlg-cuerpo>*{flex:none}
+
 </style>
 </head>
 <body>
@@ -2056,7 +2151,7 @@ button.persona:hover{border-color:rgba(var(--oro-rgb),.6);transform:translateY(-
       <div class="bento">
         <a class="b-t b-rutinas rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp)"><span class="b-n">I</span><div><span class="b-ante">Rutinas</span><h3>Crea tu rutina<br>en cinco preguntas</h3><p>Reparto semanal, cada ejercicio editable y el volumen por músculo a la vista. Después la pasas a la app con un código.</p><span class="b-ir">Empezar</span></div></a>
         <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Biblioteca</span><h3>Cada ejercicio, con su ficha</h3><p>Ejecución, errores típicos y niveles de fuerza.</p><span class="b-ir">Explorar</span></div></a>
-        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/olimpia.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, músculos, amigos y entrenador.</p><span class="b-ir">Entrar</span></div></a>
+        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/olimpia.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
         <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado, calorías y descansos.</p><span class="b-ir">Abrir</span></div></a>
         <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
         <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
@@ -4483,6 +4578,13 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'5.2',f:'14 de diciembre de 2026',t:'Tu vida social de Nefralis, en la web',p:[
+  'N:Amigos en directo: al entrar ves quién está entrenando ahora mismo y con qué rutina, tu gymbro destacado y las solicitudes de amistad pendientes.',
+  'N:Muro: tus publicaciones y las últimas de tus amigos (sesiones, series, resúmenes del mes, encuestas y fotos), en orden.',
+  'N:Ranking entre amigos por ejercicio, rutinas que te han enviado (con «Copiar como rutina») y próximos eventos.',
+  'N:Pestaña Perfil: datos de tu cuenta, código de amigo, cambio de contraseña por correo y descarga de todo en JSON.',
+  'M:Diálogos nuevos: entran con suavidad, fondo desenfocado, filo dorado y, en el móvil, suben como una hoja desde abajo.',
+  'M:Más pulido: brillo al pasar por los botones principales, pulsación con respuesta, entrada de cada sección y de cada pestaña, y foco de teclado dorado.']},
  {v:'5.1',f:'14 de diciembre de 2026',t:'Estatuas de mármol, entrenadores y una cuenta con pestañas',p:[
   'N:Entrenadores: sección nueva para entrenadores personales, con lo que permite el Modo Entrenador de la app y, con tu cuenta, tus alumnos y sus sesiones en pantalla grande.',
   'N:Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador). Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.',
@@ -5971,7 +6073,7 @@ function cargarFirebase(){
 
 async function alCambiarUsuario(u){
   if(!u){const estaba=CUENTA.estado==='dentro'||CUENTA.estado==='cargando';
-    if(CUENTA.estado!=='demo'){CUENTA.estado='fuera';CUENTA.usuario=null;CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,{amigos:null,alumnos:null,mentores:null,planes:null})}
+    if(CUENTA.estado!=='demo'){CUENTA.estado='fuera';CUENTA.usuario=null;CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO())}
     guardarLS('sesionApp',false);pintarBotonCuenta();if(estaba||vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();return}
   CUENTA.usuario=u;CUENTA.estado='cargando';CUENTA.error='';guardarLS('sesionApp',true);
   pintarBotonCuenta();if(vistaActual==='cuenta')pintarCuenta();
@@ -6108,9 +6210,10 @@ const fechaLarga=ms=>new Date(ms).toLocaleDateString('es-ES',{weekday:'long',day
 function chispa(hist,w=92,h=30){if(hist.length<2)return '';const xs=hist.map(p=>p[0]),ys=hist.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const pts=hist.map(([x,y])=>`${((x-x0)/((x1-x0)||1)*w).toFixed(1)},${(h-3-(y-y0)/((y1-y0)||1)*(h-6)).toFixed(1)}`);const u=pts[pts.length-1].split(',');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${u[0]}" cy="${u[1]}" r="3" fill="var(--oro)"/></svg>`}
-const PEST=[['resumen','Resumen'],['sesiones','Sesiones'],['marcas','Marcas'],['musculos','Músculos'],['amigos','Amigos'],['entrenador','Entrenador']];
-let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30;
-const SOCIAL={amigos:null,alumnos:null,mentores:null,planes:null,error:''};
+const PEST=[['resumen','Resumen'],['sesiones','Sesiones'],['marcas','Marcas'],['musculos','Músculos'],['amigos','Amigos'],['muro','Muro'],['entrenador','Entrenador'],['perfil','Perfil']];
+let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30,ctaRank='';
+const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,solicitudes:null,recibidas:null,eventos:null,muro:null,ranking:null});
+const SOCIAL=SOCIAL_VACIO();
 
 function sesionHTML(s,abierta){const f=new Date(s.fecha);return `<details class="ses"${abierta?' open':''}><summary><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span>
     <span><h4>${esc(s.rutinaNombre)}</h4><small>${f.toLocaleDateString('es-ES',{weekday:'long'})} · ${s.ejercicios.length} ejercicios · ${s.series} series${s.duracion?` · ${Math.round(s.duracion/60)} min`:''}${s.conGymbro?' · con gymbro':''}</small></span><span class="ton">${fmt(s.volumen/1000)} t</span></summary>
@@ -6129,7 +6232,7 @@ function musculosDe(d,dias){const hoy=Date.now(),musc={};d.sesiones.filter(s=>s.
 function podio(marcas){const o=[marcas[1],marcas[0],marcas[2]],cl=['plata','oro','bronce'],n=['II','I','III'];
   return `<div class="podio">${o.map((m,i)=>m?`<button type="button" class="podio-p ${cl[i]}" data-m="${marcas.indexOf(m)}"><span class="pm-rm">${fmt(m.rm)}<i>kg</i></span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps}</small><span class="peana-p">${n[i]}</span></button>`:'<span></span>').join('')}</div>`}
 const persona=(p,extra='')=>{const f=/^https:\/\//.test(p.fotoPerfilUrl||'')?`<img src="${esc(p.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(p.nombre||'?').trim()[0]||'?').toUpperCase());
-  return `<button type="button" class="persona" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?' · ejemplo':''}</small></span><span class="ir">Ver ›</span></button>`};
+  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?' · ejemplo':''}</small></span><span class="ir">Ver ›</span></button>`};
 
 function vistaPest(d,r,demo){
   const p=CUENTA.perfil||{};
@@ -6143,10 +6246,9 @@ function vistaPest(d,r,demo){
   if(pestCta==='musculos'){const ms=musculosDe(d,ctaDias),mmax=Math.max(...ms.map(x=>x[1]),1),vals={};ms.forEach(([m,n])=>vals[m]=n/mmax);
     return `<div class="cta-rejilla mus"><div class="cta-caja"><div class="cta-periodo" role="group" aria-label="Periodo">${[7,30,90].map(n=>`<button type="button" data-dias="${n}" aria-pressed="${ctaDias===n}">${n} días</button>`).join('')}</div>${mapaSVG({valores:vals,titulo:'Tus músculos trabajados'})}</div>
       <div class="cta-caja"><span class="sub">Series por músculo</span><div class="musc-barras">${ms.map(([m,n])=>`<div class="musc-b"><img src="${icono(m)}" alt=""><span>${esc(m)}</span><span class="pista"><i style="width:${n/mmax*100}%"></i></span><span>${n} series</span></div>`).join('')||'<p class="tenue">Sin series en este periodo.</p>'}</div><p class="nota" style="margin-top:12px">Series de trabajo de los ejercicios que están en el catálogo, por su músculo principal.</p></div></div>`}
-  if(pestCta==='amigos'){
-    if(SOCIAL.amigos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
-    return `<div class="cta-caja"><span class="sub">Tus amigos · ${SOCIAL.amigos.length}</span>${SOCIAL.amigos.length?`<div class="personas">${SOCIAL.amigos.map(a=>persona(a,'amigo')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que él comparte contigo en la app.</p>`
-      :`<div class="cta-vacio"><img src="assets/ilustraciones/escudo.webp" alt=""><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`}
+  if(pestCta==='amigos')return vistaSocial(p);
+  if(pestCta==='muro')return vistaMuro();
+  if(pestCta==='perfil')return vistaPerfil(p,demo);
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
@@ -6189,22 +6291,108 @@ function pintarPanel(raiz){
     raiz.innerHTML=h;enlazarPanel(raiz);return}
   const sinSes=!r.sesiones;
   h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista" id="ctaVista">`;
-  if(sinSes&&!['amigos','entrenador'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/calendario.webp" alt=""><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns" style="justify-content:center;margin-top:16px"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
+  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/calendario.webp" alt=""><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns" style="justify-content:center;margin-top:16px"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
   else h+=vistaPest(d,r,demo);
   h+='</div>';
   raiz.innerHTML=h;enlazarPanel(raiz);
-  if((pestCta==='amigos'||pestCta==='entrenador')&&SOCIAL.amigos===null)cargarSocial();
+  if(['amigos','entrenador','muro'].includes(pestCta)&&SOCIAL.amigos===null)cargarSocial();
   if(!sinMovimiento()&&!pintarPanel.contado){pintarPanel.contado=true;$$('.cuenta-n',raiz).forEach(el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 }
+/* ───── v5.2 · lo social de la cuenta: amigos en directo, muro, ranking, rutinas recibidas, eventos y perfil ───── */
+const hace=ms=>{const d=(Date.now()-ms)/1000;if(d<90)return 'ahora';if(d<3600)return 'hace '+Math.round(d/60)+' min';if(d<86400)return 'hace '+Math.round(d/3600)+' h';if(d<86400*7)return 'hace '+Math.round(d/86400)+' d';return fechaCorta(ms)};
+const inicial=n=>esc((String(n||'?').trim()[0]||'?').toUpperCase());
+const fotoDe=(url,n)=>/^https:\/\//.test(url||'')?`<img src="${esc(url)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:inicial(n);
+const fotoB64=b=>{b=String(b||'');if(!b||b.length>900000||!/^[A-Za-z0-9+/=\s]+$/.test(b))return '';return `<img class="post-foto" src="data:image/jpeg;base64,${b.replace(/\s+/g,'')}" alt="Foto de la publicación" loading="lazy">`};
+function postHTML(p){
+  let extra='';
+  const ss=p.serieSuelta,se=p.sesion,rm_=p.resumenMensual,en=p.encuesta;
+  if(ss&&ss.ejercicioNombre)extra+=`<div class="post-serie"><span>${esc(ss.ejercicioNombre)}</span><b>${ss.peso?fmtKg(ss.peso)+' kg × ':''}${ss.repeticiones||0}</b>${ss.rutinaNombre?`<small>${esc(ss.rutinaNombre)}</small>`:''}</div>`;
+  if(se&&Array.isArray(se.ejercicios)&&se.ejercicios.length)extra+=`<details class="post-ses"><summary><b>${esc(se.rutinaNombre||'Sesión')}</b><small>${se.ejercicios.length} ejercicios · ${se.ejercicios.reduce((a,e)=>a+((e.series||[]).length),0)} series</small></summary><div class="ses-cuerpo">${se.ejercicios.map(e=>`<div class="ses-ej"><b>${esc(e.nombre||'')}</b><div>${(e.series||[]).map(x=>`<span>${x.peso?fmtKg(x.peso)+' kg × ':''}${x.repeticiones||0}</span>`).join('')}</div></div>`).join('')}</div></details>`;
+  if(rm_&&rm_.nombreMes)extra+=`<div class="post-mes"><span class="etq">Resumen de ${esc(rm_.nombreMes)} ${rm_.anio||''}</span><div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${rm_.sesiones||0}</b></div><div class="cifra"><small>Días</small><b>${rm_.diasEntrenados||0}</b></div><div class="cifra"><small>Racha</small><b>${rm_.rachaMaxima||0}</b></div><div class="cifra oro"><small>Volumen</small><b>${fmt((rm_.volumenKg||0)/1000)}<i>t</i></b></div></div>${rm_.mejorEjercicio?`<p class="nota">Mejor marca: ${esc(rm_.mejorEjercicio)} · ${fmtKg(rm_.mejorPeso||0)} kg × ${rm_.mejorReps||0}</p>`:''}</div>`;
+  if(typeof p.pesoKg==='number'&&p.pesoKg>0)extra+=`<div class="post-serie"><span>Peso corporal</span><b>${fmtKg(p.pesoKg)} kg</b></div>`;
+  if(en&&en.pregunta){const vot=(en.opciones||[]).map((_,i)=>Object.values(en.votos||{}).filter(v=>Array.isArray(v)&&v.includes(i)).length),tot=Math.max(1,vot.reduce((a,b)=>a+b,0));
+    extra+=`<div class="post-enc"><b>${esc(en.pregunta)}</b>${(en.opciones||[]).map((o,i)=>`<div class="enc-o"><i style="width:${vot[i]/tot*100}%"></i><span>${esc(o)}</span><em>${vot[i]}</em></div>`).join('')}</div>`}
+  return `<article class="post${p.mio?' mio':''}"><header><span class="pf">${fotoDe(p.autorFotoUrl,p.autorNombre)}</span><div><b>${esc(p.autorNombre||'Sin nombre')}${p.mio?' <i>tú</i>':''}</b><small>${hace(Number(p.timestamp)||0)}</small></div></header>${p.texto?`<p>${esc(p.texto).replace(/\n/g,'<br>')}</p>`:''}${fotoB64(p.fotoBase64)}${extra}</article>`;
+}
+function vistaSocial(p){
+  if(SOCIAL.amigos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:180px"></div></div>`;
+  const am=SOCIAL.amigos,vivos=am.filter(a=>a.vivo),sol=SOCIAL.solicitudes||[],rec=SOCIAL.recibidas||[],ev=(SOCIAL.eventos||[]).filter(e=>Number(e.fechaInicio)>Date.now()-864e5).sort((a,b)=>a.fechaInicio-b.fechaInicio);
+  let h='';
+  if(sol.length)h+=`<div class="cta-aviso"><b>${sol.length} ${sol.length===1?'solicitud de amistad pendiente':'solicitudes de amistad pendientes'}</b><span>${sol.map(s=>esc(s.nombre||'Alguien')).join(', ')}. Acéptalas o recházalas en la app, en Social.</span></div>`;
+  if(vivos.length)h+=`<div class="cta-caja vivo-caja"><span class="sub">Entrenando ahora</span><div class="vivos">${vivos.map(a=>`<button type="button" class="ahora" data-persona="${esc(a.uid)}" data-rol="amigo"><span class="vf">${fotoDe(a.fotoPerfilUrl,a.nombre)}<i></i></span><span><b>${esc(a.nombre)}</b><small>${esc(a.vivo.rutinaNombre||'Sesión')} · ${hace(Number(a.vivo.iniciadaEn)||Date.now()).replace('hace ','desde hace ')}</small></span></button>`).join('')}</div></div>`;
+  h+=`<div class="cta-caja"><span class="sub">Tus amigos · ${am.length}</span>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
+    :`<div class="cta-vacio"><img src="assets/ilustraciones/escudo.webp" alt=""><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
+  /* ranking */
+  const tabla=SOCIAL.ranking;
+  if(am.length){
+    if(!tabla)h+=`<div class="cta-caja"><span class="sub">Ranking entre amigos</span><div class="esqueleto" style="height:120px;margin-top:12px"></div></div>`;
+    else{const ejs=Object.keys(tabla).filter(k=>tabla[k].length>1).sort((a,b)=>tabla[b].length-tabla[a].length||a.localeCompare(b,'es'));
+      if(!ejs.includes(ctaRank))ctaRank=ejs[0]||'';
+      const fila=(tabla[ctaRank]||[]).slice().sort((a,b)=>b.pesoKg-a.pesoKg||b.reps-a.reps);
+      h+=`<div class="cta-caja"><div class="cta-barra"><span class="sub">Ranking entre amigos</span>${ejs.length?`<div class="campo" style="max-width:320px"><label for="ctaRank" class="sr">Ejercicio</label><select id="ctaRank">${ejs.map(e=>`<option${e===ctaRank?' selected':''}>${esc(e)}</option>`).join('')}</select></div>`:''}</div>
+        ${fila.length?`<ol class="ranking">${fila.map((r,i)=>`<li class="${r.yo?'yo':''}"><span class="pos p${i+1}">${ROM[i]||i+1}</span><span class="pf">${fotoDe(r.foto,r.nombre)}</span><b>${esc(r.nombre)}${r.yo?' <i>tú</i>':''}</b><span class="marca">${fmtKg(r.pesoKg)} kg${r.reps?' × '+r.reps:''}</span></li>`).join('')}</ol><p class="nota" style="margin-top:10px">Mejor serie de cada uno en este ejercicio, según los récords que cada cuenta comparte.</p>`
+        :'<p class="tenue" style="margin-top:12px">Todavía no hay un ejercicio con récord tuyo y de algún amigo a la vez.</p>'}</div>`}
+  }
+  if(rec.length)h+=`<div class="cta-caja"><span class="sub">Rutinas que te han enviado · ${rec.length}</span><div class="recibidas">${rec.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).map((r,i)=>`<article class="recibida"><header><b>${esc(r.rutinaNombre||'Rutina')}</b><small>de ${esc(r.emisorNombre||'un amigo')} · ${hace(Number(r.timestamp)||0)}${r.estado?' · '+esc(r.estado):''}</small></header><ul>${(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`<li>${esc(e.nombre||'')}<span>${e.numSeries||3} series</span></li>`).join('')}</ul><button class="link-btn" type="button" data-copiar-rec="${i}">Copiar como rutina</button></article>`).join('')}</div></div>`;
+  if(ev.length)h+=`<div class="cta-caja"><span class="sub">Próximos eventos</span><div class="eventos">${ev.map(e=>{const f=new Date(Number(e.fechaInicio));return `<article class="evento"><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span><div><b>${esc(e.titulo||'Evento')}</b><small>${f.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}${e.gimnasio?' · '+esc(e.gimnasio):''} · ${esc(e.autorNombre||'')} · ${(e.asistentes||[]).length} van</small>${e.descripcion?`<p>${esc(e.descripcion)}</p>`:''}</div></article>`}).join('')}</div></div>`;
+  return h;
+}
+function vistaMuro(){
+  if(SOCIAL.muro===null)return `<div class="muro"><div class="esqueleto" style="height:150px"></div><div class="esqueleto" style="height:150px"></div></div>`;
+  return SOCIAL.muro.length?`<div class="muro">${SOCIAL.muro.map(postHTML).join('')}</div><p class="nota" style="margin-top:14px;text-align:center">Tus publicaciones y las últimas de tus amigos. Para publicar, comentar o reaccionar, usa la app.</p>`
+    :`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/racha.webp" alt=""><h3>El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
+}
+function vistaPerfil(p,demo){
+  const u=CUENTA.usuario||{},prov=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'Correo y contraseña':x.providerId).join(' y ')||'—';
+  const f=ms=>ms?new Date(ms).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'—';
+  const fila=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<div class="cta-rejilla"><div class="cta-col"><div class="cta-caja"><span class="sub">Tu cuenta</span><dl class="ficha-cta">
+      ${fila('Nombre',esc(nombreCuenta()))}${demo?'':fila('Correo',esc(u.email||'—'))}${demo?'':fila('Acceso con',esc(prov))}
+      ${fila('Gimnasio',esc(p.gimnasio||'Sin indicar'))}${p.friendCode?fila('Código de amigo',`<button class="link-btn" type="button" id="ctaCodigo2">${esc(p.friendCode)} · copiar</button>`):''}
+      ${fila('Cuenta',p.cuentaPrivada?'Privada':'Visible para tus amigos')}${fila('Modo entrenador',p.modoEntrenador?'Activado':'Desactivado')}
+      ${typeof p.xp==='number'?fila('Experiencia',Math.round(p.xp).toLocaleString('es-ES')+' XP'):''}${(p.createdAt||u.metadata)?fila('En Nefralis desde',f(p.createdAt||(u.metadata&&Date.parse(u.metadata.creationTime)))):''}${demo?'':fila('Último acceso',f(u.metadata&&Date.parse(u.metadata.lastSignInTime)))}</dl>
+      <p class="nota" style="margin-top:12px">El nombre, la foto, el gimnasio y la privacidad se cambian en la app, en tu perfil.</p></div></div>
+    <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue" style="margin:10px 0 14px">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
+      <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" id="ctaJSON">Descargar todo (JSON)</button><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Sesiones en CSV</button></div></div>
+      ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue" style="margin:10px 0 14px">La contraseña la gestiona Firebase: esta web no la ve ni la guarda.</p><div class="fila-btns">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'<button class="btn btn-sec btn-peq" type="button" id="ctaClave">Cambiar mi contraseña</button>':''}<button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
+      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">Solo lectura: no publica, no comenta y no cambia nada. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
+}
 async function cargarSocial(){
-  if(CUENTA.estado==='demo'){const ej=n=>({uid:'demo-'+n,nombre:n,friendCode:'',demo:true});SOCIAL.amigos=[ej('Lucía'),ej('Mateo')];SOCIAL.alumnos=[];SOCIAL.mentores=[];SOCIAL.planes=[];pintarCuenta();return}
+  if(CUENTA.estado==='demo'){
+    const ej=(n,x)=>Object.assign({uid:'demo-'+n,nombre:n,friendCode:'',demo:true},x||{}),h=Date.now();
+    SOCIAL.amigos=[ej('Lucía',{vivo:{rutinaNombre:'Pierna · Fuerza',iniciadaEn:h-25*6e4}}),ej('Mateo'),ej('Sara')];SOCIAL.alumnos=[];SOCIAL.mentores=[];SOCIAL.planes=[];SOCIAL.solicitudes=[{nombre:'Diego'}];
+    SOCIAL.recibidas=[{rutinaNombre:'Torso express',emisorNombre:'Mateo',timestamp:h-3*864e5,estado:'pendiente',ejercicios:[{nombre:'Press banca con barra',numSeries:4,orden:0},{nombre:'Remo con barra',numSeries:4,orden:1},{nombre:'Press militar con barra',numSeries:3,orden:2}]}];
+    SOCIAL.eventos=[{titulo:'Sábado de pierna',fechaInicio:h+3*864e5,gimnasio:'Gimnasio de ejemplo',autorNombre:'Lucía',asistentes:['a','b','c'],descripcion:'Sentadilla pesada y después café.'}];
+    SOCIAL.ranking={'Press banca con barra':[{nombre:'Ejemplo',yo:true,pesoKg:75,reps:6},{nombre:'Mateo',pesoKg:85,reps:5},{nombre:'Lucía',pesoKg:50,reps:8},{nombre:'Sara',pesoKg:57.5,reps:6}],'Sentadilla con barra':[{nombre:'Ejemplo',yo:true,pesoKg:100,reps:7},{nombre:'Mateo',pesoKg:120,reps:5},{nombre:'Lucía',pesoKg:80,reps:6}]};
+    SOCIAL.muro=[{autorNombre:'Lucía',timestamp:h-2*36e5,texto:'Hoy tocaba pesado y salió.',serieSuelta:{ejercicioNombre:'Sentadilla con barra',peso:80,repeticiones:6,rutinaNombre:'Pierna · Fuerza'}},
+      {autorNombre:'Ejemplo',mio:true,timestamp:h-26*36e5,texto:'Semana completa. A por la siguiente.',sesion:{rutinaNombre:'Torso · Fuerza',ejercicios:[{nombre:'Press banca con barra',series:[{peso:75,repeticiones:6},{peso:75,repeticiones:5},{peso:72.5,repeticiones:6}]},{nombre:'Remo con barra',series:[{peso:67.5,repeticiones:8},{peso:67.5,repeticiones:7}]}]}},
+      {autorNombre:'Mateo',timestamp:h-4*864e5,texto:'',resumenMensual:{nombreMes:'noviembre',anio:2026,sesiones:17,diasEntrenados:17,rachaMaxima:5,volumenKg:84200,mejorEjercicio:'Peso muerto',mejorPeso:150,mejorReps:3}},
+      {autorNombre:'Sara',timestamp:h-6*864e5,texto:'',encuesta:{pregunta:'¿Sábado por la mañana o por la tarde?',opciones:['Mañana','Tarde'],votos:{a:[0],b:[0],c:[1]}}}];
+    pintarCuenta();return}
   if(!fb||!CUENTA.usuario)return;
-  const {fs,db}=fb,uid=CUENTA.usuario.uid,lee=async sub=>{try{return (await fs.getDocs(fs.collection(db,'users',uid,sub))).docs.map(x=>Object.assign({uid:x.id},x.data()))}catch(e){return []}};
-  const [am,al,me,pl]=await Promise.all([lee('friends'),lee('alumnos'),lee('mentores'),lee('planNutricionAsignado')]);
-  const orden=(a,b)=>String(a.nombre||'').localeCompare(String(b.nombre||''),'es');
-  SOCIAL.amigos=am.sort(orden);SOCIAL.alumnos=al.sort(orden);SOCIAL.mentores=me;SOCIAL.planes=pl;
-  if(vistaActual==='cuenta'||vistaActual==='entrenadores')pintarCuenta();
-  if(typeof pintarEntrenadores==='function')pintarEntrenadores();
+  const {fs,db}=fb,uid=CUENTA.usuario.uid,col=(u,sub)=>fs.collection(db,'users',u,sub);
+  const lee=async(u,sub,q)=>{try{return (await fs.getDocs(q?fs.query(col(u,sub),...q):col(u,sub))).docs.map(x=>Object.assign({uid:x.id},x.data()))}catch(e){return []}};
+  const [am,al,me,pl,sol,gy,rec,ev,posts,prs]=await Promise.all([lee(uid,'friends'),lee(uid,'alumnos'),lee(uid,'mentores'),lee(uid,'planNutricionAsignado'),lee(uid,'friendRequests'),lee(uid,'gymbros'),lee(uid,'rutinasCompartidas'),lee(uid,'eventos'),
+    lee(uid,'publicaciones',[fs.orderBy('timestamp','desc'),fs.limit(12)]),lee(uid,'prsPublicos')]);
+  const orden=(a,b)=>String(a.nombre||'').localeCompare(String(b.nombre||''),'es'),gyb=new Set(gy.map(g=>g.uid));
+  am.forEach(a=>{a.gymbro=gyb.has(a.uid)});
+  SOCIAL.amigos=am.sort((a,b)=>(b.gymbro-a.gymbro)||orden(a,b));SOCIAL.alumnos=al.sort(orden);SOCIAL.mentores=me;SOCIAL.planes=pl;SOCIAL.solicitudes=sol;SOCIAL.recibidas=rec;SOCIAL.eventos=ev;
+  SOCIAL.muro=null;SOCIAL.ranking=null;
+  const repinta=()=>{if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores()};
+  repinta();
+  /* segunda tanda: lo que cada amigo comparte (hasta 25 amigos) */
+  const lista=am.slice(0,25),yo=nombreCuenta(),miFoto=fotoCuenta();
+  const partes=await Promise.all(lista.map(async a=>{
+    const [viva,pp,rr,ee]=await Promise.all([fs.getDoc(fs.doc(db,'users',a.uid,'estado','sesionViva')).then(d=>d.exists()?d.data():null).catch(()=>null),
+      lee(a.uid,'publicaciones',[fs.orderBy('timestamp','desc'),fs.limit(4)]),lee(a.uid,'prsPublicos'),lee(a.uid,'eventos')]);
+    a.vivo=viva&&viva.entrenando?viva:null;return {a,pp,rr,ee}}));
+  const muro=posts.map(p=>Object.assign(p,{mio:true,autorNombre:p.autorNombre||yo,autorFotoUrl:p.autorFotoUrl||miFoto}));
+  const rank={},mete=(n,r)=>{const k=String(r.nombre||'').trim();if(!k||!(Number(r.pesoKg)>0))return;(rank[k]=rank[k]||[]).push(Object.assign({pesoKg:Number(r.pesoKg),reps:Number(r.reps)||0},n))};
+  prs.forEach(r=>mete({nombre:yo,yo:true,foto:miFoto},r));
+  partes.forEach(({a,pp,rr,ee})=>{pp.forEach(p=>muro.push(Object.assign(p,{autorNombre:p.autorNombre||a.nombre,autorFotoUrl:p.autorFotoUrl||a.fotoPerfilUrl})));rr.forEach(r=>mete({nombre:a.nombre,foto:a.fotoPerfilUrl},r));ee.forEach(e=>SOCIAL.eventos.push(e))});
+  const vistos=new Set();SOCIAL.eventos=SOCIAL.eventos.filter(e=>{const k=(e.titulo||'')+'|'+e.fechaInicio;if(vistos.has(k))return false;vistos.add(k);return true});
+  SOCIAL.muro=muro.filter(p=>Number(p.timestamp)>0).sort((a,b)=>b.timestamp-a.timestamp).slice(0,40);SOCIAL.ranking=rank;
+  repinta();
 }
 /* ficha de otra persona (amigo o alumno): solo lo que las reglas de la app dejan leer */
 async function verPersona(uid,rol){
@@ -6227,12 +6415,18 @@ async function verPersona(uid,rol){
 function enlazarPanel(raiz){
   const on=(id,f)=>{const b=$('#'+id,raiz);if(b)b.onclick=f};
   on('ctaSalir',async()=>{try{const f=await cargarFirebase();await f.au.signOut(f.auth);toast('Sesión cerrada')}catch(e){toast('No se ha podido cerrar la sesión')}});
-  on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,{amigos:null,alumnos:null,mentores:null,planes:null});if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});
+  on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO());if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});
   on('ctaRecargar',async e=>{const b=e.currentTarget;b.disabled=true;try{await cargarDatosCuenta(CUENTA.usuario);SOCIAL.amigos=null;toast('Datos actualizados')}catch(err){toast('No se han podido actualizar')}pintarCuenta()});
   on('ctaCodigo',()=>copiarTexto(CUENTA.perfil.friendCode,'Código de amigo copiado'));
   on('ctaPreguntar',()=>ASIS.pregunta('¿Cuántas sesiones llevo?'));
   on('ctaCSV',()=>ofrecerArchivo('nefralis_sesiones.csv',sesionesCSV(CUENTA.datos.sesiones),'text/csv'));
   on('ctaMas',()=>{ctaVer+=20;pintarCuenta()});
+  on('ctaCodigo2',()=>copiarTexto(CUENTA.perfil.friendCode,'Código de amigo copiado'));
+  on('ctaSalir2',()=>$('#ctaSalir',raiz)&&$('#ctaSalir',raiz).click());
+  on('ctaJSON',()=>{const d=CUENTA.datos,limpia=p=>{const o=Object.assign({},p);delete o.fotoBase64;return o};ofrecerArchivo('nefralis_mi_cuenta.json',JSON.stringify({exportado:new Date().toISOString(),perfil:CUENTA.perfil,sesiones:d?d.sesiones:[],marcas:d?d.resumen.marcas.map(m=>({ejercicio:m.nombre,pesoKg:m.peso,reps:m.reps,rmEstimado:Math.round(m.rm*10)/10,fecha:new Date(m.fecha).toISOString().slice(0,10)})):[],amigos:(SOCIAL.amigos||[]).map(a=>({nombre:a.nombre,codigo:a.friendCode||''})),publicaciones:(SOCIAL.muro||[]).filter(p=>p.mio).map(limpia)},null,1),'application/json')});
+  on('ctaClave',async()=>{try{const f=await cargarFirebase();await f.au.sendPasswordResetEmail(f.auth,CUENTA.usuario.email);toast('Te hemos enviado un correo para cambiarla')}catch(e){toast('No se ha podido enviar el correo')}});
+  const sr=$('#ctaRank',raiz);if(sr)sr.onchange=()=>{ctaRank=sr.value;pintarCuenta()};
+  $$('[data-copiar-rec]',raiz).forEach(b=>b.onclick=()=>{const r=(SOCIAL.recibidas||[]).slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0))[+b.dataset.copiarRec];if(r)copiarTexto((r.rutinaNombre||'Rutina')+'\n'+(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`${e.nombre} ${e.numSeries||3}x10`).join('\n'),'Copiada: pégala en Rutinas → Pegar')});
   const q=$('#ctaQ',raiz);if(q){let t;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{ctaBusca=q.value;ctaVer=12;const pos=q.selectionStart;pintarCuenta();const n=$('#ctaQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},180)}}
   $$('[data-pest]',raiz).forEach(b=>b.onclick=()=>{pestCta=b.dataset.pest;guardarLS('pestCta',pestCta);ctaBusca='';ctaVer=12;pintarCuenta();const v=$('.cta-pest');if(v&&v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start',behavior:'auto'})});
   $$('[data-dias]',raiz).forEach(b=>b.onclick=()=>{ctaDias=+b.dataset.dias;pintarCuenta()});

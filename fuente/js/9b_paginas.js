@@ -2,6 +2,13 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'5.2',f:'14 de diciembre de 2026',t:'Tu vida social de Nefralis, en la web',p:[
+  'N:Amigos en directo: al entrar ves quién está entrenando ahora mismo y con qué rutina, tu gymbro destacado y las solicitudes de amistad pendientes.',
+  'N:Muro: tus publicaciones y las últimas de tus amigos (sesiones, series, resúmenes del mes, encuestas y fotos), en orden.',
+  'N:Ranking entre amigos por ejercicio, rutinas que te han enviado (con «Copiar como rutina») y próximos eventos.',
+  'N:Pestaña Perfil: datos de tu cuenta, código de amigo, cambio de contraseña por correo y descarga de todo en JSON.',
+  'M:Diálogos nuevos: entran con suavidad, fondo desenfocado, filo dorado y, en el móvil, suben como una hoja desde abajo.',
+  'M:Más pulido: brillo al pasar por los botones principales, pulsación con respuesta, entrada de cada sección y de cada pestaña, y foco de teclado dorado.']},
  {v:'5.1',f:'14 de diciembre de 2026',t:'Estatuas de mármol, entrenadores y una cuenta con pestañas',p:[
   'N:Entrenadores: sección nueva para entrenadores personales, con lo que permite el Modo Entrenador de la app y, con tu cuenta, tus alumnos y sus sesiones en pantalla grande.',
   'N:Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador). Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.',

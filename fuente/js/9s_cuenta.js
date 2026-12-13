@@ -20,7 +20,7 @@ function cargarFirebase(){
 
 async function alCambiarUsuario(u){
   if(!u){const estaba=CUENTA.estado==='dentro'||CUENTA.estado==='cargando';
-    if(CUENTA.estado!=='demo'){CUENTA.estado='fuera';CUENTA.usuario=null;CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,{amigos:null,alumnos:null,mentores:null,planes:null})}
+    if(CUENTA.estado!=='demo'){CUENTA.estado='fuera';CUENTA.usuario=null;CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO())}
     guardarLS('sesionApp',false);pintarBotonCuenta();if(estaba||vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();return}
   CUENTA.usuario=u;CUENTA.estado='cargando';CUENTA.error='';guardarLS('sesionApp',true);
   pintarBotonCuenta();if(vistaActual==='cuenta')pintarCuenta();
@@ -157,9 +157,10 @@ const fechaLarga=ms=>new Date(ms).toLocaleDateString('es-ES',{weekday:'long',day
 function chispa(hist,w=92,h=30){if(hist.length<2)return '';const xs=hist.map(p=>p[0]),ys=hist.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const pts=hist.map(([x,y])=>`${((x-x0)/((x1-x0)||1)*w).toFixed(1)},${(h-3-(y-y0)/((y1-y0)||1)*(h-6)).toFixed(1)}`);const u=pts[pts.length-1].split(',');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${u[0]}" cy="${u[1]}" r="3" fill="var(--oro)"/></svg>`}
-const PEST=[['resumen','Resumen'],['sesiones','Sesiones'],['marcas','Marcas'],['musculos','Músculos'],['amigos','Amigos'],['entrenador','Entrenador']];
-let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30;
-const SOCIAL={amigos:null,alumnos:null,mentores:null,planes:null,error:''};
+const PEST=[['resumen','Resumen'],['sesiones','Sesiones'],['marcas','Marcas'],['musculos','Músculos'],['amigos','Amigos'],['muro','Muro'],['entrenador','Entrenador'],['perfil','Perfil']];
+let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30,ctaRank='';
+const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,solicitudes:null,recibidas:null,eventos:null,muro:null,ranking:null});
+const SOCIAL=SOCIAL_VACIO();
 
 function sesionHTML(s,abierta){const f=new Date(s.fecha);return `<details class="ses"${abierta?' open':''}><summary><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span>
     <span><h4>${esc(s.rutinaNombre)}</h4><small>${f.toLocaleDateString('es-ES',{weekday:'long'})} · ${s.ejercicios.length} ejercicios · ${s.series} series${s.duracion?` · ${Math.round(s.duracion/60)} min`:''}${s.conGymbro?' · con gymbro':''}</small></span><span class="ton">${fmt(s.volumen/1000)} t</span></summary>
@@ -178,7 +179,7 @@ function musculosDe(d,dias){const hoy=Date.now(),musc={};d.sesiones.filter(s=>s.
 function podio(marcas){const o=[marcas[1],marcas[0],marcas[2]],cl=['plata','oro','bronce'],n=['II','I','III'];
   return `<div class="podio">${o.map((m,i)=>m?`<button type="button" class="podio-p ${cl[i]}" data-m="${marcas.indexOf(m)}"><span class="pm-rm">${fmt(m.rm)}<i>kg</i></span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps}</small><span class="peana-p">${n[i]}</span></button>`:'<span></span>').join('')}</div>`}
 const persona=(p,extra='')=>{const f=/^https:\/\//.test(p.fotoPerfilUrl||'')?`<img src="${esc(p.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(p.nombre||'?').trim()[0]||'?').toUpperCase());
-  return `<button type="button" class="persona" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?' · ejemplo':''}</small></span><span class="ir">Ver ›</span></button>`};
+  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?' · ejemplo':''}</small></span><span class="ir">Ver ›</span></button>`};
 
 function vistaPest(d,r,demo){
   const p=CUENTA.perfil||{};
@@ -192,10 +193,9 @@ function vistaPest(d,r,demo){
   if(pestCta==='musculos'){const ms=musculosDe(d,ctaDias),mmax=Math.max(...ms.map(x=>x[1]),1),vals={};ms.forEach(([m,n])=>vals[m]=n/mmax);
     return `<div class="cta-rejilla mus"><div class="cta-caja"><div class="cta-periodo" role="group" aria-label="Periodo">${[7,30,90].map(n=>`<button type="button" data-dias="${n}" aria-pressed="${ctaDias===n}">${n} días</button>`).join('')}</div>${mapaSVG({valores:vals,titulo:'Tus músculos trabajados'})}</div>
       <div class="cta-caja"><span class="sub">Series por músculo</span><div class="musc-barras">${ms.map(([m,n])=>`<div class="musc-b"><img src="${icono(m)}" alt=""><span>${esc(m)}</span><span class="pista"><i style="width:${n/mmax*100}%"></i></span><span>${n} series</span></div>`).join('')||'<p class="tenue">Sin series en este periodo.</p>'}</div><p class="nota" style="margin-top:12px">Series de trabajo de los ejercicios que están en el catálogo, por su músculo principal.</p></div></div>`}
-  if(pestCta==='amigos'){
-    if(SOCIAL.amigos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
-    return `<div class="cta-caja"><span class="sub">Tus amigos · ${SOCIAL.amigos.length}</span>${SOCIAL.amigos.length?`<div class="personas">${SOCIAL.amigos.map(a=>persona(a,'amigo')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que él comparte contigo en la app.</p>`
-      :`<div class="cta-vacio"><img src="assets/ilustraciones/escudo.webp" alt=""><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`}
+  if(pestCta==='amigos')return vistaSocial(p);
+  if(pestCta==='muro')return vistaMuro();
+  if(pestCta==='perfil')return vistaPerfil(p,demo);
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
@@ -238,22 +238,108 @@ function pintarPanel(raiz){
     raiz.innerHTML=h;enlazarPanel(raiz);return}
   const sinSes=!r.sesiones;
   h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista" id="ctaVista">`;
-  if(sinSes&&!['amigos','entrenador'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/calendario.webp" alt=""><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns" style="justify-content:center;margin-top:16px"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
+  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/calendario.webp" alt=""><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns" style="justify-content:center;margin-top:16px"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
   else h+=vistaPest(d,r,demo);
   h+='</div>';
   raiz.innerHTML=h;enlazarPanel(raiz);
-  if((pestCta==='amigos'||pestCta==='entrenador')&&SOCIAL.amigos===null)cargarSocial();
+  if(['amigos','entrenador','muro'].includes(pestCta)&&SOCIAL.amigos===null)cargarSocial();
   if(!sinMovimiento()&&!pintarPanel.contado){pintarPanel.contado=true;$$('.cuenta-n',raiz).forEach(el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 }
+/* ───── v5.2 · lo social de la cuenta: amigos en directo, muro, ranking, rutinas recibidas, eventos y perfil ───── */
+const hace=ms=>{const d=(Date.now()-ms)/1000;if(d<90)return 'ahora';if(d<3600)return 'hace '+Math.round(d/60)+' min';if(d<86400)return 'hace '+Math.round(d/3600)+' h';if(d<86400*7)return 'hace '+Math.round(d/86400)+' d';return fechaCorta(ms)};
+const inicial=n=>esc((String(n||'?').trim()[0]||'?').toUpperCase());
+const fotoDe=(url,n)=>/^https:\/\//.test(url||'')?`<img src="${esc(url)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:inicial(n);
+const fotoB64=b=>{b=String(b||'');if(!b||b.length>900000||!/^[A-Za-z0-9+/=\s]+$/.test(b))return '';return `<img class="post-foto" src="data:image/jpeg;base64,${b.replace(/\s+/g,'')}" alt="Foto de la publicación" loading="lazy">`};
+function postHTML(p){
+  let extra='';
+  const ss=p.serieSuelta,se=p.sesion,rm_=p.resumenMensual,en=p.encuesta;
+  if(ss&&ss.ejercicioNombre)extra+=`<div class="post-serie"><span>${esc(ss.ejercicioNombre)}</span><b>${ss.peso?fmtKg(ss.peso)+' kg × ':''}${ss.repeticiones||0}</b>${ss.rutinaNombre?`<small>${esc(ss.rutinaNombre)}</small>`:''}</div>`;
+  if(se&&Array.isArray(se.ejercicios)&&se.ejercicios.length)extra+=`<details class="post-ses"><summary><b>${esc(se.rutinaNombre||'Sesión')}</b><small>${se.ejercicios.length} ejercicios · ${se.ejercicios.reduce((a,e)=>a+((e.series||[]).length),0)} series</small></summary><div class="ses-cuerpo">${se.ejercicios.map(e=>`<div class="ses-ej"><b>${esc(e.nombre||'')}</b><div>${(e.series||[]).map(x=>`<span>${x.peso?fmtKg(x.peso)+' kg × ':''}${x.repeticiones||0}</span>`).join('')}</div></div>`).join('')}</div></details>`;
+  if(rm_&&rm_.nombreMes)extra+=`<div class="post-mes"><span class="etq">Resumen de ${esc(rm_.nombreMes)} ${rm_.anio||''}</span><div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${rm_.sesiones||0}</b></div><div class="cifra"><small>Días</small><b>${rm_.diasEntrenados||0}</b></div><div class="cifra"><small>Racha</small><b>${rm_.rachaMaxima||0}</b></div><div class="cifra oro"><small>Volumen</small><b>${fmt((rm_.volumenKg||0)/1000)}<i>t</i></b></div></div>${rm_.mejorEjercicio?`<p class="nota">Mejor marca: ${esc(rm_.mejorEjercicio)} · ${fmtKg(rm_.mejorPeso||0)} kg × ${rm_.mejorReps||0}</p>`:''}</div>`;
+  if(typeof p.pesoKg==='number'&&p.pesoKg>0)extra+=`<div class="post-serie"><span>Peso corporal</span><b>${fmtKg(p.pesoKg)} kg</b></div>`;
+  if(en&&en.pregunta){const vot=(en.opciones||[]).map((_,i)=>Object.values(en.votos||{}).filter(v=>Array.isArray(v)&&v.includes(i)).length),tot=Math.max(1,vot.reduce((a,b)=>a+b,0));
+    extra+=`<div class="post-enc"><b>${esc(en.pregunta)}</b>${(en.opciones||[]).map((o,i)=>`<div class="enc-o"><i style="width:${vot[i]/tot*100}%"></i><span>${esc(o)}</span><em>${vot[i]}</em></div>`).join('')}</div>`}
+  return `<article class="post${p.mio?' mio':''}"><header><span class="pf">${fotoDe(p.autorFotoUrl,p.autorNombre)}</span><div><b>${esc(p.autorNombre||'Sin nombre')}${p.mio?' <i>tú</i>':''}</b><small>${hace(Number(p.timestamp)||0)}</small></div></header>${p.texto?`<p>${esc(p.texto).replace(/\n/g,'<br>')}</p>`:''}${fotoB64(p.fotoBase64)}${extra}</article>`;
+}
+function vistaSocial(p){
+  if(SOCIAL.amigos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:180px"></div></div>`;
+  const am=SOCIAL.amigos,vivos=am.filter(a=>a.vivo),sol=SOCIAL.solicitudes||[],rec=SOCIAL.recibidas||[],ev=(SOCIAL.eventos||[]).filter(e=>Number(e.fechaInicio)>Date.now()-864e5).sort((a,b)=>a.fechaInicio-b.fechaInicio);
+  let h='';
+  if(sol.length)h+=`<div class="cta-aviso"><b>${sol.length} ${sol.length===1?'solicitud de amistad pendiente':'solicitudes de amistad pendientes'}</b><span>${sol.map(s=>esc(s.nombre||'Alguien')).join(', ')}. Acéptalas o recházalas en la app, en Social.</span></div>`;
+  if(vivos.length)h+=`<div class="cta-caja vivo-caja"><span class="sub">Entrenando ahora</span><div class="vivos">${vivos.map(a=>`<button type="button" class="ahora" data-persona="${esc(a.uid)}" data-rol="amigo"><span class="vf">${fotoDe(a.fotoPerfilUrl,a.nombre)}<i></i></span><span><b>${esc(a.nombre)}</b><small>${esc(a.vivo.rutinaNombre||'Sesión')} · ${hace(Number(a.vivo.iniciadaEn)||Date.now()).replace('hace ','desde hace ')}</small></span></button>`).join('')}</div></div>`;
+  h+=`<div class="cta-caja"><span class="sub">Tus amigos · ${am.length}</span>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
+    :`<div class="cta-vacio"><img src="assets/ilustraciones/escudo.webp" alt=""><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
+  /* ranking */
+  const tabla=SOCIAL.ranking;
+  if(am.length){
+    if(!tabla)h+=`<div class="cta-caja"><span class="sub">Ranking entre amigos</span><div class="esqueleto" style="height:120px;margin-top:12px"></div></div>`;
+    else{const ejs=Object.keys(tabla).filter(k=>tabla[k].length>1).sort((a,b)=>tabla[b].length-tabla[a].length||a.localeCompare(b,'es'));
+      if(!ejs.includes(ctaRank))ctaRank=ejs[0]||'';
+      const fila=(tabla[ctaRank]||[]).slice().sort((a,b)=>b.pesoKg-a.pesoKg||b.reps-a.reps);
+      h+=`<div class="cta-caja"><div class="cta-barra"><span class="sub">Ranking entre amigos</span>${ejs.length?`<div class="campo" style="max-width:320px"><label for="ctaRank" class="sr">Ejercicio</label><select id="ctaRank">${ejs.map(e=>`<option${e===ctaRank?' selected':''}>${esc(e)}</option>`).join('')}</select></div>`:''}</div>
+        ${fila.length?`<ol class="ranking">${fila.map((r,i)=>`<li class="${r.yo?'yo':''}"><span class="pos p${i+1}">${ROM[i]||i+1}</span><span class="pf">${fotoDe(r.foto,r.nombre)}</span><b>${esc(r.nombre)}${r.yo?' <i>tú</i>':''}</b><span class="marca">${fmtKg(r.pesoKg)} kg${r.reps?' × '+r.reps:''}</span></li>`).join('')}</ol><p class="nota" style="margin-top:10px">Mejor serie de cada uno en este ejercicio, según los récords que cada cuenta comparte.</p>`
+        :'<p class="tenue" style="margin-top:12px">Todavía no hay un ejercicio con récord tuyo y de algún amigo a la vez.</p>'}</div>`}
+  }
+  if(rec.length)h+=`<div class="cta-caja"><span class="sub">Rutinas que te han enviado · ${rec.length}</span><div class="recibidas">${rec.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).map((r,i)=>`<article class="recibida"><header><b>${esc(r.rutinaNombre||'Rutina')}</b><small>de ${esc(r.emisorNombre||'un amigo')} · ${hace(Number(r.timestamp)||0)}${r.estado?' · '+esc(r.estado):''}</small></header><ul>${(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`<li>${esc(e.nombre||'')}<span>${e.numSeries||3} series</span></li>`).join('')}</ul><button class="link-btn" type="button" data-copiar-rec="${i}">Copiar como rutina</button></article>`).join('')}</div></div>`;
+  if(ev.length)h+=`<div class="cta-caja"><span class="sub">Próximos eventos</span><div class="eventos">${ev.map(e=>{const f=new Date(Number(e.fechaInicio));return `<article class="evento"><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span><div><b>${esc(e.titulo||'Evento')}</b><small>${f.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}${e.gimnasio?' · '+esc(e.gimnasio):''} · ${esc(e.autorNombre||'')} · ${(e.asistentes||[]).length} van</small>${e.descripcion?`<p>${esc(e.descripcion)}</p>`:''}</div></article>`}).join('')}</div></div>`;
+  return h;
+}
+function vistaMuro(){
+  if(SOCIAL.muro===null)return `<div class="muro"><div class="esqueleto" style="height:150px"></div><div class="esqueleto" style="height:150px"></div></div>`;
+  return SOCIAL.muro.length?`<div class="muro">${SOCIAL.muro.map(postHTML).join('')}</div><p class="nota" style="margin-top:14px;text-align:center">Tus publicaciones y las últimas de tus amigos. Para publicar, comentar o reaccionar, usa la app.</p>`
+    :`<div class="cta-caja"><div class="cta-vacio"><img src="assets/ilustraciones/racha.webp" alt=""><h3>El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
+}
+function vistaPerfil(p,demo){
+  const u=CUENTA.usuario||{},prov=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'Correo y contraseña':x.providerId).join(' y ')||'—';
+  const f=ms=>ms?new Date(ms).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'—';
+  const fila=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<div class="cta-rejilla"><div class="cta-col"><div class="cta-caja"><span class="sub">Tu cuenta</span><dl class="ficha-cta">
+      ${fila('Nombre',esc(nombreCuenta()))}${demo?'':fila('Correo',esc(u.email||'—'))}${demo?'':fila('Acceso con',esc(prov))}
+      ${fila('Gimnasio',esc(p.gimnasio||'Sin indicar'))}${p.friendCode?fila('Código de amigo',`<button class="link-btn" type="button" id="ctaCodigo2">${esc(p.friendCode)} · copiar</button>`):''}
+      ${fila('Cuenta',p.cuentaPrivada?'Privada':'Visible para tus amigos')}${fila('Modo entrenador',p.modoEntrenador?'Activado':'Desactivado')}
+      ${typeof p.xp==='number'?fila('Experiencia',Math.round(p.xp).toLocaleString('es-ES')+' XP'):''}${(p.createdAt||u.metadata)?fila('En Nefralis desde',f(p.createdAt||(u.metadata&&Date.parse(u.metadata.creationTime)))):''}${demo?'':fila('Último acceso',f(u.metadata&&Date.parse(u.metadata.lastSignInTime)))}</dl>
+      <p class="nota" style="margin-top:12px">El nombre, la foto, el gimnasio y la privacidad se cambian en la app, en tu perfil.</p></div></div>
+    <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue" style="margin:10px 0 14px">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
+      <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" id="ctaJSON">Descargar todo (JSON)</button><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Sesiones en CSV</button></div></div>
+      ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue" style="margin:10px 0 14px">La contraseña la gestiona Firebase: esta web no la ve ni la guarda.</p><div class="fila-btns">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'<button class="btn btn-sec btn-peq" type="button" id="ctaClave">Cambiar mi contraseña</button>':''}<button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
+      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">Solo lectura: no publica, no comenta y no cambia nada. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
+}
 async function cargarSocial(){
-  if(CUENTA.estado==='demo'){const ej=n=>({uid:'demo-'+n,nombre:n,friendCode:'',demo:true});SOCIAL.amigos=[ej('Lucía'),ej('Mateo')];SOCIAL.alumnos=[];SOCIAL.mentores=[];SOCIAL.planes=[];pintarCuenta();return}
+  if(CUENTA.estado==='demo'){
+    const ej=(n,x)=>Object.assign({uid:'demo-'+n,nombre:n,friendCode:'',demo:true},x||{}),h=Date.now();
+    SOCIAL.amigos=[ej('Lucía',{vivo:{rutinaNombre:'Pierna · Fuerza',iniciadaEn:h-25*6e4}}),ej('Mateo'),ej('Sara')];SOCIAL.alumnos=[];SOCIAL.mentores=[];SOCIAL.planes=[];SOCIAL.solicitudes=[{nombre:'Diego'}];
+    SOCIAL.recibidas=[{rutinaNombre:'Torso express',emisorNombre:'Mateo',timestamp:h-3*864e5,estado:'pendiente',ejercicios:[{nombre:'Press banca con barra',numSeries:4,orden:0},{nombre:'Remo con barra',numSeries:4,orden:1},{nombre:'Press militar con barra',numSeries:3,orden:2}]}];
+    SOCIAL.eventos=[{titulo:'Sábado de pierna',fechaInicio:h+3*864e5,gimnasio:'Gimnasio de ejemplo',autorNombre:'Lucía',asistentes:['a','b','c'],descripcion:'Sentadilla pesada y después café.'}];
+    SOCIAL.ranking={'Press banca con barra':[{nombre:'Ejemplo',yo:true,pesoKg:75,reps:6},{nombre:'Mateo',pesoKg:85,reps:5},{nombre:'Lucía',pesoKg:50,reps:8},{nombre:'Sara',pesoKg:57.5,reps:6}],'Sentadilla con barra':[{nombre:'Ejemplo',yo:true,pesoKg:100,reps:7},{nombre:'Mateo',pesoKg:120,reps:5},{nombre:'Lucía',pesoKg:80,reps:6}]};
+    SOCIAL.muro=[{autorNombre:'Lucía',timestamp:h-2*36e5,texto:'Hoy tocaba pesado y salió.',serieSuelta:{ejercicioNombre:'Sentadilla con barra',peso:80,repeticiones:6,rutinaNombre:'Pierna · Fuerza'}},
+      {autorNombre:'Ejemplo',mio:true,timestamp:h-26*36e5,texto:'Semana completa. A por la siguiente.',sesion:{rutinaNombre:'Torso · Fuerza',ejercicios:[{nombre:'Press banca con barra',series:[{peso:75,repeticiones:6},{peso:75,repeticiones:5},{peso:72.5,repeticiones:6}]},{nombre:'Remo con barra',series:[{peso:67.5,repeticiones:8},{peso:67.5,repeticiones:7}]}]}},
+      {autorNombre:'Mateo',timestamp:h-4*864e5,texto:'',resumenMensual:{nombreMes:'noviembre',anio:2026,sesiones:17,diasEntrenados:17,rachaMaxima:5,volumenKg:84200,mejorEjercicio:'Peso muerto',mejorPeso:150,mejorReps:3}},
+      {autorNombre:'Sara',timestamp:h-6*864e5,texto:'',encuesta:{pregunta:'¿Sábado por la mañana o por la tarde?',opciones:['Mañana','Tarde'],votos:{a:[0],b:[0],c:[1]}}}];
+    pintarCuenta();return}
   if(!fb||!CUENTA.usuario)return;
-  const {fs,db}=fb,uid=CUENTA.usuario.uid,lee=async sub=>{try{return (await fs.getDocs(fs.collection(db,'users',uid,sub))).docs.map(x=>Object.assign({uid:x.id},x.data()))}catch(e){return []}};
-  const [am,al,me,pl]=await Promise.all([lee('friends'),lee('alumnos'),lee('mentores'),lee('planNutricionAsignado')]);
-  const orden=(a,b)=>String(a.nombre||'').localeCompare(String(b.nombre||''),'es');
-  SOCIAL.amigos=am.sort(orden);SOCIAL.alumnos=al.sort(orden);SOCIAL.mentores=me;SOCIAL.planes=pl;
-  if(vistaActual==='cuenta'||vistaActual==='entrenadores')pintarCuenta();
-  if(typeof pintarEntrenadores==='function')pintarEntrenadores();
+  const {fs,db}=fb,uid=CUENTA.usuario.uid,col=(u,sub)=>fs.collection(db,'users',u,sub);
+  const lee=async(u,sub,q)=>{try{return (await fs.getDocs(q?fs.query(col(u,sub),...q):col(u,sub))).docs.map(x=>Object.assign({uid:x.id},x.data()))}catch(e){return []}};
+  const [am,al,me,pl,sol,gy,rec,ev,posts,prs]=await Promise.all([lee(uid,'friends'),lee(uid,'alumnos'),lee(uid,'mentores'),lee(uid,'planNutricionAsignado'),lee(uid,'friendRequests'),lee(uid,'gymbros'),lee(uid,'rutinasCompartidas'),lee(uid,'eventos'),
+    lee(uid,'publicaciones',[fs.orderBy('timestamp','desc'),fs.limit(12)]),lee(uid,'prsPublicos')]);
+  const orden=(a,b)=>String(a.nombre||'').localeCompare(String(b.nombre||''),'es'),gyb=new Set(gy.map(g=>g.uid));
+  am.forEach(a=>{a.gymbro=gyb.has(a.uid)});
+  SOCIAL.amigos=am.sort((a,b)=>(b.gymbro-a.gymbro)||orden(a,b));SOCIAL.alumnos=al.sort(orden);SOCIAL.mentores=me;SOCIAL.planes=pl;SOCIAL.solicitudes=sol;SOCIAL.recibidas=rec;SOCIAL.eventos=ev;
+  SOCIAL.muro=null;SOCIAL.ranking=null;
+  const repinta=()=>{if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores()};
+  repinta();
+  /* segunda tanda: lo que cada amigo comparte (hasta 25 amigos) */
+  const lista=am.slice(0,25),yo=nombreCuenta(),miFoto=fotoCuenta();
+  const partes=await Promise.all(lista.map(async a=>{
+    const [viva,pp,rr,ee]=await Promise.all([fs.getDoc(fs.doc(db,'users',a.uid,'estado','sesionViva')).then(d=>d.exists()?d.data():null).catch(()=>null),
+      lee(a.uid,'publicaciones',[fs.orderBy('timestamp','desc'),fs.limit(4)]),lee(a.uid,'prsPublicos'),lee(a.uid,'eventos')]);
+    a.vivo=viva&&viva.entrenando?viva:null;return {a,pp,rr,ee}}));
+  const muro=posts.map(p=>Object.assign(p,{mio:true,autorNombre:p.autorNombre||yo,autorFotoUrl:p.autorFotoUrl||miFoto}));
+  const rank={},mete=(n,r)=>{const k=String(r.nombre||'').trim();if(!k||!(Number(r.pesoKg)>0))return;(rank[k]=rank[k]||[]).push(Object.assign({pesoKg:Number(r.pesoKg),reps:Number(r.reps)||0},n))};
+  prs.forEach(r=>mete({nombre:yo,yo:true,foto:miFoto},r));
+  partes.forEach(({a,pp,rr,ee})=>{pp.forEach(p=>muro.push(Object.assign(p,{autorNombre:p.autorNombre||a.nombre,autorFotoUrl:p.autorFotoUrl||a.fotoPerfilUrl})));rr.forEach(r=>mete({nombre:a.nombre,foto:a.fotoPerfilUrl},r));ee.forEach(e=>SOCIAL.eventos.push(e))});
+  const vistos=new Set();SOCIAL.eventos=SOCIAL.eventos.filter(e=>{const k=(e.titulo||'')+'|'+e.fechaInicio;if(vistos.has(k))return false;vistos.add(k);return true});
+  SOCIAL.muro=muro.filter(p=>Number(p.timestamp)>0).sort((a,b)=>b.timestamp-a.timestamp).slice(0,40);SOCIAL.ranking=rank;
+  repinta();
 }
 /* ficha de otra persona (amigo o alumno): solo lo que las reglas de la app dejan leer */
 async function verPersona(uid,rol){
@@ -276,12 +362,18 @@ async function verPersona(uid,rol){
 function enlazarPanel(raiz){
   const on=(id,f)=>{const b=$('#'+id,raiz);if(b)b.onclick=f};
   on('ctaSalir',async()=>{try{const f=await cargarFirebase();await f.au.signOut(f.auth);toast('Sesión cerrada')}catch(e){toast('No se ha podido cerrar la sesión')}});
-  on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,{amigos:null,alumnos:null,mentores:null,planes:null});if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});
+  on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO());if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});
   on('ctaRecargar',async e=>{const b=e.currentTarget;b.disabled=true;try{await cargarDatosCuenta(CUENTA.usuario);SOCIAL.amigos=null;toast('Datos actualizados')}catch(err){toast('No se han podido actualizar')}pintarCuenta()});
   on('ctaCodigo',()=>copiarTexto(CUENTA.perfil.friendCode,'Código de amigo copiado'));
   on('ctaPreguntar',()=>ASIS.pregunta('¿Cuántas sesiones llevo?'));
   on('ctaCSV',()=>ofrecerArchivo('nefralis_sesiones.csv',sesionesCSV(CUENTA.datos.sesiones),'text/csv'));
   on('ctaMas',()=>{ctaVer+=20;pintarCuenta()});
+  on('ctaCodigo2',()=>copiarTexto(CUENTA.perfil.friendCode,'Código de amigo copiado'));
+  on('ctaSalir2',()=>$('#ctaSalir',raiz)&&$('#ctaSalir',raiz).click());
+  on('ctaJSON',()=>{const d=CUENTA.datos,limpia=p=>{const o=Object.assign({},p);delete o.fotoBase64;return o};ofrecerArchivo('nefralis_mi_cuenta.json',JSON.stringify({exportado:new Date().toISOString(),perfil:CUENTA.perfil,sesiones:d?d.sesiones:[],marcas:d?d.resumen.marcas.map(m=>({ejercicio:m.nombre,pesoKg:m.peso,reps:m.reps,rmEstimado:Math.round(m.rm*10)/10,fecha:new Date(m.fecha).toISOString().slice(0,10)})):[],amigos:(SOCIAL.amigos||[]).map(a=>({nombre:a.nombre,codigo:a.friendCode||''})),publicaciones:(SOCIAL.muro||[]).filter(p=>p.mio).map(limpia)},null,1),'application/json')});
+  on('ctaClave',async()=>{try{const f=await cargarFirebase();await f.au.sendPasswordResetEmail(f.auth,CUENTA.usuario.email);toast('Te hemos enviado un correo para cambiarla')}catch(e){toast('No se ha podido enviar el correo')}});
+  const sr=$('#ctaRank',raiz);if(sr)sr.onchange=()=>{ctaRank=sr.value;pintarCuenta()};
+  $$('[data-copiar-rec]',raiz).forEach(b=>b.onclick=()=>{const r=(SOCIAL.recibidas||[]).slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0))[+b.dataset.copiarRec];if(r)copiarTexto((r.rutinaNombre||'Rutina')+'\n'+(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`${e.nombre} ${e.numSeries||3}x10`).join('\n'),'Copiada: pégala en Rutinas → Pegar')});
   const q=$('#ctaQ',raiz);if(q){let t;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{ctaBusca=q.value;ctaVer=12;const pos=q.selectionStart;pintarCuenta();const n=$('#ctaQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},180)}}
   $$('[data-pest]',raiz).forEach(b=>b.onclick=()=>{pestCta=b.dataset.pest;guardarLS('pestCta',pestCta);ctaBusca='';ctaVer=12;pintarCuenta();const v=$('.cta-pest');if(v&&v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start',behavior:'auto'})});
   $$('[data-dias]',raiz).forEach(b=>b.onclick=()=>{ctaDias=+b.dataset.dias;pintarCuenta()});
