@@ -1,0 +1,7 @@
+# herramientas de trabajo locales (rutas del equipo, parches antiguos, pruebas)
+herramientas/*
+!herramientas/construir.py
+_perfil/
+test.html
+*.log
+.env

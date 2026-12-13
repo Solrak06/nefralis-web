@@ -1,0 +1,505 @@
+<div class="fondo-pagina" id="fondoPagina" aria-hidden="true"></div>
+
+<canvas id="polvo" class="polvo" aria-hidden="true"></canvas>
+
+<header class="topbar nave" id="nave">
+  <div class="nave-barra">
+    <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img src="assets/logo64.png" alt="" width="34" height="34"><span>NEFRALIS</span></a>
+    <nav class="nav-top" aria-label="Secciones" id="navTop">
+      <a href="#inicio" data-v="inicio">Inicio</a>
+      <a href="#rutinas" data-v="rutinas">Rutinas</a>
+      <a href="#ejercicios" data-v="ejercicios">Ejercicios</a>
+      <a href="#aprende" data-v="aprende">Aprende</a>
+      <a href="#taller" data-v="taller">Taller</a>
+      <a href="#app" data-v="app">La app</a>
+      <a href="#cuenta" data-v="cuenta">Mi cuenta</a>
+    </nav>
+    <div class="acciones">
+      <a class="icon-btn" href="#app" id="btnAppMovil" aria-label="La app" title="La app" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></a>
+      <button class="icon-btn" id="btnBuscar" aria-label="Buscar (Ctrl+K)" title="Buscar · Ctrl+K">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <button class="icon-btn" id="btnPerfil" aria-label="Tus medidas: sexo, peso y nivel" title="Tus medidas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-5M10 20V10M14 20V7M18 20V4"/></svg>
+      </button>
+      <button class="icon-btn" id="btnApariencia" aria-label="Apariencia: color y fondo" aria-expanded="false" aria-controls="panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.500 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
+      </button>
+      <a class="nave-cuenta" href="#cuenta" id="btnCuenta" aria-label="Entrar con tu cuenta de Nefralis">
+        <span class="nc-avatar" id="ncAvatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.500 8-6.500s7.200 2.500 8 6.500"/></svg></span>
+        <span class="nc-txt" id="ncTxt">Entrar</span>
+      </a>
+    </div>
+    <span class="nave-progreso" id="naveProgreso" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main>
+<!-- ═══════════════════ INICIO ═══════════════════ -->
+<div class="vista" data-vista="inicio" id="v-inicio">
+  <section class="intro" id="intro" aria-labelledby="h-hero">
+    <div class="intro-video" aria-hidden="true">
+      <video id="introVideo" muted loop playsinline preload="metadata" poster="assets/video/presentacion.jpg">
+        <source src="assets/video/presentacion.mp4" type="video/mp4">
+      </video>
+    </div>
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="intro-vineta" aria-hidden="true"></div>
+    <div class="wrap intro-wrap">
+      <div class="intro-texto">
+        <span class="eyebrow intro-in" style="--i:0">La app de gimnasio para Android</span>
+        <h1 id="h-hero" class="intro-titulo" aria-label="Nefralis"><span aria-hidden="true">N</span><span aria-hidden="true">E</span><span aria-hidden="true">F</span><span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span></h1>
+        <p class="intro-lema intro-in" style="--i:1">Don’t Be Afraid.</p>
+        <p class="intro-sub intro-in" style="--i:2">Nadie nace esculpido. Apunta cada serie, bate tu récord y mira cómo subes, de Iniciado a Titán.</p>
+        <div class="fila-btns intro-in" style="--i:3">
+          <a class="btn btn-pri" href="#rutinas">Crea tu rutina</a>
+          <a class="btn btn-sec" href="#cuenta" id="introCuenta">Entrar con mi cuenta</a>
+        </div>
+        <div class="intro-redes intro-in" style="--i:4">
+          <span>Síguenos</span>
+          <div class="redes-fila" data-redes="iconos"></div>
+        </div>
+      </div>
+    </div>
+    <button class="intro-pausa" id="introPausa" type="button" aria-label="Pausar el vídeo de fondo" aria-pressed="false"></button>
+    <a class="intro-baja" href="#h-frase" id="introBaja" aria-label="Seguir bajando"><span></span></a>
+  </section>
+
+  <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span></div></div>
+  <section class="bloque compacto franja-frase" aria-labelledby="h-frase">
+    <div class="wrap">
+      <h2 id="h-frase" class="sr">Frase del día</h2>
+      <div class="frase-dia" id="fraseCaja" role="button" tabindex="0" aria-label="Frase del día. Pulsa para verla entera">
+        <div class="cab"><span id="fraseCab">Frase del día</span><button class="link-btn" id="btnOtra" type="button">Otra</button></div>
+        <p class="frase-texto"><span id="fraseTexto">El obstáculo en el camino se convierte en el camino.</span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="frase-autor" id="fraseAutor"><b>Marco Aurelio</b> · Meditaciones V, 20</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque escaparate" aria-labelledby="h-esc">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">La app, por dentro</span>
+        <h2 id="h-esc">Si no lo mides, no progresas</h2>
+        <p><span class="placa">Ocho pantallas reales de Nefralis para Android. Toca una para verla en grande.</span></p>
+      </div>
+    </div>
+    <div class="carrete" id="carrete" tabindex="0" aria-label="Capturas de la app"></div>
+    <div class="wrap carrete-pie"><div class="carrete-puntos" id="carretePuntos" aria-hidden="true"></div>
+      <div class="fila-btns"><button class="icon-btn" type="button" id="carreteAntes" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button class="icon-btn" type="button" id="carreteDespues" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  </section>
+
+  <section class="bloque" aria-labelledby="h-mod">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">Por dónde empezar</span>
+        <h2 id="h-mod">Todo lo que necesitas para entrenar con cabeza</h2>
+        <p><span class="placa">Diseña una rutina que quepa en tu semana, entiende por qué funciona y apunta cada sesión. Sin cuentas ni registros: se guarda contigo.</span></p>
+      </div>
+      <div id="primerosPasos" hidden></div>
+      <div id="tuSemana" hidden></div>
+      <div class="modulos" id="modulos"></div>
+      <div class="cifras-hero" id="cifrasHero"></div>
+    </div>
+  </section>
+
+  <section class="bloque compacto" aria-labelledby="h-copia">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Copia y pega</span><h2 id="h-copia">Tus notas se convierten en rutina</h2>
+        <p><span class="placa">Pega lo que tengas apuntado en el móvil y cada línea se busca en el catálogo de la app. Copia ejercicios, días o rutinas enteras y pégalos donde quieras.</span></p></div>
+      <div class="demo-pegar">
+        <div class="tarjeta"><div class="dp-cab"><span class="sub">Tus notas</span><span class="pill">Texto libre</span></div><div class="dp-nota" id="dpNota"></div>
+          <span class="dp-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="tarjeta"><div class="dp-cab"><span class="sub">Tu rutina</span><span class="pill acc">Torso · 5 ejercicios</span></div><div class="dp-filas" id="dpFilas"></div>
+          <img class="ils" src="assets/ilustraciones/escudo.webp" alt="" aria-hidden="true"></div>
+      </div>
+      <div class="demo-pasos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copia un ejercicio, un día o una rutina</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V9m0 0-4.5 4.5M12 9l4.5 4.5M5 4.5h14"/></svg>Pega con «Pegar aquí» o Ctrl+V</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Bloques listos para cualquier día</span></div>
+      <div class="fila-btns" style="margin-top:18px"><a class="btn btn-pri" href="#rutinas" id="irPegarInicio">Pegar mi rutina</a></div>
+    </div>
+  </section>
+
+  <section class="bloque compacto" aria-labelledby="h-pasar">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">De la web a tu móvil</span><h2 id="h-pasar">Diseña aquí, entrena en la app</h2>
+        <p><span class="placa">Cada día de tu rutina sale con el mismo código que usa la app para importar y exportar. Sin teclear ejercicio por ejercicio.</span></p></div>
+      <ol class="pasos-pasar">
+        <li class="tarjeta"><span class="n">I</span><h3>Crea o elige</h3><p>Responde cinco preguntas o parte de uno de los planes. Ajusta series, repeticiones y descansos.</p></li>
+        <li class="tarjeta"><span class="n">II</span><h3>Copia el código</h3><p>En la rutina, pulsa <b>A la app</b> y copia el código de cada día.</p><code class="mini-codigo">NEFRALIS_RUTINA_V1/Rutina_Name="Torso A"/…</code></li>
+        <li class="tarjeta"><span class="n">III</span><h3>Pégalo en Nefralis</h3><p>En la app: <b>Rutinas → Importar / Exportar</b>. Se crea con sus ejercicios del catálogo, series, descansos y día de la semana.</p></li>
+      </ol>
+      <div class="cabecera" style="margin:40px 0 18px"><span class="sub">Planes destacados</span></div>
+      <div class="planes" id="planesDestacados"></div>
+      <div class="fila-btns" style="margin-top:16px"><a class="btn btn-sec" href="#planes">Ver todos los planes</a></div>
+    </div>
+  </section>
+
+  <section class="bloque escalones-sec" aria-labelledby="h-escal">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">Progreso muscular</span>
+        <h2 id="h-escal">De Iniciado a Titán</h2>
+        <p><span class="placa">Cada músculo sube por los doce escalones de la app según lo que levantas. Pasa por encima de cada figura.</span></p>
+      </div>
+      <ol class="escalones" id="escalones"></ol>
+      <p class="escalon-pie" id="escalonPie" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="bloque compacto" aria-labelledby="h-ritual">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">El ritual</span>
+        <h2 id="h-ritual">Menos ruido. Más intención.</h2>
+      </div>
+      <div class="ritual">
+        <div class="tarjeta paso"><span class="n">I</span><h3>Registrar</h3><p>Peso, repeticiones y una nota. Tu memoria no es un registro.</p></div>
+        <div class="tarjeta paso"><span class="n">II</span><h3>Comprender</h3><p>1RM estimado, volumen por músculo y qué cambió respecto a la vez anterior.</p></div>
+        <div class="tarjeta paso"><span class="n">III</span><h3>Ajustar</h3><p>Sube peso cuando completas el rango. Cambia un ejercicio sin romper el plan.</p></div>
+        <div class="tarjeta paso"><span class="n">IV</span><h3>Volver</h3><p>Una semana floja no borra las anteriores. La constancia es encontrar la forma de regresar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="origen" aria-labelledby="h-origen">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">Origen del nombre</span>
+        <h2 id="h-origen">Nació de una frase</h2>
+      </div>
+      <div class="origen">
+        <div class="tarjeta morph">
+          <div class="letras" id="letras" aria-label="Don't Be Afraid se transforma en Nefralis"></div>
+          <button class="btn btn-sec" id="btnMorph" type="button">Ver la evolución</button>
+          <p class="morph-pie" id="morphPie">Toca el botón: las letras que sobreviven son las que dieron forma al nombre.</p>
+        </div>
+        <div class="tarjeta origen-texto">
+          <blockquote>“No porque el miedo desaparezca, sino porque no debería decidir por ti.”</blockquote>
+          <p>Nefralis empezó como la app de gimnasio que su creador quería usar y no encontraba. Meses de pantallas rotas, versiones y entrenamientos. Construirla fue el primer acto de la marca.</p>
+          <p class="nota">“NE” conserva la intuición de negación; “FRA(L)IS” evoluciona desde el sonido de <i>afraid</i>. Es una derivación conceptual, no una etimología académica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifiesto" aria-labelledby="h-manif">
+    <div class="wrap">
+      <img src="assets/wallpaper2.webp" alt="Escultura clásica de espaldas en penumbra" width="900" height="1950" loading="lazy">
+      <div class="manif-txt">
+        <h2 id="h-manif" class="sr">Manifiesto</h2>
+        <p>No nacimos porque el miedo desapareciera. Nacimos porque seguía ahí.</p>
+        <p>En la primera repetición. En el regreso después de parar. En una idea guardada durante meses.</p>
+        <p>No creemos en gritar más fuerte. Creemos en comprender mejor. En registrar lo que importa. En ajustar. En volver.</p>
+        <p>La disciplina no es castigo. No es perfección. Es una dirección elegida más de una vez.</p>
+        <span class="firma">DON’T BE AFRAID.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="mentores" aria-labelledby="h-ment">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">Modo mentor</span>
+        <h2 id="h-ment">Elige quién te acompaña</h2>
+        <p><span class="placa">En la app, el mentor filtra la frase del día, los saludos y las despedidas. Aquí cambia la frase de arriba.</span></p>
+      </div>
+      <div class="mentores" id="mentoresLista" role="group" aria-label="Mentores"></div>
+      <div class="fila-btns" style="justify-content:space-between;margin-top:12px"><span class="tenue" id="mentorEstado" style="font-size:14px"></span><button class="link-btn" id="btnSinMentor" type="button">Quitar mentor</button></div>
+    </div>
+  </section>
+  <section class="bloque redes-sec" id="redes" aria-labelledby="h-redes">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">Síguenos</span>
+        <h2 id="h-redes">El camino, documentado</h2>
+        <p><span class="placa">Historias de quien volvió tras caer, ciencia sin ruido y cómo se construye Nefralis, semana a semana.</span></p>
+      </div>
+      <div class="redes-tarjetas" data-redes="tarjetas"></div>
+      <div class="cabecera" style="margin:44px 0 18px"><span class="sub">Últimos vídeos</span></div>
+      <div class="videos" id="videos"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ RUTINAS ═══════════════════ -->
+<div class="vista" data-vista="rutinas" id="v-rutinas">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera" style="margin-bottom:22px">
+        <span class="sub">Rutinas</span>
+        <h1 id="h-rut">Tu plan, a tu medida</h1>
+        <p><span class="placa">Responde cinco preguntas o parte de un plan, ajusta cada ejercicio y pásala a la app con un código. El panel te dice en todo momento cuánto trabaja cada músculo.</span></p>
+      </div>
+      <div class="subtabs" role="tablist" aria-label="Rutinas" id="subRut">
+        <button role="tab" data-s="crear" aria-selected="true">Crear</button>
+        <button role="tab" data-s="pegar" aria-selected="false">Pegar</button>
+        <button role="tab" data-s="planes" aria-selected="false">Planes</button>
+        <button role="tab" data-s="mis" aria-selected="false">Mis rutinas <span class="cuenta" id="cuentaRut">0</span></button>
+        <button role="tab" data-s="entrenar" aria-selected="false">Entrenar</button>
+        <button role="tab" data-s="historial" aria-selected="false">Historial</button>
+      </div>
+      <div id="rutContenido"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ EJERCICIOS ═══════════════════ -->
+<div class="vista" data-vista="ejercicios" id="v-ejercicios">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera" style="margin-bottom:22px">
+        <span class="sub">Biblioteca</span>
+        <h1>El catálogo de Nefralis</h1>
+        <p><span class="placa">Los mismos ejercicios que trae la app, con su músculo, material, ejercicios similares y diez niveles de fuerza calculados con tu peso corporal.</span></p>
+      </div>
+      <div class="filtros-ej">
+        <details class="tarjeta mapa-filtro" id="mapaFiltro"><summary><span class="sub">Elegir en el mapa muscular</span><span class="muy-tenue" id="mapaSel">Toca un músculo</span></summary><div id="mapaFiltroSvg"></div></details>
+        <div class="musc-filtro" id="muscFiltro" role="group" aria-label="Filtrar por músculo"></div>
+        <div class="campos" style="align-items:flex-end">
+          <div class="campo busca" style="flex:2 1 260px"><label for="buscaEj">Buscar</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="buscaEj" type="search" placeholder="Press, remo, sentadilla…" autocomplete="off"></div>
+          <div class="campo"><label for="filtroEq">Material</label><select id="filtroEq"></select></div>
+          <div class="campo"><label for="filtroMat">Puedo hacerlo con</label><select id="filtroMat"><option value="">Cualquier material</option><option value="manc">Mancuernas y banco</option><option value="bw">Solo peso corporal</option></select></div>
+          <div class="campo"><label for="filtroOrden">Mostrar</label><select id="filtroOrden"><option value="base">Básicos primero</option><option value="az">A–Z</option><option value="tec">Con ficha técnica</option></select></div>
+        </div>
+      </div>
+      <div class="fila-btns" style="justify-content:space-between;margin-bottom:10px"><p class="resultados-n" id="resN" style="margin:0"></p><label class="tenue" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="agrupar"> Agrupar por movimiento</label></div>
+      <div class="rejilla-ej" id="rejillaEj"></div>
+      <div class="fila-btns" style="justify-content:center;margin-top:16px"><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ APRENDE ═══════════════════ -->
+<div class="vista" data-vista="aprende" id="v-aprende">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">Aprende</span>
+        <h1>Entrenar mejor empieza por entender mejor</h1>
+        <p><span class="placa">Los principios que hay detrás de una buena rutina, explicados sin ruido. Distinguimos lo que la evidencia sugiere de lo que es costumbre de gimnasio.</span></p>
+      </div>
+      <div class="principios" id="principios"></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Guías</span><h2>Paso a paso</h2>
+        <p><span class="placa">Situaciones concretas, en pocos pasos: el primer día, calentar, elegir peso, volver, entrenar con prisa y descargar.</span></p></div>
+      <div class="guias" id="guias"></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Tus números</span><h2>Cómo leer tus métricas</h2>
+        <p><span class="placa">Una interfaz elegante no convierte un indicador en verdad científica. Esto es lo que cada número de Nefralis te dice y lo que no.</span></p></div>
+      <div class="metricas" id="metricas"></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Esfuerzo</span><h2>¿Cuántas te quedaban?</h2>
+        <p><span class="placa">RIR son las repeticiones en reserva: las que podrías haber hecho con buena técnica al terminar la serie. Mueve el control.</span></p></div>
+      <div class="tarjeta rir" id="rir"></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="tarjeta banda-planes"><div><span class="sub">Planes</span><h2>Empieza desde un plan probado</h2><p class="tenue">Treinta planes entre los de la web y las plantillas de la app: gimnasio, fuerza, casa, calistenia y boxeo. Cárgalos en el constructor o pásalos a la app.</p></div>
+        <a class="btn btn-pri" href="#rutinas" id="irPlanes">Ver planes</a></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Ponte a prueba</span><h2>Test de diez preguntas</h2>
+        <p><span class="placa">Lo esencial de esta página en diez preguntas. Cada respuesta trae su explicación.</span></p></div>
+      <div class="tarjeta test" id="test"></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Ciencia sin ruido</span><h2>Mito, contexto y qué probar</h2>
+        <p><span class="placa">Ideas de la serie de vídeos de Nefralis. Gira cada tarjeta: delante la creencia, detrás el matiz.</span></p></div>
+      <div class="mitos" id="mitos"></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Glosario</span><h2>Palabras de gimnasio, en claro</h2></div>
+      <div class="campo busca" style="max-width:420px"><label for="buscaGlos" class="sr">Buscar término</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="buscaGlos" class="input" type="search" placeholder="Buscar término…" autocomplete="off"></div>
+      <div class="glosario" id="glosario"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ TALLER ═══════════════════ -->
+<div class="vista" data-vista="taller" id="v-taller">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">El taller</span>
+        <h1>Herramientas para tu próxima sesión</h1>
+        <p><span class="placa">Las mismas cuentas que hace Nefralis por dentro. Son estimaciones, no diagnósticos.</span></p>
+      </div>
+      <div class="taller">
+        <div class="herr-tabs" role="tablist" aria-label="Herramientas" id="herrTabs"></div>
+        <div class="tarjeta herr-panel" id="herrPanel" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ VERSIONES ═══════════════════ -->
+<div class="vista" data-vista="versiones" id="v-versiones">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Versiones</span><h1>Lo que ha ido cambiando</h1>
+        <p><span class="placa">Cada mejora de esta web queda anotada aquí, la más reciente arriba. Cambia a «App» para ver las novedades de Nefralis para Android tal y como salen en Ajustes → Información de la app.</span></p></div>
+      <div class="hist-top v-stats" id="versionesStats"></div>
+      <div class="filtros-ver" id="versionesFiltros"></div>
+      <div class="versiones" id="versionesWeb"></div>
+      <p class="nota" style="margin-top:16px">Nefralis la hace una sola persona. Si algo falla o echas algo en falta, cuéntalo en la app: Ajustes → Información → Feedback.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ MI CUENTA ═══════════════════ -->
+<div class="vista" data-vista="cuenta" id="v-cuenta">
+  <section class="bloque compacto">
+    <div class="wrap" id="cuentaRaiz"></div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PRIVACIDAD ═══════════════════ -->
+<div class="vista" data-vista="privacidad" id="v-privacidad">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Privacidad</span><h1>Política de privacidad</h1>
+        <p><span class="placa">Qué datos recogen la app y esta web, para qué se usan y dónde se guardan. Privado por defecto.</span></p></div>
+      <div class="tarjeta privacidad" id="privacidadTxt"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ LA APP ═══════════════════ -->
+<div class="vista" data-vista="app" id="v-app">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="sub">La app Android</span>
+        <h1>Un templo, no un panel de control</h1>
+        <p><span class="placa">Elige una zona y pruébala en el móvil. Recreación interactiva con datos de ejemplo.</span></p>
+      </div>
+      <div class="explorador">
+        <div class="tabs-app" role="tablist" aria-label="Zonas de la app" id="tabsApp"></div>
+        <div class="movil-col">
+          <div class="movil"><div class="pantalla" id="pantalla"></div></div>
+          <p class="etiqueta-recreacion">Recreación con datos de ejemplo. No es una captura de la app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Logros</span><h2>Medallas que se ganan despacio</h2>
+        <p><span class="placa">Bronce, plata, oro y platino. Las bloqueadas son de piedra y muestran cuánto falta. En la app puedes entrenar sin puntos.</span></p></div>
+      <div class="vitrina" id="vitrina"></div>
+      <p class="nota" id="vitrinaNota" style="margin-top:12px"></p>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Tus datos</span><h2>Qué se guarda y quién lo ve</h2>
+        <p><span class="placa">La misma tabla que enseña la app en “Quién ve mi contenido”. Privado por defecto.</span></p></div>
+      <div class="scroll-x tarjeta">
+        <table class="tabla-priv">
+          <thead><tr><th scope="col">Dato</th><th scope="col">Dónde vive</th><th scope="col">Quién lo ve</th></tr></thead>
+          <tbody>
+            <tr><td>Diario personal</td><td><span class="pill local">Solo en el móvil</span></td><td>Nadie más. Nunca se ha subido.</td></tr>
+            <tr><td>Notas de cada ejercicio</td><td><span class="pill opc">Móvil, nube si lo activas</span></td><td>Solo tú, salvo que lo enciendas en Social → Privacidad.</td></tr>
+            <tr><td>Sesiones de entrenamiento</td><td><span class="pill nube">Móvil y nube</span></td><td>Tus amigos, tu gymbro y tu entrenador.</td></tr>
+            <tr><td>Fotos de comidas</td><td><span class="pill local">Solo en el móvil</span></td><td>Solo tú. Las de días anteriores se borran salvo que elijas conservarlas.</td></tr>
+            <tr><td>Email y fecha de nacimiento</td><td><span class="pill nube">Documento privado</span></td><td>Solo tú. Separado del perfil público.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap analytics">
+      <div class="cabecera" style="margin-bottom:0">
+        <span class="sub">Nefralis Analytics</span>
+        <h2>Tu historial, en grande</h2>
+        <p><span class="placa">Programa de escritorio con la misma estética. Exporta tus datos desde el móvil, arrástralos a la ventana y explora quince secciones: tu año en toneladas, mapa de constancia, radar muscular y CSV para Excel.</span></p>
+      </div>
+      <div class="romanos" id="romanos"></div>
+    </div>
+  </section>
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera"><span class="sub">Preguntas</span><h2>Antes de descargarla</h2></div>
+      <div class="faq">
+        <details><summary>¿En qué móviles funciona?</summary><p>Nefralis es una app nativa para Android, siempre en modo oscuro, con 12 colores de acento y una colección de fondos clásicos y de naturaleza.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>El modelo de acceso todavía no está cerrado. Cuando la ficha de Google Play esté publicada, el precio aparecerá aquí antes de que descargues nada.</p></details>
+        <details><summary>¿Qué hace la IA con mis fotos de comida?</summary><p>Propone alimentos, gramos y macros, que tú revisas y editas. Tienes 10 análisis al día. Sin IA puedes usar el código de barras, apuntar a mano o repetir una comida reciente.</p></details>
+        <details><summary>¿Me va a llenar de notificaciones?</summary><p>No. Hay horas tranquilas, pausa de avisos y, si ya entrenaste hoy, el recordatorio no suena. Si pospones mucho uno, la app te propone cambiarlo de hora; nunca lo cambia por su cuenta.</p></details>
+        <details><summary>¿Cómo calcula el 1RM y los récords?</summary><p>Con la media de Epley y Brzycki, solo para series de 1 a 12 repeticiones. Una serie es PR si su 1RM estimado supera tu mejor marca: 100 kg × 5 puede ser récord aunque tengas 105 kg × 1.</p></details>
+        <details><summary>¿Las rutinas de esta web pasan a la app?</summary><p>Todavía no hay importación directa. Puedes descargar la rutina en texto y copiarla en la app ejercicio a ejercicio; los nombres coinciden con su catálogo.</p></details>
+        <details><summary>¿Sustituye a un profesional?</summary><p>No. Nefralis no sustituye a un médico, fisioterapeuta, nutricionista ni entrenador cualificado. Las estimaciones y niveles son orientaciones.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="cierre" aria-labelledby="h-cierre">
+    <div class="wrap">
+      <h2 id="h-cierre">DON’T BE AFRAID.</h2>
+      <p>Una herramienta no levanta por ti. Hace más claro el trabajo que ya estás dispuesto a hacer.</p>
+      <div class="play" role="img" aria-label="Próximamente en Google Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4AA6C4" d="M4 2.8 13.6 12 4 21.2c-.4-.2-.6-.6-.6-1.1V3.9c0-.5.2-.9.6-1.1Z"/><path fill="#C9A96E" d="m16.8 8.8-3.2 3.2 3.2 3.2 3.6-2c.8-.5.8-1.7 0-2.2l-3.6-2.2Z"/><path fill="#BCC0C6" d="M13.6 12 4 2.8c.3-.1.7-.1 1 .1l11.8 5.9-3.2 3.2Z"/><path fill="#8D939B" d="m13.6 12 3.2 3.2L5 21.1c-.3.2-.7.2-1 .1l9.6-9.2Z"/></svg>
+        <span><small>Próximamente en</small><b>Google Play</b></span>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-rejilla">
+    <div class="pie-marca">
+      <a class="marca nave-marca" href="#inicio"><img src="assets/logo64.png" alt="" width="34" height="34" loading="lazy"><span>NEFRALIS</span></a>
+      <p>Entrena. Comparte. Progresa.</p>
+      <div class="redes-fila" data-redes="iconos"></div>
+    </div>
+    <nav class="pie-col" aria-label="La web"><b>La web</b><a href="#rutinas">Rutinas</a><a href="#ejercicios">Ejercicios</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a></nav>
+    <nav class="pie-col" aria-label="Nefralis"><b>Nefralis</b><a href="#app">La app</a><a href="#cuenta">Mi cuenta</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a></nav>
+    <div class="pie-col"><b>¿Dudas?</b><button class="link-btn" type="button" data-asistente>Pregunta al asistente</button><button class="link-btn" type="button" id="pieBuscar">Buscar en la web</button></div>
+  </div>
+  <div class="wrap pie-base"><span>Don’t Be Afraid.</span><span>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</span></div>
+</footer>
+
+<nav class="nav-bajo" aria-label="Secciones" id="navBajo"></nav>
+
+<!-- panel de apariencia -->
+<div class="velo-fondo" id="veloPanel"></div>
+<aside class="panel" id="panel" aria-label="Apariencia" aria-hidden="true">
+  <div class="panel-cab"><span>APARIENCIA</span>
+    <button class="icon-btn" id="cerrarPanel" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="panel-cuerpo">
+    <div><span class="sub">Color de acento</span><div class="colores" id="colores" style="margin-top:14px"></div><p class="tenue" id="nombreColor" style="margin-top:10px;font-size:13px"></p></div>
+    <div><span class="sub">Fondo</span><div class="fondos" id="fondos" style="margin-top:14px"></div></div>
+    <div><label class="sub" for="velo">Oscurecer el fondo</label><input type="range" id="velo" min="0.3" max="0.92" step="0.01" value="0.5" style="margin-top:14px"></div>
+    <div><span class="sub">Estilo de celebraciones</span>
+      <div class="segmento" id="estilo" style="margin-top:14px">
+        <button type="button" data-v="sobrio" aria-pressed="false">Sobrio</button>
+        <button type="button" data-v="clasico" aria-pressed="true">Clásico</button>
+        <button type="button" data-v="expresivo" aria-pressed="false">Expresivo</button>
+      </div></div>
+  </div>
+  <div class="panel-pie">Los mismos 12 acentos y fondos que en Ajustes → Apariencia.</div>
+</aside>
+
+<dialog class="dlg" id="dlg"><div class="dlg-caja" id="dlgCaja"></div></dialog>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

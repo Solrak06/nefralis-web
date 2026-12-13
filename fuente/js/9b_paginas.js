@@ -1,0 +1,171 @@
+/* ═════════════ Versiones, privacidad y menú «Más» ═════════════ */
+/* Historial de la web: se añade una entrada arriba con cada mejora publicada.
+   Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
+const VERSIONES_WEB=[
+ {v:'5.0',f:'13 de diciembre de 2026',t:'Tu cuenta de la app, un asistente y una portada de cine',p:[
+  'N:Mi cuenta: entra con la misma cuenta de la app (correo y contraseña, o Google) y mira tus sesiones serie a serie, el volumen por semana, tus mejores marcas con su progresión, la constancia de seis meses y los músculos trabajados. La web solo lee: no cambia nada de tu cuenta.',
+  'N:Asistente: un botón siempre a mano al que preguntar por la técnica de un ejercicio, un término, una rutina, una cuenta rápida («1RM 100x5») o cualquier cosa de la app. Contesta al momento con lo que sabe esta web, sin enviar nada a ningún servidor, y si has entrado responde con tus datos.',
+  'N:Portada con el vídeo de presentación de Nefralis de fondo, la marca en grande y acceso directo a tu cuenta y a las redes.',
+  'N:Barra superior nueva: flota sobre la página, se vuelve de cristal al bajar, marca cuánto llevas leído y muestra tu cuenta.',
+  'N:La app, por dentro: carrusel con las ocho pantallas reales de la app; toca una para verla en grande.',
+  'N:De Iniciado a Titán: los doce escalones de la app con sus figuras.',
+  'N:Redes: YouTube y TikTok con los últimos vídeos, en la portada y en el pie.',
+  'M:Polvo dorado en movimiento por toda la web, que reacciona al cursor y al desplazamiento (se apaga con «Sin animaciones»).',
+  'M:La web ya es una página completa y se publica en su propia dirección, además de dentro de Claude.',
+  'M:Descargar una rutina como archivo funciona directamente desde el navegador.']},
+ {v:'4.0',f:'20 de octubre de 2026',t:'Copiar y pegar rutinas, y una web con más vida',p:[
+  'N:Pestaña Pegar en Rutinas: pega notas del móvil, códigos de la app o de esta web y mira la rutina montarse en vivo, con cada ejercicio buscado en el catálogo.',
+  'N:Portapapeles de Nefralis: copia un ejercicio, un día o una rutina entera y pégalos en cualquier día («Pegar aquí»), como día nuevo o en Mis rutinas.',
+  'N:Al copiar se lleva también un código NEFRALIS_WEB_V1 que se pega en otro navegador o se manda por mensaje.',
+  'N:Ctrl+V en cualquier sitio de Rutinas lleva lo pegado a la pestaña Pegar.',
+  'N:Bloques rápidos para pegar: calentamiento de hombro, core en 10 minutos, remate de brazos, pierna exprés, espalda y agarre.',
+  'N:Inicio: cinta con el lema y una demo que escribe una nota y la convierte en rutina.',
+  'M:Las figuras estoicas de la app en Inicio, en la pestaña Pegar y en los bloques.',
+  'M:Aurora del color de acento, luz que sigue al cursor, tarjetas que se encienden, títulos que entran palabra a palabra, confeti al guardar y botón de volver arriba con el progreso.',
+  'M:Indicador que se desliza bajo las pestañas de Rutinas y transiciones más suaves entre secciones.']},
+ {v:'3.8',f:'16 de octubre de 2026',t:'Test de Aprende y RIR por serie',p:[
+  'N:Test de diez preguntas en Aprende, con la explicación de cada respuesta y tu mejor marca guardada.',
+  'N:RIR por serie en la sesión (opcional): apunta cuántas te quedaban en cada serie.',
+  'M:La sugerencia de peso usa ese RIR: si llegaste arriba del rango dejando 3 o más en reserva, propone un salto mayor.',
+  'A:En Aprende, al abrir un principio, el de al lado se estiraba y dejaba un hueco vacío.']},
+ {v:'3.7',f:'16 de octubre de 2026',t:'Modo foco, discos en la sesión y mapa en cada ficha',p:[
+  'N:Modo foco en la sesión: un ejercicio cada vez, deslizando o con las flechas, como en la app. Al completar las series pasa solo al siguiente. Activado de serie en el móvil.',
+  'N:Discos por lado bajo el peso de cada serie en los ejercicios con barra.',
+  'N:Mapa muscular en la ficha de cada ejercicio: principal resaltado y los que ayudan, más suaves.',
+  'N:Una frase de tu mentor al terminar cada sesión.',
+  'M:En el móvil, el descanso va en la barra inferior de la sesión y la cabecera se oculta para dejar sitio al ejercicio.']},
+ {v:'3.6',f:'16 de octubre de 2026',t:'Indicaciones en la rutina y biblioteca por movimientos',p:[
+  'N:Indicación por ejercicio en el editor (agarre, tempo, pausa…), que aparece durante la sesión y en el texto exportado.',
+  'N:Nota por día en el editor, visible al empezar la sesión de ese día.',
+  'N:Biblioteca: filtro «Puedo hacerlo con» (mancuernas y banco o solo peso corporal) y opción de agrupar por patrón de movimiento.',
+  'M:«Tu año» con plurales correctos y saltos de récord a tamaño de lectura.']},
+ {v:'3.5',f:'16 de octubre de 2026',t:'Tu año, lectura cómoda y atajos',p:[
+  'N:Historial → Tu año: días entrenados, toneladas con su equivalencia, horas, mejor racha, tu ejercicio, músculo, mes y franja horaria, y tus mayores saltos de récord. Con imagen para compartir.',
+  'N:Apariencia: tamaño del texto (pequeño, normal, grande, muy grande) y «Reducir movimiento», como en los ajustes de la app.',
+  'N:Atajos de teclado: pulsa ? para verlos; Alt + 1…6 salta entre secciones.',
+  'N:La pantalla se mantiene encendida durante la sesión si el navegador lo permite.',
+  'N:«Ver técnica en vídeo» en cada ficha de ejercicio.']},
+ {v:'3.4',f:'16 de octubre de 2026',t:'Comparar ejercicios y sesión más cómoda',p:[
+  'N:Comparar dos ejercicios lado a lado: músculos que trabajan, material, tipo, umbrales de nivel con tu peso y tu mejor marca. Desde la ficha o desde la lista de similares.',
+  'N:Barra fija durante la sesión con el progreso de series y el botón Terminar siempre a mano.',
+  'A:La vitrina de insignias no se recalculaba al entrar en «La app».']},
+ {v:'3.3',f:'16 de octubre de 2026',t:'Insignias reales, objetivos y constancia por semanas',p:[
+  'N:Insignias calculadas con tus sesiones (Primer paso, Semana de hierro, Madrugador, Búho, Cazador de récords, Trimestre de acero, Atlas y Espartano), con el progreso de cada una.',
+  'N:Objetivos de fuerza: fíjalos desde la ficha de un ejercicio y mira cuánto te falta y, con tu ritmo de las últimas ocho semanas, una estimación del plazo.',
+  'N:Constancia por semanas seguidas en «Tu semana»: descansar unos días no la rompe.',
+  'M:Los objetivos aparecen en Inicio y en Historial → Récords.',
+  'A:El diálogo de calentamiento seguía calculando al abrir otro diálogo y daba un error al escribir.']},
+ {v:'3.2',f:'16 de octubre de 2026',t:'Sesión libre y guías paso a paso',p:[
+  'N:Sesión libre: entrena sin rutina y añade ejercicios sobre la marcha.',
+  'N:Añadir ejercicios a mitad de cualquier sesión.',
+  'N:Repetir tu última sesión con un toque.',
+  'N:Aprende: seis guías paso a paso (primer día, calentamiento general, elegir el primer peso, volver tras un parón, entrenar con poco tiempo y cuándo descargar).',
+  'M:Mis rutinas: mapa muscular, sesiones hechas, última vez y semana del bloque en cada tarjeta.',
+  'A:Primeros pasos no se actualizaba al volver a Inicio; el mes del calendario salía con «De» en mayúscula.']},
+ {v:'3.1',f:'16 de octubre de 2026',t:'Tu progreso, a fondo',p:[
+  'N:Historial por pestañas: Resumen, Calendario, Récords, Comparar y Peso corporal.',
+  'N:Calendario mensual de sesiones: toca un día para ver lo que hiciste, con los récords marcados.',
+  'N:Récords: salón de la fama con tus nueve mejores 1RM estimados, récords por mes y los últimos que has batido.',
+  'N:Comparar periodos: semana, 4 semanas, trimestre o año frente al anterior, métrica a métrica y músculo a músculo.',
+  'N:Peso corporal: apunta tus pesajes, mira la media de 7 días y tu ritmo semanal. Tu perfil usa el último peso.',
+  'N:Copia de seguridad de todos tus datos de la web, restaurar sin duplicar y borrar todo, desde tu perfil.',
+  'N:Primeros pasos en Inicio: perfil, rutina, primera sesión y pasar a la app.']},
+ {v:'3.0',f:'16 de octubre de 2026',t:'Constructor, planes, taller y versiones, a fondo',p:[
+  'N:Asistente con los días exactos de la semana, preferencia entre peso libre y máquinas, y zonas que te molestan (hombro, rodilla, lumbar, codo, muñeca) para evitar los ejercicios que suelen dar guerra.',
+  'N:Vista previa en vivo mientras respondes: días, series por semana, minutos y mapa muscular de la rutina que va a salir.',
+  'N:Editor con deshacer (también Ctrl+Z), superseries con el eslabón, «Variar ejercicios» por día, días por tiempos y arrastrar y soltar entre días.',
+  'N:Planes con filtros por días, duración, origen y búsqueda, nivel orientativo y cifras en cada tarjeta.',
+  'M:Ficha de cada plan con semana sugerida, mapa muscular, minutos por día y enlace a la ficha de cada ejercicio.',
+  'N:Taller: temporizador de intervalos (EMOM, Tabata, AMRAP y a tu medida), tabla de cargas por RIR y total con puntuación DOTS.',
+  'M:Taller: carga para hoy según repeticiones y RIR, usar tus mejores marcas, discos en kg o libras con los que tengas y cierres, calentamiento con discos por lado y reparto de macros por comida.',
+  'M:Historial de versiones con etiquetas, filtros, buscador y vista conjunta con las novedades de la app.',
+  'M:Transiciones suaves entre secciones y detalles de estética más cercanos a la app.']},
+ {v:'2.5',f:'16 de octubre de 2026',t:'Bloques de 5 semanas, calentamiento y tu semana',p:[
+  'N:Progresión por bloques: adaptación, carga, carga +, semana fuerte y descarga. El modo Entrenar ajusta series y RIR según la semana.',
+  'N:Calentamiento en la sesión: series de aproximación hasta tu peso de trabajo, con los discos de cada lado.',
+  'N:Notas por ejercicio en la sesión; la próxima vez aparecen junto a la sugerencia de peso.',
+  'N:La ficha de cada ejercicio enseña tu historial: evolución del 1RM estimado y tus últimas series.',
+  'N:Inicio: «Tu semana», con lo que toca hoy, días hechos frente a planificados y tu última sesión.']},
+ {v:'2.4',f:'16 de octubre de 2026',t:'Mapa muscular, tarjetas para compartir y buscador',p:[
+  'N:Mapa muscular de frente y de espalda en la biblioteca, el constructor y el historial.',
+  'N:Tarjetas para compartir tu rutina o una sesión en imagen 1080 × 1350, como el resumen de la app.',
+  'N:Buscador global con la lupa, Ctrl+K o la tecla /.']},
+ {v:'2.3',f:'16 de octubre de 2026',t:'Más ejercicios, más fichas y más planes',p:[
+  'N:31 ejercicios extra que no están en la app: core, cuello, agarre, prehab y cardio por tiempos.',
+  'N:33 fichas técnicas nuevas con preparación, ejecución y errores frecuentes.',
+  'N:Favoritos en la biblioteca y primero al añadir ejercicios.',
+  'N:Nueve planes nuevos con ejercicios concretos (PHUL, cuatro básicos, glúteo, brazos, core, acondicionamiento, cuello y agarre, calistenia y 2 × 45 min).']},
+ {v:'2.2',f:'16 de octubre de 2026',t:'Guía de paso a la app y métricas explicadas',p:[
+  'N:Inicio: cómo pasar tu rutina a la app en tres pasos y planes destacados.',
+  'N:Aprende: «Cómo leer tus métricas».',
+  'N:Historial: series hechas por músculo en los últimos 7 días.',
+  'M:En el móvil, las pestañas de Rutinas caben en una fila que se desliza.',
+  'A:El aviso flotante vacío asomaba sobre la barra inferior y algunas etiquetas verdes se deformaban.']},
+ {v:'2.1',f:'16 de octubre de 2026',t:'Planes, boxeo y paso directo a la app',p:[
+  'N:Pestaña Planes con los de la web y las 16 plantillas de la app.',
+  'N:Pasar a Nefralis: código NEFRALIS_RUTINA_V1 por día para Rutinas → Importar / Exportar, y texto simple para Importar rutina.',
+  'N:Importar texto: códigos exportados por la app o notas sueltas.',
+  'N:Boxeo en la biblioteca y temporizador de asaltos.',
+  'N:Ejercicios propios, versiones y política de privacidad.']},
+ {v:'2.0',f:'16 de octubre de 2026',t:'La web se convierte en una herramienta',p:[
+  'N:Constructor de rutinas con panel de análisis en vivo.',
+  'N:Mis rutinas, modo Entrenar con doble progresión, récords y descanso automático.',
+  'N:Historial con volumen semanal, constancia y 1RM por ejercicio.',
+  'N:Biblioteca con los 216 ejercicios del catálogo de la app.',
+  'N:Aprende y Taller ampliados. Guardado en tu cuenta cuando es posible.']},
+ {v:'1.0',f:'15 de octubre de 2026',t:'Primera web',p:[
+  'N:Presentación, origen del nombre, manifiesto y ritual.',
+  'N:Móvil interactivo con la app, mentores, insignias y FAQ.',
+  'N:Doce colores de acento y fondos clásicos.']}
+];
+const TIPOS_V={N:['Nuevo','nuevo'],M:['Mejora','mejora'],A:['Arreglo','arreglo']};
+const fVer=Object.assign({tipo:'',fuente:'web',q:''},leerLS('fVer',{}));
+function pintarVersiones(){
+  guardarLS('fVer',fVer);
+  const nov=EXTRA.nov||[];const q=norm(fVer.q).trim();
+  const web=VERSIONES_WEB.map(x=>({...x,origen:'web',items:x.p.map(s=>{const t=s[1]===':'&&TIPOS_V[s[0]]?s[0]:'N';return{t,txt:s[1]===':'?s.slice(2):s}})}));
+  const app=nov.map(x=>({v:'',f:x.f,t:x.t,origen:'app',items:x.p.map(s=>({t:'',txt:s}))}));
+  const todas=(fVer.fuente==='web'?web:fVer.fuente==='app'?app:[...web,...app]);
+  const cuenta={N:0,M:0,A:0};web.forEach(x=>x.items.forEach(i=>cuenta[i.t]++));
+  $('#versionesStats').innerHTML=`<div><b>${VERSIONES_WEB.length}</b><span>versiones de la web</span></div><div><b>${cuenta.N}</b><span>novedades</span></div><div><b>${cuenta.M}</b><span>mejoras</span></div><div><b>${cuenta.A}</b><span>arreglos</span></div><div><b>${nov.length}</b><span>entregas de la app</span></div>`;
+  $('#versionesFiltros').innerHTML=`<div class="segmento" id="vFuente" style="max-width:420px">${[['web','Web'],['app','App'],['todo','Todo']].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${fVer.fuente===k}">${n}</button>`).join('')}</div>
+    <div class="chips">${[['','Todo'],['N','Nuevo'],['M','Mejora'],['A','Arreglo']].map(([k,n])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${fVer.tipo===k}" ${fVer.fuente==='app'&&k?'disabled':''}>${k?`<i class="tipo-pt ${TIPOS_V[k][1]}"></i>`:''}${n}</button>`).join('')}</div>
+    <div class="campo busca" style="flex:1 1 220px;max-width:340px"><label for="vQ" class="sr">Buscar en el historial</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="vQ" class="input" type="search" value="${esc(fVer.q)}" placeholder="Buscar un cambio…" autocomplete="off"></div>`;
+  const filtradas=todas.map(x=>({...x,items:x.items.filter(i=>(!fVer.tipo||i.t===fVer.tipo)&&(!q||norm(i.txt+' '+x.t).includes(q)))})).filter(x=>x.items.length);
+  $('#versionesWeb').innerHTML=filtradas.map((x,i)=>`<article class="version ${i===0&&x.origen==='web'&&x.v===VERSIONES_WEB[0].v?'ultima':''}">
+     <div class="v-marca ${x.origen}"><span class="num">${x.origen==='web'?'v'+x.v:'APP'}</span></div>
+     <details class="tarjeta v-cuerpo" ${i<2||q||fVer.tipo?'open':''}><summary><span class="v-fecha">${x.f.toUpperCase()}${x.origen==='web'&&x.v===VERSIONES_WEB[0].v?' · <b>ACTUAL</b>':''}${x.origen==='app'?' · NEFRALIS PARA ANDROID':''}</span><h3>${esc(x.t)}</h3><span class="v-cuenta">${x.items.length} ${x.items.length===1?'cambio':'cambios'}</span></summary>
+      <ul class="v-items">${x.items.map(it=>`<li>${it.t?`<span class="tipo ${TIPOS_V[it.t][1]}">${TIPOS_V[it.t][0]}</span>`:''}<span>${esc(it.txt)}</span></li>`).join('')}</ul></details></article>`).join('')||'<p class="tenue">Ningún cambio coincide con la búsqueda.</p>';
+  $('#versionesFiltros').onclick=e=>{const f=e.target.closest('[data-f]');if(f){fVer.fuente=f.dataset.f;if(f.dataset.f==='app')fVer.tipo='';pintarVersiones();return}const t=e.target.closest('[data-t]');if(t){fVer.tipo=t.dataset.t;pintarVersiones()}};
+  let tq=null;$('#vQ').oninput=e=>{fVer.q=e.target.value;clearTimeout(tq);tq=setTimeout(()=>{const p=e.target.selectionStart;pintarVersiones();const i=$('#vQ');i.focus();i.setSelectionRange(p,p)},200)};
+}
+alEntrar.versiones=pintarVersiones;
+
+
+/* política de privacidad: la de la app (AuthScreen.PoliticaPrivacidadScreen) puesta al día y la de esta web */
+const CONTACTO='';   /* correo de contacto: vacío en la versión pública; si se rellena, aparece con su botón de copiar */
+const PRIVACIDAD=[
+ ['1. Quiénes somos','Nefralis es una aplicación Android de entrenamiento y esta es su web. Las hace una sola persona como proyecto personal. Esta política explica qué datos se recogen, para qué y dónde se guardan.'],
+ ['2. Datos en tu dispositivo','Entrenamientos, rutinas, ejercicios, tareas, peso corporal, fotos de progreso y diario se guardan en la base de datos local de tu teléfono. El diario nunca se sube a ningún servidor.'],
+ ['3. Datos en la nube (opcional)','Si creas una cuenta para el módulo Social, se guardan en Firebase: tu correo y contraseña (gestionados por Firebase Authentication), un alias y un código de amigo, tus publicaciones, comentarios y reacciones, una foto de perfil opcional, tu lista de amigos y solicitudes, y tus sesiones de entrenamiento, que pueden ver tus amigos, tu gymbro y tu entrenador. Las notas de cada ejercicio no se suben salvo que lo actives en Social → Privacidad. Tu correo y tu fecha de nacimiento van en un documento privado que solo lees tú.'],
+ ['4. Análisis de comidas con IA','Si analizas una foto de comida, la imagen se envía a un servidor propio en Cloudflare que la pasa a un modelo de IA para estimar alimentos y macros. La imagen no se guarda ni se escribe en ningún registro; solo se conserva el resultado durante 24 horas para no cobrarte dos veces el mismo análisis, y un contador diario de usos. Las fotos de comidas de días anteriores se borran del móvil salvo que elijas conservarlas.'],
+ ['5. Para qué se usan','Los datos sociales sirven para enseñar tus publicaciones y sesiones a las personas que elijas y para mantener tus contactos. No se venden, alquilan ni ceden a terceros, ni se usan con fines publicitarios.'],
+ ['6. Tus derechos','Puedes exportar todos tus datos en un archivo, restaurarlos, borrar tus publicaciones, bloquear a cualquier persona sin que se le avise, cerrar sesión y eliminar tu cuenta desde la propia app. Al eliminarla, la app te dice por separado qué se borra de la nube y qué de este móvil.'],
+ ['7. Esta web','La web no usa cookies de seguimiento ni analítica. Tus rutinas, sesiones, perfil y preferencias se guardan en este navegador y, si has iniciado sesión en claude.ai, en un espacio privado de esta página que solo puedes leer tú. Si pides la opinión de la IA sobre una rutina, el texto de esa rutina y tu perfil (sexo, edad y peso) se envían a Claude para generar la respuesta. Para borrar lo guardado en el navegador, borra los datos del sitio. Si entras con tu cuenta de Nefralis, el acceso lo gestiona Firebase Authentication (la web nunca ve ni guarda tu contraseña) y la página lee de tu cuenta tu perfil y tus sesiones para enseñártelos: no escribe, no modifica ni borra nada, y no los envía a ningún otro sitio. La sesión queda guardada en este navegador hasta que pulses Cerrar sesión. El asistente funciona dentro de la página: tus preguntas no salen de tu navegador.'],
+ ['8. Cambios','Esta política se actualiza cuando cambia la app, la web o la ley. La fecha de abajo indica la última revisión, y los cambios relevantes se anotan en Versiones.'],
+ ['9. Contacto','Para cualquier duda sobre privacidad o para pedir que se borre tu cuenta: '+(CONTACTO||'escribe desde la app (Ajustes → Información → Feedback) o por nuestras redes.')]
+];
+(function(){
+  $('#privacidadTxt').innerHTML=PRIVACIDAD.map(([t,p],i)=>`<section class="ley" style="--i:${i}"><h2 class="sub">${esc(t)}</h2><p>${!CONTACTO?esc(p):esc(p).replace(esc(CONTACTO),`<span class="correo">${esc(CONTACTO)}</span> <button class="link-btn" type="button" data-copiar-correo>Copiar</button>`)}</p></section>`).join('')+
+   '<p class="nota" style="margin-top:20px">Última actualización: 16 de octubre de 2026. Texto pendiente de revisión legal.</p>';
+  $('#privacidadTxt').onclick=e=>{if(e.target.closest('[data-copiar-correo]'))copiarTexto(CONTACTO,'Correo copiado')};
+})();
+
+/* menú «Más» (móvil) */
+function abrirMas(){
+  const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
+    ${[['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+    <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
+    <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
+  $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
+}
