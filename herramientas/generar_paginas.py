@@ -25,7 +25,7 @@ def num(x, d=1):
 n0 = lambda x: num(x, 0)
 
 # ─────────── datos ───────────
-AL = cargar('alimentos.json'); UM = cargar('umbrales.json'); CAT = cargar('catalogo.json'); EXTRA = cargar('extra.json')
+AL = cargar('alimentos.json'); _X = cargar('alimentos_extra.json'); AL += _X['nuevos']; MICRO = _X['micro']; UM = cargar('umbrales.json'); CAT = cargar('catalogo.json'); EXTRA = cargar('extra.json')
 REGRUPO = {'Huevos': 'huevo clara huevo_frito huevo_revuelto',
   'Cereales, pan y féculas': 'avena_cocida pan_centeno tortitas gofre granola tortilla_maiz patata_asada',
   'Verduras': 'coliflor zanahoria_cocida esparragos pimiento_verde espinacas_crudas lechuga_iceberg col remolacha',
@@ -35,13 +35,14 @@ REGRUPO = {'Huevos': 'huevo clara huevo_frito huevo_revuelto',
   'Frutos secos y grasas': 'anacardos pistachos chia pipas'}
 reg = {i: g for g, ids in REGRUPO.items() for i in ids.split()}
 ORDEN_G = ['Carnes y aves', 'Pescado y marisco', 'Huevos', 'Lácteos', 'Cereales, pan y féculas', 'Legumbres', 'Verduras', 'Frutas',
-           'Frutos secos y grasas', 'Dulces, bebidas y otros', 'Platos españoles']
+           'Frutos secos y grasas', 'Dulces, bebidas y otros', 'Comida rápida y preparados', 'Platos españoles']
 usados = set()
 for a in AL:
     a['gr'] = reg.get(a['id'], 'Platos españoles' if a['gr'] == 'Platos' else a['gr'])
     assert a['gr'] in ORDEN_G, a
     s = slug(a['n']); assert s not in usados, s; usados.add(s); a['s'] = s
-    a['es'] = [x for x in a['al'] if not re.fullmatch(r"[a-z' -]+", x) or x in ('pollo','pavo','ternera','cerdo','bistec','solomillo','entrecot','hamburguesa','contramuslo','beicon','panceta','cordero','bacalao','langostinos','camarones','huevo','huevos','claras','leche','yogur','queso','arroz','espaguetis','macarrones','pan','frijoles','potaje','repollo','lombarda','quinua')]
+    a['mi'] = MICRO.get(a['id'], {})
+    a['es'] = a['al'] if a['id'].startswith('x_') else [x for x in a['al'] if not re.fullmatch(r"[a-z' -]+", x) or x in ('pollo','pavo','ternera','cerdo','bistec','solomillo','entrecot','hamburguesa','contramuslo','beicon','panceta','cordero','bacalao','langostinos','camarones','huevo','huevos','claras','leche','yogur','queso','arroz','espaguetis','macarrones','pan','frijoles','potaje','repollo','lombarda','quinua')]
     a['es'] = [x for x in a['es'] if slug(x) != slug(a['n'])]
 
 ESC, TOP = UM['esc'], UM['top']
@@ -126,8 +127,8 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
 <footer class="s-pie"><div class="s-wrap">
   <div class="s-pie-in">
     <div><a class="s-marca" href="{r}"><img src="{r}assets/logo64.png" alt="" width="34" height="34" loading="lazy"><span>NEFRALIS</span></a><p style="margin-top:10px">Entrena. Comparte. Progresa.</p></div>
-    <nav aria-label="Calorías"><b>Calorías</b><a href="{r}calorias/">Tabla de calorías</a><a href="{r}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a href="{r}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a></nav>
-    <nav aria-label="Entrenar"><b>Entrenar</b><a href="{r}ejercicios/">Ejercicios y niveles de fuerza</a><a href="{r}rutinas/">Rutinas de gimnasio</a><a href="{r}#rutinas">Generador de rutinas</a></nav>
+    <nav aria-label="Calorías"><b>Calorías</b><a href="{r}calorias/">Tabla de calorías</a><a href="{r}calorias/calculadora-calorias-diarias/">Calorías diarias y macros</a><a href="{r}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a href="{r}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a></nav>
+    <nav aria-label="Entrenar"><b>Entrenar</b><a href="{r}ejercicios/">Ejercicios y niveles de fuerza</a><a href="{r}ejercicios/calculadora-1rm/">Calculadora de 1RM</a><a href="{r}rutinas/">Rutinas de gimnasio</a><a href="{r}#rutinas">Generador de rutinas</a></nav>
     <nav aria-label="Nefralis"><b>Nefralis</b><a href="{r}#app">La app</a><a href="{r}#entrenadores">Entrenadores</a><a href="{r}#cuenta">Mi cuenta</a><a href="{r}#privacidad">Privacidad</a></nav>
   </div>
   <p class="s-pie-base">Don’t Be Afraid. · Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
@@ -169,6 +170,20 @@ RANKINGS = [
   'Ordenados de menos a más calorías por 100 g. Arriba, los que más llenan el plato por menos energía.'),
  ('alimentos-con-mas-calorias', 'Alimentos con más calorías', 'Los alimentos más calóricos por cada 100 g', lambda a: -a['k'], lambda a: True, None,
   'Los más densos en energía: útiles para ganar peso y fáciles de pasarse sin darse cuenta.'),
+ ('alimentos-con-mas-fibra', 'Alimentos con más fibra', 'Alimentos ricos en fibra: los que más tienen por 100 g', lambda a: -a['mi'].get('fi', 0), lambda a: a['mi'].get('fi', 0) > 0,
+  ('Fibra', lambda a: num(a['mi']['fi']) + ' g'), 'Ordenados por gramos de fibra en 100 g de alimento.'),
+ ('alimentos-ricos-en-hierro', 'Alimentos ricos en hierro', 'Alimentos ricos en hierro: tabla por 100 g', lambda a: -a['mi'].get('fe', 0), lambda a: a['mi'].get('fe', 0) > 0,
+  ('Hierro', lambda a: num(a['mi']['fe']) + ' mg'), 'Ordenados por miligramos de hierro en 100 g de alimento.'),
+ ('alimentos-ricos-en-calcio', 'Alimentos ricos en calcio', 'Alimentos ricos en calcio: tabla por 100 g', lambda a: -a['mi'].get('ca', 0), lambda a: a['mi'].get('ca', 0) > 0,
+  ('Calcio', lambda a: n0(a['mi']['ca']) + ' mg'), 'Ordenados por miligramos de calcio en 100 g de alimento.'),
+ ('alimentos-ricos-en-potasio', 'Alimentos ricos en potasio', 'Alimentos ricos en potasio: tabla por 100 g', lambda a: -a['mi'].get('pot', 0), lambda a: a['mi'].get('pot', 0) > 0,
+  ('Potasio', lambda a: n0(a['mi']['pot']) + ' mg'), 'Ordenados por miligramos de potasio en 100 g de alimento.'),
+ ('alimentos-ricos-en-magnesio', 'Alimentos ricos en magnesio', 'Alimentos ricos en magnesio: tabla por 100 g', lambda a: -a['mi'].get('mg', 0), lambda a: a['mi'].get('mg', 0) > 0,
+  ('Magnesio', lambda a: n0(a['mi']['mg']) + ' mg'), 'Ordenados por miligramos de magnesio en 100 g de alimento.'),
+ ('alimentos-con-vitamina-c', 'Alimentos con vitamina C', 'Alimentos con más vitamina C por 100 g', lambda a: -a['mi'].get('vc', 0), lambda a: a['mi'].get('vc', 0) > 0,
+  ('Vitamina C', lambda a: num(a['mi']['vc']) + ' mg'), 'Ordenados por miligramos de vitamina C en 100 g de alimento.'),
+ ('alimentos-con-menos-azucar', 'Dulces y bebidas: cuánto azúcar tienen', 'Azúcar de dulces, bebidas y salsas por 100 g', lambda a: -a['mi'].get('az', 0), lambda a: a['gr'] == 'Dulces, bebidas y otros' and 'az' in a['mi'],
+  ('Azúcares', lambda a: num(a['mi']['az']) + ' g'), 'Gramos de azúcares en 100 g de dulces, bebidas y salsas, de más a menos.'),
  ('alimentos-ricos-en-hidratos', 'Alimentos ricos en hidratos', 'Alimentos con más hidratos de carbono por cada 100 g', lambda a: -a['h'], lambda a: a['h'] > 0, None,
   'Ordenados por gramos de hidratos de carbono en 100 g.'),
 ]
@@ -184,12 +199,24 @@ for a in AL:
     prot_txt = ('es una fuente de proteína muy densa' if pk >= 10 else 'es una buena fuente de proteína' if pk >= 5 else 'aporta poca proteína para sus calorías')
     cant = [(f'{c} g', c) for c in (50, 100, 150, 200)] + ([(f'1 unidad <small>({n0(u)} g)</small>', u), (f'2 unidades <small>({n0(u * 2)} g)</small>', u * 2)] if u else [])
     filas = ''.join(f'<tr><td>{et}</td><td>{n0(k * c / 100)}</td><td>{num(p * c / 100)} g</td><td>{num(h * c / 100)} g</td><td>{num(g * c / 100)} g</td></tr>' for et, c in cant)
+    mi = a['mi']
+    FM = [('fi', 'Fibra', 'g', 1), ('az', 'Azúcares', 'g', 1), ('sat', 'Grasas saturadas', 'g', 1), ('col', 'Colesterol', 'mg', 0), ('na', 'Sodio', 'mg', 0),
+          ('pot', 'Potasio', 'mg', 0), ('ca', 'Calcio', 'mg', 0), ('fe', 'Hierro', 'mg', 2), ('mg', 'Magnesio', 'mg', 0), ('vc', 'Vitamina C', 'mg', 1), ('ag', 'Agua', 'g', 0)]
+    racion = u or 100
+    mas = ''
+    if mi:
+        fm = ''.join(f'<tr><td>{t}</td><td>{num(mi[c], d)} {un}</td>' + (f'<td>{num(mi[c] * u / 100, d)} {un}</td>' if u else '') + '</tr>' for c, t, un, d in FM if c in mi)
+        if 'na' in mi: fm += f'<tr><td>Sal (equivalente)</td><td>{num(mi["na"] * 2.5 / 1000, 2)} g</td>' + (f'<td>{num(mi["na"] * 2.5 / 1000 * u / 100, 2)} g</td>' if u else '') + '</tr>'
+        if mi.get('alc'): fm += f'<tr><td>Alcohol</td><td>{num(mi["alc"])} g</td>' + ('<td></td>' if u else '') + '</tr>'
+        mas = f'<h2 style="margin-top:38px">Fibra, azúcares, sal y minerales</h2><div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Nutriente</th><th>Por 100 g</th>{"<th>Por unidad</th>" if u else ""}</tr></thead><tbody>{fm}</tbody></table></div>'
     grupo = sorted([b for b in AL if b['gr'] == a['gr']], key=lambda b: b['k'])
     pos = grupo.index(a) + 1
     pares = [(f'¿Cuántas calorías tienen 100 g de {a["n"]}?', f'100 g de {a["n"]} tienen {n0(k)} kcal, con {num(p)} g de proteína, {num(h)} g de hidratos de carbono y {num(g)} g de grasa.')]
     if u:
         pares.append((f'¿Cuántas calorías tiene 1 unidad de {a["n"]}?', f'Una unidad de {a["n"]} pesa unos {n0(u)} g y aporta {n0(k * u / 100)} kcal y {num(p * u / 100)} g de proteína. Dos unidades: {n0(k * u / 50)} kcal.'))
     pares.append((f'¿Cuánta proteína tiene {a["n"]}?', f'{N} tiene {num(p)} g de proteína por cada 100 g, es decir, {num(pk)} g de proteína por cada 100 kcal: {prot_txt}.'))
+    if 'fi' in mi and 'az' in mi:
+        pares.append((f'¿Cuánta fibra y cuánto azúcar tiene {a["n"]}?', f'Por cada 100 g, {a["n"]} tiene {num(mi["fi"])} g de fibra y {num(mi["az"])} g de azúcares' + (f', además de {n0(mi["na"])} mg de sodio ({num(mi["na"] * 2.5 / 1000, 2)} g de sal).' if 'na' in mi else '.')))
     pares.append((f'¿{N} engorda?', f'Ningún alimento engorda por sí solo: depende de las calorías totales del día. {N} es {densidad(k)} ({n0(k)} kcal por 100 g) y el {n0(pct[domina])} % de sus calorías viene de {"la" if domina != "hidratos" else "los"} {domina}.'))
     fq, fld = faq(pares)
     cuerpo = f'''<section class="s-hero"{{FONDO}}><div class="s-wrap s-hero-dos"><div>{{MIGAS}}
@@ -207,6 +234,7 @@ for a in AL:
   <p>Dentro de <a href="{{R}}calorias/#{slug(a["gr"])}">{e(a["gr"].lower())}</a> ocupa el puesto {pos} de {len(grupo)} de menos a más calorías.</p></div>
   <h2 style="margin-top:38px">Calorías según la cantidad</h2>
   <div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Cantidad</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th></tr></thead><tbody>{filas}</tbody></table></div>
+  {mas}
   <p class="s-nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f'Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> (SR Legacy, dominio público).'}</p>
 </div></section>
 {ANUNCIO}
@@ -217,9 +245,9 @@ for a in AL:
 </div></section>
 <section class="s-sec"><div class="s-wrap">
   <h2>Preguntas frecuentes</h2>{fq}
-  <div class="s-chips" style="margin-top:26px"><a class="s-chip" href="{{R}}calorias/">Analizar una comida completa</a><a class="s-chip" href="{{R}}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a class="s-chip" href="{{R}}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a></div>
+  <div class="s-chips" style="margin-top:26px"><a class="s-chip" href="{{R}}calorias/">Analizar una comida completa</a><a class="s-chip" href="{{R}}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a class="s-chip" href="{{R}}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a><a class="s-chip" href="{{R}}calorias/alimentos-con-mas-fibra/">Alimentos con más fibra</a><a class="s-chip" href="{{R}}calorias/alimentos-ricos-en-hierro/">Alimentos ricos en hierro</a></div>
 </div></section>'''
-    pagina(f'calorias/{a["s"]}/', 'calorias', f'{N}: calorías y macros por 100 g y por ración | Nefralis',
+    pagina(f'calorias/{a["s"]}/', 'calorias', f'{N}: calorías y macros por 100 g | Nefralis',
            f'{N}: {n0(k)} kcal por 100 g, {num(p)} g de proteína, {num(h)} g de hidratos y {num(g)} g de grasa. Calcula las calorías de tu ración' + (f' o por unidad ({n0(k * u / 100)} kcal).' if u else '.'),
            cuerpo, [('Calorías', 'calorias/'), (N, f'calorias/{a["s"]}/')], [fld])
 
@@ -244,6 +272,7 @@ pagina('calorias/', 'calorias', 'Calorías y macros de los alimentos: tabla y ca
 <section class="s-sec"><div class="s-wrap s-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div></section>
 {ANUNCIO}
 <section class="s-sec"><div class="s-wrap"><h2>Tabla de calorías por alimento</h2><p>Kilocalorías por 100 g. Entra en cada alimento para ver sus macros, calcular tu ración y compararlo con los de su grupo.</p>
+<div class="s-chips"><a class="s-chip" href="{{R}}calorias/calculadora-calorias-diarias/">Calculadora de calorías diarias y macros</a></div>
 <div class="s-filtro"><label class="s-salto" for="fAl">Filtrar alimentos</label><input class="s-campo" id="fAl" type="search" placeholder="Filtrar la tabla: queso, arroz, lentejas…" data-filtra="dirAl"></div>
 <div id="dirAl">{grupos}</div><p class="s-vacio" hidden>Ningún alimento coincide.</p>
 <p class="s-nota">{FUENTE}</p></div></section>
@@ -262,6 +291,12 @@ for x in EJ:
     var = [y for y in EJ if y['f'] == x['f'] and y is not x]
     base = porId.get(x['b']) if x.get('b') else None
     filas = ''.join(f'<tr{" class=yo" if False else ""}><td><b>{ESC[i]}</b></td><td>{num(TOP[i], 1)} %</td><td>{num(umbral(x, "h", i, 80))}{" kg" if t == 0 else ""}</td><td>{num(umbral(x, "m", i, 65))}{" kg" if t == 0 else ""}</td><td data-um>{num(umbral(x, "h", i, 80))}</td></tr>' for i in range(12))
+    porpeso = ''
+    if t == 0:
+        NIV = [1, 3, 5, 6, 7]
+        def tb(sexo, pesos):
+            return f'<div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>{"Hombre" if sexo == "h" else "Mujer"} · peso corporal</th>{"".join(f"<th>{ESC[i]}</th>" for i in NIV)}</tr></thead><tbody>' + ''.join(f'<tr><td><b>{pc} kg</b></td>{"".join(f"<td>{num(umbral(x, sexo, i, pc))} kg</td>" for i in NIV)}</tr>' for pc in pesos) + '</tbody></table></div>'
+        porpeso = f'''<section class="s-sec"><div class="s-wrap"><h2>{e(N)}: kilos por peso corporal</h2><p>1RM con el que se entra en cada escalón según lo que pesas. Hoplita es el nivel medio (top 50 %); Gladiador, el 10 % mejor.</p>{tb("h", (60, 70, 80, 90, 100, 110))}{tb("m", (50, 60, 70, 80, 90))}<p class="s-nota">Redondeado a medio kilo. Para repeticiones distintas de 1, usa la calculadora de arriba: estima tu 1RM.</p></div></section>'''
     que = '1RM en kg' if t == 0 else 'segundos' if t == 2 else 'repeticiones seguidas'
     medio = f'{num(umbral(x, "h", 3, 80))} {uni(x)}'; medio_m = f'{num(umbral(x, "m", 3, 65))} {uni(x)}'
     bueno = f'{num(umbral(x, "h", 6, 80))} {uni(x)}'; bueno_m = f'{num(umbral(x, "m", 6, 65))} {uni(x)}'
@@ -285,7 +320,7 @@ for x in EJ:
     cuerpo = f'''<section class="s-hero"{{FONDO}}><div class="s-wrap s-hero-dos"><div>{{MIGAS}}
   <span class="s-ante">Ejercicio · {e(x["m"])}</span><h1>{e(N)}</h1>
   <p class="s-lead">{e(x["d"])}</p>
-  <div class="s-chips"><a class="s-chip" href="{{R}}ejercicios/#{slug(x["m"])}">{f'<img src="{{R}}{img}" alt="" width="22" height="22">' if img else ''}{e(x["m"])}</a><span class="s-chip">{EQ[x["eq"]]}</span><span class="s-chip">{"Peso y repeticiones" if t == 0 else "Repeticiones" if t == 1 else "Tiempo"}</span>{f'<a class="s-chip" href="{{R}}ejercicios/{base["s"]}/">Variante de {e(base["n"].lower())}</a>' if base else ''}</div>
+  <div class="s-chips"><a class="s-chip" href="{{R}}ejercicios/{"ejercicios-de-" + slug(x["m"]) + "/" if sum(1 for y in EJ if y["m"] == x["m"]) >= 3 else "#" + slug(x["m"])}">{f'<img src="{{R}}{img}" alt="" width="22" height="22">' if img else ''}{e(x["m"])}</a><span class="s-chip">{EQ[x["eq"]]}</span><span class="s-chip">{"Peso y repeticiones" if t == 0 else "Repeticiones" if t == 1 else "Tiempo"}</span>{f'<a class="s-chip" href="{{R}}ejercicios/{base["s"]}/">Variante de {e(base["n"].lower())}</a>' if base else ''}</div>
   </div><div data-w="fuerza" data-id="{x["id"]}"></div></div></section>
 {tecnica}
 <section class="s-sec"><div class="s-wrap"><h2>¿Cuánto {e(n)} es mucho? Niveles por {que}</h2>
@@ -293,12 +328,13 @@ for x in EJ:
   <div class="s-tabla-caja"><table class="s-tabla" data-tabla-escalones{" data-ratio=1" if t == 0 else ""}><thead><tr><th>Escalón</th><th>Top</th><th>Hombre{" · 80 kg" if t == 0 else ""}</th><th>Mujer{" · 65 kg" if t == 0 else ""}</th><th>Tú</th></tr></thead><tbody>{filas}</tbody></table></div>
   <p class="s-nota"><span data-tabla-pie>{"La columna «Tú» usa los datos de la calculadora." if t == 0 else ""}</span> Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.</p>
 </div></section>
+{porpeso}
 {ANUNCIO}
 {variantes}
 <section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}
   <div class="s-chips" style="margin-top:26px"><a class="s-chip" href="{{R}}ejercicios/">Todos los ejercicios</a><a class="s-chip" href="{{R}}#ejercicios">Mapa muscular interactivo</a><a class="s-chip" href="{{R}}rutinas/">Rutinas con este ejercicio</a></div>
 </div></section>'''
-    pagina(f'ejercicios/{x["s"]}/', 'ejercicios', f'{N}: técnica, niveles de fuerza y variantes | Nefralis',
+    pagina(f'ejercicios/{x["s"]}/', 'ejercicios', f'{N}: técnica y niveles de fuerza | Nefralis',
            (f'{N}: cuánto deberías levantar según tu peso (nivel medio: {medio} con 80 kg), ' if t == 0 else f'{N}: cuántas {"repeticiones" if t == 1 else "segundos"} son un buen nivel (medio: {medio}), ') + f'{"técnica paso a paso, " if f else ""}músculo trabajado ({x["m"].lower()}) y variantes.',
            cuerpo, [('Ejercicios', 'ejercicios/'), (N, f'ejercicios/{x["s"]}/')], [fld])
 
@@ -314,7 +350,8 @@ pagina('ejercicios/', 'ejercicios', 'Ejercicios de gimnasio: técnica y niveles 
        f'''<section class="s-hero"{{FONDO}}><div class="s-wrap s-hero-dos"><div>{{MIGAS}}<span class="s-ante">Análisis de ejercicios</span><h1>¿Cuánto <em>deberías levantar</em>?</h1>
 <p class="s-lead">Elige un ejercicio, escribe tu marca y mira en qué escalón estás y a cuánta gente superas. Después, entra en cada ejercicio: técnica, variantes y la tabla completa de niveles. <b>{len(EJ)} ejercicios.</b></p></div><div data-w="fuerza"></div></div></section>
 <section class="s-sec"><div class="s-wrap"><h2>Todos los ejercicios, por músculo</h2><p>Cada ficha tiene su calculadora de nivel, los umbrales de los 12 escalones y sus variantes.</p>
-<div class="s-filtro"><label class="s-salto" for="fEj">Filtrar ejercicios</label><input class="s-campo" id="fEj" type="search" placeholder="Filtrar: press, sentadilla, mancuernas, bíceps…" data-filtra="dirEj"><a class="s-btn sec" href="{{R}}#ejercicios">Mapa muscular</a></div>
+<div class="s-filtro"><label class="s-salto" for="fEj">Filtrar ejercicios</label><input class="s-campo" id="fEj" type="search" placeholder="Filtrar: press, sentadilla, mancuernas, bíceps…" data-filtra="dirEj"><a class="s-btn sec" href="{{R}}ejercicios/calculadora-1rm/">Calculadora de 1RM</a></div>
+<div class="s-chips">{''.join(f'<a class="s-chip" href="{{R}}ejercicios/ejercicios-de-{slug(m)}/">Ejercicios de {e(m.lower())}</a>' for m in MUSCULOS if sum(1 for x in EJ if x["m"] == m) >= 3)}</div>
 <div id="dirEj">{grupos}</div><p class="s-vacio" hidden>Ningún ejercicio coincide.</p></div></section>
 {ANUNCIO}
 <section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>''',
@@ -364,6 +401,60 @@ pagina('rutinas/', 'rutinas', 'Rutinas de gimnasio: plantillas y generador grati
 {ANUNCIO}
 <section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>''',
        [('Rutinas', 'rutinas/')], [fld])
+
+
+# ─────────── páginas por músculo ───────────
+CON_PAGINA = {m for m in {x['m'] for x in EJ} if sum(1 for x in EJ if x['m'] == m) >= 3}
+for m in sorted(CON_PAGINA):
+    lista = [x for x in EJ if x['m'] == m]
+    porEq = {}
+    for x in lista: porEq.setdefault(EQ[x['eq']], []).append(x)
+    def fila(x):
+        t = x['t0']; un = uni(x)
+        return f'<tr><td><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a></td><td>{EQ[x["eq"]]}</td><td>{num(umbral(x, "h", 3, 80))} {un}</td><td>{num(umbral(x, "m", 3, 65))} {un}</td><td>{num(umbral(x, "h", 6, 80))} {un}</td></tr>'
+    tablas = ''.join(f'<h3 style="margin-top:30px">Con {eq.lower()} <span style="color:var(--fg-3);font-weight:600">· {len(xs)}</span></h3><div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Ejercicio</th><th>Material</th><th>Nivel medio · hombre 80 kg</th><th>Nivel medio · mujer 65 kg</th><th>Nivel alto · hombre 80 kg</th></tr></thead><tbody>{"".join(fila(x) for x in xs)}</tbody></table></div>' for eq, xs in sorted(porEq.items(), key=lambda kv: -len(kv[1])))
+    img = MUSC_IMG(m); ml = m.lower()
+    fq, fld = faq([
+        (f'¿Cuántos ejercicios de {ml} hay que hacer?', f'Para la mayoría basta con 2 o 3 ejercicios de {ml} por sesión y entre 10 y 20 series a la semana, repartidas en dos días. Aquí tienes {len(lista)} para elegir según tu material.'),
+        (f'¿Cuál es el mejor ejercicio de {ml}?', f'El que puedes hacer con buena técnica, cargar cada vez más y repetir semana tras semana. Empieza por un básico pesado y añade uno o dos de aislamiento.'),
+        ('¿Qué significa «nivel medio»?', 'Es el escalón Hoplita de Nefralis: la marca que alcanza la mitad de quienes entrenan. En ejercicios con peso es el 1RM; en los de peso corporal, repeticiones seguidas. «Nivel alto» es Gladiador, el 10 % mejor.')])
+    pagina(f'ejercicios/ejercicios-de-{slug(m)}/', 'ejercicios', f'Ejercicios de {ml}: {len(lista)} ejercicios con sus niveles de fuerza | Nefralis',
+           f'{len(lista)} ejercicios de {ml} con barra, mancuernas, máquina, polea y peso corporal. Cada uno con su técnica y con el peso que marca un nivel medio y un nivel alto.',
+           f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">{len(lista)} ejercicios</span><h1>Ejercicios de <em>{e(ml)}</em></h1>'
+           f'<p class="s-lead">Todos los ejercicios de {e(ml)} del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.</p>'
+           f'<div class="s-chips">{"".join(f"""<a class="s-chip" href="{{R}}ejercicios/ejercicios-de-{slug(o)}/">{e(o)}</a>""" for o in MUSCULOS if o in CON_PAGINA and o != m)}</div></div></section>'
+           f'<section class="s-sec"><div class="s-wrap"><h2>Los {len(lista)} ejercicios de {e(ml)}</h2><p>Entra en cada uno para ver su técnica, sus variantes y la tabla completa de escalones con tu peso.</p>{tablas}'
+           f'<p class="s-nota">Nivel medio = escalón Hoplita (top 50 %); nivel alto = Gladiador (top 10 %). Baremo propio de la app Nefralis, orientativo.</p></div></section>{ANUNCIO}'
+           f'<section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>',
+           [('Ejercicios', 'ejercicios/'), (f'Ejercicios de {ml}', f'ejercicios/ejercicios-de-{slug(m)}/')], [fld])
+
+# ─────────── calculadoras ───────────
+fq, fld = faq([
+ ('¿Qué es el 1RM?', 'La repetición máxima: el mayor peso que puedes levantar una sola vez con buena técnica. Se usa para medir tu fuerza y para programar los pesos de entrenamiento como porcentajes.'),
+ ('¿Qué fórmula se usa?', 'Epley: peso × (1 + repeticiones / 30), y Brzycki: peso × 36 / (37 − repeticiones). Con pocas repeticiones dan casi lo mismo; la app de Nefralis usa Epley para tus niveles.'),
+ ('¿Es fiable?', 'Bastante con series de 1 a 10 repeticiones cerca del fallo. Con series muy largas, la estimación se aleja de la realidad.'),
+ ('¿Tengo que probar mi 1RM real?', 'No hace falta. Estimarlo con una serie de 3 a 6 repeticiones es más seguro y suficiente para programar.')])
+pagina('ejercicios/calculadora-1rm/', 'ejercicios', 'Calculadora de 1RM: repetición máxima y porcentajes | Nefralis',
+       'Calcula tu 1RM (repetición máxima) a partir del peso y las repeticiones con las fórmulas de Epley y Brzycki, y la tabla de porcentajes para programar tus series.',
+       f'''<section class="s-hero"{{FONDO}}><div class="s-wrap s-hero-dos"><div>{{MIGAS}}<span class="s-ante">Calculadora</span><h1>Calculadora de <em>1RM</em></h1>
+<p class="s-lead">Escribe el peso y las repeticiones de tu mejor serie y obtén tu repetición máxima estimada y los kilos de cada porcentaje.</p>
+<div class="s-chips"><a class="s-chip" href="{{R}}ejercicios/">¿En qué nivel estoy?</a><a class="s-chip" href="{{R}}ejercicios/press-banca-con-barra/">Niveles de press banca</a><a class="s-chip" href="{{R}}ejercicios/sentadilla-con-barra/">Niveles de sentadilla</a></div></div><div data-w="rm"></div></div></section>
+<section class="s-sec"><div class="s-wrap"><h2>Cómo usar tu 1RM</h2><div class="s-prosa"><p><b>Fuerza:</b> series de 1 a 5 repeticiones entre el 85 y el 95 % de tu 1RM, con descansos largos.</p><p><b>Músculo:</b> series de 6 a 12 repeticiones entre el 65 y el 85 %, cerca del fallo.</p><p><b>Resistencia:</b> más de 12 repeticiones por debajo del 65 %.</p><p>Vuelve a calcularlo cada pocas semanas: si con el mismo peso haces más repeticiones, tu 1RM ha subido.</p></div></div></section>
+{ANUNCIO}<section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>''',
+       [('Ejercicios', 'ejercicios/'), ('Calculadora de 1RM', 'ejercicios/calculadora-1rm/')], [fld])
+fq, fld = faq([
+ ('¿Cuántas calorías necesito al día?', 'Depende de tu sexo, edad, altura, peso y actividad. La calculadora estima tu metabolismo basal con la fórmula de Mifflin-St Jeor y lo multiplica por tu nivel de actividad.'),
+ ('¿Cuántas calorías para adelgazar?', 'Un déficit moderado, en torno al 15 % por debajo de tu gasto, permite perder grasa sin perder mucho músculo ni pasar hambre. La calculadora lo aplica al elegir «Perder».'),
+ ('¿Cuánta proteína necesito?', 'Si entrenas fuerza, entre 1,6 y 2,2 g por kilo de peso corporal al día. La calculadora usa 1,6 g/kg para mantener, 1,8 para ganar y 2 para perder.'),
+ ('¿Y los hidratos y la grasa?', 'La grasa, alrededor del 25 % de las calorías, con un mínimo de 0,6 g por kilo. Los hidratos, el resto.')])
+pagina('calorias/calculadora-calorias-diarias/', 'calorias', 'Calculadora de calorías diarias y macros | Nefralis',
+       'Calcula cuántas calorías necesitas al día para perder, mantener o ganar peso, y tu reparto de proteína, hidratos y grasa. Fórmula de Mifflin-St Jeor. Gratis y sin cuenta.',
+       f'''<section class="s-hero"{{FONDO}}><div class="s-wrap s-hero-dos"><div>{{MIGAS}}<span class="s-ante">Calculadora</span><h1>Calorías diarias y <em>macros</em></h1>
+<p class="s-lead">Tu gasto diario, las calorías de tu objetivo y cuánta proteína, hidratos y grasa te tocan. Después, suma tus comidas en el analizador.</p>
+<div class="s-chips"><a class="s-chip" href="{{R}}calorias/">Analizar una comida</a><a class="s-chip" href="{{R}}calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a></div></div><div data-w="necesidades"></div></div></section>
+<section class="s-sec"><div class="s-wrap"><h2>Cómo se calcula</h2><div class="s-prosa"><p><b>Metabolismo basal (Mifflin-St Jeor):</b> 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad, más 5 en hombres o menos 161 en mujeres.</p><p><b>Gasto diario:</b> el basal multiplicado por tu actividad: 1,2 sedentario, 1,375 ligero, 1,55 moderado, 1,725 alto y 1,9 muy alto.</p><p><b>Objetivo:</b> un 15 % menos para perder y un 10 % más para ganar.</p><p>Es un punto de partida. Pésate varios días por semana y, si en 2-3 semanas el peso no se mueve como esperas, sube o baja 100-200 kcal.</p></div></div></section>
+{ANUNCIO}<section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>''',
+       [('Calorías', 'calorias/'), ('Calculadora de calorías diarias', 'calorias/calculadora-calorias-diarias/')], [fld])
 
 # ─────────── sitemap y robots ───────────
 urls = [BASE] + SITEMAP

@@ -165,7 +165,26 @@ function wFiltro(inp){
     if(vacio)vacio.hidden=!!hay});
 }
 
-const W={gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza};
+/* ───────── 1RM y porcentajes ───────── */
+function wRm(el){
+  const v=Object.assign({kg:80,reps:5},LS.leer('rm',{}));
+  el.innerHTML=`<div class="w-tit"><b>Tu repetición máxima</b><span>Epley y Brzycki</span></div>
+    <div class="w-fila"><label class="w-c"><span>Peso · kg</span><input class="w-in" data-k="kg" type="number" inputmode="decimal" min="0" step="0.5" value="${v.kg}"></label>
+      <label class="w-c"><span>Repeticiones</span><input class="w-in" data-k="reps" type="number" inputmode="numeric" min="1" max="30" value="${v.reps}"></label></div><div class="w-res" aria-live="polite"></div>`;
+  const res=$('.w-res',el);
+  const pinta=()=>{
+    if(!(v.kg>0)||!(v.reps>=1)){res.innerHTML='<p class="w-ayuda">Escribe el peso y las repeticiones.</p>';return}
+    const ep=v.reps<=1?v.kg:v.kg*(1+v.reps/30),br=v.reps<=1?v.kg:v.reps<37?v.kg*36/(37-v.reps):ep;
+    res.innerHTML=`<div class="w-cifras" style="grid-template-columns:1fr 1fr"><div class="w-cifra k"><b>${n1(ep)} kg</b><span>1RM · Epley</span></div><div class="w-cifra g"><b>${n1(br)} kg</b><span>1RM · Brzycki</span></div></div>
+      <div class="s-tabla-caja" style="margin-top:14px"><table class="s-tabla"><thead><tr><th>% del 1RM</th><th>Peso</th><th>Reps aprox.</th></tr></thead><tbody>${[95,90,85,80,75,70,65,60,50].map(p=>`<tr><td>${p} %</td><td>${n1(Math.round(ep*p/100*2)/2)} kg</td><td>${Math.max(1,Math.round(30*(100/p-1)))}</td></tr>`).join('')}</tbody></table></div>
+      <p class="w-ayuda">Pesos redondeados a medio kilo, sobre el 1RM de Epley.</p>`;
+    LS.guardar('rm',v);
+  };
+  el.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){v[k]=num(e.target.value);pinta()}});
+  pinta();
+}
+
+const W={gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza,rm:wRm};
 function montar(raiz=document){
   $$('[data-w]',raiz).forEach(el=>{if(el.dataset.listo)return;el.dataset.listo='1';el.classList.add('w');W[el.dataset.w]&&W[el.dataset.w](el)});
   $$('[data-filtra]',raiz).forEach(i=>{if(i.dataset.listo)return;i.dataset.listo='1';wFiltro(i)});
