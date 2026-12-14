@@ -15,6 +15,44 @@ const ENT_PASOS=[
  ['Tu alumno te lo pide','Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.'],
  ['Aceptas y empiezas','Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.']
 ];
+/* v6.3 · Lo que viene para entrenadores (dosier §06–07). Estados de la promesa editorial: «Ya en la app» y «En diseño». */
+const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>';
+const COACH_DISENO=[
+ ['resumen','Tus alumnos, en el ordenador','La misma bandeja que ya ordena a tus alumnos en la app, en pantalla grande: quién necesita un vistazo y por qué. Si no es el momento, lo aplazas con un motivo.'],
+ ['diario','La indicación llega a la siguiente sesión','Dejas el comentario en la sesión o en el ejercicio y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.'],
+ ['rutina','Un editor de bloques','Duplica una semana, cambia una variable en varias series y compara antes de enviar. Lo que tu alumno ya entrenó no se reescribe.'],
+ ['calendario','La revisión de la semana','Tres preguntas: qué pudo completar, qué tuvo que cambiar y qué necesita de ti. Puede saltarse una semana sin penalización.'],
+ ['ia','Una IA que resume, no que decide','Te cuenta hechos enlazados a cada sesión y te propone cambios. Nada le llega a tu alumno sin tu aprobación, y puedes apagarla.'],
+ ['enlace','Un enlace para invitar a los tuyos','Primero, un enlace privado para traer a tus alumnos. El directorio público llegará cuando haya entrenadores suficientes.']
+];
+/* Los motivos y sus frases son los de RevisionAlumnos.kt en la app: la web no inventa otro criterio. */
+const COACH_AVISOS=[
+ ['rojo','Alejandro','Lleva 12 días sin registrar nada','Revisar'],
+ ['oro','Marta','3 sesiones recientes que no has comentado','Revisar'],
+ ['cian','David','Aún no ha registrado ninguna sesión con la rutina que le mandaste','Aplazar']
+];
+function htmlCoachFuturo(){
+  return `<section class="bloque compacto coach-futuro"><div class="wrap">
+    <div class="cabecera rv8"><span class="sub">Lo que viene · en diseño</span><h2>Abre la semana sabiendo a quién revisar</h2><p class="lead">El modo entrenador ya ordena a tus alumnos según quién necesita un vistazo. El siguiente paso es llevar esa revisión al ordenador y que tu indicación llegue a la siguiente sesión del alumno, no a un chat.</p></div>
+    <figure class="coach-demo rv8">
+      <div class="coach-barra" aria-hidden="true"><i></i><i></i><i></i><span>Nefralis · Mis alumnos</span></div>
+      <div class="coach-cuerpo">
+        <div class="coach-kpis"><div><b>12</b><span>alumnos</span></div><div><b>3</b><span>necesitan un vistazo</span></div><div><b>1</b><span>solicitud nueva</span></div></div>
+        <div class="coach-cols">
+          <div><h3>Necesitan un vistazo</h3><ul class="coach-aten">${COACH_AVISOS.map(([c,n,t,a])=>`<li><i class="pt ${c}" aria-hidden="true"></i><div><b>${n}</b><span>${t}</span></div><em>${a}</em></li>`).join('')}</ul>
+            <p class="coach-orden">Ordenados con el criterio de la app, y cada aviso dice por qué.</p></div>
+          <div class="coach-ficha"><h3>Marta · próxima sesión: pierna</h3>
+            <p class="coach-sesion"><span>Jueves</span> Prensa 160 kg × 10 · 10 · 8</p>
+            <div class="coach-nota"><small>Tu indicación</small><p>Mantén 160 y busca las tres series de 10 antes de subir. Baja más despacio.</p></div>
+            <p class="coach-estado">${svg('check',2.2)}<span>La verá al empezar su próxima sesión de pierna</span></p></div>
+        </div>
+      </div>
+      <figcaption>Maqueta con datos inventados, no una función disponible. Los avisos usan las mismas frases que la app.</figcaption>
+    </figure>
+    <div class="ent-poderes">${COACH_DISENO.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${TAG_DISENO}</article>`).join('')}</div>
+    <div class="eco-banda rv8"><div><span class="sub">Piloto para entrenadores</span><h3>Buscamos entrenadores para probarlo</h3><p>Cuatro semanas con tres a cinco entrenadores y dos alumnos voluntarios cada uno, para medir si de verdad te ahorra tiempo. Si llevas a varios alumnos, escríbenos por TikTok. El plan para entrenadores no tiene precio todavía: lo publicaremos antes de que salga.</p></div><div class="eco-banda-acc"><a class="btn btn-pri" href="${'https://www.tiktok.com/@nefralis'}" target="_blank" rel="noopener">Escribir por TikTok</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div></div>
+  </div></section>`;
+}
 function pintarEntrenadores(){
   const raiz=$('#entRaiz');if(!raiz)return;
   const dentro=CUENTA.estado==='dentro',p=CUENTA.perfil||{},esEnt=dentro&&p.modoEntrenador,al=SOCIAL.alumnos;
@@ -32,7 +70,7 @@ function pintarEntrenadores(){
   </div></section>
   <section class="bloque compacto"><div class="wrap">${panel}</div></section>
   <section class="bloque compacto"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Modo Entrenador Personal</span><h2>Lo que puedes hacer con cada alumno</h2></div>
+    <div class="cabecera rv8"><span class="sub">Modo Entrenador Personal</span><h2>Lo que puedes hacer con cada alumno</h2>${TAG_YA}</div>
     <div class="ent-poderes">${ENT_PODERES.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p><i aria-hidden="true">${ROM[i]}</i></article>`).join('')}</div>
   </div></section>
   <section class="bloque compacto"><div class="wrap">
@@ -47,7 +85,8 @@ function pintarEntrenadores(){
       <a class="ent-u rv8" href="#taller"><img src="assets/ilustraciones/estadisticas.webp" alt=""><div><h3>Calculadoras</h3><p>1RM y carga del día, calorías y proteína, discos por lado y calentamiento.</p></div></a>
     </div>
     <p class="nota" style="margin-top:18px">El alumno decide: es él quien pide vincularse y puede quitarte como entrenador cuando quiera. Desde la web puedes ver sus sesiones, comentarlas y proponerle un plan de nutrición; las rutinas se le envían desde la app.</p>
-  </div></section>`;
+  </div></section>
+  ${htmlCoachFuturo()}`;
   $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
   requestAnimationFrame(()=>prepararRv8(raiz));
   if(esEnt&&al===null)cargarSocial();

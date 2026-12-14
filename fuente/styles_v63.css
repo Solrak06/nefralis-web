@@ -1,0 +1,183 @@
+/* ═════════════ v6.3 · Entrenadores, gimnasios y planes ═════════════
+   Una sola pieza memorable por página: la maqueta de revisión (entrenadores), la placa de máquina
+   (gimnasios) y la tarjeta Pro (precios). El resto, sobrio y con las piezas que ya tiene la web. */
+
+/* Estados de la promesa editorial: «Ya en la app» (cian de la app) y «En diseño» (bronce tenue) */
+.eco-tag{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:5px 11px 5px 9px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.2;border:1px solid}
+.eco-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.eco-tag.ya{color:#7FCBE3;border-color:rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.1)}
+.eco-tag.diseno{color:#D9BE85;border-color:rgba(var(--oro-rgb),.38);background:rgba(var(--oro-rgb),.07)}
+.eco-tag.diseno::before{background:transparent;border:1.5px solid currentColor;width:5px;height:5px}
+.ent-poder .eco-tag{margin-top:16px}
+.cabecera>.eco-tag{margin-top:2px}
+
+/* Banda de cierre de cada página (piloto + plan) */
+.eco-banda{display:flex;gap:22px 34px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:30px;padding:clamp(22px,3vw,34px);border-radius:24px;border:1px solid rgba(var(--oro-rgb),.34);background:linear-gradient(135deg,rgba(var(--oro-rgb),.11),rgba(14,15,18,.92) 50%)}
+.eco-banda>div:first-child{flex:1 1 420px;max-width:680px}
+.eco-banda h3{font-family:var(--f-display);font-size:clamp(20px,2.3vw,27px);letter-spacing:.05em;margin:12px 0 8px}
+.eco-banda p{color:var(--fg-2);line-height:1.6}
+.eco-banda-acc{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ───── Entrenadores: maqueta de la revisión en el ordenador ───── */
+.coach-demo{margin:0 0 26px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:#121317;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6);overflow:hidden}
+.coach-barra{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,#1C1E23,#16171B)}
+.coach-barra i{width:10px;height:10px;border-radius:50%;background:#3A3D44}
+.coach-barra span{margin-left:10px;font-size:12.5px;color:var(--fg-3);letter-spacing:.02em}
+.coach-cuerpo{padding:clamp(18px,3vw,30px)}
+.coach-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.coach-kpis div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.coach-kpis b{display:block;font-family:var(--f-display);font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1}
+.coach-kpis div:nth-child(2) b{color:#E9C77F}
+.coach-kpis span{display:block;margin-top:6px;font-size:13px;color:var(--fg-3)}
+.coach-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.coach-cols h3{font-size:13px;font-weight:800;color:var(--fg-2);margin-bottom:10px;letter-spacing:.02em}
+.coach-aten{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.coach-aten li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.055)}
+.coach-aten li:first-child{border-color:rgba(255,120,110,.3);background:rgba(255,90,90,.05)}
+.coach-aten b{display:block;font-size:14.5px}
+.coach-aten span{display:block;font-size:13px;color:var(--fg-2);line-height:1.4}
+.coach-aten em{font-style:normal;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--fg-2);white-space:nowrap}
+.coach-aten li:first-child em{color:#fff;border-color:transparent;background:rgba(var(--accent-rgb),.32)}
+.pt{width:9px;height:9px;border-radius:50%;flex:none}
+.pt.rojo{background:#FF6B60;box-shadow:0 0 0 4px rgba(255,107,96,.14)}.pt.oro{background:#E2B867}.pt.cian{background:#5FB8D6}
+.coach-orden{margin-top:10px;font-size:12.5px;color:var(--fg-3)}
+.coach-ficha{padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(var(--accent-rgb),.08),rgba(255,255,255,.02));border:1px solid rgba(var(--accent-rgb),.22);align-self:start}
+.coach-sesion{font-size:13.5px;color:var(--fg-2)}.coach-sesion span{color:var(--fg-3);margin-right:6px}
+.coach-nota{margin:14px 0;padding:12px 14px;border-radius:12px;background:#0E0F12;border-left:3px solid var(--accent)}
+.coach-nota small{display:block;font-size:12px;color:var(--fg-3);margin-bottom:4px}
+.coach-nota p{font-family:var(--f-serif);font-size:18px;line-height:1.4;color:var(--fg)}
+.coach-estado{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#8FD3E8}
+.coach-estado svg{width:16px;height:16px;flex:none;margin-top:1px}
+.coach-demo figcaption{padding:12px clamp(18px,3vw,30px) 16px;font-size:12.5px;color:var(--fg-3);border-top:1px solid rgba(255,255,255,.06)}
+@media (max-width:820px){.coach-cols{grid-template-columns:1fr}.coach-kpis span{font-size:12px}}
+@media (max-width:480px){.coach-aten li{grid-template-columns:auto minmax(0,1fr)}.coach-aten em{grid-column:2;justify-self:start}}
+
+/* ───── Gimnasios ───── */
+.gym-hero .ent-hero-fondo{background:linear-gradient(90deg,var(--bg) 0,rgba(9,10,12,.84) 42%,rgba(9,10,12,.3) 100%),linear-gradient(180deg,rgba(9,10,12,.5),transparent 30%,var(--bg) 100%),url(assets/fondos/olimpia.webp) 60% 45%/cover}
+.gym-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,70px);align-items:center}
+.gym-dos.inverso>:first-child{order:2}
+.gym-dos .lead{margin:14px 0 18px}
+.gym-h2{font-family:var(--f-display);font-size:clamp(26px,3.6vw,42px);letter-spacing:.05em;line-height:1.12;margin-top:14px}
+@media (max-width:900px){.gym-dos{grid-template-columns:1fr}.gym-dos.inverso>:first-child{order:0}.gym-dos>figure{order:2}}
+.gym-hero h1{text-wrap:balance}
+
+/* La placa: metal cepillado atornillado. Bronce si es tu máquina; acero si es la del gimnasio. */
+.gym-placa{--m1:#3A3E46;--m2:#22252B;--m3:#181A1F;--grabado:#E6E2D8;position:relative;margin:0;padding:clamp(26px,3.4vw,38px) clamp(24px,3vw,36px) 22px;border-radius:18px;color:var(--grabado);
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 58%),linear-gradient(160deg,var(--m1),var(--m2) 55%,var(--m3));
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.5),0 30px 60px -30px rgba(0,0,0,.95),0 2px 0 #08090B}
+.gym-placa.personal{--m1:#5A4A31;--m2:#3A2F20;--m3:#241D15;--grabado:#F3E3C0;border-color:rgba(var(--oro-rgb),.4)}
+.gym-placa .tornillo{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8E929B,#3B3E45 65%,#1D1F23);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.12)}
+.gym-placa .tornillo::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:#16171A;transform:rotate(-35deg);border-radius:2px}
+.gym-placa .tornillo:nth-of-type(1){top:11px;left:11px}.gym-placa .tornillo:nth-of-type(2){top:11px;right:11px}
+.gym-placa .tornillo:nth-of-type(3){bottom:11px;left:11px}.gym-placa .tornillo:nth-of-type(4){bottom:11px;right:11px}
+.gym-placa.personal .tornillo{background:radial-gradient(circle at 35% 30%,#D8BF8A,#7A6238 65%,#3B2F1C)}
+.gym-placa-cab{display:flex;gap:18px;align-items:center}
+.gym-qr{width:88px;height:88px;flex:none;border-radius:8px;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+.gym-placa small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.7}
+.gym-placa h3{font-family:var(--f-display);font-weight:900;font-size:clamp(21px,2.4vw,28px);letter-spacing:.06em;line-height:1.15;margin-top:6px;text-shadow:0 -1px 0 rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.08)}
+.gym-ajustes{display:grid;grid-template-columns:repeat(3,minmax(0,.7fr)) minmax(0,1.6fr);gap:10px;margin:22px 0 16px}
+.gym-ajustes div{padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06)}
+.gym-ajustes dt{font-size:11.5px;font-weight:700;opacity:.65}
+.gym-ajustes dd{margin:4px 0 0;font-family:var(--f-display);font-weight:900;font-size:30px;line-height:1}
+.gym-ajustes div:last-child dd{font-size:clamp(17px,1.8vw,21px);line-height:1.5}
+.gym-nota{font-size:14px;opacity:.85;line-height:1.5}.gym-nota b{margin-right:6px;opacity:.7;font-weight:800}
+.gym-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gym-acc span{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12)}
+.gym-acc span:first-child{background:var(--grabado);color:#1E1810;border-color:transparent}
+.gym-ficha{list-style:none;margin:20px 0 14px;padding:0;display:grid;gap:8px}
+.gym-ficha li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45;opacity:.9}
+.gym-ficha li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,.35);transform:rotate(45deg)}
+.gym-operativa{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.8}
+.gym-operativa i{width:8px;height:8px;border-radius:50%;background:#6FD39A;box-shadow:0 0 0 3px rgba(111,211,154,.18)}
+.gym-placa figcaption{margin-top:16px;font-size:12px;opacity:.55}
+@media (max-width:520px){.gym-ajustes{grid-template-columns:repeat(3,minmax(0,1fr))}.gym-ajustes div:last-child{grid-column:1/-1}.gym-qr{width:70px;height:70px}}
+
+/* Historial por máquina: tres visitas, la del medio en otra máquina */
+.gym-hist{list-style:none;margin:0;padding:8px 0;border-radius:20px;border:1px solid var(--line);background:rgba(18,19,22,.85)}
+.gym-hist li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:12px;align-items:baseline;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+.gym-hist li .d{font-size:13px;color:var(--fg-3)}
+.gym-hist li .m{font-size:15px}
+.gym-hist li .m em{font-style:normal;display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;color:#E9C77F;border:1px dashed rgba(var(--oro-rgb),.5)}
+.gym-hist li b{font-family:var(--f-display);font-size:17px;text-align:right}
+.gym-hist li.cambio{background:repeating-linear-gradient(135deg,rgba(var(--oro-rgb),.05) 0 8px,transparent 8px 16px)}
+.gym-hist li.cambio b{color:var(--fg-2)}
+.gym-hist li:nth-child(3) b{color:#E9C77F;font-family:var(--f-sans);font-weight:700;font-size:14px;letter-spacing:0}
+.gym-hist li.pie{display:block;border:0;font-size:12.5px;color:var(--fg-3);padding-block:10px 6px}
+@media (max-width:560px){.gym-hist li{grid-template-columns:1fr auto}.gym-hist li .d{grid-column:1/-1}}
+
+.gym-dos.sala{margin-bottom:30px}
+.gym-pasos{margin-top:10px}
+
+/* Etapas de la comunidad: una secuencia, unida por una línea */
+.gym-etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.gym-etapas::before{content:"";position:absolute;top:47px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.6),rgba(var(--oro-rgb),.35));z-index:0}
+.gym-etapas li{position:relative;z-index:1;padding:22px 20px 22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(30,32,37,.96),rgba(14,15,18,.96))}
+.gym-etapas li.ya{border-color:rgba(var(--accent-rgb),.45)}
+.gym-etapas .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--oro);background:#17181C;border:1px solid rgba(var(--oro-rgb),.4)}
+.gym-etapas li.ya .ic{color:#7FCBE3;border-color:rgba(var(--accent-rgb),.55)}
+.gym-etapas .ic svg{width:22px;height:22px}
+.gym-etapas h3{font-family:var(--f-display);font-size:17px;letter-spacing:.05em;margin:16px 0 8px}
+.gym-etapas p{color:var(--fg-2);font-size:14.5px;line-height:1.55;margin-bottom:14px}
+@media (max-width:980px){.gym-etapas{grid-template-columns:repeat(2,minmax(0,1fr))}.gym-etapas::before{display:none}}
+@media (max-width:560px){.gym-etapas{grid-template-columns:1fr}}
+
+.gym-reto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:26px;padding:clamp(22px,3vw,34px);border-radius:24px;border:1px solid var(--line);background:rgba(18,19,22,.85)}
+.gym-reto h3{font-family:var(--f-display);font-size:clamp(22px,2.6vw,30px);letter-spacing:.05em;margin:12px 0 10px}
+.gym-reto p{color:var(--fg-2);line-height:1.6}
+.gym-reto ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start}
+.gym-reto li{display:flex;gap:10px;font-size:14.5px;line-height:1.5;color:var(--fg-2)}
+.gym-reto li svg{width:17px;height:17px;flex:none;margin-top:2px;color:#7FCBE3}
+@media (max-width:860px){.gym-reto{grid-template-columns:1fr}}
+
+/* Menú superior: con Gimnasios y Precios no cabe todo; Taller y Aprende siguen en «Más», el pie y la portada */
+@media (max-width:1600px){.nave .nav-top a.ns[data-v="taller"]{display:none}.nave .nav-top a.ns{padding-inline:8px}}
+@media (max-width:1320px){.nave .nav-top a.ns[data-v="aprende"]{display:none}}
+
+/* ───── Precios ───── */
+.pre-h1{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,5.6vw,68px);line-height:1.04;letter-spacing:.03em}
+.pre-h1 em{font-style:normal;background:linear-gradient(180deg,#F1DCA8,#B08B45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pre-cab .cabecera.centro{margin-inline:auto;text-align:center;align-items:center}
+.pre-planes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:8px}
+.pre-plan{display:flex;flex-direction:column;gap:18px;padding:26px 22px 24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,30,35,.95),rgba(14,15,18,.95))}
+.pre-plan header{display:flex;flex-direction:column;gap:8px}
+.pre-plan h2{font-family:var(--f-display);font-size:21px;letter-spacing:.05em;margin-top:6px}
+.pre-plan header p{font-size:14px;color:var(--fg-3)}
+.pre-precio{display:flex;flex-direction:column;gap:4px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.pre-precio b{font-family:var(--f-display);font-weight:900;font-size:44px;line-height:1}
+.pre-precio span{font-size:13px;color:var(--fg-3)}
+.pre-precio.texto b{font-size:25px;line-height:1.3;color:var(--fg-2)}
+.pre-plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
+.pre-plan li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--fg-2)}
+.pre-plan li svg{width:16px;height:16px;flex:none;margin-top:2px;color:#7FCBE3}
+.pre-plan .btn{width:100%;justify-content:center}
+/* Las cuatro tarjetas alinean cabecera, precio, lista y botón aunque un nombre ocupe dos líneas */
+@supports (grid-template-rows:subgrid){.pre-plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:18px}.pre-plan .btn{align-self:end}}
+/* Pro: la tarjeta que se recuerda */
+.pre-plan.pro{position:relative;border:1px solid rgba(var(--oro-rgb),.6);background:radial-gradient(120% 70% at 50% 0,rgba(var(--oro-rgb),.2),transparent 60%),linear-gradient(180deg,#221D15,#121215 70%);box-shadow:0 30px 70px -36px rgba(var(--oro-rgb),.7),inset 0 1px 0 rgba(255,236,190,.15)}
+.pre-plan.pro h2{color:#F1DCA8}
+.pre-plan.pro .pre-precio b{background:linear-gradient(180deg,#FBEBC4,#C29A55);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:52px}
+.pre-plan.pro li svg{color:#E2B867}
+.pre-principios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.pre-principios>div{display:flex;gap:16px;padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(18,19,22,.85)}
+.pre-principios .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:16px;color:#1a1408;background:linear-gradient(145deg,#E6C98A,#8E7440)}
+.pre-principios h3{font-family:var(--f-display);font-size:16.5px;letter-spacing:.05em;margin-bottom:6px}
+.pre-principios p{color:var(--fg-2);font-size:14.5px;line-height:1.55}
+.pre-nota{max-width:640px;margin:26px auto 0;text-align:center;line-height:1.6}
+@media (max-width:1180px){.pre-planes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.pre-principios{grid-template-columns:1fr}}
+@media (max-width:620px){.pre-planes{grid-template-columns:1fr}.pre-plan.pro{order:-1}}
+
+/* ───── Portada: las tres partes ───── */
+.eco-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eco-puerta{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 24px 24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,30,35,.92),rgba(14,15,18,.95));color:inherit;text-decoration:none;overflow:hidden;transition:transform .35s var(--e-out),border-color .25s}
+.eco-puerta:hover{transform:translateY(-5px);border-color:rgba(var(--accent-rgb),.6)}
+.eco-puerta.oro:hover{border-color:rgba(var(--oro-rgb),.6)}
+.eco-puerta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eco-n{position:absolute;right:18px;top:6px;font-family:var(--f-display);font-weight:900;font-size:70px;line-height:1;color:rgba(232,234,236,.05)}
+.eco-ante{font-size:13px;font-weight:700;color:#7FCBE3}
+.eco-puerta.oro .eco-ante{color:#D9BE85}
+.eco-puerta h3{font-family:var(--f-display);font-size:clamp(19px,2vw,23px);letter-spacing:.05em;line-height:1.2}
+.eco-puerta p{color:var(--fg-2);font-size:14.5px;line-height:1.55;flex:1}
+.eco-precio{margin-top:6px;font-size:13px;font-weight:700;color:var(--fg)}
+@media (max-width:900px){.eco-tri{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.eco-puerta,.eco-puerta:hover{transition:none;transform:none}}

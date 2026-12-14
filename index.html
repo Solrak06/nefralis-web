@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 21:05 -->
+<!-- construida 2026-12-14 23:20 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2459,6 +2459,190 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 .filtros-ej .campo select{width:100%;min-width:0;text-overflow:ellipsis}
 @media (max-width:600px){.filtros-ej .campos>.campo:not(.busca){flex:1 1 calc(50% - 8px)}}
 
+/* ═════════════ v6.3 · Entrenadores, gimnasios y planes ═════════════
+   Una sola pieza memorable por página: la maqueta de revisión (entrenadores), la placa de máquina
+   (gimnasios) y la tarjeta Pro (precios). El resto, sobrio y con las piezas que ya tiene la web. */
+
+/* Estados de la promesa editorial: «Ya en la app» (cian de la app) y «En diseño» (bronce tenue) */
+.eco-tag{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:5px 11px 5px 9px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.2;border:1px solid}
+.eco-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.eco-tag.ya{color:#7FCBE3;border-color:rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.1)}
+.eco-tag.diseno{color:#D9BE85;border-color:rgba(var(--oro-rgb),.38);background:rgba(var(--oro-rgb),.07)}
+.eco-tag.diseno::before{background:transparent;border:1.5px solid currentColor;width:5px;height:5px}
+.ent-poder .eco-tag{margin-top:16px}
+.cabecera>.eco-tag{margin-top:2px}
+
+/* Banda de cierre de cada página (piloto + plan) */
+.eco-banda{display:flex;gap:22px 34px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:30px;padding:clamp(22px,3vw,34px);border-radius:24px;border:1px solid rgba(var(--oro-rgb),.34);background:linear-gradient(135deg,rgba(var(--oro-rgb),.11),rgba(14,15,18,.92) 50%)}
+.eco-banda>div:first-child{flex:1 1 420px;max-width:680px}
+.eco-banda h3{font-family:var(--f-display);font-size:clamp(20px,2.3vw,27px);letter-spacing:.05em;margin:12px 0 8px}
+.eco-banda p{color:var(--fg-2);line-height:1.6}
+.eco-banda-acc{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ───── Entrenadores: maqueta de la revisión en el ordenador ───── */
+.coach-demo{margin:0 0 26px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:#121317;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6);overflow:hidden}
+.coach-barra{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,#1C1E23,#16171B)}
+.coach-barra i{width:10px;height:10px;border-radius:50%;background:#3A3D44}
+.coach-barra span{margin-left:10px;font-size:12.5px;color:var(--fg-3);letter-spacing:.02em}
+.coach-cuerpo{padding:clamp(18px,3vw,30px)}
+.coach-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.coach-kpis div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.coach-kpis b{display:block;font-family:var(--f-display);font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1}
+.coach-kpis div:nth-child(2) b{color:#E9C77F}
+.coach-kpis span{display:block;margin-top:6px;font-size:13px;color:var(--fg-3)}
+.coach-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.coach-cols h3{font-size:13px;font-weight:800;color:var(--fg-2);margin-bottom:10px;letter-spacing:.02em}
+.coach-aten{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.coach-aten li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.055)}
+.coach-aten li:first-child{border-color:rgba(255,120,110,.3);background:rgba(255,90,90,.05)}
+.coach-aten b{display:block;font-size:14.5px}
+.coach-aten span{display:block;font-size:13px;color:var(--fg-2);line-height:1.4}
+.coach-aten em{font-style:normal;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--fg-2);white-space:nowrap}
+.coach-aten li:first-child em{color:#fff;border-color:transparent;background:rgba(var(--accent-rgb),.32)}
+.pt{width:9px;height:9px;border-radius:50%;flex:none}
+.pt.rojo{background:#FF6B60;box-shadow:0 0 0 4px rgba(255,107,96,.14)}.pt.oro{background:#E2B867}.pt.cian{background:#5FB8D6}
+.coach-orden{margin-top:10px;font-size:12.5px;color:var(--fg-3)}
+.coach-ficha{padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(var(--accent-rgb),.08),rgba(255,255,255,.02));border:1px solid rgba(var(--accent-rgb),.22);align-self:start}
+.coach-sesion{font-size:13.5px;color:var(--fg-2)}.coach-sesion span{color:var(--fg-3);margin-right:6px}
+.coach-nota{margin:14px 0;padding:12px 14px;border-radius:12px;background:#0E0F12;border-left:3px solid var(--accent)}
+.coach-nota small{display:block;font-size:12px;color:var(--fg-3);margin-bottom:4px}
+.coach-nota p{font-family:var(--f-serif);font-size:18px;line-height:1.4;color:var(--fg)}
+.coach-estado{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#8FD3E8}
+.coach-estado svg{width:16px;height:16px;flex:none;margin-top:1px}
+.coach-demo figcaption{padding:12px clamp(18px,3vw,30px) 16px;font-size:12.5px;color:var(--fg-3);border-top:1px solid rgba(255,255,255,.06)}
+@media (max-width:820px){.coach-cols{grid-template-columns:1fr}.coach-kpis span{font-size:12px}}
+@media (max-width:480px){.coach-aten li{grid-template-columns:auto minmax(0,1fr)}.coach-aten em{grid-column:2;justify-self:start}}
+
+/* ───── Gimnasios ───── */
+.gym-hero .ent-hero-fondo{background:linear-gradient(90deg,var(--bg) 0,rgba(9,10,12,.84) 42%,rgba(9,10,12,.3) 100%),linear-gradient(180deg,rgba(9,10,12,.5),transparent 30%,var(--bg) 100%),url(assets/fondos/olimpia.webp) 60% 45%/cover}
+.gym-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,70px);align-items:center}
+.gym-dos.inverso>:first-child{order:2}
+.gym-dos .lead{margin:14px 0 18px}
+.gym-h2{font-family:var(--f-display);font-size:clamp(26px,3.6vw,42px);letter-spacing:.05em;line-height:1.12;margin-top:14px}
+@media (max-width:900px){.gym-dos{grid-template-columns:1fr}.gym-dos.inverso>:first-child{order:0}.gym-dos>figure{order:2}}
+.gym-hero h1{text-wrap:balance}
+
+/* La placa: metal cepillado atornillado. Bronce si es tu máquina; acero si es la del gimnasio. */
+.gym-placa{--m1:#3A3E46;--m2:#22252B;--m3:#181A1F;--grabado:#E6E2D8;position:relative;margin:0;padding:clamp(26px,3.4vw,38px) clamp(24px,3vw,36px) 22px;border-radius:18px;color:var(--grabado);
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 58%),linear-gradient(160deg,var(--m1),var(--m2) 55%,var(--m3));
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.5),0 30px 60px -30px rgba(0,0,0,.95),0 2px 0 #08090B}
+.gym-placa.personal{--m1:#5A4A31;--m2:#3A2F20;--m3:#241D15;--grabado:#F3E3C0;border-color:rgba(var(--oro-rgb),.4)}
+.gym-placa .tornillo{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8E929B,#3B3E45 65%,#1D1F23);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.12)}
+.gym-placa .tornillo::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:#16171A;transform:rotate(-35deg);border-radius:2px}
+.gym-placa .tornillo:nth-of-type(1){top:11px;left:11px}.gym-placa .tornillo:nth-of-type(2){top:11px;right:11px}
+.gym-placa .tornillo:nth-of-type(3){bottom:11px;left:11px}.gym-placa .tornillo:nth-of-type(4){bottom:11px;right:11px}
+.gym-placa.personal .tornillo{background:radial-gradient(circle at 35% 30%,#D8BF8A,#7A6238 65%,#3B2F1C)}
+.gym-placa-cab{display:flex;gap:18px;align-items:center}
+.gym-qr{width:88px;height:88px;flex:none;border-radius:8px;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+.gym-placa small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.7}
+.gym-placa h3{font-family:var(--f-display);font-weight:900;font-size:clamp(21px,2.4vw,28px);letter-spacing:.06em;line-height:1.15;margin-top:6px;text-shadow:0 -1px 0 rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.08)}
+.gym-ajustes{display:grid;grid-template-columns:repeat(3,minmax(0,.7fr)) minmax(0,1.6fr);gap:10px;margin:22px 0 16px}
+.gym-ajustes div{padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06)}
+.gym-ajustes dt{font-size:11.5px;font-weight:700;opacity:.65}
+.gym-ajustes dd{margin:4px 0 0;font-family:var(--f-display);font-weight:900;font-size:30px;line-height:1}
+.gym-ajustes div:last-child dd{font-size:clamp(17px,1.8vw,21px);line-height:1.5}
+.gym-nota{font-size:14px;opacity:.85;line-height:1.5}.gym-nota b{margin-right:6px;opacity:.7;font-weight:800}
+.gym-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gym-acc span{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12)}
+.gym-acc span:first-child{background:var(--grabado);color:#1E1810;border-color:transparent}
+.gym-ficha{list-style:none;margin:20px 0 14px;padding:0;display:grid;gap:8px}
+.gym-ficha li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45;opacity:.9}
+.gym-ficha li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,.35);transform:rotate(45deg)}
+.gym-operativa{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.8}
+.gym-operativa i{width:8px;height:8px;border-radius:50%;background:#6FD39A;box-shadow:0 0 0 3px rgba(111,211,154,.18)}
+.gym-placa figcaption{margin-top:16px;font-size:12px;opacity:.55}
+@media (max-width:520px){.gym-ajustes{grid-template-columns:repeat(3,minmax(0,1fr))}.gym-ajustes div:last-child{grid-column:1/-1}.gym-qr{width:70px;height:70px}}
+
+/* Historial por máquina: tres visitas, la del medio en otra máquina */
+.gym-hist{list-style:none;margin:0;padding:8px 0;border-radius:20px;border:1px solid var(--line);background:rgba(18,19,22,.85)}
+.gym-hist li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:12px;align-items:baseline;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+.gym-hist li .d{font-size:13px;color:var(--fg-3)}
+.gym-hist li .m{font-size:15px}
+.gym-hist li .m em{font-style:normal;display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;color:#E9C77F;border:1px dashed rgba(var(--oro-rgb),.5)}
+.gym-hist li b{font-family:var(--f-display);font-size:17px;text-align:right}
+.gym-hist li.cambio{background:repeating-linear-gradient(135deg,rgba(var(--oro-rgb),.05) 0 8px,transparent 8px 16px)}
+.gym-hist li.cambio b{color:var(--fg-2)}
+.gym-hist li:nth-child(3) b{color:#E9C77F;font-family:var(--f-sans);font-weight:700;font-size:14px;letter-spacing:0}
+.gym-hist li.pie{display:block;border:0;font-size:12.5px;color:var(--fg-3);padding-block:10px 6px}
+@media (max-width:560px){.gym-hist li{grid-template-columns:1fr auto}.gym-hist li .d{grid-column:1/-1}}
+
+.gym-dos.sala{margin-bottom:30px}
+.gym-pasos{margin-top:10px}
+
+/* Etapas de la comunidad: una secuencia, unida por una línea */
+.gym-etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.gym-etapas::before{content:"";position:absolute;top:47px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.6),rgba(var(--oro-rgb),.35));z-index:0}
+.gym-etapas li{position:relative;z-index:1;padding:22px 20px 22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(30,32,37,.96),rgba(14,15,18,.96))}
+.gym-etapas li.ya{border-color:rgba(var(--accent-rgb),.45)}
+.gym-etapas .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--oro);background:#17181C;border:1px solid rgba(var(--oro-rgb),.4)}
+.gym-etapas li.ya .ic{color:#7FCBE3;border-color:rgba(var(--accent-rgb),.55)}
+.gym-etapas .ic svg{width:22px;height:22px}
+.gym-etapas h3{font-family:var(--f-display);font-size:17px;letter-spacing:.05em;margin:16px 0 8px}
+.gym-etapas p{color:var(--fg-2);font-size:14.5px;line-height:1.55;margin-bottom:14px}
+@media (max-width:980px){.gym-etapas{grid-template-columns:repeat(2,minmax(0,1fr))}.gym-etapas::before{display:none}}
+@media (max-width:560px){.gym-etapas{grid-template-columns:1fr}}
+
+.gym-reto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:26px;padding:clamp(22px,3vw,34px);border-radius:24px;border:1px solid var(--line);background:rgba(18,19,22,.85)}
+.gym-reto h3{font-family:var(--f-display);font-size:clamp(22px,2.6vw,30px);letter-spacing:.05em;margin:12px 0 10px}
+.gym-reto p{color:var(--fg-2);line-height:1.6}
+.gym-reto ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start}
+.gym-reto li{display:flex;gap:10px;font-size:14.5px;line-height:1.5;color:var(--fg-2)}
+.gym-reto li svg{width:17px;height:17px;flex:none;margin-top:2px;color:#7FCBE3}
+@media (max-width:860px){.gym-reto{grid-template-columns:1fr}}
+
+/* Menú superior: con Gimnasios y Precios no cabe todo; Taller y Aprende siguen en «Más», el pie y la portada */
+@media (max-width:1600px){.nave .nav-top a.ns[data-v="taller"]{display:none}.nave .nav-top a.ns{padding-inline:8px}}
+@media (max-width:1320px){.nave .nav-top a.ns[data-v="aprende"]{display:none}}
+
+/* ───── Precios ───── */
+.pre-h1{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,5.6vw,68px);line-height:1.04;letter-spacing:.03em}
+.pre-h1 em{font-style:normal;background:linear-gradient(180deg,#F1DCA8,#B08B45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pre-cab .cabecera.centro{margin-inline:auto;text-align:center;align-items:center}
+.pre-planes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:8px}
+.pre-plan{display:flex;flex-direction:column;gap:18px;padding:26px 22px 24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,30,35,.95),rgba(14,15,18,.95))}
+.pre-plan header{display:flex;flex-direction:column;gap:8px}
+.pre-plan h2{font-family:var(--f-display);font-size:21px;letter-spacing:.05em;margin-top:6px}
+.pre-plan header p{font-size:14px;color:var(--fg-3)}
+.pre-precio{display:flex;flex-direction:column;gap:4px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.pre-precio b{font-family:var(--f-display);font-weight:900;font-size:44px;line-height:1}
+.pre-precio span{font-size:13px;color:var(--fg-3)}
+.pre-precio.texto b{font-size:25px;line-height:1.3;color:var(--fg-2)}
+.pre-plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
+.pre-plan li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--fg-2)}
+.pre-plan li svg{width:16px;height:16px;flex:none;margin-top:2px;color:#7FCBE3}
+.pre-plan .btn{width:100%;justify-content:center}
+/* Las cuatro tarjetas alinean cabecera, precio, lista y botón aunque un nombre ocupe dos líneas */
+@supports (grid-template-rows:subgrid){.pre-plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:18px}.pre-plan .btn{align-self:end}}
+/* Pro: la tarjeta que se recuerda */
+.pre-plan.pro{position:relative;border:1px solid rgba(var(--oro-rgb),.6);background:radial-gradient(120% 70% at 50% 0,rgba(var(--oro-rgb),.2),transparent 60%),linear-gradient(180deg,#221D15,#121215 70%);box-shadow:0 30px 70px -36px rgba(var(--oro-rgb),.7),inset 0 1px 0 rgba(255,236,190,.15)}
+.pre-plan.pro h2{color:#F1DCA8}
+.pre-plan.pro .pre-precio b{background:linear-gradient(180deg,#FBEBC4,#C29A55);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:52px}
+.pre-plan.pro li svg{color:#E2B867}
+.pre-principios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.pre-principios>div{display:flex;gap:16px;padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(18,19,22,.85)}
+.pre-principios .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:16px;color:#1a1408;background:linear-gradient(145deg,#E6C98A,#8E7440)}
+.pre-principios h3{font-family:var(--f-display);font-size:16.5px;letter-spacing:.05em;margin-bottom:6px}
+.pre-principios p{color:var(--fg-2);font-size:14.5px;line-height:1.55}
+.pre-nota{max-width:640px;margin:26px auto 0;text-align:center;line-height:1.6}
+@media (max-width:1180px){.pre-planes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.pre-principios{grid-template-columns:1fr}}
+@media (max-width:620px){.pre-planes{grid-template-columns:1fr}.pre-plan.pro{order:-1}}
+
+/* ───── Portada: las tres partes ───── */
+.eco-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eco-puerta{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 24px 24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,30,35,.92),rgba(14,15,18,.95));color:inherit;text-decoration:none;overflow:hidden;transition:transform .35s var(--e-out),border-color .25s}
+.eco-puerta:hover{transform:translateY(-5px);border-color:rgba(var(--accent-rgb),.6)}
+.eco-puerta.oro:hover{border-color:rgba(var(--oro-rgb),.6)}
+.eco-puerta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eco-n{position:absolute;right:18px;top:6px;font-family:var(--f-display);font-weight:900;font-size:70px;line-height:1;color:rgba(232,234,236,.05)}
+.eco-ante{font-size:13px;font-weight:700;color:#7FCBE3}
+.eco-puerta.oro .eco-ante{color:#D9BE85}
+.eco-puerta h3{font-family:var(--f-display);font-size:clamp(19px,2vw,23px);letter-spacing:.05em;line-height:1.2}
+.eco-puerta p{color:var(--fg-2);font-size:14.5px;line-height:1.55;flex:1}
+.eco-precio{margin-top:6px;font-size:13px;font-weight:700;color:var(--fg)}
+@media (max-width:900px){.eco-tri{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.eco-puerta,.eco-puerta:hover{transition:none;transform:none}}
+
 </style>
 </head>
 <body>
@@ -2477,6 +2661,8 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
       <a href="#aprende" data-v="aprende" class="ns">Aprende</a>
       <a href="#taller" data-v="taller" class="ns">Taller</a>
       <a href="#entrenadores" data-v="entrenadores" class="ns">Entrenadores</a>
+      <a href="#gimnasios" data-v="gimnasios" class="ns">Gimnasios</a>
+      <a href="#precios" data-v="precios" class="ns">Precios</a>
       <a href="#app" data-v="app" class="ns">La app</a>
     </nav>
     <div class="acciones">
@@ -2563,6 +2749,21 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
       <div id="tuSemana" hidden></div>
       <div class="modulos" id="modulos" hidden></div>
       <div class="cifras-hero" id="cifrasHero"></div>
+    </div>
+  </section>
+
+  <section class="bloque eco-portada" aria-labelledby="h-eco">
+    <div class="wrap">
+      <div class="cabecera centro rv8">
+        <span class="sub">Un solo Nefralis</span>
+        <h2 id="h-eco">Para ti, para quien te entrena y para donde entrenas</h2>
+        <p class="lead">Una misma cuenta para el que entrena, su entrenador y su gimnasio. Tu historial es tuyo aunque cambies de entrenador o de gimnasio.</p>
+      </div>
+      <div class="eco-tri">
+        <a class="eco-puerta rv8" href="#precios" style="--rk:0"><span class="eco-n">I</span><span class="eco-ante">Para ti</span><h3>Nefralis Pro</h3><p>Modo gymbro, fotos analizadas con IA, tus propias rutinas y planes a tu medida.</p><span class="eco-precio">4,99 € al mes · precio previsto</span></a>
+        <a class="eco-puerta oro rv8" href="#entrenadores" style="--rk:1"><span class="eco-n">II</span><span class="eco-ante">Para entrenadores</span><h3>Tus alumnos, en orden</h3><p>Quién necesita un vistazo y por qué. Y tu indicación, en su siguiente sesión.</p><span class="eco-precio">El modo entrenador ya está en la app</span></a>
+        <a class="eco-puerta oro rv8" href="#gimnasios" style="--rk:2"><span class="eco-n">III</span><span class="eco-ante">Para gimnasios</span><h3>La máquina recuerda por ti</h3><p>Cada máquina con tus ajustes y su propio historial, y una comunidad que entrena junta.</p><span class="eco-precio">En diseño</span></a>
+      </div>
     </div>
   </section>
 
@@ -2870,6 +3071,8 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 
 <!-- ═══════════════════ MI CUENTA ═══════════════════ -->
 <div class="vista" data-vista="entrenadores" id="v-entrenadores"><div id="entRaiz"></div></div>
+<div class="vista" data-vista="gimnasios" id="v-gimnasios"><div id="gymRaiz"></div></div>
+<div class="vista" data-vista="precios" id="v-precios"><div id="preRaiz"></div></div>
 <div class="vista" data-vista="cuenta" id="v-cuenta">
   <section class="bloque compacto">
     <div class="wrap" id="cuentaRaiz"></div>
@@ -2946,7 +3149,7 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
       <div class="cabecera"><span class="sub">Preguntas</span><h2>Antes de descargarla</h2></div>
       <div class="faq">
         <details><summary>¿En qué móviles funciona?</summary><p>Nefralis es una app nativa para Android, siempre en modo oscuro, con 12 colores de acento y una colección de fondos clásicos y de naturaleza.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>El modelo de acceso todavía no está cerrado. Cuando la ficha de Google Play esté publicada, el precio aparecerá aquí antes de que descargues nada.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Hoy la app no tiene ningún pago. Estamos diseñando Nefralis Pro, con el modo gymbro, el análisis de fotos con IA, tus propias rutinas y planes personalizados ampliados, a un precio previsto de 4,99 € al mes. Los planes para entrenadores y para gimnasios también están en diseño y su precio se anunciará antes. <a href="#precios">Ver los planes</a>.</p></details>
         <details><summary>¿Qué hace la IA con mis fotos de comida?</summary><p>Propone alimentos, gramos y macros, que tú revisas y editas. Tienes 10 análisis al día. Sin IA puedes usar el código de barras, apuntar a mano o repetir una comida reciente.</p></details>
         <details><summary>¿Me va a llenar de notificaciones?</summary><p>No. Hay horas tranquilas, pausa de avisos y, si ya entrenaste hoy, el recordatorio no suena. Si pospones mucho uno, la app te propone cambiarlo de hora; nunca lo cambia por su cuenta.</p></details>
         <details><summary>¿Cómo calcula el 1RM y los récords?</summary><p>Con la media de Epley y Brzycki, solo para series de 1 a 12 repeticiones. Una serie es PR si su 1RM estimado supera tu mejor marca: 100 kg × 5 puede ser récord aunque tengas 105 kg × 1.</p></details>
@@ -2976,7 +3179,7 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
       <div class="redes-fila" data-redes="iconos"></div>
     </div>
     <nav class="pie-col" aria-label="La web"><b>La web</b><a href="calorias/">Tabla de calorías</a><a href="ejercicios/">Ejercicios y niveles de fuerza</a><a href="rutinas/">Rutinas de gimnasio</a><a href="aprende/">Aprende a entrenar</a><a href="#taller">Taller</a></nav>
-    <nav class="pie-col" aria-label="Nefralis"><b>Nefralis</b><a href="#app">La app</a><a href="#cuenta">Mi cuenta</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a></nav>
+    <nav class="pie-col" aria-label="Nefralis"><b>Nefralis</b><a href="#app">La app</a><a href="#precios">Precios y planes</a><a href="#entrenadores">Para entrenadores</a><a href="#gimnasios">Para gimnasios</a><a href="#cuenta">Mi cuenta</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a></nav>
     <div class="pie-col"><b>¿Dudas?</b><button class="link-btn" type="button" data-asistente>Pregunta al asistente</button><button class="link-btn" type="button" id="pieBuscar">Buscar en la web</button></div>
   </div>
   <div class="wrap pie-base"><span>Don’t Be Afraid.</span><span>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</span></div>
@@ -3181,7 +3384,7 @@ function irA(v,{scroll=true}={}){
   const antes=vistaActual;vistaActual=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
-    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores'].includes(v);
+    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios'].includes(v);
     $$('#navTop a,#navBajo a').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});
@@ -5009,6 +5212,13 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.3',f:'14 de diciembre de 2026',t:'Entrenadores, gimnasios y planes',p:[
+  'N:Precios: lo que la app hace hoy, Nefralis Pro con un precio previsto de 4,99 € al mes y los planes para entrenadores y gimnasios, en diseño.',
+  'N:Gimnasios y comunidad: tus máquinas con sus ajustes y su propio historial, el piloto de sala con códigos QR y la comunidad por etapas, de dos gymbros a retos entre gimnasios.',
+  'N:Entrenadores: lo que ya hace el modo entrenador y lo que viene, con una maqueta de la revisión en el ordenador que usa los mismos avisos que la app.',
+  'M:La portada presenta las tres partes de Nefralis: para ti, para tu entrenador y para tu gimnasio.',
+  'M:El asistente responde sobre precios y gimnasios, y entiende «¿cómo se hace la sentadilla?» como la sentadilla con barra.'
+ ]},
  {v:'6.2',f:'14 de diciembre de 2026',t:'Calorías, ejercicios y rutinas más útiles',p:[
   'N:Calorías: explora los 311 alimentos, ordénalos por proteína, calorías o proteína por caloría y añádelos al plato con un toque.',
   'N:Tu plato enseña sus macros en un anillo, cuántas calorías te quedan del día y cuánta proteína llevas.',
@@ -5227,7 +5437,7 @@ const PRIVACIDAD=[
 /* menú «Más» (móvil) */
 function abrirMas(){
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
-    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#gimnasios','inicio','Gimnasios y comunidad','Tus máquinas, el piloto de sala y gymbros'],['#precios','check','Precios','Nefralis Pro y planes para entrenadores y gimnasios'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
     <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
     <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
   $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
@@ -6323,7 +6533,7 @@ const ASIS=(function(){
   const A={
     rutina:['Crear mi rutina',ir('rutinas',()=>irSub('crear'))], pegar:['Pegar mi rutina',ir('rutinas',()=>irSub('pegar'))], planes:['Ver los planes',ir('rutinas',()=>irSub('planes'))],
     ejercicios:['Abrir la biblioteca',ir('ejercicios')], aprende:['Ir a Aprende',ir('aprende')], taller:['Abrir el taller',ir('taller')], app:['Recorrer la app',ir('app')],
-    cuenta:['Entrar con mi cuenta',ir('cuenta')], entrenadores:['Para entrenadores',ir('entrenadores')], privacidad:['Leer la privacidad',ir('privacidad')], versiones:['Ver las versiones',ir('versiones')],
+    cuenta:['Entrar con mi cuenta',ir('cuenta')], entrenadores:['Para entrenadores',ir('entrenadores')], precios:['Ver los planes',ir('precios')], gimnasios:['Para gimnasios',ir('gimnasios')], privacidad:['Leer la privacidad',ir('privacidad')], versiones:['Ver las versiones',ir('versiones')],
     redes:['Ver las redes',()=>{location.hash='inicio';setTimeout(()=>$('#redes')?.scrollIntoView({behavior:reducido?'auto':'smooth'}),120)}],
     youtube:['YouTube','https://www.youtube.com/@nefralisapp'], tiktok:['TikTok','https://www.tiktok.com/@nefralis'],
     buscar:['Buscar en la web',()=>abrirBuscador()],
@@ -6344,7 +6554,7 @@ const ASIS=(function(){
     'Nefralis está disponible para <b>Android</b>. El enlace de descarga está en la bio de nuestras redes.',['tiktok','youtube','app']],
    [/iphone|ios\b|apple|ipad/,'Por ahora Nefralis es una app nativa solo para <b>Android</b>. Esta web sí funciona en cualquier móvil u ordenador: puedes crear rutinas, consultar ejercicios y ver tu cuenta.',['rutina','cuenta']],
    [/precio|cuanto (cuesta|vale)|gratis|de pago|suscripcion|premium|coste|pagar/,
-    'El modelo de acceso de la app todavía no está cerrado, así que prefiero no darte un precio que no sea exacto. Esta web es de uso libre: rutinas, biblioteca, herramientas y tu cuenta.',['app','rutina']],
+    'Hoy la app no tiene ningún pago. Estamos diseñando <b>Nefralis Pro</b>, con un precio previsto de 4,99 € al mes: modo gymbro, fotos de tus comidas analizadas con IA, subir tus propias rutinas y planes personalizados ampliados. Los planes para entrenadores y para gimnasios también están en diseño y su precio se anunciará antes. Esta web es de uso libre.',['precios','app']],
    [/iniciar sesion|inicio de sesion|entrar con|login|loguear|acceder|mi cuenta|registr|crear( una)? cuenta|contrasena|clave olvid|no puedo entrar/,
     'Puedes entrar en la web con <b>la misma cuenta de la app</b> (correo y contraseña, o Google). Verás tu perfil, tus sesiones, tu volumen por semana, tus mejores marcas y tu constancia.\n\nLa web solo <b>lee</b> tus datos: no cambia nada de tu cuenta. Las cuentas nuevas se crean desde la app, y si olvidaste la contraseña puedes pedir un correo para cambiarla.',['cuenta']],
    [/pasar .*(a la app|al movil)|importar|exportar|codigo|nefralis_rutina|llevar.*rutina.*app|de la web a/,
@@ -6358,6 +6568,8 @@ const ASIS=(function(){
    [/notificacion|avisos|recordatorio|me va a llenar/,'No te va a llenar de avisos: hay horas tranquilas, pausa de avisos y, si ya entrenaste hoy, el recordatorio no suena. Si pospones mucho uno, la app te propone cambiarlo de hora; nunca lo cambia sola.',['app']],
    [/entrenador(es)? personal|soy entrenador|modo entrenador|mis alumnos|alumno|para entrenadores|trainer/,
     'Nefralis tiene un <b>Modo Entrenador Personal</b>. Se activa en la app (Ajustes → Social → Modo Entrenador Personal; tu nombre debe empezar por «TRAINER »). Tu alumno te lo pide desde tu perfil y, al aceptarlo, ves sus sesiones serie a serie, le dejas comentarios, le asignas rutinas y le propones su plan y su nutrición.\n\nEn esta web, entrando con tu cuenta, tienes a tus alumnos en pantalla grande.',[['Nefralis para entrenadores',ir('entrenadores')],'cuenta']],
+   [/nefralis gym|tengo un gimnasio|mi gimnasio|llevo un gimnasio|dueno de un gimnasio|dueño de un gimnasio|para gimnasios|codigo qr|qr de la maquina|maquinas del gimnasio|ajustes de la maquina/,
+    'Estamos diseñando Nefralis para gimnasios. Primero, <b>tus máquinas</b>: les pones un nombre, guardas tus ajustes y cada una lleva su propio historial. Después, un piloto con un gimnasio y diez máquinas con su código QR: la ficha explica la máquina y, al identificarte, recuperas tus ajustes. Aún no está disponible; buscamos el primer gimnasio.',['gimnasios','precios']],
    [/gymbro|amigos|social|comunidad|entrenador|compartir|alumno|entrenar juntos/,
     'En <b>Social</b> puedes añadir amigos, elegir un <b>gymbro</b> para entrenar en directo y vincular a tu <b>entrenador</b>, que ve tus sesiones, te deja comentarios y te propone rutinas o un plan de nutrición que tú aceptas o rechazas. También puedes compartir resúmenes de tus entrenos.',['app','cuenta']],
    [/mentor|estoic|filosof|marco aurelio|seneca|epicteto/,
@@ -7135,6 +7347,44 @@ const ENT_PASOS=[
  ['Tu alumno te lo pide','Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.'],
  ['Aceptas y empiezas','Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.']
 ];
+/* v6.3 · Lo que viene para entrenadores (dosier §06–07). Estados de la promesa editorial: «Ya en la app» y «En diseño». */
+const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>';
+const COACH_DISENO=[
+ ['resumen','Tus alumnos, en el ordenador','La misma bandeja que ya ordena a tus alumnos en la app, en pantalla grande: quién necesita un vistazo y por qué. Si no es el momento, lo aplazas con un motivo.'],
+ ['diario','La indicación llega a la siguiente sesión','Dejas el comentario en la sesión o en el ejercicio y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.'],
+ ['rutina','Un editor de bloques','Duplica una semana, cambia una variable en varias series y compara antes de enviar. Lo que tu alumno ya entrenó no se reescribe.'],
+ ['calendario','La revisión de la semana','Tres preguntas: qué pudo completar, qué tuvo que cambiar y qué necesita de ti. Puede saltarse una semana sin penalización.'],
+ ['ia','Una IA que resume, no que decide','Te cuenta hechos enlazados a cada sesión y te propone cambios. Nada le llega a tu alumno sin tu aprobación, y puedes apagarla.'],
+ ['enlace','Un enlace para invitar a los tuyos','Primero, un enlace privado para traer a tus alumnos. El directorio público llegará cuando haya entrenadores suficientes.']
+];
+/* Los motivos y sus frases son los de RevisionAlumnos.kt en la app: la web no inventa otro criterio. */
+const COACH_AVISOS=[
+ ['rojo','Alejandro','Lleva 12 días sin registrar nada','Revisar'],
+ ['oro','Marta','3 sesiones recientes que no has comentado','Revisar'],
+ ['cian','David','Aún no ha registrado ninguna sesión con la rutina que le mandaste','Aplazar']
+];
+function htmlCoachFuturo(){
+  return `<section class="bloque compacto coach-futuro"><div class="wrap">
+    <div class="cabecera rv8"><span class="sub">Lo que viene · en diseño</span><h2>Abre la semana sabiendo a quién revisar</h2><p class="lead">El modo entrenador ya ordena a tus alumnos según quién necesita un vistazo. El siguiente paso es llevar esa revisión al ordenador y que tu indicación llegue a la siguiente sesión del alumno, no a un chat.</p></div>
+    <figure class="coach-demo rv8">
+      <div class="coach-barra" aria-hidden="true"><i></i><i></i><i></i><span>Nefralis · Mis alumnos</span></div>
+      <div class="coach-cuerpo">
+        <div class="coach-kpis"><div><b>12</b><span>alumnos</span></div><div><b>3</b><span>necesitan un vistazo</span></div><div><b>1</b><span>solicitud nueva</span></div></div>
+        <div class="coach-cols">
+          <div><h3>Necesitan un vistazo</h3><ul class="coach-aten">${COACH_AVISOS.map(([c,n,t,a])=>`<li><i class="pt ${c}" aria-hidden="true"></i><div><b>${n}</b><span>${t}</span></div><em>${a}</em></li>`).join('')}</ul>
+            <p class="coach-orden">Ordenados con el criterio de la app, y cada aviso dice por qué.</p></div>
+          <div class="coach-ficha"><h3>Marta · próxima sesión: pierna</h3>
+            <p class="coach-sesion"><span>Jueves</span> Prensa 160 kg × 10 · 10 · 8</p>
+            <div class="coach-nota"><small>Tu indicación</small><p>Mantén 160 y busca las tres series de 10 antes de subir. Baja más despacio.</p></div>
+            <p class="coach-estado">${svg('check',2.2)}<span>La verá al empezar su próxima sesión de pierna</span></p></div>
+        </div>
+      </div>
+      <figcaption>Maqueta con datos inventados, no una función disponible. Los avisos usan las mismas frases que la app.</figcaption>
+    </figure>
+    <div class="ent-poderes">${COACH_DISENO.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${TAG_DISENO}</article>`).join('')}</div>
+    <div class="eco-banda rv8"><div><span class="sub">Piloto para entrenadores</span><h3>Buscamos entrenadores para probarlo</h3><p>Cuatro semanas con tres a cinco entrenadores y dos alumnos voluntarios cada uno, para medir si de verdad te ahorra tiempo. Si llevas a varios alumnos, escríbenos por TikTok. El plan para entrenadores no tiene precio todavía: lo publicaremos antes de que salga.</p></div><div class="eco-banda-acc"><a class="btn btn-pri" href="${'https://www.tiktok.com/@nefralis'}" target="_blank" rel="noopener">Escribir por TikTok</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div></div>
+  </div></section>`;
+}
 function pintarEntrenadores(){
   const raiz=$('#entRaiz');if(!raiz)return;
   const dentro=CUENTA.estado==='dentro',p=CUENTA.perfil||{},esEnt=dentro&&p.modoEntrenador,al=SOCIAL.alumnos;
@@ -7152,7 +7402,7 @@ function pintarEntrenadores(){
   </div></section>
   <section class="bloque compacto"><div class="wrap">${panel}</div></section>
   <section class="bloque compacto"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Modo Entrenador Personal</span><h2>Lo que puedes hacer con cada alumno</h2></div>
+    <div class="cabecera rv8"><span class="sub">Modo Entrenador Personal</span><h2>Lo que puedes hacer con cada alumno</h2>${TAG_YA}</div>
     <div class="ent-poderes">${ENT_PODERES.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p><i aria-hidden="true">${ROM[i]}</i></article>`).join('')}</div>
   </div></section>
   <section class="bloque compacto"><div class="wrap">
@@ -7167,7 +7417,8 @@ function pintarEntrenadores(){
       <a class="ent-u rv8" href="#taller"><img src="assets/ilustraciones/estadisticas.webp" alt=""><div><h3>Calculadoras</h3><p>1RM y carga del día, calorías y proteína, discos por lado y calentamiento.</p></div></a>
     </div>
     <p class="nota" style="margin-top:18px">El alumno decide: es él quien pide vincularse y puede quitarte como entrenador cuando quiera. Desde la web puedes ver sus sesiones, comentarlas y proponerle un plan de nutrición; las rutinas se le envían desde la app.</p>
-  </div></section>`;
+  </div></section>
+  ${htmlCoachFuturo()}`;
   $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
   requestAnimationFrame(()=>prepararRv8(raiz));
   if(esEnt&&al===null)cargarSocial();
@@ -7447,6 +7698,179 @@ pintarMis=function(){
   caja.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;e.stopPropagation();
     const pl=PLANES.find(p=>p.id===b.closest('[data-p]').dataset.p);if(!pl)return;if(b.dataset.e==='ver')verPlan(pl);else cargarPlan(pl)});
 };
+
+/* ═════════════ v6.3 · Gimnasios, comunidad y planes ═════════════
+   Sigue 00_NEFRALIS_ESTRATEGIA.md: primero la máquina privada (§08), después el piloto de sala (§09) y la
+   comunidad por etapas (§10). Lo que no existe se marca «En diseño» (§13): una maqueta no es una función.
+   Los planes de pago no tienen precio salvo Pro (4,99 €, previsto, decisión de Carlos). */
+VISTAS.push('gimnasios','precios');
+const TIKTOK_NEF='https://www.tiktok.com/@nefralis';
+const ecoTag=e=>e==='ya'?TAG_YA:TAG_DISENO;
+
+/* QR decorativo (no se puede escanear): 21 × 21 módulos con los tres cuadros de posición */
+function qrDecorativo(semilla=11){
+  let s=semilla;const r=()=>(s=(s*9301+49297)%233280)/233280,n=21;
+  const esq=(x,y)=>(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8);
+  let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!esq(x,y)&&r()<.47)d+=`M${x} ${y}h1v1h-1z`;
+  const f=(x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
+  return `<svg class="gym-qr" viewBox="-1.5 -1.5 24 24" aria-hidden="true"><rect x="-1.5" y="-1.5" width="24" height="24" rx="2" fill="#F4ECDD"/><path fill="#15161A" fill-rule="evenodd" d="${f(0,0)}${f(n-7,0)}${f(0,n-7)}${d}"/></svg>`;
+}
+
+/* ───────── Gimnasios y comunidad ───────── */
+const GYM_HIST=[
+  ['Lunes','Prensa de la ventana','180 kg × 10',''],
+  ['Jueves','Prensa del fondo','140 kg × 10','Otra máquina'],
+  ['Lunes siguiente','Prensa de la ventana','Vuelven tus 180 kg y tu ajuste','']
+];
+const GYM_PILOTO=[
+  ['Acuerdo','Quién mantiene las fichas, qué zonas entran, cuánto dura y qué datos verá el gimnasio. Nunca fotos de socios ni de vestuarios.'],
+  ['Inventario','Alias, zona, foto, ejercicios y estado de cada máquina. Si se usa IA, propone y deja en blanco lo que no sabe; el encargado confirma la ficha.'],
+  ['Señalización','Una etiqueta legible con un código QR que se puede retirar. Si se estropea, la máquina se busca por su nombre.'],
+  ['Uso','La ficha pública explica para qué sirve la máquina y dónde está. Tus ajustes y tu historial solo aparecen cuando te identificas.'],
+  ['Mantenimiento','Cualquiera puede avisar de una ficha equivocada, una máquina retirada o una avería. El responsable lo revisa antes de cambiar nada.'],
+  ['Evaluación','Contamos quién vuelve a consultar una máquina y cuánto tiempo le cuesta al gimnasio. Si no compensa, se retira sin perder tu historial.']
+];
+const GYM_DEMOS=[
+  ['medalla','Tu primer día','Encuentras la máquina de tu rutina sin saber su nombre técnico, ves cómo se usa y sabes a quién pedir ayuda. Funciona aunque haya poca cobertura. Don’t be afraid.'],
+  ['cambiar','En otro gimnasio','Si no encuentras una máquina, Nefralis distingue «no registrada» de «no existe», te propone alternativas con lo que sí hay y, al volver, recuperas tu rutina de siempre.'],
+  ['reloj','Máquina ocupada','Un botón para pasar al siguiente ejercicio o usar la alternativa que dejó tu entrenador. Lo que ya habías registrado se queda y puedes volver al ejercicio.']
+];
+const GYM_ETAPAS=[
+  ['social','Dos personas','Pide a un amigo ser tu gymbro, invítale a una sesión y entrenad a la vez. Cualquiera de los dos puede dejarlo sin dar explicaciones.','ya'],
+  ['escalera','Un grupo privado','Amigos que preparan juntos una semana y comparten el logro que eligen, no todo lo que hacen.','diseno'],
+  ['inicio','Tu gimnasio','Avisos oficiales, un reto opcional y la bienvenida a quien llega. Con alguien que modera de verdad.','diseno'],
+  ['nivel','Entre gimnasios','Retos por equipos en los que cuenta la participación, no los kilos: así un gimnasio pequeño puede ganar a uno grande.','diseno']
+];
+const GYM_SEGURIDAD=[
+  'Dónde y cuándo entrenas se comparte solo si tú lo decides, con quién y hasta cuándo.',
+  'Nadie que no conozcas ve quién está entrenando ahora.',
+  'Antes de conocer gente nueva, funcionan pedir, aceptar, silenciar, bloquear y denunciar.',
+  'El gimnasio modera sus espacios, no tus mensajes ni tu historial.',
+  'El resumen del año lo revisas antes de compartirlo y puedes quitar lo que quieras.'
+];
+
+function pintarGimnasios(){
+  const raiz=$('#gymRaiz');if(!raiz)return;
+  raiz.innerHTML=`
+  <section class="ent-hero gym-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
+    <span class="eyebrow-oro">Para gimnasios y su gente · en diseño</span>
+    <h1>La máquina<br><em>recuerda por ti.</em></h1>
+    <p>¿En qué agujero ponías el asiento? Estamos diseñando una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; después, para el gimnasio entero.</p>
+    <div class="fila-btns"><a class="btn btn-pri" href="#gym-sala" data-salto="gym-sala">Tengo un gimnasio</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div>
+  </div></section>
+
+  <section class="bloque compacto"><div class="wrap gym-dos">
+    <figure class="gym-placa personal rv8">
+      <span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span>
+      <div class="gym-placa-cab"><div><small>Prensa de piernas · mi máquina</small><h3>Prensa de la ventana</h3></div></div>
+      <dl class="gym-ajustes"><div><dt>Respaldo</dt><dd>3</dd></div><div><dt>Asiento</dt><dd>4</dd></div><div><dt>Tope</dt><dd>2</dd></div><div><dt>Última vez</dt><dd>180 kg × 10</dd></div></dl>
+      <p class="gym-nota"><b>Tu nota</b> Pies a la altura de la segunda línea.</p>
+      <div class="gym-acc" aria-hidden="true"><span>Empezar serie</span><span>Cambiar de máquina</span></div>
+      <figcaption>Maqueta con datos inventados.</figcaption>
+    </figure>
+    <div class="rv8">
+      <span class="sub">Mis máquinas</span>
+      <h2 class="gym-h2">Ponle un nombre que reconozcas</h2>
+      <p class="lead">«Prensa de la ventana». Anotas cómo la ajustas y empiezas la serie. La próxima vez que la elijas, Nefralis te devuelve tus ajustes y tu última carga. No hace falta que tu gimnasio esté en Nefralis, y si entrenas en casa o con peso libre no tienes que configurar nada.</p>
+      ${TAG_DISENO}
+    </div>
+  </div></section>
+
+  <section class="bloque compacto"><div class="wrap gym-dos inverso">
+    <div class="rv8">
+      <span class="sub">Cada máquina, su historial</span>
+      <h2 class="gym-h2">Por qué hoy levantas menos en otra prensa</h2>
+      <p class="lead">Dos prensas no pesan igual. Nefralis guardará el historial de cada máquina por separado dentro del mismo ejercicio. La gráfica marca el cambio de máquina, sin calcular una caída de fuerza que no existe ni inventar equivalencias entre una máquina y otra.</p>
+      ${TAG_DISENO}
+    </div>
+    <ol class="gym-hist rv8" aria-label="Ejemplo: prensa de piernas en dos máquinas">
+      ${GYM_HIST.map(([d,m,v,t])=>`<li${t?' class="cambio"':''}><span class="d">${d}</span><span class="m">${m}${t?` <em>${t}</em>`:''}</span><b>${v}</b></li>`).join('')}
+      <li class="pie">Ejemplo con datos inventados.</li>
+    </ol>
+  </div></section>
+
+  <section class="bloque compacto" id="gym-sala"><div class="wrap">
+    <div class="gym-dos sala">
+      <div class="rv8">
+        <span class="sub">Para el gimnasio · piloto de sala</span>
+        <h2 class="gym-h2">Tus máquinas como guía de bienvenida</h2>
+        <p class="lead">Empezaremos con un gimnasio independiente y diez máquinas. El objetivo es sencillo: que un socio identifique una máquina y vuelva a consultar su ajuste. Nada de cuotas, tornos ni reservas.</p>
+        ${TAG_DISENO}
+      </div>
+      <figure class="gym-placa rv8">
+        <span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span>
+        <div class="gym-placa-cab">${qrDecorativo()}<div><small>Máquina 07 · Zona de piernas</small><h3>Extensión de cuádriceps</h3></div></div>
+        <ul class="gym-ficha"><li>Para qué sirve y cómo se ajusta</li><li>Tus ajustes y tu última carga, al identificarte</li><li>Avisar de una avería o de una ficha equivocada</li></ul>
+        <p class="gym-operativa"><i aria-hidden="true"></i>Operativa · revisada el 2 de diciembre</p>
+        <figcaption>Maqueta: el código es decorativo. Escanear una etiqueta nunca da acceso a los datos de nadie.</figcaption>
+      </figure>
+    </div>
+    <ol class="ent-pasos gym-pasos">${GYM_PILOTO.map(([t,d],i)=>`<li class="rv8" style="--rk:${i}"><span class="n">${ROM[i]}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
+  </div></section>
+
+  <section class="bloque compacto"><div class="wrap">
+    <div class="cabecera rv8"><span class="sub">Tres pruebas que debe pasar</span><h2>Pensado para los momentos difíciles</h2></div>
+    <div class="ent-poderes">${GYM_DEMOS.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${TAG_DISENO}</article>`).join('')}</div>
+  </div></section>
+
+  <section class="bloque compacto"><div class="wrap">
+    <div class="cabecera rv8"><span class="sub">Comunidad</span><h2>Nadie llega solo</h2><p class="lead">La comunidad de Nefralis crece por etapas: primero dos personas que vuelven a entrenar juntas, después un grupo y después una sala. Abrir cincuenta grupos vacíos no es una comunidad.</p></div>
+    <ol class="gym-etapas">${GYM_ETAPAS.map(([ic,t,d,e],i)=>`<li class="rv8 ${e}" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${ecoTag(e)}</li>`).join('')}</ol>
+    <div class="gym-reto rv8">
+      <div><span class="sub">Un reto de ejemplo</span><h3>Volvemos juntos</h3><p>Cada pareja elige una sesión que quiere compartir esa semana. Cuenta una participación por pareja, sin importar los kilos ni la duración. No premia entrenar más que nadie, no castiga los descansos y no compara cuerpos.</p></div>
+      <ul>${GYM_SEGURIDAD.map(x=>`<li>${svg('check',2.2)}<span>${x}</span></li>`).join('')}</ul>
+    </div>
+    <div class="eco-banda rv8"><div><span class="sub">Piloto de sala</span><h3>Buscamos el primer gimnasio</h3><p>Un gimnasio independiente, diez máquinas frecuentes y alguien que pueda mantener las fichas. Si llevas uno, escríbenos por TikTok. El plan para gimnasios no tiene precio todavía: lo publicaremos antes de que salga.</p></div><div class="eco-banda-acc"><a class="btn btn-pri" href="${TIKTOK_NEF}" target="_blank" rel="noopener">Escribir por TikTok</a></div></div>
+  </div></section>`;
+  /* «Tengo un gimnasio» baja al piloto sin cambiar de vista (el hash es del enrutador) */
+  $$('[data-salto]',raiz).forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.salto)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  requestAnimationFrame(()=>prepararRv8(raiz));
+}
+alEntrar.gimnasios=pintarGimnasios;
+
+/* ───────── Precios ───────── */
+const PLANES_NEF=[
+  {id:'base',nombre:'Nefralis',para:'Para entrenar cada día',precio:'0 €',per:'lo que ya tiene la app',
+    lista:['Registro de sesiones: series, kilos, descansos y notas','Récords, 1RM estimado y gráficas de progreso','Rutinas, plantillas y la vista de la semana','Calorías, macros, comidas y peso corporal','Calendario, racha y los 12 escalones','Amigos, muro y las rutinas que te mande tu entrenador'],
+    cta:['Conocer la app','#app']},
+  {id:'pro',nombre:'Nefralis Pro',para:'Para ir más lejos',precio:'4,99 €',per:'al mes · precio previsto',estado:'diseno',
+    lista:['Modo gymbro: entrenad juntos, a la vez','Fotos de tus comidas analizadas con IA','Sube tus propias rutinas','Planes personalizados ampliados: más objetivos, más ajustes y adaptados a tu material','Y más funciones en camino'],
+    cta:['Empezar con la app','#app']},
+  {id:'ent',nombre:'Para entrenadores',para:'Si llevas a varios alumnos',precio:'Por anunciar',estado:'diseno',
+    lista:['Tus alumnos en el ordenador, ordenados por quién necesita un vistazo','La indicación llega a su siguiente sesión','Editor de bloques que no reescribe lo ya entrenado','Revisión de la semana','Una IA que resume y tú apruebas'],
+    cta:['Ver lo que viene','#entrenadores']},
+  {id:'gym',nombre:'Para gimnasios',para:'Si llevas una sala',precio:'Por anunciar',estado:'diseno',
+    lista:['Fichas de tus máquinas con su código QR','Tus socios recuperan sus ajustes y su historial','Modo «Tu primer día» para quien llega','Avisos, un reto opcional y bienvenida','Avisos de averías revisados por tu equipo'],
+    cta:['Ver lo que viene','#gimnasios']}
+];
+const PRINCIPIOS_NEF=[
+  ['Tu historial es tuyo','Si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.'],
+  ['Lo básico, siempre rápido','Registrar una serie seguirá funcionando sin comunidad, sin conexión y sin IA.'],
+  ['Tú decides quién ve qué','Tu entrenador ve lo que compartes; un gimnasio no hereda sus permisos, y un amigo no ve tu peso por compartir una sesión.']
+];
+function pintarPrecios(){
+  const raiz=$('#preRaiz');if(!raiz)return;
+  raiz.innerHTML=`
+  <section class="bloque pre-cab"><div class="wrap">
+    <div class="cabecera centro rv8"><span class="sub">Planes</span><h1 class="pre-h1">Entrena hoy.<br><em>Ve más lejos con Pro.</em></h1>
+    <p class="lead">Todo lo que la app hace hoy no tiene ningún pago. Nefralis Pro añadirá lo necesario para ir más allá a un precio pensado para que cualquiera pueda tenerlo. Quien entrena a otros o lleva un gimnasio tendrá su propio plan.</p></div>
+    <div class="pre-planes">${PLANES_NEF.map((p,i)=>`<article class="pre-plan ${p.id} rv8" style="--rk:${i}" aria-labelledby="pp-${p.id}">
+      <header>${p.estado?ecoTag(p.estado):TAG_YA}<h2 id="pp-${p.id}">${p.nombre}</h2><p>${p.para}</p></header>
+      <div class="pre-precio${p.per?'':' texto'}"><b>${p.precio}</b>${p.per?`<span>${p.per}</span>`:''}</div>
+      <ul>${p.lista.map(x=>`<li>${svg('check',2.2)}<span>${x}</span></li>`).join('')}</ul>
+      <a class="btn ${p.id==='pro'?'btn-pri':'btn-sec'}" href="${p.cta[1]}">${p.cta[0]}</a>
+    </article>`).join('')}</div>
+    <div class="pre-principios">${PRINCIPIOS_NEF.map(([t,d],i)=>`<div class="rv8" style="--rk:${i}"><span class="n">${ROM[i]}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>
+    <p class="nota pre-nota">Ningún plan de pago está a la venta todavía. 4,99 € al mes es el precio previsto para Nefralis Pro. Los precios para entrenadores y gimnasios se publicarán aquí antes de que salgan.</p>
+  </div></section>`;
+  requestAnimationFrame(()=>prepararRv8(raiz));
+}
+alEntrar.precios=pintarPrecios;
+
+/* buscador de la web */
+{const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();l.unshift(
+  {tipo:'Sección',t:'Precios y planes',d:'Nefralis Pro por 4,99 € al mes (previsto) y planes para entrenadores y gimnasios',ir:()=>{location.hash='precios'}},
+  {tipo:'Sección',t:'Gimnasios y comunidad',d:'Tus máquinas con sus ajustes, historial por máquina, piloto de sala y gymbros',ir:()=>{location.hash='gimnasios'}});return l}}
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();

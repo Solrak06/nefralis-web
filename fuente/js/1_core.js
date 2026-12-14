@@ -167,7 +167,7 @@ function irA(v,{scroll=true}={}){
   const antes=vistaActual;vistaActual=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
-    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores'].includes(v);
+    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios'].includes(v);
     $$('#navTop a,#navBajo a').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});

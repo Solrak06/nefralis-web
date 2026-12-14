@@ -2,6 +2,13 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.3',f:'14 de diciembre de 2026',t:'Entrenadores, gimnasios y planes',p:[
+  'N:Precios: lo que la app hace hoy, Nefralis Pro con un precio previsto de 4,99 € al mes y los planes para entrenadores y gimnasios, en diseño.',
+  'N:Gimnasios y comunidad: tus máquinas con sus ajustes y su propio historial, el piloto de sala con códigos QR y la comunidad por etapas, de dos gymbros a retos entre gimnasios.',
+  'N:Entrenadores: lo que ya hace el modo entrenador y lo que viene, con una maqueta de la revisión en el ordenador que usa los mismos avisos que la app.',
+  'M:La portada presenta las tres partes de Nefralis: para ti, para tu entrenador y para tu gimnasio.',
+  'M:El asistente responde sobre precios y gimnasios, y entiende «¿cómo se hace la sentadilla?» como la sentadilla con barra.'
+ ]},
  {v:'6.2',f:'14 de diciembre de 2026',t:'Calorías, ejercicios y rutinas más útiles',p:[
   'N:Calorías: explora los 311 alimentos, ordénalos por proteína, calorías o proteína por caloría y añádelos al plato con un toque.',
   'N:Tu plato enseña sus macros en un anillo, cuántas calorías te quedan del día y cuánta proteína llevas.',
@@ -220,7 +227,7 @@ const PRIVACIDAD=[
 /* menú «Más» (móvil) */
 function abrirMas(){
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
-    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#gimnasios','inicio','Gimnasios y comunidad','Tus máquinas, el piloto de sala y gymbros'],['#precios','check','Precios','Nefralis Pro y planes para entrenadores y gimnasios'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
     <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
     <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
   $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
