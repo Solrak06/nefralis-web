@@ -257,3 +257,9 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 .s-glosario dt{font-family:var(--f-display);font-size:18px;color:var(--ivory);letter-spacing:.02em}
 .s-glosario dd{margin:8px 0 0;color:var(--fg-2)}
 .s-esc{display:inline-flex;align-items:center;gap:10px}.s-esc img{width:30px;height:30px;object-fit:contain}
+/* hueco reservado de cada calculadora: evita que la página salte al cargar (CLS) */
+[data-w="fuerza"]{min-height:525px}[data-w="necesidades"]{min-height:515px}[data-w="gramos"]{min-height:305px}[data-w="rm"]{min-height:755px}[data-w="plato"]{min-height:480px}
+@media (max-width:760px){[data-w="fuerza"]{min-height:575px}[data-w="necesidades"]{min-height:590px}[data-w="gramos"]{min-height:425px}[data-w="rm"]{min-height:770px}[data-w="plato"]{min-height:520px}}
+/* los campos no ensanchan la rejilla; un selector de tres opciones ocupa la fila entera en móvil */
+.w-fila>*{min-width:0}.w-seg button{min-width:0;padding:0 6px}
+@media (max-width:560px){.w-fila>*:has(.w-seg button:nth-child(3)){grid-column:1/-1}}

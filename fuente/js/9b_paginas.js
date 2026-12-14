@@ -10,7 +10,8 @@ const VERSIONES_WEB=[
   'N:Páginas por músculo (ejercicios de pecho, de espalda…) con el peso que marca un nivel medio y uno alto, y calculadoras de 1RM y de calorías diarias.',
   'N:Entrenadores: desde la ficha de un alumno puedes proponerle un plan de nutrición (calorías, macros, agua y nota) y comentar sus últimas sesiones. Le llega a la app y él decide.',
   'M:La barra superior se centra en las tres pantallas; el resto queda en segundo plano.',
-  'M:Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.'],d:1},
+  'N:Aprende también tiene páginas propias: los 10 principios, 6 guías paso a paso, el glosario y los mitos.',
+  'M:Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.']},
  {v:'5.3',f:'14 de diciembre de 2026',t:'Movimiento con oficio',p:[
   'A:Mi cuenta: si «Continuar con Google» todavía no está disponible en la web, el aviso ya no manda a usar una contraseña que las cuentas creadas con Google no tienen.',
   'A:Una curva de animación que nunca llegó a definirse dejaba sin efecto 24 animaciones de las últimas versiones (diálogos, puertas del Inicio, pestañas de la cuenta). Ya funcionan.',
