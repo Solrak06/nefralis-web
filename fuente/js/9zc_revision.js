@@ -43,17 +43,21 @@ async function cargarRevision(){
   if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario||!Array.isArray(SOCIAL.alumnos))return;
   const yo=CUENTA.usuario.uid;if(REVISION&&REVISION.para===yo)return;
   const lista=SOCIAL.alumnos.slice(0,40);
-  REVISION={para:yo,cargando:true,avisos:[],incompleta:false};
-  const {fs,db}=fb,ahora=Date.now();let incompleta=false;
+  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],incompleta:false};
+  const {fs,db}=fb,ahora=Date.now(),respuestas=[];let incompleta=false;
   const res=await Promise.all(lista.map(async a=>{
     let permisos;
     try{const d=await fs.getDoc(fs.doc(db,'users',a.uid,'mentores',yo));if(!d.exists())return null;permisos=d.data().permisos}
     catch(e){incompleta=true;return null}
     if(permisos&&permisos.entrenamientos===false)return null;
-    let ses;
+    let ses,datos;
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(40)));
-      ses=q.docs.map(x=>x.data()).filter(s=>Number.isFinite(Number(s.fecha))).map(s=>({fecha:Number(s.fecha),comentada:!!String(s.comentarioEntrenador||'').trim()}))}
+      datos=q.docs.map(x=>x.data()).filter(s=>Number.isFinite(Number(s.fecha)));
+      ses=datos.map(s=>({fecha:Number(s.fecha),comentada:!!String(s.comentarioEntrenador||'').trim()}))}
     catch(e){incompleta=true;return null}
+    // Respuestas a MIS indicaciones (dosier §06, zona «Hoy»): que diez sesiones antiguas no tapen una respuesta reciente.
+    respuestas.push(...datos.filter(s=>String(s.respuestaAlumno||'').trim()&&String(s.comentarioEntrenador||'').trim()&&(!s.comentarioEntrenadorUid||s.comentarioEntrenadorUid===yo))
+      .map(s=>({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',fecha:Number(s.fecha),comentario:String(s.comentarioEntrenador),respuesta:String(s.respuestaAlumno),en:Number(s.respuestaAlumnoEn)||Number(s.fecha)})));
     let ult=0;
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));
       ult=Math.max(0,...q.docs.map(x=>x.data()).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
@@ -61,7 +65,7 @@ async function cargarRevision(){
     const av=evaluarRevision(ses,ult,ahora);
     return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));
   if(!REVISION||REVISION.para!==yo)return;
-  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),incompleta};
+  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),incompleta};
   if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();
 }
 
@@ -70,7 +74,11 @@ function revisionDemo(){
   const h=Date.now(),d=864e5,s=(dias,c)=>dias.map(x=>({fecha:h-x*d,comentada:c}));
   const al=[['Alejandro',s([12,15,19],true),0],['Marta',s([1,3,5],false).concat(s([8,10],true)),0],['David',[],h-7*d],['Lucía',s([2,4,6],true),0]];
   SOCIAL.alumnos=al.map(([n])=>({uid:'demo-'+n,nombre:n,friendCode:'',demo:true}));
-  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),incompleta:false};
+  // Respuestas de ejemplo; la de Lucía es el caso del dosier (§06): la prensa que no existe en la sede nueva.
+  const resp=[['Lucía',2,'Veo que cambiaste la prensa por sentadilla dos veces. ¿Estaba ocupada o no la tienes en esta sala?','En la sede nueva no hay prensa.',1],
+    ['Marta',5,'Esta semana baja a 3 series de sentadilla y cuéntame cómo va la rodilla.','Hecho. La rodilla mucho mejor, sin molestias.',4]]
+    .map(([n,dias,c,r,hace])=>({uid:'demo-'+n,nombre:n,fecha:h-dias*d,comentario:c,respuesta:r,en:h-hace*d}));
+  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),incompleta:false};
 }
 
 function htmlRevision(){
@@ -89,6 +97,31 @@ function htmlRevision(){
       :`<p class="rev-vacio">${REVISION.avisos.length?'Lo que queda pendiente lo has aplazado tú.':'Todo al día: ninguno de tus alumnos cumple ahora ninguna de las tres razones.'}</p>`}
     ${REVISION.incompleta?'<p class="nota" style="margin-top:10px">De alguno de tus alumnos no se ha podido comprobar nada. Puede que falte red: la lista está incompleta.</p>':''}
     ${apl.length?`<details class="rev-apl"><summary>Revisiones aplazadas · ${apl.length}</summary><ul>${apl.map(a=>`<li><span><b>${esc(a.nombre)}</b><small>${esc(revRazon(a.est.ap.r))} · hasta el ${revFecha(a.est.ap.hasta)}</small></span><button type="button" class="btn btn-sec btn-peq" data-rev-mostrar="${esc(a.uid)}" data-motivo="${a.motivo}">Volver a mostrar</button></li>`).join('')}</ul></details>`:''}
+  </div>`;
+}
+
+/* ── Respuestas de tus alumnos (dosier §06, zona «Hoy» del escritorio) ──
+   Las de las tres últimas semanas a tus indicaciones, la más reciente primero. «Leída» se guarda solo
+   en este navegador (clave alumno + sesión + momento de la respuesta): si responde otra vez, vuelve. */
+const RESP_DIAS=21;
+function respuestasRecientes(l,ahora){return l.filter(r=>ahora-r.en<=RESP_DIAS*864e5).sort((a,b)=>b.en-a.en).slice(0,30)}
+const respClave=r=>`${r.uid}|${r.fecha}|${r.en}`;
+function respLeidas(){const v=leerLS('respLeidas_'+(CUENTA.usuario?.uid||'demo'),[]);return Array.isArray(v)?v:[]}
+function respMarcar(k){const l=respLeidas().filter(x=>x!==k);l.push(k);guardarLS('respLeidas_'+(CUENTA.usuario?.uid||'demo'),l.slice(-200))}
+function htmlRespuestas(){
+  if(!REVISION||REVISION.cargando||!(REVISION.respuestas||[]).length)return'';
+  const leidas=new Set(respLeidas()),nuevas=REVISION.respuestas.filter(r=>!leidas.has(respClave(r))),viejas=REVISION.respuestas.filter(r=>leidas.has(respClave(r)));
+  const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
+  const fila=(r,nueva)=>`<li class="resp-f${nueva?' nueva':''}">
+      <span class="pf">${pf(r)}</span>
+      <div class="resp-t"><b>${esc(r.nombre)}</b> <small>respondió el ${revFecha(r.en)} a tu indicación del ${revFecha(r.fecha)}</small>
+        <p class="resp-ind">«${esc(r.comentario.length>140?r.comentario.slice(0,137)+'…':r.comentario)}»</p>
+        <p class="resp-txt">${esc(r.respuesta)}</p>
+        <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(r.uid)}" data-rol="alumno">Ver sus sesiones</button>${nueva?`<button type="button" class="btn-txt resp-leida" data-resp-leida="${esc(respClave(r))}">Marcar como leída</button>`:''}</div></div></li>`;
+  return `<div class="rev-caja resp-caja">
+    <div class="rev-cab"><span class="sub">Respuestas de tus alumnos${nuevas.length?' · '+nuevas.length+(nuevas.length===1?' nueva':' nuevas'):''}</span></div>
+    ${nuevas.length?`<ul class="resp-lista">${nuevas.map(r=>fila(r,true)).join('')}</ul>`:'<p class="rev-vacio">Las has leído todas. Las nuevas aparecerán aquí, por delante de las sesiones antiguas.</p>'}
+    ${viejas.length?`<details class="rev-apl"><summary>Ya leídas · ${viejas.length}</summary><ul class="resp-lista">${viejas.map(r=>fila(r,false)).join('')}</ul></details>`:''}
   </div>`;
 }
 
@@ -112,6 +145,7 @@ document.addEventListener('click',e=>{
   const por=e.target.closest('[data-rev-por]');
   if(por){const k=por.closest('.rev-caja').querySelector('.rev-crit');if(k){k.hidden=!k.hidden;por.setAttribute('aria-expanded',String(!k.hidden))}return}
   const ap=e.target.closest('[data-rev-aplazar]');if(ap){dialogoAplazar(ap.dataset.revAplazar,ap.dataset.motivo);return}
+  const rl=e.target.closest('[data-resp-leida]');if(rl){respMarcar(rl.dataset.respLeida);revRepintar();return}
   const mo=e.target.closest('[data-rev-mostrar]');
   if(mo){revGuardar(revLeer().filter(x=>!(x.u===mo.dataset.revMostrar&&x.m===mo.dataset.motivo)));revRepintar()}
 });

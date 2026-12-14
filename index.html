@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 00:21 -->
+<!-- construida 2026-12-15 00:49 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2711,6 +2711,23 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 .eco-tag.prueba{color:#E9C46A;border-color:rgba(233,196,106,.42);background:rgba(233,196,106,.08)}
 .eco-tag.prueba::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1.5px solid currentColor;width:5px;height:5px}
 .gym-estado{margin:10px 0 12px;font-size:14px;line-height:1.5;color:var(--fg-3)}
+/* v6.5 · Respuestas de tus alumnos (dosier §06, zona «Hoy»): la respuesta reciente, por delante */
+.resp-caja{margin-top:14px;border-color:rgba(var(--oro-rgb),.28);background:linear-gradient(180deg,rgba(var(--oro-rgb),.06),rgba(255,255,255,.015) 70%)}
+.resp-lista{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.resp-f{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.resp-f.nueva{border-color:rgba(var(--oro-rgb),.42)}
+.resp-f .pf{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-family:var(--f-display);font-weight:700;font-size:17px;color:#1a1408;background:linear-gradient(145deg,#E6C98A,#8E7440)}
+.resp-f .pf img{width:100%;height:100%;object-fit:cover}
+.resp-t{min-width:0;flex:1}
+.resp-t>b{color:var(--fg)}
+.resp-t>small{color:var(--fg-3);font-size:12.5px}
+.resp-ind{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--fg-3);font-style:italic}
+.resp-txt{margin:6px 0 0;padding:8px 12px;border-left:3px solid rgba(var(--oro-rgb),.7);border-radius:0 10px 10px 0;background:rgba(var(--oro-rgb),.07);color:var(--fg);font-size:15px;line-height:1.45}
+.resp-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+.resp-leida{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:560px){.resp-f{padding:12px}.resp-f .pf{width:34px;height:34px;font-size:15px}}
+.resp-txt{width:fit-content;max-width:min(100%,70ch)}
+.resp-ind{max-width:80ch}
 
 </style>
 </head>
@@ -5394,6 +5411,7 @@ const VERSIONES_WEB=[
   'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
+  'N:Entrenadores: debajo de «Necesitan un vistazo», las respuestas de tus alumnos a tus indicaciones de las tres últimas semanas, la más reciente primero, con la indicación a la que responden. «Marcar como leída» se guarda solo en este navegador.',
   'M:Calculadora de calorías: admite coma decimal en el peso (72,5) y, fuera de lo que cubre la fórmula (de 14 a 90 años, de 30 a 250 kg), lo explica en lugar de dar una cifra inventada.',
   'M:Fuera del gimnasio, el generador avisa de los ejercicios que piden algo más que mancuernas y banco, como una barra de dominadas.',
   'M:Mis máquinas pasa a «Lo estamos probando»: el historial por máquina ya funciona en la versión de la app que estamos probando.']},
@@ -7248,7 +7266,7 @@ function vistaPest(d,r,demo){
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
+    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
     h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídeselo desde su perfil en la app.</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
@@ -7583,7 +7601,7 @@ function pintarEntrenadores(){
   if(!dentro)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Entra con tu cuenta de entrenador</h3><p>Verás aquí a tus alumnos, con sus últimas sesiones, su constancia y sus mejores marcas, en una pantalla grande.</p></div><a class="btn btn-pri" href="#cuenta">Entrar</a></div>`;
   else if(!esEnt)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Tu cuenta no tiene activado el modo entrenador</h3><p>Actívalo en la app (Ajustes → Social → Modo Entrenador Personal) y vuelve: tus alumnos aparecerán aquí.</p></div><a class="btn btn-sec" href="#cuenta">Mi cuenta</a></div>`;
   else if(al===null)panel=`<div class="ent-panel"><div class="esqueleto" style="height:90px;flex:1"></div></div>`;
-  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
+  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
   raiz.innerHTML=`
   <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
     <span class="eyebrow-oro">Para entrenadores personales</span>
@@ -8111,17 +8129,21 @@ async function cargarRevision(){
   if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario||!Array.isArray(SOCIAL.alumnos))return;
   const yo=CUENTA.usuario.uid;if(REVISION&&REVISION.para===yo)return;
   const lista=SOCIAL.alumnos.slice(0,40);
-  REVISION={para:yo,cargando:true,avisos:[],incompleta:false};
-  const {fs,db}=fb,ahora=Date.now();let incompleta=false;
+  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],incompleta:false};
+  const {fs,db}=fb,ahora=Date.now(),respuestas=[];let incompleta=false;
   const res=await Promise.all(lista.map(async a=>{
     let permisos;
     try{const d=await fs.getDoc(fs.doc(db,'users',a.uid,'mentores',yo));if(!d.exists())return null;permisos=d.data().permisos}
     catch(e){incompleta=true;return null}
     if(permisos&&permisos.entrenamientos===false)return null;
-    let ses;
+    let ses,datos;
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(40)));
-      ses=q.docs.map(x=>x.data()).filter(s=>Number.isFinite(Number(s.fecha))).map(s=>({fecha:Number(s.fecha),comentada:!!String(s.comentarioEntrenador||'').trim()}))}
+      datos=q.docs.map(x=>x.data()).filter(s=>Number.isFinite(Number(s.fecha)));
+      ses=datos.map(s=>({fecha:Number(s.fecha),comentada:!!String(s.comentarioEntrenador||'').trim()}))}
     catch(e){incompleta=true;return null}
+    // Respuestas a MIS indicaciones (dosier §06, zona «Hoy»): que diez sesiones antiguas no tapen una respuesta reciente.
+    respuestas.push(...datos.filter(s=>String(s.respuestaAlumno||'').trim()&&String(s.comentarioEntrenador||'').trim()&&(!s.comentarioEntrenadorUid||s.comentarioEntrenadorUid===yo))
+      .map(s=>({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',fecha:Number(s.fecha),comentario:String(s.comentarioEntrenador),respuesta:String(s.respuestaAlumno),en:Number(s.respuestaAlumnoEn)||Number(s.fecha)})));
     let ult=0;
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));
       ult=Math.max(0,...q.docs.map(x=>x.data()).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
@@ -8129,7 +8151,7 @@ async function cargarRevision(){
     const av=evaluarRevision(ses,ult,ahora);
     return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));
   if(!REVISION||REVISION.para!==yo)return;
-  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),incompleta};
+  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),incompleta};
   if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();
 }
 
@@ -8138,7 +8160,11 @@ function revisionDemo(){
   const h=Date.now(),d=864e5,s=(dias,c)=>dias.map(x=>({fecha:h-x*d,comentada:c}));
   const al=[['Alejandro',s([12,15,19],true),0],['Marta',s([1,3,5],false).concat(s([8,10],true)),0],['David',[],h-7*d],['Lucía',s([2,4,6],true),0]];
   SOCIAL.alumnos=al.map(([n])=>({uid:'demo-'+n,nombre:n,friendCode:'',demo:true}));
-  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),incompleta:false};
+  // Respuestas de ejemplo; la de Lucía es el caso del dosier (§06): la prensa que no existe en la sede nueva.
+  const resp=[['Lucía',2,'Veo que cambiaste la prensa por sentadilla dos veces. ¿Estaba ocupada o no la tienes en esta sala?','En la sede nueva no hay prensa.',1],
+    ['Marta',5,'Esta semana baja a 3 series de sentadilla y cuéntame cómo va la rodilla.','Hecho. La rodilla mucho mejor, sin molestias.',4]]
+    .map(([n,dias,c,r,hace])=>({uid:'demo-'+n,nombre:n,fecha:h-dias*d,comentario:c,respuesta:r,en:h-hace*d}));
+  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),incompleta:false};
 }
 
 function htmlRevision(){
@@ -8157,6 +8183,31 @@ function htmlRevision(){
       :`<p class="rev-vacio">${REVISION.avisos.length?'Lo que queda pendiente lo has aplazado tú.':'Todo al día: ninguno de tus alumnos cumple ahora ninguna de las tres razones.'}</p>`}
     ${REVISION.incompleta?'<p class="nota" style="margin-top:10px">De alguno de tus alumnos no se ha podido comprobar nada. Puede que falte red: la lista está incompleta.</p>':''}
     ${apl.length?`<details class="rev-apl"><summary>Revisiones aplazadas · ${apl.length}</summary><ul>${apl.map(a=>`<li><span><b>${esc(a.nombre)}</b><small>${esc(revRazon(a.est.ap.r))} · hasta el ${revFecha(a.est.ap.hasta)}</small></span><button type="button" class="btn btn-sec btn-peq" data-rev-mostrar="${esc(a.uid)}" data-motivo="${a.motivo}">Volver a mostrar</button></li>`).join('')}</ul></details>`:''}
+  </div>`;
+}
+
+/* ── Respuestas de tus alumnos (dosier §06, zona «Hoy» del escritorio) ──
+   Las de las tres últimas semanas a tus indicaciones, la más reciente primero. «Leída» se guarda solo
+   en este navegador (clave alumno + sesión + momento de la respuesta): si responde otra vez, vuelve. */
+const RESP_DIAS=21;
+function respuestasRecientes(l,ahora){return l.filter(r=>ahora-r.en<=RESP_DIAS*864e5).sort((a,b)=>b.en-a.en).slice(0,30)}
+const respClave=r=>`${r.uid}|${r.fecha}|${r.en}`;
+function respLeidas(){const v=leerLS('respLeidas_'+(CUENTA.usuario?.uid||'demo'),[]);return Array.isArray(v)?v:[]}
+function respMarcar(k){const l=respLeidas().filter(x=>x!==k);l.push(k);guardarLS('respLeidas_'+(CUENTA.usuario?.uid||'demo'),l.slice(-200))}
+function htmlRespuestas(){
+  if(!REVISION||REVISION.cargando||!(REVISION.respuestas||[]).length)return'';
+  const leidas=new Set(respLeidas()),nuevas=REVISION.respuestas.filter(r=>!leidas.has(respClave(r))),viejas=REVISION.respuestas.filter(r=>leidas.has(respClave(r)));
+  const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
+  const fila=(r,nueva)=>`<li class="resp-f${nueva?' nueva':''}">
+      <span class="pf">${pf(r)}</span>
+      <div class="resp-t"><b>${esc(r.nombre)}</b> <small>respondió el ${revFecha(r.en)} a tu indicación del ${revFecha(r.fecha)}</small>
+        <p class="resp-ind">«${esc(r.comentario.length>140?r.comentario.slice(0,137)+'…':r.comentario)}»</p>
+        <p class="resp-txt">${esc(r.respuesta)}</p>
+        <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(r.uid)}" data-rol="alumno">Ver sus sesiones</button>${nueva?`<button type="button" class="btn-txt resp-leida" data-resp-leida="${esc(respClave(r))}">Marcar como leída</button>`:''}</div></div></li>`;
+  return `<div class="rev-caja resp-caja">
+    <div class="rev-cab"><span class="sub">Respuestas de tus alumnos${nuevas.length?' · '+nuevas.length+(nuevas.length===1?' nueva':' nuevas'):''}</span></div>
+    ${nuevas.length?`<ul class="resp-lista">${nuevas.map(r=>fila(r,true)).join('')}</ul>`:'<p class="rev-vacio">Las has leído todas. Las nuevas aparecerán aquí, por delante de las sesiones antiguas.</p>'}
+    ${viejas.length?`<details class="rev-apl"><summary>Ya leídas · ${viejas.length}</summary><ul class="resp-lista">${viejas.map(r=>fila(r,false)).join('')}</ul></details>`:''}
   </div>`;
 }
 
@@ -8180,6 +8231,7 @@ document.addEventListener('click',e=>{
   const por=e.target.closest('[data-rev-por]');
   if(por){const k=por.closest('.rev-caja').querySelector('.rev-crit');if(k){k.hidden=!k.hidden;por.setAttribute('aria-expanded',String(!k.hidden))}return}
   const ap=e.target.closest('[data-rev-aplazar]');if(ap){dialogoAplazar(ap.dataset.revAplazar,ap.dataset.motivo);return}
+  const rl=e.target.closest('[data-resp-leida]');if(rl){respMarcar(rl.dataset.respLeida);revRepintar();return}
   const mo=e.target.closest('[data-rev-mostrar]');
   if(mo){revGuardar(revLeer().filter(x=>!(x.u===mo.dataset.revMostrar&&x.m===mo.dataset.motivo)));revRepintar()}
 });

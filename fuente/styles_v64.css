@@ -66,3 +66,20 @@
 .eco-tag.prueba{color:#E9C46A;border-color:rgba(233,196,106,.42);background:rgba(233,196,106,.08)}
 .eco-tag.prueba::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1.5px solid currentColor;width:5px;height:5px}
 .gym-estado{margin:10px 0 12px;font-size:14px;line-height:1.5;color:var(--fg-3)}
+/* v6.5 · Respuestas de tus alumnos (dosier §06, zona «Hoy»): la respuesta reciente, por delante */
+.resp-caja{margin-top:14px;border-color:rgba(var(--oro-rgb),.28);background:linear-gradient(180deg,rgba(var(--oro-rgb),.06),rgba(255,255,255,.015) 70%)}
+.resp-lista{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.resp-f{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.resp-f.nueva{border-color:rgba(var(--oro-rgb),.42)}
+.resp-f .pf{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-family:var(--f-display);font-weight:700;font-size:17px;color:#1a1408;background:linear-gradient(145deg,#E6C98A,#8E7440)}
+.resp-f .pf img{width:100%;height:100%;object-fit:cover}
+.resp-t{min-width:0;flex:1}
+.resp-t>b{color:var(--fg)}
+.resp-t>small{color:var(--fg-3);font-size:12.5px}
+.resp-ind{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--fg-3);font-style:italic}
+.resp-txt{margin:6px 0 0;padding:8px 12px;border-left:3px solid rgba(var(--oro-rgb),.7);border-radius:0 10px 10px 0;background:rgba(var(--oro-rgb),.07);color:var(--fg);font-size:15px;line-height:1.45}
+.resp-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+.resp-leida{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:560px){.resp-f{padding:12px}.resp-f .pf{width:34px;height:34px;font-size:15px}}
+.resp-txt{width:fit-content;max-width:min(100%,70ch)}
+.resp-ind{max-width:80ch}
