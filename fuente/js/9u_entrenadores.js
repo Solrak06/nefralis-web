@@ -16,7 +16,7 @@ const ENT_PASOS=[
  ['Aceptas y empiezas','Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.']
 ];
 /* v6.3 · Lo que viene para entrenadores (dosier §06–07). Estados de la promesa editorial: «Ya en la app» y «En diseño». */
-const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>';
+const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>',TAG_PRUEBA='<span class="eco-tag prueba">Lo estamos probando</span>';
 const COACH_DISENO=[
  ['resumen','Tus alumnos, en el ordenador','La misma bandeja que ya ordena a tus alumnos en la app, en pantalla grande: quién necesita un vistazo y por qué. Si no es el momento, lo aplazas con un motivo.'],
  ['diario','La indicación llega a la siguiente sesión','Dejas el comentario en la sesión o en el ejercicio y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.'],

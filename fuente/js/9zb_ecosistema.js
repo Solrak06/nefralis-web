@@ -52,9 +52,9 @@ function pintarGimnasios(){
   const raiz=$('#gymRaiz');if(!raiz)return;
   raiz.innerHTML=`
   <section class="ent-hero gym-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
-    <span class="eyebrow-oro">Para gimnasios y su gente · en diseño</span>
+    <span class="eyebrow-oro">Para gimnasios y su gente</span>
     <h1>La máquina<br><em>recuerda por ti.</em></h1>
-    <p>¿En qué agujero ponías el asiento? Estamos diseñando una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; después, para el gimnasio entero.</p>
+    <p>¿En qué agujero ponías el asiento? Estamos probando en la app una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; el gimnasio entero, después.</p>
     <div class="fila-btns"><a class="btn btn-pri" href="#gym-sala" data-salto="gym-sala">Tengo un gimnasio</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div>
   </div></section>
 
@@ -71,7 +71,8 @@ function pintarGimnasios(){
       <span class="sub">Mis máquinas</span>
       <h2 class="gym-h2">Ponle un nombre que reconozcas</h2>
       <p class="lead">«Prensa de la ventana». Anotas cómo la ajustas y empiezas la serie. La próxima vez que la elijas, Nefralis te devuelve tus ajustes y tu última carga. No hace falta que tu gimnasio esté en Nefralis, y si entrenas en casa o con peso libre no tienes que configurar nada.</p>
-      ${TAG_DISENO}
+      <p class="gym-estado">Ya funciona en la versión que estamos probando: se guarda solo en tu móvil y no se sube a ningún sitio. Llegará a todos con la próxima actualización.</p>
+      ${TAG_PRUEBA}
     </div>
   </div></section>
 
@@ -79,8 +80,9 @@ function pintarGimnasios(){
     <div class="rv8">
       <span class="sub">Cada máquina, su historial</span>
       <h2 class="gym-h2">Por qué hoy levantas menos en otra prensa</h2>
-      <p class="lead">Dos prensas no pesan igual. Nefralis guardará el historial de cada máquina por separado dentro del mismo ejercicio. La gráfica marca el cambio de máquina, sin calcular una caída de fuerza que no existe ni inventar equivalencias entre una máquina y otra.</p>
-      ${TAG_DISENO}
+      <p class="lead">Dos prensas no pesan igual. Nefralis guarda el historial de cada máquina por separado dentro del mismo ejercicio: al elegir la de la ventana ves lo que hiciste en ella, no en la del fondo. Sin calcular una caída de fuerza que no existe ni inventar equivalencias entre una máquina y otra.</p>
+      <p class="gym-estado">El historial por máquina ya está en la versión que estamos probando. Que la gráfica del ejercicio marque cada cambio de máquina aún está en diseño.</p>
+      ${TAG_PRUEBA}
     </div>
     <ol class="gym-hist rv8" aria-label="Ejemplo: prensa de piernas en dos máquinas">
       ${GYM_HIST.map(([d,m,v,t])=>`<li${t?' class="cambio"':''}><span class="d">${d}</span><span class="m">${m}${t?` <em>${t}</em>`:''}</span><b>${v}</b></li>`).join('')}

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 23:47 -->
+<!-- construida 2026-12-15 00:21 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2690,6 +2690,27 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
   .rev-f>.btn{margin-left:56px}
   .rev-apl li{flex-wrap:wrap}
 }
+/* v6.5 · biblioteca: cuando nada coincide, qué filtro lo limita y quitarlo (dosier §04) */
+.ej-vacio{grid-column:1/-1;padding:18px;border:1px dashed var(--line-2);border-radius:14px;background:rgba(16,18,21,.6)}
+.ej-vacio p{margin:0 0 12px;line-height:1.5;color:var(--fg-2)}
+.ej-vacio p b{color:var(--fg)}
+.ej-vacio-btns{display:flex;flex-wrap:wrap;gap:8px}
+.ej-quitar{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(var(--accent-rgb),.06);color:var(--fg);font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.ej-quitar:hover,.ej-quitar:focus-visible{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.ej-quitar>span{color:var(--accent);font-size:18px;line-height:1}
+.ej-quitar small{color:var(--fg-3);font-size:12.5px;white-space:nowrap}
+.ej-quitar-todo{margin-top:12px;padding:8px 0;min-height:44px;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* v6.5 · generador: la sesión que no cabe se explica y se elige qué reducir (dosier §04) */
+.recorte{margin:14px 0 4px;padding:14px;border-radius:14px;border:1px solid rgba(233,169,58,.38);background:rgba(233,169,58,.07)}
+.recorte>p{margin:0 0 10px;line-height:1.45;color:var(--fg-2)}
+.recorte>p b{color:var(--fg)}
+.recorte .chips{margin-bottom:10px}
+.recorte .nota{margin:0;font-size:13px}
+.recorte .chip-mas{border-style:dashed}
+/* v6.5 · estado «Lo estamos probando» (dosier §13: diseñando / probando / ya puedes usarlo) */
+.eco-tag.prueba{color:#E9C46A;border-color:rgba(233,196,106,.42);background:rgba(233,196,106,.08)}
+.eco-tag.prueba::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1.5px solid currentColor;width:5px;height:5px}
+.gym-estado{margin:10px 0 12px;font-size:14px;line-height:1.5;color:var(--fg-3)}
 
 </style>
 </head>
@@ -3722,17 +3743,51 @@ function generarRutina(cfg){
       const nuevo=Object.assign({u:uid(),id:e.id,rol:'A',slot,prio:true},esquema(cfg,'A',e));
       const iAbd=d.ejs.findIndex(x=>x.slot==='abdomen');iAbd>=0?d.ejs.splice(iAbd,0,nuevo):d.ejs.push(nuevo)});
   });
-  // ajustar al tiempo disponible
-  r.dias.forEach(d=>{
-    let guard=20;
-    while(minutosDia(d)>cfg.minutos&&guard--){
-      const iA=[...d.ejs].reverse().findIndex(x=>x.rol==='A'&&!x.prio);
-      if(iA>=0&&d.ejs.length>4){d.ejs.splice(d.ejs.length-1-iA,1);continue}
-      const red=d.ejs.filter(x=>x.rol!=='P'&&x.series>2);if(red.length){red[red.length-1].series--;continue}
-      break;
-    }
-  });
+  // ajustar al tiempo disponible, y apuntar qué se recorta (dosier §04: una sesión inviable se explica)
+  ajustarTiempo(r,cfg);
   return r;
+}
+/* Cómo se recorta una sesión que no cabe. «ejercicios» es lo de siempre (fuera accesorios y luego series);
+   «series» deja todos los ejercicios con menos series; «descanso» acorta los descansos (sin bajar de 60 s en
+   accesorios ni de 120 s en los principales) antes de tocar nada más. */
+const REDUCIR={ejercicios:'Menos ejercicios',series:'Menos series',descanso:'Descansos más cortos'};
+function ajustarTiempo(r,cfg){
+  const modo=REDUCIR[cfg.reducir]?cfg.reducir:'ejercicios',lim=cfg.minutos||75;
+  const quitarAcc=d=>{const iA=[...d.ejs].reverse().findIndex(x=>x.rol==='A'&&!x.prio);if(iA>=0&&d.ejs.length>4){return d.ejs.splice(d.ejs.length-1-iA,1)[0]}return null};
+  const bajarSerie=d=>{const red=d.ejs.filter(x=>x.rol!=='P'&&x.series>2);if(red.length){red[red.length-1].series--;return true}return false};
+  const bajarSeriesTodas=d=>{const red=d.ejs.filter(x=>x.series>(x.rol==='P'?3:2)).sort((a,b)=>b.series-a.series);if(red.length){red[0].series--;return true}return false};
+  const acortar=d=>{const c=d.ejs.filter(x=>x.desc&&x.desc>(x.rol==='P'?120:60)).sort((a,b)=>b.desc-a.desc);if(c.length){c[0].desc=Math.max(c[0].rol==='P'?120:60,c[0].desc-30);return true}return false};
+  const rec={modo,minutos:lim,dias:[]};
+  r.dias.forEach(d=>{
+    const antes=minutosDia(d),quitados=[],orig=new Map(d.ejs.map(x=>[x.u,x.series]));let desc=false,series=0,guard=60;
+    const fuera=q=>{if(q){quitados.push(q.id);return true}return false};
+    const menos=f=>{if(f(d)){series++;return true}return false};
+    while(minutosDia(d)>lim&&guard--){
+      if(modo==='series'){if(menos(bajarSeriesTodas)||fuera(quitarAcc(d)))continue;break}
+      if(modo==='descanso'){if(acortar(d)){desc=true;continue}if(menos(bajarSerie)||fuera(quitarAcc(d)))continue;break}
+      if(fuera(quitarAcc(d))||menos(bajarSerie))continue;break;
+    }
+    // devolver series mientras quepa (primero a los principales): recortar no debe dejar menos de lo necesario
+    if(antes>lim){let otra=true;while(otra){otra=false;
+      for(const x of [...d.ejs].sort((a,b)=>(a.rol==='P'?0:1)-(b.rol==='P'?0:1))){if(x.series<(orig.get(x.u)||0)){x.series++;if(minutosDia(d)<=lim){series--;otra=true;break}x.series--}}}}
+    const despues=minutosDia(d);
+    if(antes>lim)rec.dias.push({nombre:d.nombre,antes,despues,quitados,series,desc,cabe:despues<=lim});
+  });
+  r.recorte=rec.dias.length?rec:null;
+}
+/* «No cabe todo en 30 minutos»: qué se ha recortado, en una frase. */
+function textoRecorte(rec){
+  if(!rec)return'';
+  const nombres=[...new Set(rec.dias.flatMap(d=>d.quitados))].map(id=>CATID[id]?.n).filter(Boolean);
+  const partes=[];
+  if(nombres.length>3)partes.push(`quitamos ${nombres.length} ejercicios (${nombres.slice(0,2).join(', ')}, entre otros)`);
+  else if(nombres.length)partes.push(`quitamos ${nombres.join(', ').replace(/, ([^,]*)$/,' y $1')}`);
+  if(rec.dias.some(d=>d.desc))partes.push('acortamos los descansos');
+  const ser=rec.dias.reduce((a,d)=>a+d.series,0);if(ser)partes.push(`bajamos ${ser} ${ser===1?'serie':'series'}`);
+  const noCabe=rec.dias.filter(d=>!d.cabe);
+  const mins=noCabe.map(d=>d.despues),lo=Math.min(...mins),hi=Math.max(...mins);
+  const aun=!noCabe.length?'':noCabe.length>1?` Aun así, ${noCabe.length} sesiones se quedan en unos ${lo===hi?lo:lo+'–'+hi} min: con menos tiempo habría que quitar trabajo importante.`:` Aun así, ${noCabe[0].nombre} se queda en unos ${hi} min.`;
+  return`Para que quepa en ${rec.minutos} minutos, ${partes.join('; ').replace(/; ([^;]*)$/,' y $1')||'ajustamos el volumen'}.${aun}`;
 }
 
 /* ───────── análisis de una rutina ───────── */
@@ -3751,11 +3806,19 @@ function consejos(r,a){
   const out=[],cfg=r.cfg||{};
   const bajos=GRUPOS.filter(g=>a.vol[g]<rangoGrupo(cfg,g)[0]),altos=GRUPOS.filter(g=>a.vol[g]>rangoGrupo(cfg,g)[1]);
   if(!r.dias.length)return[['aviso-c','Añade al menos un día para empezar.']];
+  if(r.recorte)out.push(['info-c',`Al crearla: ${textoRecorte(r.recorte).replace(/^P/,'p')} Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).`]);
   if(bajos.length)out.push(['aviso-c',`Por debajo del rango orientativo: ${bajos.join(', ')}. Suma una serie aquí y allá o añade un ejercicio.`]);
   if(altos.length)out.push(['aviso-c',`Por encima del rango: ${altos.join(', ')}. Puede funcionar, pero vigila si recuperas entre sesiones.`]);
   if(a.empuje&&a.tiron&&(a.empuje/a.tiron>1.4||a.tiron/a.empuje>1.4))out.push(['aviso-c',`Empuje y tirón descompensados (${fmt(a.empuje,0)} frente a ${fmt(a.tiron,0)} series). Acércalos para cuidar los hombros.`]);
   const largos=r.dias.filter((d,i)=>a.mins[i]>(cfg.minutos||75)+10);
   if(largos.length)out.push(['aviso-c',`${largos.map(d=>d.nombre).join(', ')} pasa de tu tiempo (${cfg.minutos||75} min). Quita un accesorio o una serie.`]);
+  // Fuera del gimnasio, avisar de lo que pide algo más que mancuernas y banco (barra fija, paralelas, un anclaje).
+  if(cfg.material&&cfg.material!=='gym'){
+    const PIDE={dominadas:'una barra fija',dominadas_neutro:'una barra fija',dominadas_lastradas:'una barra fija',chin_ups_supino:'una barra fija',muscle_ups:'una barra fija',elevacion_piernas_colgado:'una barra fija',fondos_paralelas:'unas paralelas',fondos_pecho_inclinado:'unas paralelas',nordic_curl:'algo firme donde anclar los talones'};
+    const usa=[...new Set(r.dias.flatMap(d=>d.ejs.map(x=>x.id)).filter(id=>PIDE[id]))];
+    if(usa.length){const que=[...new Set(usa.map(id=>PIDE[id]))];
+      out.push(['info-c',`${usa.map(id=>CATID[id]?.n||id).join(', ').replace(/, ([^,]*)$/,' y $1')} ${usa.length===1?'pide':'piden'} ${que.join(' o ').replace(/ o ([^o]*) o /,', $1 o ')}. Si no tienes, ${usa.length===1?'sustitúyelo con el botón «Cambiar» de ese ejercicio':'sustitúyelos con el botón «Cambiar» de cada uno'}.`]);}
+  }
   const sinBisagra=!r.dias.some(d=>d.ejs.some(x=>['peso_muerto','hip_thrust_familia'].includes(CATID[x.id]?.f)||x.id==='hiperextensiones'||x.id==='nordic_curl'));
   if(sinBisagra&&r.dias.some(d=>d.tipo!=='EMPUJE'))out.push(['info-c','No hay ningún ejercicio de bisagra de cadera (peso muerto, hip thrust). La cadena posterior lo agradecerá.']);
   const dsem=r.dias.map(d=>d.dia).filter(x=>x!=null).sort();
@@ -4034,15 +4097,27 @@ function pintarCrear(){const ed=rutinaEnEdicion();ed?pintarEditor(ed):pintarAsis
 
 /* ───────── asistente ───────── */
 const CFG_DEF={objetivo:'hipertrofia',nivel:'inter',dias:4,diasSel:[0,1,3,4],minutos:60,material:'gym',pref:'mixto',molestias:[],prioridad:[],split:null,paso:0};
-function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);return{objetivo:c.objetivo,nivel:c.nivel,dias,diasSel:(c.diasSel||[]).length?[...c.diasSel]:DIAS_DEF[dias],minutos:c.minutos,material:c.material,pref:c.pref||'mixto',molestias:[...(c.molestias||[])],prioridad:[...(c.prioridad||[])],split:(SPLITS[dias]||[]).some(s=>s.id===c.split)?c.split:splitRecomendado({...c,dias})}}
+function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);return{objetivo:c.objetivo,nivel:c.nivel,dias,diasSel:(c.diasSel||[]).length?[...c.diasSel]:DIAS_DEF[dias],minutos:c.minutos,material:c.material,reducir:c.reducir||'ejercicios',pref:c.pref||'mixto',molestias:[...(c.molestias||[])],prioridad:[...(c.prioridad||[])],split:(SPLITS[dias]||[]).some(s=>s.id===c.split)?c.split:splitRecomendado({...c,dias})}}
 function vistaPrevia(c){
   const r=generarRutina(cfgDe(c)),a=analizar(r);
   return `<div class="tarjeta previa"><span class="sub">Vista previa</span>
     <h3>${esc(r.nombre)}</h3>
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
+    ${htmlRecortePrevia(r,c)}
     ${mapaSVG({valores:valoresDeGrupos(a.vol,rangoGrupo(r.cfg,'Pecho')[1])})}
     <p class="nota">${r.dias[0]?`${esc(r.dias[0].nombre)}: `+r.dias[0].ejs.slice(0,4).map(x=>esc(CATID[x.id]?.n||'')).join(', ')+(r.dias[0].ejs.length>4?'…':''):''}</p></div>`;
+}
+/* Dosier §04: «No cabe todo en 30 minutos. ¿Qué prefieres reducir?» antes de crear la rutina. */
+function htmlRecortePrevia(r,c){
+  const rec=r.recorte;if(!rec||!c.paso)return'';
+  // el tiempo más corto en el que ya cabe lo que queda (si recortando no llega); si llega, el que evita recortar
+  const noCabe=rec.dias.filter(d=>!d.cabe),objetivo=noCabe.length?Math.max(...noCabe.map(d=>d.despues)):Math.max(...rec.dias.map(d=>d.antes));
+  const mas=[45,60,75,90].find(m=>m>rec.minutos&&m>=objetivo)||null;
+  return`<div class="recorte" role="group" aria-label="Qué reducir para que quepa">
+    <p><b>No cabe todo en ${rec.minutos} minutos.</b> ¿Qué prefieres reducir?</p>
+    <div class="chips">${Object.entries(REDUCIR).map(([k,n])=>`<button type="button" class="chip" data-g="reducir" data-v="${k}" aria-pressed="${rec.modo===k}">${n}</button>`).join('')}${mas?`<button type="button" class="chip chip-mas" data-g="minutos" data-v="${mas}">Mejor ${mas} min</button>`:''}</div>
+    <p class="nota">${esc(textoRecorte(rec))}</p></div>`;
 }
 function pintarAsistente(){
   const c=E.asistente=Object.assign({},CFG_DEF,E.asistente||{});
@@ -4771,26 +4846,81 @@ $('#filtroOrden').onchange=e=>{fEj.orden=e.target.value;pintarBiblioteca()};
 $('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=48;pintarBiblioteca()};
 $('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
-$('#rejillaEj').onclick=e=>{const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
+$('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
 function filtrarMusculo(m){fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
+/* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
+   nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
+   deja lo que se puede hacer sin gimnasio (mancuernas, kettlebell, peso corporal). */
+const BUSCA_VACIAS=new Set('de del con en y e la el los las un una unos unas dos tres para sin a al mi mis por ejercicio ejercicios solo que'.split(' '));
+const BUSCA_GRUPOS={espalda:['Espalda','Dorsales','Trapecio','Lumbar'],pierna:['Cuádriceps','Femoral','Glúteos','Gemelos','Abductores','Aductores'],brazo:['Bíceps','Tríceps','Antebrazos'],abdomen:['Abdominales'],abdominal:['Abdominales'],abs:['Abdominales'],core:['Abdominales','Lumbar'],hombro:['Hombros'],gluteo:['Glúteos'],pectoral:['Pecho'],espaldas:['Espalda','Dorsales','Trapecio','Lumbar']};
+const BUSCA_CASA=new Set(['casa','hogar','domicilio']);
+const raizBusca=w=>w.length>4?w.replace(/(es|s)$/,''):w;
+function leerBusqueda(texto){
+  const pal=norm(texto).split(/[^a-z0-9]+/).filter(w=>w&&!BUSCA_VACIAS.has(w));
+  const casa=pal.some(w=>BUSCA_CASA.has(w)),resto=pal.filter(w=>!BUSCA_CASA.has(w));
+  return{casa,pal:resto.map(w=>({w,r:raizBusca(w),g:BUSCA_GRUPOS[w]||BUSCA_GRUPOS[raizBusca(w)]||null}))};
+}
+const pajarEj=e=>norm(`${e.n} ${e.m} ${FAMILIA_TXT[e.f]||''} ${MATERIAL[e.eq]||''} ${e.box?e.box.tl:''}`);
+const enCasa=e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES.manc.ok(e);
+function filtrarEj(f){
+  const esp=['Boxeo','Favoritos','Extra'].includes(f.m),b=leerBusqueda(f.q);
+  let l=(f.m==='Boxeo'?TODOS_EJ.filter(e=>e.box):f.m==='Favoritos'?TODOS_EJ.filter(e=>esFav(e.id)):f.m==='Extra'?CAT.filter(e=>e.web):f.m?CAT:TODOS_EJ)
+    .filter(e=>(esp||!f.m||e.m===f.m)&&(!f.eq||e.eq===f.eq));
+  if(b.pal.length)l=l.filter(e=>{const h=pajarEj(e);return b.pal.every(p=>p.g?p.g.includes(e.m):h.includes(p.r))});
+  if(b.casa)l=l.filter(enCasa);
+  if(f.orden==='tec')l=l.filter(e=>conFicha.has(e.id));
+  if(f.mat&&MATERIALES[f.mat])l=l.filter(e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES[f.mat].ok(e));
+  return l;
+}
+/* Qué se entendió de la búsqueda, para que no sea una caja negra. */
+function lecturaBusqueda(b){
+  const t=b.pal.filter(p=>p.g&&p.g.length>1).map(p=>`«${p.w}» = ${p.g.map(m=>m.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1')}`);
+  if(b.casa)t.push('en casa: mancuernas, kettlebell y peso corporal');
+  return t.join(' · ');
+}
+/* Dosier §04: si no hay coincidencias, decir qué filtro limita el resultado y dejar quitarlo. */
+function filtrosActivosEj(){
+  const a=[];
+  if(fEj.m&&fEj.m!=='Favoritos')a.push({k:'m',t:['Boxeo','Extra'].includes(fEj.m)?`el grupo «${fEj.m==='Extra'?'Extra web':fEj.m}»`:`el músculo «${fEj.m}»`});
+  if(fEj.eq)a.push({k:'eq',t:`el material «${MATERIAL[fEj.eq]}»`});
+  if(fEj.mat&&MATERIALES[fEj.mat])a.push({k:'mat',t:`«Puedo hacerlo con: ${($('#filtroMat').selectedOptions[0]||{}).text||MATERIALES[fEj.mat].n}»`});
+  if(fEj.orden==='tec')a.push({k:'tec',t:'«Solo con ficha técnica»'});
+  if(fEj.q.trim())a.push({k:'q',t:`la búsqueda «${fEj.q.trim()}»`});
+  return a.map(x=>({...x,n:filtrarEj({...fEj,[x.k==='tec'?'orden':x.k]:x.k==='tec'?'base':''}).length}));
+}
+function htmlSinResultadosEj(){
+  const a=filtrosActivosEj();
+  if(!a.length)return'<p class="tenue">Nada coincide.</p>';
+  const utiles=a.filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
+  return`<div class="ej-vacio"><p><b>Ningún ejercicio cumple todo a la vez.</b> ${a.length>1?'Tienes activos '+a.map(x=>x.t).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Lo limita '+a[0].t+'.'}</p>
+    ${utiles.length?`<div class="ej-vacio-btns">${utiles.map(x=>`<button type="button" class="ej-quitar" data-quitar="${x.k}"><span aria-hidden="true">×</span> Quitar ${x.t}<small>${x.n} ${x.n===1?'ejercicio':'ejercicios'}</small></button>`).join('')}</div>`:'<p class="tenue">Ni quitando uno solo aparece nada: prueba a quitar varios.</p>'}
+    ${a.length>1?'<button type="button" class="ej-quitar-todo" data-quitar="todo">Quitar todos los filtros</button>':''}</div>`;
+}
+function quitarFiltroEj(k){
+  const todo=k==='todo';
+  if(todo||k==='m'){fEj.m='';guardarLS('fEjM','')}
+  if(todo||k==='eq'){fEj.eq='';$('#filtroEq').value=''}
+  if(todo||k==='mat'){fEj.mat='';guardarLS('fEjMat','');$('#filtroMat').value=''}
+  if(todo||k==='tec'){if(fEj.orden==='tec'){fEj.orden='base';$('#filtroOrden').value='base'}}
+  if(todo||k==='q'){fEj.q='';$('#buscaEj').value=''}
+  fEj.max=48;pintarBiblioteca();
+}
 function pintarBiblioteca(){
   $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
   const cuenta={};CAT.forEach(e=>cuenta[e.m]=(cuenta[e.m]||0)+1);const mx=Math.max(...Object.values(cuenta));
   $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:Object.fromEntries(Object.entries(cuenta).map(([m,n])=>[m,.25+.55*n/mx])),sel:fEj.m,leyenda:'Más intenso = más ejercicios en el catálogo. Toca un músculo para filtrar; tócalo otra vez para quitar el filtro.'});
   $('#mapaSel').textContent=fEj.m&&ICONO[fEj.m]?fEj.m:'Toca un músculo';
-  const q=norm(fEj.q).trim();
-  const esp=['Boxeo','Favoritos','Extra'].includes(fEj.m);
-  let l=(fEj.m==='Boxeo'?TODOS_EJ.filter(e=>e.box):fEj.m==='Favoritos'?TODOS_EJ.filter(e=>esFav(e.id)):fEj.m==='Extra'?CAT.filter(e=>e.web):fEj.m?CAT:TODOS_EJ).filter(e=>(esp||!fEj.m||e.m===fEj.m)&&(!fEj.eq||e.eq===fEj.eq)&&(!q||norm(e.n).includes(q)||norm(e.m).includes(q)||norm(FAMILIA_TXT[e.f]).includes(q)||(e.box&&norm(e.box.tl).includes(q))));
-  if(fEj.orden==='tec')l=l.filter(e=>conFicha.has(e.id));
-  if(fEj.mat&&MATERIALES[fEj.mat])l=l.filter(e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES[fEj.mat].ok(e));
+  const busq=leerBusqueda(fEj.q);
+  let l=filtrarEj(fEj);
   l.sort(fEj.orden==='az'?(a,b)=>a.n.localeCompare(b.n,'es'):(a,b)=>(!!a.box-!!b.box)||((!b.b)-(!a.b))||(conFicha.has(b.id)-conFicha.has(a.id))||a.n.localeCompare(b.n,'es'));
-  $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}`;
+  const lect=lecturaBusqueda(busq);
+  $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}${lect?' · '+lect:''}`;
   const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="52" height="52" loading="lazy"><span style="min-width:0"><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${conFicha.has(e.id)?'<span class="tec">FICHA</span>':''}${e.web?'<span class="tec extra">EXTRA</span>':''}${esFav(e.id)?'<span class="tec fav">★</span>':''}</small></span></button>`;
   if(fEj.agrupar&&l.length){const grupos={};l.forEach(e=>{const k=e.box?'Boxeo':FAMILIA_TXT[e.f]||'Otros';(grupos[k]=grupos[k]||[]).push(e)});
     $('#rejillaEj').innerHTML=Object.entries(grupos).sort((a,b)=>(['Boxeo','Otros'].includes(a[0])-['Boxeo','Otros'].includes(b[0]))||b[1].length-a[1].length).map(([k,v])=>`<div class="grupo-mov"><h3 class="sub">${esc(k)} <span class="muy-tenue">${v.length}</span></h3><div class="rejilla-ej">${v.map(tarj).join('')}</div></div>`).join('');$('#btnMasEj').hidden=true;$('#rejillaEj').classList.add('agrupada');return}
   $('#rejillaEj').classList.remove('agrupada');
-  $('#rejillaEj').innerHTML=l.slice(0,fEj.max).map(tarj).join('')||'<p class="tenue">Nada coincide. Prueba con otra palabra o quita algún filtro.</p>';
+  $('#rejillaEj').innerHTML=l.slice(0,fEj.max).map(tarj).join('')||(fEj.m==='Favoritos'&&!(E.fav||[]).length?'':htmlSinResultadosEj());
   $('#btnMasEj').hidden=l.length<=fEj.max;
 }
 alEntrar.ejercicios=pintarBiblioteca;
@@ -5260,6 +5390,13 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.5',f:'15 de diciembre de 2026',t:'Las tres herramientas, más claras cuando algo no encaja',p:[
+  'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
+  'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
+  'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
+  'M:Calculadora de calorías: admite coma decimal en el peso (72,5) y, fuera de lo que cubre la fórmula (de 14 a 90 años, de 30 a 250 kg), lo explica en lugar de dar una cifra inventada.',
+  'M:Fuera del gimnasio, el generador avisa de los ejercicios que piden algo más que mancuernas y banco, como una barra de dominadas.',
+  'M:Mis máquinas pasa a «Lo estamos probando»: el historial por máquina ya funciona en la versión de la app que estamos probando.']},
  {v:'6.4',f:'14 de diciembre de 2026',t:'La revisión del entrenador, también aquí',p:[
   'N:Si eres entrenador, tu cuenta y la página de entrenadores te dicen qué alumnos necesitan un vistazo, con las mismas tres razones y las mismas frases que la app.',
   'N:Puedes aplazar una revisión con su motivo (pausa planificada, entrena menos días a propósito o ya lo has hablado). Si al terminar el motivo sigue, el aviso vuelve y te dice por qué.',
@@ -7402,7 +7539,7 @@ const ENT_PASOS=[
  ['Aceptas y empiezas','Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.']
 ];
 /* v6.3 · Lo que viene para entrenadores (dosier §06–07). Estados de la promesa editorial: «Ya en la app» y «En diseño». */
-const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>';
+const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>',TAG_PRUEBA='<span class="eco-tag prueba">Lo estamos probando</span>';
 const COACH_DISENO=[
  ['resumen','Tus alumnos, en el ordenador','La misma bandeja que ya ordena a tus alumnos en la app, en pantalla grande: quién necesita un vistazo y por qué. Si no es el momento, lo aplazas con un motivo.'],
  ['diario','La indicación llega a la siguiente sesión','Dejas el comentario en la sesión o en el ejercicio y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.'],
@@ -7808,9 +7945,9 @@ function pintarGimnasios(){
   const raiz=$('#gymRaiz');if(!raiz)return;
   raiz.innerHTML=`
   <section class="ent-hero gym-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
-    <span class="eyebrow-oro">Para gimnasios y su gente · en diseño</span>
+    <span class="eyebrow-oro">Para gimnasios y su gente</span>
     <h1>La máquina<br><em>recuerda por ti.</em></h1>
-    <p>¿En qué agujero ponías el asiento? Estamos diseñando una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; después, para el gimnasio entero.</p>
+    <p>¿En qué agujero ponías el asiento? Estamos probando en la app una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; el gimnasio entero, después.</p>
     <div class="fila-btns"><a class="btn btn-pri" href="#gym-sala" data-salto="gym-sala">Tengo un gimnasio</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div>
   </div></section>
 
@@ -7827,7 +7964,8 @@ function pintarGimnasios(){
       <span class="sub">Mis máquinas</span>
       <h2 class="gym-h2">Ponle un nombre que reconozcas</h2>
       <p class="lead">«Prensa de la ventana». Anotas cómo la ajustas y empiezas la serie. La próxima vez que la elijas, Nefralis te devuelve tus ajustes y tu última carga. No hace falta que tu gimnasio esté en Nefralis, y si entrenas en casa o con peso libre no tienes que configurar nada.</p>
-      ${TAG_DISENO}
+      <p class="gym-estado">Ya funciona en la versión que estamos probando: se guarda solo en tu móvil y no se sube a ningún sitio. Llegará a todos con la próxima actualización.</p>
+      ${TAG_PRUEBA}
     </div>
   </div></section>
 
@@ -7835,8 +7973,9 @@ function pintarGimnasios(){
     <div class="rv8">
       <span class="sub">Cada máquina, su historial</span>
       <h2 class="gym-h2">Por qué hoy levantas menos en otra prensa</h2>
-      <p class="lead">Dos prensas no pesan igual. Nefralis guardará el historial de cada máquina por separado dentro del mismo ejercicio. La gráfica marca el cambio de máquina, sin calcular una caída de fuerza que no existe ni inventar equivalencias entre una máquina y otra.</p>
-      ${TAG_DISENO}
+      <p class="lead">Dos prensas no pesan igual. Nefralis guarda el historial de cada máquina por separado dentro del mismo ejercicio: al elegir la de la ventana ves lo que hiciste en ella, no en la del fondo. Sin calcular una caída de fuerza que no existe ni inventar equivalencias entre una máquina y otra.</p>
+      <p class="gym-estado">El historial por máquina ya está en la versión que estamos probando. Que la gráfica del ejercicio marque cada cambio de máquina aún está en diseño.</p>
+      ${TAG_PRUEBA}
     </div>
     <ol class="gym-hist rv8" aria-label="Ejemplo: prensa de piernas en dos máquinas">
       ${GYM_HIST.map(([d,m,v,t])=>`<li${t?' class="cambio"':''}><span class="d">${d}</span><span class="m">${m}${t?` <em>${t}</em>`:''}</span><b>${v}</b></li>`).join('')}

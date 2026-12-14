@@ -154,17 +154,51 @@ function generarRutina(cfg){
       const nuevo=Object.assign({u:uid(),id:e.id,rol:'A',slot,prio:true},esquema(cfg,'A',e));
       const iAbd=d.ejs.findIndex(x=>x.slot==='abdomen');iAbd>=0?d.ejs.splice(iAbd,0,nuevo):d.ejs.push(nuevo)});
   });
-  // ajustar al tiempo disponible
-  r.dias.forEach(d=>{
-    let guard=20;
-    while(minutosDia(d)>cfg.minutos&&guard--){
-      const iA=[...d.ejs].reverse().findIndex(x=>x.rol==='A'&&!x.prio);
-      if(iA>=0&&d.ejs.length>4){d.ejs.splice(d.ejs.length-1-iA,1);continue}
-      const red=d.ejs.filter(x=>x.rol!=='P'&&x.series>2);if(red.length){red[red.length-1].series--;continue}
-      break;
-    }
-  });
+  // ajustar al tiempo disponible, y apuntar qué se recorta (dosier §04: una sesión inviable se explica)
+  ajustarTiempo(r,cfg);
   return r;
+}
+/* Cómo se recorta una sesión que no cabe. «ejercicios» es lo de siempre (fuera accesorios y luego series);
+   «series» deja todos los ejercicios con menos series; «descanso» acorta los descansos (sin bajar de 60 s en
+   accesorios ni de 120 s en los principales) antes de tocar nada más. */
+const REDUCIR={ejercicios:'Menos ejercicios',series:'Menos series',descanso:'Descansos más cortos'};
+function ajustarTiempo(r,cfg){
+  const modo=REDUCIR[cfg.reducir]?cfg.reducir:'ejercicios',lim=cfg.minutos||75;
+  const quitarAcc=d=>{const iA=[...d.ejs].reverse().findIndex(x=>x.rol==='A'&&!x.prio);if(iA>=0&&d.ejs.length>4){return d.ejs.splice(d.ejs.length-1-iA,1)[0]}return null};
+  const bajarSerie=d=>{const red=d.ejs.filter(x=>x.rol!=='P'&&x.series>2);if(red.length){red[red.length-1].series--;return true}return false};
+  const bajarSeriesTodas=d=>{const red=d.ejs.filter(x=>x.series>(x.rol==='P'?3:2)).sort((a,b)=>b.series-a.series);if(red.length){red[0].series--;return true}return false};
+  const acortar=d=>{const c=d.ejs.filter(x=>x.desc&&x.desc>(x.rol==='P'?120:60)).sort((a,b)=>b.desc-a.desc);if(c.length){c[0].desc=Math.max(c[0].rol==='P'?120:60,c[0].desc-30);return true}return false};
+  const rec={modo,minutos:lim,dias:[]};
+  r.dias.forEach(d=>{
+    const antes=minutosDia(d),quitados=[],orig=new Map(d.ejs.map(x=>[x.u,x.series]));let desc=false,series=0,guard=60;
+    const fuera=q=>{if(q){quitados.push(q.id);return true}return false};
+    const menos=f=>{if(f(d)){series++;return true}return false};
+    while(minutosDia(d)>lim&&guard--){
+      if(modo==='series'){if(menos(bajarSeriesTodas)||fuera(quitarAcc(d)))continue;break}
+      if(modo==='descanso'){if(acortar(d)){desc=true;continue}if(menos(bajarSerie)||fuera(quitarAcc(d)))continue;break}
+      if(fuera(quitarAcc(d))||menos(bajarSerie))continue;break;
+    }
+    // devolver series mientras quepa (primero a los principales): recortar no debe dejar menos de lo necesario
+    if(antes>lim){let otra=true;while(otra){otra=false;
+      for(const x of [...d.ejs].sort((a,b)=>(a.rol==='P'?0:1)-(b.rol==='P'?0:1))){if(x.series<(orig.get(x.u)||0)){x.series++;if(minutosDia(d)<=lim){series--;otra=true;break}x.series--}}}}
+    const despues=minutosDia(d);
+    if(antes>lim)rec.dias.push({nombre:d.nombre,antes,despues,quitados,series,desc,cabe:despues<=lim});
+  });
+  r.recorte=rec.dias.length?rec:null;
+}
+/* «No cabe todo en 30 minutos»: qué se ha recortado, en una frase. */
+function textoRecorte(rec){
+  if(!rec)return'';
+  const nombres=[...new Set(rec.dias.flatMap(d=>d.quitados))].map(id=>CATID[id]?.n).filter(Boolean);
+  const partes=[];
+  if(nombres.length>3)partes.push(`quitamos ${nombres.length} ejercicios (${nombres.slice(0,2).join(', ')}, entre otros)`);
+  else if(nombres.length)partes.push(`quitamos ${nombres.join(', ').replace(/, ([^,]*)$/,' y $1')}`);
+  if(rec.dias.some(d=>d.desc))partes.push('acortamos los descansos');
+  const ser=rec.dias.reduce((a,d)=>a+d.series,0);if(ser)partes.push(`bajamos ${ser} ${ser===1?'serie':'series'}`);
+  const noCabe=rec.dias.filter(d=>!d.cabe);
+  const mins=noCabe.map(d=>d.despues),lo=Math.min(...mins),hi=Math.max(...mins);
+  const aun=!noCabe.length?'':noCabe.length>1?` Aun así, ${noCabe.length} sesiones se quedan en unos ${lo===hi?lo:lo+'–'+hi} min: con menos tiempo habría que quitar trabajo importante.`:` Aun así, ${noCabe[0].nombre} se queda en unos ${hi} min.`;
+  return`Para que quepa en ${rec.minutos} minutos, ${partes.join('; ').replace(/; ([^;]*)$/,' y $1')||'ajustamos el volumen'}.${aun}`;
 }
 
 /* ───────── análisis de una rutina ───────── */
@@ -183,11 +217,19 @@ function consejos(r,a){
   const out=[],cfg=r.cfg||{};
   const bajos=GRUPOS.filter(g=>a.vol[g]<rangoGrupo(cfg,g)[0]),altos=GRUPOS.filter(g=>a.vol[g]>rangoGrupo(cfg,g)[1]);
   if(!r.dias.length)return[['aviso-c','Añade al menos un día para empezar.']];
+  if(r.recorte)out.push(['info-c',`Al crearla: ${textoRecorte(r.recorte).replace(/^P/,'p')} Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).`]);
   if(bajos.length)out.push(['aviso-c',`Por debajo del rango orientativo: ${bajos.join(', ')}. Suma una serie aquí y allá o añade un ejercicio.`]);
   if(altos.length)out.push(['aviso-c',`Por encima del rango: ${altos.join(', ')}. Puede funcionar, pero vigila si recuperas entre sesiones.`]);
   if(a.empuje&&a.tiron&&(a.empuje/a.tiron>1.4||a.tiron/a.empuje>1.4))out.push(['aviso-c',`Empuje y tirón descompensados (${fmt(a.empuje,0)} frente a ${fmt(a.tiron,0)} series). Acércalos para cuidar los hombros.`]);
   const largos=r.dias.filter((d,i)=>a.mins[i]>(cfg.minutos||75)+10);
   if(largos.length)out.push(['aviso-c',`${largos.map(d=>d.nombre).join(', ')} pasa de tu tiempo (${cfg.minutos||75} min). Quita un accesorio o una serie.`]);
+  // Fuera del gimnasio, avisar de lo que pide algo más que mancuernas y banco (barra fija, paralelas, un anclaje).
+  if(cfg.material&&cfg.material!=='gym'){
+    const PIDE={dominadas:'una barra fija',dominadas_neutro:'una barra fija',dominadas_lastradas:'una barra fija',chin_ups_supino:'una barra fija',muscle_ups:'una barra fija',elevacion_piernas_colgado:'una barra fija',fondos_paralelas:'unas paralelas',fondos_pecho_inclinado:'unas paralelas',nordic_curl:'algo firme donde anclar los talones'};
+    const usa=[...new Set(r.dias.flatMap(d=>d.ejs.map(x=>x.id)).filter(id=>PIDE[id]))];
+    if(usa.length){const que=[...new Set(usa.map(id=>PIDE[id]))];
+      out.push(['info-c',`${usa.map(id=>CATID[id]?.n||id).join(', ').replace(/, ([^,]*)$/,' y $1')} ${usa.length===1?'pide':'piden'} ${que.join(' o ').replace(/ o ([^o]*) o /,', $1 o ')}. Si no tienes, ${usa.length===1?'sustitúyelo con el botón «Cambiar» de ese ejercicio':'sustitúyelos con el botón «Cambiar» de cada uno'}.`]);}
+  }
   const sinBisagra=!r.dias.some(d=>d.ejs.some(x=>['peso_muerto','hip_thrust_familia'].includes(CATID[x.id]?.f)||x.id==='hiperextensiones'||x.id==='nordic_curl'));
   if(sinBisagra&&r.dias.some(d=>d.tipo!=='EMPUJE'))out.push(['info-c','No hay ningún ejercicio de bisagra de cadera (peso muerto, hip thrust). La cadena posterior lo agradecerá.']);
   const dsem=r.dias.map(d=>d.dia).filter(x=>x!=null).sort();

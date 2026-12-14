@@ -25,7 +25,7 @@ function wGramos(el){
   const d=el.dataset,a={k:+d.k,p:+d.p,h:+d.h,g:+d.g,u:+d.u,n:d.n};
   const past=[50,100,150,200,300].map(x=>`<button type="button" data-g="${x}">${x} g</button>`).join('')+(a.u?[1,2,3].map(x=>`<button type="button" data-g="${a.u*x}">${x} ${x>1?'unidades':'unidad'}</button>`).join(''):'');
   el.innerHTML=`<div class="w-tit"><b>Calcula tu ración</b><span>${esc(mayus(a.n))}</span></div>
-    <label class="w-c"><span>Gramos</span><input class="w-in" type="number" inputmode="decimal" min="0" step="5" value="${a.u||100}"></label>
+    <label class="w-c"><span>Gramos</span><input class="w-in" type="text" inputmode="decimal" autocomplete="off" min="0" step="5" value="${a.u||100}"></label>
     <div class="w-pastillas">${past}</div><div class="w-res" aria-live="polite"></div>`;
   const inp=$('input',el),res=$('.w-res',el);
   const pinta=()=>{const f=num(inp.value)/100;res.innerHTML=cifras(a.k*f,a.p*f,a.h*f,a.g*f)+(a.u?`<p class="w-ayuda">Una unidad pesa unos ${n0(a.u)} g.</p>`:'');
@@ -71,7 +71,7 @@ async function wPlato(el){
       `<div class="w-pastillas"><button type="button" data-ac="copiar">Copiar resumen</button><button type="button" data-ac="vaciar">Vaciar el plato</button></div>`;
   };
   const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n);return `<div class="w-linea" data-i="${i}"><div class="w-n"><a href="${RAIZ}calorias/${a.s}/">${esc(mayus(a.n))}</a><small>${n0(a.k)} kcal · ${n1(a.p)} g prot. por 100 g${a.u?` · 1 ud ≈ ${n0(a.u)} g`:''}</small></div>
-      <div class="w-cant"><button type="button" class="w-paso" data-d="-1" aria-label="Menos ${nom}">−</button><input class="w-in" type="number" inputmode="decimal" min="0" step="5" value="${x.g}" aria-label="Gramos de ${nom}"><span class="w-g" aria-hidden="true">g</span><button type="button" class="w-paso" data-d="1" aria-label="Más ${nom}">+</button></div>
+      <div class="w-cant"><button type="button" class="w-paso" data-d="-1" aria-label="Menos ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" min="0" step="5" value="${x.g}" aria-label="Gramos de ${nom}"><span class="w-g" aria-hidden="true">g</span><button type="button" class="w-paso" data-d="1" aria-label="Más ${nom}">+</button></div>
       <output>${n0(a.k*x.g/100)} <small>kcal</small></output><button class="w-x" type="button" aria-label="Quitar ${nom}">×</button></div>`};
   const pinta=()=>{
     L.innerHTML=plato.length?plato.map(linea).join(''):'<div class="w-hueco">Añade lo que has comido y verás calorías, proteína, hidratos y grasa al momento.</div>';
@@ -118,6 +118,7 @@ async function wPlato(el){
 
 /* ───────── calorías y macros diarios (Mifflin-St Jeor, como el plan de la app) ───────── */
 const COMIDAS={3:[['Desayuno',.3],['Comida',.4],['Cena',.3]],4:[['Desayuno',.25],['Comida',.35],['Merienda',.15],['Cena',.25]],5:[['Desayuno',.2],['Media mañana',.1],['Comida',.35],['Merienda',.1],['Cena',.25]]};
+const RANGO_NEC=[['edad',14,90,'años','la edad'],['alto',120,230,'cm','la altura'],['peso',30,250,'kg','el peso']];
 function wNecesidades(el){
   const v=Object.assign({sexo:'h',edad:30,alto:175,peso:75,act:'1.55',obj:'mantener',comidas:4},LS.leer('necesidades',{}));
   if(!COMIDAS[v.comidas])v.comidas=4;
@@ -125,7 +126,7 @@ function wNecesidades(el){
     <div class="w-fila"><div class="w-c"><span>Sexo</span><div class="w-seg" data-k="sexo">${segHTML([['h','Hombre'],['m','Mujer']],v.sexo)}</div></div>
       <label class="w-c"><span>Edad</span><input class="w-in" data-k="edad" type="number" inputmode="numeric" min="14" max="90" value="${v.edad}"></label>
       <label class="w-c"><span>Altura · cm</span><input class="w-in" data-k="alto" type="number" inputmode="numeric" min="120" max="230" value="${v.alto}"></label>
-      <label class="w-c"><span>Peso · kg</span><input class="w-in" data-k="peso" type="number" inputmode="decimal" min="30" max="250" step="0.5" value="${v.peso}"></label></div>
+      <label class="w-c"><span>Peso · kg</span><input class="w-in" data-k="peso" type="text" inputmode="decimal" autocomplete="off" min="30" max="250" step="0.5" value="${v.peso}"></label></div>
     <div class="w-fila w-fila-act" style="margin-top:12px"><label class="w-c"><span>Actividad</span><select class="w-sel" data-k="act">
       ${[['1.2','Sedentario: trabajo sentado'],['1.375','Ligero: deporte 1-2 días'],['1.55','Moderado: deporte 3-5 días'],['1.725','Alto: deporte 6-7 días'],['1.9','Muy alto: doble sesión']].map(([a,t])=>`<option value="${a}"${a===v.act?' selected':''}>${t}</option>`).join('')}</select></label>
       <div class="w-c"><span>Objetivo</span><div class="w-seg" data-k="obj">${segHTML([['perder','Perder'],['mantener','Mantener'],['ganar','Ganar']],v.obj)}</div></div></div>
@@ -135,6 +136,11 @@ function wNecesidades(el){
     const basal=10*v.peso+6.25*v.alto-5*v.edad+(v.sexo==='h'?5:-161),gasto=basal*num(v.act);
     const kcal=gasto*(v.obj==='perder'?.85:v.obj==='ganar'?1.1:1);
     const p=v.peso*(v.obj==='perder'?2:v.obj==='ganar'?1.8:1.6),g=Math.max(kcal*.25/9,v.peso*.6),h=Math.max(0,(kcal-p*4-g*9)/4);
+    /* Dosier §04: si el método no cubre el caso, decirlo sin inventar una cifra. Mifflin-St Jeor es una
+       fórmula de adultos: con un niño de 8 años o 300 kg daba un número que nadie debería seguir. */
+    const fuera=RANGO_NEC.filter(([k,a,b])=>!(v[k]>=a&&v[k]<=b));
+    $$('.w-in[data-k]',el).forEach(i=>{if(fuera.some(f=>f[0]===i.dataset.k))i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')});
+    if(fuera.length){res.innerHTML=`<p class="w-ayuda w-fuera">Este cálculo cubre ${RANGO_NEC.map(([,a,b,u])=>`de ${a} a ${b} ${u}`).join(', ').replace(/, ([^,]*)$/,' y $1')}. Con ${fuera.map(f=>f[4]).join(' y ')} fuera de ese rango no te damos una cifra: sería inventada.${fuera.some(f=>f[0]==='edad')?' Para menores de 14 años, consulta con su pediatra.':''}</p>`;LS.guardar('necesidades',v);return}
     if(!(basal>0)||!(v.peso>0)){res.innerHTML='<p class="w-ayuda">Revisa los datos.</p>';return}
     const lista=COMIDAS[v.comidas],max=Math.max(...lista.map(x=>x[1])),pp=p/lista.length;
     res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Metabolismo basal: <b>${n0(basal)} kcal</b> · gasto diario: <b>${n0(gasto)} kcal</b>. ${v.obj==='perder'?'Déficit del 15 %.':v.obj==='ganar'?'Superávit del 10 %.':'Para mantener el peso.'} Es una estimación: ajústala según cómo cambie tu peso en 2-3 semanas.</p>
@@ -168,8 +174,8 @@ async function wFuerza(el){
   el.innerHTML=`<div class="w-tit"><b>¿Qué nivel tienes?</b><span>Los 12 escalones de la app</span></div>
     ${fijo?'':`<label class="w-c" style="margin-bottom:12px"><span>Ejercicio</span><select class="w-sel" data-k="id">${[...new Set(D.ej.map(e=>e.m))].map(m=>`<optgroup label="${esc(m)}">${D.ej.filter(e=>e.m===m).map(e=>`<option value="${e.id}"${e.id===v.id?' selected':''}>${esc(e.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>`}
     <div class="w-fila"><div class="w-c"><span>Sexo</span><div class="w-seg" data-k="sexo">${segHTML([['h','Hombre'],['m','Mujer']],v.sexo)}</div></div>
-      <label class="w-c" data-solo="0"><span>Tu peso · kg</span><input class="w-in" data-k="pc" type="number" inputmode="decimal" min="30" max="250" step="0.5" value="${v.pc}"></label>
-      <label class="w-c" data-solo="0"><span>Levantas · kg</span><input class="w-in" data-k="kg" type="number" inputmode="decimal" min="0" step="0.5" value="${v.kg}"></label>
+      <label class="w-c" data-solo="0"><span>Tu peso · kg</span><input class="w-in" data-k="pc" type="text" inputmode="decimal" autocomplete="off" min="30" max="250" step="0.5" value="${v.pc}"></label>
+      <label class="w-c" data-solo="0"><span>Levantas · kg</span><input class="w-in" data-k="kg" type="text" inputmode="decimal" autocomplete="off" min="0" step="0.5" value="${v.kg}"></label>
       <label class="w-c"><span data-reps>Repeticiones</span><input class="w-in" data-k="reps" type="number" inputmode="numeric" min="1" max="200" value="${v.reps}"></label></div>
     <div class="w-res" aria-live="polite"></div>`;
   const res=$('.w-res',el);
@@ -250,7 +256,7 @@ function wFiltro(inp){
 function wRm(el){
   const v=Object.assign({kg:80,reps:5},LS.leer('rm',{}));
   el.innerHTML=`<div class="w-tit"><b>Tu repetición máxima</b><span>Epley y Brzycki</span></div>
-    <div class="w-fila"><label class="w-c"><span>Peso · kg</span><input class="w-in" data-k="kg" type="number" inputmode="decimal" min="0" step="0.5" value="${v.kg}"></label>
+    <div class="w-fila"><label class="w-c"><span>Peso · kg</span><input class="w-in" data-k="kg" type="text" inputmode="decimal" autocomplete="off" min="0" step="0.5" value="${v.kg}"></label>
       <label class="w-c"><span>Repeticiones</span><input class="w-in" data-k="reps" type="number" inputmode="numeric" min="1" max="30" value="${v.reps}"></label></div><div class="w-res" aria-live="polite"></div>`;
   const res=$('.w-res',el);
   const pinta=()=>{

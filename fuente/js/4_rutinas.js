@@ -25,15 +25,27 @@ function pintarCrear(){const ed=rutinaEnEdicion();ed?pintarEditor(ed):pintarAsis
 
 /* ───────── asistente ───────── */
 const CFG_DEF={objetivo:'hipertrofia',nivel:'inter',dias:4,diasSel:[0,1,3,4],minutos:60,material:'gym',pref:'mixto',molestias:[],prioridad:[],split:null,paso:0};
-function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);return{objetivo:c.objetivo,nivel:c.nivel,dias,diasSel:(c.diasSel||[]).length?[...c.diasSel]:DIAS_DEF[dias],minutos:c.minutos,material:c.material,pref:c.pref||'mixto',molestias:[...(c.molestias||[])],prioridad:[...(c.prioridad||[])],split:(SPLITS[dias]||[]).some(s=>s.id===c.split)?c.split:splitRecomendado({...c,dias})}}
+function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);return{objetivo:c.objetivo,nivel:c.nivel,dias,diasSel:(c.diasSel||[]).length?[...c.diasSel]:DIAS_DEF[dias],minutos:c.minutos,material:c.material,reducir:c.reducir||'ejercicios',pref:c.pref||'mixto',molestias:[...(c.molestias||[])],prioridad:[...(c.prioridad||[])],split:(SPLITS[dias]||[]).some(s=>s.id===c.split)?c.split:splitRecomendado({...c,dias})}}
 function vistaPrevia(c){
   const r=generarRutina(cfgDe(c)),a=analizar(r);
   return `<div class="tarjeta previa"><span class="sub">Vista previa</span>
     <h3>${esc(r.nombre)}</h3>
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
+    ${htmlRecortePrevia(r,c)}
     ${mapaSVG({valores:valoresDeGrupos(a.vol,rangoGrupo(r.cfg,'Pecho')[1])})}
     <p class="nota">${r.dias[0]?`${esc(r.dias[0].nombre)}: `+r.dias[0].ejs.slice(0,4).map(x=>esc(CATID[x.id]?.n||'')).join(', ')+(r.dias[0].ejs.length>4?'…':''):''}</p></div>`;
+}
+/* Dosier §04: «No cabe todo en 30 minutos. ¿Qué prefieres reducir?» antes de crear la rutina. */
+function htmlRecortePrevia(r,c){
+  const rec=r.recorte;if(!rec||!c.paso)return'';
+  // el tiempo más corto en el que ya cabe lo que queda (si recortando no llega); si llega, el que evita recortar
+  const noCabe=rec.dias.filter(d=>!d.cabe),objetivo=noCabe.length?Math.max(...noCabe.map(d=>d.despues)):Math.max(...rec.dias.map(d=>d.antes));
+  const mas=[45,60,75,90].find(m=>m>rec.minutos&&m>=objetivo)||null;
+  return`<div class="recorte" role="group" aria-label="Qué reducir para que quepa">
+    <p><b>No cabe todo en ${rec.minutos} minutos.</b> ¿Qué prefieres reducir?</p>
+    <div class="chips">${Object.entries(REDUCIR).map(([k,n])=>`<button type="button" class="chip" data-g="reducir" data-v="${k}" aria-pressed="${rec.modo===k}">${n}</button>`).join('')}${mas?`<button type="button" class="chip chip-mas" data-g="minutos" data-v="${mas}">Mejor ${mas} min</button>`:''}</div>
+    <p class="nota">${esc(textoRecorte(rec))}</p></div>`;
 }
 function pintarAsistente(){
   const c=E.asistente=Object.assign({},CFG_DEF,E.asistente||{});

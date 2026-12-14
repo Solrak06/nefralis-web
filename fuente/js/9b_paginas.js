@@ -2,6 +2,13 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.5',f:'15 de diciembre de 2026',t:'Las tres herramientas, más claras cuando algo no encaja',p:[
+  'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
+  'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
+  'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
+  'M:Calculadora de calorías: admite coma decimal en el peso (72,5) y, fuera de lo que cubre la fórmula (de 14 a 90 años, de 30 a 250 kg), lo explica en lugar de dar una cifra inventada.',
+  'M:Fuera del gimnasio, el generador avisa de los ejercicios que piden algo más que mancuernas y banco, como una barra de dominadas.',
+  'M:Mis máquinas pasa a «Lo estamos probando»: el historial por máquina ya funciona en la versión de la app que estamos probando.']},
  {v:'6.4',f:'14 de diciembre de 2026',t:'La revisión del entrenador, también aquí',p:[
   'N:Si eres entrenador, tu cuenta y la página de entrenadores te dicen qué alumnos necesitan un vistazo, con las mismas tres razones y las mismas frases que la app.',
   'N:Puedes aplazar una revisión con su motivo (pausa planificada, entrena menos días a propósito o ya lo has hablado). Si al terminar el motivo sigue, el aviso vuelve y te dice por qué.',

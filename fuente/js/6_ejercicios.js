@@ -19,26 +19,81 @@ $('#filtroOrden').onchange=e=>{fEj.orden=e.target.value;pintarBiblioteca()};
 $('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=48;pintarBiblioteca()};
 $('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
-$('#rejillaEj').onclick=e=>{const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
+$('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
 function filtrarMusculo(m){fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
+/* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
+   nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
+   deja lo que se puede hacer sin gimnasio (mancuernas, kettlebell, peso corporal). */
+const BUSCA_VACIAS=new Set('de del con en y e la el los las un una unos unas dos tres para sin a al mi mis por ejercicio ejercicios solo que'.split(' '));
+const BUSCA_GRUPOS={espalda:['Espalda','Dorsales','Trapecio','Lumbar'],pierna:['Cuádriceps','Femoral','Glúteos','Gemelos','Abductores','Aductores'],brazo:['Bíceps','Tríceps','Antebrazos'],abdomen:['Abdominales'],abdominal:['Abdominales'],abs:['Abdominales'],core:['Abdominales','Lumbar'],hombro:['Hombros'],gluteo:['Glúteos'],pectoral:['Pecho'],espaldas:['Espalda','Dorsales','Trapecio','Lumbar']};
+const BUSCA_CASA=new Set(['casa','hogar','domicilio']);
+const raizBusca=w=>w.length>4?w.replace(/(es|s)$/,''):w;
+function leerBusqueda(texto){
+  const pal=norm(texto).split(/[^a-z0-9]+/).filter(w=>w&&!BUSCA_VACIAS.has(w));
+  const casa=pal.some(w=>BUSCA_CASA.has(w)),resto=pal.filter(w=>!BUSCA_CASA.has(w));
+  return{casa,pal:resto.map(w=>({w,r:raizBusca(w),g:BUSCA_GRUPOS[w]||BUSCA_GRUPOS[raizBusca(w)]||null}))};
+}
+const pajarEj=e=>norm(`${e.n} ${e.m} ${FAMILIA_TXT[e.f]||''} ${MATERIAL[e.eq]||''} ${e.box?e.box.tl:''}`);
+const enCasa=e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES.manc.ok(e);
+function filtrarEj(f){
+  const esp=['Boxeo','Favoritos','Extra'].includes(f.m),b=leerBusqueda(f.q);
+  let l=(f.m==='Boxeo'?TODOS_EJ.filter(e=>e.box):f.m==='Favoritos'?TODOS_EJ.filter(e=>esFav(e.id)):f.m==='Extra'?CAT.filter(e=>e.web):f.m?CAT:TODOS_EJ)
+    .filter(e=>(esp||!f.m||e.m===f.m)&&(!f.eq||e.eq===f.eq));
+  if(b.pal.length)l=l.filter(e=>{const h=pajarEj(e);return b.pal.every(p=>p.g?p.g.includes(e.m):h.includes(p.r))});
+  if(b.casa)l=l.filter(enCasa);
+  if(f.orden==='tec')l=l.filter(e=>conFicha.has(e.id));
+  if(f.mat&&MATERIALES[f.mat])l=l.filter(e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES[f.mat].ok(e));
+  return l;
+}
+/* Qué se entendió de la búsqueda, para que no sea una caja negra. */
+function lecturaBusqueda(b){
+  const t=b.pal.filter(p=>p.g&&p.g.length>1).map(p=>`«${p.w}» = ${p.g.map(m=>m.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1')}`);
+  if(b.casa)t.push('en casa: mancuernas, kettlebell y peso corporal');
+  return t.join(' · ');
+}
+/* Dosier §04: si no hay coincidencias, decir qué filtro limita el resultado y dejar quitarlo. */
+function filtrosActivosEj(){
+  const a=[];
+  if(fEj.m&&fEj.m!=='Favoritos')a.push({k:'m',t:['Boxeo','Extra'].includes(fEj.m)?`el grupo «${fEj.m==='Extra'?'Extra web':fEj.m}»`:`el músculo «${fEj.m}»`});
+  if(fEj.eq)a.push({k:'eq',t:`el material «${MATERIAL[fEj.eq]}»`});
+  if(fEj.mat&&MATERIALES[fEj.mat])a.push({k:'mat',t:`«Puedo hacerlo con: ${($('#filtroMat').selectedOptions[0]||{}).text||MATERIALES[fEj.mat].n}»`});
+  if(fEj.orden==='tec')a.push({k:'tec',t:'«Solo con ficha técnica»'});
+  if(fEj.q.trim())a.push({k:'q',t:`la búsqueda «${fEj.q.trim()}»`});
+  return a.map(x=>({...x,n:filtrarEj({...fEj,[x.k==='tec'?'orden':x.k]:x.k==='tec'?'base':''}).length}));
+}
+function htmlSinResultadosEj(){
+  const a=filtrosActivosEj();
+  if(!a.length)return'<p class="tenue">Nada coincide.</p>';
+  const utiles=a.filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
+  return`<div class="ej-vacio"><p><b>Ningún ejercicio cumple todo a la vez.</b> ${a.length>1?'Tienes activos '+a.map(x=>x.t).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Lo limita '+a[0].t+'.'}</p>
+    ${utiles.length?`<div class="ej-vacio-btns">${utiles.map(x=>`<button type="button" class="ej-quitar" data-quitar="${x.k}"><span aria-hidden="true">×</span> Quitar ${x.t}<small>${x.n} ${x.n===1?'ejercicio':'ejercicios'}</small></button>`).join('')}</div>`:'<p class="tenue">Ni quitando uno solo aparece nada: prueba a quitar varios.</p>'}
+    ${a.length>1?'<button type="button" class="ej-quitar-todo" data-quitar="todo">Quitar todos los filtros</button>':''}</div>`;
+}
+function quitarFiltroEj(k){
+  const todo=k==='todo';
+  if(todo||k==='m'){fEj.m='';guardarLS('fEjM','')}
+  if(todo||k==='eq'){fEj.eq='';$('#filtroEq').value=''}
+  if(todo||k==='mat'){fEj.mat='';guardarLS('fEjMat','');$('#filtroMat').value=''}
+  if(todo||k==='tec'){if(fEj.orden==='tec'){fEj.orden='base';$('#filtroOrden').value='base'}}
+  if(todo||k==='q'){fEj.q='';$('#buscaEj').value=''}
+  fEj.max=48;pintarBiblioteca();
+}
 function pintarBiblioteca(){
   $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
   const cuenta={};CAT.forEach(e=>cuenta[e.m]=(cuenta[e.m]||0)+1);const mx=Math.max(...Object.values(cuenta));
   $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:Object.fromEntries(Object.entries(cuenta).map(([m,n])=>[m,.25+.55*n/mx])),sel:fEj.m,leyenda:'Más intenso = más ejercicios en el catálogo. Toca un músculo para filtrar; tócalo otra vez para quitar el filtro.'});
   $('#mapaSel').textContent=fEj.m&&ICONO[fEj.m]?fEj.m:'Toca un músculo';
-  const q=norm(fEj.q).trim();
-  const esp=['Boxeo','Favoritos','Extra'].includes(fEj.m);
-  let l=(fEj.m==='Boxeo'?TODOS_EJ.filter(e=>e.box):fEj.m==='Favoritos'?TODOS_EJ.filter(e=>esFav(e.id)):fEj.m==='Extra'?CAT.filter(e=>e.web):fEj.m?CAT:TODOS_EJ).filter(e=>(esp||!fEj.m||e.m===fEj.m)&&(!fEj.eq||e.eq===fEj.eq)&&(!q||norm(e.n).includes(q)||norm(e.m).includes(q)||norm(FAMILIA_TXT[e.f]).includes(q)||(e.box&&norm(e.box.tl).includes(q))));
-  if(fEj.orden==='tec')l=l.filter(e=>conFicha.has(e.id));
-  if(fEj.mat&&MATERIALES[fEj.mat])l=l.filter(e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES[fEj.mat].ok(e));
+  const busq=leerBusqueda(fEj.q);
+  let l=filtrarEj(fEj);
   l.sort(fEj.orden==='az'?(a,b)=>a.n.localeCompare(b.n,'es'):(a,b)=>(!!a.box-!!b.box)||((!b.b)-(!a.b))||(conFicha.has(b.id)-conFicha.has(a.id))||a.n.localeCompare(b.n,'es'));
-  $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}`;
+  const lect=lecturaBusqueda(busq);
+  $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}${lect?' · '+lect:''}`;
   const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="52" height="52" loading="lazy"><span style="min-width:0"><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${conFicha.has(e.id)?'<span class="tec">FICHA</span>':''}${e.web?'<span class="tec extra">EXTRA</span>':''}${esFav(e.id)?'<span class="tec fav">★</span>':''}</small></span></button>`;
   if(fEj.agrupar&&l.length){const grupos={};l.forEach(e=>{const k=e.box?'Boxeo':FAMILIA_TXT[e.f]||'Otros';(grupos[k]=grupos[k]||[]).push(e)});
     $('#rejillaEj').innerHTML=Object.entries(grupos).sort((a,b)=>(['Boxeo','Otros'].includes(a[0])-['Boxeo','Otros'].includes(b[0]))||b[1].length-a[1].length).map(([k,v])=>`<div class="grupo-mov"><h3 class="sub">${esc(k)} <span class="muy-tenue">${v.length}</span></h3><div class="rejilla-ej">${v.map(tarj).join('')}</div></div>`).join('');$('#btnMasEj').hidden=true;$('#rejillaEj').classList.add('agrupada');return}
   $('#rejillaEj').classList.remove('agrupada');
-  $('#rejillaEj').innerHTML=l.slice(0,fEj.max).map(tarj).join('')||'<p class="tenue">Nada coincide. Prueba con otra palabra o quita algún filtro.</p>';
+  $('#rejillaEj').innerHTML=l.slice(0,fEj.max).map(tarj).join('')||(fEj.m==='Favoritos'&&!(E.fav||[]).length?'':htmlSinResultadosEj());
   $('#btnMasEj').hidden=l.length<=fEj.max;
 }
 alEntrar.ejercicios=pintarBiblioteca;
