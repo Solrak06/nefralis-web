@@ -70,10 +70,11 @@ const ASIS=(function(){
   /* ───── búsquedas en los datos de la web ───── */
   const PARADA=new Set('de la el los las un una con en para por que como se hace hacer hago del al y o a mi me es son cual cuales ejercicio ejercicios tecnica explica explicame dime sobre quiero ver'.split(' '));
   const palabras=t=>limpia(t).split(' ').filter(p=>p.length>1&&!PARADA.has(p));
+  const NVAR={};CAT.forEach(e=>{if(e.b)NVAR[e.b]=(NVAR[e.b]||0)+1});
   function mejorEjercicio(t){
     const ps=palabras(t);if(!ps.length)return null;let mejor=null,pm=0;
     for(const e of TODOS_EJ){const n=norm(e.n);let p=0;for(const w of ps){if(n.split(' ').includes(w))p+=2;else if(w.length>3&&n.includes(w))p+=1}
-      if(!p)continue;p=p/(ps.length*2)-n.split(' ').filter(w=>!ps.includes(w)&&!PARADA.has(w)).length*.07-n.length/900;if(p>pm){pm=p;mejor=e}}
+      if(!p)continue;p=p/(ps.length*2)-n.split(' ').filter(w=>!ps.includes(w)&&!PARADA.has(w)).length*.07-n.length/900+Math.min(.1,(NVAR[e.id]||0)*.025);/* si la pregunta no concreta, gana el ejercicio del que cuelgan más variantes: «sentadilla» → con barra, no hack */if(p>pm){pm=p;mejor=e}}
     return pm>=.5?mejor:null;
   }
   const MUSC_ALIAS={pecho:'Pecho',pectoral:'Pecho',pectorales:'Pecho',espalda:'Espalda',dorsal:'Dorsales',dorsales:'Dorsales',hombro:'Hombros',hombros:'Hombros',deltoides:'Hombros',trapecio:'Trapecio',trapecios:'Trapecio',biceps:'Bíceps',triceps:'Tríceps',antebrazo:'Antebrazos',antebrazos:'Antebrazos',abdominales:'Abdominales',abdomen:'Abdominales',abs:'Abdominales',core:'Abdominales',lumbar:'Lumbar',lumbares:'Lumbar',gluteo:'Glúteos',gluteos:'Glúteos',cuadriceps:'Cuádriceps',pierna:'Cuádriceps',piernas:'Cuádriceps',femoral:'Femoral',femorales:'Femoral',isquios:'Femoral',isquiotibiales:'Femoral',gemelo:'Gemelos',gemelos:'Gemelos',abductores:'Abductores',aductores:'Aductores',brazo:'Bíceps',brazos:'Bíceps'};
