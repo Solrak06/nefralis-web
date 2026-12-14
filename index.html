@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 00:56 -->
+<!-- construida 2026-12-15 00:59 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -3409,10 +3409,24 @@ function abrirDialogo({titulo,cuerpo,pie='',ancho}){
   {const k=$('#dlgCaja');k.oninput=null;k.onchange=null;k.onclick=null;k.onsubmit=null}
   $('#dlgCaja').innerHTML=`<div class="dlg-cab"><h3>${titulo}</h3><button class="icon-btn peq" type="button" data-cerrar aria-label="Cerrar">${svg('cerrar',2)}</button></div><div class="dlg-cuerpo">${cuerpo}</div>${pie?`<div class="dlg-pie">${pie}</div>`:''}`;
   dlg.style.maxWidth=ancho||'';
-  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+  if(!dlg.open){dlgEnHistorial();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
   return $('#dlgCaja');
 }
 function cerrarDialogo(){if(dlg.open)dlg.close()}
+/* WEB-04 (dosier §16) · «Atrás» cierra el diálogo. En el móvil, el gesto de atrás sacaba de la sección
+   y dejaba la ficha abierta encima de otra. Al abrir se añade una entrada al historial con la misma URL;
+   «Atrás» la quita y cierra el diálogo. Si se cierra con la X o con Esc, se quita esa entrada, salvo que
+   desde el diálogo se haya ido a otra sección (entonces no se deshace esa navegación). */
+let dlgSaltarPop=false;
+function dlgEnHistorial(){if(!(history.state&&history.state.nefDlg)){try{history.pushState({nefDlg:1},'',location.href)}catch(e){}}}
+if(history.state&&history.state.nefDlg){try{history.replaceState(null,'',location.href)}catch(e){}}
+dlg.addEventListener('close',()=>setTimeout(()=>{if(!dlg.open&&history.state&&history.state.nefDlg){dlgSaltarPop=true;history.back()}},0));
+addEventListener('popstate',()=>{if(dlgSaltarPop){dlgSaltarPop=false;return}
+  const enEntrada=!!(history.state&&history.state.nefDlg);
+  if(dlg.open&&!enEntrada)dlg.close();
+  // La entrada que dejó un diálogo desde el que se fue a otra sección (p. ej. «Más → Mi cuenta»): se salta, para
+  //   que un solo «Atrás» devuelva a la sección de antes.
+  else if(!dlg.open&&enEntrada){dlgSaltarPop=true;history.back()}});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-cerrar]'))cerrarDialogo()});
 function confirmar(titulo,texto,accion,etq='Eliminar'){
   const c=abrirDialogo({titulo,cuerpo:`<p class="tenue">${texto}</p>`,pie:`<button class="btn btn-sec btn-peq" data-cerrar type="button">Cancelar</button><button class="btn btn-peligro btn-peq" type="button" id="dlgOk">${etq}</button>`});
@@ -5427,6 +5441,7 @@ const VERSIONES_WEB=[
   'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
+  'M:En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda. Antes te sacaba de la sección y dejaba el diálogo abierto encima.',
   'M:Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.',
   'N:Entrenadores: debajo de «Necesitan un vistazo», las respuestas de tus alumnos a tus indicaciones de las tres últimas semanas, la más reciente primero, con la indicación a la que responden. «Marcar como leída» se guarda solo en este navegador.',
   'M:Calculadora de calorías: admite coma decimal en el peso (72,5) y, fuera de lo que cubre la fórmula (de 14 a 90 años, de 30 a 250 kg), lo explica en lugar de dar una cifra inventada.',

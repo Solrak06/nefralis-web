@@ -103,10 +103,24 @@ function abrirDialogo({titulo,cuerpo,pie='',ancho}){
   {const k=$('#dlgCaja');k.oninput=null;k.onchange=null;k.onclick=null;k.onsubmit=null}
   $('#dlgCaja').innerHTML=`<div class="dlg-cab"><h3>${titulo}</h3><button class="icon-btn peq" type="button" data-cerrar aria-label="Cerrar">${svg('cerrar',2)}</button></div><div class="dlg-cuerpo">${cuerpo}</div>${pie?`<div class="dlg-pie">${pie}</div>`:''}`;
   dlg.style.maxWidth=ancho||'';
-  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+  if(!dlg.open){dlgEnHistorial();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
   return $('#dlgCaja');
 }
 function cerrarDialogo(){if(dlg.open)dlg.close()}
+/* WEB-04 (dosier §16) · «Atrás» cierra el diálogo. En el móvil, el gesto de atrás sacaba de la sección
+   y dejaba la ficha abierta encima de otra. Al abrir se añade una entrada al historial con la misma URL;
+   «Atrás» la quita y cierra el diálogo. Si se cierra con la X o con Esc, se quita esa entrada, salvo que
+   desde el diálogo se haya ido a otra sección (entonces no se deshace esa navegación). */
+let dlgSaltarPop=false;
+function dlgEnHistorial(){if(!(history.state&&history.state.nefDlg)){try{history.pushState({nefDlg:1},'',location.href)}catch(e){}}}
+if(history.state&&history.state.nefDlg){try{history.replaceState(null,'',location.href)}catch(e){}}
+dlg.addEventListener('close',()=>setTimeout(()=>{if(!dlg.open&&history.state&&history.state.nefDlg){dlgSaltarPop=true;history.back()}},0));
+addEventListener('popstate',()=>{if(dlgSaltarPop){dlgSaltarPop=false;return}
+  const enEntrada=!!(history.state&&history.state.nefDlg);
+  if(dlg.open&&!enEntrada)dlg.close();
+  // La entrada que dejó un diálogo desde el que se fue a otra sección (p. ej. «Más → Mi cuenta»): se salta, para
+  //   que un solo «Atrás» devuelva a la sección de antes.
+  else if(!dlg.open&&enEntrada){dlgSaltarPop=true;history.back()}});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-cerrar]'))cerrarDialogo()});
 function confirmar(titulo,texto,accion,etq='Eliminar'){
   const c=abrirDialogo({titulo,cuerpo:`<p class="tenue">${texto}</p>`,pie:`<button class="btn btn-sec btn-peq" data-cerrar type="button">Cancelar</button><button class="btn btn-peligro btn-peq" type="button" id="dlgOk">${etq}</button>`});
