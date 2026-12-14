@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 16:29 -->
+<!-- construida 2026-12-14 18:16 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2349,6 +2349,87 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 .muelle{transition:opacity .25s ease,visibility .25s ease}
 @media (max-width:900px){body.busca-a-la-vista:has(#v-inicio.activa) .muelle{opacity:0;pointer-events:none;visibility:hidden}}
 
+/* ═════════════ v6.2 · Calorías, Ejercicios y Rutinas pulidos ═════════════ */
+
+/* ── Explorador de alimentos (pantalla de Calorías) ── */
+.expl{margin-top:22px;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.expl-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.expl-cab h2{font-family:var(--f-display);font-size:clamp(22px,2.6vw,30px);letter-spacing:.05em;line-height:1.15;color:var(--ivory)}
+.expl-cab p{color:var(--fg-2);font-size:14.5px;margin-top:6px;max-width:62ch}
+.expl-n{font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.expl-ctrl{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;margin-top:18px;align-items:end}
+.expl-ctrl .s-campo{width:100%;height:48px}
+.expl-orden{display:grid;gap:6px}
+.expl-orden span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+.expl-grupos{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}
+.expl-grupos button{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg-2);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.expl-grupos button small{font-size:11.5px;color:var(--fg-3);font-weight:600;margin-left:3px;font-variant-numeric:tabular-nums}
+.expl-grupos button:hover{color:var(--fg);border-color:rgba(var(--accent-rgb),.55)}
+.expl-grupos button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.expl-grupos button[aria-pressed="true"] small{color:inherit;opacity:.75}
+.expl-grupos button:last-child{margin-right:36px}
+.expl-lista{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;min-height:340px}
+.ex-f{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) 84px 238px 40px;gap:12px;align-items:center;padding:10px 8px 12px 10px;border-radius:12px;transition:background .15s}
+.ex-f::after{content:"";position:absolute;left:52px;bottom:4px;height:2px;width:calc((100% - 120px) * var(--v,0));max-width:calc(100% - 120px);border-radius:2px;background:linear-gradient(90deg,rgba(201,169,110,.65),rgba(var(--accent-rgb),.85));opacity:.55;transition:width .3s}
+.ex-f:hover{background:rgba(255,255,255,.035)}
+.ex-pos{font-family:var(--f-display);font-size:14px;color:var(--fg-3);text-align:right;font-variant-numeric:tabular-nums}
+.ex-f:nth-child(-n+3) .ex-pos{color:var(--oro)}
+.ex-n{min-width:0;text-decoration:none;display:grid;gap:1px}
+.ex-n b{font-size:15px;font-weight:700;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-n small{font-size:12px;color:var(--fg-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-n:hover b{color:var(--accent)}
+.ex-k{text-align:right;font-size:12px;color:var(--fg-3);white-space:nowrap}
+.ex-k b{font-size:16px;color:var(--fg);font-variant-numeric:tabular-nums}
+.ex-k.on b{color:var(--accent)}
+.ex-ms{display:flex;gap:6px;justify-content:flex-end}
+.ex-m{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;border-radius:7px;background:var(--inner);font-size:12px;color:var(--fg-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex-m i{width:7px;height:7px;border-radius:2px;background:var(--c)}
+.ex-m.p{--c:var(--protein)}.ex-m.h{--c:var(--carbs)}.ex-m.g{--c:var(--fat)}
+.ex-m.on{color:var(--fg);font-weight:800;box-shadow:inset 0 0 0 1px var(--c)}
+.ex-add{width:38px;height:38px;border-radius:11px;border:1px solid rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.1);color:var(--accent);font:inherit;font-size:21px;font-weight:700;line-height:1;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.ex-add:hover{background:var(--accent);color:var(--on-accent)}
+.ex-add:active{transform:scale(.92)}
+.ex-add.hecho{background:var(--accent);color:var(--on-accent);font-size:17px}
+.ex-vacio{padding:26px;border:1px dashed var(--line-2);border-radius:14px;color:var(--fg-3);text-align:center}
+.ex-limpia{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ex-carga{list-style:none}
+.expl-mas{display:flex;margin:14px auto 0}
+.expl-mas[hidden]{display:none}
+@media (max-width:900px){.ex-f{grid-template-columns:26px minmax(0,1fr) 70px 40px}.ex-ms{grid-column:2/4;grid-row:2;justify-content:flex-start}.ex-add{grid-column:4;grid-row:1/3}.ex-f::after{left:46px;width:calc((100% - 100px) * var(--v,0));max-width:calc(100% - 100px)}}
+@media (max-width:600px){.expl{padding:16px 12px;margin-inline:-4px}.expl-ctrl{grid-template-columns:1fr}.ex-f{gap:4px 10px;padding:9px 4px 11px 2px}.ex-m{height:24px;padding:0 6px;font-size:11.5px}.expl-cab p{font-size:14px}}
+
+/* ── Clasificaciones (enlaces a las 12 tablas) ── */
+.clasif{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center}
+.clasif h2{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sepia);white-space:nowrap}
+.clasif div{display:flex;flex-wrap:wrap;gap:6px}
+.clasif a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--fg-2);text-decoration:none;transition:border-color .15s,color .15s}
+.clasif a:first-child{border-color:rgba(201,169,110,.45);color:var(--ivory)}
+.clasif a:hover{border-color:rgba(var(--accent-rgb),.6);color:var(--fg)}
+@media (max-width:700px){.clasif{grid-template-columns:1fr}}
+
+/* ── Ejercicios: columna del perfil de fuerza ── */
+.perfil-col{display:grid;gap:14px;align-content:start}
+.perfil-col [data-w="perfil"]{margin:0}
+.clasif.col{grid-template-columns:1fr;margin-top:0;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.clasif.col a{background:var(--inner);border-color:transparent}
+
+/* ── Muelle: en escritorio, en columna pegado al borde (ya no tapa los botones de la derecha del contenido);
+      en móvil, mientras sube la barra de la app, se queda solo el asistente, encima de ella ── */
+@media (min-width:901px){
+  .muelle{flex-direction:column;padding:6px;gap:6px;border-radius:30px}
+  .mu-sep{width:26px;height:1px;margin:2px 0;background:linear-gradient(90deg,transparent,rgba(var(--oro-rgb),.5),transparent)}
+  .mu-b:hover,.mu-b[aria-expanded="true"]{transform:translateX(-3px)}
+  .muelle-pop{right:calc(88px + env(safe-area-inset-right,0px));bottom:calc(18px + var(--nav-h) + env(safe-area-inset-bottom,0px));transform-origin:100% 100%}
+  .arriba{right:calc(88px + env(safe-area-inset-right,0px));bottom:calc(18px + var(--nav-h) + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:900px){
+  html.con-appbar .muelle .mu-b:not(.mu-asis),html.con-appbar .muelle .mu-sep{display:none}
+  html.con-appbar:not(.sitio) .appbar{bottom:calc(var(--nav-h,0px) + 12px + env(safe-area-inset-bottom,0px))}
+  html.con-appbar .muelle{padding:4px;bottom:calc(var(--nav-h) + 112px + env(safe-area-inset-bottom,0px))}
+  html.con-appbar .arriba{bottom:calc(var(--nav-h) + 172px + env(safe-area-inset-bottom,0px))}
+}
+.sitio-dos>*{min-width:0}
+
 </style>
 </head>
 <body>
@@ -2596,12 +2677,8 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
         <p><span class="placa">Busca un alimento, suma tu plato y compáralo con lo que necesitas cada día. Sin cuenta: se queda en tu navegador.</span></p>
       </div>
       <div class="sitio-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div>
-      <div class="sitio-enlaces">
-        <a class="sitio-enlace" href="calorias/"><b>Tabla de calorías</b><span>311 alimentos y platos españoles, cada uno con su ficha y su calculadora de ración.</span><i>Abrir la tabla →</i></a>
-        <a class="sitio-enlace" href="calorias/alimentos-con-mas-proteina/"><b>Alimentos con más proteína</b><span>Clasificación por gramos de proteína en 100 g.</span><i>Ver →</i></a>
-        <a class="sitio-enlace" href="calorias/alimentos-con-mas-proteina-por-caloria/"><b>Más proteína por caloría</b><span>Para comer mucha proteína sin pasarte de calorías.</span><i>Ver →</i></a>
-        <a class="sitio-enlace" href="calorias/alimentos-bajos-en-calorias/"><b>Alimentos bajos en calorías</b><span>Los que más llenan el plato por menos energía.</span><i>Ver →</i></a>
-      </div>
+      <section class="expl" id="explAl" aria-labelledby="h-expl"><h2 id="h-expl" class="s-salto">Explora los alimentos</h2></section>
+      <nav class="clasif" aria-label="Clasificaciones de alimentos"><h2>Clasificaciones por nutriente</h2><div><a href="calorias/">Tabla completa de calorías</a><a href="calorias/alimentos-con-mas-proteina/">Más proteína</a><a href="calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a><a href="calorias/alimentos-bajos-en-calorias/">Bajos en calorías</a><a href="calorias/alimentos-con-mas-calorias/">Más calóricos</a><a href="calorias/alimentos-ricos-en-hidratos/">Ricos en hidratos</a><a href="calorias/alimentos-con-mas-fibra/">Más fibra</a><a href="calorias/alimentos-ricos-en-hierro/">Hierro</a><a href="calorias/alimentos-ricos-en-calcio/">Calcio</a><a href="calorias/alimentos-ricos-en-potasio/">Potasio</a><a href="calorias/alimentos-ricos-en-magnesio/">Magnesio</a><a href="calorias/alimentos-con-vitamina-c/">Vitamina C</a><a href="calorias/alimentos-con-menos-azucar/">Azúcar de dulces y bebidas</a></div></nav>
       <p class="tenue" style="margin-top:18px;font-size:13.5px">Valores por 100 g del alimento tal y como se come. Fuente: USDA FoodData Central (dominio público), la misma tabla que usa la app. Los platos preparados son orientativos.</p>
     </div>
   </section>
@@ -2639,10 +2716,8 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
         <p><span class="placa">Elige un ejercicio y escribe tu marca: verás tu escalón, de Iniciado a Titán, y a cuánta gente que entrena superas.</span></p>
       </div>
       <div class="sitio-dos fuerza"><div data-w="fuerza"></div>
-        <div class="sitio-enlaces col">
-          <a class="sitio-enlace" href="ejercicios/"><b>Fichas de los 216 ejercicios</b><span>Técnica, variantes y la tabla de los 12 escalones según tu peso.</span><i>Abrir el índice →</i></a>
-          <a class="sitio-enlace" href="ejercicios/press-banca-con-barra/"><b>Press banca: niveles por peso</b><span>Cuánto es mucho en press banca para un hombre o una mujer.</span><i>Ver →</i></a>
-          <a class="sitio-enlace" href="ejercicios/sentadilla-con-barra/"><b>Sentadilla: niveles por peso</b><span>Los kilos de cada escalón con tu peso corporal.</span><i>Ver →</i></a>
+        <div class="perfil-col"><div data-w="perfil"></div>
+          <nav class="clasif col" aria-label="Fichas de ejercicios"><h2>Fichas con niveles por peso</h2><div><a href="ejercicios/">Los 216 ejercicios</a><a href="ejercicios/press-banca-con-barra/">Press banca</a><a href="ejercicios/sentadilla-con-barra/">Sentadilla</a><a href="ejercicios/peso-muerto-con-barra/">Peso muerto</a><a href="ejercicios/press-militar-con-barra/">Press militar</a><a href="ejercicios/dominadas/">Dominadas</a></div></nav>
         </div></div>
       <div style="height:34px"></div>
       <div class="cabecera" style="margin-bottom:22px">
@@ -7239,6 +7314,76 @@ const filaB=r=>r.tipo==='al'
   l.splice(1,0,{tipo:'Sección',t:'Calorías',d:'Tabla de calorías, tu plato y lo que necesitas al día',ir:()=>{location.hash='calorias'}});
   if(SITIO_B.d)SITIO_B.d.al.forEach(a=>l.push({tipo:'Alimento',t:a.n,d:`${Math.round(a.k)} kcal por 100 g · ${a.gr}`,ir:()=>{location.href='calorias/'+a.s+'/'}}));
   return l}}
+
+/* ═════════════ v6.2 · Explorador de alimentos en la pantalla de Calorías ═════════════
+   Los 311 alimentos de assets/datos/sitio.json, filtrables por nombre y grupo y ordenables por lo que se busca
+   (proteína, calorías…). El botón + los añade al plato de arriba (evento nef-plato, lo escucha la calculadora). */
+const EXPL={d:null,q:'',gr:'',orden:'prot',ver:24,montado:false};
+const EXPL_ORDEN=[
+  ['prot','Más proteína',a=>-a.p,()=>true,a=>a.p],
+  ['ppk','Más proteína por caloría',a=>-a.p/a.k,a=>a.k>=20&&a.p>=3,a=>a.p/a.k*100],
+  ['menos','Menos calorías',a=>a.k,()=>true,a=>a.k],
+  ['mas','Más calorías',a=>-a.k,()=>true,a=>a.k],
+  ['hid','Más hidratos',a=>-a.h,()=>true,a=>a.h],
+  ['grasa','Menos grasa',a=>a.g,()=>true,a=>a.g],
+  ['az','Alfabético',null,()=>true,null]
+];
+const EXPL_GRUPOS=['Carnes y aves','Pescado y marisco','Huevos','Lácteos','Cereales, pan y féculas','Legumbres','Verduras','Frutas','Frutos secos y grasas','Dulces, bebidas y otros','Platos españoles','Comida rápida y preparados'];
+const fx1=n=>(Math.round(n*10)/10).toLocaleString('es-ES',{maximumFractionDigits:1});
+const f0=n=>Math.round(n).toLocaleString("es-ES");
+const mayus1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+function listaExpl(){
+  const o=EXPL_ORDEN.find(x=>x[0]===EXPL.orden)||EXPL_ORDEN[0],q=norm(EXPL.q.trim());
+  let l=EXPL.d.filter(a=>(!EXPL.gr||a.gr===EXPL.gr)&&o[3](a)&&(!q||norm(a.n).includes(q)||(a.al||[]).some(x=>norm(x).includes(q))));
+  l=o[2]?l.sort((x,y)=>o[2](x)-o[2](y)||x.n.length-y.n.length):l.sort((x,y)=>x.n.localeCompare(y.n,'es'));
+  return {l,o};
+}
+function filaExpl(a,i,o,max){
+  const destaca=o[0],v=o[4]?o[4](a):0,ancho=o[4]&&max>0?Math.max(3,Math.round(v/max*100)):0;
+  const m=(c,t,x)=>`<span class="ex-m ${c}${(destaca==='prot'||destaca==='ppk')&&c==='p'||destaca==='hid'&&c==='h'||destaca==='grasa'&&c==='g'?' on':''}"><i aria-hidden="true"></i>${t} ${fx1(x)} g</span>`;
+  return `<li class="ex-f" style="--v:${(ancho/100).toFixed(2)}"><span class="ex-pos" aria-hidden="true">${i+1}</span>
+    <a class="ex-n" href="calorias/${a.s}/"><b>${esc(mayus1(a.n))}</b><small>${esc(a.gr)}${a.u?` · 1 ud ≈ ${f0(a.u)} g`:''}</small></a>
+    <span class="ex-k${destaca==='menos'||destaca==='mas'?' on':''}"><b>${f0(a.k)}</b> kcal</span>
+    <span class="ex-ms">${m('p','P',a.p)}${m('h','H',a.h)}${m('g','G',a.g)}</span>
+    <button type="button" class="ex-add" data-add="${a.id}" aria-label="Añadir ${esc(a.n)} al plato" title="Añadir al plato">+</button></li>`;
+}
+function pintarExpl(){
+  const caja=$('#explAl');if(!caja||!EXPL.d)return;
+  const {l,o}=listaExpl(),max=o[4]?Math.max(...l.slice(0,EXPL.ver).map(o[4]),0):0;
+  $('#exN').textContent=(l.length===1?'1 alimento':`${f0(l.length)} alimentos`)+(o[0]==='ppk'?' con proteína':'');
+  $('#exL').innerHTML=l.length?l.slice(0,EXPL.ver).map((a,i)=>filaExpl(a,i,o,max)).join(''):
+    `<li class="ex-vacio">Ningún alimento coincide${EXPL.gr?` en «${esc(EXPL.gr)}»`:''}. <button type="button" class="ex-limpia" data-limpia>Quitar los filtros</button></li>`;
+  const resto=l.length-EXPL.ver,mas=$('#exMas');mas.hidden=resto<=0;if(resto>0)mas.textContent=`Ver ${Math.min(24,resto)} más · quedan ${f0(resto)}`;
+  $$('#exGr button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gr===EXPL.gr)));
+}
+function montarExpl(){
+  const caja=$('#explAl');if(!caja||EXPL.montado||!window.NefralisSitio)return;EXPL.montado=true;
+  const cuenta=g=>EXPL.d?EXPL.d.filter(a=>!g||a.gr===g).length:'';
+  caja.innerHTML=`<div class="expl-cab"><div><h2 id="h-expl">Explora los alimentos</h2><p>Ordena la tabla por lo que buscas y añade al plato con el botón +. Cada nombre abre su ficha con vitaminas y minerales.</p></div><span class="expl-n" id="exN" aria-live="polite"></span></div>
+    <div class="expl-ctrl"><label class="s-salto" for="exQ">Filtrar alimentos</label><input class="s-campo" id="exQ" type="search" autocomplete="off" placeholder="Filtra: queso, merluza, garbanzos…">
+      <label class="expl-orden"><span>Ordenar por</span><select class="w-sel" id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="expl-grupos" id="exGr" role="group" aria-label="Grupo de alimentos"><button type="button" data-gr="" aria-pressed="true">Todos</button>${EXPL_GRUPOS.map(g=>`<button type="button" data-gr="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join('')}</div>
+    <ol class="expl-lista" id="exL"><li class="ex-carga"><div class="esqueleto" style="height:340px"></div></li></ol>
+    <button type="button" class="btn btn-sec expl-mas" id="exMas" hidden></button>`;
+  NefralisSitio.datos().then(D=>{EXPL.d=D.al;
+    $$('#exGr button').forEach(b=>{const n=cuenta(b.dataset.gr);if(n)b.insertAdjacentHTML('beforeend',` <small>${n}</small>`)});pintarExpl()})
+    .catch(()=>{$('#exL').innerHTML='<li class="ex-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
+  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{EXPL.q=e.target.value;EXPL.ver=24;pintarExpl()},120)});
+  $('#exOrden').addEventListener('change',e=>{EXPL.orden=e.target.value;EXPL.ver=24;pintarExpl()});
+  $('#exGr').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;EXPL.gr=b.dataset.gr;EXPL.ver=24;pintarExpl()});
+  $('#exMas').addEventListener('click',()=>{EXPL.ver+=24;pintarExpl()});
+  $('#exL').addEventListener('click',e=>{
+    if(e.target.closest('[data-limpia]')){EXPL.q='';EXPL.gr='';$('#exQ').value='';pintarExpl();return}
+    const b=e.target.closest('[data-add]');if(!b)return;const a=EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
+    dispatchEvent(new CustomEvent('nef-plato',{detail:{id:a.id}}));
+    b.textContent='✓';b.classList.add('hecho');setTimeout(()=>{b.textContent='+';b.classList.remove('hecho')},1100);
+    toast(`${mayus1(a.n)} añadido al plato (${a.u?f0(a.u)+' g, 1 unidad':'100 g'})`);
+  });
+}
+/* sitio.js (que trae los datos) se carga con defer, después de este script: si aún no está, se espera a load */
+const entrarCalorias=()=>{if(window.NefralisSitio)montarExpl();else addEventListener('load',montarExpl,{once:true})};
+alEntrar.calorias=entrarCalorias;
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
