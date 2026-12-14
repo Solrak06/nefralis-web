@@ -83,3 +83,6 @@
 @media (max-width:560px){.resp-f{padding:12px}.resp-f .pf{width:34px;height:34px;font-size:15px}}
 .resp-txt{width:fit-content;max-width:min(100%,70ch)}
 .resp-ind{max-width:80ch}
+/* v6.5 · WEB-03: subir y bajar un día de la rutina */
+.dia-orden{display:inline-flex;gap:2px;margin-left:2px}
+.dia-orden .icon-btn[disabled]{opacity:.3}

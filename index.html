@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 00:49 -->
+<!-- construida 2026-12-15 00:56 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2728,6 +2728,9 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 @media (max-width:560px){.resp-f{padding:12px}.resp-f .pf{width:34px;height:34px;font-size:15px}}
 .resp-txt{width:fit-content;max-width:min(100%,70ch)}
 .resp-ind{max-width:80ch}
+/* v6.5 · WEB-03: subir y bajar un día de la rutina */
+.dia-orden{display:inline-flex;gap:2px;margin-left:2px}
+.dia-orden .icon-btn[disabled]{opacity:.3}
 
 </style>
 </head>
@@ -4198,6 +4201,8 @@ const RIR_OP=['0','0–1','0–2','1–2','1–3','2','2–3','3','3–4'];
 const DESC_OP=[45,60,75,90,120,150,180,210,240];
 const tDesc=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s} s`;
 const PILA_ED={};
+/* WEB-03 (dosier §16): cómo estaba cada rutina guardada al abrirla, para «Descartar cambios». Solo en esta pestaña. */
+const ORIG_ED={};
 function pintarEditor({r,nueva}){
   const a=analizar(r),cfg=r.cfg||{};const antes=JSON.stringify(r);const pila=PILA_ED[r.id]||(PILA_ED[r.id]=[]);
   const TRAB_OP=[30,45,60,90,120,150,180];
@@ -4237,14 +4242,14 @@ function pintarEditor({r,nueva}){
   const tot=a.empuje+a.tiron||1,tot2=a.sup+a.inf||1;
   RC().innerHTML=`
    <div class="editor-cab"><div style="flex:1 1 320px;min-width:0"><label class="sr" for="nomRut">Nombre de la rutina</label><input class="titulo-rutina" id="nomRut" value="${esc(r.nombre)}" maxlength="60"></div>
-    <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Empezar de nuevo</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('copiar',2)}A la app</button><button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
+    <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Empezar de nuevo</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('copiar',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
    ${cfg.objetivo?`<div class="fila-btns" style="margin-bottom:16px"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
    <div class="editor">
     <div class="dias-editor">
      ${r.dias.map((d,di)=>`<div class="tarjeta dia" data-d="${d.id}">
        <div class="dia-cab"><label class="sr" for="dn-${d.id}">Nombre del día</label><input id="dn-${d.id}" data-c="dnombre" value="${esc(d.nombre)}" maxlength="30">
         <span class="meta"><label class="sr" for="ds-${d.id}">Día de la semana</label><select id="ds-${d.id}" data-c="dsem"><option value="">Sin día</option>${DIAS_LARGO.map((n,i)=>`<option value="${i}" ${d.dia===i?'selected':''}>${n}</option>`).join('')}</select>
-        ${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="num">≈ ${a.mins[di]} min</span><span class="num">${d.ejs.reduce((s,x)=>s+x.series,0)} series</span></span></div>
+        ${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="num">≈ ${a.mins[di]} min</span><span class="num">${d.ejs.reduce((s,x)=>s+x.series,0)} series</span>${r.dias.length>1?`<span class="dia-orden"><button class="icon-btn peq" type="button" data-a="diaUp" aria-label="Subir «${esc(d.nombre)}»" title="Subir el día" ${di===0?'disabled':''}>${svg('arriba',2)}</button><button class="icon-btn peq" type="button" data-a="diaDown" aria-label="Bajar «${esc(d.nombre)}»" title="Bajar el día" ${di===r.dias.length-1?'disabled':''}>${svg('abajo',2)}</button></span>`:''}</span></div>
        <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(d.nota||'')}" maxlength="200" placeholder="Nota del día (opcional): calentar 10 min de bici, terminar con estiramientos…">
        <div class="ejs">${d.ejs.map((x,i)=>filaEj(x,i,d)).join('')||'<p class="tenue" style="padding:16px">Sin ejercicios. Añade el primero.</p>'}</div>
        <div class="dia-pie"><button class="btn btn-sec btn-peq" type="button" data-a="add">${svg('mas',2)}Añadir ejercicio</button>
@@ -4294,7 +4299,11 @@ function pintarEditor({r,nueva}){
   RC().onchange=e=>{const el=e.target,c=el.dataset.c;if(!c)return;const {d,i}=ejDe(el);if(!d)return;
     if(c==='dnombre'){d.nombre=el.value||'Día';guardar();return}
     if(c==='dnota'){d.nota=el.value.slice(0,200);if(!d.nota)delete d.nota;guardar();return}
-    if(c==='dsem'){d.dia=el.value===''?null:+el.value;r.dias.forEach(o=>{if(o!==d&&o.dia===d.dia&&d.dia!=null)o.dia=null});cambiado();return}
+    if(c==='dsem'){const viejo=d.dia;d.dia=el.value===''?null:+el.value;
+      // Si ese día de la semana ya era de otro, se intercambian: el otro pasa al que tenía este (antes se quedaba sin día).
+      const otro=d.dia!=null&&r.dias.find(o=>o!==d&&o.dia===d.dia);
+      if(otro){otro.dia=viejo;toast(viejo!=null?`Intercambiados: «${otro.nombre}» pasa al ${DIAS_LARGO[viejo].toLowerCase()}`:`«${otro.nombre}» se queda sin día de la semana`)}
+      cambiado();return}
     const x=d.ejs[i];if(!x)return;
     if(c==='ind'){x.ind=el.value.trim().slice(0,80);if(!x.ind)delete x.ind;guardar();return}
     if(c==='reps'){const [lo,hi]=el.value.split('-').map(Number);x.reps=[lo,hi]}
@@ -4305,8 +4314,12 @@ function pintarEditor({r,nueva}){
   };
   RC().onclick=e=>{const z=e.target.closest('[data-musculo]');if(z){filtrarMusculo(z.dataset.musculo);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const {d,i}=ejDe(b);if(clipEditor(a,r,d,i,cambiado))return;
     if(a==='nueva'){confirmar('Empezar de nuevo','Se descarta esta rutina sin guardar y vuelves a las preguntas.',()=>{E.borrador=null;guardar();pintarCrear()},'Descartar');return}
-    if(a==='guardarR'){r.nombre=$('#nomRut').value.trim()||r.nombre;E.rutinas.push(r);E.activa=r.id;E.borrador=null;guardar();toast('Rutina guardada');celebrar();irSub('mis');pintarModulos();return}
-    if(a==='cerrarEd'){E.editandoId=null;guardar();irSub('mis');return}
+    if(a==='guardarR'){r.nombre=$('#nomRut').value.trim()||r.nombre;if(E.rutinas.some(x=>x.id===r.id)){E.borrador=null;guardar();irSub('mis');return}E.rutinas.push(r);E.activa=r.id;E.borrador=null;guardar();toast('Rutina guardada');celebrar();irSub('mis');pintarModulos();return}
+    if(a==='cerrarEd'){delete ORIG_ED[r.id];E.editandoId=null;guardar();irSub('mis');return}
+    if(a==='descartarEd'){const o=ORIG_ED[r.id];if(!o)return;
+      confirmar('Descartar los cambios',`«${esc(r.nombre)}» vuelve a como estaba cuando la abriste. Lo que has cambiado desde entonces se pierde.`,()=>{
+        const prev=JSON.parse(o);Object.keys(r).forEach(k=>delete r[k]);Object.assign(r,prev);asegurarPropios();
+        delete ORIG_ED[r.id];PILA_ED[r.id]=[];E.editandoId=null;guardar();irSub('mis');pintarModulos();toast('Cambios descartados')},'Descartar');return}
     if(a==='addDia'){const nd={id:uid(),nombre:'Día '+(r.dias.length+1),tipo:'FB',dia:null,ejs:[]};r.dias.push(nd);cambiado();return}
     if(a==='ia'){revisarConIA(r);return}
     if(a==='aApp'){pasarAApp(r);return}
@@ -4321,6 +4334,9 @@ function pintarEditor({r,nueva}){
         const alt=(SLOT[x.slot]||[]).map(id=>CATID[id]).filter(e=>e&&ok(e)&&!usados.has(e.id)&&!fuera.has(e.id));if(!alt.length)return;const e=alt[Math.floor(Math.random()*alt.length)];usados.delete(x.id);usados.add(e.id);x.id=e.id;n++});
       cambiado();toast(n?`${n} ejercicios cambiados por variantes`:'No hay variantes disponibles');return}
     if(a==='dupDia'){if(r.dias.length>=7){toast('Máximo siete días');return}const c=JSON.parse(JSON.stringify(d));c.id=uid();c.dia=null;c.nombre+=' (copia)';c.ejs.forEach(x=>x.u=uid());r.dias.splice(r.dias.indexOf(d)+1,0,c);cambiado();return}
+    if(a==='diaUp'||a==='diaDown'){const k=r.dias.indexOf(d),j=k+(a==='diaUp'?-1:1);if(j<0||j>=r.dias.length)return;
+      [r.dias[k],r.dias[j]]=[r.dias[j],r.dias[k]];cambiado();
+      requestAnimationFrame(()=>{const b=$(`[data-d="${d.id}"] [data-a="${a}"]`,RC());(b&&!b.disabled?b:$(`[data-d="${d.id}"] [data-a="${a==='diaUp'?'diaDown':'diaUp'}"]`,RC()))?.focus()});return}
     if(a==='delDia'){confirmar('Quitar día',`Se quita “${esc(d.nombre)}” con sus ${d.ejs.length} ejercicios.`,()=>{r.dias.splice(r.dias.indexOf(d),1);cambiado()},'Quitar');return}
     if(a==='add'){elegirEjercicio({titulo:'Añadir ejercicio',cfg:r.cfg,tiempos:d.tiempos,alElegir:e2=>{const it=Object.assign({u:uid(),id:e2.id,rol:'A'},esquema(r.cfg||CFG_DEF,'A',e2));if(d.tiempos){it.trab=e2.box?.tr||60;it.desc=e2.box?.de||30;it.series=e2.box?.a||3;it.seg=true;it.reps=[it.trab,it.trab]}d.ejs.push(it);cambiado();toast('Añadido: '+e2.n)}});return}
     const x=d.ejs[i];if(!x)return;
@@ -4380,7 +4396,7 @@ function pintarMis(){
     if(a==='pegarRut'){pegarRutinaClip();return}
     const r=E.rutinas.find(x=>x.id===b.closest('[data-r]')?.dataset.r);if(!r)return;
     if(a==='activa'){E.activa=r.id;guardar();pintarMis();pintarModulos()}
-    if(a==='editar'){E.editandoId=r.id;guardar();irSub('crear')}
+    if(a==='editar'){ORIG_ED[r.id]=JSON.stringify(r);E.editandoId=r.id;guardar();irSub('crear')}
     if(a==='empezar')empezarSesion(r,b.dataset.d);
     if(a==='duplicar'){const c=JSON.parse(JSON.stringify(r));c.id=uid();c.nombre+=' (copia)';c.creada=Date.now();c.dias.forEach(d=>{d.id=uid();d.ejs.forEach(x=>x.u=uid())});E.rutinas.push(c);guardar();pintarMis();toast('Rutina duplicada')}
     if(a==='borrar')confirmar('Eliminar rutina',`Se elimina “${esc(r.nombre)}”. Las sesiones que ya registraste se quedan en el historial.`,()=>{E.rutinas=E.rutinas.filter(x=>x!==r);if(E.activa===r.id)E.activa=E.rutinas[0]?.id||null;guardar();pintarMis();pintarModulos();toast('Rutina eliminada')});
@@ -5411,6 +5427,7 @@ const VERSIONES_WEB=[
   'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
+  'M:Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.',
   'N:Entrenadores: debajo de «Necesitan un vistazo», las respuestas de tus alumnos a tus indicaciones de las tres últimas semanas, la más reciente primero, con la indicación a la que responden. «Marcar como leída» se guarda solo en este navegador.',
   'M:Calculadora de calorías: admite coma decimal en el peso (72,5) y, fuera de lo que cubre la fórmula (de 14 a 90 años, de 30 a 250 kg), lo explica en lugar de dar una cifra inventada.',
   'M:Fuera del gimnasio, el generador avisa de los ejercicios que piden algo más que mancuernas y banco, como una barra de dominadas.',
