@@ -18,6 +18,17 @@ DESCRIPCION = ("Calorías y macros de los alimentos, niveles de fuerza por ejerc
 BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_paginas.py
 
 js = '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'js', '*.js'))))
+# Datos estructurados de la portada: qué es el sitio y de quién. Solo lo que se ve en la página
+# (sin precio ni valoraciones de la app: no hay dato). Las redes son las de fuente/js/9q_epico.js.
+import json
+LD = [
+    {'@context': 'https://schema.org', '@type': 'WebSite', '@id': BASE + '#web', 'url': BASE, 'name': 'Nefralis',
+     'description': DESCRIPCION, 'inLanguage': 'es', 'publisher': {'@id': BASE + '#org'}},
+    {'@context': 'https://schema.org', '@type': 'Organization', '@id': BASE + '#org', 'name': 'Nefralis', 'url': BASE,
+     'logo': {'@type': 'ImageObject', 'url': BASE + 'assets/logo.webp', 'width': 560, 'height': 560},
+     'sameAs': ['https://www.youtube.com/@nefralisapp', 'https://www.tiktok.com/@nefralis']},
+]
+ld_html = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '</script>\n' for x in LD)
 cabeza = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -27,12 +38,19 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="canonical" href="{BASE}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{DESCRIPCION}">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nefralis · Don't Be Afraid">
+<meta property="og:site_name" content="Nefralis">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="{BASE}">
+<meta property="og:title" content="Nefralis · Calorías, ejercicios y rutinas de gimnasio">
 <meta property="og:description" content="{DESCRIPCION}">
-<meta property="og:image" content="assets/video/presentacion.jpg">
-<link rel="icon" href="assets/logo64.png">
+<meta property="og:image" content="{BASE}assets/video/presentacion.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+{ld_html}<link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
 <link rel="stylesheet" href="assets/sitio.css">

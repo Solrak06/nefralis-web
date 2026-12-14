@@ -1,11 +1,11 @@
 /* ═════════════ v5.0 · Mi cuenta: la misma cuenta de la app (Firebase) ═════════════
    Inicio de sesión con Firebase Auth (correo y contraseña o Google) contra el proyecto de la app, y lectura
-   de lo que la app ya sube: users/{uid} (perfil) y users/{uid}/sesiones (entrenos). La web SOLO LEE:
-   no escribe nada en la cuenta. La clave de abajo es la clave pública de cliente de Firebase (la misma que
+   de lo que la app ya sube: users/{uid} (perfil) y users/{uid}/sesiones (entrenos). Este archivo SOLO LEE;
+   lo único que la web escribe está en 9w_entrenador_plan.js (plan y comentarios del entrenador). La clave de abajo es la clave pública de cliente de Firebase (la misma que
    va dentro de la app); lo que protege los datos son las reglas de Firestore, no esta clave. */
 const FB_CFG={apiKey:'AIzaSyBvKt3154vdlkn5EC1MnhGHdP8Y89lk-Jk',authDomain:'nefralis-7e999.firebaseapp.com',projectId:'nefralis-7e999'};
 const FB_SDK='https://www.gstatic.com/firebasejs/10.14.1/';
-const CUENTA={estado:'fuera',usuario:null,perfil:null,datos:null,error:'',aviso:'',ocupado:false};
+const CUENTA={estado:'fuera',usuario:null,perfil:null,datos:null,error:'',aviso:'',ocupado:false,resuelta:false,sinRestaurar:false,recien:false};
 let fb=null,fbCargando=null;
 
 function cargarFirebase(){
@@ -19,13 +19,16 @@ function cargarFirebase(){
 }
 
 async function alCambiarUsuario(u){
-  if(!u){const estaba=CUENTA.estado==='dentro'||CUENTA.estado==='cargando';
+  CUENTA.resuelta=true;
+  if(!u){CUENTA.recien=false;const estaba=CUENTA.estado==='dentro'||CUENTA.estado==='cargando';
     if(CUENTA.estado!=='demo'){CUENTA.estado='fuera';CUENTA.usuario=null;CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO())}
     guardarLS('sesionApp',false);pintarBotonCuenta();if(estaba||vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();return}
   CUENTA.usuario=u;CUENTA.estado='cargando';CUENTA.error='';guardarLS('sesionApp',true);
   pintarBotonCuenta();if(vistaActual==='cuenta')pintarCuenta();
   try{await cargarDatosCuenta(u)}catch(e){console.error(e);CUENTA.error=e&&e.code==='permission-denied'?'Tu cuenta ha entrado, pero el servidor no ha dejado leer tus datos.':'No se han podido cargar tus datos. Comprueba la conexión y vuelve a intentarlo.'}
   CUENTA.estado='dentro';pintarBotonCuenta();if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();
+  if(CUENTA.recien){CUENTA.recien=false;toast('Hola, '+nombreCuenta().split(' ')[0]);
+    if(vistaActual==='cuenta'){scrollTo({top:0,behavior:'auto'});const h=$('#cuentaRaiz h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
 }
 
 async function cargarDatosCuenta(u){
@@ -103,52 +106,163 @@ function pintarBotonCuenta(){
   const ic=$('#introCuenta');if(ic)ic.textContent=dentro?'Ver mi cuenta':'Entrar con mi cuenta';
 }
 
-/* ───── acceso ───── */
-const ERR_AUTH={'auth/invalid-credential':'El correo o la contraseña no coinciden.','auth/wrong-password':'El correo o la contraseña no coinciden.','auth/user-not-found':'No hay ninguna cuenta con ese correo.',
-  'auth/invalid-email':'Ese correo no parece válido.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos y vuelve a probar.',
-  'auth/network-request-failed':'No hay conexión con el servidor. Comprueba tu red.','auth/user-disabled':'Esta cuenta está desactivada.',
-  'auth/unauthorized-domain':'El acceso con Google aún no está activado en esta web. Si en la app entras con correo y contraseña, úsalos aquí. Si entras con Google, todavía no se puede desde la web: estamos en ello.',
-  'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y vuelve a probar.','auth/operation-not-allowed':'Ese método de acceso no está activado.',
+/* ───── acceso (v6.1) ───── */
+const ERR_AUTH={'auth/invalid-credential':'El correo o la contraseña no coinciden.','auth/invalid-login-credentials':'El correo o la contraseña no coinciden.','auth/wrong-password':'El correo o la contraseña no coinciden.','auth/user-not-found':'El correo o la contraseña no coinciden.',
+  'auth/invalid-email':'Ese correo no parece válido.','auth/missing-email':'Escribe tu correo.','auth/missing-password':'Escribe tu contraseña.',
+  'auth/too-many-requests':'Demasiados intentos seguidos. Espera unos minutos o cambia la contraseña con «He olvidado mi contraseña».',
+  'auth/network-request-failed':'No hay conexión con el servidor de cuentas. Comprueba tu red y vuelve a probar.','auth/user-disabled':'Esta cuenta está desactivada.',
+  'auth/unauthorized-domain':'El acceso con Google aún no está activado en esta web. Entra con tu correo y tu contraseña.',
+  'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes para esta página y vuelve a probar.','auth/operation-not-allowed':'Ese método de acceso no está activado.',
+  'auth/operation-not-supported-in-this-environment':'Este navegador no deja abrir la ventana de Google. Abre la página en Chrome, Safari o Firefox.',
+  'auth/web-storage-unsupported':'Tu navegador tiene bloqueado el almacenamiento de esta página. Actívalo para poder entrar.',
+  'auth/internal-error':'El servidor de cuentas ha dado un error. Vuelve a intentarlo en un momento.','auth/timeout':'El servidor ha tardado demasiado. Vuelve a intentarlo.',
   'auth/account-exists-with-different-credential':'Ese correo ya tiene cuenta con otro método de acceso.'};
 const textoError=e=>ERR_AUTH[e&&e.code]||'No se ha podido entrar. Vuelve a intentarlo.';
+const SIN_SDK='No se ha podido cargar el acceso. Comprueba tu conexión; si usas un bloqueador de anuncios, prueba a desactivarlo en esta página.';
 const G_LOGO='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.500-.2-2.200H12v4.200h5.900a5 5 0 0 1-2.200 3.300v2.700h3.500c2.100-1.900 3.400-4.700 3.400-8Z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.700l-3.500-2.700c-1 .7-2.300 1.100-3.800 1.100-2.900 0-5.300-1.900-6.200-4.600H2.200v2.800A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.800 14.100a6.600 6.600 0 0 1 0-4.200V7.100H2.200a11 11 0 0 0 0 9.800l3.600-2.800Z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.100-3.100A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400Z"/></svg>';
 const OJO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 
+/* modo del formulario: entrar · recuperar (he olvidado la contraseña) · crear (cuenta de Google que aún no tiene contraseña) */
+const ACC={modo:'entrar',correo:'',esperaHasta:0,recordar:true};
+/* ¿Deja Firebase entrar con Google desde esta dirección? Solo en los dominios autorizados del proyecto. Se pregunta
+   al mismo servicio público que consulta el SDK antes de abrir la ventana, para no ofrecer un botón que va a fallar. */
+const GOOGLE={ok:null,p:null};
+function comprobarGoogle(){
+  if(GOOGLE.p)return GOOGLE.p;
+  GOOGLE.p=fetch('https://identitytoolkit.googleapis.com/v1/projects?key='+FB_CFG.apiKey).then(r=>r.ok?r.json():Promise.reject(new Error(r.status)))
+    .then(j=>{const h=location.hostname.toLowerCase(),l=(j.authorizedDomains||[]).map(d=>String(d).toLowerCase());GOOGLE.ok=l.some(d=>h===d||h.endsWith('.'+d));return GOOGLE.ok})
+    .catch(()=>{GOOGLE.p=null;return null});
+  return GOOGLE.p;
+}
+/* navegadores metidos dentro de otra app: Google no deja iniciar sesión desde ahí */
+const navegadorDeApp=()=>/(Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|MicroMessenger|; wv\))/i.test(navigator.userAgent);
+const correoValido=c=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
+
 function pintarAcceso(raiz){
+  const rec=ACC.modo!=='entrar',crear=ACC.modo==='crear';
   raiz.innerHTML=`<div class="acceso">
     <div class="acceso-arte"><img src="assets/video/presentacion.jpg" alt="">
       <h2>Tu progreso,<br><em>también aquí.</em></h2>
-      <ul><li>Tus sesiones de la app, serie a serie.</li><li>Mejores marcas y 1RM estimado de cada ejercicio.</li><li>Volumen por semana, constancia y músculos trabajados.</li><li>La web no cambia tus datos. Si eres entrenador, puedes comentar y proponer planes a tus alumnos.</li></ul>
+      <ul><li>Tus sesiones de la app, serie a serie.</li><li>Tus marcas, tu 1RM y el escalón de cada levantamiento.</li><li>Volumen por semana, constancia y músculos trabajados.</li><li>Tus amigos, el muro y, si eres entrenador, tus alumnos.</li></ul>
     </div>
     <form class="acceso-form" id="accForm" novalidate>
       <span class="sub">Mi cuenta</span>
-      <h1>Entra con tu cuenta de Nefralis</h1>
-      <p class="tenue">La misma del móvil. Tus datos se leen directamente de tu cuenta.</p>
+      <h1>${crear?'Crea una contraseña para la web':rec?'Recupera tu contraseña':'Entra con tu cuenta de Nefralis'}</h1>
+      <p class="tenue">${crear?'Escribe el correo de tu cuenta de Nefralis. Te enviamos un enlace para ponerle una contraseña y después entras aquí con ese correo. En la app puedes seguir entrando con Google.'
+        :rec?'Escribe el correo de tu cuenta y te enviamos un enlace para cambiarla.':'La misma del móvil: tus sesiones, tus marcas y tus amigos.'}</p>
       <div id="accMsg" role="alert"></div>
-      <div class="campo"><label for="accCorreo">Correo</label><input id="accCorreo" type="email" autocomplete="username" inputmode="email" required placeholder="tu@correo.com"></div>
-      <div class="campo campo-clave"><label for="accClave">Contraseña</label><input id="accClave" type="password" autocomplete="current-password" required placeholder="Tu contraseña"><button type="button" id="accVer" aria-label="Mostrar la contraseña" aria-pressed="false">${OJO}</button></div>
-      <button class="btn btn-pri" type="submit" id="accEntrar">Entrar</button>
-      <div class="separa">o</div>
-      <button class="btn btn-google" type="button" id="accGoogle">${G_LOGO}Continuar con Google</button>
-      <div class="acceso-pie"><button class="link-btn" type="button" id="accOlvido">He olvidado mi contraseña</button><button class="link-btn" type="button" id="accDemo">Ver un ejemplo</button></div>
-      <p class="nota">¿Aún no tienes cuenta? Se crea desde la app, en Social. Aquí no se guarda tu contraseña: el acceso lo gestiona Firebase, igual que en el móvil.</p>
+      <div class="campo"><label for="accCorreo">Correo</label><input id="accCorreo" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="${rec?'send':'next'}" required placeholder="tu@correo.com" value="${esc(ACC.correo)}"></div>
+      ${rec?'':`<div class="campo campo-clave"><label for="accClave">Contraseña</label><input id="accClave" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required placeholder="Tu contraseña" aria-describedby="accMayus"><button type="button" id="accVer" aria-label="Mostrar la contraseña" aria-pressed="false">${OJO}</button></div>
+      <p class="campo-pista" id="accMayus" hidden>Bloq Mayús está activado.</p>
+      <label class="acc-recordar"><input type="checkbox" id="accRecordar"${ACC.recordar?' checked':''}><span>Mantener la sesión en este navegador</span></label>`}
+      <button class="btn btn-pri" type="submit" id="accEntrar">${rec?'Enviarme el enlace':'Entrar'}</button>
+      ${rec?`<div class="acceso-pie"><button class="link-btn" type="button" data-modo="entrar">Volver a entrar</button></div>`
+        :`<div class="separa">o</div><div id="accGZona"><button class="btn btn-google" type="button" id="accGoogle">${G_LOGO}Continuar con Google</button></div>
+      <div class="acceso-pie"><button class="link-btn" type="button" data-modo="recuperar">He olvidado mi contraseña</button><button class="link-btn" type="button" id="accDemo">Ver un ejemplo</button></div>`}
+      <p class="nota">${rec?'Si no llega en unos minutos, mira en la carpeta de correo no deseado.':'¿Aún no tienes cuenta? Se crea en la app, en Social. <a href="#app">Ver la app</a>. Tu contraseña no pasa por esta web: el acceso lo gestiona Firebase, igual que en el móvil.'}</p>
     </form></div>`;
-  const msg=$('#accMsg',raiz),pon=(t,ok)=>{msg.innerHTML=t?`<p class="${ok?'acceso-ok':'acceso-error'}">${esc(t)}</p>`:''};
+  const $r=s=>$(s,raiz),msg=$r('#accMsg'),iC=$r('#accCorreo'),iP=$r('#accClave'),bE=$r('#accEntrar');
+  const pon=(t,ok)=>{msg.innerHTML=t?`<p class="${ok?'acceso-ok':'acceso-error'}">${esc(t)}</p>`:''};
+  const marca=(i,mal)=>{if(!i)return;if(mal)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')};
   if(CUENTA.error){pon(CUENTA.error);CUENTA.error=''}
-  const bE=$('#accEntrar',raiz),bG=$('#accGoogle',raiz);
-  const ocupado=(si,b)=>{[bE,bG].forEach(x=>x.disabled=si);if(b){if(si){b.dataset.t=b.innerHTML;b.innerHTML='<span class="giro"></span>'}else if(b.dataset.t)b.innerHTML=b.dataset.t}};
-  $('#accVer',raiz).onclick=e=>{const i=$('#accClave',raiz),ver=i.type==='password';i.type=ver?'text':'password';e.currentTarget.setAttribute('aria-pressed',ver);e.currentTarget.setAttribute('aria-label',ver?'Ocultar la contraseña':'Mostrar la contraseña')};
-  $('#accForm',raiz).onsubmit=async ev=>{ev.preventDefault();const correo=$('#accCorreo',raiz).value.trim(),clave=$('#accClave',raiz).value;
-    if(!correo){pon('Escribe tu correo.');$('#accCorreo',raiz).focus();return}if(!clave){pon('Escribe tu contraseña.');$('#accClave',raiz).focus();return}
-    pon('');ocupado(true,bE);
-    try{const f=await cargarFirebase();await f.au.signInWithEmailAndPassword(f.auth,correo,clave)}
-    catch(e){ocupado(false,bE);pon(e&&e.code?textoError(e):'No se ha podido conectar con el servidor de cuentas. Comprueba tu conexión.')}};
-  bG.onclick=async()=>{pon('');ocupado(true,bG);
-    try{const f=await cargarFirebase();const p=new f.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await f.au.signInWithPopup(f.auth,p)}
-    catch(e){ocupado(false,bG);if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return;pon(e&&e.code?textoError(e):'No se ha podido conectar con el servidor de cuentas.')}};
-  $('#accOlvido',raiz).onclick=async()=>{const correo=$('#accCorreo',raiz).value.trim();if(!correo){pon('Escribe arriba tu correo y vuelve a pulsar: te mandamos un enlace para cambiar la contraseña.');$('#accCorreo',raiz).focus();return}
-    try{const f=await cargarFirebase();await f.au.sendPasswordResetEmail(f.auth,correo);pon('Si hay una cuenta con ese correo, te llegará un mensaje para cambiar la contraseña.',true)}catch(e){pon(e&&e.code==='auth/invalid-email'?textoError(e):'Si hay una cuenta con ese correo, te llegará un mensaje para cambiar la contraseña.',e&&e.code!=='auth/invalid-email')}};
-  $('#accDemo',raiz).onclick=()=>{CUENTA.estado='demo';CUENTA.perfil={nombre:'Cuenta de ejemplo',gimnasio:'',friendCode:''};CUENTA.datos=prepararDatos(datosDemo());pintarCuenta();scrollTo({top:0,behavior:'auto'})};
+  const ocupado=(si,b,txt)=>{$$('button.btn',raiz).forEach(x=>x.disabled=si);if(!b)return;
+    if(si){b.dataset.t=b.innerHTML;b.innerHTML='<span class="giro"></span>'+(txt?`<span>${txt}</span>`:'')}else if(b.dataset.t!=null){b.innerHTML=b.dataset.t;delete b.dataset.t}};
+  const cambia=m=>{ACC.modo=m;pintarAcceso(raiz);const i=$('#accCorreo',raiz);(i.value&&m!=='entrar'?$('#accEntrar',raiz):i).focus()};
+  $$('[data-modo]',raiz).forEach(b=>b.onclick=()=>cambia(b.dataset.modo));
+  iC.oninput=()=>{ACC.correo=iC.value.trim();marca(iC,false)};
+  /* tras enviar el enlace: un minuto antes de poder pedir otro */
+  let tic=0;
+  const cuenta=()=>{if(!bE.isConnected||!rec){clearInterval(tic);return}const q=Math.ceil((ACC.esperaHasta-Date.now())/1000);
+    if(q>0){bE.disabled=true;bE.textContent=`Enviar otro en ${q} s`}else{clearInterval(tic);bE.disabled=false;bE.textContent='Enviarme otro enlace'}};
+  if(rec&&ACC.esperaHasta>Date.now()){cuenta();tic=setInterval(cuenta,1000)}
+
+  $r('#accForm').onsubmit=async ev=>{ev.preventDefault();
+    const correo=iC.value.trim();ACC.correo=correo;
+    if(!correo){pon('Escribe tu correo.');marca(iC,true);iC.focus();return}
+    if(!correoValido(correo)){pon('Ese correo no parece válido. Revisa que no le falte nada.');marca(iC,true);iC.focus();return}
+    if(navigator.onLine===false){pon('Ahora mismo no tienes conexión a internet.');return}
+    if(rec){pon('');ocupado(true,bE,'Enviando…');
+      try{const f=await cargarFirebase();await f.au.sendPasswordResetEmail(f.auth,correo)}
+      catch(e){const c=e&&e.code;if(!c||c==='auth/invalid-email'||c==='auth/network-request-failed'||c==='auth/too-many-requests'){ocupado(false,bE);pon(c?textoError(e):SIN_SDK);return}}
+      ocupado(false,bE);ACC.esperaHasta=Date.now()+60000;
+      pon('Si hay una cuenta con ese correo, en unos minutos te llegará un mensaje con el enlace. Cuando tengas la contraseña, vuelve aquí y entra con tu correo.',true);
+      cuenta();tic=setInterval(cuenta,1000);return}
+    const clave=iP.value;
+    if(!clave){pon('Escribe tu contraseña.');marca(iP,true);iP.focus();return}
+    pon('');ocupado(true,bE,'Entrando…');
+    try{const f=await cargarFirebase();ACC.recordar=$r('#accRecordar').checked;
+      await f.au.setPersistence(f.auth,ACC.recordar?f.au.browserLocalPersistence:f.au.browserSessionPersistence);
+      CUENTA.recien=true;await f.au.signInWithEmailAndPassword(f.auth,correo,clave)}
+    catch(e){CUENTA.recien=false;ocupado(false,bE);const c=(e&&e.code)||'',cred=/invalid-credential|invalid-login-credentials|wrong-password|user-not-found/.test(c);
+      pon(c?textoError(e)+(cred&&GOOGLE.ok===false?' Si en la app entras con Google, tu cuenta todavía no tiene contraseña: créala con el botón de abajo.':''):SIN_SDK);
+      if(cred){marca(iP,true);iP.focus();iP.select()}}};
+
+  if(rec)return;
+  const may=$r('#accMayus'),mira=e=>{if(e.getModifierState)may.hidden=!e.getModifierState('CapsLock')};
+  iP.addEventListener('keydown',mira);iP.addEventListener('keyup',mira);iP.addEventListener('blur',()=>{may.hidden=true});iP.addEventListener('input',()=>marca(iP,false));
+  iC.addEventListener('keydown',e=>{if(e.key==='Enter'&&!iP.value){e.preventDefault();iP.focus()}});
+  $r('#accVer').onclick=e=>{const ver=iP.type==='password';iP.type=ver?'text':'password';e.currentTarget.setAttribute('aria-pressed',ver);e.currentTarget.setAttribute('aria-label',ver?'Ocultar la contraseña':'Mostrar la contraseña');iP.focus()};
+  /* Google: botón, o aviso con salida si esta dirección aún no está autorizada */
+  const zona=$r('#accGZona');
+  const pintaG=()=>{
+    if(!zona.isConnected)return;
+    if(GOOGLE.ok===false){
+      zona.innerHTML=`<div class="acc-aviso"><b>${G_LOGO}Con Google, todavía no desde esta web</b><p>¿En la app entras con Google? Ponle una contraseña a tu cuenta y entra aquí con tu correo. En la app nada cambia.</p><button class="btn btn-sec btn-peq" type="button" id="accCrear">Crear mi contraseña</button></div>`;
+      $('#accCrear',zona).onclick=()=>cambia('crear');return}
+    const bG=$('#accGoogle',zona);
+    if(navegadorDeApp()&&!$('.acc-pista',zona)){
+      zona.insertAdjacentHTML('beforeend','<p class="acc-pista">Estás en el navegador de otra app (Instagram, TikTok…) y Google no deja entrar desde ahí. Abre esta página en Chrome o Safari. <button class="link-btn" type="button" id="accCopiaUrl">Copiar el enlace</button></p>');
+      $('#accCopiaUrl',zona).onclick=()=>copiarTexto(location.href,'Enlace copiado')}
+    bG.onclick=async()=>{pon('');ocupado(true,bG);
+      try{const f=await cargarFirebase();const p=new f.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});CUENTA.recien=true;await f.au.signInWithPopup(f.auth,p)}
+      catch(e){CUENTA.recien=false;ocupado(false,bG);const c=(e&&e.code)||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return;
+        if(c==='auth/unauthorized-domain'){GOOGLE.ok=false;pintaG()}
+        pon(c?textoError(e):SIN_SDK)}};
+  };
+  pintaG();comprobarGoogle().then(()=>pintaG());
+  $r('#accDemo').onclick=()=>{CUENTA.estado='demo';CUENTA.perfil={nombre:'Cuenta de ejemplo',gimnasio:'',friendCode:''};CUENTA.datos=prepararDatos(datosDemo());pintarCuenta();scrollTo({top:0,behavior:'auto'})};
+}
+/* mientras Firebase comprueba si ya había sesión en este navegador */
+function pintarEsperaSesion(raiz){raiz.innerHTML='<div class="acceso-espera" role="status"><span class="giro"></span><h2>Recuperando tu sesión</h2><p class="tenue">Un momento: comprobamos tu cuenta.</p></div>'}
+
+/* ───── v6.1 · escalones: en qué peldaño de los 12 está cada marca. Mismo baremo y misma fórmula que la app
+   (Epley sobre la mejor serie, umbrales en veces el peso corporal). El peso y el sexo salen de lo que ya
+   has escrito en la web (perfil o calculadora de fuerza) y no se envían a ningún sitio. ───── */
+const ESCAL={d:null,p:null,editar:false,c:null,demo:null};
+function cargarEscalones(){
+  if(ESCAL.d||ESCAL.p||!window.NefralisSitio)return;
+  ESCAL.p=NefralisSitio.datos().then(D=>{ESCAL.d={esc:D.esc,top:D.top,por:Object.fromEntries(D.ej.filter(e=>e.t===0).map(e=>[norm(e.n),e]))};
+    if(vistaActual==='cuenta'&&CUENTA.estado!=='fuera')pintarCuenta()}).catch(()=>{ESCAL.p=null});
+}
+/* sexo: 'h' hombre · 'm' mujer (el perfil de la web guarda 'm' masculino · 'f' femenino) */
+function cuerpoMio(){
+  const f=leerLS('fuerza',{}),p=(typeof E!=='undefined'&&E.flags&&E.flags.perfil&&E.perfil)||null;
+  let pc=Number(f.pc)||0,sexo=f.sexo==='h'||f.sexo==='m'?f.sexo:'';
+  if(!f.mio&&p){pc=Number(p.peso)||pc;sexo=p.sexo==='f'?'m':p.sexo==='m'?'h':sexo}
+  return{pc:pc>=30&&pc<=250?pc:0,sexo};
+}
+function escalonDe(m,c){
+  const D=ESCAL.d;if(!D||!c||!c.pc||!c.sexo||!window.NefralisSitio)return null;const e=D.por[norm(m.nombre)];if(!e)return null;
+  const um=(c.sexo==='h'?e.h:e.f).map(x=>Math.round(x*c.pc*2)/2),rm=m.reps<=1?m.peso:m.peso*(1+m.reps/30),r=NefralisSitio.nivelDe(rm,um,D.top);
+  return{i:r.i,nombre:D.esc[r.i],sigNombre:D.esc[r.i+1]||'',falta:r.sig!=null?Math.max(0,r.sig-rm):0,frac:r.frac,supera:100-r.top,rm,slug:e.s,img:'assets/escalones/'+norm(D.esc[r.i])+'.webp'};
+}
+const fmtSup=s=>s>=99?(Math.floor(s*100)/100).toLocaleString('es-ES'):s>=90?(Math.round(s*10)/10).toLocaleString('es-ES'):Math.round(s).toLocaleString('es-ES');
+const escFila=(m,e)=>`<a class="esc-f" href="ejercicios/${e.slug}/" title="Técnica y tabla completa de ${esc(m.nombre)}"><img src="${e.img}" alt="" width="42" height="42" loading="lazy"><span class="esc-n"><b>${esc(m.nombre)}</b><small>${esc(e.nombre)} · escalón ${e.i+1} de 12</small></span><span class="esc-b" aria-hidden="true"><i style="width:${Math.round(e.frac*100)}%"></i></span><span class="esc-s">${e.sigNombre?`${fmtKg(Math.max(.5,Math.ceil(e.falta*2)/2))} kg para ${esc(e.sigNombre)}`:'Último escalón'}</span></a>`;
+function escalonesHTML(r,demo){
+  if(!r.marcas.length)return '';
+  const cab='<span class="sub">Tus escalones</span>';
+  if(!ESCAL.d)return window.NefralisSitio?`<div class="cta-caja">${cab}<div class="esqueleto" style="height:170px;margin-top:12px"></div></div>`:'';
+  const c=ESCAL.c;
+  if(!c.pc||!c.sexo||ESCAL.editar)return `<div class="cta-caja">${cab}<p class="tenue" style="margin:10px 0 14px">El baremo va en veces tu peso corporal, así que hacen falta tu peso y tu sexo para situar ${demo?'las marcas del ejemplo':'tus marcas'}.${demo?'':' Se guardan solo en este navegador.'}</p>
+    <form class="esc-datos" id="escDatos"><div class="cta-periodo" role="group" aria-label="Sexo"><button type="button" data-sx="h" aria-pressed="${c.sexo!=='m'}">Hombre</button><button type="button" data-sx="m" aria-pressed="${c.sexo==='m'}">Mujer</button></div>
+      <label class="campo"><span class="sr">Tu peso en kilos</span><input id="escPeso" type="number" inputmode="decimal" min="30" max="250" step="0.5" placeholder="Tu peso · kg" value="${c.pc||''}"></label><button class="btn btn-pri btn-peq" type="submit">Ver mis escalones</button></form></div>`;
+  const l=r.marcas.map(m=>({m,e:escalonDe(m,c)})).filter(x=>x.e).sort((a,b)=>b.e.i-a.e.i||b.e.frac-a.e.frac);
+  if(!l.length)return '';
+  const t=l[0];
+  return `<div class="cta-caja esc-caja"><div class="cta-barra" style="justify-content:space-between;align-items:center">${cab}<button class="link-btn" type="button" id="escCambiar">${c.sexo==='h'?'Hombre':'Mujer'} · ${fmtKg(c.pc)} kg · cambiar</button></div>
+    <div class="esc-top"><img src="${t.e.img}" alt="" width="104" height="104"><div><small>Tu mejor escalón</small><b>${esc(t.e.nombre)}</b><span>${esc(t.m.nombre)}: superas al ${fmtSup(t.e.supera)} % de quienes entrenan</span></div></div>
+    <div class="esc-lista">${l.slice(0,5).map(x=>escFila(x.m,x.e)).join('')}</div>
+    <p class="nota" style="margin-top:12px">Los 12 escalones de la app, de Iniciado a Titán, calculados con tu mejor serie de cada ejercicio y tu peso corporal. Toca uno para ver su tabla completa.${l.length>5?` Tienes ${l.length} ejercicios con escalón: están todos en Marcas.`:''}</p></div>`;
 }
 
 /* ───── panel (v5.1): cabecera de atleta + pestañas ───── */
@@ -178,7 +292,7 @@ function calorHTML(r){const hoy=new Date();hoy.setHours(0,0,0,0);const l0=new Da
   for(let i=-25*7;i<7;i++){const f=new Date(l0.getFullYear(),l0.getMonth(),l0.getDate()+i);if(f>hoy){cal+='<i style="visibility:hidden"></i>';continue}
     const n=r.dias[claveDia(f.getTime())]||0;cal+=`<i data-n="${Math.min(n,2)}"${f.getTime()===hoy.getTime()?' class="hoy"':''} title="${f.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}${n?' · '+n+(n===1?' sesión':' sesiones'):''}"></i>`}
   return `<div class="calor">${cal}</div><div class="calor-pie"><span>Hace 6 meses</span><span>Hoy</span></div>`}
-function marcaHTML(m,i){const c=CAT_NOMBRE[norm(m.nombre)];return `<button class="marca-f" type="button" data-m="${i}"><img src="${icono(c?c.m:'Pecho')}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></button>`}
+function marcaHTML(m,i){const c=CAT_NOMBRE[norm(m.nombre)],e=ESCAL.editar?null:escalonDe(m,ESCAL.c);return `<button class="marca-f" type="button" data-m="${i}"><img src="${icono(c?c.m:'Pecho')}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}${e?` · <em class="esc-chip"><img src="${e.img}" alt="" width="18" height="18">${esc(e.nombre)}</em>`:''}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></button>`}
 function musculosDe(d,dias){const hoy=Date.now(),musc={};d.sesiones.filter(s=>s.fecha>hoy-dias*864e5).forEach(s=>s.ejercicios.forEach(e=>{const c=CAT_NOMBRE[norm(e.nombre)];if(!c)return;const n=e.series.filter(x=>!x.cal).length;musc[c.m]=(musc[c.m]||0)+n}));return Object.entries(musc).sort((a,b)=>b[1]-a[1])}
 function podio(marcas){const o=[marcas[1],marcas[0],marcas[2]],cl=['plata','oro','bronce'],n=['II','I','III'];
   return `<div class="podio">${o.map((m,i)=>m?`<button type="button" class="podio-p ${cl[i]}" data-m="${marcas.indexOf(m)}"><span class="pm-rm">${fmt(m.rm)}<i>kg</i></span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps}</small><span class="peana-p">${n[i]}</span></button>`:'<span></span>').join('')}</div>`}
@@ -186,7 +300,7 @@ const persona=(p,extra='')=>{const f=/^https:\/\//.test(p.fotoPerfilUrl||'')?`<i
   return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?' · ejemplo':''}</small></span><span class="ir">Ver ›</span></button>`};
 
 function vistaPest(d,r,demo){
-  const p=CUENTA.perfil||{};
+  const p=CUENTA.perfil||{};ESCAL.c=demo?(ESCAL.demo||{pc:80,sexo:'h'}):cuerpoMio();
   if(pestCta==='sesiones'){const q=norm(ctaBusca),l=d.sesiones.filter(s=>!q||norm(s.rutinaNombre).includes(q)||s.ejercicios.some(e=>norm(e.nombre).includes(q)));
     return `<div class="cta-barra"><div class="campo"><label for="ctaQ">Buscar</label><input id="ctaQ" type="search" placeholder="Rutina o ejercicio…" value="${esc(ctaBusca)}"></div><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Descargar CSV</button></div>
       <div class="cta-caja"><div class="sesiones-l">${l.slice(0,ctaVer).map((s,i)=>sesionHTML(s,i===0&&!q)).join('')||'<p class="tenue">Ninguna sesión coincide.</p>'}</div>
@@ -203,7 +317,7 @@ function vistaPest(d,r,demo){
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador)h+=`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones, su volumen y sus marcas. Los comentarios y los planes se escriben desde la app.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
+    if(p.modoEntrenador)h+=`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
     h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídeselo desde su perfil en la app.</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
@@ -212,6 +326,7 @@ function vistaPest(d,r,demo){
   /* resumen */
   const u=r.ultima;
   return `<div class="cta-rejilla"><div class="cta-col">
+      ${escalonesHTML(r,demo)}
       <div class="cta-caja"><span class="sub">Volumen por semana</span><div class="barras">${barrasSemana(r)}</div><p class="nota" style="margin-top:12px">Kilos × repeticiones de las series de trabajo, últimas doce semanas.</p></div>
       ${r.marcas.length>=3?`<div class="cta-caja"><span class="sub">Tu podio</span>${podio(r.marcas)}<div class="fila-btns" style="justify-content:center"><button class="link-btn" type="button" data-pest="marcas">Ver las ${r.marcas.length} marcas</button></div></div>`:''}
     </div><div class="cta-col">
@@ -247,6 +362,7 @@ function pintarPanel(raiz){
   h+='</div>';
   raiz.innerHTML=h;enlazarPanel(raiz);
   if(['amigos','entrenador','muro'].includes(pestCta)&&SOCIAL.amigos===null)cargarSocial();
+  cargarEscalones();
   if(!sinMovimiento()&&!pintarPanel.contado){pintarPanel.contado=true;$$('.cuenta-n',raiz).forEach(el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 }
 /* ───── v5.2 · lo social de la cuenta: amigos en directo, muro, ranking, rutinas recibidas, eventos y perfil ───── */
@@ -305,7 +421,7 @@ function vistaPerfil(p,demo){
       <p class="nota" style="margin-top:12px">El nombre, la foto, el gimnasio y la privacidad se cambian en la app, en tu perfil.</p></div></div>
     <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue" style="margin:10px 0 14px">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
       <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" id="ctaJSON">Descargar todo (JSON)</button><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Sesiones en CSV</button></div></div>
-      ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue" style="margin:10px 0 14px">La contraseña la gestiona Firebase: esta web no la ve ni la guarda.</p><div class="fila-btns">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'<button class="btn btn-sec btn-peq" type="button" id="ctaClave">Cambiar mi contraseña</button>':''}<button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
+      ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue" style="margin:10px 0 14px">La contraseña la gestiona Firebase: esta web no la ve ni la guarda. ${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Para cambiarla te enviamos un enlace a tu correo.':'Entras con Google; si quieres entrar también con correo y contraseña, te enviamos un enlace para crearla.'}</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="ctaClave">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Cambiar mi contraseña':'Crear una contraseña'}</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
       <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">No publica ni cambia nada tuyo. Si eres entrenador, puedes comentar las sesiones de tus alumnos y proponerles un plan de nutrición. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
 }
 async function cargarSocial(){
@@ -366,17 +482,23 @@ async function verPersona(uid,rol){
 function enlazarPanel(raiz){
   indPest(raiz);if(typeof contarCuenta==='function')contarCuenta(raiz);
   const on=(id,f)=>{const b=$('#'+id,raiz);if(b)b.onclick=f};
-  on('ctaSalir',async()=>{try{const f=await cargarFirebase();await f.au.signOut(f.auth);toast('Sesión cerrada')}catch(e){toast('No se ha podido cerrar la sesión')}});
+  on('ctaSalir',async e=>{const b=e.currentTarget;b.disabled=true;try{const f=await cargarFirebase();ACC.modo='entrar';await f.au.signOut(f.auth);toast('Sesión cerrada')}catch(err){b.disabled=false;toast('No se ha podido cerrar la sesión')}});
   on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO());if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});
   on('ctaRecargar',async e=>{const b=e.currentTarget;b.disabled=true;try{await cargarDatosCuenta(CUENTA.usuario);SOCIAL.amigos=null;toast('Datos actualizados')}catch(err){toast('No se han podido actualizar')}pintarCuenta()});
   on('ctaCodigo',()=>copiarTexto(CUENTA.perfil.friendCode,'Código de amigo copiado'));
   on('ctaPreguntar',()=>ASIS.pregunta('¿Cuántas sesiones llevo?'));
+  on('escCambiar',()=>{ESCAL.editar=true;pintarCuenta();const i=$('#escPeso');if(i)i.focus()});
+  const fe=$('#escDatos',raiz);if(fe){let sx=$('[data-sx][aria-pressed="true"]',fe).dataset.sx;
+    $$('[data-sx]',fe).forEach(b=>b.onclick=()=>{sx=b.dataset.sx;$$('[data-sx]',fe).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    fe.onsubmit=ev=>{ev.preventDefault();const i=$('#escPeso',fe),pc=parseFloat(String(i.value).replace(',','.'));
+      if(!(pc>=30&&pc<=250)){toast('Escribe tu peso: entre 30 y 250 kg');i.focus();return}
+      if(CUENTA.estado==='demo')ESCAL.demo={pc,sexo:sx};else guardarLS('fuerza',Object.assign({},leerLS('fuerza',{}),{sexo:sx,pc,mio:true}));ESCAL.editar=false;pintarCuenta()}}
   on('ctaCSV',()=>ofrecerArchivo('nefralis_sesiones.csv',sesionesCSV(CUENTA.datos.sesiones),'text/csv'));
   on('ctaMas',()=>{ctaVer+=20;pintarCuenta()});
   on('ctaCodigo2',()=>copiarTexto(CUENTA.perfil.friendCode,'Código de amigo copiado'));
   on('ctaSalir2',()=>$('#ctaSalir',raiz)&&$('#ctaSalir',raiz).click());
   on('ctaJSON',()=>{const d=CUENTA.datos,limpia=p=>{const o=Object.assign({},p);delete o.fotoBase64;return o};ofrecerArchivo('nefralis_mi_cuenta.json',JSON.stringify({exportado:new Date().toISOString(),perfil:CUENTA.perfil,sesiones:d?d.sesiones:[],marcas:d?d.resumen.marcas.map(m=>({ejercicio:m.nombre,pesoKg:m.peso,reps:m.reps,rmEstimado:Math.round(m.rm*10)/10,fecha:new Date(m.fecha).toISOString().slice(0,10)})):[],amigos:(SOCIAL.amigos||[]).map(a=>({nombre:a.nombre,codigo:a.friendCode||''})),publicaciones:(SOCIAL.muro||[]).filter(p=>p.mio).map(limpia)},null,1),'application/json')});
-  on('ctaClave',async()=>{try{const f=await cargarFirebase();await f.au.sendPasswordResetEmail(f.auth,CUENTA.usuario.email);toast('Te hemos enviado un correo para cambiarla')}catch(e){toast('No se ha podido enviar el correo')}});
+  on('ctaClave',async e=>{const b=e.currentTarget;b.disabled=true;try{const f=await cargarFirebase();await f.au.sendPasswordResetEmail(f.auth,CUENTA.usuario.email);toast('Enlace enviado a '+CUENTA.usuario.email);b.textContent='Enlace enviado'}catch(err){b.disabled=false;toast(err&&err.code==='auth/too-many-requests'?'Demasiados intentos: espera unos minutos':'No se ha podido enviar el correo')}});
   const sr=$('#ctaRank',raiz);if(sr)sr.onchange=()=>{ctaRank=sr.value;pintarCuenta()};
   $$('[data-copiar-rec]',raiz).forEach(b=>b.onclick=()=>{const r=(SOCIAL.recibidas||[]).slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0))[+b.dataset.copiarRec];if(r)copiarTexto((r.rutinaNombre||'Rutina')+'\n'+(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`${e.nombre} ${e.numSeries||3}x10`).join('\n'),'Copiada: pégala en Rutinas → Pegar')});
   const q=$('#ctaQ',raiz);if(q){let t;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{ctaBusca=q.value;ctaVer=12;const pos=q.selectionStart;pintarCuenta();const n=$('#ctaQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},180)}}
@@ -394,17 +516,24 @@ function verMarca(m){
     grafica=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Progresión del 1RM estimado">${guias}<polygon points="${X(x0)},${H-26} ${pts.join(' ')} ${X(x1)},${H-26}" fill="rgba(var(--accent-rgb),.14)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${hist.map(([x,y])=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3.5" fill="var(--oro)"><title>${fechaCorta(x)}: ${fmt(y)} kg</title></circle>`).join('')}
       <text x="${P}" y="${H-6}" font-size="11" fill="#8D939B">${fechaCorta(x0)}</text><text x="${W-14}" y="${H-6}" text-anchor="end" font-size="11" fill="#8D939B">${fechaCorta(x1)}</text></svg>`}
   const sube=hist.length>1?hist[hist.length-1][1]-hist[0][1]:0;
-  abrirDialogo({titulo:esc(m.nombre),ancho:'720px',cuerpo:`<div class="cifras" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px"><div class="cifra oro"><small>Mejor marca</small><b>${fmtKg(m.peso)}<i>kg × ${m.reps}</i></b></div><div class="cifra acc"><small>1RM estimado</small><b>${fmt(m.rm)}<i>kg</i></b></div><div class="cifra"><small>Desde la primera</small><b>${sube>=0?'+':''}${fmt(sube)}<i>kg</i></b></div></div>${grafica}<p class="nota" style="margin-top:10px">Mejor 1RM estimado de cada sesión (${m.n} ${m.n===1?'sesión':'sesiones'}). Es una estimación, no un máximo real.</p>`});
+  const e=ESCAL.editar?null:escalonDe(m,ESCAL.c);
+  abrirDialogo({titulo:esc(m.nombre),ancho:'720px',cuerpo:`<div class="cifras" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px"><div class="cifra oro"><small>Mejor marca</small><b>${fmtKg(m.peso)}<i>kg × ${m.reps}</i></b></div><div class="cifra acc"><small>1RM estimado</small><b>${fmt(m.rm)}<i>kg</i></b></div><div class="cifra"><small>Desde la primera</small><b>${sube>=0?'+':''}${fmt(sube)}<i>kg</i></b></div></div>${grafica}${e?`<div class="esc-lista" style="margin-top:14px">${escFila(m,e)}</div>`:''}<p class="nota" style="margin-top:10px">Mejor 1RM estimado de cada sesión (${m.n} ${m.n===1?'sesión':'sesiones'}). Es una estimación, no un máximo real.</p>`});
 }
 function pintarCuenta(){
   const raiz=$('#cuentaRaiz');if(!raiz)return;
-  if(CUENTA.estado==='fuera')pintarAcceso(raiz);else pintarPanel(raiz);
+  if(CUENTA.estado!=='fuera')pintarPanel(raiz);
+  else if(leerLS('sesionApp',false)&&!CUENTA.resuelta&&!CUENTA.sinRestaurar){pintarEsperaSesion(raiz);clearTimeout(pintarCuenta.t);
+    pintarCuenta.t=setTimeout(()=>falloSesion('No se ha podido recuperar tu sesión. Entra de nuevo.'),9000)}
+  else pintarAcceso(raiz);
   requestAnimationFrame(()=>prepararRv8(raiz));
 }
-alEntrar.cuenta=()=>{pintarCuenta();cargarFirebase().catch(()=>{})};
+/* si Firebase no contesta (sin red, SDK bloqueado), se deja de esperar y se enseña el formulario */
+function falloSesion(t){if(CUENTA.estado!=='fuera'||CUENTA.resuelta||CUENTA.sinRestaurar)return;CUENTA.sinRestaurar=true;CUENTA.error=t;if(vistaActual==='cuenta')pintarCuenta()}
+const sinServidor=()=>falloSesion('No se ha podido recuperar tu sesión: no hay conexión con el servidor de cuentas.');
+alEntrar.cuenta=()=>{pintarCuenta();cargarFirebase().catch(sinServidor)};
 /* si la última vez había sesión, se recupera al abrir la web (Firebase la guarda en el navegador) */
 pintarBotonCuenta();
-if(leerLS('sesionApp',false))setTimeout(()=>cargarFirebase().catch(()=>{}),600);
+if(leerLS('sesionApp',false))setTimeout(()=>cargarFirebase().catch(sinServidor),600);
 
 /* la cuenta, en el menú «Más» del móvil y en el buscador */
 {const _ib=indiceBusqueda;indiceBusqueda=function(){const l=_ib();l.unshift({tipo:'Sección',t:'Mi cuenta',d:'Entra con tu cuenta de la app y mira tus sesiones',ir:()=>{location.hash='cuenta'}});return l}}

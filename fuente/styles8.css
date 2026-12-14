@@ -151,7 +151,7 @@ body.en-portada .nave-barra::before{opacity:0}
 .cap-movil::before{content:"";position:absolute;left:50%;top:15px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #1c1e22;z-index:2}
 .cap-movil img{display:block;width:100%;height:auto;aspect-ratio:1080/2400;object-fit:cover;border-radius:27px;background:#0b0c0e}
 .cap.centro .cap-movil{box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 50px 90px -30px #000,0 0 80px -18px rgba(var(--accent-rgb),.75),0 0 0 1px #000}
-.cap-pie{display:block;opacity:calc(1 - var(--a,0) * 1.4);transition:opacity .25s;padding-inline:6px;min-height:76px}
+.cap-pie{display:block;opacity:calc(1 - var(--a,0) * 1.55);transition:opacity .25s;padding-inline:6px;min-height:76px}
 .cap-pie small{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
 .cap-pie b{font-family:var(--f-display);font-size:17px;letter-spacing:.06em;line-height:1.25;display:block}
 .cap-pie b em{font-style:normal;color:var(--oro)}

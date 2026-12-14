@@ -89,3 +89,22 @@ Redes y últimos vídeos: constantes `REDES` y `VIDEOS` en `fuente/js/9q_epico.j
   Los campos y límites son los de `firestore.rules` (`planNutricionValido`).
 - **Orden para publicar:** `extraer_nutricion.py` (si cambió la app) → `ampliar_alimentos.py` (si cambian alimentos) →
   `generar_paginas.py` → `construir.py` → commit y push. El workflow copia también `calorias ejercicios rutinas sitemap.xml robots.txt 404.html`.
+
+## Desde la v6.1: fichas ilustradas, acceso y escalones en la cuenta
+
+- **Fichas de alimento** (`generar_paginas.py`): anillo de macros (`anillo`), columna «% VR» (`VR`, valores de referencia del
+  Reglamento UE 1169/2011; fibra, 25 g de la EFSA) y «¿cuánto ejercicio hace falta?» (`ACT`, valores MET del Compendio de
+  Actividades Físicas; kcal/min = MET × 3,5 × kg / 200). Los minutos se recalculan en `quemar()` de `assets/sitio.js` con los
+  gramos de la calculadora y con el peso de quien visita, si lo ha escrito en alguna calculadora (si no, 70 kg).
+- **Fichas de ejercicio:** escalera de los 12 escalones (`[data-escalera]`); se ilumina con el evento `nef-fuerza`.
+- **Acceso** (`9s_cuenta.js`, `pintarAcceso`): tres modos (`entrar`, `recuperar`, `crear`). Antes de enseñar el botón de Google
+  pregunta a Firebase qué dominios están autorizados (`comprobarGoogle`): si el de la web no está, enseña un aviso y la salida
+  «Crear mi contraseña» (un correo de cambio de contraseña, que da contraseña a una cuenta creada con Google). Cuando se
+  añada `solrak06.github.io` a los dominios autorizados, el botón vuelve solo: no hay que tocar código.
+- **Escalones en la cuenta:** `escalonDe` usa el baremo de `assets/datos/sitio.json` y Epley sobre la mejor serie, como la app.
+  El peso y el sexo salen del perfil local o de la calculadora de fuerza (`cuerpoMio`); no se leen de la cuenta ni se envían.
+- **Buscador de la portada** (`9x_portada_busca.js`): alimentos y ejercicios de `sitio.json`, con enlace a su ficha. El buscador
+  global (Ctrl+K) usa el mismo índice para los alimentos.
+- **Tipografía de reserva:** `Cinzel Reserva` (en `assets/sitio.css`) es Georgia negrita al 107,5 %; evita el salto de los títulos
+  cuando llega Cinzel. Si se cambia la tipografía de los títulos, hay que volver a medir ese porcentaje.
+- **Estilos:** lo nuevo de la web principal va en `fuente/styles_v61.css` (se carga el último).

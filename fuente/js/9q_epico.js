@@ -105,7 +105,7 @@ const CAPTURAS=[
 ];
 (function(){
   const c=$('#carrete');if(!c)return;const pts=$('#carretePuntos');
-  c.innerHTML=CAPTURAS.map(([f,k,a,b],i)=>`<button class="cap" type="button" data-i="${i}" aria-label="${k}: ${a} ${b} Ver en grande"><span class="cap-movil"><img src="assets/capturas/${f}.webp" alt="Captura de Nefralis: ${k}" loading="lazy" width="480" height="1067"></span><span class="cap-pie"><small>${String(i+1).padStart(2,'0')} · ${k}</small><b>${a} <em>${b}</em></b></span></button>`).join('');
+  c.innerHTML=CAPTURAS.map(([f,k,a,b],i)=>`<button class="cap" type="button" data-i="${i}"><span class="cap-movil"><img src="assets/capturas/${f}.webp" alt="Captura de Nefralis: ${k}" loading="lazy" width="480" height="1067"></span><span class="cap-pie"><small>${String(i+1).padStart(2,'0')} · ${k}</small><b>${a} <em>${b}</em></b></span><span class="sr">Ver en grande</span></button>`).join('');
   pts.innerHTML=CAPTURAS.map(()=>'<i></i>').join('');
   const caps=$$('.cap',c),puntos=$$('i',pts);let centro=-1,pend=false;
   function mide(){pend=false;const r=c.getBoundingClientRect(),mid=r.left+r.width/2;let mejor=0,dm=1e9;

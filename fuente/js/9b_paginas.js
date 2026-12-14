@@ -2,6 +2,16 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.1',f:'14 de diciembre de 2026',t:'Fichas que se entienden de un vistazo y un acceso más cuidado',p:[
+  'N:Portada: busca un alimento o un ejercicio desde el primer momento y abre su ficha.',
+  'N:Cada alimento enseña su reparto de macros en un anillo, cuánto cubre de lo que se recomienda al día en fibra, minerales y vitamina C, y cuánto ejercicio hace falta para gastar una ración.',
+  'N:Cada ejercicio dibuja la escalera de los 12 escalones con tus kilos en cada peldaño; al escribir tu marca se ilumina el tuyo.',
+  'N:Mi cuenta: tus escalones. Cada marca dice en qué escalón está y cuántos kilos faltan para el siguiente, en Resumen, en Marcas y en la ficha de cada marca.',
+  'M:Entrar: recuperar la contraseña tiene su propio paso, puedes elegir si la sesión se queda abierta en ese navegador, avisa de Bloq Mayús y los errores dicen qué ha pasado.',
+  'M:Si en esta web aún no se puede entrar con Google, se dice antes de pulsar el botón y se ofrece crear una contraseña para la misma cuenta.',
+  'M:El buscador (Ctrl+K) también encuentra alimentos.',
+  'A:Los títulos de las fichas ya no dan un salto al cargar la tipografía.',
+  'A:El busto del cierre de la portada salía achatado.']},
  {v:'6.0',f:'14 de diciembre de 2026',t:'Tres grandes pantallas: calorías, ejercicios y rutinas',p:[
   'N:Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. 311 alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.',
   'N:Ejercicios: escribe tu marca y mira en qué escalón estás, de Iniciado a Titán, y a cuánta gente que entrena superas.',

@@ -28,7 +28,8 @@ function wGramos(el){
     <label class="w-c"><span>Gramos</span><input class="w-in" type="number" inputmode="decimal" min="0" step="5" value="${a.u||100}"></label>
     <div class="w-pastillas">${past}</div><div class="w-res" aria-live="polite"></div>`;
   const inp=$('input',el),res=$('.w-res',el);
-  const pinta=()=>{const f=num(inp.value)/100;res.innerHTML=cifras(a.k*f,a.p*f,a.h*f,a.g*f)+(a.u?`<p class="w-ayuda">Una unidad pesa unos ${n0(a.u)} g.</p>`:'')};
+  const pinta=()=>{const f=num(inp.value)/100;res.innerHTML=cifras(a.k*f,a.p*f,a.h*f,a.g*f)+(a.u?`<p class="w-ayuda">Una unidad pesa unos ${n0(a.u)} g.</p>`:'');
+    document.dispatchEvent(new CustomEvent('nef-gramos',{detail:{g:f*100,kcal:a.k*f}}))};
   inp.addEventListener('input',pinta);
   el.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){inp.value=b.dataset.g;pinta()}});
   pinta();
@@ -104,8 +105,8 @@ function wNecesidades(el){
     res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Metabolismo basal: <b>${n0(basal)} kcal</b> · gasto diario: <b>${n0(gasto)} kcal</b>. ${v.obj==='perder'?'Déficit del 15 %.':v.obj==='ganar'?'Superávit del 10 %.':'Para mantener el peso.'} Es una estimación: ajústala según cómo cambie tu peso en 2-3 semanas.</p>`;
     LS.guardar('necesidades',v);LS.guardar('metaKcal',Math.round(kcal));dispatchEvent(new Event('nef-meta'));
   };
-  el.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;v[k]=k==='act'?e.target.value:num(e.target.value);pinta()});
-  $$('.w-seg',el).forEach(s=>seg(s,x=>{v[s.dataset.k]=x;pinta()}));
+  el.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;v[k]=k==='act'?e.target.value:num(e.target.value);v.mio=true;pinta()});
+  $$('.w-seg',el).forEach(s=>seg(s,x=>{v[s.dataset.k]=x;v.mio=true;pinta()}));
   pinta();
 }
 
@@ -148,13 +149,16 @@ async function wFuerza(el){
     LS.guardar('fuerza',v);
     document.dispatchEvent(new CustomEvent('nef-fuerza',{detail:{id:v.id,um,i:r.i,sexo:v.sexo,pc:v.pc}}));
   };
-  el.addEventListener('input',x=>{const k=x.target.dataset.k;if(!k)return;v[k]=k==='id'?x.target.value:num(x.target.value);pinta()});
-  seg($('.w-seg',el),x=>{v.sexo=x;pinta()});
+  /* mio: el peso y el sexo los ha escrito la persona (no son los de partida); otras partes de la web solo los usan entonces */
+  el.addEventListener('input',x=>{const k=x.target.dataset.k;if(!k)return;v[k]=k==='id'?x.target.value:num(x.target.value);if(k==='pc')v.mio=true;pinta()});
+  seg($('.w-seg',el),x=>{v.sexo=x;v.mio=true;pinta()});
   pinta();
 }
 /* la tabla de escalones de la ficha sigue a la calculadora (tu peso y tu sexo) */
 document.addEventListener('nef-fuerza',e=>{const t=$('[data-tabla-escalones]');if(!t)return;const d=e.detail;
   $$('tbody tr',t).forEach((tr,i)=>{tr.classList.toggle('yo',i===d.i);const c=$('[data-um]',tr);if(c)c.textContent=(Math.round(d.um[i]*10)/10).toLocaleString('es-ES')});
+  const es=$('[data-escalera]');if(es){$$('.s-esc-p',es).forEach((x,i)=>{x.classList.toggle('yo',i===d.i);x.classList.toggle('hecho',i<d.i);const b=$('[data-um]',x);if(b)b.textContent=(Math.round(d.um[i]*10)/10).toLocaleString('es-ES')});
+    const yo=$('.s-esc-p.yo',es);if(yo&&es.scrollWidth>es.clientWidth+4)es.scrollLeft=yo.offsetLeft-es.offsetLeft-es.clientWidth/2+yo.offsetWidth/2}
   const p=$('[data-tabla-pie]');if(p&&t.dataset.ratio)p.textContent=`Para ${d.sexo==='h'?'un hombre':'una mujer'} de ${n1(d.pc)} kg.`});
 
 /* ───────── buscador de los directorios ───────── */
@@ -184,12 +188,27 @@ function wRm(el){
   pinta();
 }
 
+/* ───────── cuánto ejercicio quema la ración: sigue a la calculadora de gramos y a tu peso, si ya lo has escrito en otra calculadora ───────── */
+function quemar(){
+  const z=$('[data-quemar]');if(!z)return;
+  const fz=LS.leer('fuerza',{}),nc=LS.leer('necesidades',{}),pcG=[fz.mio&&fz.pc,nc.mio&&nc.peso].map(Number).find(x=>x>=30&&x<=250),pc=pcG||70;
+  const dur=m=>{m=Math.max(1,Math.round(m));return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+  const pinta=(g,kcal)=>{
+    $('[data-q-kcal]',z).textContent=n0(kcal)+' kcal';
+    $('[data-q-de]',z).textContent=`tienen ${n0(g)} g de ${z.dataset.n}. Para gastarlas hacen falta, más o menos:`;
+    $$('[data-met]',z).forEach(b=>{b.textContent=kcal>=1?dur(kcal/(+b.dataset.met*3.5*pc/200)):'—'})};
+  const s=$('[data-q-pc]');if(s)s.textContent=n1(pc);
+  /* la primera vez se deja el texto de la página (la ración habitual), salvo que haya un peso tuyo guardado */
+  let primera=true;
+  document.addEventListener('nef-gramos',e=>{const ini=primera;primera=false;if(ini&&!pcG)return;pinta(e.detail.g,e.detail.kcal)});
+}
+
 const W={gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza,rm:wRm};
 function montar(raiz=document){
   $$('[data-w]',raiz).forEach(el=>{if(el.dataset.listo)return;el.dataset.listo='1';el.classList.add('w');W[el.dataset.w]&&W[el.dataset.w](el)});
   $$('[data-filtra]',raiz).forEach(i=>{if(i.dataset.listo)return;i.dataset.listo='1';wFiltro(i)});
 }
-window.NefralisSitio={montar};
+window.NefralisSitio={montar,datos:cargar,nivelDe};
 
 /* ───────── barra de la app: sube al deslizar en cualquier pantalla ───────── */
 const MSJ={calorias:['Haz una foto a tu plato','La app calcula calorías y macros de tu comida y lleva tu día.'],
@@ -218,6 +237,6 @@ function anuncios(){
   $$('.anuncio').forEach(a=>{a.classList.add('activo');a.innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.cliente}" data-ad-format="auto" data-full-width-responsive="true"${a.dataset.hueco?` data-ad-slot="${a.dataset.hueco}"`:''}></ins>`;(window.adsbygoogle=window.adsbygoogle||[]).push({})});
 }
 
-const arranca=()=>{montar();barraApp();anuncios()};
+const arranca=()=>{quemar();montar();barraApp();anuncios()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',arranca):arranca();
 })();

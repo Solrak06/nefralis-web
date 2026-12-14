@@ -1,5 +1,9 @@
 /* Nefralis · páginas de consulta (calorías, ejercicios, rutinas) y calculadoras compartidas con la web principal.
    html.sitio = páginas estáticas (traen sus propios tokens). Las clases .w-* también se usan dentro de index.html. */
+/* Tipografía de reserva para los títulos: mientras llega Cinzel se pinta Georgia negrita agrandada un 7,5 %,
+   que ocupa casi lo mismo (medido sobre los 527 títulos del sitio). Así el título no cambia de líneas al
+   llegar la fuente y la página no da un salto. */
+@font-face{font-family:"Cinzel Reserva";font-weight:400 900;src:local("Georgia Bold"),local("Georgia-Bold"),local("Noto Serif Bold"),local("NotoSerif-Bold"),local("Georgia"),local("Noto Serif");size-adjust:107.5%}
 html.sitio{
   color-scheme:dark;
   --bg:#0E0F11;--surface:#15171A;--card:#1C1E22;--card-2:#202226;--inner:#26282C;--bar:#1E2329;--field:#101215;
@@ -7,7 +11,7 @@ html.sitio{
   --fg:#E7E8EA;--fg-2:#BCC0C6;--fg-3:#8D939B;--ivory:#F4ECDD;--sepia:#C9A96E;
   --danger:#E0605A;--ok:#5BBF7A;--accent:#4AA6C4;--accent-rgb:74,166,196;--on-accent:#0B0C0E;
   --protein:#E5675C;--carbs:#E9A93A;--fat:#4E8FDB;
-  --f-display:"Cinzel","Trajan Pro",Georgia,serif;--f-serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --f-display:"Cinzel","Cinzel Reserva","Trajan Pro",Georgia,serif;--f-serif:"Cormorant Garamond",Garamond,Georgia,serif;
   --f-sans:"Manrope","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --nav-h:0px;background:var(--bg);scroll-behavior:smooth;
 }
@@ -50,13 +54,14 @@ html.sitio .s-btn.sec,.s-btn.sec{background:transparent;border-color:var(--line-
 
 /* cabecera de página */
 .s-hero{position:relative;isolation:isolate;padding:54px 0 40px;border-bottom:1px solid var(--line);overflow:hidden}
-.s-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--hero-img,none) center 30%/cover no-repeat;opacity:.34}
-.s-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 85% 0%,rgba(var(--accent-rgb),.16),transparent 60%),linear-gradient(180deg,rgba(14,15,17,.55),var(--bg) 96%)}
+.s-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--hero-img,none) center 32%/cover no-repeat;opacity:.62}
+.s-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 80% at 88% 0%,rgba(var(--accent-rgb),.14),transparent 60%),linear-gradient(90deg,var(--bg) 0%,rgba(14,15,17,.9) 34%,rgba(14,15,17,.5) 72%,rgba(14,15,17,.62) 100%),linear-gradient(180deg,transparent 55%,var(--bg) 100%)}
 .s-migas{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:13px;color:var(--fg-3);margin-bottom:18px;padding:0;list-style:none}
 .s-migas a{text-decoration:none;color:var(--fg-2)}.s-migas a:hover{color:var(--fg);text-decoration:underline}
 .s-migas li+li::before{content:"›";margin-right:8px;color:var(--fg-3)}
 .s-ante{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia);margin-bottom:12px}
-.s-hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5.2vw,54px);letter-spacing:.01em;color:var(--ivory);max-width:18ch}
+.s-hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5.2vw,54px);letter-spacing:.01em;color:var(--ivory);max-width:11.75em}
+.s-hero h1 .s-kcal{display:block}
 .s-hero h1 em{font-style:normal;color:var(--accent)}
 .s-lead{margin-top:16px!important;font-size:clamp(17px,2vw,20px);color:var(--fg-2);max-width:62ch}
 .s-lead b{color:var(--fg)}
@@ -261,5 +266,62 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 [data-w="fuerza"]{min-height:525px}[data-w="necesidades"]{min-height:515px}[data-w="gramos"]{min-height:305px}[data-w="rm"]{min-height:755px}[data-w="plato"]{min-height:480px}
 @media (max-width:760px){[data-w="fuerza"]{min-height:575px}[data-w="necesidades"]{min-height:590px}[data-w="gramos"]{min-height:425px}[data-w="rm"]{min-height:770px}[data-w="plato"]{min-height:520px}}
 /* los campos no ensanchan la rejilla; un selector de tres opciones ocupa la fila entera en móvil */
-.w-fila>*{min-width:0}.w-seg button{min-width:0;padding:0 6px}
+.w-fila>*{min-width:0}.w-seg button{min-width:0;padding:0 4px;font-size:12px;letter-spacing:.01em}.w-fila{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.w-sel{text-overflow:ellipsis}
 @media (max-width:560px){.w-fila>*:has(.w-seg button:nth-child(3)){grid-column:1/-1}}
+
+/* ═════════ v6.1 · fichas más visuales ═════════ */
+/* anillo de macros: las calorías de cada macro, de un vistazo */
+.s-nutri{display:grid;grid-template-columns:minmax(190px,236px) minmax(0,1fr);gap:38px;align-items:center;margin-top:22px}
+.s-anillo{margin:0;display:grid;gap:14px;justify-items:center}
+.s-anillo svg{width:100%;max-width:236px;height:auto;overflow:visible}
+.s-anillo circle{fill:none;stroke-width:15}
+.s-anillo .t{stroke:var(--inner)}
+.s-anillo .p{stroke:var(--protein)}.s-anillo .h{stroke:var(--carbs)}.s-anillo .g{stroke:var(--fat)}
+.s-anillo .n{font-family:var(--f-display);font-weight:700;font-size:34px;fill:var(--ivory);font-variant-numeric:tabular-nums}
+.s-anillo .u{font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;fill:var(--fg-3)}
+.s-anillo .s-leyenda{margin:0;justify-content:center;gap:6px 16px}
+.s-anillo .s-leyenda b{color:var(--fg);font-variant-numeric:tabular-nums}
+.s-anillo .s-leyenda small{flex-basis:100%;text-align:center;color:var(--fg-3);font-size:12px}
+.s-nutri .s-prosa{margin-top:18px}
+@media (prefers-reduced-motion:no-preference){
+  .s-anillo .p,.s-anillo .h,.s-anillo .g{animation:s-arco .9s cubic-bezier(.2,.7,.2,1) both}
+  .s-anillo .h{animation-delay:.12s}.s-anillo .g{animation-delay:.24s}
+  @keyframes s-arco{from{stroke-dasharray:0 327}}
+}
+@media (max-width:760px){.s-nutri{grid-template-columns:1fr;gap:22px}.s-anillo svg{max-width:200px}}
+
+/* % de la ingesta de referencia */
+.s-tabla td.vr{white-space:nowrap}
+.s-tabla td.vr b{display:inline-block;min-width:4.2ch;font-weight:700;color:var(--fg-2)}
+.s-vr{display:inline-block;width:86px;height:6px;border-radius:99px;background:rgba(232,234,236,.09);vertical-align:middle;margin-right:10px;overflow:hidden}
+.s-vr i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.s-vr.lim i{background:var(--sepia)}
+.s-tabla abbr{text-decoration:none;cursor:help}
+@media (max-width:560px){.s-vr{width:38px;margin-right:6px}}
+
+/* cuánto ejercicio lo quema */
+.s-quemar{margin-top:18px;padding:22px;border-radius:20px;border:1px solid var(--line);background:radial-gradient(120% 140% at 100% 0%,rgba(var(--accent-rgb),.10),transparent 55%),var(--card)}
+.s-quemar-t{margin:0;color:var(--fg-2);max-width:none}
+.s-quemar-t b{font-family:var(--f-display);font-size:24px;color:var(--ivory);margin-right:4px;font-variant-numeric:tabular-nums}
+.s-quemar-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.s-quemar-a{display:grid;justify-items:start;gap:2px;padding:16px;border-radius:14px;background:var(--inner)}
+.s-quemar-a svg{width:30px;height:30px;color:var(--sepia);margin-bottom:8px}
+.s-quemar-a b{font-size:22px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.s-quemar-a span{font-weight:700;color:var(--fg-2)}
+.s-quemar-a small{color:var(--fg-3);font-size:12.5px}
+@media (max-width:700px){.s-quemar-f{grid-template-columns:1fr 1fr}.s-quemar{padding:18px}.s-quemar-a b{font-size:20px}}
+
+/* la escalera de los 12 escalones: cada peldaño, un umbral */
+.s-escalera{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent;display:grid;grid-template-columns:repeat(12,minmax(64px,1fr));gap:6px;align-items:end;margin:26px 0 20px;padding:6px 2px 8px;overflow-x:auto;overscroll-behavior-x:contain}
+.s-esc-p{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center}
+.s-esc-p img{width:46px;height:46px;object-fit:contain;filter:grayscale(.5) brightness(.72);transition:filter .25s}
+.s-esc-p .b{width:100%;height:calc(54px + var(--i)*12px);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:1px;border-radius:9px 9px 3px 3px;
+  border:1px solid var(--line-2);border-bottom-color:transparent;background:linear-gradient(180deg,rgba(244,236,221,.17),rgba(244,236,221,.035));transition:background .25s,border-color .25s,box-shadow .25s}
+.s-esc-p .b b{font-size:13.5px;font-weight:800;color:var(--ivory);font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-esc-p .b small{font-size:10px;color:var(--fg-3);white-space:nowrap}
+.s-esc-p>span{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--fg-3);white-space:nowrap}
+.s-esc-p.hecho img,.s-esc-p.yo img{filter:none}
+.s-esc-p.hecho .b{border-color:rgba(201,169,110,.42);border-bottom-color:transparent;background:linear-gradient(180deg,rgba(201,169,110,.30),rgba(201,169,110,.04))}
+.s-esc-p.hecho>span{color:var(--fg-2)}
+.s-esc-p.yo .b{border-color:var(--accent);border-bottom-color:transparent;background:linear-gradient(180deg,rgba(var(--accent-rgb),.50),rgba(var(--accent-rgb),.08));box-shadow:0 -10px 30px -12px rgba(var(--accent-rgb),.9)}
+.s-esc-p.yo>span{color:var(--accent)}

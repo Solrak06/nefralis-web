@@ -106,7 +106,11 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}assets/video/presentacion.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="{r}assets/logo64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,6 +194,38 @@ RANKINGS = [
 ]
 FUENTE = 'Valores por 100 g de alimento tal y como se come. Fuente: USDA FoodData Central, conjunto SR Legacy (dominio público). Los platos preparados se calculan con una receta tipo y son orientativos.'
 
+# % de la ingesta de referencia de un adulto (Reglamento UE 1169/2011, anexo XIII; fibra: 25 g/día, EFSA)
+VR = {'fi': 25, 'az': 90, 'sat': 20, 'pot': 2000, 'ca': 800, 'fe': 14, 'mg': 375, 'vc': 80, 'sal': 6}
+LIM = {'az', 'sat', 'sal'}
+def vr(c, v):
+    if c not in VR: return '<td></td>'
+    pc = v / VR[c] * 100
+    txt = '0' if pc == 0 else '&lt;1' if pc < 1 else n0(pc)
+    return f'<td class="vr"><span class="s-vr{" lim" if c in LIM else ""}"><i style="width:{min(100, pc):.0f}%"></i></span><b>{txt} %</b></td>'
+# gasto por minuto = MET × 3,5 × kg / 200 (valores MET del Compendio de Actividades Físicas, 2011)
+ACT = [('andando', 'a 4,8 km/h', 3.5, '<circle cx="12.6" cy="4.2" r="1.9"/><path d="M12 8.300 10.400 13l2.600 2.900V21M10.400 13 8 20.600M11.600 9.600 8.600 11.600v2.800M12.300 9.700l2.500 2.600 2.700.7"/>'),
+       ('corriendo', 'a 9,7 km/h', 9.8, '<circle cx="15.200" cy="4.200" r="1.900"/><path d="M14 8.400 10.500 9.500 8.700 12.500M14 8.400l-1.900 4.800 3.200 2.600-.9 5M12.100 13.200 9.500 16.400l-4 .4M14.200 9.700l2 2.400 3 .1"/>'),
+       ('en bici', 'a ritmo medio', 7.5, '<circle cx="6" cy="16.500" r="3.500"/><circle cx="18" cy="16.500" r="3.500"/><path d="M6 16.500 9.500 9.500h5l3.500 7M9.500 9.500l2.500 7H6M14.500 9.500l-1-2.500h-2M15 6.500h2.500"/>'),
+       ('de pesas', 'a ritmo intenso', 6.0, '<path d="M6.500 6.500v11M17.500 6.500v11M3.500 9v6M20.500 9v6M6.500 12h11"/>')]
+def mins(kcal, met, kg=70):
+    m = max(1, round(kcal / (met * 3.5 * kg / 200)))
+    return f'{m} min' if m < 60 else f'{m // 60} h {m % 60:02d} min'
+def anillo(p, h, g, k, nombre):
+    """Anillo de macros: tres arcos proporcionales a las calorías de cada macro y las kcal en el centro."""
+    R = 52; C = 2 * 3.141592653589793 * R
+    tot = p * 4 + h * 4 + g * 9
+    arcos = ''; ini = 0.0
+    if tot > 0:
+        for cl, v in (('p', p * 4), ('h', h * 4), ('g', g * 9)):
+            lon = v / tot * C
+            if lon > 0.5:
+                vis = max(0.5, lon - (2.2 if lon > 6 else 0))
+                arcos += f'<circle class="{cl}" cx="70" cy="70" r="{R}" stroke-dasharray="{vis:.2f} {C:.2f}" stroke-dashoffset="{-ini:.2f}" transform="rotate(-90 70 70)"/>'
+            ini += lon
+    pct = [round(x / tot * 100) if tot else 0 for x in (p * 4, h * 4, g * 9)]
+    return (f'<svg viewBox="0 0 140 140" role="img" aria-label="Reparto de las calorías de {e(nombre)}: {pct[0]} % proteína, {pct[1]} % hidratos y {pct[2]} % grasa">'
+            f'<circle class="t" cx="70" cy="70" r="{R}"/>{arcos}<text class="n" x="70" y="73" text-anchor="middle">{n0(k)}</text><text class="u" x="70" y="92" text-anchor="middle">kcal</text></svg>')
+
 def densidad(k): return 'muy bajo en calorías' if k < 60 else 'bajo en calorías' if k < 150 else 'de densidad calórica media' if k < 300 else 'muy denso en calorías'
 for a in AL:
     N = may(a['n']); k, p, h, g, u = a['k'], a['p'], a['h'], a['g'], a['u']
@@ -206,10 +242,19 @@ for a in AL:
     racion = u or 100
     mas = ''
     if mi:
-        fm = ''.join(f'<tr><td>{t}</td><td>{num(mi[c], d)} {un}</td>' + (f'<td>{num(mi[c] * u / 100, d)} {un}</td>' if u else '') + '</tr>' for c, t, un, d in FM if c in mi)
-        if 'na' in mi: fm += f'<tr><td>Sal (equivalente)</td><td>{num(mi["na"] * 2.5 / 1000, 2)} g</td>' + (f'<td>{num(mi["na"] * 2.5 / 1000 * u / 100, 2)} g</td>' if u else '') + '</tr>'
-        if mi.get('alc'): fm += f'<tr><td>Alcohol</td><td>{num(mi["alc"])} g</td>' + ('<td></td>' if u else '') + '</tr>'
-        mas = f'<h2 style="margin-top:38px">Fibra, azúcares, sal y minerales</h2><div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Nutriente</th><th>Por 100 g</th>{"<th>Por unidad</th>" if u else ""}</tr></thead><tbody>{fm}</tbody></table></div>'
+        fm = ''.join(f'<tr><td>{t}</td><td>{num(mi[c], d)} {un}</td>{vr(c, mi[c])}' + (f'<td>{num(mi[c] * u / 100, d)} {un}</td>' if u else '') + '</tr>' for c, t, un, d in FM if c in mi)
+        if 'na' in mi: fm += f'<tr><td>Sal (equivalente)</td><td>{num(mi["na"] * 2.5 / 1000, 2)} g</td>{vr("sal", mi["na"] * 2.5 / 1000)}' + (f'<td>{num(mi["na"] * 2.5 / 1000 * u / 100, 2)} g</td>' if u else '') + '</tr>'
+        if mi.get('alc'): fm += f'<tr><td>Alcohol</td><td>{num(mi["alc"])} g</td><td></td>' + ('<td></td>' if u else '') + '</tr>'
+        mas = (f'<h2 style="margin-top:38px">Fibra, azúcares, sal y minerales de {e(a["n"])}</h2><div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Nutriente</th><th>Por 100 g</th><th><abbr title="Porcentaje de la ingesta de referencia de un adulto">% VR</abbr></th>{"<th>Por unidad</th>" if u else ""}</tr></thead><tbody>{fm}</tbody></table></div>'
+               '<p class="s-nota">% VR: parte de la ingesta diaria de referencia de un adulto que cubren 100 g (Reglamento UE 1169/2011; fibra, 25 g al día según la EFSA). En azúcares, grasas saturadas y sal es un máximo orientativo, no un objetivo.</p>')
+    kr = k * racion / 100
+    rtxt = f'1 unidad de {a["n"]}' if u else f'100 g de {a["n"]}'
+    quemar = ''
+    if kr >= 5:
+        quemar = (f'<h2 style="margin-top:38px">¿Cuánto ejercicio hace falta para quemar {e(rtxt)}?</h2>'
+                  f'<div class="s-quemar" data-quemar data-k="{k}" data-u="{u}" data-n="{e(a["n"])}"><p class="s-quemar-t"><b data-q-kcal>{n0(kr)} kcal</b> <span data-q-de>tiene {e(rtxt)}{f" ({n0(u)} g)" if u else ""}. Para gastarlas hacen falta, más o menos:</span></p>'
+                  '<div class="s-quemar-f">' + ''.join(f'<div class="s-quemar-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg><b data-met="{met}">{mins(kr, met)}</b><span>{act}</span><small>{det}</small></div>' for act, det, met, ic in ACT) + '</div></div>'
+                  '<p class="s-nota">Estimación del gasto total para una persona de <span data-q-pc>70</span> kg, con los valores MET del Compendio de Actividades Físicas. Cambia los gramos en la calculadora de arriba y se recalcula. No es una cuenta que haya que saldar: sirve para hacerse una idea de la energía.</p>')
     grupo = sorted([b for b in AL if b['gr'] == a['gr']], key=lambda b: b['k'])
     pos = grupo.index(a) + 1
     pares = [(f'¿Cuántas calorías tienen 100 g de {a["n"]}?', f'100 g de {a["n"]} tienen {n0(k)} kcal, con {num(p)} g de proteína, {num(h)} g de hidratos de carbono y {num(g)} g de grasa.')]
@@ -218,23 +263,26 @@ for a in AL:
     pares.append((f'¿Cuánta proteína tiene {a["n"]}?', f'{N} tiene {num(p)} g de proteína por cada 100 g, es decir, {num(pk)} g de proteína por cada 100 kcal: {prot_txt}.'))
     if 'fi' in mi and 'az' in mi:
         pares.append((f'¿Cuánta fibra y cuánto azúcar tiene {a["n"]}?', f'Por cada 100 g, {a["n"]} tiene {num(mi["fi"])} g de fibra y {num(mi["az"])} g de azúcares' + (f', además de {n0(mi["na"])} mg de sodio ({num(mi["na"] * 2.5 / 1000, 2)} g de sal).' if 'na' in mi else '.')))
+    if kr >= 5:
+        pares.append((f'¿Cuánto ejercicio hace falta para quemar {rtxt}?', f'{may(rtxt)} aporta {n0(kr)} kcal. Una persona de 70 kg las gasta con unos {mins(kr, 3.5)} andando, {mins(kr, 9.8)} corriendo o {mins(kr, 6.0)} de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.'))
     pares.append((f'¿{N} engorda?', f'Ningún alimento engorda por sí solo: depende de las calorías totales del día. {N} es {densidad(k)} ({n0(k)} kcal por 100 g) y el {n0(pct[domina])} % de sus calorías viene de {"la" if domina != "hidratos" else "los"} {domina}.'))
     fq, fld = faq(pares)
     cuerpo = f'''<section class="s-hero"{{FONDO}}><div class="s-wrap s-hero-dos"><div>{{MIGAS}}
   <span class="s-ante">{e(a["gr"])}</span>
-  <h1>{e(N)}: <em>{n0(k)} kcal</em></h1>
+  <h1>{e(N)}: <em class="s-kcal">{n0(k)} kcal</em></h1>
   <p class="s-lead">Calorías y macros de <b>{e(a["n"])}</b> por 100 g: <b>{num(p)} g</b> de proteína, <b>{num(h)} g</b> de hidratos y <b>{num(g)} g</b> de grasa.</p>
   {('<div class="s-chips">' + ''.join(f'<span class="s-chip">{e(x)}</span>' for x in a["es"][:5]) + '</div>') if a["es"] else ''}
   </div><div data-w="gramos" data-n="{e(a["n"])}" data-k="{k}" data-p="{p}" data-h="{h}" data-g="{g}" data-u="{u}"></div></div></section>
 <section class="s-sec"><div class="s-wrap">
   <h2>Valor nutricional por 100 g</h2>
-  <div class="s-macros" style="margin-top:20px"><div class="s-macro k"><b>{n0(k)}<small>kcal</small></b><span>Energía</span></div><div class="s-macro p"><b>{num(p)}<small>g</small></b><span>Proteína</span></div><div class="s-macro h"><b>{num(h)}<small>g</small></b><span>Hidratos</span></div><div class="s-macro g"><b>{num(g)}<small>g</small></b><span>Grasa</span></div></div>
-  <div class="s-reparto" role="img" aria-label="Reparto de las calorías"><i class="p" style="width:{pct["proteína"]:.1f}%"></i><i class="h" style="width:{pct["hidratos"]:.1f}%"></i><i class="g" style="width:{pct["grasa"]:.1f}%"></i></div>
-  <div class="s-leyenda"><span class="p">Proteína {n0(pct["proteína"])} % de las calorías</span><span class="h">Hidratos {n0(pct["hidratos"])} %</span><span class="g">Grasa {n0(pct["grasa"])} %</span></div>
+  <div class="s-nutri"><figure class="s-anillo">{anillo(p, h, g, k, a["n"])}
+    <figcaption class="s-leyenda"><span class="p">Proteína <b>{n0(pct["proteína"])} %</b></span><span class="h">Hidratos <b>{n0(pct["hidratos"])} %</b></span><span class="g">Grasa <b>{n0(pct["grasa"])} %</b></span><small>de las calorías</small></figcaption></figure>
+  <div><div class="s-macros"><div class="s-macro k"><b>{n0(k)}<small>kcal</small></b><span>Energía</span></div><div class="s-macro p"><b>{num(p)}<small>g</small></b><span>Proteína</span></div><div class="s-macro h"><b>{num(h)}<small>g</small></b><span>Hidratos</span></div><div class="s-macro g"><b>{num(g)}<small>g</small></b><span>Grasa</span></div></div>
   <div class="s-prosa"><p><b>{e(N)}</b> es {densidad(k)} y {prot_txt}: <b>{num(pk)} g de proteína por cada 100 kcal</b>. La mayor parte de su energía viene de {"la" if domina != "hidratos" else "los"} {domina} ({n0(pct[domina])} %).</p>
-  <p>Dentro de <a href="{{R}}calorias/#{slug(a["gr"])}">{e(a["gr"].lower())}</a> ocupa el puesto {pos} de {len(grupo)} de menos a más calorías.</p></div>
-  <h2 style="margin-top:38px">Calorías según la cantidad</h2>
+  <p>Dentro de <a href="{{R}}calorias/#{slug(a["gr"])}">{e(a["gr"].lower())}</a> ocupa el puesto {pos} de {len(grupo)} de menos a más calorías.</p></div></div></div>
+  <h2 style="margin-top:38px">Calorías de {e(a["n"])} según la cantidad</h2>
   <div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Cantidad</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th></tr></thead><tbody>{filas}</tbody></table></div>
+  {quemar}
   {mas}
   <p class="s-nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f'Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> (SR Legacy, dominio público).'}</p>
 </div></section>
@@ -292,6 +340,8 @@ for x in EJ:
     var = [y for y in EJ if y['f'] == x['f'] and y is not x]
     base = porId.get(x['b']) if x.get('b') else None
     filas = ''.join(f'<tr{" class=yo" if False else ""}><td><span class="s-esc"><img src="{{R}}assets/escalones/{slug(ESC[i])}.webp" alt="" width="30" height="30" loading="lazy"><b>{ESC[i]}</b></span></td><td>{num(TOP[i], 1)} %</td><td>{num(umbral(x, "h", i, 80))}{" kg" if t == 0 else ""}</td><td>{num(umbral(x, "m", i, 65))}{" kg" if t == 0 else ""}</td><td data-um>{num(umbral(x, "h", i, 80))}</td></tr>' for i in range(12))
+    escalera = ('<div class="s-escalera" data-escalera aria-hidden="true">' + ''.join(
+        f'<div class="s-esc-p" style="--i:{i}"><img src="{{R}}assets/escalones/{slug(ESC[i])}.webp" alt="" width="46" height="46" loading="lazy"><div class="b"><b data-um>{num(umbral(x, "h", i, 80))}</b><small>top {num(TOP[i], 1)} %</small></div><span>{ESC[i]}</span></div>' for i in range(12)) + '</div>')
     porpeso = ''
     if t == 0:
         NIV = [1, 3, 5, 6, 7]
@@ -326,6 +376,7 @@ for x in EJ:
 {tecnica}
 <section class="s-sec"><div class="s-wrap"><h2>¿Cuánto {e(n)} es mucho? Niveles por {que}</h2>
   <p>Los 12 escalones de Nefralis, de Iniciado a Titán. «Top» es el porcentaje de quienes entrenan que alcanza ese escalón.{" Los kilos son de 1RM y cambian con tu peso corporal." if t == 0 else ""}</p>
+  {escalera}
   <div class="s-tabla-caja"><table class="s-tabla" data-tabla-escalones{" data-ratio=1" if t == 0 else ""}><thead><tr><th>Escalón</th><th>Top</th><th>Hombre{" · 80 kg" if t == 0 else ""}</th><th>Mujer{" · 65 kg" if t == 0 else ""}</th><th>Tú</th></tr></thead><tbody>{filas}</tbody></table></div>
   <p class="s-nota"><span data-tabla-pie>{"La columna «Tú» usa los datos de la calculadora." if t == 0 else ""}</span> Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.</p>
 </div></section>
