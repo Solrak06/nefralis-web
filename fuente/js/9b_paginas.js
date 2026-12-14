@@ -3,6 +3,7 @@
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
  {v:'5.3',f:'14 de diciembre de 2026',t:'Movimiento con oficio',p:[
+  'A:Mi cuenta: si «Continuar con Google» todavía no está disponible en la web, el aviso ya no manda a usar una contraseña que las cuentas creadas con Google no tienen.',
   'A:Una curva de animación que nunca llegó a definirse dejaba sin efecto 24 animaciones de las últimas versiones (diálogos, puertas del Inicio, pestañas de la cuenta). Ya funcionan.',
   'M:Diálogos: entran en 350 ms y ahora también salen animados, más rápido de lo que entran. En el móvil son una hoja que sube desde abajo y se cierra arrastrando la cabecera.',
   'M:La vista previa de redes y el asistente nacen del botón que los abre y se recogen hacia él.',

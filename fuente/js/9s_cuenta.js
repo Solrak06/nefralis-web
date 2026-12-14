@@ -107,7 +107,7 @@ function pintarBotonCuenta(){
 const ERR_AUTH={'auth/invalid-credential':'El correo o la contraseña no coinciden.','auth/wrong-password':'El correo o la contraseña no coinciden.','auth/user-not-found':'No hay ninguna cuenta con ese correo.',
   'auth/invalid-email':'Ese correo no parece válido.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos y vuelve a probar.',
   'auth/network-request-failed':'No hay conexión con el servidor. Comprueba tu red.','auth/user-disabled':'Esta cuenta está desactivada.',
-  'auth/unauthorized-domain':'El acceso con Google todavía no está activado para esta dirección web. Entra con tu correo y contraseña.',
+  'auth/unauthorized-domain':'El acceso con Google aún no está activado en esta web. Si en la app entras con correo y contraseña, úsalos aquí. Si entras con Google, todavía no se puede desde la web: estamos en ello.',
   'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y vuelve a probar.','auth/operation-not-allowed':'Ese método de acceso no está activado.',
   'auth/account-exists-with-different-credential':'Ese correo ya tiene cuenta con otro método de acceso.'};
 const textoError=e=>ERR_AUTH[e&&e.code]||'No se ha podido entrar. Vuelve a intentarlo.';

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-13 23:29 -->
+<!-- construida 2026-12-14 11:04 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -4733,6 +4733,7 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
  {v:'5.3',f:'14 de diciembre de 2026',t:'Movimiento con oficio',p:[
+  'A:Mi cuenta: si «Continuar con Google» todavía no está disponible en la web, el aviso ya no manda a usar una contraseña que las cuentas creadas con Google no tienen.',
   'A:Una curva de animación que nunca llegó a definirse dejaba sin efecto 24 animaciones de las últimas versiones (diálogos, puertas del Inicio, pestañas de la cuenta). Ya funcionan.',
   'M:Diálogos: entran en 350 ms y ahora también salen animados, más rápido de lo que entran. En el móvil son una hoja que sube desde abajo y se cierra arrastrando la cabecera.',
   'M:La vista previa de redes y el asistente nacen del botón que los abre y se recogen hacia él.',
@@ -6323,7 +6324,7 @@ function pintarBotonCuenta(){
 const ERR_AUTH={'auth/invalid-credential':'El correo o la contraseña no coinciden.','auth/wrong-password':'El correo o la contraseña no coinciden.','auth/user-not-found':'No hay ninguna cuenta con ese correo.',
   'auth/invalid-email':'Ese correo no parece válido.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos y vuelve a probar.',
   'auth/network-request-failed':'No hay conexión con el servidor. Comprueba tu red.','auth/user-disabled':'Esta cuenta está desactivada.',
-  'auth/unauthorized-domain':'El acceso con Google todavía no está activado para esta dirección web. Entra con tu correo y contraseña.',
+  'auth/unauthorized-domain':'El acceso con Google aún no está activado en esta web. Si en la app entras con correo y contraseña, úsalos aquí. Si entras con Google, todavía no se puede desde la web: estamos en ello.',
   'auth/popup-blocked':'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y vuelve a probar.','auth/operation-not-allowed':'Ese método de acceso no está activado.',
   'auth/account-exists-with-different-credential':'Ese correo ya tiene cuenta con otro método de acceso.'};
 const textoError=e=>ERR_AUTH[e&&e.code]||'No se ha podido entrar. Vuelve a intentarlo.';
