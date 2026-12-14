@@ -430,3 +430,4 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 .w-perfil-anade button:hover{border-style:solid;border-color:rgba(var(--accent-rgb),.7);color:var(--fg)}
 [data-w="perfil"]{min-height:300px}
 [data-w],.sitio-dos>*,.perfil-col>*{min-width:0}
+.s-dos>div>p+p{margin-top:10px}

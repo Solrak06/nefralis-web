@@ -120,7 +120,7 @@ PLANES_WEB.push(
   {n:'Glúteo · Fuerza',ejs:[E_('hip_thrust',4,[6,10]),E_('peso_muerto_rumano',3,[8,10]),E_('sentadilla_bulgara',3,[8,12]),E_('abducciones_maquina',3,[12,20]),E_('jalon_pecho_polea',3,[10,12])]},
   {n:'Pierna completa',ejs:[E_('sentadilla_barra',4,[6,10]),E_('prensa_piernas',3,[10,15]),E_('curl_femoral_sentado',3,[10,12]),E_('w_frog_pump',3,[15,25]),E_('press_hombro_mancuernas',3,[8,12])]},
   {n:'Glúteo · Volumen',ejs:[E_('glute_bridge_barra',3,[10,15]),E_('zancadas_caminando',3,[10,12]),E_('patada_gluteo_polea',3,[12,15]),E_('w_abduccion_banda',3,[15,25]),E_('remo_bajo_polea',3,[10,12])]}]}},
- {id:'w_brazos',cat:'Gimnasio',n:'Especialización de brazos',d:'Dos días solo de bíceps, tríceps y antebrazo para añadir a tu rutina durante unas semanas.',src:{r:[
+ {id:'w_brazos_esp',cat:'Gimnasio',n:'Especialización de brazos',d:'Dos días solo de bíceps, tríceps y antebrazo para añadir a tu rutina durante unas semanas.',src:{r:[
   {n:'Brazos A',ejs:[E_('curl_barra',4,[6,10]),E_('press_cerrado_barra',4,[6,10]),E_('curl_inclinado',3,[10,12]),E_('extension_triceps_overhead',3,[10,12]),E_('curl_martillo',3,[10,15]),E_('wrist_curl',2,[15,20])]},
   {n:'Brazos B',ejs:[E_('curl_predicador',3,[8,12]),E_('fondos_paralelas',3,[8,12]),E_('curl_polea_alta',3,[12,15]),E_('extension_triceps_polea',3,[12,15]),E_('curl_reverso',3,[10,15]),E_('w_colgarse_barra',2,[30,60])]}]}},
  {id:'w_core',cat:'Salud',n:'Core y estabilidad',d:'Dos sesiones cortas para un tronco fuerte: anti-extensión, anti-rotación, carga y control. Para añadir a cualquier rutina.',src:{r:[

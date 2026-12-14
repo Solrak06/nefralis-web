@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 18:16 -->
+<!-- construida 2026-12-14 18:18 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2430,6 +2430,29 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 }
 .sitio-dos>*{min-width:0}
 
+/* ── Rutinas: asistente sin opciones huérfanas (4 → 2×2, 2 → 2 columnas) ── */
+.asis .opciones:has(>.opcion:nth-child(4):last-child),.asis .opciones:has(>.opcion:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){.asis .opciones:has(>.opcion:nth-child(4):last-child),.asis .opciones:has(>.opcion:nth-child(2):last-child){grid-template-columns:1fr}}
+
+/* ── Rutinas: tres planes para empezar cuando no hay ninguna ── */
+.empieza{margin-top:22px}
+.empieza>h3{font-family:var(--f-display);font-size:clamp(19px,2vw,24px);letter-spacing:.05em;color:var(--ivory);margin-bottom:14px}
+.empieza-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.empieza-p{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.empieza-p:first-child{border-color:rgba(var(--oro-rgb),.4);background:radial-gradient(120% 90% at 0% 0%,rgba(var(--oro-rgb),.1),transparent 60%),var(--card)}
+.empieza-por{font-size:12px;font-weight:800;color:var(--oro)}
+.empieza-p h4{font-family:var(--f-display);font-size:19px;letter-spacing:.04em;color:var(--fg);line-height:1.2}
+.empieza-p p{font-size:14px;color:var(--fg-2);line-height:1.5}
+.empieza-sem{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:2px}
+.empieza-sem i{display:grid;place-items:center;height:30px;border-radius:8px;background:var(--inner);font-style:normal}
+.empieza-sem i b{font-size:11px;font-weight:800;color:var(--fg-3)}
+.empieza-sem i.on{background:rgba(var(--accent-rgb),.85)}
+.empieza-sem i.on b{color:var(--on-accent)}
+.empieza-cifras{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--fg-3)}
+.empieza-cifras b{color:var(--fg);font-size:15px}
+.empieza-p .fila-btns{margin-top:auto;padding-top:4px}
+@media (max-width:900px){.empieza-l{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -3690,7 +3713,7 @@ PLANES_WEB.push(
   {n:'Glúteo · Fuerza',ejs:[E_('hip_thrust',4,[6,10]),E_('peso_muerto_rumano',3,[8,10]),E_('sentadilla_bulgara',3,[8,12]),E_('abducciones_maquina',3,[12,20]),E_('jalon_pecho_polea',3,[10,12])]},
   {n:'Pierna completa',ejs:[E_('sentadilla_barra',4,[6,10]),E_('prensa_piernas',3,[10,15]),E_('curl_femoral_sentado',3,[10,12]),E_('w_frog_pump',3,[15,25]),E_('press_hombro_mancuernas',3,[8,12])]},
   {n:'Glúteo · Volumen',ejs:[E_('glute_bridge_barra',3,[10,15]),E_('zancadas_caminando',3,[10,12]),E_('patada_gluteo_polea',3,[12,15]),E_('w_abduccion_banda',3,[15,25]),E_('remo_bajo_polea',3,[10,12])]}]}},
- {id:'w_brazos',cat:'Gimnasio',n:'Especialización de brazos',d:'Dos días solo de bíceps, tríceps y antebrazo para añadir a tu rutina durante unas semanas.',src:{r:[
+ {id:'w_brazos_esp',cat:'Gimnasio',n:'Especialización de brazos',d:'Dos días solo de bíceps, tríceps y antebrazo para añadir a tu rutina durante unas semanas.',src:{r:[
   {n:'Brazos A',ejs:[E_('curl_barra',4,[6,10]),E_('press_cerrado_barra',4,[6,10]),E_('curl_inclinado',3,[10,12]),E_('extension_triceps_overhead',3,[10,12]),E_('curl_martillo',3,[10,15]),E_('wrist_curl',2,[15,20])]},
   {n:'Brazos B',ejs:[E_('curl_predicador',3,[8,12]),E_('fondos_paralelas',3,[8,12]),E_('curl_polea_alta',3,[12,15]),E_('extension_triceps_polea',3,[12,15]),E_('curl_reverso',3,[10,15]),E_('w_colgarse_barra',2,[30,60])]}]}},
  {id:'w_core',cat:'Salud',n:'Core y estabilidad',d:'Dos sesiones cortas para un tronco fuerte: anti-extensión, anti-rotación, carga y control. Para añadir a cualquier rutina.',src:{r:[
@@ -7384,6 +7407,26 @@ function montarExpl(){
 /* sitio.js (que trae los datos) se carga con defer, después de este script: si aún no está, se espera a load */
 const entrarCalorias=()=>{if(window.NefralisSitio)montarExpl();else addEventListener('load',montarExpl,{once:true})};
 alEntrar.calorias=entrarCalorias;
+
+/* ═════════════ v6.2 · Rutinas: empezar en un toque cuando aún no hay ninguna ═════════════
+   Debajo del aviso «Aún no tienes rutinas» salen tres planes de la web para tres situaciones distintas
+   (empezar en el gimnasio, ganar músculo, entrenar en casa), con su semana dibujada y «Usar este plan». */
+const EMPIEZA_PLANES=[['w_inicio','Si empiezas'],['w_ul4','Para ganar músculo'],['w_manc3','Si entrenas en casa']];
+const _pintarMis=pintarMis;
+pintarMis=function(){
+  _pintarMis();
+  if(E.rutinas.length)return;
+  const l=EMPIEZA_PLANES.map(([id,por])=>[PLANES.find(p=>p.id===id),por]).filter(x=>x[0]);if(!l.length)return;
+  const caja=document.createElement('section');caja.className='empieza';caja.setAttribute('aria-labelledby','h-empieza');
+  caja.innerHTML=`<h3 id="h-empieza">O empieza ya con uno de estos planes</h3><div class="empieza-l">${l.map(([p,por])=>{const x=datosPlan(p),dias=[...(DIAS_DEF[x.dias]||[])];
+    return `<article class="empieza-p" data-p="${p.id}"><span class="empieza-por">${por}</span><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p>
+      <div class="empieza-sem" aria-label="${x.dias} días por semana">${DIAS_SEM.map((d,i)=>{const k=dias.indexOf(i);return `<i class="${k>=0?'on':''}" title="${k>=0&&x.r.dias[k]?esc(x.r.dias[k].nombre):'Descanso'}"><b>${d}</b></i>`}).join('')}</div>
+      <div class="empieza-cifras"><span><b>${x.dias}</b> días</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div>
+      <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" data-e="cargar">Usar este plan</button><button class="btn btn-sec btn-peq" type="button" data-e="ver">Ver los ejercicios</button></div></article>`}).join('')}</div>`;
+  RC().appendChild(caja);
+  caja.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;e.stopPropagation();
+    const pl=PLANES.find(p=>p.id===b.closest('[data-p]').dataset.p);if(!pl)return;if(b.dataset.e==='ver')verPlan(pl);else cargarPlan(pl)});
+};
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
