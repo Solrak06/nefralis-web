@@ -76,9 +76,10 @@ IC = {'calorias': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
       'ejercicios': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3.500 9v6M20.500 9v6M6.500 12h11"/></svg>',
       'rutinas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.500" width="16" height="16" rx="3"/><path d="M8 3v3M16 3v3M8 11h8M8 15h5"/></svg>'}
 NAV = [('calorias', 'Calorías'), ('ejercicios', 'Ejercicios'), ('rutinas', 'Rutinas')]
-FONDO = {'calorias': 'olimpia', 'ejercicios': 'estatua', 'rutinas': 'partenon'}
+FONDO = {'calorias': 'olimpia', 'ejercicios': 'estatua', 'rutinas': 'partenon', 'aprende': 'biblioteca_estoica'}
 APP = {'calorias': ('Deja de calcular a mano', 'En la app de Nefralis haces una foto a tu plato y la IA estima calorías, proteína, hidratos y grasa. Tu día, tus comidas y tu peso, en el mismo sitio que tus entrenos.'),
        'ejercicios': ('Tu progreso, medido de verdad', 'La app de Nefralis apunta cada serie, calcula tu 1RM, guarda tus récords y te dice en qué escalón, de Iniciado a Titán, está cada músculo.'),
+       'aprende': ('De la teoría a la barra', 'La app de Nefralis aplica estas reglas por ti: te propone el peso de hoy, cuenta tus series efectivas por músculo y te avisa cuando bates un récord.'),
        'rutinas': ('Llévala en el móvil', 'Importa esta rutina en la app de Nefralis y entrena con ella: series, descansos, última sesión, récords y tu semana de un vistazo.')}
 SITEMAP = []
 
@@ -128,7 +129,7 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
   <div class="s-pie-in">
     <div><a class="s-marca" href="{r}"><img src="{r}assets/logo64.png" alt="" width="34" height="34" loading="lazy"><span>NEFRALIS</span></a><p style="margin-top:10px">Entrena. Comparte. Progresa.</p></div>
     <nav aria-label="Calorías"><b>Calorías</b><a href="{r}calorias/">Tabla de calorías</a><a href="{r}calorias/calculadora-calorias-diarias/">Calorías diarias y macros</a><a href="{r}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a href="{r}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a></nav>
-    <nav aria-label="Entrenar"><b>Entrenar</b><a href="{r}ejercicios/">Ejercicios y niveles de fuerza</a><a href="{r}ejercicios/calculadora-1rm/">Calculadora de 1RM</a><a href="{r}rutinas/">Rutinas de gimnasio</a><a href="{r}#rutinas">Generador de rutinas</a></nav>
+    <nav aria-label="Entrenar"><b>Entrenar</b><a href="{r}ejercicios/">Ejercicios y niveles de fuerza</a><a href="{r}ejercicios/calculadora-1rm/">Calculadora de 1RM</a><a href="{r}rutinas/">Rutinas de gimnasio</a><a href="{r}#rutinas">Generador de rutinas</a><a href="{r}aprende/">Aprende a entrenar</a></nav>
     <nav aria-label="Nefralis"><b>Nefralis</b><a href="{r}#app">La app</a><a href="{r}#entrenadores">Entrenadores</a><a href="{r}#cuenta">Mi cuenta</a><a href="{r}#privacidad">Privacidad</a></nav>
   </div>
   <p class="s-pie-base">Don’t Be Afraid. · Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
@@ -149,7 +150,7 @@ def faq(pares):
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pares]}
     return h, ld
 ANUNCIO = '<div class="s-wrap"><div class="anuncio" data-anuncio></div></div>'
-for c in ('calorias', 'ejercicios', 'rutinas'):
+for c in ('calorias', 'ejercicios', 'rutinas', 'aprende'):
     shutil.rmtree(os.path.join(web, c), ignore_errors=True)
 
 # ─────────── CALORÍAS ───────────
@@ -290,7 +291,7 @@ for x in EJ:
     N = x['n']; n = N[0].lower() + N[1:]; t = x['t0']; f = ficha(x)
     var = [y for y in EJ if y['f'] == x['f'] and y is not x]
     base = porId.get(x['b']) if x.get('b') else None
-    filas = ''.join(f'<tr{" class=yo" if False else ""}><td><b>{ESC[i]}</b></td><td>{num(TOP[i], 1)} %</td><td>{num(umbral(x, "h", i, 80))}{" kg" if t == 0 else ""}</td><td>{num(umbral(x, "m", i, 65))}{" kg" if t == 0 else ""}</td><td data-um>{num(umbral(x, "h", i, 80))}</td></tr>' for i in range(12))
+    filas = ''.join(f'<tr{" class=yo" if False else ""}><td><span class="s-esc"><img src="{{R}}assets/escalones/{slug(ESC[i])}.webp" alt="" width="30" height="30" loading="lazy"><b>{ESC[i]}</b></span></td><td>{num(TOP[i], 1)} %</td><td>{num(umbral(x, "h", i, 80))}{" kg" if t == 0 else ""}</td><td>{num(umbral(x, "m", i, 65))}{" kg" if t == 0 else ""}</td><td data-um>{num(umbral(x, "h", i, 80))}</td></tr>' for i in range(12))
     porpeso = ''
     if t == 0:
         NIV = [1, 3, 5, 6, 7]
@@ -455,6 +456,57 @@ pagina('calorias/calculadora-calorias-diarias/', 'calorias', 'Calculadora de cal
 <section class="s-sec"><div class="s-wrap"><h2>Cómo se calcula</h2><div class="s-prosa"><p><b>Metabolismo basal (Mifflin-St Jeor):</b> 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad, más 5 en hombres o menos 161 en mujeres.</p><p><b>Gasto diario:</b> el basal multiplicado por tu actividad: 1,2 sedentario, 1,375 ligero, 1,55 moderado, 1,725 alto y 1,9 muy alto.</p><p><b>Objetivo:</b> un 15 % menos para perder y un 10 % más para ganar.</p><p>Es un punto de partida. Pésate varios días por semana y, si en 2-3 semanas el peso no se mueve como esperas, sube o baja 100-200 kcal.</p></div></div></section>
 {ANUNCIO}<section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>''',
        [('Calorías', 'calorias/'), ('Calculadora de calorías diarias', 'calorias/calculadora-calorias-diarias/')], [fld])
+
+# ─────────── APRENDE: principios, guías, glosario y mitos (textos de la propia web) ───────────
+AP = cargar('aprende.json')
+for x in AP['PRINCIPIOS']: x['s'] = slug(x['t'])
+for x in AP['GUIAS']: x['s'] = slug(x['t'])
+def chip(href, t): return f'<a class="s-chip" href="{{R}}{href}">{e(t)}</a>'
+def tarjeta(href, t, d, ir): return f'<a class="s-tarjeta" href="{{R}}{href}"><b>{e(t)}</b><p>{e(d)}</p><i>{ir}</i></a>'
+def otros_ap(actual):
+    return '<div class="s-chips" style="margin-top:26px">' + ''.join(chip(f'aprende/{x["s"]}/', x['t']) for x in AP['PRINCIPIOS'] + AP['GUIAS'] if x['s'] != actual) + chip('aprende/glosario/', 'Glosario') + chip('aprende/mitos/', 'Mitos') + '</div>'
+for i, x in enumerate(AP['PRINCIPIOS']):
+    lista = ''.join(f'<li>{e(a)}</li>' for a in x['ap'])
+    enapp = f'<div class="s-caja" style="margin-top:30px;max-width:760px"><h3>En la app de Nefralis</h3><p style="color:var(--fg-2)">{e(x["app"])}</p></div>' if x.get('app') else ''
+    pagina(f'aprende/{x["s"]}/', 'aprende', f'{x["t"]}: qué es y cómo aplicarlo al entrenar | Nefralis', f'{x["t"]}. {x["r"]} {x["ev"]}'[:157].rsplit(' ', 1)[0] + '…',
+           f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">Principio {i + 1} de {len(AP["PRINCIPIOS"])}</span><h1>{e(x["t"])}</h1><p class="s-lead">{e(x["r"])}</p></div></section>'
+           f'<section class="s-sec"><div class="s-wrap"><h2>Qué dice la evidencia</h2><div class="s-prosa"><p>{e(x["ev"])}</p></div>'
+           f'<h2 style="margin-top:38px">Cómo aplicarlo</h2><ul class="s-lista ok" style="margin-top:18px;max-width:70ch">{lista}</ul>{enapp}{otros_ap(x["s"])}</div></section>{ANUNCIO}',
+           [('Aprende', 'aprende/'), (x['t'], f'aprende/{x["s"]}/')])
+for x in AP['GUIAS']:
+    ld = {'@context': 'https://schema.org', '@type': 'HowTo', 'name': x['t'], 'description': x['r'], 'step': [{'@type': 'HowToStep', 'name': a, 'text': b} for a, b in x['pasos']]}
+    pasos = ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in x['pasos'])
+    pagina(f'aprende/{x["s"]}/', 'aprende', f'{x["t"]}: guía paso a paso | Nefralis', (f'{x["t"]}. {x["r"]} ' + ' '.join(a + '.' for a, _ in x['pasos']))[:157].rsplit(' ', 1)[0] + '…',
+           f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">Guía · {len(x["pasos"])} pasos</span><h1>{e(x["t"])}</h1><p class="s-lead">{e(x["r"])}</p></div></section>'
+           f'<section class="s-sec"><div class="s-wrap"><h2>Paso a paso</h2><ol class="s-pasos">{pasos}</ol>{otros_ap(x["s"])}</div></section>{ANUNCIO}',
+           [('Aprende', 'aprende/'), (x['t'], f'aprende/{x["s"]}/')], [ld])
+ld = {'@context': 'https://schema.org', '@type': 'DefinedTermSet', 'name': 'Glosario de entrenamiento de fuerza', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in AP['GLOSARIO']]}
+indice = ''.join(f'<a class="s-chip" href="#{slug(a)}">{e(a)}</a>' for a, _ in AP['GLOSARIO'])
+terminos = ''.join(f'<div id="{slug(a)}"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in AP['GLOSARIO'])
+pagina('aprende/glosario/', 'aprende', 'Glosario de gimnasio: 1RM, RIR, RPE, volumen y más | Nefralis',
+       f'Glosario de entrenamiento de fuerza: {len(AP["GLOSARIO"])} términos explicados en una frase. Qué es el 1RM, el RIR, el RPE, una serie efectiva, la doble progresión, una descarga…',
+       f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">{len(AP["GLOSARIO"])} términos</span><h1>Glosario de <em>gimnasio</em></h1><p class="s-lead">Las palabras que oyes en la sala, explicadas en una frase.</p>'
+       f'<div class="s-chips">{indice}</div></div></section>'
+       f'<section class="s-sec"><div class="s-wrap"><dl class="s-glosario">{terminos}</dl>'
+       f'<div class="s-chips" style="margin-top:26px">{chip("ejercicios/calculadora-1rm/", "Calculadora de 1RM")}{chip("aprende/", "Principios y guías")}</div></div></section>{ANUNCIO}',
+       [('Aprende', 'aprende/'), ('Glosario', 'aprende/glosario/')], [ld])
+mitos = ''.join(f'<article class="s-caja"><span class="s-ante">{e(c)}</span><h3 style="font-size:19px">«{e(m)}»</h3><p style="color:var(--fg-2);margin-top:10px">{e(ex)}</p><p style="margin-top:12px"><b>Pruébalo:</b> {e(ac)}</p></article>' for c, m, ex, ac in AP['MITOS'])
+pagina('aprende/mitos/', 'aprende', 'Mitos del gimnasio: lo que dice la evidencia | Nefralis',
+       'Mitos frecuentes del gimnasio y lo que dice la evidencia: entrenar al fallo, las agujetas y más. Cada uno, con algo concreto que puedes probar.',
+       f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">{len(AP["MITOS"])} ideas a revisar</span><h1>Mitos del <em>gimnasio</em></h1><p class="s-lead">Frases que se repiten en la sala y lo que se sabe de verdad.</p></div></section>'
+       f'<section class="s-sec"><div class="s-wrap"><div class="s-dos">{mitos}</div>'
+       f'<div class="s-chips" style="margin-top:26px">{chip("aprende/", "Principios y guías")}{chip("aprende/glosario/", "Glosario")}</div></div></section>{ANUNCIO}',
+       [('Aprende', 'aprende/'), ('Mitos', 'aprende/mitos/')])
+t_pr = ''.join(tarjeta(f'aprende/{x["s"]}/', x['t'], x['r'], 'Leer →') for x in AP['PRINCIPIOS'])
+t_gu = ''.join(tarjeta(f'aprende/{x["s"]}/', x['t'], x['r'], f'{len(x["pasos"])} pasos →') for x in AP['GUIAS'])
+t_co = tarjeta('aprende/glosario/', 'Glosario', f'{len(AP["GLOSARIO"])} términos: 1RM, RIR, RPE, serie efectiva, descarga…', 'Abrir →') + tarjeta('aprende/mitos/', 'Mitos', 'Lo que se repite en la sala y lo que dice la evidencia.', 'Abrir →') + tarjeta('ejercicios/calculadora-1rm/', 'Calculadora de 1RM', 'Tu repetición máxima y la tabla de porcentajes.', 'Abrir →')
+pagina('aprende/', 'aprende', 'Aprende a entrenar: principios, guías y glosario | Nefralis',
+       f'Los {len(AP["PRINCIPIOS"])} principios del entrenamiento de fuerza, {len(AP["GUIAS"])} guías paso a paso para empezar, un glosario y los mitos más repetidos. Claro y sin ruido.',
+       f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">Aprende</span><h1>Ciencia <em>sin ruido</em></h1><p class="s-lead">Lo que de verdad mueve el progreso, explicado corto y con algo que puedes aplicar hoy.</p></div></section>'
+       f'<section class="s-sec"><div class="s-wrap"><h2>Los {len(AP["PRINCIPIOS"])} principios</h2><div class="s-tarjetas">{t_pr}</div></div></section>'
+       f'<section class="s-sec"><div class="s-wrap"><h2>Guías paso a paso</h2><div class="s-tarjetas">{t_gu}</div></div></section>'
+       f'<section class="s-sec"><div class="s-wrap"><h2>Para consultar</h2><div class="s-tarjetas">{t_co}</div></div></section>{ANUNCIO}',
+       [('Aprende', 'aprende/')])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────
 _n = len(SITEMAP)

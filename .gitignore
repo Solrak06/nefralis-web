@@ -4,6 +4,7 @@ herramientas/*
 !herramientas/generar_paginas.py
 !herramientas/extraer_nutricion.py
 !herramientas/ampliar_alimentos.py
+!herramientas/extraer_aprende.js
 _perfil/
 test.html
 *.log
