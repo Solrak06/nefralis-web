@@ -2,6 +2,13 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.0',f:'14 de diciembre de 2026',t:'Tres grandes pantallas: calorías, ejercicios y rutinas',p:[
+  'N:Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. 169 alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.',
+  'N:Ejercicios: escribe tu marca y mira en qué escalón estás, de Iniciado a Titán, y a cuánta gente que entrena superas.',
+  'N:Cada alimento, cada ejercicio y cada plantilla de rutina tiene ahora su propia página (410 en total), con su calculadora, sus tablas y sus preguntas frecuentes.',
+  'N:Clasificaciones: alimentos con más proteína, con más proteína por caloría, bajos en calorías, más calóricos y ricos en hidratos.',
+  'M:La barra superior se centra en las tres pantallas; el resto queda en segundo plano.',
+  'M:Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.'],d:1},
  {v:'5.3',f:'14 de diciembre de 2026',t:'Movimiento con oficio',p:[
   'A:Mi cuenta: si «Continuar con Google» todavía no está disponible en la web, el aviso ya no manda a usar una contraseña que las cuentas creadas con Google no tienen.',
   'A:Una curva de animación que nunca llegó a definirse dejaba sin efecto 24 animaciones de las últimas versiones (diálogos, puertas del Inicio, pestañas de la cuenta). Ya funcionan.',
@@ -189,7 +196,7 @@ const PRIVACIDAD=[
 /* menú «Más» (móvil) */
 function abrirMas(){
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
-    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
     <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
     <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
   $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};

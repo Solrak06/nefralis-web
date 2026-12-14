@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solrak06.github.io/nefralis-web/sitemap.xml

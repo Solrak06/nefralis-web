@@ -12,9 +12,10 @@ fuente = os.path.join(web, 'fuente')
 datos = os.path.join(web, 'datos')
 leer = lambda p: open(p, encoding='utf8').read()
 
-DESCRIPCION = ("Nefralis: la app de gimnasio para Android. Crea tu rutina, registra tus sesiones "
-               "y entiende tu progreso. Catálogo de ejercicios, planes, herramientas y tu cuenta "
-               "de la app en la web. Don't Be Afraid.")
+DESCRIPCION = ("Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, "
+               "gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, "
+               "tu comida y tu progreso.")
+BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_paginas.py
 
 js = '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'js', '*.js'))))
 cabeza = f'''<!DOCTYPE html>
@@ -22,7 +23,8 @@ cabeza = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nefralis · Don't Be Afraid</title>
+<title>Nefralis · Calorías, ejercicios y rutinas de gimnasio</title>
+<link rel="canonical" href="{BASE}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{DESCRIPCION}">
 <meta name="theme-color" content="#0B0C0E">
@@ -33,6 +35,7 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
+<link rel="stylesheet" href="assets/sitio.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -46,7 +49,7 @@ partes = [
     '\n<script id="datosFrases" type="application/json">' + leer(os.path.join(datos, 'frases.json')) + '</script>\n',
     '<script id="datosCatalogo" type="application/json">' + leer(os.path.join(datos, 'catalogo.json')) + '</script>\n',
     '<script id="datosExtra" type="application/json">' + leer(os.path.join(datos, 'extra.json')) + '</script>\n',
-    '<script>\n(()=>{"use strict";\n' + js + '\n})();\n</script>\n</body>\n</html>\n',
+    '<script>\n(()=>{"use strict";\n' + js + '\n})();\n</script>\n<script src="assets/sitio.js" defer></script>\n</body>\n</html>\n',
 ]
 salida = ''.join(partes)
 open(os.path.join(web, 'index.html'), 'w', encoding='utf8', newline='\n').write(salida)

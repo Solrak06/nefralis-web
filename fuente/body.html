@@ -6,13 +6,14 @@
   <div class="nave-barra">
     <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img src="assets/logo64.png" alt="" width="34" height="34"><span>NEFRALIS</span></a>
     <nav class="nav-top" aria-label="Secciones" id="navTop">
-      <a href="#inicio" data-v="inicio">Inicio</a>
-      <a href="#rutinas" data-v="rutinas">Rutinas</a>
-      <a href="#ejercicios" data-v="ejercicios">Ejercicios</a>
-      <a href="#aprende" data-v="aprende">Aprende</a>
-      <a href="#taller" data-v="taller">Taller</a>
-      <a href="#app" data-v="app">La app</a>
-      <a href="#entrenadores" data-v="entrenadores">Entrenadores</a>
+      <a href="#calorias" data-v="calorias" class="np">Calorías</a>
+      <a href="#ejercicios" data-v="ejercicios" class="np">Ejercicios</a>
+      <a href="#rutinas" data-v="rutinas" class="np">Rutinas</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#aprende" data-v="aprende" class="ns">Aprende</a>
+      <a href="#taller" data-v="taller" class="ns">Taller</a>
+      <a href="#entrenadores" data-v="entrenadores" class="ns">Entrenadores</a>
+      <a href="#app" data-v="app" class="ns">La app</a>
     </nav>
     <div class="acciones">
       <a class="icon-btn" href="#app" id="btnAppMovil" aria-label="La app" title="La app" hidden>
@@ -75,16 +76,16 @@
       <div class="cabecera centro">
         <span class="sub">Por dónde empezar</span>
         <h2 id="h-mod">Un templo, siete puertas</h2>
-        <p class="lead">Diseña una rutina que quepa en tu semana, entiende por qué funciona y mira tu progreso. Sin registros para empezar: se guarda contigo.</p>
+        <p class="lead">Analiza lo que comes, mide tu fuerza en cada ejercicio y monta una rutina que quepa en tu semana. Todo funciona sin registrarte.</p>
       </div>
       <div class="bento">
-        <a class="b-t b-rutinas rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp)"><span class="b-n">I</span><div><span class="b-ante">Rutinas</span><h3>Crea tu rutina<br>en cinco preguntas</h3><p>Reparto semanal, cada ejercicio editable y el volumen por músculo a la vista. Después la pasas a la app con un código.</p><span class="b-ir">Empezar</span></div></a>
-        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Biblioteca</span><h3>Cada ejercicio, con su ficha</h3><p>Ejecución, errores típicos y niveles de fuerza.</p><span class="b-ir">Explorar</span></div></a>
-        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/olimpia.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
-        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado, calorías y descansos.</p><span class="b-ir">Abrir</span></div></a>
-        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
-        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
-        <a class="b-t rv8" href="#app" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">La app</span><h3>Nefralis, pantalla a pantalla</h3><p>Recorrido interactivo, insignias y preguntas frecuentes.</p><span class="b-ir">Recorrer</span></div></a>
+        <a class="b-t b-rutinas rv8" href="#calorias" style="--bg:url(assets/fondos/olimpia.webp)"><span class="b-n">I</span><div><span class="b-ante">Calorías</span><h3>Calorías y macros<br>de lo que comes</h3><p>Busca un alimento, suma tu plato y compáralo con lo que necesitas. 169 alimentos y platos, cada uno con su ficha.</p><span class="b-ir">Analizar</span></div></a>
+        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Ejercicios</span><h3>¿Cuánto deberías levantar?</h3><p>Tu escalón en cada ejercicio, técnica y variantes.</p><span class="b-ir">Medirme</span></div></a>
+        <a class="b-t rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Rutinas</span><h3>Tu rutina en cinco preguntas</h3><p>Generador, 16 plantillas y volumen por músculo.</p><span class="b-ir">Empezar</span></div></a>
+        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
+        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
+        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado y descansos.</p><span class="b-ir">Abrir</span></div></a>
+        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
       </div>
       <div id="primerosPasos" hidden></div>
       <div id="tuSemana" hidden></div>
@@ -222,9 +223,31 @@
 </div>
 
 <!-- ═══════════════════ RUTINAS ═══════════════════ -->
+<!-- ═══════════════════ CALORÍAS (v6.0) ═══════════════════ -->
+<div class="vista" data-vista="calorias" id="v-calorias">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera" style="margin-bottom:22px">
+        <span class="sub">Análisis de calorías</span>
+        <h1>Calorías y macros de lo que comes</h1>
+        <p><span class="placa">Busca un alimento, suma tu plato y compáralo con lo que necesitas cada día. Sin cuenta: se queda en tu navegador.</span></p>
+      </div>
+      <div class="sitio-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div>
+      <div class="sitio-enlaces">
+        <a class="sitio-enlace" href="calorias/"><b>Tabla de calorías</b><span>169 alimentos y platos españoles, cada uno con su ficha y su calculadora de ración.</span><i>Abrir la tabla →</i></a>
+        <a class="sitio-enlace" href="calorias/alimentos-con-mas-proteina/"><b>Alimentos con más proteína</b><span>Clasificación por gramos de proteína en 100 g.</span><i>Ver →</i></a>
+        <a class="sitio-enlace" href="calorias/alimentos-con-mas-proteina-por-caloria/"><b>Más proteína por caloría</b><span>Para comer mucha proteína sin pasarte de calorías.</span><i>Ver →</i></a>
+        <a class="sitio-enlace" href="calorias/alimentos-bajos-en-calorias/"><b>Alimentos bajos en calorías</b><span>Los que más llenan el plato por menos energía.</span><i>Ver →</i></a>
+      </div>
+      <p class="tenue" style="margin-top:18px;font-size:13.5px">Valores por 100 g del alimento tal y como se come. Fuente: USDA FoodData Central (dominio público), la misma tabla que usa la app. Los platos preparados son orientativos.</p>
+    </div>
+  </section>
+</div>
+
 <div class="vista" data-vista="rutinas" id="v-rutinas">
   <section class="bloque compacto">
     <div class="wrap">
+      <a class="sitio-tira" href="rutinas/"><b>16 plantillas listas</b><span>Push/pull/legs, torso-pierna, full body, 5x5, calistenia, en casa y boxeo, con sus ejercicios y series día a día.</span><i>Ver las rutinas →</i></a>
       <div class="cabecera" style="margin-bottom:22px">
         <span class="sub">Rutinas</span>
         <h1 id="h-rut">Tu plan, a tu medida</h1>
@@ -247,6 +270,18 @@
 <div class="vista" data-vista="ejercicios" id="v-ejercicios">
   <section class="bloque compacto">
     <div class="wrap">
+      <div class="cabecera" style="margin-bottom:18px">
+        <span class="sub">Análisis de ejercicios</span>
+        <h1>¿Cuánto deberías levantar?</h1>
+        <p><span class="placa">Elige un ejercicio y escribe tu marca: verás tu escalón, de Iniciado a Titán, y a cuánta gente que entrena superas.</span></p>
+      </div>
+      <div class="sitio-dos fuerza"><div data-w="fuerza"></div>
+        <div class="sitio-enlaces col">
+          <a class="sitio-enlace" href="ejercicios/"><b>Fichas de los 216 ejercicios</b><span>Técnica, variantes y la tabla de los 12 escalones según tu peso.</span><i>Abrir el índice →</i></a>
+          <a class="sitio-enlace" href="ejercicios/press-banca-con-barra/"><b>Press banca: niveles por peso</b><span>Cuánto es mucho en press banca para un hombre o una mujer.</span><i>Ver →</i></a>
+          <a class="sitio-enlace" href="ejercicios/sentadilla-con-barra/"><b>Sentadilla: niveles por peso</b><span>Los kilos de cada escalón con tu peso corporal.</span><i>Ver →</i></a>
+        </div></div>
+      <div style="height:34px"></div>
       <div class="cabecera" style="margin-bottom:22px">
         <span class="sub">Biblioteca</span>
         <h1>El catálogo de Nefralis</h1>
@@ -473,7 +508,7 @@
       <p>Entrena. Comparte. Progresa.</p>
       <div class="redes-fila" data-redes="iconos"></div>
     </div>
-    <nav class="pie-col" aria-label="La web"><b>La web</b><a href="#rutinas">Rutinas</a><a href="#ejercicios">Ejercicios</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a></nav>
+    <nav class="pie-col" aria-label="La web"><b>La web</b><a href="calorias/">Tabla de calorías</a><a href="ejercicios/">Ejercicios y niveles de fuerza</a><a href="rutinas/">Rutinas de gimnasio</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a></nav>
     <nav class="pie-col" aria-label="Nefralis"><b>Nefralis</b><a href="#app">La app</a><a href="#cuenta">Mi cuenta</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a></nav>
     <div class="pie-col"><b>¿Dudas?</b><button class="link-btn" type="button" data-asistente>Pregunta al asistente</button><button class="link-btn" type="button" id="pieBuscar">Buscar en la web</button></div>
   </div>

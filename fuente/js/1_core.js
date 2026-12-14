@@ -156,8 +156,8 @@ function copiarTexto(t,msg){
 }
 
 /* ───────── Navegación entre vistas ───────── */
-const VISTAS=['inicio','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
-const NAVB=[['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['inicio','Inicio','inicio'],['aprende','Aprende','libro']];
+const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
+const NAVB=[['inicio','Inicio','inicio'],['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina']];
 $('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}MÁS</a>`;
 $('#navBajo').addEventListener('click',e=>{if(e.target.closest('#navMas')){e.preventDefault();abrirMas()}});
 const alEntrar={};
@@ -167,7 +167,7 @@ function irA(v,{scroll=true}={}){
   const antes=vistaActual;vistaActual=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
-    const enMas=['taller','app','versiones','privacidad'].includes(v);
+    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores'].includes(v);
     $$('#navTop a,#navBajo a').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});

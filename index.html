@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nefralis · Don't Be Afraid</title>
+<title>Nefralis · Calorías, ejercicios y rutinas de gimnasio</title>
+<link rel="canonical" href="https://solrak06.github.io/nefralis-web/">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nefralis: la app de gimnasio para Android. Crea tu rutina, registra tus sesiones y entiende tu progreso. Catálogo de ejercicios, planes, herramientas y tu cuenta de la app en la web. Don't Be Afraid.">
+<meta name="description" content="Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nefralis · Don't Be Afraid">
-<meta property="og:description" content="Nefralis: la app de gimnasio para Android. Crea tu rutina, registra tus sesiones y entiende tu progreso. Catálogo de ejercicios, planes, herramientas y tu cuenta de la app en la web. Don't Be Afraid.">
+<meta property="og:description" content="Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.">
 <meta property="og:image" content="assets/video/presentacion.jpg">
 <link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
+<link rel="stylesheet" href="assets/sitio.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 11:04 -->
+<!-- construida 2026-12-14 14:20 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -644,6 +646,29 @@ footer .marca{font-size:15px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ═════════════ v6.0 · tres grandes pantallas (Calorías, Ejercicios, Rutinas) y enlaces a las páginas de consulta ═════════════ */
+.nave .nav-top a.np{font-size:12.5px;letter-spacing:.14em;color:var(--fg);padding:10px 15px}
+.nave .nav-top a.ns{font-size:10.5px;letter-spacing:.12em;color:var(--fg-3);padding:10px 9px}
+.nave .nav-top a.ns:hover,.nave .nav-top a.ns[aria-current="page"]{color:var(--fg)}
+.nav-sep{align-self:center;width:1px;height:18px;background:var(--line-2);margin:0 8px}
+@media (max-width:1180px){.nave .nav-top a.ns{padding:10px 6px;letter-spacing:.06em}.nave .nav-top a.np{padding:10px 10px}}
+.sitio-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.sitio-dos.fuerza{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+@media (max-width:900px){.sitio-dos,.sitio-dos.fuerza{grid-template-columns:1fr}}
+.sitio-enlaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+.sitio-enlaces.col{grid-template-columns:1fr;margin-top:0}
+.sitio-enlace,.sitio-tira{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.sitio-enlace b,.sitio-tira b{font-family:var(--f-display);font-size:15.5px;letter-spacing:.03em;color:var(--ivory)}
+.sitio-enlace span,.sitio-tira span{font-size:13.5px;color:var(--fg-2);line-height:1.5}
+.sitio-enlace i,.sitio-tira i{font-style:normal;margin-top:auto;padding-top:4px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sitio-tira{flex-direction:row;align-items:center;gap:16px;margin-bottom:22px;border-color:rgba(201,169,110,.3);background:radial-gradient(80% 160% at 0% 0%,rgba(201,169,110,.12),transparent 60%),var(--card)}
+.sitio-tira span{flex:1}.sitio-tira i{margin:0;padding:0;white-space:nowrap}
+@media (max-width:700px){.sitio-tira{flex-direction:column;align-items:flex-start;gap:6px}}
+@media (hover:hover){.sitio-enlace:hover,.sitio-tira:hover{border-color:rgba(var(--accent-rgb),.6);transform:translateY(-2px)}}
+.sitio-enlace:active,.sitio-tira:active{transform:scale(.985)}
+/* la barra de la app, por encima del muelle cuando no caben los dos en la misma fila */
+@media (max-width:1120px){html:not(.sitio) .appbar{bottom:calc(var(--nav-h,0px) + 78px + env(safe-area-inset-bottom,0px))}}
 
 /* ───── estética de la app (DESIGN.md): subtítulo sobre placa oscura y sombra en el texto ───── */
 .sub{background:rgba(0,0,0,.55);border-radius:8px;padding:5px 12px 5px 10px;width:fit-content;max-width:100%}
@@ -2231,13 +2256,14 @@ dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg
   <div class="nave-barra">
     <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img src="assets/logo64.png" alt="" width="34" height="34"><span>NEFRALIS</span></a>
     <nav class="nav-top" aria-label="Secciones" id="navTop">
-      <a href="#inicio" data-v="inicio">Inicio</a>
-      <a href="#rutinas" data-v="rutinas">Rutinas</a>
-      <a href="#ejercicios" data-v="ejercicios">Ejercicios</a>
-      <a href="#aprende" data-v="aprende">Aprende</a>
-      <a href="#taller" data-v="taller">Taller</a>
-      <a href="#app" data-v="app">La app</a>
-      <a href="#entrenadores" data-v="entrenadores">Entrenadores</a>
+      <a href="#calorias" data-v="calorias" class="np">Calorías</a>
+      <a href="#ejercicios" data-v="ejercicios" class="np">Ejercicios</a>
+      <a href="#rutinas" data-v="rutinas" class="np">Rutinas</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#aprende" data-v="aprende" class="ns">Aprende</a>
+      <a href="#taller" data-v="taller" class="ns">Taller</a>
+      <a href="#entrenadores" data-v="entrenadores" class="ns">Entrenadores</a>
+      <a href="#app" data-v="app" class="ns">La app</a>
     </nav>
     <div class="acciones">
       <a class="icon-btn" href="#app" id="btnAppMovil" aria-label="La app" title="La app" hidden>
@@ -2300,16 +2326,16 @@ dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg
       <div class="cabecera centro">
         <span class="sub">Por dónde empezar</span>
         <h2 id="h-mod">Un templo, siete puertas</h2>
-        <p class="lead">Diseña una rutina que quepa en tu semana, entiende por qué funciona y mira tu progreso. Sin registros para empezar: se guarda contigo.</p>
+        <p class="lead">Analiza lo que comes, mide tu fuerza en cada ejercicio y monta una rutina que quepa en tu semana. Todo funciona sin registrarte.</p>
       </div>
       <div class="bento">
-        <a class="b-t b-rutinas rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp)"><span class="b-n">I</span><div><span class="b-ante">Rutinas</span><h3>Crea tu rutina<br>en cinco preguntas</h3><p>Reparto semanal, cada ejercicio editable y el volumen por músculo a la vista. Después la pasas a la app con un código.</p><span class="b-ir">Empezar</span></div></a>
-        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Biblioteca</span><h3>Cada ejercicio, con su ficha</h3><p>Ejecución, errores típicos y niveles de fuerza.</p><span class="b-ir">Explorar</span></div></a>
-        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/olimpia.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
-        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado, calorías y descansos.</p><span class="b-ir">Abrir</span></div></a>
-        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
-        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
-        <a class="b-t rv8" href="#app" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">La app</span><h3>Nefralis, pantalla a pantalla</h3><p>Recorrido interactivo, insignias y preguntas frecuentes.</p><span class="b-ir">Recorrer</span></div></a>
+        <a class="b-t b-rutinas rv8" href="#calorias" style="--bg:url(assets/fondos/olimpia.webp)"><span class="b-n">I</span><div><span class="b-ante">Calorías</span><h3>Calorías y macros<br>de lo que comes</h3><p>Busca un alimento, suma tu plato y compáralo con lo que necesitas. 169 alimentos y platos, cada uno con su ficha.</p><span class="b-ir">Analizar</span></div></a>
+        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Ejercicios</span><h3>¿Cuánto deberías levantar?</h3><p>Tu escalón en cada ejercicio, técnica y variantes.</p><span class="b-ir">Medirme</span></div></a>
+        <a class="b-t rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Rutinas</span><h3>Tu rutina en cinco preguntas</h3><p>Generador, 16 plantillas y volumen por músculo.</p><span class="b-ir">Empezar</span></div></a>
+        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
+        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
+        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado y descansos.</p><span class="b-ir">Abrir</span></div></a>
+        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
       </div>
       <div id="primerosPasos" hidden></div>
       <div id="tuSemana" hidden></div>
@@ -2447,9 +2473,31 @@ dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg
 </div>
 
 <!-- ═══════════════════ RUTINAS ═══════════════════ -->
+<!-- ═══════════════════ CALORÍAS (v6.0) ═══════════════════ -->
+<div class="vista" data-vista="calorias" id="v-calorias">
+  <section class="bloque compacto">
+    <div class="wrap">
+      <div class="cabecera" style="margin-bottom:22px">
+        <span class="sub">Análisis de calorías</span>
+        <h1>Calorías y macros de lo que comes</h1>
+        <p><span class="placa">Busca un alimento, suma tu plato y compáralo con lo que necesitas cada día. Sin cuenta: se queda en tu navegador.</span></p>
+      </div>
+      <div class="sitio-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div>
+      <div class="sitio-enlaces">
+        <a class="sitio-enlace" href="calorias/"><b>Tabla de calorías</b><span>169 alimentos y platos españoles, cada uno con su ficha y su calculadora de ración.</span><i>Abrir la tabla →</i></a>
+        <a class="sitio-enlace" href="calorias/alimentos-con-mas-proteina/"><b>Alimentos con más proteína</b><span>Clasificación por gramos de proteína en 100 g.</span><i>Ver →</i></a>
+        <a class="sitio-enlace" href="calorias/alimentos-con-mas-proteina-por-caloria/"><b>Más proteína por caloría</b><span>Para comer mucha proteína sin pasarte de calorías.</span><i>Ver →</i></a>
+        <a class="sitio-enlace" href="calorias/alimentos-bajos-en-calorias/"><b>Alimentos bajos en calorías</b><span>Los que más llenan el plato por menos energía.</span><i>Ver →</i></a>
+      </div>
+      <p class="tenue" style="margin-top:18px;font-size:13.5px">Valores por 100 g del alimento tal y como se come. Fuente: USDA FoodData Central (dominio público), la misma tabla que usa la app. Los platos preparados son orientativos.</p>
+    </div>
+  </section>
+</div>
+
 <div class="vista" data-vista="rutinas" id="v-rutinas">
   <section class="bloque compacto">
     <div class="wrap">
+      <a class="sitio-tira" href="rutinas/"><b>16 plantillas listas</b><span>Push/pull/legs, torso-pierna, full body, 5x5, calistenia, en casa y boxeo, con sus ejercicios y series día a día.</span><i>Ver las rutinas →</i></a>
       <div class="cabecera" style="margin-bottom:22px">
         <span class="sub">Rutinas</span>
         <h1 id="h-rut">Tu plan, a tu medida</h1>
@@ -2472,6 +2520,18 @@ dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg
 <div class="vista" data-vista="ejercicios" id="v-ejercicios">
   <section class="bloque compacto">
     <div class="wrap">
+      <div class="cabecera" style="margin-bottom:18px">
+        <span class="sub">Análisis de ejercicios</span>
+        <h1>¿Cuánto deberías levantar?</h1>
+        <p><span class="placa">Elige un ejercicio y escribe tu marca: verás tu escalón, de Iniciado a Titán, y a cuánta gente que entrena superas.</span></p>
+      </div>
+      <div class="sitio-dos fuerza"><div data-w="fuerza"></div>
+        <div class="sitio-enlaces col">
+          <a class="sitio-enlace" href="ejercicios/"><b>Fichas de los 216 ejercicios</b><span>Técnica, variantes y la tabla de los 12 escalones según tu peso.</span><i>Abrir el índice →</i></a>
+          <a class="sitio-enlace" href="ejercicios/press-banca-con-barra/"><b>Press banca: niveles por peso</b><span>Cuánto es mucho en press banca para un hombre o una mujer.</span><i>Ver →</i></a>
+          <a class="sitio-enlace" href="ejercicios/sentadilla-con-barra/"><b>Sentadilla: niveles por peso</b><span>Los kilos de cada escalón con tu peso corporal.</span><i>Ver →</i></a>
+        </div></div>
+      <div style="height:34px"></div>
       <div class="cabecera" style="margin-bottom:22px">
         <span class="sub">Biblioteca</span>
         <h1>El catálogo de Nefralis</h1>
@@ -2698,7 +2758,7 @@ dialog.dlg.rapido,dialog.dlg.rapido[open],dialog.dlg.rapido::backdrop,dialog.dlg
       <p>Entrena. Comparte. Progresa.</p>
       <div class="redes-fila" data-redes="iconos"></div>
     </div>
-    <nav class="pie-col" aria-label="La web"><b>La web</b><a href="#rutinas">Rutinas</a><a href="#ejercicios">Ejercicios</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a></nav>
+    <nav class="pie-col" aria-label="La web"><b>La web</b><a href="calorias/">Tabla de calorías</a><a href="ejercicios/">Ejercicios y niveles de fuerza</a><a href="rutinas/">Rutinas de gimnasio</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a></nav>
     <nav class="pie-col" aria-label="Nefralis"><b>Nefralis</b><a href="#app">La app</a><a href="#cuenta">Mi cuenta</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a></nav>
     <div class="pie-col"><b>¿Dudas?</b><button class="link-btn" type="button" data-asistente>Pregunta al asistente</button><button class="link-btn" type="button" id="pieBuscar">Buscar en la web</button></div>
   </div>
@@ -2893,8 +2953,8 @@ function copiarTexto(t,msg){
 }
 
 /* ───────── Navegación entre vistas ───────── */
-const VISTAS=['inicio','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
-const NAVB=[['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['inicio','Inicio','inicio'],['aprende','Aprende','libro']];
+const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
+const NAVB=[['inicio','Inicio','inicio'],['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina']];
 $('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}MÁS</a>`;
 $('#navBajo').addEventListener('click',e=>{if(e.target.closest('#navMas')){e.preventDefault();abrirMas()}});
 const alEntrar={};
@@ -2904,7 +2964,7 @@ function irA(v,{scroll=true}={}){
   const antes=vistaActual;vistaActual=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
-    const enMas=['taller','app','versiones','privacidad'].includes(v);
+    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores'].includes(v);
     $$('#navTop a,#navBajo a').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});
@@ -4732,6 +4792,13 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.0',f:'14 de diciembre de 2026',t:'Tres grandes pantallas: calorías, ejercicios y rutinas',p:[
+  'N:Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. 169 alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.',
+  'N:Ejercicios: escribe tu marca y mira en qué escalón estás, de Iniciado a Titán, y a cuánta gente que entrena superas.',
+  'N:Cada alimento, cada ejercicio y cada plantilla de rutina tiene ahora su propia página (410 en total), con su calculadora, sus tablas y sus preguntas frecuentes.',
+  'N:Clasificaciones: alimentos con más proteína, con más proteína por caloría, bajos en calorías, más calóricos y ricos en hidratos.',
+  'M:La barra superior se centra en las tres pantallas; el resto queda en segundo plano.',
+  'M:Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.'],d:1},
  {v:'5.3',f:'14 de diciembre de 2026',t:'Movimiento con oficio',p:[
   'A:Mi cuenta: si «Continuar con Google» todavía no está disponible en la web, el aviso ya no manda a usar una contraseña que las cuentas creadas con Google no tienen.',
   'A:Una curva de animación que nunca llegó a definirse dejaba sin efecto 24 animaciones de las últimas versiones (diálogos, puertas del Inicio, pestañas de la cuenta). Ya funcionan.',
@@ -4919,7 +4986,7 @@ const PRIVACIDAD=[
 /* menú «Más» (móvil) */
 function abrirMas(){
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
-    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
     <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
     <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
   $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
@@ -6789,5 +6856,6 @@ if(['origen','mentores'].includes(location.hash.slice(1)))setTimeout(()=>documen
 
 })();
 </script>
+<script src="assets/sitio.js" defer></script>
 </body>
 </html>

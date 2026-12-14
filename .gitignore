@@ -1,6 +1,8 @@
 # herramientas de trabajo locales (rutas del equipo, parches antiguos, pruebas)
 herramientas/*
 !herramientas/construir.py
+!herramientas/generar_paginas.py
+!herramientas/extraer_nutricion.py
 _perfil/
 test.html
 *.log

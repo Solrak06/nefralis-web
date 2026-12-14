@@ -21,7 +21,7 @@ jobs:
       - name: Preparar el sitio (solo lo que se sirve)
         run: |
           mkdir _sitio
-          cp -r index.html assets .nojekyll _sitio/
+          cp -r index.html assets calorias ejercicios rutinas sitemap.xml robots.txt .nojekyll _sitio/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
