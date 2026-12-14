@@ -456,6 +456,18 @@ pagina('calorias/calculadora-calorias-diarias/', 'calorias', 'Calculadora de cal
 {ANUNCIO}<section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>''',
        [('Calorías', 'calorias/'), ('Calculadora de calorías diarias', 'calorias/calculadora-calorias-diarias/')], [fld])
 
+# ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────
+_n = len(SITEMAP)
+pagina('404/', 'calorias', 'Página no encontrada | Nefralis', 'Esta página no existe. Busca un alimento, un ejercicio o una rutina.',
+       '<section class="s-hero"{FONDO}><div class="s-wrap">{MIGAS}<span class="s-ante">Error 404</span><h1>Aquí no hay <em>nada</em></h1><p class="s-lead">La dirección no existe o ha cambiado. Prueba por aquí:</p>'
+       '<div class="s-chips"><a class="s-btn" href="{R}calorias/">Calorías</a><a class="s-btn sec" href="{R}ejercicios/">Ejercicios</a><a class="s-btn sec" href="{R}rutinas/">Rutinas</a><a class="s-btn sec" href="{R}">Inicio</a></div></div></section>',
+       [('No encontrada', '404/')])
+del SITEMAP[_n:]
+_d = open(os.path.join(web, '404', 'index.html'), encoding='utf8').read().replace('"../', '"' + BASE).replace('data-raiz="' + BASE + '"', 'data-raiz="' + BASE + '"').replace('url(../', 'url(' + BASE)
+_d = _d.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
+open(os.path.join(web, '404.html'), 'w', encoding='utf8', newline='\n').write(_d)
+shutil.rmtree(os.path.join(web, '404'))
+
 # ─────────── sitemap y robots ───────────
 urls = [BASE] + SITEMAP
 open(os.path.join(web, 'sitemap.xml'), 'w', encoding='utf8', newline='\n').write(

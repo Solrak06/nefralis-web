@@ -20,3 +20,15 @@
 .sitio-enlace:active,.sitio-tira:active{transform:scale(.985)}
 /* la barra de la app, por encima del muelle cuando no caben los dos en la misma fila */
 @media (max-width:1120px){html:not(.sitio) .appbar{bottom:calc(var(--nav-h,0px) + 78px + env(safe-area-inset-bottom,0px))}}
+/* portal del entrenador: plan de nutrición y comentarios */
+.ent-zona{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.ent-plan{margin-top:12px}
+.ent-plan-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ent-plan .etq,.ent-zona .etq{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.ent-zona textarea.input{resize:vertical;min-height:56px;font-size:15px;line-height:1.5;font-family:inherit}
+.ent-coms{display:grid;gap:12px;margin-top:10px}
+.ent-com{display:grid;gap:10px;padding:14px;border-radius:14px;background:var(--inner)}
+.ent-com-c{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ent-com-c small{color:var(--fg-3);font-size:13px}
+.ent-resp{font-size:14px;color:var(--fg-2);padding:8px 12px;border-left:2px solid var(--sepia)}
+.ent-com-msg{font-size:13px;color:var(--fg-2);align-self:center}

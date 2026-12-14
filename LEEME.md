@@ -38,7 +38,8 @@ Si cambias ese formato en la app, cambia también `diaAApp` y `appADia` en `fuen
 ## Cuenta de la app (desde la v5.0)
 
 - `fuente/js/9s_cuenta.js` inicia sesión con Firebase Authentication en el proyecto de la app (`nefralis-7e999`) y
-  lee `users/{uid}` y `users/{uid}/sesiones`. **Solo lee**: no escribe nada en la cuenta. No crea cuentas (eso se hace en la app).
+  lee `users/{uid}` y `users/{uid}/sesiones`. No crea cuentas (eso se hace en la app). **Solo escribe en un caso** (v6.0,
+  `9w_entrenador_plan.js`): cuando un entrenador pulsa enviar, guarda el plan de nutrición o el comentario en el árbol de su alumno.
 - La clave que aparece en ese archivo es la clave pública de cliente de Firebase, la misma que va dentro de la app.
   No es un secreto: lo que protege los datos son las reglas de Firestore (`firestore.rules` del proyecto de la app).
 - Para que funcione «Continuar con Google» en la web hay que añadir el dominio `solrak06.github.io` en
@@ -66,3 +67,25 @@ Redes y últimos vídeos: constantes `REDES` y `VIDEOS` en `fuente/js/9q_epico.j
 - **Entrenadores** (`9u_entrenadores.js`): describe el Modo Entrenador Personal de la app y, con la cuenta de un entrenador, lista sus alumnos (`users/{uid}/alumnos`) y sus sesiones.
 - **Mi cuenta** (`9s_cuenta.js`): pestañas Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador. Lee además `friends`, `alumnos`, `mentores` y `planNutricionAsignado`. Sigue siendo solo lectura.
 - Después de publicar, comprueba que GitHub no ha servido archivos vacíos (compara tamaños con `curl`).
+
+## Desde la v6.0: tres pantallas y páginas para buscadores
+
+- **Barra superior:** Calorías, Ejercicios y Rutinas delante; Aprende, Taller, Entrenadores y La app, en pequeño.
+- **Páginas de consulta** (`calorias/`, `ejercicios/`, `rutinas/`, `sitemap.xml`, `robots.txt`, `404.html`): las genera
+  `python herramientas/generar_paginas.py`. No se editan a mano. Una dirección por alimento, ejercicio, músculo, plantilla,
+  clasificación y calculadora. Si la web cambia de dirección (dominio propio), cambia `BASE` en `generar_paginas.py` y en `construir.py`.
+- **Calculadoras compartidas:** `assets/sitio.js` y `assets/sitio.css` (plato de comida, calorías diarias, nivel de fuerza, 1RM,
+  gramos de un alimento). Las usan las páginas de consulta y también `index.html`. Los datos están en `assets/datos/sitio.json`.
+- **Datos:**
+  - `datos/alimentos.json` y `datos/umbrales.json`: `python herramientas/extraer_nutricion.py` (de `TablaAlimentos.kt`,
+    `UmbralesEscalones.kt` y `CatalogoAmpliado.kt` de la app).
+  - `datos/alimentos_extra.json`: `python herramientas/ampliar_alimentos.py CARPETA_USDA` añade alimentos que la app no tiene
+    y la fibra, azúcares, sodio y minerales de todos. Para añadir uno, pon una línea en `EXTRA` y mira con `ver` qué fila elige.
+- **Barra de la app:** sube al deslizar en cualquier pantalla (`barraApp` en `sitio.js`). El mensaje cambia según la sección.
+- **Anuncios (AdSense):** apagados. Para encenderlos, pon el ID de editor en `ADS.cliente` (`assets/sitio.js`). Los huecos son los
+  `<div class="anuncio">` de las páginas de consulta. Antes hay que: tener dominio propio, añadir `ads.txt`, un aviso de cookies
+  con consentimiento y actualizar el apartado 7 de Privacidad (ahora dice que no hay cookies de seguimiento).
+- **Portal del entrenador:** en la ficha de un alumno, proponer plan de nutrición y comentar sesiones (`9w_entrenador_plan.js`).
+  Los campos y límites son los de `firestore.rules` (`planNutricionValido`).
+- **Orden para publicar:** `extraer_nutricion.py` (si cambió la app) → `ampliar_alimentos.py` (si cambian alimentos) →
+  `generar_paginas.py` → `construir.py` → commit y push. El workflow copia también `calorias ejercicios rutinas sitemap.xml robots.txt 404.html`.

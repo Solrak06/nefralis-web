@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 14:26 -->
+<!-- construida 2026-12-14 14:34 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -669,6 +669,18 @@ footer .marca{font-size:15px}
 .sitio-enlace:active,.sitio-tira:active{transform:scale(.985)}
 /* la barra de la app, por encima del muelle cuando no caben los dos en la misma fila */
 @media (max-width:1120px){html:not(.sitio) .appbar{bottom:calc(var(--nav-h,0px) + 78px + env(safe-area-inset-bottom,0px))}}
+/* portal del entrenador: plan de nutrición y comentarios */
+.ent-zona{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.ent-plan{margin-top:12px}
+.ent-plan-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ent-plan .etq,.ent-zona .etq{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.ent-zona textarea.input{resize:vertical;min-height:56px;font-size:15px;line-height:1.5;font-family:inherit}
+.ent-coms{display:grid;gap:12px;margin-top:10px}
+.ent-com{display:grid;gap:10px;padding:14px;border-radius:14px;background:var(--inner)}
+.ent-com-c{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ent-com-c small{color:var(--fg-3);font-size:13px}
+.ent-resp{font-size:14px;color:var(--fg-2);padding:8px 12px;border-left:2px solid var(--sepia)}
+.ent-com-msg{font-size:13px;color:var(--fg-2);align-self:center}
 
 /* ───── estética de la app (DESIGN.md): subtítulo sobre placa oscura y sombra en el texto ───── */
 .sub{background:rgba(0,0,0,.55);border-radius:8px;padding:5px 12px 5px 10px;width:fit-content;max-width:100%}
@@ -4798,6 +4810,7 @@ const VERSIONES_WEB=[
   'N:Cada alimento, cada ejercicio y cada plantilla de rutina tiene ahora su propia página (más de 570 en total), con su calculadora, sus tablas y sus preguntas frecuentes.',
   'N:Cada alimento trae también fibra, azúcares, sal y minerales. Clasificaciones: más proteína, más proteína por caloría, bajos en calorías, más fibra, ricos en hierro, calcio, potasio y magnesio.',
   'N:Páginas por músculo (ejercicios de pecho, de espalda…) con el peso que marca un nivel medio y uno alto, y calculadoras de 1RM y de calorías diarias.',
+  'N:Entrenadores: desde la ficha de un alumno puedes proponerle un plan de nutrición (calorías, macros, agua y nota) y comentar sus últimas sesiones. Le llega a la app y él decide.',
   'M:La barra superior se centra en las tres pantallas; el resto queda en segundo plano.',
   'M:Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.'],d:1},
  {v:'5.3',f:'14 de diciembre de 2026',t:'Movimiento con oficio',p:[
@@ -4974,7 +4987,7 @@ const PRIVACIDAD=[
  ['4. Análisis de comidas con IA','Si analizas una foto de comida, la imagen se envía a un servidor propio en Cloudflare que la pasa a un modelo de IA para estimar alimentos y macros. La imagen no se guarda ni se escribe en ningún registro; solo se conserva el resultado durante 24 horas para no cobrarte dos veces el mismo análisis, y un contador diario de usos. Las fotos de comidas de días anteriores se borran del móvil salvo que elijas conservarlas.'],
  ['5. Para qué se usan','Los datos sociales sirven para enseñar tus publicaciones y sesiones a las personas que elijas y para mantener tus contactos. No se venden, alquilan ni ceden a terceros, ni se usan con fines publicitarios.'],
  ['6. Tus derechos','Puedes exportar todos tus datos en un archivo, restaurarlos, borrar tus publicaciones, bloquear a cualquier persona sin que se le avise, cerrar sesión y eliminar tu cuenta desde la propia app. Al eliminarla, la app te dice por separado qué se borra de la nube y qué de este móvil.'],
- ['7. Esta web','La web no usa cookies de seguimiento ni analítica. Tus rutinas, sesiones, perfil y preferencias se guardan en este navegador y, si has iniciado sesión en claude.ai, en un espacio privado de esta página que solo puedes leer tú. Si pides la opinión de la IA sobre una rutina, el texto de esa rutina y tu perfil (sexo, edad y peso) se envían a Claude para generar la respuesta. Para borrar lo guardado en el navegador, borra los datos del sitio. Si entras con tu cuenta de Nefralis, el acceso lo gestiona Firebase Authentication (la web nunca ve ni guarda tu contraseña) y la página lee de tu cuenta tu perfil y tus sesiones para enseñártelos: no escribe, no modifica ni borra nada, y no los envía a ningún otro sitio. La sesión queda guardada en este navegador hasta que pulses Cerrar sesión. El asistente funciona dentro de la página: tus preguntas no salen de tu navegador.'],
+ ['7. Esta web','La web no usa cookies de seguimiento ni analítica. Tus rutinas, sesiones, perfil y preferencias se guardan en este navegador y, si has iniciado sesión en claude.ai, en un espacio privado de esta página que solo puedes leer tú. Si pides la opinión de la IA sobre una rutina, el texto de esa rutina y tu perfil (sexo, edad y peso) se envían a Claude para generar la respuesta. Para borrar lo guardado en el navegador, borra los datos del sitio. Si entras con tu cuenta de Nefralis, el acceso lo gestiona Firebase Authentication (la web nunca ve ni guarda tu contraseña) y la página lee de tu cuenta tu perfil y tus sesiones para enseñártelos y no los envía a ningún otro sitio. No modifica ni borra tus datos; la única excepción es el modo entrenador: si tú lo pulsas, guarda en la cuenta de tu alumno el comentario o el plan de nutrición que le propones. La tabla de calorías y las calculadoras funcionan en tu navegador: lo que apuntas no se envía a ningún servidor. La sesión queda guardada en este navegador hasta que pulses Cerrar sesión. El asistente funciona dentro de la página: tus preguntas no salen de tu navegador.'],
  ['8. Cambios','Esta política se actualiza cuando cambia la app, la web o la ley. La fecha de abajo indica la última revisión, y los cambios relevantes se anotan en Versiones.'],
  ['9. Contacto','Para cualquier duda sobre privacidad o para pedir que se borre tu cuenta: '+(CONTACTO||'escribe desde la app (Ajustes → Información → Feedback) o por nuestras redes.')]
 ];
@@ -6403,7 +6416,7 @@ function pintarAcceso(raiz){
   raiz.innerHTML=`<div class="acceso">
     <div class="acceso-arte"><img src="assets/video/presentacion.jpg" alt="">
       <h2>Tu progreso,<br><em>también aquí.</em></h2>
-      <ul><li>Tus sesiones de la app, serie a serie.</li><li>Mejores marcas y 1RM estimado de cada ejercicio.</li><li>Volumen por semana, constancia y músculos trabajados.</li><li>Solo lectura: la web no cambia nada de tu cuenta.</li></ul>
+      <ul><li>Tus sesiones de la app, serie a serie.</li><li>Mejores marcas y 1RM estimado de cada ejercicio.</li><li>Volumen por semana, constancia y músculos trabajados.</li><li>La web no cambia tus datos. Si eres entrenador, puedes comentar y proponer planes a tus alumnos.</li></ul>
     </div>
     <form class="acceso-form" id="accForm" novalidate>
       <span class="sub">Mi cuenta</span>
@@ -6591,7 +6604,7 @@ function vistaPerfil(p,demo){
     <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue" style="margin:10px 0 14px">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
       <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" id="ctaJSON">Descargar todo (JSON)</button><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Sesiones en CSV</button></div></div>
       ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue" style="margin:10px 0 14px">La contraseña la gestiona Firebase: esta web no la ve ni la guarda.</p><div class="fila-btns">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'<button class="btn btn-sec btn-peq" type="button" id="ctaClave">Cambiar mi contraseña</button>':''}<button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
-      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">Solo lectura: no publica, no comenta y no cambia nada. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
+      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">No publica ni cambia nada tuyo. Si eres entrenador, puedes comentar las sesiones de tus alumnos y proponerles un plan de nutrición. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
 }
 async function cargarSocial(){
   if(CUENTA.estado==='demo'){
@@ -6794,7 +6807,7 @@ function pintarEntrenadores(){
       <a class="ent-u rv8" href="#ejercicios"><img src="assets/ilustraciones/casco.webp" alt=""><div><h3>216 ejercicios con ficha</h3><p>Ejecución, errores típicos y alternativas para explicar la técnica.</p></div></a>
       <a class="ent-u rv8" href="#taller"><img src="assets/ilustraciones/estadisticas.webp" alt=""><div><h3>Calculadoras</h3><p>1RM y carga del día, calorías y proteína, discos por lado y calentamiento.</p></div></a>
     </div>
-    <p class="nota" style="margin-top:18px">El alumno decide: es él quien pide vincularse y puede quitarte como entrenador cuando quiera. Desde la web solo se consulta; los comentarios, las rutinas y los planes se envían desde la app.</p>
+    <p class="nota" style="margin-top:18px">El alumno decide: es él quien pide vincularse y puede quitarte como entrenador cuando quiera. Desde la web puedes ver sus sesiones, comentarlas y proponerle un plan de nutrición; las rutinas se le envían desde la app.</p>
   </div></section>`;
   $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
   requestAnimationFrame(()=>prepararRv8(raiz));
@@ -6838,6 +6851,76 @@ function contarCuenta(raiz){
 let dlgRapido=false;
 const _abrirDialogo9=abrirDialogo;abrirDialogo=function(o){if(!dlg.open||dlgRapido)dlg.classList.toggle('rapido',dlgRapido);dlgRapido=false;return _abrirDialogo9(o)};
 const _abrirBuscador9=abrirBuscador;abrirBuscador=function(){dlgRapido=true;try{return _abrirBuscador9.apply(this,arguments)}finally{dlgRapido=false}};
+
+/* ═════════════ v6.0 · Portal del entrenador: proponer el plan de nutrición y comentar sesiones ═════════════
+   Lo único que la web escribe en la cuenta, y solo cuando el entrenador pulsa el botón. Son las dos
+   cosas que firestore.rules deja hacer al entrenador en el árbol del alumno:
+   · users/{alumno}/planNutricionAsignado/{entrenador}: mismos campos y límites que planNutricionValido.
+   · users/{alumno}/sesiones/{id}: solo comentarioEntrenador, comentarioEntrenadorUid y comentarioEntrenadorNombre
+     (y, al borrar el comentario, la respuesta del alumno, igual que hace la app en AlumnoDetalleScreen). */
+const PLAN_LIM={kcalMin:[1200,4900],kcalMax:[1300,5000],proteina:[0,500],carbohidratos:[0,900],grasas:[0,400],agua:[4,20]};
+{const _verPersona0=verPersona;
+verPersona=async function(uid,rol){
+  await _verPersona0(uid,rol);
+  if(rol!=='alumno'||CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario)return;
+  const cuerpo=$('#dlgCaja .dlg-cuerpo');if(!cuerpo)return;
+  const z=document.createElement('div');z.className='ent-zona';cuerpo.appendChild(z);
+  panelEntrenador(z,uid);
+}}
+async function panelEntrenador(z,uid){
+  const {fs,db}=fb,yo=CUENTA.usuario.uid,nombre=nombreCuenta().slice(0,80),ref=fs.doc(db,'users',uid,'planNutricionAsignado',yo);
+  z.innerHTML=`<span class="sub" style="margin-top:24px">Plan de nutrición para tu alumno</span><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
+  let plan=null,leido=true,ses=[];
+  try{const d=await fs.getDoc(ref);plan=d.exists()?d.data():null}catch(e){leido=false}
+  try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(6)));ses=q.docs.map(x=>Object.assign({id:x.id},x.data()))}catch(e){}
+  if(!z.isConnected)return;
+  const v=k=>plan&&plan[k]!=null?plan[k]:'';
+  const campo=(k,t,ph,extra='')=>`<label class="campo"><span class="etq">${t}</span><input name="${k}" type="number" inputmode="numeric" step="1" min="${PLAN_LIM[k][0]}" max="${PLAN_LIM[k][1]}" value="${esc(v(k))}" placeholder="${ph}" ${extra}></label>`;
+  const estado=plan?({pendiente:'Pendiente: tu alumno aún no ha respondido',aceptado:'Aceptado por tu alumno',aceptada:'Aceptado por tu alumno',rechazado:'Rechazado por tu alumno',rechazada:'Rechazado por tu alumno'}[plan.estado]||String(plan.estado||'')):'';
+  z.innerHTML=`<span class="sub" style="margin-top:24px">Plan de nutrición para tu alumno</span>
+    ${!leido?'<p class="acceso-error" style="margin-top:10px">No se ha podido comprobar si ya le has propuesto un plan. Puedes enviarlo igualmente.</p>':plan?`<p class="acceso-ok" style="margin-top:10px">Ya le has propuesto un plan. ${esc(estado)}. Si envías otro, sustituye al anterior y vuelve a quedar pendiente.</p>`:'<p class="tenue" style="margin-top:8px;font-size:14px">Le llega a la app como propuesta: él decide si la acepta.</p>'}
+    <form class="ent-plan" id="entPlan" novalidate>
+      <div class="ent-plan-f">${campo('kcalMin','Calorías mínimas','2000')}${campo('kcalMax','Calorías máximas','2300')}${campo('proteina','Proteína (g)','150')}${campo('carbohidratos','Hidratos (g)','250')}${campo('grasas','Grasas (g)','70')}${campo('agua','Vasos de agua (opcional)','8')}</div>
+      <label class="campo" style="margin-top:12px"><span class="etq">Nota para tu alumno (opcional)</span><textarea name="nota" maxlength="300" rows="2" class="input" placeholder="Por ejemplo: reparte la proteína en 4 comidas.">${esc(v('nota'))}</textarea></label>
+      <p class="tenue" id="entPlanKcal" style="font-size:13px;margin-top:8px"></p>
+      <div id="entPlanMsg" aria-live="polite" style="margin-top:10px"></div>
+      <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="submit">${plan?'Enviar plan nuevo':'Enviar propuesta'}</button>${plan?'<button class="btn btn-sec btn-peq" type="button" id="entPlanQuitar">Retirar mi plan</button>':''}</div>
+    </form>
+    ${ses.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${ses.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
+      <textarea class="input" rows="2" maxlength="500" placeholder="Escribe un comentario para tu alumno…">${esc(String(s.comentarioEntrenador||''))}</textarea>
+      ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
+      <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-guardar>Guardar comentario</button><span class="ent-com-msg" aria-live="polite"></span></div></div>`).join('')}</div>`:''}`;
+  const f=$('#entPlan',z),msg=$('#entPlanMsg',z),pon=(t,ok)=>{msg.innerHTML=t?`<p class="${ok?'acceso-ok':'acceso-error'}">${esc(t)}</p>`:''};
+  const leeN=k=>{const x=f.elements[k].value.trim();return x===''?null:Number(x)};
+  const suma=()=>{const p=leeN('proteina'),h=leeN('carbohidratos'),g=leeN('grasas');$('#entPlanKcal',z).textContent=p!=null&&h!=null&&g!=null?`Esos macros suman ${Math.round(p*4+h*4+g*9).toLocaleString('es-ES')} kcal.`:''};
+  f.addEventListener('input',suma);suma();
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const d={};
+    for(const k of ['kcalMin','kcalMax','proteina','carbohidratos','grasas']){const x=leeN(k);
+      if(x==null||!Number.isInteger(x)||x<PLAN_LIM[k][0]||x>PLAN_LIM[k][1]){pon(`Revisa «${f.elements[k].closest('label').querySelector('.etq').textContent}»: un número entero entre ${PLAN_LIM[k][0]} y ${PLAN_LIM[k][1]}.`);f.elements[k].focus();return}d[k]=x}
+    if(d.kcalMax-d.kcalMin<100){pon('Entre las calorías mínimas y las máximas tiene que haber al menos 100 kcal.');f.elements.kcalMax.focus();return}
+    const agua=leeN('agua');
+    if(agua!=null){if(!Number.isInteger(agua)||agua<4||agua>20){pon('Los vasos de agua van de 4 a 20. Déjalo vacío si no quieres indicarlo.');f.elements.agua.focus();return}d.agua=agua}
+    Object.assign(d,{nota:f.elements.nota.value.trim().slice(0,300),entrenadorUid:yo,entrenadorNombre:nombre,creadoEn:fs.serverTimestamp(),estado:'pendiente'});
+    const b=f.querySelector('[type=submit]');b.disabled=true;pon('');
+    try{await fs.setDoc(ref,d);pon('Propuesta enviada. Tu alumno la verá en la app y decidirá si la acepta.',true);toast('Plan enviado')}
+    catch(err){console.error(err);pon(err&&err.code==='permission-denied'?'El servidor no ha aceptado el plan. Comprueba que sigues siendo su entrenador en la app.':'No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.')}
+    b.disabled=false;
+  });
+  const q=$('#entPlanQuitar',z);
+  if(q)q.onclick=async()=>{q.disabled=true;try{await fs.deleteDoc(ref);toast('Plan retirado');const n=z.cloneNode(false);z.replaceWith(n);panelEntrenador(n,uid)}catch(err){pon('No se ha podido retirar el plan.');q.disabled=false}};
+  z.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-guardar]');if(!b)return;
+    const caja=b.closest('.ent-com'),txt=$('textarea',caja).value.trim(),m=$('.ent-com-msg',caja);b.disabled=true;m.textContent='';
+    try{
+      await fs.updateDoc(fs.doc(db,'users',uid,'sesiones',caja.dataset.id),txt?{comentarioEntrenador:txt,comentarioEntrenadorUid:yo,comentarioEntrenadorNombre:nombre}
+        :{comentarioEntrenador:'',comentarioEntrenadorUid:'',comentarioEntrenadorNombre:'',respuestaAlumno:'',respuestaAlumnoEn:0});
+      m.textContent=txt?'Guardado':'Comentario borrado';
+    }catch(err){console.error(err);m.textContent=err&&err.code==='permission-denied'?'El servidor no lo ha permitido':'No se ha podido guardar'}
+    b.disabled=false;
+  });
+}
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();

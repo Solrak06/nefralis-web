@@ -118,7 +118,7 @@ function pintarAcceso(raiz){
   raiz.innerHTML=`<div class="acceso">
     <div class="acceso-arte"><img src="assets/video/presentacion.jpg" alt="">
       <h2>Tu progreso,<br><em>también aquí.</em></h2>
-      <ul><li>Tus sesiones de la app, serie a serie.</li><li>Mejores marcas y 1RM estimado de cada ejercicio.</li><li>Volumen por semana, constancia y músculos trabajados.</li><li>Solo lectura: la web no cambia nada de tu cuenta.</li></ul>
+      <ul><li>Tus sesiones de la app, serie a serie.</li><li>Mejores marcas y 1RM estimado de cada ejercicio.</li><li>Volumen por semana, constancia y músculos trabajados.</li><li>La web no cambia tus datos. Si eres entrenador, puedes comentar y proponer planes a tus alumnos.</li></ul>
     </div>
     <form class="acceso-form" id="accForm" novalidate>
       <span class="sub">Mi cuenta</span>
@@ -306,7 +306,7 @@ function vistaPerfil(p,demo){
     <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue" style="margin:10px 0 14px">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
       <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" id="ctaJSON">Descargar todo (JSON)</button><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Sesiones en CSV</button></div></div>
       ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue" style="margin:10px 0 14px">La contraseña la gestiona Firebase: esta web no la ve ni la guarda.</p><div class="fila-btns">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'<button class="btn btn-sec btn-peq" type="button" id="ctaClave">Cambiar mi contraseña</button>':''}<button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
-      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">Solo lectura: no publica, no comenta y no cambia nada. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
+      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">No publica ni cambia nada tuyo. Si eres entrenador, puedes comentar las sesiones de tus alumnos y proponerles un plan de nutrición. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
 }
 async function cargarSocial(){
   if(CUENTA.estado==='demo'){

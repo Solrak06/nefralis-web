@@ -3,6 +3,7 @@ herramientas/*
 !herramientas/construir.py
 !herramientas/generar_paginas.py
 !herramientas/extraer_nutricion.py
+!herramientas/ampliar_alimentos.py
 _perfil/
 test.html
 *.log

@@ -206,7 +206,7 @@ function barraApp(){
   let cerrada=false,t=0;
   const mira=()=>{t=0;if(cerrada)return;const enApp=!document.documentElement.classList.contains('sitio')&&['#app','#cuenta'].includes(location.hash);
     const ver=scrollY>360&&!enApp&&!document.querySelector('dialog[open]');if(ver&&!bar.classList.contains('sube'))texto();bar.classList.toggle('sube',ver)};
-  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(mira)},{passive:true});addEventListener('hashchange',()=>setTimeout(mira,60));
+  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(mira)},{passive:true});addEventListener('hashchange',()=>setTimeout(()=>{texto();mira()},60));
   $('button',bar).addEventListener('click',()=>{cerrada=true;bar.classList.remove('sube');try{sessionStorage.setItem('nef_appbar_cerrada','1')}catch(e){}});
   mira();
 }
