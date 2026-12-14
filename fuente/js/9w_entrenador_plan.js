@@ -35,6 +35,7 @@ async function panelEntrenador(z,uid){
     ${ses.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${ses.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
       <textarea class="input" rows="2" maxlength="500" placeholder="Escribe un comentario para tu alumno…">${esc(String(s.comentarioEntrenador||''))}</textarea>
       ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
+      ${!s.respuestaAlumno&&vistaIndicacion(s)?`<p class="ent-vista">La vio al empezar a entrenar · ${new Date(vistaIndicacion(s)).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>`:''}
       <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-guardar>Guardar comentario</button><span class="ent-com-msg" aria-live="polite"></span></div></div>`).join('')}</div>`:''}`;
   const f=$('#entPlan',z),msg=$('#entPlanMsg',z),pon=(t,ok)=>{msg.innerHTML=t?`<p class="${ok?'acceso-ok':'acceso-error'}">${esc(t)}</p>`:''};
   const leeN=k=>{const x=f.elements[k].value.trim();return x===''?null:Number(x)};

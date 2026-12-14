@@ -60,7 +60,7 @@ function pintarEntrenadores(){
   if(!dentro)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Entra con tu cuenta de entrenador</h3><p>Verás aquí a tus alumnos, con sus últimas sesiones, su constancia y sus mejores marcas, en una pantalla grande.</p></div><a class="btn btn-pri" href="#cuenta">Entrar</a></div>`;
   else if(!esEnt)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Tu cuenta no tiene activado el modo entrenador</h3><p>Actívalo en la app (Ajustes → Social → Modo Entrenador Personal) y vuelve: tus alumnos aparecerán aquí.</p></div><a class="btn btn-sec" href="#cuenta">Mi cuenta</a></div>`;
   else if(al===null)panel=`<div class="ent-panel"><div class="esqueleto" style="height:90px;flex:1"></div></div>`;
-  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
+  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
   raiz.innerHTML=`
   <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
     <span class="eyebrow-oro">Para entrenadores personales</span>

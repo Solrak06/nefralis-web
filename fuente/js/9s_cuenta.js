@@ -297,7 +297,7 @@ function musculosDe(d,dias){const hoy=Date.now(),musc={};d.sesiones.filter(s=>s.
 function podio(marcas){const o=[marcas[1],marcas[0],marcas[2]],cl=['plata','oro','bronce'],n=['II','I','III'];
   return `<div class="podio">${o.map((m,i)=>m?`<button type="button" class="podio-p ${cl[i]}" data-m="${marcas.indexOf(m)}"><span class="pm-rm">${fmt(m.rm)}<i>kg</i></span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps}</small><span class="peana-p">${n[i]}</span></button>`:'<span></span>').join('')}</div>`}
 const persona=(p,extra='')=>{const f=/^https:\/\//.test(p.fotoPerfilUrl||'')?`<img src="${esc(p.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(p.nombre||'?').trim()[0]||'?').toUpperCase());
-  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?' · ejemplo':''}</small></span><span class="ir">Ver ›</span></button>`};
+  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?(p.vivo||p.gymbro||p.friendCode?' · ejemplo':'Ejemplo'):''}</small></span><span class="ir">Ver ›</span></button>`};
 
 function vistaPest(d,r,demo){
   const p=CUENTA.perfil||{};ESCAL.c=demo?(ESCAL.demo||{pc:80,sexo:'h'}):cuerpoMio();
@@ -317,7 +317,7 @@ function vistaPest(d,r,demo){
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador)h+=`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
+    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
     h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídeselo desde su perfil en la app.</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
@@ -427,7 +427,7 @@ function vistaPerfil(p,demo){
 async function cargarSocial(){
   if(CUENTA.estado==='demo'){
     const ej=(n,x)=>Object.assign({uid:'demo-'+n,nombre:n,friendCode:'',demo:true},x||{}),h=Date.now();
-    SOCIAL.amigos=[ej('Lucía',{vivo:{rutinaNombre:'Pierna · Fuerza',iniciadaEn:h-25*6e4}}),ej('Mateo'),ej('Sara')];SOCIAL.alumnos=[];SOCIAL.mentores=[];SOCIAL.planes=[];SOCIAL.solicitudes=[{nombre:'Diego'}];
+    SOCIAL.amigos=[ej('Lucía',{vivo:{rutinaNombre:'Pierna · Fuerza',iniciadaEn:h-25*6e4}}),ej('Mateo'),ej('Sara')];revisionDemo();SOCIAL.mentores=[];SOCIAL.planes=[];SOCIAL.solicitudes=[{nombre:'Diego'}];
     SOCIAL.recibidas=[{rutinaNombre:'Torso express',emisorNombre:'Mateo',timestamp:h-3*864e5,estado:'pendiente',ejercicios:[{nombre:'Press banca con barra',numSeries:4,orden:0},{nombre:'Remo con barra',numSeries:4,orden:1},{nombre:'Press militar con barra',numSeries:3,orden:2}]}];
     SOCIAL.eventos=[{titulo:'Sábado de pierna',fechaInicio:h+3*864e5,gimnasio:'Gimnasio de ejemplo',autorNombre:'Lucía',asistentes:['a','b','c'],descripcion:'Sentadilla pesada y después café.'}];
     SOCIAL.ranking={'Press banca con barra':[{nombre:'Ejemplo',yo:true,pesoKg:75,reps:6},{nombre:'Mateo',pesoKg:85,reps:5},{nombre:'Lucía',pesoKg:50,reps:8},{nombre:'Sara',pesoKg:57.5,reps:6}],'Sentadilla con barra':[{nombre:'Ejemplo',yo:true,pesoKg:100,reps:7},{nombre:'Mateo',pesoKg:120,reps:5},{nombre:'Lucía',pesoKg:80,reps:6}]};
@@ -443,7 +443,7 @@ async function cargarSocial(){
     lee(uid,'publicaciones',[fs.orderBy('timestamp','desc'),fs.limit(12)]),lee(uid,'prsPublicos')]);
   const orden=(a,b)=>String(a.nombre||'').localeCompare(String(b.nombre||''),'es'),gyb=new Set(gy.map(g=>g.uid));
   am.forEach(a=>{a.gymbro=gyb.has(a.uid)});
-  SOCIAL.amigos=am.sort((a,b)=>(b.gymbro-a.gymbro)||orden(a,b));SOCIAL.alumnos=al.sort(orden);SOCIAL.mentores=me;SOCIAL.planes=pl;SOCIAL.solicitudes=sol;SOCIAL.recibidas=rec;SOCIAL.eventos=ev;
+  SOCIAL.amigos=am.sort((a,b)=>(b.gymbro-a.gymbro)||orden(a,b));SOCIAL.alumnos=al.sort(orden);REVISION=null;SOCIAL.mentores=me;SOCIAL.planes=pl;SOCIAL.solicitudes=sol;SOCIAL.recibidas=rec;SOCIAL.eventos=ev;
   SOCIAL.muro=null;SOCIAL.ranking=null;
   const repinta=()=>{if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores()};
   repinta();

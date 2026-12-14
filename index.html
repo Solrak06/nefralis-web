@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 23:20 -->
+<!-- construida 2026-12-14 23:47 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2643,6 +2643,54 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 @media (max-width:900px){.eco-tri{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.eco-puerta,.eco-puerta:hover{transition:none;transform:none}}
 
+/* ═════════════ v6.4 · «Necesitan un vistazo» del entrenador (dosier §06) ═════════════ */
+.rev-caja{padding:16px 18px 18px;border-radius:20px;border:1px solid rgba(var(--accent-rgb),.26);background:linear-gradient(180deg,rgba(var(--accent-rgb),.07),rgba(255,255,255,.015) 70%)}
+.cta-rejilla>.rev-caja,.cta-panel>.rev-caja{margin-bottom:0}
+.rev-cab{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px}
+.rev-cab .sub{margin:0;white-space:nowrap}
+.rev-por{white-space:nowrap;margin-left:auto;background:none;border:0;color:#7FCBE3;font:700 13px/1 var(--f-sans);letter-spacing:.03em;padding:0 6px;min-height:44px;cursor:pointer;border-radius:10px}
+.rev-por:hover{text-decoration:underline;text-underline-offset:3px}
+.rev-crit{margin-top:4px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);font-size:14px;color:var(--fg-2);line-height:1.5;max-width:680px}
+.rev-crit ul{margin:8px 0 0;padding-left:18px}.rev-crit li+li{margin-top:4px}
+.rev-lista{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.rev-f{--c:var(--fg-3);position:relative;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.rev-f::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
+.rev-f.m-desaparecido{--c:var(--warn)}
+.rev-f.m-sesiones_sin_comentar{--c:var(--accent)}
+.rev-abrir{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:6px 4px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;border-radius:12px;min-height:52px}
+.rev-abrir:hover b{text-decoration:underline;text-underline-offset:3px}
+.rev-abrir .pf{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-family:var(--f-display);font-weight:700;font-size:17px;color:#1a1408;background:linear-gradient(145deg,#E6C98A,#8E7440)}
+.rev-abrir .pf img{width:100%;height:100%;object-fit:cover}
+.rev-t{display:grid;gap:2px;min-width:0}
+.rev-t b{font-size:15px;line-height:1.25}
+.rev-t small{font-size:13.5px;line-height:1.35;color:var(--fg-2)}
+.rev-t em{font-style:normal;font-size:12.5px;line-height:1.35;color:#7FCBE3}
+.rev-vacio{margin-top:10px;color:var(--fg-2);font-size:14.5px}
+.rev-apl{margin-top:12px;font-size:14px}
+.rev-apl summary{cursor:pointer;color:var(--fg-2);font-weight:600;min-height:40px;display:flex;align-items:center;width:fit-content}
+.rev-apl ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.rev-apl li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.rev-apl li span{display:grid;gap:2px}.rev-apl small{color:var(--fg-3)}
+.rev-form{display:grid}
+.rev-quien{display:grid;gap:2px;margin:0}.rev-quien small{color:var(--fg-2)}
+.rev-form fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+.rev-form legend{font-weight:700;font-size:14.5px;margin-bottom:6px;padding:0}
+.rev-op{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);margin-top:6px;cursor:pointer;min-height:46px;transition:border-color .15s,background .15s}
+.rev-op:hover{border-color:var(--line-2)}
+.rev-op:has(input:checked){border-color:rgba(var(--accent-rgb),.7);background:rgba(var(--accent-rgb),.1)}
+.rev-op input{accent-color:var(--accent);margin:0}
+.rev-dur{display:flex;gap:8px;flex-wrap:wrap}.rev-dur .rev-op{margin-top:0}
+.rev-form .nota{margin-top:14px}
+.rev-form .fila-btns{margin-top:14px}
+.ent-vista{font-size:13px;color:#7FCBE3;margin:6px 0 0}
+@media (max-width:560px){
+  .rev-cab .sub{letter-spacing:.12em}
+  .rev-f{flex-wrap:wrap;row-gap:2px;padding-bottom:10px}
+  .rev-abrir{flex:1 1 100%}
+  .rev-f>.btn{margin-left:56px}
+  .rev-apl li{flex-wrap:wrap}
+}
+
 </style>
 </head>
 <body>
@@ -5212,6 +5260,12 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.4',f:'14 de diciembre de 2026',t:'La revisión del entrenador, también aquí',p:[
+  'N:Si eres entrenador, tu cuenta y la página de entrenadores te dicen qué alumnos necesitan un vistazo, con las mismas tres razones y las mismas frases que la app.',
+  'N:Puedes aplazar una revisión con su motivo (pausa planificada, entrena menos días a propósito o ya lo has hablado). Si al terminar el motivo sigue, el aviso vuelve y te dice por qué.',
+  'N:En los comentarios de cada sesión ves cuándo lo vio tu alumno al empezar a entrenar.',
+  'M:La cuenta de ejemplo enseña también la parte del entrenador.',
+  'M:Los avisos ya no dicen «no ha entrenado»: dicen «no ha registrado ninguna sesión», que es lo que se ve.']},
  {v:'6.3',f:'14 de diciembre de 2026',t:'Entrenadores, gimnasios y planes',p:[
   'N:Precios: lo que la app hace hoy, Nefralis Pro con un precio previsto de 4,99 € al mes y los planes para entrenadores y gimnasios, en diseño.',
   'N:Gimnasios y comunidad: tus máquinas con sus ajustes y su propio historial, el piloto de sala con códigos QR y la comunidad por etapas, de dos gymbros a retos entre gimnasios.',
@@ -7037,7 +7091,7 @@ function musculosDe(d,dias){const hoy=Date.now(),musc={};d.sesiones.filter(s=>s.
 function podio(marcas){const o=[marcas[1],marcas[0],marcas[2]],cl=['plata','oro','bronce'],n=['II','I','III'];
   return `<div class="podio">${o.map((m,i)=>m?`<button type="button" class="podio-p ${cl[i]}" data-m="${marcas.indexOf(m)}"><span class="pm-rm">${fmt(m.rm)}<i>kg</i></span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps}</small><span class="peana-p">${n[i]}</span></button>`:'<span></span>').join('')}</div>`}
 const persona=(p,extra='')=>{const f=/^https:\/\//.test(p.fotoPerfilUrl||'')?`<img src="${esc(p.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(p.nombre||'?').trim()[0]||'?').toUpperCase());
-  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?' · ejemplo':''}</small></span><span class="ir">Ver ›</span></button>`};
+  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?(p.vivo||p.gymbro||p.friendCode?' · ejemplo':'Ejemplo'):''}</small></span><span class="ir">Ver ›</span></button>`};
 
 function vistaPest(d,r,demo){
   const p=CUENTA.perfil||{};ESCAL.c=demo?(ESCAL.demo||{pc:80,sexo:'h'}):cuerpoMio();
@@ -7057,7 +7111,7 @@ function vistaPest(d,r,demo){
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador)h+=`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
+    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
     h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídeselo desde su perfil en la app.</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
@@ -7167,7 +7221,7 @@ function vistaPerfil(p,demo){
 async function cargarSocial(){
   if(CUENTA.estado==='demo'){
     const ej=(n,x)=>Object.assign({uid:'demo-'+n,nombre:n,friendCode:'',demo:true},x||{}),h=Date.now();
-    SOCIAL.amigos=[ej('Lucía',{vivo:{rutinaNombre:'Pierna · Fuerza',iniciadaEn:h-25*6e4}}),ej('Mateo'),ej('Sara')];SOCIAL.alumnos=[];SOCIAL.mentores=[];SOCIAL.planes=[];SOCIAL.solicitudes=[{nombre:'Diego'}];
+    SOCIAL.amigos=[ej('Lucía',{vivo:{rutinaNombre:'Pierna · Fuerza',iniciadaEn:h-25*6e4}}),ej('Mateo'),ej('Sara')];revisionDemo();SOCIAL.mentores=[];SOCIAL.planes=[];SOCIAL.solicitudes=[{nombre:'Diego'}];
     SOCIAL.recibidas=[{rutinaNombre:'Torso express',emisorNombre:'Mateo',timestamp:h-3*864e5,estado:'pendiente',ejercicios:[{nombre:'Press banca con barra',numSeries:4,orden:0},{nombre:'Remo con barra',numSeries:4,orden:1},{nombre:'Press militar con barra',numSeries:3,orden:2}]}];
     SOCIAL.eventos=[{titulo:'Sábado de pierna',fechaInicio:h+3*864e5,gimnasio:'Gimnasio de ejemplo',autorNombre:'Lucía',asistentes:['a','b','c'],descripcion:'Sentadilla pesada y después café.'}];
     SOCIAL.ranking={'Press banca con barra':[{nombre:'Ejemplo',yo:true,pesoKg:75,reps:6},{nombre:'Mateo',pesoKg:85,reps:5},{nombre:'Lucía',pesoKg:50,reps:8},{nombre:'Sara',pesoKg:57.5,reps:6}],'Sentadilla con barra':[{nombre:'Ejemplo',yo:true,pesoKg:100,reps:7},{nombre:'Mateo',pesoKg:120,reps:5},{nombre:'Lucía',pesoKg:80,reps:6}]};
@@ -7183,7 +7237,7 @@ async function cargarSocial(){
     lee(uid,'publicaciones',[fs.orderBy('timestamp','desc'),fs.limit(12)]),lee(uid,'prsPublicos')]);
   const orden=(a,b)=>String(a.nombre||'').localeCompare(String(b.nombre||''),'es'),gyb=new Set(gy.map(g=>g.uid));
   am.forEach(a=>{a.gymbro=gyb.has(a.uid)});
-  SOCIAL.amigos=am.sort((a,b)=>(b.gymbro-a.gymbro)||orden(a,b));SOCIAL.alumnos=al.sort(orden);SOCIAL.mentores=me;SOCIAL.planes=pl;SOCIAL.solicitudes=sol;SOCIAL.recibidas=rec;SOCIAL.eventos=ev;
+  SOCIAL.amigos=am.sort((a,b)=>(b.gymbro-a.gymbro)||orden(a,b));SOCIAL.alumnos=al.sort(orden);REVISION=null;SOCIAL.mentores=me;SOCIAL.planes=pl;SOCIAL.solicitudes=sol;SOCIAL.recibidas=rec;SOCIAL.eventos=ev;
   SOCIAL.muro=null;SOCIAL.ranking=null;
   const repinta=()=>{if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores()};
   repinta();
@@ -7392,7 +7446,7 @@ function pintarEntrenadores(){
   if(!dentro)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Entra con tu cuenta de entrenador</h3><p>Verás aquí a tus alumnos, con sus últimas sesiones, su constancia y sus mejores marcas, en una pantalla grande.</p></div><a class="btn btn-pri" href="#cuenta">Entrar</a></div>`;
   else if(!esEnt)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Tu cuenta no tiene activado el modo entrenador</h3><p>Actívalo en la app (Ajustes → Social → Modo Entrenador Personal) y vuelve: tus alumnos aparecerán aquí.</p></div><a class="btn btn-sec" href="#cuenta">Mi cuenta</a></div>`;
   else if(al===null)panel=`<div class="ent-panel"><div class="esqueleto" style="height:90px;flex:1"></div></div>`;
-  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
+  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
   raiz.innerHTML=`
   <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
     <span class="eyebrow-oro">Para entrenadores personales</span>
@@ -7499,6 +7553,7 @@ async function panelEntrenador(z,uid){
     ${ses.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${ses.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
       <textarea class="input" rows="2" maxlength="500" placeholder="Escribe un comentario para tu alumno…">${esc(String(s.comentarioEntrenador||''))}</textarea>
       ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
+      ${!s.respuestaAlumno&&vistaIndicacion(s)?`<p class="ent-vista">La vio al empezar a entrenar · ${new Date(vistaIndicacion(s)).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>`:''}
       <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-guardar>Guardar comentario</button><span class="ent-com-msg" aria-live="polite"></span></div></div>`).join('')}</div>`:''}`;
   const f=$('#entPlan',z),msg=$('#entPlanMsg',z),pon=(t,ok)=>{msg.innerHTML=t?`<p class="${ok?'acceso-ok':'acceso-error'}">${esc(t)}</p>`:''};
   const leeN=k=>{const x=f.elements[k].value.trim();return x===''?null:Number(x)};
@@ -7871,6 +7926,136 @@ alEntrar.precios=pintarPrecios;
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();l.unshift(
   {tipo:'Sección',t:'Precios y planes',d:'Nefralis Pro por 4,99 € al mes (previsto) y planes para entrenadores y gimnasios',ir:()=>{location.hash='precios'}},
   {tipo:'Sección',t:'Gimnasios y comunidad',d:'Tus máquinas con sus ajustes, historial por máquina, piloto de sala y gymbros',ir:()=>{location.hash='gimnasios'}});return l}}
+
+/* ═════════════ v6.4 · «Necesitan un vistazo» también en la web (dosier §06, ENT-03) ═════════════
+   Las mismas tres razones, el mismo orden y las mismas frases que RevisionAlumnos.kt en la app,
+   para que un alumno no salga por una cosa en el móvil y por otra en el ordenador:
+   1. Lleva 10 días o más sin registrar nada.
+   2. Tiene sesiones de los últimos 30 días sin comentar.
+   3. Pasaron 5 días desde la última rutina que le mandaste y no hay sesiones registradas después.
+   «Sin registros» no es «no ha entrenado»: las frases dicen solo lo que se ve.
+   Lee lo mismo que la app (permisos del alumno, sus 40 últimas sesiones y las 5 últimas rutinas
+   que le mandaste). No escribe nada en la cuenta: «Aplazar» se guarda en este navegador. */
+const REV={sinAparecer:10,graciaRutina:5,ventana:30,recuerdo:30};
+const REV_CRITERIOS=[`Lleva ${REV.sinAparecer} días o más sin registrar nada`,
+  `Ha entrenado en los últimos ${REV.ventana} días y no le has comentado esas sesiones`,
+  `Pasaron ${REV.graciaRutina} días desde que le mandaste una rutina y no ha registrado ninguna sesión`];
+const REV_RAZONES=[['pausa','Pausa planificada'],['pocos_dias','Entrena menos días a propósito'],['hablado','Ya lo he hablado con mi alumno']];
+const REV_DURACION=[[3,'3 días'],[7,'1 semana'],[14,'2 semanas']];
+let REVISION=null,revN=0;
+
+/* Copia de RevisionAlumnos.evaluar. ses: [{fecha, comentada}]; devuelve null o {motivo, prioridad, texto}. */
+function evaluarRevision(ses,ultimaRutina,ahora=Date.now()){
+  const dias=ms=>Math.trunc(ms/864e5);
+  const ult=ses.length?Math.max(...ses.map(s=>s.fecha)):null;
+  if(ult!=null){const p=dias(ahora-ult);if(p>=REV.sinAparecer)return{motivo:'DESAPARECIDO',prioridad:3,texto:`Lleva ${p} días sin registrar nada`}}
+  const sin=ses.filter(s=>!s.comentada&&dias(ahora-s.fecha)<=REV.ventana).length;
+  if(sin>0)return{motivo:'SESIONES_SIN_COMENTAR',prioridad:2,texto:sin===1?'1 sesión reciente que no has comentado':`${sin} sesiones recientes que no has comentado`};
+  const vencida=ultimaRutina>0&&dias(ahora-ultimaRutina)>=REV.graciaRutina;
+  if(ult==null)return vencida?{motivo:'RUTINA_SIN_ESTRENAR',prioridad:1,texto:'Aún no ha registrado ninguna sesión con la rutina que le mandaste'}:null;
+  if(vencida&&ult<ultimaRutina)return{motivo:'RUTINA_SIN_ESTRENAR',prioridad:1,texto:'No ha registrado ninguna sesión desde que le mandaste la última rutina'};
+  return null}
+
+/* ── Aplazar (como AplazamientosRevision.kt, pero en este navegador) ── */
+const revClave=()=>'aplazados_'+(CUENTA.estado==='demo'?'demo':(CUENTA.usuario&&CUENTA.usuario.uid)||'');
+const revLeer=()=>{const l=leerLS(revClave(),[]);return Array.isArray(l)?l:[]};
+const revGuardar=l=>{const ahora=Date.now();guardarLS(revClave(),l.filter(a=>ahora-a.hasta<=REV.recuerdo*864e5))};
+function revEstado(uid,motivo,lista,ahora=Date.now()){
+  const ap=lista.filter(a=>a.u===uid&&a.m===motivo).sort((a,b)=>b.desde-a.desde)[0];
+  if(!ap)return null;
+  if(ahora<ap.hasta)return{oculto:true,ap};
+  return ahora-ap.hasta<=REV.recuerdo*864e5?{vuelve:true,ap}:null}
+const revRazon=k=>(REV_RAZONES.find(r=>r[0]===k)||['',''])[1];
+const revFecha=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+
+async function cargarRevision(){
+  if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario||!Array.isArray(SOCIAL.alumnos))return;
+  const yo=CUENTA.usuario.uid;if(REVISION&&REVISION.para===yo)return;
+  const lista=SOCIAL.alumnos.slice(0,40);
+  REVISION={para:yo,cargando:true,avisos:[],incompleta:false};
+  const {fs,db}=fb,ahora=Date.now();let incompleta=false;
+  const res=await Promise.all(lista.map(async a=>{
+    let permisos;
+    try{const d=await fs.getDoc(fs.doc(db,'users',a.uid,'mentores',yo));if(!d.exists())return null;permisos=d.data().permisos}
+    catch(e){incompleta=true;return null}
+    if(permisos&&permisos.entrenamientos===false)return null;
+    let ses;
+    try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(40)));
+      ses=q.docs.map(x=>x.data()).filter(s=>Number.isFinite(Number(s.fecha))).map(s=>({fecha:Number(s.fecha),comentada:!!String(s.comentarioEntrenador||'').trim()}))}
+    catch(e){incompleta=true;return null}
+    let ult=0;
+    try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));
+      ult=Math.max(0,...q.docs.map(x=>x.data()).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
+    catch(e){incompleta=true}
+    const av=evaluarRevision(ses,ult,ahora);
+    return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));
+  if(!REVISION||REVISION.para!==yo)return;
+  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),incompleta};
+  if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();
+}
+
+/* Datos de ejemplo para la cuenta de prueba: tres alumnos con una razón cada uno y uno al día. */
+function revisionDemo(){
+  const h=Date.now(),d=864e5,s=(dias,c)=>dias.map(x=>({fecha:h-x*d,comentada:c}));
+  const al=[['Alejandro',s([12,15,19],true),0],['Marta',s([1,3,5],false).concat(s([8,10],true)),0],['David',[],h-7*d],['Lucía',s([2,4,6],true),0]];
+  SOCIAL.alumnos=al.map(([n])=>({uid:'demo-'+n,nombre:n,friendCode:'',demo:true}));
+  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),incompleta:false};
+}
+
+function htmlRevision(){
+  if(!REVISION){cargarRevision();return `<div class="rev-caja"><div class="esqueleto" style="height:110px"></div></div>`}
+  if(REVISION.cargando)return `<div class="rev-caja"><div class="rev-cab"><span class="sub">Necesitan un vistazo</span></div><div class="esqueleto" style="height:90px;margin-top:12px"></div></div>`;
+  const lista=revLeer(),ahora=Date.now();
+  const filas=REVISION.avisos.map(a=>Object.assign({est:revEstado(a.uid,a.motivo,lista,ahora)},a));
+  const vis=filas.filter(a=>!(a.est&&a.est.oculto)),apl=filas.filter(a=>a.est&&a.est.oculto);
+  const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
+  return `<div class="rev-caja">
+    <div class="rev-cab"><span class="sub">Necesitan un vistazo${vis.length?' · '+vis.length:''}</span><button type="button" class="rev-por" data-rev-por aria-expanded="false" aria-controls="revCrit${++revN}">¿Por qué?</button></div>
+    <div class="rev-crit" id="revCrit${revN}" hidden><p>Estas son las tres únicas razones. Ninguna es una nota sobre el alumno: son cosas pendientes tuyas.</p><ul>${REV_CRITERIOS.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+    ${vis.length?`<ul class="rev-lista">${vis.map(a=>`<li class="rev-f m-${a.motivo.toLowerCase()}">
+      <button type="button" class="rev-abrir" data-persona="${esc(a.uid)}" data-rol="alumno"><span class="pf">${pf(a)}</span><span class="rev-t"><b>${esc(a.nombre)}</b><small>${esc(a.texto)}</small>${a.est&&a.est.vuelve?`<em>Lo aplazaste el ${revFecha(a.est.ap.desde)} («${esc(revRazon(a.est.ap.r))}») y sigue igual</em>`:''}</span></button>
+      <button type="button" class="btn btn-sec btn-peq" data-rev-aplazar="${esc(a.uid)}" data-motivo="${a.motivo}">Aplazar</button></li>`).join('')}</ul>`
+      :`<p class="rev-vacio">${REVISION.avisos.length?'Lo que queda pendiente lo has aplazado tú.':'Todo al día: ninguno de tus alumnos cumple ahora ninguna de las tres razones.'}</p>`}
+    ${REVISION.incompleta?'<p class="nota" style="margin-top:10px">De alguno de tus alumnos no se ha podido comprobar nada. Puede que falte red: la lista está incompleta.</p>':''}
+    ${apl.length?`<details class="rev-apl"><summary>Revisiones aplazadas · ${apl.length}</summary><ul>${apl.map(a=>`<li><span><b>${esc(a.nombre)}</b><small>${esc(revRazon(a.est.ap.r))} · hasta el ${revFecha(a.est.ap.hasta)}</small></span><button type="button" class="btn btn-sec btn-peq" data-rev-mostrar="${esc(a.uid)}" data-motivo="${a.motivo}">Volver a mostrar</button></li>`).join('')}</ul></details>`:''}
+  </div>`;
+}
+
+function revRepintar(){if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores()}
+function dialogoAplazar(uid,motivo){
+  const a=REVISION&&REVISION.avisos.find(x=>x.uid===uid&&x.motivo===motivo);if(!a)return;
+  const c=abrirDialogo({titulo:'Aplazar la revisión',ancho:'520px',cuerpo:`<form id="revForm" class="rev-form" novalidate>
+    <p class="rev-quien"><b>${esc(a.nombre)}</b><small>${esc(a.texto)}</small></p>
+    <fieldset><legend>¿Por qué lo aplazas?</legend>${REV_RAZONES.map(([k,t])=>`<label class="rev-op"><input type="radio" name="r" value="${k}"><span>${t}</span></label>`).join('')}</fieldset>
+    <fieldset><legend>¿Hasta cuándo?</legend><div class="rev-dur">${REV_DURACION.map(([d,t])=>`<label class="rev-op"><input type="radio" name="d" value="${d}"${d===7?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+    <p class="nota">Si al terminar el motivo sigue, el aviso vuelve y te dice que lo aplazaste. Solo se guarda en este navegador.</p>
+    <p class="acceso-error" id="revErr" hidden>Elige por qué lo aplazas.</p>
+    <div class="fila-btns"><button class="btn btn-pri btn-peq" type="submit">Aplazar</button><button class="btn btn-sec btn-peq" type="button" data-cerrar>Cancelar</button></div></form>`});
+  const f=$('#revForm',c);
+  f.onsubmit=e=>{e.preventDefault();const r=f.elements.r.value,d=Number(f.elements.d.value)||7;
+    if(!r){$('#revErr',c).hidden=false;f.querySelector('input[name=r]').focus();return}
+    const desde=Date.now(),l=revLeer().filter(x=>!(x.u===uid&&x.m===motivo));
+    l.push({u:uid,m:motivo,r,desde,hasta:desde+d*864e5});revGuardar(l);cerrarDialogo();toast('Revisión aplazada');revRepintar()};
+}
+document.addEventListener('click',e=>{
+  const por=e.target.closest('[data-rev-por]');
+  if(por){const k=por.closest('.rev-caja').querySelector('.rev-crit');if(k){k.hidden=!k.hidden;por.setAttribute('aria-expanded',String(!k.hidden))}return}
+  const ap=e.target.closest('[data-rev-aplazar]');if(ap){dialogoAplazar(ap.dataset.revAplazar,ap.dataset.motivo);return}
+  const mo=e.target.closest('[data-rev-mostrar]');
+  if(mo){revGuardar(revLeer().filter(x=>!(x.u===mo.dataset.revMostrar&&x.m===mo.dataset.motivo)));revRepintar()}
+});
+
+/* ── I200 · «La vio al empezar a entrenar»: el alumno marca en su sesión la huella del comentario
+   que vio (IndicacionProximaSesion.kt). Huella = Integer.toHexString(comentario.trim().hashCode()).
+   Si el entrenador cambia el comentario, la huella ya no coincide y vuelve a contar como no vista. */
+function huellaIndicacion(t){
+  let s=String(t||''),i=0,j=s.length;
+  while(i<j&&s.charCodeAt(i)<=32)i++;while(j>i&&s.charCodeAt(j-1)<=32)j--;s=s.slice(i,j);
+  let h=0;for(let k=0;k<s.length;k++)h=(Math.imul(31,h)+s.charCodeAt(k))|0;
+  return (h>>>0).toString(16)}
+function vistaIndicacion(s){
+  const c=String(s.comentarioEntrenador||'');
+  return c.trim()&&s.indicacionVista===huellaIndicacion(c)&&Number(s.indicacionVistaEn)>0?Number(s.indicacionVistaEn):0}
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();

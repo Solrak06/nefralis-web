@@ -2,6 +2,12 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.4',f:'14 de diciembre de 2026',t:'La revisión del entrenador, también aquí',p:[
+  'N:Si eres entrenador, tu cuenta y la página de entrenadores te dicen qué alumnos necesitan un vistazo, con las mismas tres razones y las mismas frases que la app.',
+  'N:Puedes aplazar una revisión con su motivo (pausa planificada, entrena menos días a propósito o ya lo has hablado). Si al terminar el motivo sigue, el aviso vuelve y te dice por qué.',
+  'N:En los comentarios de cada sesión ves cuándo lo vio tu alumno al empezar a entrenar.',
+  'M:La cuenta de ejemplo enseña también la parte del entrenador.',
+  'M:Los avisos ya no dicen «no ha entrenado»: dicen «no ha registrado ninguna sesión», que es lo que se ve.']},
  {v:'6.3',f:'14 de diciembre de 2026',t:'Entrenadores, gimnasios y planes',p:[
   'N:Precios: lo que la app hace hoy, Nefralis Pro con un precio previsto de 4,99 € al mes y los planes para entrenadores y gimnasios, en diseño.',
   'N:Gimnasios y comunidad: tus máquinas con sus ajustes y su propio historial, el piloto de sala con códigos QR y la comunidad por etapas, de dos gymbros a retos entre gimnasios.',
