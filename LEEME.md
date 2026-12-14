@@ -90,6 +90,19 @@ Redes y últimos vídeos: constantes `REDES` y `VIDEOS` en `fuente/js/9q_epico.j
 - **Orden para publicar:** `extraer_nutricion.py` (si cambió la app) → `ampliar_alimentos.py` (si cambian alimentos) →
   `generar_paginas.py` → `construir.py` → commit y push. El workflow copia también `calorias ejercicios rutinas sitemap.xml robots.txt 404.html`.
 
+## Desde la v6.2: calorías, ejercicios y rutinas
+
+- **Plato** (`wPlato`, `assets/sitio.js`): anillo de macros, −/+ por línea, añadir rápido (`RAPIDOS`) y objetivo del día
+  (`nef_metaMacros`, que guarda `wNecesidades`). Otras partes de la página añaden con el evento `nef-plato` ({id, g}).
+- **Calorías diarias:** reparto por comidas (`COMIDAS`, 3/4/5); el número de comidas se guarda en `nef_necesidades.comidas`.
+- **Explorador de alimentos** (`fuente/js/9y_calorias.js`): monta `#explAl` al entrar en `#calorias`; espera a `load` si
+  `sitio.js` (defer) aún no está.
+- **Perfil de fuerza** (`wPerfil`, `data-w="perfil"`): marcas guardadas en `nef_marcas` {id:{kg,reps,t}} con el botón
+  «Guardar en tu perfil» de `wFuerza`; eventos `nef-marcas` y `nef-elige` (el perfil pide calcular un ejercicio).
+- **Rutinas** (`fuente/js/9z_rutinas.js`): envuelve `pintarMis` para ofrecer tres planes cuando no hay rutinas.
+- **Muelle:** en columna desde 901 px; en móvil, con la barra de la app subida (`html.con-appbar`), solo el asistente.
+- Estilos nuevos de la SPA en `fuente/styles_v62.css`.
+
 ## Desde la v6.1: fichas ilustradas, acceso y escalones en la cuenta
 
 - **Fichas de alimento** (`generar_paginas.py`): anillo de macros (`anillo`), columna «% VR» (`VR`, valores de referencia del

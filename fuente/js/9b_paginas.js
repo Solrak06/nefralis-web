@@ -2,6 +2,17 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.2',f:'14 de diciembre de 2026',t:'Calorías, ejercicios y rutinas más útiles',p:[
+  'N:Calorías: explora los 311 alimentos, ordénalos por proteína, calorías o proteína por caloría y añádelos al plato con un toque.',
+  'N:Tu plato enseña sus macros en un anillo, cuántas calorías te quedan del día y cuánta proteína llevas.',
+  'N:Tus calorías diarias, repartidas en 3, 4 o 5 comidas, con la proteína de cada una.',
+  'N:Ejercicios: guarda tus marcas en tu perfil de fuerza y mira tu escalón en cada ejercicio y tu escalón medio.',
+  'N:Rutinas: si aún no tienes ninguna, tres planes para empezar en un toque.',
+  'M:La calculadora de nivel dibuja la escalera de los 12 escalones y marca dónde estás.',
+  'M:En el plato, cada alimento se ajusta con − y + (por unidades cuando las tiene) y lo repetido se suma a su línea.',
+  'M:En el ordenador, los accesos de redes y el asistente van en columna y ya no tapan los botones de la derecha.',
+  'A:«Especialización de brazos» cargaba otro plan.',
+  'A:En el móvil, la pantalla de Calorías se ensanchaba de lado y los filtros del catálogo se salían.']},
  {v:'6.1',f:'14 de diciembre de 2026',t:'Fichas que se entienden de un vistazo y un acceso más cuidado',p:[
   'N:Portada: busca un alimento o un ejercicio desde el primer momento y abre su ficha.',
   'N:Cada alimento enseña su reparto de macros en un anillo, cuánto cubre de lo que se recomienda al día en fibra, minerales y vitamina C, y cuánto ejercicio hace falta para gastar una ración.',
