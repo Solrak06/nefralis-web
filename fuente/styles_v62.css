@@ -101,3 +101,9 @@
 .empieza-cifras b{color:var(--fg);font-size:15px}
 .empieza-p .fila-btns{margin-top:auto;padding-top:4px}
 @media (max-width:900px){.empieza-l{grid-template-columns:1fr}}
+
+/* ── Ejercicios: los filtros del catálogo no se salen en móvil ── */
+.filtros-ej .campos>.campo{min-width:0}
+.filtros-ej .campo label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filtros-ej .campo select{width:100%;min-width:0;text-overflow:ellipsis}
+@media (max-width:600px){.filtros-ej .campos>.campo:not(.busca){flex:1 1 calc(50% - 8px)}}

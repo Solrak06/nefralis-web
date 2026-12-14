@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-14 18:18 -->
+<!-- construida 2026-12-14 18:21 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2452,6 +2452,12 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 .empieza-cifras b{color:var(--fg);font-size:15px}
 .empieza-p .fila-btns{margin-top:auto;padding-top:4px}
 @media (max-width:900px){.empieza-l{grid-template-columns:1fr}}
+
+/* ── Ejercicios: los filtros del catálogo no se salen en móvil ── */
+.filtros-ej .campos>.campo{min-width:0}
+.filtros-ej .campo label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filtros-ej .campo select{width:100%;min-width:0;text-overflow:ellipsis}
+@media (max-width:600px){.filtros-ej .campos>.campo:not(.busca){flex:1 1 calc(50% - 8px)}}
 
 </style>
 </head>
