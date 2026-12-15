@@ -160,6 +160,27 @@ function htmlPatrones(){
   </div>`;
 }
 
+/* ── Invita a tus alumnos (dosier §06 «Perfil profesional», orden D) ──
+   El mismo mensaje que comparte la app (InvitacionEntrenador.kt): el código de la cuenta del entrenador,
+   sin enlaces. La web no envía nada: copia el texto para que el entrenador lo mande por donde quiera. */
+const invitacionTexto=(nombre,codigo)=>[nombre?`Te invito a entrenar conmigo en Nefralis, soy ${nombre}.`:'Te invito a entrenar conmigo en Nefralis.',
+  `En la app: Social → «¿Tienes entrenador?» → escribe mi código: ${codigo}`,'Tú eliges qué compartes conmigo y puedes cortarlo cuando quieras.'].join('\n');
+function htmlInvitar(){
+  const p=CUENTA.perfil||{},codigo=String(p.friendCode||'').trim();
+  if(!codigo&&CUENTA.estado!=='demo')return'';
+  const c=codigo||'NEF-QW7X9Z';
+  return `<div class="rev-caja inv-caja">
+    <div class="rev-cab"><span class="sub">Invita a tus alumnos</span></div>
+    <p class="pat-int">Pásales tu código. Lo escriben en la app, en Social → «¿Tienes entrenador?», ven qué vas a ver de ellos y te llega su solicitud, aunque no seáis amigos.</p>
+    <p class="inv-cod">${esc(c)}</p>
+    <div class="fila-btns"><button type="button" class="btn btn-pri btn-peq" data-inv-copiar="msg">Copiar invitación</button><button type="button" class="btn btn-sec btn-peq" data-inv-copiar="cod">Copiar código</button></div>
+    <p class="nota" style="margin-top:10px">Tú decides a quién aceptas. Llega con la próxima versión de la app.${codigo?'':' (Código de ejemplo.)'}</p>
+  </div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inv-copiar]');if(!b)return;
+  const p=CUENTA.perfil||{},c=String(p.friendCode||'').trim()||'NEF-QW7X9Z',n=String(p.nombre||'').trim();
+  if(b.dataset.invCopiar==='cod')copiarTexto(c,'Código copiado');else copiarTexto(invitacionTexto(CUENTA.estado==='demo'?'':n,c),'Invitación copiada')});
+
 function revRepintar(){if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores()}
 function dialogoAplazar(uid,motivo){
   const a=REVISION&&REVISION.avisos.find(x=>x.uid===uid&&x.motivo===motivo);if(!a)return;

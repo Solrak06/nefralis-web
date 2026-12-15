@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 01:28 -->
+<!-- construida 2026-12-15 01:40 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2746,6 +2746,9 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 .ent-cambios{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.035)}
 .ent-cambios span{display:block;font-size:12px;letter-spacing:.06em;color:var(--fg-2);margin-bottom:2px}
 .ent-cambios p{font-size:14px;margin:2px 0}
+/* v6.5 · Invita a tus alumnos */
+.inv-caja{margin-top:14px}
+.inv-cod{font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(26px,6vw,34px);letter-spacing:.12em;color:#7FCBE3;margin:6px 0 12px;user-select:all}
 
 
 </style>
@@ -5522,7 +5525,8 @@ const VERSIONES_WEB=[
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
   'N:Importar texto entiende las repeticiones y el descanso («Sentadilla 3 x 8–10, 90 s», «1:30», «2 min»), «por lado», «AMRAP», el peso («@ 100 kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.',
-  'N:Para entrenadores: «Cambios que se repiten» avisa cuando un alumno cambia el mismo ejercicio, o lo encuentra ocupado, en dos o más de sus últimas sesiones, y en la ficha de cada sesión se ve qué cambió ese día. «Escribirle la pregunta» deja escrita una pregunta para que la revises antes de guardarla. Hace falta la app 6.5 en el móvil del alumno.',
+  'N:Para entrenadores: «Invita a tus alumnos» enseña tu código y copia una invitación lista para enviar. Tu alumno lo escribe en la app (Social → «¿Tienes entrenador?»), ve qué vas a ver de él y te manda la solicitud, aunque no seáis amigos. Llega con la próxima versión de la app.',
+  'N:Para entrenadores: «Cambios que se repiten» avisa cuando un alumno cambia el mismo ejercicio, o lo encuentra ocupado, en dos o más de sus últimas sesiones, y en la ficha de cada sesión se ve qué cambió ese día. «Escribirle la pregunta» deja escrita una pregunta para que la revises antes de guardarla. Hace falta la próxima versión de la app en el móvil del alumno.',
   'M:Importar texto: «Zancadas 3x12 por lado» o «Plancha 3x45 s» ya no crean un ejercicio propio con «por lado» o «s» en el nombre, y la fila de cabecera de una hoja no se toma como ejercicio.',
   'M:En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda. Antes te sacaba de la sección y dejaba el diálogo abierto encima.',
   'M:Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.',
@@ -7380,8 +7384,8 @@ function vistaPest(d,r,demo){
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas()+htmlPatrones():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
-    h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídeselo desde su perfil en la app.</p>'}
+    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas()+htmlPatrones():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Pásales tu código de abajo o que te lo pidan desde tu perfil en la app.</p>'}</div>`+htmlInvitar();
+    h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídele su código y escríbelo en la app, en Social → «¿Tienes entrenador?».</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
       <div class="cta-caja cta-enlace"><div><span class="sub">¿Eres entrenador personal?</span><p class="tenue" style="margin-top:8px">Mira cómo llevar a tus alumnos con Nefralis: sesiones, comentarios, rutinas y plan de nutrición.</p></div><a class="btn btn-pri btn-peq" href="#entrenadores">Nefralis para entrenadores</a></div>`;
@@ -7715,7 +7719,7 @@ function pintarEntrenadores(){
   if(!dentro)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Entra con tu cuenta de entrenador</h3><p>Verás aquí a tus alumnos, con sus últimas sesiones, su constancia y sus mejores marcas, en una pantalla grande.</p></div><a class="btn btn-pri" href="#cuenta">Entrar</a></div>`;
   else if(!esEnt)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Tu cuenta no tiene activado el modo entrenador</h3><p>Actívalo en la app (Ajustes → Social → Modo Entrenador Personal) y vuelve: tus alumnos aparecerán aquí.</p></div><a class="btn btn-sec" href="#cuenta">Mi cuenta</a></div>`;
   else if(al===null)panel=`<div class="ent-panel"><div class="esqueleto" style="height:90px;flex:1"></div></div>`;
-  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas()+htmlPatrones():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
+  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas()+htmlPatrones():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}</div>`;
   raiz.innerHTML=`
   <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
     <span class="eyebrow-oro">Para entrenadores personales</span>
@@ -8370,6 +8374,27 @@ function htmlPatrones(){
       <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(p.uid)}" data-rol="alumno">Ver sus sesiones y preguntarle</button></div></div></li>`).join('')}</ul>
   </div>`;
 }
+
+/* ── Invita a tus alumnos (dosier §06 «Perfil profesional», orden D) ──
+   El mismo mensaje que comparte la app (InvitacionEntrenador.kt): el código de la cuenta del entrenador,
+   sin enlaces. La web no envía nada: copia el texto para que el entrenador lo mande por donde quiera. */
+const invitacionTexto=(nombre,codigo)=>[nombre?`Te invito a entrenar conmigo en Nefralis, soy ${nombre}.`:'Te invito a entrenar conmigo en Nefralis.',
+  `En la app: Social → «¿Tienes entrenador?» → escribe mi código: ${codigo}`,'Tú eliges qué compartes conmigo y puedes cortarlo cuando quieras.'].join('\n');
+function htmlInvitar(){
+  const p=CUENTA.perfil||{},codigo=String(p.friendCode||'').trim();
+  if(!codigo&&CUENTA.estado!=='demo')return'';
+  const c=codigo||'NEF-QW7X9Z';
+  return `<div class="rev-caja inv-caja">
+    <div class="rev-cab"><span class="sub">Invita a tus alumnos</span></div>
+    <p class="pat-int">Pásales tu código. Lo escriben en la app, en Social → «¿Tienes entrenador?», ven qué vas a ver de ellos y te llega su solicitud, aunque no seáis amigos.</p>
+    <p class="inv-cod">${esc(c)}</p>
+    <div class="fila-btns"><button type="button" class="btn btn-pri btn-peq" data-inv-copiar="msg">Copiar invitación</button><button type="button" class="btn btn-sec btn-peq" data-inv-copiar="cod">Copiar código</button></div>
+    <p class="nota" style="margin-top:10px">Tú decides a quién aceptas. Llega con la próxima versión de la app.${codigo?'':' (Código de ejemplo.)'}</p>
+  </div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inv-copiar]');if(!b)return;
+  const p=CUENTA.perfil||{},c=String(p.friendCode||'').trim()||'NEF-QW7X9Z',n=String(p.nombre||'').trim();
+  if(b.dataset.invCopiar==='cod')copiarTexto(c,'Código copiado');else copiarTexto(invitacionTexto(CUENTA.estado==='demo'?'':n,c),'Invitación copiada')});
 
 function revRepintar(){if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores()}
 function dialogoAplazar(uid,motivo){
