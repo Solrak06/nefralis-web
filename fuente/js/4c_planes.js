@@ -56,12 +56,47 @@ function verPlan(pl){
      <div class="plan-dias-lista">${r.dias.map(d=>`<div class="tarjeta" style="padding:0;overflow:hidden"><div class="dia-cab" style="padding:10px 14px"><b style="letter-spacing:.1em;text-transform:uppercase;font-size:13px">${esc(d.nombre)}</b>${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="meta num">≈ ${minutosDia(d)} min</span></div>
       ${d.ejs.map(x=>{const e=CATID[x.id]||{};return `<div class="ej" style="grid-template-columns:36px minmax(0,1fr);padding:8px 14px"><img src="${icono(e.m)}" alt="" style="width:36px;height:36px"><div><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button>${e.propio?' <span class="rol">Propio</span>':e.web?' <span class="rol">Extra</span>':''}<br><small class="tenue">${d.tiempos?`${x.series} × ${tDesc(x.trab)} trabajo · ${tDesc(x.desc)} descanso`:`${x.series} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir}`}</small></div></div>`}).join('')}</div>`).join('')}</div>
     </div>
+    ${fichaPlantilla(pl,r)}
     ${pl.app?'<p class="nota">Esta plantilla ya existe dentro de la app (Rutinas → Plantillas). Aquí puedes ajustarla antes de pasarla.</p>':''}`,
     pie:`<button class="btn btn-sec btn-peq" type="button" id="vpImg">Imagen</button><button class="btn btn-sec btn-peq" type="button" id="vpApp">${svg('copiar',2)}A la app</button><button class="btn btn-pri btn-peq" type="button" id="vpUsar">Usar este plan</button>`});
   $('#vpUsar',c).onclick=()=>{cerrarDialogo();cargarPlan(pl)};$('#vpApp',c).onclick=()=>pasarAApp(r);
   $('#vpImg',c).onclick=()=>{toast('Preparando la imagen…');tarjetaRutina(r).then(cv=>compartirImagen(cv,'nefralis-plan.png'))};
   c.querySelectorAll('[data-ficha]').forEach(b=>b.onclick=()=>abrirFicha(b.dataset.ficha));
 }
+
+/* v6.5 · Dosier §13, «Rutinas de creadores»: «autor identificado, fecha, material y revisión de contenido… Compartir
+   nunca publica el historial del autor». Sin fechas inventadas: las plantillas no llevan fecha de revisión, y se dice. */
+//   El material de las plantillas de la app sale del nombre («con banda», «con barra»…) o de una coincidencia exacta:
+//   resolverNombre aproxima para poder cargarlas, pero eso no basta para decir qué material hace falta.
+const MAT_KW=[['banda','Bandas elásticas'],['mancuerna','Mancuernas'],['kettlebell','Kettlebell'],['multipower','Multipower'],['polea','Polea'],['maquina','Máquina'],['barra','Barra']];
+function materialDeNombre(n){const k=norm(n).replace(/\s+/g,' ').trim();const kw=MAT_KW.find(([c])=>new RegExp('\\b'+c).test(k));if(kw)return kw[1];
+  // del catálogo solo se cree el material del boxeo y «peso corporal» (su «Sentadilla búlgara» es con mancuernas; la de calistenia, no)
+  const e=CATID[PORNOMBRE[k]];if(!e)return null;return e.box?(EQ_BOX[e.eq]||'Sin material'):(e.eq==='PESO_CORPORAL'?'Peso corporal':null)}
+function materialDe(pl,r){
+  const l=[];let dudas=0;const pon=k=>{if(k==null)dudas++;else if(!l.includes(k))l.push(k)};
+  if(pl.app&&pl.src)pl.src.r.forEach(d=>d.ejs.forEach(z=>pon(materialDeNombre(z.n))));
+  else r.dias.forEach(d=>d.ejs.forEach(x=>{const e=CATID[x.id];pon(!e?null:e.box?(EQ_BOX[e.eq]||'Sin material'):(e.eq!=='OTRO'?MATERIAL[e.eq]:null))}));
+  // el peso corporal y «sin material» al final: lo importante es lo que hay que tener
+  l.sort((a,b)=>(/Peso corporal|Sin material/.test(a))-(/Peso corporal|Sin material/.test(b)));
+  return{l,dudas}}
+function fichaPlantilla(pl,r){
+  const {l:mat,dudas}=materialDe(pl,r);
+  return `<dl class="pl-ficha">
+    <div><dt>Autor</dt><dd>${pl.app?'Nefralis · plantilla de la app':'Nefralis · plan de la web'}</dd></div>
+    ${mat.length?`<div><dt>Material</dt><dd>${esc(mat.join(', '))}${dudas?' y lo que indique cada ejercicio':''}</dd></div>`:''}
+    <div><dt>Revisión</dt><dd>Indicaciones generales, pendientes de revisión por un profesional cualificado.</dd></div>
+    <div><dt>Tu copia</dt><dd>«Usar este plan» crea tu copia: lo que cambies es tuyo y no toca la plantilla. Compartir una rutina nunca publica tu historial.</dd></div>
+  </dl>`}
+/* #plan=<id>: las páginas de /rutinas/ abren su plantilla directamente («Abrir en el generador»). */
+function abrirPlanDeHash(){
+  const h=(location.hash||'').slice(1);if(!h.startsWith('plan='))return;
+  const id=decodeURIComponent(h.slice(5)),pl=PLANES.find(p=>p.id===id);
+  history.replaceState(null,'','#rutinas');
+  if(!pl){toast('No se encuentra esa plantilla: aquí tienes todas');return}
+  setTimeout(()=>{irSub('planes');verPlan(pl)},60);
+}
+addEventListener('hashchange',abrirPlanDeHash);
+if(document.readyState==='complete')setTimeout(abrirPlanDeHash,0);else addEventListener('load',()=>setTimeout(abrirPlanDeHash,0));
 
 /* ───────── pasar a la app ───────── */
 function textoSimple(d){return d.ejs.map(x=>{const e=CATID[x.id]||{};return `${e.n} ${x.series}x${d.tiempos?x.trab:x.reps[0]}`}).join('\n')}

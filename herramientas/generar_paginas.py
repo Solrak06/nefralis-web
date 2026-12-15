@@ -75,6 +75,16 @@ def norm(t):
 _porNorm = {}
 for _x in EJ: _porNorm.setdefault(norm(_x['n']), _x)
 _porIdEj = {x['id']: x for x in EJ}
+MAT_KW = [('banda', 'Bandas elásticas'), ('mancuerna', 'Mancuernas'), ('kettlebell', 'Kettlebell'), ('multipower', 'Multipower'),
+          ('polea', 'Polea'), ('maquina', 'Máquina'), ('barra', 'Barra')]
+def material_por_nombre(nombre):
+    k = re.sub(r'\s+', ' ', norm(nombre)).strip()
+    for clave, txt in MAT_KW:
+        if re.search(r'\b' + clave, k): return txt
+    # El catálogo solo se cree cuando dice «peso corporal»: su «Sentadilla búlgara» es con mancuernas y la de una
+    # plantilla de calistenia no; su «Sentadilla copa» es con kettlebell y la de «Mancuernas en casa» no.
+    x = _porNorm.get(k)
+    return 'Peso corporal' if x and x['eq'] == 'PESO_CORPORAL' else None
 def resolver_ej(nombre):
     k = re.sub(r'\s+', ' ', norm(nombre)).strip()
     if not k: return None
@@ -474,12 +484,26 @@ for p in PL:
             fil = ''.join(f'<tr><td>{enlace_ej(x["n"])}</td><td>{e(x.get("cat", ""))}</td><td>{x.get("s", "")}</td></tr>' for x in d['ejs'])
         dias += f'<div style="margin-top:30px"><h3>{e(d["n"])} <span style="color:var(--fg-3);font-weight:600">· {len(d["ejs"])} ejercicios</span></h3><div class="s-tabla-caja"><table class="s-tabla"><thead><tr>{cab}</tr></thead><tbody>{fil}</tbody></table></div></div>'
     boxeo = any(d.get('t') for d in p['r'])
+    # v6.5 · Dosier §13: autor, material y revisión, y que la copia es tuya. Sin fecha de revisión inventada.
+    #   El material sale del nombre («con banda», «con barra»…) o de una coincidencia exacta con el catálogo; si de algún
+    #   ejercicio no se sabe, se dice en vez de adivinarlo (la coincidencia aproximada vale para enlazar, no para esto).
+    _mat, _dudas = [], 0
+    for d in p['r']:
+        if d.get('t'): continue
+        for z in d['ejs']:
+            k = material_por_nombre(z['n'])
+            if k is None: _dudas += 1
+            elif k not in _mat: _mat.append(k)
+    _mat.sort(key=lambda k: k == 'Peso corporal')
+    _mtxt = ('Material de boxeo según la sesión' if boxeo and not _mat else
+             ', '.join(_mat) + (' y lo que indique cada ejercicio' if _dudas else '') if _mat else '')
+    ficha_pl = f'''<dl class="s-ficha-pl"><div><dt>Autor</dt><dd>Nefralis · plantilla de la app</dd></div>{f'<div><dt>Material</dt><dd>{e(_mtxt)}</dd></div>' if _mtxt else ''}<div><dt>Revisión</dt><dd>Indicaciones generales, pendientes de revisión por un profesional cualificado.</dd></div><div><dt>Tu copia</dt><dd>Al abrirla en el generador creas tu copia: lo que cambies es tuyo y no toca la plantilla. Compartir una rutina nunca publica tu historial.</dd></div></dl>'''
     fq, fld = faq([
         (f'¿Cuántos días tiene la rutina {p["n"]}?', f'{len(p["r"])} {"sesión distinta" if len(p["r"]) == 1 else "sesiones distintas"}, con {total_ej} ejercicios en total. {p["d"]}'),
         ('¿Cuántas repeticiones hago?', 'La plantilla fija los ejercicios y las series. Como referencia general: 5-8 repeticiones para fuerza, 8-12 para ganar músculo y 12-20 en ejercicios de aislamiento, dejando 1-3 repeticiones en reserva.' if not boxeo else 'En las sesiones por tiempos no se cuentan repeticiones: se trabaja durante el asalto y se descansa el tiempo indicado.'),
         ('¿Puedo cambiar ejercicios?', 'Sí. Ábrela en el generador de rutinas de la web para cambiar ejercicios, días y series, y pásala a la app para entrenar con ella.')])
     cuerpo = f'''<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">Rutina · {len(p["r"])} {"sesión" if len(p["r"]) == 1 else "sesiones"} · {total_ej} ejercicios</span><h1>{e(p["n"])}</h1><p class="s-lead">{e(p["d"])}</p>
-<div class="s-chips"><a class="s-btn" href="{{R}}#rutinas">Abrir en el generador</a><a class="s-btn sec" href="{{R}}rutinas/">Más rutinas</a></div></div></section>
+<div class="s-chips"><a class="s-btn" href="{{R}}#plan=a_{p["id"]}">Abrir en el generador</a><a class="s-btn sec" href="{{R}}rutinas/">Más rutinas</a></div>{ficha_pl}</div></section>
 <section class="s-sec"><div class="s-wrap"><h2>La rutina, día a día</h2><p>{"Entra en cada ejercicio para ver su técnica y qué peso corresponde a tu nivel." if not boxeo else "Sesiones por asaltos: trabajo y descanso en minutos."}</p>{dias}</div></section>
 {ANUNCIO}
 <section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>'''
