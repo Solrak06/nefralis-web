@@ -104,4 +104,9 @@
 /* v6.5 · Invita a tus alumnos */
 .inv-caja{margin-top:14px}
 .inv-cod{font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(26px,6vw,34px);letter-spacing:.12em;color:#7FCBE3;margin:6px 0 12px;user-select:all}
+/* v6.5 · Alternativas en la ficha (dosier §04) */
+.alt h4{font-size:15px;margin:16px 0 0;color:var(--fg)}
+.alt p.tenue{font-size:13.5px;margin:4px 0 0;max-width:62ch}
+.alt-mat{display:inline;margin-left:8px;font-size:11.5px;opacity:.65;letter-spacing:.02em;font-weight:500}
+.alt .chip{text-align:left}
 

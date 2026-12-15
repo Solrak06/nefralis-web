@@ -107,7 +107,12 @@ function abrirFicha(id){
   const e=CATID[id];if(!e)return;
   if(e.box)return fichaBoxeo(e);
   const fi=fichaTecnica(e),u=umbrales10(E.perfil.sexo==='f'?e.w:e.h),peso=E.perfil.peso||75;
-  const similares=CAT.filter(x=>x.f===e.f&&x.id!==e.id).slice(0,10);
+  // v6.5 · Dosier §04: alternativas explicadas. Mismo gesto con otro material, variantes con el mismo, y el mismo
+  //   músculo con otro movimiento (eso cambia el patrón y se dice). Igual que las páginas de /ejercicios/.
+  const fam=CAT.filter(x=>e.f&&x.f===e.f&&x.id!==e.id),otroMat=fam.filter(x=>x.eq!==e.eq).slice(0,8),mismoMat=fam.filter(x=>x.eq===e.eq).slice(0,8);
+  const famsVistas=new Set(),otroMov=[];CAT.forEach(x=>{if(x.m===e.m&&x.f&&x.f!==e.f&&!famsVistas.has(x.f)&&otroMov.length<8){famsVistas.add(x.f);otroMov.push(x)}});
+  const sinMat=e.eq==='PESO_CORPORAL'||e.eq==='OTRO',matTxt=(MATERIAL[e.eq]||'').toLowerCase();
+  const chipsAlt=l=>`<div class="chips" style="margin-top:10px">${l.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}<small class="alt-mat">${esc(MATERIAL[x.eq]||'')}</small></button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div>`;
   const cred=credito(e);
   const unidad=e.u==='RATIO_PESO_CORPORAL'?'kg':e.u==='SEGUNDOS'?'s':'reps';
   const valNivel=t=>e.u==='RATIO_PESO_CORPORAL'?fmt(t*peso,0):fmt(t,0);
@@ -124,7 +129,10 @@ function abrirFicha(id){
       <div class="niveles10" id="fNiv" style="margin-top:10px">${NIVELES10.map((n,i)=>`<div data-n="${i}"><span>${n}</span><b>${i===0?'—':valNivel(u[i])+' '+unidad}</b></div>`).join('')}</div>
       <div class="campos" style="margin-top:14px;align-items:flex-end">${e.u==='RATIO_PESO_CORPORAL'?`<div class="campo"><label for="fKg">Tu mejor peso (kg)</label><input id="fKg" type="number" inputmode="decimal" placeholder="80"></div><div class="campo"><label for="fReps">Repeticiones</label><input id="fReps" type="number" inputmode="numeric" placeholder="5" min="1" max="12"></div>`:`<div class="campo"><label for="fReps">Tu mejor marca (${unidad})</label><input id="fReps" type="number" inputmode="numeric" placeholder="10"></div>`}
        <p class="tenue" id="fRes" style="flex:2 1 200px;font-size:14px">${mejor&&e.u==='RATIO_PESO_CORPORAL'?'':'Escribe tu mejor marca para ver tu nivel.'}</p></div></div>`:''}
-    ${similares.length?`<div><span class="sub">Similares</span><div class="chips" style="margin-top:12px">${similares.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}</button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div></div>`:''}`,
+    ${otroMat.length||mismoMat.length||otroMov.length?`<div class="alt"><span class="sub">Alternativas</span>
+      ${otroMat.length?`<h4>${sinMat?'El mismo movimiento con material':'El mismo movimiento con otro material'}</h4><p class="tenue">${sinMat?'El gesto es el mismo; con carga, el peso depende de lo que uses.':`Por si no tienes ${esc(matTxt)} o no está libre. El gesto es el mismo; el peso cambia según el material.`}</p>${chipsAlt(otroMat)}`:''}
+      ${mismoMat.length?`<h4>${e.eq==='OTRO'?'Variantes':'Variantes con '+esc(matTxt)}</h4>${chipsAlt(mismoMat)}`:''}
+      ${otroMov.length?`<h4>Para ${esc(e.m.toLowerCase())}, con otro movimiento</h4><p class="tenue">Cambian el patrón: trabajan el mismo músculo con otro gesto, así que su peso no se compara con este.</p>${chipsAlt(otroMov)}`:''}</div>`:''}`,
     pie:`${u&&e.u==='RATIO_PESO_CORPORAL'?`<button class="btn btn-sec btn-peq" type="button" id="fObj">Fijar objetivo</button>`:''}<button class="btn btn-sec btn-peq fav-btn" type="button" id="fFav" aria-pressed="${esFav(e.id)}">${esFav(e.id)?'★ En favoritos':'☆ Favorito'}</button><button class="btn btn-sec btn-peq" type="button" id="fCmp">Comparar</button><button class="btn btn-pri btn-peq" type="button" id="fAdd">${svg('mas',2)}Añadir a una rutina</button>`});
   $('#fCmp',c).onclick=()=>compararEjercicios(e.id,null);
   const fo=$('#fObj',c);if(fo)fo.onclick=()=>fijarObjetivo(e.id);

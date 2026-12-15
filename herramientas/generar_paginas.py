@@ -64,6 +64,24 @@ def ficha(x):
 PL = EXTRA['pl']
 for p in PL: p['s'] = slug(p['n'])
 porNombreEj = {slug(x['n']): x for x in EJ}
+# v6.5 · El mismo resolutor que la web (resolverNombre y ALIAS de fuente/js/3b_formatos.js): las plantillas
+#   dicen «Press banca» o «Sentadilla» y el catálogo «Press banca con barra». Sin esto, 70 de sus 92 nombres
+#   no enlazaban a su ficha, ni la ficha a sus rutinas. Se lee el ALIAS del propio JS para que no se separen.
+_js_fmt = open(os.path.join(web, 'fuente', 'js', '3b_formatos.js'), encoding='utf8').read()
+ALIAS_WEB = dict(re.findall(r"'([^']+)':'([^']+)'", re.search(r"const ALIAS=\{(.*?)\};", _js_fmt, re.S).group(1)))
+def norm(t):
+    t = unicodedata.normalize('NFD', str(t).lower())
+    return ''.join(c for c in t if unicodedata.category(c) != 'Mn')
+_porNorm = {}
+for _x in EJ: _porNorm.setdefault(norm(_x['n']), _x)
+_porIdEj = {x['id']: x for x in EJ}
+def resolver_ej(nombre):
+    k = re.sub(r'\s+', ' ', norm(nombre)).strip()
+    if not k: return None
+    if k in _porNorm: return _porNorm[k]
+    if k in ALIAS_WEB: return _porIdEj.get(ALIAS_WEB[k])
+    c = sorted((x for x in EJ if norm(x['n']).startswith(k + ' ') or norm(x['n']) == k), key=lambda x: (bool(x.get('b')), len(x['n'])))
+    return c[0] if c else None
 
 os.makedirs(os.path.join(web, 'assets', 'datos'), exist_ok=True)
 json.dump({'esc': ESC, 'top': TOP,
@@ -338,6 +356,16 @@ def umbral(x, sexo, i, pc):
 for x in EJ:
     N = x['n']; n = N[0].lower() + N[1:]; t = x['t0']; f = ficha(x)
     var = [y for y in EJ if y['f'] == x['f'] and y is not x]
+    # v6.5 · Dosier §04: alternativas explicadas («si una alternativa cambia el patrón, explicarlo»)
+    otro_mat = [y for y in var if y['eq'] != x['eq']]
+    mismo_mat = [y for y in var if y['eq'] == x['eq']]
+    _fams = set(); otro_mov = []
+    for y in EJ:
+        if y['m'] == x['m'] and y['f'] != x['f'] and y['f'] not in _fams:
+            _fams.add(y['f']); otro_mov.append(y)
+    otro_mov = otro_mov[:8]
+    # …y enlace a una rutina compatible: las plantillas que lo usan
+    en_pl = [q for q in PL if any((resolver_ej(z['n']) or {}).get('id') == x['id'] for d in q['r'] if not d.get('t') for z in d['ejs'])]
     base = porId.get(x['b']) if x.get('b') else None
     filas = ''.join(f'<tr{" class=yo" if False else ""}><td><span class="s-esc"><img src="{{R}}assets/escalones/{slug(ESC[i])}.webp" alt="" width="30" height="30" loading="lazy"><b>{ESC[i]}</b></span></td><td>{num(TOP[i], 1)} %</td><td>{num(umbral(x, "h", i, 80))}{" kg" if t == 0 else ""}</td><td>{num(umbral(x, "m", i, 65))}{" kg" if t == 0 else ""}</td><td data-um>{num(umbral(x, "h", i, 80))}</td></tr>' for i in range(12))
     escalera = ('<div class="s-escalera" data-escalera aria-hidden="true">' + ''.join(
@@ -357,6 +385,10 @@ for x in EJ:
                  ('¿Cómo se calcula el 1RM?', 'Con la fórmula de Epley, la misma que usa la app: peso × (1 + repeticiones / 30). Con 1 repetición, el 1RM es el propio peso. Cuantas menos repeticiones, más fiable es la estimación.')]
     else:
         pares = [(f'¿Cuántas {"repeticiones" if t == 1 else "segundos"} de {n} son un buen nivel?', f'Según los escalones de Nefralis, el nivel medio (Hoplita) empieza en {medio} para un hombre y {medio_m} para una mujer. Un nivel alto (Gladiador, top 10 %) empieza en {bueno} y {bueno_m}.')]
+    if otro_mat or otro_mov:
+        _r = (f'Con otro material, el mismo movimiento: {", ".join(y["n"].lower() + " (" + EQ[y["eq"]].lower() + ")" for y in otro_mat[:3])}. ' if otro_mat else '') + \
+             (f'Si no puedes hacer ese gesto, para {x["m"].lower()} hay otros movimientos, como {", ".join(y["n"].lower() for y in otro_mov[:3])}; cambian el patrón, así que su peso no se compara con el de {n}.' if otro_mov else '')
+        pares.append((f'¿Qué puedo hacer en lugar de {n}?', _r.strip()))
     pares.append((f'¿Qué músculo trabaja {n}?', f'El músculo principal de {n} es {x["m"].lower()}. Se hace con {EQ[x["eq"]].lower()}.' + (f' Es una variante de {base["n"].lower()}.' if base else '')))
     fq, fld = faq(pares)
     img = MUSC_IMG(x['m'])
@@ -365,9 +397,21 @@ for x in EJ:
         tecnica = f'''<section class="s-sec"><div class="s-wrap"><h2>Técnica de {e(n)}</h2><p>Lo esencial del movimiento, en tres pasos.</p>
 <div class="s-tres" style="margin-top:20px"><div class="s-caja"><h3>Preparación</h3><ul class="s-lista oro">{''.join(f'<li>{e(s)}</li>' for s in f[0])}</ul></div><div class="s-caja"><h3>Ejecución</h3><ul class="s-lista ok">{''.join(f'<li>{e(s)}</li>' for s in f[1])}</ul></div><div class="s-caja"><h3>Errores frecuentes</h3><ul class="s-lista err">{''.join(f'<li>{e(s)}</li>' for s in f[2])}</ul></div></div></div></section>'''
     variantes = ''
-    if var:
-        variantes = f'''<section class="s-sec"><div class="s-wrap"><h2>Variantes y ejercicios parecidos</h2><p>{len(var)} ejercicios de la misma familia de movimiento.</p>
-<div class="s-rejilla" style="margin-top:20px">{''.join(f'<a class="s-item" href="{{R}}ejercicios/{y["s"]}/"><b>{e(y["n"])}</b><span>{EQ[y["eq"]]}</span></a>' for y in var[:24])}</div></div></section>'''
+    rej = lambda l: '<div class="s-rejilla" style="margin-top:14px">' + ''.join(f'<a class="s-item" href="{{R}}ejercicios/{y["s"]}/"><b>{e(y["n"])}</b><span>{EQ[y["eq"]]}</span></a>' for y in l) + '</div>'
+    if otro_mat or mismo_mat or otro_mov:
+        bloques = ''
+        if otro_mat:
+            _sin = x['eq'] in ('PESO_CORPORAL', 'OTRO')
+            bloques += f'<h3 style="margin-top:22px">{"El mismo movimiento con material" if _sin else "El mismo movimiento con otro material"}</h3><p>{"El gesto es el mismo; con carga, el peso depende de lo que uses." if _sin else f"Por si no tienes {EQ[x[chr(101)+chr(113)]].lower()} o no está libre. El gesto es el mismo; el peso cambia según el material."}</p>{rej(otro_mat[:12])}'
+        if mismo_mat:
+            bloques += f'<h3 style="margin-top:30px">{"Variantes" if x["eq"] == "OTRO" else "Variantes con " + EQ[x["eq"]].lower()}</h3>{rej(mismo_mat[:12])}'
+        if otro_mov:
+            bloques += f'<h3 style="margin-top:30px">Para {e(x["m"].lower())}, con otro movimiento</h3><p>Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de {e(n)}.</p>{rej(otro_mov)}'
+        variantes = f'''<section class="s-sec"><div class="s-wrap"><h2>Alternativas a {e(n)}</h2>{bloques}</div></section>'''
+    rutinas_con = ''
+    if en_pl:
+        rutinas_con = f'''<section class="s-sec" id="rutinas-con"><div class="s-wrap"><h2>Rutinas con {e(n)}</h2><p>{"La plantilla" if len(en_pl) == 1 else "Las plantillas"} de Nefralis que {"lo usa" if len(en_pl) == 1 else "lo usan"}, con sus series día a día.</p>
+<div class="s-tarjetas" style="margin-top:20px">{''.join(f'<a class="s-tarjeta" href="{{R}}rutinas/{q["s"]}/"><b>{e(q["n"])}</b><p>{e(q["d"])}</p><i>{len(q["r"])} {"sesión" if len(q["r"]) == 1 else "sesiones"} · ver la rutina</i></a>' for q in en_pl[:6])}</div></div></section>'''
     cuerpo = f'''<section class="s-hero"{{FONDO}}><div class="s-wrap s-hero-dos"><div>{{MIGAS}}
   <span class="s-ante">Ejercicio · {e(x["m"])}</span><h1>{e(N)}</h1>
   <p class="s-lead">{e(x["d"])}</p>
@@ -383,14 +427,15 @@ for x in EJ:
 {porpeso}
 {ANUNCIO}
 {variantes}
+{rutinas_con}
 <section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}
-  <div class="s-chips" style="margin-top:26px"><a class="s-chip" href="{{R}}ejercicios/">Todos los ejercicios</a><a class="s-chip" href="{{R}}#ejercicios">Mapa muscular interactivo</a><a class="s-chip" href="{{R}}rutinas/">Rutinas con este ejercicio</a></div>
+  <div class="s-chips" style="margin-top:26px"><a class="s-chip" href="{{R}}ejercicios/">Todos los ejercicios</a><a class="s-chip" href="{{R}}#ejercicios">Mapa muscular interactivo</a>{'<a class="s-chip" href="#rutinas-con">Rutinas con este ejercicio</a>' if en_pl else '<a class="s-chip" href="{R}rutinas/">Rutinas</a>'}</div>
 </div></section>'''
     pagina(f'ejercicios/{x["s"]}/', 'ejercicios', f'{N}: técnica y niveles de fuerza | Nefralis',
            (f'{N}: cuánto deberías levantar según tu peso (nivel medio: {medio} con 80 kg), ' if t == 0 else f'{N}: cuántas {"repeticiones" if t == 1 else "segundos"} son un buen nivel (medio: {medio}), ') + f'{"técnica paso a paso, " if f else ""}músculo trabajado ({x["m"].lower()}) y variantes.',
            cuerpo, [('Ejercicios', 'ejercicios/'), (N, f'ejercicios/{x["s"]}/')], [fld])
 
-MUSCULOS = sorted({x['m'] for x in EJ}, key=lambda m: -sum(1 for x in EJ if x['m'] == m))
+MUSCULOS = sorted({x['m'] for x in EJ}, key=lambda m: (-sum(1 for x in EJ if x['m'] == m), m))
 grupos = ''.join(f'<div class="s-grupo" id="{slug(m)}"><h3>{f"<img src={{R}}{MUSC_IMG(m)} alt= width=30 height=30 loading=lazy>" if MUSC_IMG(m) else ""}{e(m)} <span>{sum(1 for x in EJ if x["m"] == m)}</span></h3><div class="s-rejilla">{"".join(f"""<a class="s-item" href="{{R}}ejercicios/{x["s"]}/" data-q="{e(x["n"] + " " + EQ[x["eq"]] + " " + m)}"><b>{e(x["n"])}</b><span>{EQ[x["eq"]]}</span></a>""" for x in EJ if x["m"] == m)}</div></div>' for m in MUSCULOS)
 fq, fld = faq([
  ('¿Cómo sé si levanto mucho o poco?', 'Compara tu 1RM con tu peso corporal. La calculadora estima tu 1RM a partir del peso y las repeticiones, lo divide entre tu peso y lo sitúa en uno de los 12 escalones de Nefralis, con el porcentaje aproximado de gente que entrena a la que superas.'),
@@ -414,7 +459,7 @@ pagina('ejercicios/', 'ejercicios', 'Ejercicios de gimnasio: técnica y niveles 
 
 # ─────────── RUTINAS ───────────
 def enlace_ej(nombre):
-    x = porNombreEj.get(slug(nombre))
+    x = resolver_ej(nombre)
     return f'<a href="{{R}}ejercicios/{x["s"]}/">{e(nombre)}</a>' if x else e(nombre)
 mmss = lambda s: f'{s // 60}:{s % 60:02d}'
 for p in PL:
