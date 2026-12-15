@@ -62,8 +62,10 @@ function rutinaDePaquete(P){
 function copiaDeEnlace(o){return o?E.rutinas.filter(r=>r.enlace?.o===o).sort((a,b)=>(b.enlace.f||0)-(a.enlace.f||0))[0]||null:null}
 
 /* ── Compartir ── */
+/* Dosier §14 (cambio de cuenta en el mismo dispositivo): el nombre con el que firmas un enlace es tuyo; con otra cuenta en este navegador no aparece. */
+const claveAutorEnlace=()=>'autorEnlace_'+(CUENTA.usuario&&CUENTA.usuario.uid||'local');
 function compartirPorEnlace(r){
-  const autorPrevio=leerLS('autorEnlace','')||(CUENTA.estado==='demo'?'':String((CUENTA.perfil&&CUENTA.perfil.nombre)||(CUENTA.usuario&&CUENTA.usuario.displayName)||''));
+  const autorPrevio=leerLS(claveAutorEnlace(),'')||(CUENTA.estado==='demo'?'':String((CUENTA.perfil&&CUENTA.perfil.nombre)||(CUENTA.usuario&&CUENTA.usuario.displayName)||''));
   const {l:mat}=materialDe({},r);
   const c=abrirDialogo({titulo:'Compartir por enlace',ancho:'560px',cuerpo:`
     <p class="tenue">Quien abra el enlace verá «${esc(r.nombre)}» y podrá copiarla en su navegador. Solo va la rutina: días, ejercicios, series, repeticiones y descansos. Ni tus sesiones, ni tus pesos, ni tu cuenta.</p>
@@ -72,7 +74,7 @@ function compartirPorEnlace(r){
     ${mat.length?`<p class="tenue enl-mat"><b>Material:</b> ${esc(mat.join(', '))}</p>`:''}
     <p class="nota">Si cambias la rutina, comparte el enlace otra vez: quien ya la copió verá qué ha cambiado y decidirá si quiere la versión nueva.</p>`,
     pie:`${navigator.share?`<button class="btn btn-sec btn-peq" type="button" id="enlShare">Compartir…</button>`:''}<button class="btn btn-pri btn-peq" type="button" id="enlOk">${svg('enlace',2)}Copiar enlace</button>`});
-  const url=()=>{const a=$('#enlAutor',c).value,n=$('#enlNota',c).value;guardarLS('autorEnlace',ENL_TXT(a,40));return urlEnlace(paqueteEnlace(r,a,n))};
+  const url=()=>{const a=$('#enlAutor',c).value,n=$('#enlNota',c).value;guardarLS(claveAutorEnlace(),ENL_TXT(a,40));return urlEnlace(paqueteEnlace(r,a,n))};
   $('#enlOk',c).onclick=()=>{const u=url();
     const ok=()=>{cerrarDialogo();toast('Enlace copiado. Quien lo abra podrá ver la rutina y copiarla')};
     try{navigator.clipboard.writeText(u).then(ok,()=>prompt('Copia el enlace:',u))}catch(e){prompt('Copia el enlace:',u)}};
