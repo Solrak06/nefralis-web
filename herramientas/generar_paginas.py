@@ -675,7 +675,8 @@ pagina('entrenadores/', 'entrenadores', 'App para entrenadores personales: tus a
        '<section class="s-sec"><div class="s-wrap"><h2>Lo que ya puedes hacer con cada alumno</h2>' + bloque_funcs(ENT_YA) +
        '<h2 style="margin-top:44px">Cómo empezar</h2><ol class="s-pasos">' + ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in ENT_PASOS_S) + '</ol>'
        '<h2 style="margin-top:44px">En pruebas y en diseño</h2><p class="s-nota" style="max-width:70ch">Cada función dice en qué punto está. «Lo estamos probando» quiere decir que funciona en la versión de la app que estamos probando y llegará a todos con la próxima actualización.</p>' + bloque_funcs(ENT_SIG) +
-       '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_ent + '</div></section>',
+       '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_ent +
+       '<p class="s-nota" style="margin-top:18px">Qué incluye cada plan, el de entrenadores y lo que ya tiene la app: <a href="{R}planes/">Planes y precios</a>.</p></div></section>',
        [('Entrenadores', 'entrenadores/')], ld=[ld_ent])
 
 GYM_YA = [('Mis máquinas', 'Ponle a cada máquina un nombre que reconozcas («Prensa de la ventana») y anota cómo la ajustas. La próxima vez que la elijas, Nefralis te devuelve tus ajustes y tu última carga. No hace falta que tu gimnasio esté en Nefralis, y se guarda solo en tu móvil.', 'prueba'),
@@ -708,7 +709,8 @@ pagina('gimnasios/', 'gimnasios', 'Nefralis para gimnasios: guarda cada máquina
        '<h2 style="margin-top:44px">Para el gimnasio: piloto de sala</h2><p class="s-nota" style="max-width:70ch">En diseño. Empezaremos con un gimnasio independiente y diez máquinas: que un socio identifique una máquina y vuelva a consultar su ajuste. Nada de cuotas, tornos ni reservas.</p>'
        '<ol class="s-pasos">' + ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in GYM_PILOTO_S) + '</ol>'
        '<h2 style="margin-top:44px">Nadie llega solo</h2><p class="s-nota" style="max-width:70ch">La comunidad crece por etapas: primero dos personas que vuelven a entrenar juntas, después un grupo y después una sala. Antes de abrir Nefralis a gente que no conoces, tienen que funcionar pedir, aceptar, silenciar, bloquear y denunciar.</p>' + bloque_funcs(GYM_COM) +
-       '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_gym + '</div></section>',
+       '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_gym +
+       '<p class="s-nota" style="margin-top:18px">Qué incluye cada plan, el de gimnasios y lo que ya tiene la app: <a href="{R}planes/">Planes y precios</a>.</p></div></section>',
        [('Gimnasios', 'gimnasios/')], ld=[ld_gym])
 
 # ─────────── /planes/ (W25): lo mismo que «Precios y planes» de la web y «Planes» de la app (I222) ───────────
