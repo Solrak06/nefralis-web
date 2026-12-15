@@ -40,8 +40,7 @@ const EXTRA_EJ=[
  ['saltos_tijera','Saltos de tijera','Gemelos','PESO_CORPORAL','ISOMETRICO','conditioning','Abre y cierra brazos y piernas a la vez con saltos ligeros.']
 ];
 EXTRA_EJ.forEach(([id,n,m,eq,t,f,d])=>{const e={id:'w_'+id,n,m,eq,t,f,d,web:true};CAT.push(e);CATID[e.id]=e});
-MATERIALES.manc.ok=e=>['MANCUERNAS','PESO_CORPORAL','KETTLEBELL','OTRO','BANDA','DISCO'].includes(e.eq);
-MATERIALES.bw.ok=e=>['PESO_CORPORAL','BANDA'].includes(e.eq);
+/* Las fichas extra respetan los mismos filtros de material que el generador. */
 
 /* fichas técnicas escritas para la web (la app tiene diez; estas amplían) */
 const FICHAS_WEB={

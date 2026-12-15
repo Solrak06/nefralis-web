@@ -20,9 +20,13 @@ function credito(ej){
 const EMPUJE_F=new Set(['press_horizontal','press_inclinado','press_declinado','flexiones','press_vertical','fondos_triceps','press_triceps']);
 const TIRON_F=new Set(['dominada','jalon_dorsal','remo_horizontal','pajaro_posterior']);
 
+/* Casa: no asumir que todo el peso corporal se puede hacer sin accesorios.
+   Usamos una lista explícita para no asignar barra, anclajes o kettlebells por error. */
+const SIN_ACCESORIOS=new Set(['gemelos_bw','flexiones','flexiones_diamante','flexiones_declinadas','flexiones_inclinadas',
+  'fondos_banco','plancha','crunch_abdominal','pistol_squat','sissy_squat','pike_push_ups']);
 const MATERIALES={
   gym:{n:'Gimnasio completo',d:'Barras, mancuernas, poleas y máquinas.',ok:()=>true},
-  manc:{n:'Mancuernas y banco',d:'Mancuernas, banco, kettlebell y peso corporal.',ok:e=>['MANCUERNAS','PESO_CORPORAL','KETTLEBELL','OTRO'].includes(e.eq)},
+  manc:{n:'Mancuernas y banco',d:'Solo mancuernas, banco y ejercicios sin accesorios.',ok:e=>e.eq==='MANCUERNAS'||(e.eq==='PESO_CORPORAL'&&SIN_ACCESORIOS.has(e.id))},
   bw:{n:'Peso corporal',d:'Suelo, una barra de dominadas y poco más.',ok:e=>e.eq==='PESO_CORPORAL'}
 };
 const OBJETIVOS={

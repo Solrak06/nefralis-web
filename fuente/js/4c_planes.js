@@ -100,26 +100,69 @@ if(document.readyState==='complete')setTimeout(abrirPlanDeHash,0);else addEventL
 
 /* ───────── pasar a la app ───────── */
 function textoSimple(d){return d.ejs.map(x=>{const e=CATID[x.id]||{};return `${e.n} ${x.series}x${d.tiempos?x.trab:x.reps[0]}`}).join('\n')}
-function pasarAApp(r){
+function pasarAApp(origen){
+  // Fijamos el plan visible al abrir: la descarga y cada copia son de la misma revisión.
+  const r=JSON.parse(JSON.stringify(origen));
+  const copia=r.dias.map(d=>({d,codigo:diaAApp(d,r),simple:textoSimple(d)}));
+  const ejercicios=r.dias.flatMap(d=>d.ejs);
+  const sinId=new Set(ejercicios.filter(x=>{const e=CATID[x.id];return !e||e.web||e.propio||e.box}).map(x=>CATID[x.id]?.n||x.id));
+  const sinSeries=copia.every(({d})=>!d.ejs.length);
+  const nombre=norm(r.nombre||'mi-rutina').replace(/[^a-z0-9]+/g,'-');
   let modo='codigo';
-  const c=abrirDialogo({titulo:'Pasar a Nefralis',ancho:'760px',cuerpo:`
-    <div class="segmento" id="paModo" style="max-width:460px"><button type="button" data-m="codigo" aria-pressed="true">Código exacto</button><button type="button" data-m="simple" aria-pressed="false">Texto simple</button></div>
-    <ol class="pasos-app" id="paPasos"></ol>
-    <div id="paDias" style="display:flex;flex-direction:column;gap:10px"></div>`,
-    pie:`<button class="btn btn-sec btn-peq" type="button" id="paTodo">${svg('descargar',2)}Descargar todo (.txt)</button>`});
+  const c=abrirDialogo({titulo:'Llevar a Nefralis',ancho:'720px',cuerpo:`
+    <div class="nf-traspaso">
+      <div class="nf-balance">${svg('movil')}<div><b>${esc(r.nombre)}</b>
+        <span>${copia.length} ${copia.length===1?'día':'días'} · ${ejercicios.length} ejercicios · ${ejercicios.reduce((sum,x)=>sum+Number(x.series||0),0)} series</span></div></div>
+      <div class="segmento" id="paModo" role="group" aria-label="Formato de transferencia">
+        <button type="button" data-m="codigo" aria-pressed="true">Código de la app</button>
+        <button type="button" data-m="simple" aria-pressed="false">Texto simple</button>
+      </div>
+      <p class="nf-info-app" id="paPasos" aria-live="polite"></p>
+      ${sinId.size?`<p class="nf-aviso-app">Revisa en la app estos ejercicios sin identificador de catálogo: ${[...sinId].map(esc).join(', ')}.</p>`:''}
+      <div id="paDias"></div>
+      <div class="nf-nota-app"><b>¿Todavía no tienes la app?</b><p>Descarga la guía con el orden, las series, las repeticiones y los descansos. Las notas del día y tu historial se quedan fuera.</p></div>
+    </div>`,
+    pie:`<button class="btn btn-sec btn-peq" type="button" id="paTodo" ${sinSeries?'disabled':''}>${svg('descargar',2)}Descargar códigos</button>
+      <button class="btn btn-pri btn-peq" type="button" id="paGuia" ${sinSeries?'disabled':''}>${svg('ficha',2)}Guardar guía (.txt)</button>`});
   const pinta=()=>{
     $$('#paModo button',c).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===modo));
-    $('#paPasos',c).innerHTML=modo==='codigo'
-      ?'<li>Copia el código de un día.</li><li>En la app: <b>Rutinas → Importar / Exportar</b>, pega el código e importa.</li><li>Repite con cada día: en Nefralis cada día es una rutina. Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.</li>'
-      :'<li>Copia el texto de un día.</li><li>En la app: <b>Rutinas → Importar rutina</b>, pégalo y ponle el nombre del día.</li><li>Revisa las filas antes de importar. Este formato solo lleva nombre y series.</li>';
-    $('#paDias',c).innerHTML=r.dias.map((d,i)=>{const t=modo==='codigo'?diaAApp(d,r):textoSimple(d);
-      return `<div class="tarjeta codigo-dia"><div class="fila-btns" style="justify-content:space-between"><span><b>${esc(d.nombre)}</b> <small class="muy-tenue">${d.ejs.length} ejercicios${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><button class="btn btn-pri btn-peq" type="button" data-copiar="${i}">${svg('copiar',2)}Copiar</button></div>
-        <pre class="codigo">${esc(t)}</pre></div>`}).join('');
+    $('#paTodo',c).innerHTML=svg('descargar',2)+(modo==='codigo'?'Descargar códigos':'Descargar texto');
+    $('#paPasos',c).innerHTML=sinSeries?'Añade ejercicios a tu rutina antes de pasarla a la app.':modo==='codigo'
+      ?'Copia un día y pégalo en <b>Rutinas → Importar / Exportar</b>. Repite con cada día. El código conserva el orden, el día, las series, los descansos y los tiempos de boxeo. <strong>Las repeticiones objetivo y el RIR van en la guía aparte.</strong>'
+      :'Pega cada día en <b>Rutinas → Importar rutina</b>. El texto usa el nombre, las series y el primer valor del rango. Revisa las repeticiones y los descansos antes de guardar.';
+    $('#paDias',c).innerHTML=copia.map(({d,...formatos},i)=>`
+      <div class="nf-dia-app">
+        <div><div><b>${esc(d.nombre)}</b><small>${d.dia!=null?DIAS_LARGO[d.dia]+' · ':''}${d.ejs.length} ${d.ejs.length===1?'ejercicio':'ejercicios'}</small></div>
+        <button class="btn btn-sec btn-peq" type="button" data-copiar="${i}" aria-label="Copiar ${esc(d.nombre)}" ${d.ejs.length?'':'disabled'}>${svg('copiar',2)}Copiar</button></div>
+        ${d.ejs.length?`<details><summary>Revisar ${modo==='codigo'?'el código':'el texto'}</summary><pre class="codigo" tabindex="0">${esc(formatos[modo])}</pre></details>`:'<small>No se exportará este día vacío.</small>'}
+      </div>`).join('');
   };
   pinta();
-  c.onclick=e=>{const m=e.target.closest('[data-m]');if(m){modo=m.dataset.m;pinta();return}
-    const b=e.target.closest('[data-copiar]');if(b){const d=r.dias[+b.dataset.copiar];copiarTexto(modo==='codigo'?diaAApp(d,r):textoSimple(d),`Copiado: ${d.nombre}. Pégalo en la app`);b.innerHTML=svg('check',2)+'Copiado';b.classList.add('copiado');if(!E.flags?.app){E.flags=Object.assign({},E.flags,{app:true});guardar()}return}
-    if(e.target.closest('#paTodo')){const t=r.dias.map(d=>`■ ${d.nombre}\n${modo==='codigo'?diaAApp(d,r):textoSimple(d)}`).join('\n\n');ofrecerArchivo(norm(r.nombre).replace(/[^a-z0-9]+/g,'-')+'-para-nefralis.txt',t,'text/plain')}};
+  c.onclick=async e=>{
+    const m=e.target.closest('[data-m]');
+    if(m){modo=m.dataset.m;pinta();return}
+    const b=e.target.closest('[data-copiar]');
+    if(b){
+      const linea=copia[+b.dataset.copiar];
+      try{await navigator.clipboard.writeText(linea[modo])}
+      catch{
+        const details=$('details',b.closest('.nf-dia-app'));details.open=true;
+        const pre=$('pre',details);pre.focus();
+        const range=document.createRange(),sel=window.getSelection();
+        range.selectNodeContents(pre);sel.removeAllRanges();sel.addRange(range);
+        toast('Copia la selección manualmente');return;
+      }
+      b.innerHTML=svg('check',2)+'Copiado';b.classList.add('copiado');
+      toast(`Copiado: ${linea.d.nombre}. Pégalo en la app`);
+      if(!E.flags?.app){E.flags=Object.assign({},E.flags,{app:true});guardar()}
+      return;
+    }
+    if(e.target.closest('#paTodo')){
+      const t=copia.filter(x=>x.d.ejs.length).map(x=>`■ ${x.d.nombre}\n${x[modo]}`).join('\n\n');
+      ofrecerArchivo(nombre+'-para-nefralis.txt',t,'text/plain');
+    }
+    if(e.target.closest('#paGuia'))ofrecerArchivo(nombre+'-guia.txt',rutinaATexto(r),'text/plain;charset=utf-8');
+  };
 }
 
 /* ───────── importar texto ───────── */

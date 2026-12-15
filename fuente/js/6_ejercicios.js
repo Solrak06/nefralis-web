@@ -20,7 +20,7 @@ $('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.valu
 $('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-function filtrarMusculo(m){fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
+function filtrarMusculo(m){$('[aria-controls=nfCatalogo]').click();fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
 /* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
    nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
@@ -35,7 +35,7 @@ function leerBusqueda(texto){
   return{casa,pal:resto.map(w=>({w,r:raizBusca(w),g:BUSCA_GRUPOS[w]||BUSCA_GRUPOS[raizBusca(w)]||null}))};
 }
 const pajarEj=e=>norm(`${e.n} ${e.m} ${FAMILIA_TXT[e.f]||''} ${MATERIAL[e.eq]||''} ${e.box?e.box.tl:''}`);
-const enCasa=e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES.manc.ok(e);
+const enCasa=e=>e.box?e.eq==='OTRO':MATERIALES.manc.ok(e)||e.eq==='KETTLEBELL';
 function filtrarEj(f){
   const esp=['Boxeo','Favoritos','Extra'].includes(f.m),b=leerBusqueda(f.q);
   let l=(f.m==='Boxeo'?TODOS_EJ.filter(e=>e.box):f.m==='Favoritos'?TODOS_EJ.filter(e=>esFav(e.id)):f.m==='Extra'?CAT.filter(e=>e.web):f.m?CAT:TODOS_EJ)
@@ -43,13 +43,13 @@ function filtrarEj(f){
   if(b.pal.length)l=l.filter(e=>{const h=pajarEj(e);return b.pal.every(p=>p.g?p.g.includes(e.m):h.includes(p.r))});
   if(b.casa)l=l.filter(enCasa);
   if(f.orden==='tec')l=l.filter(e=>conFicha.has(e.id));
-  if(f.mat&&MATERIALES[f.mat])l=l.filter(e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES[f.mat].ok(e));
+  if(f.mat&&MATERIALES[f.mat])l=l.filter(e=>e.box?e.eq==='OTRO':MATERIALES[f.mat].ok(e));
   return l;
 }
 /* Qué se entendió de la búsqueda, para que no sea una caja negra. */
 function lecturaBusqueda(b){
   const t=b.pal.filter(p=>p.g&&p.g.length>1).map(p=>`«${p.w}» = ${p.g.map(m=>m.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1')}`);
-  if(b.casa)t.push('en casa: mancuernas, kettlebell y peso corporal');
+  if(b.casa)t.push('en casa, sin máquinas');
   return t.join(' · ');
 }
 /* Dosier §04: si no hay coincidencias, decir qué filtro limita el resultado y dejar quitarlo. */
@@ -66,8 +66,8 @@ function htmlSinResultadosEj(){
   const a=filtrosActivosEj();
   if(!a.length)return'<p class="tenue">Nada coincide.</p>';
   const utiles=a.filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
-  return`<div class="ej-vacio"><p><b>Ningún ejercicio cumple todo a la vez.</b> ${a.length>1?'Tienes activos '+a.map(x=>x.t).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Lo limita '+a[0].t+'.'}</p>
-    ${utiles.length?`<div class="ej-vacio-btns">${utiles.map(x=>`<button type="button" class="ej-quitar" data-quitar="${x.k}"><span aria-hidden="true">×</span> Quitar ${x.t}<small>${x.n} ${x.n===1?'ejercicio':'ejercicios'}</small></button>`).join('')}</div>`:'<p class="tenue">Ni quitando uno solo aparece nada: prueba a quitar varios.</p>'}
+  return`<div class="ej-vacio"><p><b>Ningún ejercicio cumple todo a la vez.</b> ${a.length>1?'Tienes activos '+a.map(x=>esc(x.t)).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Lo limita '+esc(a[0].t)+'.'}</p>
+    ${utiles.length?`<div class="ej-vacio-btns">${utiles.map(x=>`<button type="button" class="ej-quitar" data-quitar="${x.k}"><span aria-hidden="true">×</span> Quitar ${esc(x.t)}<small>${x.n} ${x.n===1?'ejercicio':'ejercicios'}</small></button>`).join('')}</div>`:'<p class="tenue">Ni quitando uno solo aparece nada: prueba a quitar varios.</p>'}
     ${a.length>1?'<button type="button" class="ej-quitar-todo" data-quitar="todo">Quitar todos los filtros</button>':''}</div>`;
 }
 function quitarFiltroEj(k){
@@ -80,6 +80,7 @@ function quitarFiltroEj(k){
   fEj.max=48;pintarBiblioteca();
 }
 function pintarBiblioteca(){
+  $('#nfReset').hidden=!(fEj.m||fEj.q||fEj.eq||fEj.mat||fEj.orden==='tec');
   $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
   const cuenta={};CAT.forEach(e=>cuenta[e.m]=(cuenta[e.m]||0)+1);const mx=Math.max(...Object.values(cuenta));
   $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:Object.fromEntries(Object.entries(cuenta).map(([m,n])=>[m,.25+.55*n/mx])),sel:fEj.m,leyenda:'Más intenso = más ejercicios en el catálogo. Toca un músculo para filtrar; tócalo otra vez para quitar el filtro.'});

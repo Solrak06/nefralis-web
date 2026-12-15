@@ -1,0 +1,3 @@
+/* v7.1 · móviles estrechos (320 px): nada se sale por la derecha */
+html{overflow-x:clip}
+@media (max-width:980px){.explorador{grid-template-columns:minmax(0,1fr)}.movil-col>*{max-width:100%}}

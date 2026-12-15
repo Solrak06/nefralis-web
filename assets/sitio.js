@@ -1,4 +1,4 @@
-/* Nefralis · calculadoras compartidas (páginas de consulta y web principal) y barra de la app.
+/* Nefralis · calculadoras compartidas (páginas de consulta y web principal).
    Cada calculadora se monta sobre un elemento con data-w="…". Los datos salen de assets/datos/sitio.json. */
 (()=>{'use strict';
 const RAIZ=document.documentElement.dataset.raiz||'';
@@ -12,7 +12,7 @@ const n0=n=>Math.round(n).toLocaleString('es-ES');
 const n1=n=>(Math.round(n*10)/10).toLocaleString('es-ES',{maximumFractionDigits:1});
 const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
 const mayus=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const LS={leer(k,d){try{const v=localStorage.getItem('nef_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},guardar(k,v){try{localStorage.setItem('nef_'+k,JSON.stringify(v))}catch(e){}}};
+const LS={leer(k,d){try{const v=localStorage.getItem('nef_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},guardar(k,v){try{localStorage.setItem('nef_'+k,JSON.stringify(v));return true}catch(e){return false}}};
 let datos=null;
 const cargar=()=>datos||(datos=fetch(RAIZ+'assets/datos/sitio.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{datos=null;throw e}));
 const seg=(el,alCambiar)=>{el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));alCambiar(b.dataset.v)})};
@@ -47,19 +47,55 @@ const barraObj=(n,v,obj,u)=>`<div class="w-ob"><div class="w-ob-t"><span>${n}</s
 /* ───────── plato: buscador de alimentos y suma ───────── */
 /* añadir rápido: alimentos que casi todo el mundo come; si alguno desaparece de los datos, simplemente no sale */
 const RAPIDOS=['huevo','pollo_pechuga','arroz_blanco','platano','avena','yogur_natural','pan_integral','aceite_oliva','salmon','lentejas'];
+/* En 6.x se guardaba incluso el ejemplo al abrir la web. Aceptamos los objetivos
+   previos que el visitante sí ajustó, y a partir de ahora solo los que confirma. */
+function metaActiva(){
+  const m=LS.leer('metaMacros',null);
+  if(m?.confirmada===false)return null;
+  if(m?.confirmada!==true&&!LS.leer('necesidades',{})?.mio)return null;
+  if(m?.k>0)return m;
+  const k=LS.leer('metaKcal',0);return k>0?{k}:null;
+}
+function copiarResultado(b,t){
+  const texto=b.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject())
+    .then(()=>{b.textContent='Copiado'},()=>{
+      let caja=b.parentElement.querySelector('.w-copia');
+      if(!caja){
+        caja=document.createElement('textarea');caja.readOnly=true;
+        caja.className='w-in w-copia';caja.setAttribute('aria-label','Resumen listo para copiar');
+        b.parentElement.append(caja);
+      }
+      caja.value=t;caja.select();b.textContent='Copia la selección';
+    });
+  setTimeout(()=>{b.textContent=texto},2000);
+}
 async function wPlato(el){
-  el.innerHTML=`<div class="w-tit"><b>Analiza tu comida</b><span class="w-tit-meta">Se guarda en este navegador</span></div>
-    <div class="w-busca"><label class="s-salto" for="wpB">Busca un alimento</label><input class="s-campo" id="wpB" style="width:100%" type="search" autocomplete="off" placeholder="Busca un alimento: pollo, arroz, tortilla de patatas…" role="combobox" aria-expanded="false" aria-controls="wpS"><div class="w-sug" id="wpS" role="listbox" hidden></div></div>
+  el.innerHTML=`<div class="w-tit"><b>Mi plato</b><span class="w-tit-meta">Se guarda en este navegador</span></div>
+    <div class="w-busca"><label class="s-salto" for="wpB">Busca un alimento</label><input class="s-campo" id="wpB" style="width:100%" type="search" autocomplete="off" placeholder="Busca pollo, arroz, avena…" aria-autocomplete="list" role="combobox" aria-expanded="false" aria-controls="wpS"><div class="w-sug" id="wpS" role="listbox" hidden></div></div>
     <div class="w-rapidos" id="wpQ"></div>
-    <div class="w-plato" id="wpL"></div><div class="w-res" id="wpR" aria-live="polite"></div>`;
+    <div id="wpDeshacer" role="status" hidden></div><div class="w-plato" id="wpL"></div><div class="w-res" id="wpR" aria-live="polite"></div>`;
   let D;try{D=await cargar()}catch(e){el.innerHTML='<p class="w-hueco">No se han podido cargar los alimentos. Recarga la página.</p>';return}
   const porId=Object.fromEntries(D.al.map(a=>[a.id,a]));
-  let plato=LS.leer('plato',[]).filter(x=>porId[x.id]);
+  const anterior=LS.leer('plato',[]);
+  let plato=(Array.isArray(anterior)?anterior:[]).filter(x=>x&&Object.hasOwn(porId,x.id)&&Number.isFinite(x.g)&&x.g>=0);
+  let deshacer=null;
+  const aviso=$('#wpDeshacer',el);
+  const cerrarAviso=()=>{deshacer=null;aviso.hidden=true};
+  const retirar=i=>{
+    deshacer=plato.map(x=>({...x}));
+    const mensaje=i===null?'Has vaciado el plato.':mayus(porId[plato[i].id].n)+' fuera del plato.';
+    if(i===null)plato=[];else plato.splice(i,1);
+    guarda();pinta();
+    aviso.innerHTML=esc(mensaje)+' <button type="button">Deshacer</button>';aviso.hidden=false;
+    $('button',aviso).focus();
+  };
+  aviso.onclick=e=>{if(!deshacer||!e.target.closest('button'))return;plato=deshacer;cerrarAviso();guarda();pinta();b.focus()};
   const b=$('#wpB',el),s=$('#wpS',el),Q=$('#wpQ',el),L=$('#wpL',el),R=$('#wpR',el);let act=-1,ops=[];
-  const objetivo=()=>{const M=LS.leer('metaMacros',null);if(M&&M.k>0)return M;const k=LS.leer('metaKcal',0);return k>0?{k}:null};
+  const objetivo=metaActiva;
   const total=()=>plato.reduce((t,x)=>{const a=porId[x.id],f=x.g/100;t.k+=a.k*f;t.p+=a.p*f;t.h+=a.h*f;t.g+=a.g*f;return t},{k:0,p:0,h:0,g:0});
   const pintaRapidos=()=>{
-    const l=RAPIDOS.filter(id=>porId[id]&&!plato.some(x=>x.id===id)).slice(0,plato.length?5:8);
+    const l=RAPIDOS.filter(id=>porId[id]&&!plato.some(x=>x.id===id)).slice(0,plato.length?3:6);
     Q.innerHTML=l.length?`<span>${plato.length?'Añade':'Prueba con'}</span>${l.map(id=>`<button type="button" data-rapido="${id}">${esc(mayus(porId[id].n))}</button>`).join('')}`:'';
   };
   const pintaTotal=()=>{
@@ -67,49 +103,64 @@ async function wPlato(el){
     R.hidden=false;
     const t=total(),pc=pcts(t.p,t.h,t.g),M=objetivo();
     R.innerHTML=`<div class="w-total">${anillo(t.p,t.h,t.g,t.k)}<div class="w-macros">${[['p','Proteína',t.p,pc[0]],['h','Hidratos',t.h,pc[1]],['g','Grasa',t.g,pc[2]]].map(([c,n,gr,p])=>`<div class="w-mac ${c}"><span>${n}</span><b>${n1(gr)} g</b><em>${p} %</em></div>`).join('')}</div></div>`+
-      (M?`<div class="w-obj">${barraObj('Calorías',t.k,M.k,'kcal')}${M.p?barraObj('Proteína',t.p,M.p,'g'):''}<p class="w-meta">${t.k<=M.k?`Te quedan <b>${n0(M.k-t.k)} kcal</b> de tus ${n0(M.k)} diarias.`:`Te pasas <b>${n0(t.k-M.k)} kcal</b> de tus ${n0(M.k)} diarias.`}</p></div>`:'')+
+      (M?`<div class="w-obj">${barraObj('Calorías',t.k,M.k,'kcal')}${M.p?barraObj('Proteína',t.p,M.p,'g'):''}<p class="w-meta">${t.k<=M.k?`Te quedan <b>${n0(M.k-t.k)} kcal</b> de tus ${n0(M.k)} diarias.`:`El plato supera en <b>${n0(t.k-M.k)} kcal</b> el objetivo diario de ${n0(M.k)} kcal.`}</p></div>`:(document.querySelector('[data-w="necesidades"]')?'<p class="w-meta">Guarda tu objetivo diario para compararlo con este plato.</p>':''))+
       `<div class="w-pastillas"><button type="button" data-ac="copiar">Copiar resumen</button><button type="button" data-ac="vaciar">Vaciar el plato</button></div>`;
   };
   const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n);return `<div class="w-linea" data-i="${i}"><div class="w-n"><a href="${RAIZ}calorias/${a.s}/">${esc(mayus(a.n))}</a><small>${n0(a.k)} kcal · ${n1(a.p)} g prot. por 100 g${a.u?` · 1 ud ≈ ${n0(a.u)} g`:''}</small></div>
       <div class="w-cant"><button type="button" class="w-paso" data-d="-1" aria-label="Menos ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" min="0" step="5" value="${x.g}" aria-label="Gramos de ${nom}"><span class="w-g" aria-hidden="true">g</span><button type="button" class="w-paso" data-d="1" aria-label="Más ${nom}">+</button></div>
       <output>${n0(a.k*x.g/100)} <small>kcal</small></output><button class="w-x" type="button" aria-label="Quitar ${nom}">×</button></div>`};
   const pinta=()=>{
-    L.innerHTML=plato.length?plato.map(linea).join(''):'<div class="w-hueco">Añade lo que has comido y verás calorías, proteína, hidratos y grasa al momento.</div>';
+    L.innerHTML=plato.length?plato.map(linea).join(''):'<div class="w-hueco"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="23" cy="24" r="13"/><circle cx="23" cy="24" r="8"/><path d="M5 8v32M2 8v8q0 6 6 0V8M43 40V8q-5 5-4 16h4"/></svg><strong>¿Qué vas a comer?</strong>Añade un alimento y ajusta los gramos para ver las calorías y los macros.</div>';
     pintaRapidos();pintaTotal();
   };
   const guarda=()=>LS.guardar('plato',plato);
-  const cierra=()=>{s.hidden=true;b.setAttribute('aria-expanded','false');act=-1};
+  const cierra=()=>{s.hidden=true;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-activedescendant');act=-1};
   const sugiere=()=>{
     const q=norm(b.value.trim());if(!q){cierra();return}
     ops=D.al.map(a=>{const nn=norm(a.n);const al=(a.al||[]).map(norm);let p=nn===q?0:al.includes(q)?.5:nn.startsWith(q)?1:nn.includes(q)?2:al.some(x=>x.includes(q))?3:9;return [p,a]}).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]||x[1].n.length-y[1].n.length).slice(0,8).map(x=>x[1]);
-    s.innerHTML=ops.length?ops.map((a,i)=>`<button type="button" role="option" data-i="${i}">${esc(mayus(a.n))}<span>${n0(a.k)} kcal · ${n1(a.p)} g prot.</span></button>`).join(''):'<p>No lo tenemos todavía. Prueba con otro nombre.</p>';
-    s.hidden=false;b.setAttribute('aria-expanded','true');act=-1;
+    s.innerHTML=ops.length?ops.map((a,i)=>`<button type="button" id="op-al-${i}" role="option" tabindex="-1" aria-selected="false" data-i="${i}">${esc(mayus(a.n))}<span>${n0(a.k)} kcal · ${n1(a.p)} g prot.</span></button>`).join(''):'<p>No lo tenemos todavía. Prueba con otro nombre.</p>';
+    s.hidden=false;b.setAttribute('aria-expanded','true');b.removeAttribute('aria-activedescendant');act=-1;
   };
   /* si el alimento ya está en el plato, se suma a esa línea en lugar de repetirlo */
-  const anade=(a,g,foco)=>{const r=g||a.u||100,ya=plato.findIndex(x=>x.id===a.id);
+  const anade=(a,g,foco)=>{cerrarAviso();const r=Number.isFinite(g)&&g>0?g:(a.u||100),ya=plato.findIndex(x=>x.id===a.id);
     if(ya>=0)plato[ya].g=Math.round((plato[ya].g+r)*10)/10;else plato.push({id:a.id,g:r});
     guarda();pinta();const l=$(`.w-linea[data-i="${ya>=0?ya:plato.length-1}"]`,L);if(l){l.classList.remove('nueva');void l.offsetWidth;l.classList.add('nueva')}
     if(foco){b.value='';cierra();b.focus()}};
   b.addEventListener('input',sugiere);b.addEventListener('focus',sugiere);
   b.addEventListener('keydown',e=>{
+    if(!s.hidden&&e.key==='Escape'){e.preventDefault();cierra();return}
     if(s.hidden||!ops.length)return;
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+ops.length)%ops.length;$$('button',s).forEach((x,i)=>x.classList.toggle('activa',i===act))}
-    else if(e.key==='Enter'){e.preventDefault();anade(ops[Math.max(act,0)],0,true)}
-    else if(e.key==='Escape')cierra();
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      act=(act+(e.key==='ArrowDown'?1:act===-1?0:-1)+ops.length)%ops.length;
+      $$('button',s).forEach((x,i)=>{
+        x.classList.toggle('activa',i===act);x.setAttribute('aria-selected',i===act);
+        if(i===act){b.setAttribute('aria-activedescendant',x.id);x.scrollIntoView({block:'nearest'})}
+      });
+    }else if(e.key==='Enter'){e.preventDefault();anade(ops[Math.max(act,0)],0,true)}
+    else if(e.key==='Tab')cierra();
   });
   s.addEventListener('click',e=>{const x=e.target.closest('[data-i]');if(x)anade(ops[+x.dataset.i],0,true)});
   Q.addEventListener('click',e=>{const x=e.target.closest('[data-rapido]');if(x)anade(porId[x.dataset.rapido],0,false)});
-  document.addEventListener('click',e=>{if(!el.contains(e.target))cierra()});
-  const ponGramos=(l,g)=>{const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*10)/10);guarda();$('output',l).innerHTML=`${n0(porId[x.id].k*x.g/100)} <small>kcal</small>`;pintaTotal()};
-  L.addEventListener('input',e=>{const l=e.target.closest('.w-linea');if(l&&e.target.matches('input'))ponGramos(l,num(e.target.value))});
+  document.addEventListener('click',e=>{if(!b.parentElement.contains(e.target))cierra()});
+  const ponGramos=(l,g)=>{cerrarAviso();const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*10)/10);guarda();$('output',l).innerHTML=`${n0(porId[x.id].k*x.g/100)} <small>kcal</small>`;pintaTotal()};
+  L.addEventListener('input',e=>{const l=e.target.closest('.w-linea');if(l&&e.target.matches('input')){
+      const campo=e.target,ok=/^\d{1,5}(?:[.,]\d?)?$/.test(campo.value.trim());
+      campo.setAttribute('aria-invalid',!ok);
+      if(ok)ponGramos(l,num(campo.value));
+    }});
+  L.addEventListener('focusout',e=>{
+    const l=e.target.closest('.w-linea');
+    if(l&&e.target.matches('input')){e.target.value=n1(plato[+l.dataset.i].g).replaceAll('.','');e.target.removeAttribute('aria-invalid')}
+  });
   L.addEventListener('click',e=>{
     const p=e.target.closest('.w-paso');
     if(p){const l=p.closest('.w-linea'),x=plato[+l.dataset.i],a=porId[x.id],paso=a.u||(x.g>=100?25:10),g=Math.max(0,x.g+(+p.dataset.d)*paso);$('input',l).value=Math.round(g*10)/10;ponGramos(l,g);return}
-    const q=e.target.closest('.w-x');if(!q)return;plato.splice(+q.closest('.w-linea').dataset.i,1);guarda();pinta()});
+    const q=e.target.closest('.w-x');if(!q)return;retirar(+q.closest('.w-linea').dataset.i)});
   R.addEventListener('click',e=>{const a=e.target.closest('[data-ac]');if(!a)return;
-    if(a.dataset.ac==='vaciar'){plato=[];guarda();pinta()}
-    else{const t=total();const txt=plato.map(x=>`${mayus(porId[x.id].n)} · ${n0(x.g)} g · ${n0(porId[x.id].k*x.g/100)} kcal`).join('\n')+`\nTotal: ${n0(t.k)} kcal · P ${n1(t.p)} g · H ${n1(t.h)} g · G ${n1(t.g)} g\n(nefralis)`;
-      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{a.textContent='Copiado'},()=>{a.textContent='No se ha podido copiar'});setTimeout(()=>{a.textContent='Copiar resumen'},1600)}});
+    if(a.dataset.ac==='vaciar'){retirar(null)}
+    else{const t=total();const txt=plato.map(x=>`${mayus(porId[x.id].n)} · ${n1(x.g)} g · ${n0(porId[x.id].k*x.g/100)} kcal`).join('\n')+`\nTotal: ${n0(t.k)} kcal · P ${n1(t.p)} g · H ${n1(t.h)} g · G ${n1(t.g)} g\n(nefralis)`;
+      copiarResultado(a,txt)}});
   addEventListener('nef-meta',pintaTotal);
   /* otras partes de la página (el explorador de alimentos) añaden con este evento */
   addEventListener('nef-plato',e=>{const a=porId[e.detail&&e.detail.id];if(a)anade(a,e.detail.g,false)});
@@ -120,36 +171,68 @@ async function wPlato(el){
 const COMIDAS={3:[['Desayuno',.3],['Comida',.4],['Cena',.3]],4:[['Desayuno',.25],['Comida',.35],['Merienda',.15],['Cena',.25]],5:[['Desayuno',.2],['Media mañana',.1],['Comida',.35],['Merienda',.1],['Cena',.25]]};
 const RANGO_NEC=[['edad',14,90,'años','la edad'],['alto',120,230,'cm','la altura'],['peso',30,250,'kg','el peso']];
 function wNecesidades(el){
-  const v=Object.assign({sexo:'h',edad:30,alto:175,peso:75,act:'1.55',obj:'mantener',comidas:4},LS.leer('necesidades',{}));
+  const inicial={sexo:'h',edad:30,alto:175,peso:75,act:'1.55',obj:'mantener',comidas:4};
+  const leida=metaActiva();
+  const v=Object.assign({},inicial,leida?.entrada||(leida?LS.leer('necesidades',{}):{}));
+  ['edad','alto','peso'].forEach(k=>{if(!Number.isFinite(v[k]))v[k]=inicial[k]});
+  let propuesta=null;
   if(!COMIDAS[v.comidas])v.comidas=4;
-  el.innerHTML=`<div class="w-tit"><b>Tus calorías diarias</b><span class="w-tit-meta">Mifflin-St Jeor</span></div>
-    <div class="w-fila"><div class="w-c"><span>Sexo</span><div class="w-seg" data-k="sexo">${segHTML([['h','Hombre'],['m','Mujer']],v.sexo)}</div></div>
+  el.innerHTML=`<div class="w-tit"><b>Mi objetivo diario</b><span class="w-tit-meta">Mifflin-St Jeor</span></div>
+    <p class="w-aviso-meta" role="status"></p>
+    <div class="w-fila"><div class="w-c"><span>Sexo</span><div class="w-seg" data-k="sexo" role="group" aria-label="Sexo">${segHTML([['h','Hombre'],['m','Mujer']],v.sexo)}</div></div>
       <label class="w-c"><span>Edad</span><input class="w-in" data-k="edad" type="number" inputmode="numeric" min="14" max="90" value="${v.edad}"></label>
       <label class="w-c"><span>Altura · cm</span><input class="w-in" data-k="alto" type="number" inputmode="numeric" min="120" max="230" value="${v.alto}"></label>
       <label class="w-c"><span>Peso · kg</span><input class="w-in" data-k="peso" type="text" inputmode="decimal" autocomplete="off" min="30" max="250" step="0.5" value="${v.peso}"></label></div>
     <div class="w-fila w-fila-act" style="margin-top:12px"><label class="w-c"><span>Actividad</span><select class="w-sel" data-k="act">
-      ${[['1.2','Sedentario: trabajo sentado'],['1.375','Ligero: deporte 1-2 días'],['1.55','Moderado: deporte 3-5 días'],['1.725','Alto: deporte 6-7 días'],['1.9','Muy alto: doble sesión']].map(([a,t])=>`<option value="${a}"${a===v.act?' selected':''}>${t}</option>`).join('')}</select></label>
-      <div class="w-c"><span>Objetivo</span><div class="w-seg" data-k="obj">${segHTML([['perder','Perder'],['mantener','Mantener'],['ganar','Ganar']],v.obj)}</div></div></div>
+      ${[['1.2','Sedentario · oficina'],['1.375','Ligero · 1–2 días'],['1.55','Moderado · 3–5 días'],['1.725','Alto · 6–7 días'],['1.9','Muy alto · doble sesión']].map(([a,t])=>`<option value="${a}"${a===v.act?' selected':''}>${t}</option>`).join('')}</select></label>
+      <div class="w-c"><span>Objetivo</span><div class="w-seg" data-k="obj" role="group" aria-label="Objetivo">${segHTML([['perder','Perder'],['mantener','Mantener'],['ganar','Ganar']],v.obj)}</div></div></div>
     <div class="w-res" aria-live="polite"></div>`;
-  const res=$('.w-res',el);
+  const res=$('.w-res',el),aviso=$('.w-aviso-meta',el);
   const pinta=()=>{
+    propuesta=null;
+    const previa=metaActiva();
+    aviso.textContent=previa?'Objetivo guardado en este navegador: '+n0(previa.k)+' kcal'+(previa.p?' · '+n1(previa.p)+' g de proteína.':'.'):
+      v.mio?'Estimación sin guardar. Solo se usará aquí si la confirmas.':'Ejemplo sin guardar. Cambia las medidas para hacer tu cálculo.';
     const basal=10*v.peso+6.25*v.alto-5*v.edad+(v.sexo==='h'?5:-161),gasto=basal*num(v.act);
     const kcal=gasto*(v.obj==='perder'?.85:v.obj==='ganar'?1.1:1);
     const p=v.peso*(v.obj==='perder'?2:v.obj==='ganar'?1.8:1.6),g=Math.max(kcal*.25/9,v.peso*.6),h=Math.max(0,(kcal-p*4-g*9)/4);
     /* Dosier §04: si el método no cubre el caso, decirlo sin inventar una cifra. Mifflin-St Jeor es una
        fórmula de adultos: con un niño de 8 años o 300 kg daba un número que nadie debería seguir. */
-    const fuera=RANGO_NEC.filter(([k,a,b])=>!(v[k]>=a&&v[k]<=b));
+    const fuera=RANGO_NEC.filter(([k,a,b])=>!(v[k]>=a&&v[k]<=b)||(k==='edad'&&!Number.isInteger(v[k])));
     $$('.w-in[data-k]',el).forEach(i=>{if(fuera.some(f=>f[0]===i.dataset.k))i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')});
-    if(fuera.length){res.innerHTML=`<p class="w-ayuda w-fuera">Este cálculo cubre ${RANGO_NEC.map(([,a,b,u])=>`de ${a} a ${b} ${u}`).join(', ').replace(/, ([^,]*)$/,' y $1')}. Con ${fuera.map(f=>f[4]).join(' y ')} fuera de ese rango no te damos una cifra: sería inventada.${fuera.some(f=>f[0]==='edad')?' Para menores de 14 años, consulta con su pediatra.':''}</p>`;LS.guardar('necesidades',v);return}
+    if(fuera.length){res.innerHTML=`<p class="w-ayuda w-fuera">Este cálculo cubre ${RANGO_NEC.map(([,a,b,u])=>`de ${a} a ${b} ${u}`).join(', ').replace(/, ([^,]*)$/,' y $1')}. Con ${fuera.map(f=>f[4]).join(' y ')} fuera de ese rango no te damos una cifra: sería inventada.${fuera.some(f=>f[0]==='edad')?' Para menores de 14 años, consulta con su pediatra.':''}</p>`;return}
     if(!(basal>0)||!(v.peso>0)){res.innerHTML='<p class="w-ayuda">Revisa los datos.</p>';return}
+    propuesta={k:Math.round(kcal),p:Math.round(p),h:Math.round(h),g:Math.round(g)};
+    const guardada=previa?.confirmada&&Object.keys(inicial).every(k=>previa.entrada?.[k]===v[k]);
     const lista=COMIDAS[v.comidas],max=Math.max(...lista.map(x=>x[1])),pp=p/lista.length;
     res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Metabolismo basal: <b>${n0(basal)} kcal</b> · gasto diario: <b>${n0(gasto)} kcal</b>. ${v.obj==='perder'?'Déficit del 15 %.':v.obj==='ganar'?'Superávit del 10 %.':'Para mantener el peso.'} Es una estimación: ajústala según cómo cambie tu peso en 2-3 semanas.</p>
+      <div class="w-pastillas w-meta-acciones">
+        <button type="button" class="w-aceptar" data-meta="guardar" ${guardada?'disabled':''}>${guardada?'Objetivo guardado':previa?'Cambiar de '+n0(previa.k)+' a '+n0(kcal)+' kcal':'Usar '+n0(kcal)+' kcal como objetivo'}</button>
+        <button type="button" data-meta="copiar">Copiar estimación</button>
+      </div>
+      <p class="w-ayuda w-privado">Solo en este navegador. No modifica la app ni el plan de tu entrenador.</p>
       <div class="w-comidas"><div class="w-comidas-cab"><span>Repartido en</span><div class="w-seg w-seg-peq" role="group" aria-label="Número de comidas">${[3,4,5].map(n=>`<button type="button" data-comidas="${n}" aria-pressed="${n===v.comidas}">${n} comidas</button>`).join('')}</div></div>
         <div class="w-com-lista">${lista.map(([n,f])=>`<div class="w-com"><span>${n}</span><i aria-hidden="true"><em style="width:${Math.round(f/max*100)}%"></em></i><b>${n0(kcal*f)} kcal</b><small>${n0(pp)} g prot.</small></div>`).join('')}</div>
         <p class="w-ayuda">Reparto orientativo de las calorías. La proteína, a partes iguales: unos ${n0(pp)} g por comida (${n1(pp/v.peso)} g por kilo). Repartirla en varias tomas ayuda a aprovecharla (Schoenfeld y Aragon, 2018).</p></div>`;
-    LS.guardar('necesidades',v);LS.guardar('metaKcal',Math.round(kcal));LS.guardar('metaMacros',{k:Math.round(kcal),p:Math.round(p),h:Math.round(h),g:Math.round(g)});dispatchEvent(new Event('nef-meta'));
   };
-  el.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;v[k]=k==='act'?e.target.value:num(e.target.value);v.mio=true;pinta()});
+  res.addEventListener('click',e=>{
+    const b=e.target.closest('[data-meta]');
+    if(!b||!propuesta)return;
+    const {k,p,h,g}=propuesta;
+    if(b.dataset.meta==='copiar'){
+      copiarResultado(b,`Estimación diaria · NEFRALIS\n${n0(k)} kcal · proteína: ${p} g · hidratos: ${h} g · grasa: ${g} g\n${COMIDAS[v.comidas].map(([n,f])=>n+': '+n0(k*f)+' kcal').join('\n')}`);return;
+    }
+    const ok=LS.guardar('metaMacros',{...propuesta,entrada:{...v,mio:true},confirmada:true});
+    if(!ok){aviso.textContent='El navegador no permite guardar. Copia la estimación para conservarla.';return}
+    LS.guardar('necesidades',{...v,mio:true});LS.guardar('metaKcal',k);
+    dispatchEvent(new Event('nef-meta'));pinta();
+    $('[data-meta="copiar"]',res).focus({preventScroll:true});
+  });
+  el.addEventListener('input',e=>{
+    const k=e.target.dataset.k;if(!k)return;
+    v[k]=k==='act'?e.target.value:/^\d+(?:[.,]\d+)?$/.test(e.target.value.trim())?num(e.target.value):0;
+    v.mio=true;pinta()
+  });
   $$('.w-seg[data-k]',el).forEach(s=>seg(s,x=>{v[s.dataset.k]=x;v.mio=true;pinta()}));
   res.addEventListener('click',e=>{const b=e.target.closest('[data-comidas]');if(!b)return;v.comidas=+b.dataset.comidas;pinta();const n=$(`[data-comidas="${v.comidas}"]`,res);if(n)n.focus()});
   pinta();
@@ -293,26 +376,7 @@ function montar(raiz=document){
 }
 window.NefralisSitio={montar,datos:cargar,nivelDe};
 
-/* ───────── barra de la app: sube al deslizar en cualquier pantalla ───────── */
-const MSJ={calorias:['Haz una foto a tu plato','La app calcula calorías y macros de tu comida y lleva tu día.'],
-  ejercicios:['Registra cada serie','La app apunta tus marcas y te dice en qué escalón está cada músculo.'],
-  rutinas:['Lleva tu rutina en el móvil','Series, descansos, récords y tu semana, sin papel.'],
-  _:['Nefralis para Android','Entrena. Comparte. Progresa.']};
-function barraApp(){
-  if(sessionStorage.getItem('nef_appbar_cerrada'))return;
-  const bar=document.createElement('aside');bar.className='appbar';bar.setAttribute('aria-label','La app de Nefralis');
-  bar.innerHTML=`<img src="${RAIZ}assets/logo64.png" alt="" width="42" height="42"><div style="min-width:0"><b></b><span></span></div><a href="${RAIZ}#app">Ver la app</a><button type="button" aria-label="Cerrar">×</button>`;
-  document.body.appendChild(bar);
-  const seccion=()=>document.body.dataset.seccion||(location.hash||'').slice(1)||'_';
-  const texto=()=>{const m=MSJ[seccion()]||MSJ._;$('b',bar).textContent=m[0];$('span',bar).textContent=m[1]};
-  let cerrada=false,t=0;
-  const mira=()=>{t=0;if(cerrada)return;const enApp=!document.documentElement.classList.contains('sitio')&&['#app','#cuenta'].includes(location.hash);
-    const ver=scrollY>360&&!enApp&&!document.querySelector('dialog[open]');if(ver&&!bar.classList.contains('sube'))texto();bar.classList.toggle('sube',ver);document.documentElement.classList.toggle('con-appbar',ver)};
-  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(mira)},{passive:true});addEventListener('hashchange',()=>setTimeout(()=>{texto();mira()},60));
-  $('button',bar).addEventListener('click',()=>{cerrada=true;bar.classList.remove('sube');document.documentElement.classList.remove('con-appbar');try{sessionStorage.setItem('nef_appbar_cerrada','1')}catch(e){}});
-  mira();
-}
-
+/* La app tiene un enlace contextual en el flujo, nunca por encima de un campo. */
 /* ───────── anuncios ───────── */
 function anuncios(){
   if(!ADS.cliente)return;
@@ -320,6 +384,6 @@ function anuncios(){
   $$('.anuncio').forEach(a=>{a.classList.add('activo');a.innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.cliente}" data-ad-format="auto" data-full-width-responsive="true"${a.dataset.hueco?` data-ad-slot="${a.dataset.hueco}"`:''}></ins>`;(window.adsbygoogle=window.adsbygoogle||[]).push({})});
 }
 
-const arranca=()=>{quemar();montar();barraApp();anuncios()};
+const arranca=()=>{quemar();montar();anuncios()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',arranca):arranca();
 })();

@@ -2,6 +2,17 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'7.0',f:'15 de diciembre de 2026',t:'Una portada más clara y las tres herramientas, a mano en el móvil',p:[
+  'N:Portada nueva: tres accesos directos (calorías, ejercicios y rutinas), una ilustración propia y la presentación en vídeo a un toque, sin arrancar sola. El resto de secciones está en «Más».',
+  'N:Ejercicios separa la biblioteca de «Mi fuerza»: los filtros aparecen sin pasar por la calculadora.',
+  'N:Calorías: «Deshacer» al quitar un alimento o vaciar el plato, y el cálculo nuevo se compara con tu objetivo anterior antes de sustituirlo.',
+  'N:«A la app» se abre desde el borrador sin guardarlo. Separa el código de la app de la guía con repeticiones objetivo y RIR, y si el navegador bloquea el portapapeles ofrece copiarlo a mano.',
+  'M:Las tipografías y el logo se sirven desde la propia web, sin depender de Google Fonts. El logo es el busto de Nefralis, el mismo de la app.',
+  'M:Iconos vectoriales nuevos que toman tu color de acento.',
+  'A:«Mancuernas y banco» ya no propone dominadas, kettlebells ni ejercicios con anclaje, y el catálogo extra no vuelve a activar material que hayas descartado.',
+  'A:Elegir un séptimo día ya no quita otro sin avisar.',
+  'A:En móviles de 320 px nada se sale por la derecha: botones de nutrición, barra superior de las páginas de consulta y la vista «La app».',
+  'A:La barra de redes ya no tapa la calculadora de fuerza ni el generador, y el aviso flotante de la app ya no tapa los campos.']},
  {v:'6.5',f:'15 de diciembre de 2026',t:'Las tres herramientas, más claras cuando algo no encaja',p:[
   'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
@@ -263,7 +274,9 @@ const PRIVACIDAD=[
 function abrirMas(){
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
     ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#gimnasios','inicio','Gimnasios y comunidad','Tus máquinas, el piloto de sala y gymbros'],['#precios','check','Precios','Nefralis Pro y planes para entrenadores y gimnasios'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
+    <button type="button" id="masAyuda"><span class="ic">${svg('brujula')}</span><span><b>Asistente</b><small>Consulta dudas sobre la web y el catálogo</small></span></button>
     <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
     <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
+  $('#masAyuda',c).onclick=()=>{cerrarDialogo();$('.pie [data-asistente]').click()};
   $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
 }

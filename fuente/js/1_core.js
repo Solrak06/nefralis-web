@@ -28,9 +28,22 @@ function rm(p,r){if(!(p>0)||!(r>=1)||r>12)return null;if(r===1)return p;return(p
 
 /* iconos de interfaz */
 const I={
- pesa:'<path d="M6 7v10M3.5 9.5v5M18 7v10M20.5 9.5v5M6 12h12"/>',
- rutina:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',
- inicio:'<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5Z"/>',
+ repetir:'<path d="M3 8h16l-4-4m6 12H5l4 4"/>',
+ historia:'<path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h5m4-4v5l3 2"/>',
+ movil:'<path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 17h4M10 5h4"/>',
+ brujula:'<path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 16l2.5-5.5L16 8l-2.5 5.5Z"/>',
+ destino:'<path d="M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4L20 4m-3 3V3l3-2v3h3l-2 3Z"/>',
+ palma:'<path d="M5 20C6 13 10 9 16 6M6 16C4 7 13 3 21 3c-1 9-4 15-15 13Z"/>',
+ cima:'<path d="M2 20h20M4 17v-4h5V9h5V5h6v12M4 8l5-5M4 3h5v5"/>',
+ ficha:'<path d="M6 4h14v16H6a3 3 0 0 1 0-6h14M3 17V7a3 3 0 0 1 3-3m3 5h7M6 17h12"/>',
+ plato:'<path d="M4 3v6m-2-6v4a2 2 0 1 0 4 0V3M4 9v12m17 0V3c-3 3-3 7-3 10h3M8 6a7 7 0 0 1 8 0m-8 12a7 7 0 0 0 8 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>',
+ vasija:'<path d="M8 3h8m-7 0 1 4C7 9 5 11 6 14c1 4 4 4 4 7m4 0c0-3 3-3 4-7 1-3-1-5-4-7l1-4M8 21h8M9 8C1 3 0 12 6 13M15 8c8-5 9 4 3 5M6 12h12M7 15h10"/>',
+ lupa:'<path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/>',
+ avance:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+ opciones:'<path d="M3 8h6V3H3zM15 8h6V3h-6zM3 21h6v-6H3zM15 21h6v-6h-6z"/>',
+ pesa:'<path d="m7 7 10 10M5 10 2 7l5-5 3 3-5 5Zm9 9 5-5 3 3-5 5-3-3ZM2 11l-1-1 1-1m9-7-1-1-1 1m13 11 1 1-1 1m-9 7 1 1 1-1"/>',
+ rutina:'<path d="M5 4h14a2 2 0 0 1 2 2v3h-5V6a2 2 0 0 1 2-2M16 9v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-1h9v1a3 3 0 0 0 3 3M5 17V6a2 2 0 0 1 2-2m1 5h5m-5 4h4"/>',
+ inicio:'<path d="M2 9 12 3l10 6H2Zm2 11h16M2 22h20M6 12v5m4-5v5m4-5v5m4-5v5"/>',
  calendario:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  libro:'<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0Z"/><path d="M12 5.5V19"/>',
  nutri:'<path d="M12 21c4.5 0 8-3.2 8-8.5C20 8 16.5 5 12 5S4 8 4 12.5C4 17.8 7.5 21 12 21Z"/><path d="M12 5c0-1.5 1-2.5 2.5-2.5"/>',
@@ -43,7 +56,7 @@ const I={
  nivel:'<path d="M4 20h16M6 20v-5M10 20V10M14 20V7M18 20V4"/>',
  reloj:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.5 2.5h5"/>',
  escalera:'<path d="M4 20h4v-4h4v-4h4V8h4"/>',
- llama:'<path d="M12 3c1.5 4.5 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.5 2-5 3-8 .8 2 2 3 3 3-.8-3-.8-4.5.5-6.5Z"/>',
+ llama:'<path d="M12 2c1 5-5 6-4 11-2-1-2-3-2-4-5 6-1 13 6 13 8 0 11-9 5-14 0 3-1 4-2 5 1-5 0-8-3-11ZM9 21c-1-3 1-4 3-7 0 3 4 3 3 7"/>',
  ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.3 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/>',
  medalla:'<circle cx="12" cy="14" r="5.5"/><path d="M8.5 9.5 6 3h4l2 5 2-5h4l-2.5 6.5"/>',
  mas:'<path d="M12 5v14M5 12h14"/>',
@@ -188,13 +201,14 @@ function copiarTexto(t,msg){
 /* ───────── Navegación entre vistas ───────── */
 const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
 const NAVB=[['inicio','Inicio','inicio'],['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina']];
-$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}MÁS</a>`;
+$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('opciones')}MÁS</a>`;
 $('#navBajo').addEventListener('click',e=>{if(e.target.closest('#navMas')){e.preventDefault();abrirMas()}});
 const alEntrar={};
 let vistaActual=null;
 function irA(v,{scroll=true}={}){
   if(!VISTAS.includes(v))v='inicio';
   const antes=vistaActual;vistaActual=v;
+  document.body.dataset.vista=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
     const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios'].includes(v);
@@ -208,7 +222,7 @@ function irA(v,{scroll=true}={}){
 }
 /* indicador deslizante bajo la pestaña activa */
 function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
-  const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
+  const a=n.querySelector('a[aria-current]:not(.ns)');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
 addEventListener('resize',()=>moverIndicador());
 function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';guardarLS('subRut','planes');return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';guardarLS('subRut','mis');return 'rutinas'}if(['origen','mentores'].includes(h))return 'inicio';return 'inicio'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=vistaDeHash();irA(v,{scroll:!['origen','mentores'].includes(h)});if(['origen','mentores'].includes(h))setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:reducido?'auto':'smooth'}),30)});

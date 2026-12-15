@@ -1,0 +1,313 @@
+/* Nefralis · v7. Jerarquía principal, superficies y navegación. */
+:root{--bg:#0b0e11;--fg:#f0f0ee;--fg-2:#c3c9ce;--fg-3:#a7afb8;--card:#171c21;--inner:#222930;--field:#0e1216;--nf-gold:#d6b77c;--nf-text:#f6efdf;--nf-mute:#b5bec6;--nf-ink:#0a0e11;--nf-edge:#ffffff1a;--nf-tint:color-mix(in srgb,var(--accent) 78%,white);--nf-action:color-mix(in srgb,var(--accent) 82%,white);--nave-h:72px}
+html{scroll-padding-top:calc(var(--nave-h) + 10px);scroll-padding-bottom:calc(var(--nav-h) + 16px)}
+body{font-family:Manrope,"Segoe UI",sans-serif}
+button,input,select,textarea{font-family:inherit}
+[data-i]{display:inline-flex;align-items:center;justify-content:center;flex:none}
+[data-i] svg{width:20px;height:20px;display:block}
+.nf-video{display:block;width:100%;aspect-ratio:16/9;max-height:68svh;background:black;border-radius:12px}
+#nave{padding-block:0;background:#080b0ef5;border-bottom:1px solid #ffffff14;backdrop-filter:blur(16px);pointer-events:auto}
+#nave .nave-barra{height:100%;background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;max-width:1168px;backdrop-filter:none}
+#nave .nave-barra::before,#nave .nave-barra::after,#navInd{display:none}
+#nave .nave-marca{font-size:19px;color:var(--nf-text);letter-spacing:.14em}
+#nave .nave-marca img{width:40px;height:40px;box-shadow:none;border:0}
+#nave .nav-top{justify-content:center;gap:4px;align-items:center}
+#nave .nav-top a,#nave .nf-more,.nf-app,#nave .nave-cuenta{font:700 14px/1.3 Manrope,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:9px;color:#d9dcde}
+#nave .nf-more{background:none;border:none}
+.nf-more svg{width:14px;height:14px}
+#nave .nav-top a[aria-current],#nave .nav-top a:hover,#nave .nf-more:hover,.nf-app:hover{background:rgba(var(--accent-rgb),.12);color:var(--nf-tint)}
+#nave .nave-cuenta{background:#ffffff08;color:var(--nf-text);border:1px solid #ffffff36;box-shadow:none;min-height:40px;border-radius:24px;padding:0 17px 0 12px}
+#nave .nc-avatar{background:none;color:inherit;width:22px;height:22px}
+#nave .nave-cuenta:hover{border-color:var(--accent)}
+#nave .icon-btn{background:transparent;color:var(--nf-mute);border-radius:50%}
+#nave .icon-btn:hover{color:white;background:#ffffff0f}
+#nave .acciones{gap:2px}
+#nave .nf-app{margin-right:7px;color:var(--nf-tint)}
+#nave .nave-progreso{left:0;right:0;height:1px;box-shadow:none}
+#navBajo{background:#0b1014f7;border-top:1px solid var(--nf-edge);backdrop-filter:blur(16px)}
+#navBajo a{font-size:10px;font-weight:700;letter-spacing:.01em;text-transform:none;color:#b8c2c9}
+#navBajo a svg{width:22px;height:22px}
+#navBajo a[aria-current]{color:var(--nf-tint)}
+#muelle{display:flex;position:static;flex-direction:row;flex-wrap:wrap;width:fit-content;background:none;border:0;box-shadow:none;padding:0;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#muelle .mu-sep{display:none}
+#muelle .mu-b{width:40px;height:40px;display:grid;place-items:center}
+#muelle .mu-b img{max-width:100%}
+body.nf-teclado #navBajo{display:none}
+#v-inicio{background:var(--nf-ink)}
+#intro{margin:0;min-height:0;background:var(--nf-ink);overflow:visible;z-index:3;display:block}
+.nf-paisaje{position:absolute;inset:0;z-index:-3;background:linear-gradient(0deg,#0a0e11 0%,transparent 29%),url(assets/atleta-nefralis.webp) center 18% / cover no-repeat}
+#intro .intro-wrap{padding-block:clamp(54px,5.6vw,104px) clamp(58px,6.6vw,130px)}
+#intro .intro-texto{max-width:51%;gap:0;align-items:flex-start}
+.nf-kicker,.nf-via{display:flex;align-items:center;gap:13px;font-size:11px;font-weight:800;letter-spacing:.21em;text-transform:uppercase;color:var(--nf-gold)}
+.nf-kicker::before{content:"";width:36px;height:1px;background:var(--nf-gold)}
+#h-hero{font:600 clamp(56px,6.7vw,100px)/1.07 Cinzel,"Cinzel Reserva",Georgia,serif;text-transform:uppercase;letter-spacing:.043em;margin:19px 0 0 -.044em;color:var(--nf-text);text-shadow:0 3px 20px #0005}
+.nf-lema{font:italic 500 clamp(30px,3vw,44px)/1.12 "Cormorant Garamond",Georgia,serif;color:#e3c58f;margin:3px 0 0}
+.nf-resumen{font-size:clamp(16px,1.22vw,18px);line-height:1.65;color:#d2d7d9;margin:19px 0 24px;max-width:455px;text-wrap:pretty}
+#introBusca{max-width:490px;isolation:isolate}
+#introBusca input{background:#151a20db;box-shadow:none;border:1px solid #ffffff38;border-radius:13px;min-height:54px;font-size:16px;padding-left:49px}
+#introBusca input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)}
+#introBusca>svg{top:27px;left:17px;z-index:1;color:var(--nf-tint)}
+#introBusca .ib-res{max-height:min(350px,48dvh);overscroll-behavior:contain}
+.nf-acciones{display:flex;gap:22px;align-items:center;margin-top:18px}
+.nf-acciones #nfPelicula,.nf-acciones .btn{font:750 14px/1.25 Manrope,sans-serif;letter-spacing:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-transform:none;white-space:nowrap;box-shadow:none}
+.nf-acciones .btn{border-radius:12px;background:var(--nf-action);color:#061217;padding-inline:22px}
+.nf-acciones #nfPelicula{background:none;border:none;color:#e5e5e3;padding:0}
+#nfPelicula span{border:1px solid #ffffff65;width:30px;height:30px;border-radius:50%}
+#nfPelicula svg{height:15px;width:15px}
+#nfPelicula:hover{color:var(--nf-tint)}
+#v-inicio .portal{padding:0 0 38px}
+.nf-puertas{margin-bottom:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nf-puertas a{isolation:isolate;overflow:hidden;position:relative;text-decoration:none;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px 15px;padding:24px 26px 26px;border:1px solid #ffffff20;background:linear-gradient(125deg,#181f25,#11161a);border-radius:18px;transition:transform .23s,border-color .23s}
+.nf-puertas a:hover{transform:translateY(-3px);border-color:var(--nf-tint)}
+.nf-puertas [data-i]:first-child{border:1px solid rgba(var(--accent-rgb),.28);background:rgba(var(--accent-rgb),.1);color:var(--nf-tint);height:44px;border-radius:13px}
+.nf-puertas [data-i]:first-child svg{width:26px;height:26px}
+.nf-puertas [data-i=avance]{grid-area:1/3;color:var(--nf-mute);transform:rotate(-45deg)}
+.nf-puertas h3,.nf-puertas p{grid-column:1/-1;margin:0}
+.nf-puertas h3{font:600 clamp(21px,1.8vw,27px)/1.24 Cinzel,Georgia,serif;letter-spacing:0;color:var(--nf-text);margin-top:8px}
+.nf-puertas p{color:#bdc6cc;line-height:1.6;font-size:15px}
+.nf-via{font-size:10.5px;letter-spacing:.16em}
+#v-inicio .cifras-hero{margin:32px 0 0}
+
+/* La ilustración elegida por el usuario sigue detrás de los módulos de trabajo. */
+body:not([data-vista=inicio]) #fondoPagina::after{background:linear-gradient(180deg,rgba(8,12,16,calc(.4 + var(--veil)*.52)),rgba(8,11,14,calc(.56 + var(--veil)*.42)) 72%,#0a0e11)}
+body .cabecera .placa{background:none;box-shadow:none;padding:0;border:0;color:#d0d5da;line-height:1.55}
+body .cabecera h1,body .cabecera h2{letter-spacing:.01em;text-shadow:none;color:var(--nf-text);text-wrap:balance;line-height:1.16}
+body .cabecera .sub{background:none;padding:0;box-shadow:none;border:0;color:var(--nf-gold);white-space:normal;letter-spacing:.17em}
+body .cabecera .sub::before{box-shadow:none;flex:none}
+body .cabecera.nf-head{display:grid;gap:8px;margin-bottom:24px;max-width:none}
+.nf-head::after,.nf-head .sub::before{display:none!important}
+.nf-head h1,.nf-head p,.nf-head .sub{margin:0}
+.nf-head p{font-size:16px;line-height:1.55;color:#c7cfd5}
+.nf-head .sub{display:flex;align-items:center;gap:9px;font-size:12px}
+.nf-head h1{font-size:clamp(29px,3vw,42px)}
+.nf-switch,.nf-atajos,#subRut{margin-inline:0;padding:5px;border:1px solid #ffffff20;background:#0e1318eb;border-radius:14px;display:flex;gap:4px;width:fit-content;margin-bottom:22px;max-width:100%;position:static;overflow:visible}
+.nf-switch button,.nf-atajos button,#subRut button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:transparent;color:#ced5da;font-size:14px;font-weight:700;letter-spacing:0;border:0;padding:7px 17px;border-radius:10px;text-transform:none;white-space:normal}
+.nf-switch svg,.nf-atajos svg,#subRut button svg{height:19px;width:19px;flex-shrink:0}
+.nf-switch button:hover,.nf-atajos button:hover,#subRut button:hover{background:#ffffff0b}
+.nf-switch button[aria-pressed=true],#subRut button[aria-selected=true]{background:var(--nf-action);color:#07141b;box-shadow:none}
+#subRut button::after{display:none}
+#subRut .cuenta{padding:1px 5px}
+.nf-atajos{display:none}
+#rutContenido+.sitio-tira{margin-top:32px}
+#v-rutinas.en-sesion .sitio-tira{display:none}
+#nfCatalogo .campos{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:14px}
+#nfCatalogo .campos>div{min-width:0}
+#nfCatalogo .campos input,#nfCatalogo .campos select{min-height:48px}
+#nfCatalogo .musc-filtro{padding:4px 2px 9px;gap:7px}
+#nfCatalogo .musc-filtro button{background:#12171ce6;border-color:var(--nf-edge);border-radius:13px;font-size:12px}
+#nfCatalogo .musc-filtro button[aria-pressed=true]{border-color:var(--accent);color:var(--nf-tint);background:rgba(var(--accent-rgb),.14)}
+#nfCatalogo .mapa-filtro summary{min-height:46px}
+#nfCatalogo .filtros-ej{margin-bottom:14px}
+#nfReset{font-size:13px;color:var(--nf-tint);border-radius:18px;border:1px solid rgba(var(--accent-rgb),.42);background:var(--nf-ink);padding:8px 14px}
+#nfCatalogo .ej-card{padding:16px;min-height:90px;border-radius:15px;box-shadow:none}
+#nfCatalogo .ej-card b{line-height:1.32}
+#nfCatalogo .ej-card small{display:block;line-height:1.6;margin-top:3px}
+#nfCatalogo .ej-card img{border-radius:50%}
+#nfCatalogo .fila-btns{gap:10px}
+#nfCatalogo #resN{flex:1}
+#v-calorias .sitio-dos{align-items:start}
+#v-calorias .w,#nfFuerza .w,body .tarjeta{border-radius:18px;border:1px solid #ffffff1a;box-shadow:0 10px 24px #0001}
+#v-calorias .w:focus,#explAl:focus{outline:none}
+#v-calorias [data-w],#explAl{scroll-margin-block-start:12px}
+body .btn{font:750 14px/1.35 Manrope,"Segoe UI",sans-serif;text-transform:none;letter-spacing:.01em;white-space:normal}
+body .btn-pri{color:#081015;background:var(--nf-action);box-shadow:none}
+body .btn-pri:hover{box-shadow:0 3px 20px -10px var(--accent)}
+body .btn-peq{font-size:13px}
+body .btn-sec{border-color:#ffffff30}
+body .btn-sec:hover{border-color:var(--nf-tint)}
+body :is(.campo,.w-campo) label{font-size:12px;letter-spacing:.06em}
+body [hidden]{display:none!important}
+body :focus-visible{outline:2px solid var(--nf-tint);outline-offset:3px}
+@media(min-width:901px){
+  #nave #navTop{display:flex}
+  #nave .nave-barra{grid-template-columns:auto 1fr auto}
+  #navBajo{display:none}
+}
+
+/* El usuario decide qué día importar. La vista técnica se expande a petición. */
+.nf-balance,.nf-dia-app>div{display:flex;align-items:center;gap:14px}
+.nf-balance{padding-bottom:18px}
+.nf-balance svg{color:var(--nf-gold);width:29px;height:29px;flex-shrink:0}
+.nf-balance b,.nf-dia-app b{display:block;color:var(--nf-text);font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.nf-balance span,.nf-dia-app small{display:block;color:var(--nf-mute);font-size:13px;margin-top:3px}
+#paModo{width:100%;margin-bottom:16px}
+#paModo button{flex:1;min-height:42px}
+.nf-info-app,.nf-aviso-app,.nf-nota-app p{color:#c7cfd5;font-size:14px;line-height:1.65}
+.nf-info-app strong{color:var(--nf-text);font-weight:700}
+.nf-aviso-app{border-left:2px solid var(--nf-gold);padding:4px 12px;margin:12px 0;overflow-wrap:anywhere}
+#paDias{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:18px 0}
+.nf-dia-app{border:1px solid #ffffff20;background:#11171c;border-radius:14px;padding:14px 18px 8px;min-width:0}
+.nf-dia-app>div{justify-content:space-between}
+.nf-dia-app .btn{min-height:42px;flex-shrink:0}
+.nf-dia-app .copiado{color:var(--nf-tint);border-color:currentColor}
+.nf-dia-app summary{padding:9px 0;min-height:39px;font-size:13px;color:var(--nf-tint);cursor:pointer}
+.nf-dia-app pre.codigo{white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;line-height:1.5;user-select:all;min-width:0}
+.nf-nota-app b{font-size:15px;color:var(--nf-text)}
+.nf-nota-app p{margin:5px 0 0}
+#dlgCaja:has(.nf-traspaso) .dlg-pie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dlgCaja:has(.nf-traspaso) .dlg-pie .btn{white-space:normal;min-height:46px;padding:8px;font-size:14px;line-height:1.35}
+.editor-cab .titulo-rutina{border:1px solid #ffffff26;border-radius:12px;background:#0d1217dc;padding:12px;font-size:19px}
+.editor-cab .titulo-rutina:focus{border-color:var(--accent);outline:2px solid rgba(var(--accent-rgb),.23)}
+@media(max-width:680px){
+  .editor-cab>.fila-btns{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+  .editor-cab>.fila-btns .btn{white-space:normal;min-width:0;padding:7px;line-height:1.3;font-size:13px;min-height:44px}
+  .editor-cab>.fila-btns .estado-guardado{grid-column:1/-1}
+  .editor-cab .titulo-rutina{font-size:16px}
+  #paModo button{font-size:13px;white-space:normal;line-height:1.35;padding:6px;min-width:0}
+  .nf-dia-app{padding:12px 13px 6px}
+  .nf-dia-app .btn{padding:6px 12px}
+  #dlgCaja:has(.nf-traspaso) .dlg-pie .btn{font-size:13px}
+  #dlgCaja:has(.nf-traspaso) .dlg-pie .btn svg{display:none}
+}
+
+#introBusca .nf-busqueda{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px}
+#introBusca .nf-busqueda svg{width:20px;height:20px;color:var(--nf-tint)}
+#introBusca .nf-busqueda small{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#introBusca .nf-busqueda .ib-k{display:grid;place-items:center;min-height:40px}
+
+/* Asistente de rutinas. El número y la etiqueta del paso activo permanecen visibles. */
+.pasos-asis,#subRut,.nf-head,[data-w],#explAl{scroll-margin-block-start:calc(86px + env(safe-area-inset-top))}
+#rutContenido .pasos-asis{display:flex;flex-flow:row nowrap;gap:6px;margin-bottom:14px;max-width:820px}
+#rutContenido .pasos-asis button{display:flex;flex:1;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:0;border:0;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#b8c2c8;background:#13181dcc;padding:6px}
+#rutContenido .pasos-asis i{width:24px;height:24px;flex-shrink:0;display:grid;place-items:center;font-style:normal;font-variant-numeric:tabular-nums;font-size:12px;border:1px solid #ffffff36;border-radius:50%}
+#rutContenido .pasos-asis button.hecho i{border-color:var(--nf-tint);color:var(--nf-tint)}
+#rutContenido .pasos-asis button.on{background:rgba(var(--accent-rgb),.14);color:var(--nf-text);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.43)}
+#rutContenido .pasos-asis button.on i{background:var(--nf-action);color:#07141b;border:0}
+#rutContenido .pasos-asis button:hover{background:#ffffff18;color:var(--nf-text)}
+.asis .opcion{border-radius:14px;position:relative}
+.asis .opcion:has(>svg){display:grid;align-content:center;grid-template-columns:30px minmax(0,1fr);column-gap:11px;text-align:left}
+.asis .opcion>svg{grid-column:1;grid-row:1/3;align-self:start;margin-top:3px;width:25px;height:25px;color:var(--nf-mute)}
+.asis .opcion:has(>svg) b,.asis .opcion:has(>svg) span{grid-column:2}
+.asis .opcion[aria-pressed=true] svg{color:var(--nf-tint)}
+.asis .opcion span{line-height:1.55}
+.asis .opcion[aria-pressed=true],.asis .split[aria-pressed=true]{border-color:var(--nf-tint);box-shadow:inset 0 0 0 .4px var(--nf-tint)}
+.asis .chip{min-height:43px}
+.asis .pregunta h3{line-height:1.35}
+.asis-previa .previa h3{font-size:20px;line-height:1.3}
+.asis-previa .ts-semana.mini small{font-size:10px;overflow-wrap:anywhere}
+.asis .dias-sel.semana-sel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:514px}
+.asis .dias-sel.semana-sel button{width:100%;padding:0}
+body[data-vista=calorias] .arriba,body[data-vista=rutinas] .arriba,body[data-vista=ejercicios] .arriba{display:none}
+@media(max-width:680px){
+  #rutContenido .pasos-asis{gap:4px}
+  #rutContenido .pasos-asis button{padding:4px 0;flex:1 1 36px}
+  #rutContenido .pasos-asis button.on{flex:1 0 105px;gap:7px}
+  #rutContenido .pasos-asis button:not(.on) strong{display:none}
+  .asis.tarjeta{padding:20px 17px}
+  .asis .pregunta h3{font-size:17px}
+  .asis .pregunta{margin-bottom:20px}
+  .asis .opcion{padding:12px 13px}
+  .asis .opcion span{font-size:13px}
+  .asis .asis-pie{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:14px}
+  .asis .asis-pie .fila-btns{display:contents}
+  .asis .asis-pie [data-a=sig],.asis .asis-pie [data-a=generar]{grid-column:2;grid-row:1}
+  .asis .asis-pie [data-a=atras]{grid-row:1;grid-column:1}
+  .asis .asis-pie [data-a=saltar]{grid-row:2;grid-column:1}
+  .asis .asis-pie:not(:has([data-a=atras])) [data-a=saltar]{grid-row:1}
+  .asis .asis-pie [data-a=planes]{font-size:12px;min-height:42px}
+  .asis .asis-pie .btn{font-size:14px;min-height:46px;padding:8px}
+  .asis .dias-sel.semana-sel{gap:4px}
+  .asis .dias-sel.semana-sel small{font-size:10px}
+  .asis .pregunta .chips:has([data-g=minutos]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .asis .chip[data-g=minutos]{padding:4px 0;font-size:12px;line-height:1.3;border-radius:10px}
+}
+@media(max-width:365px){
+  .asis.tarjeta{padding:17px 13px}
+  .asis .dias-sel.semana-sel small{font-size:9px}
+  .asis .asis-pie .btn{font-size:13px;padding:5px}
+}
+@media(max-width:1100px){
+  #nave .nav-top a,#nave .nf-more{padding-inline:10px}
+  #nave .nf-app{display:none}
+  .nf-puertas a{padding:19px;gap:8px 11px}
+  #subRut button{padding-inline:11px}
+}
+@media(max-width:900px){
+  :root{--nave-h:62px}
+  #nave #navTop,#nave .nf-app,#nave #btnPerfil,#nave #btnAppMovil{display:none}
+  #nave .nave-barra{grid-template-columns:1fr auto}
+  #nave .nave-cuenta{width:39px;height:39px;border-radius:50%;padding:0}
+  #nave .nave-marca{font-size:16px}
+  #nave .nave-marca img{width:34px;height:34px}
+  #nave .acciones{gap:4px}
+  #navBajo{display:flex}
+  #navBajo a{flex:1;min-width:0}
+  #intro .intro-texto{max-width:60%}
+  #h-hero{font-size:7vw}
+  .nf-puertas{gap:11px}
+  .nf-via{font-size:9px;letter-spacing:.09em}
+  .nf-puertas a{grid-template-columns:35px 1fr auto;padding:15px}
+  .nf-puertas [data-i]:first-child{height:35px;border-radius:9px}
+  .nf-puertas [data-i]:first-child svg{width:22px;height:22px}
+  .nf-puertas h3{font-size:19px}
+  .nf-puertas p{font-size:14px}
+  .nf-atajos{display:flex}
+  #subRut{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #nfCatalogo .campos{grid-template-columns:1fr 1fr}
+  .nf-paisaje{background-position:63% 20%}
+}
+
+@media(max-width:680px){
+  #intro .intro-wrap{padding-block:clamp(155px,48vw,248px) 30px}
+  #intro .intro-texto{max-width:100%}
+  .nf-paisaje{bottom:auto;height:clamp(260px,83vw,410px);background-position:76% 10%;background-image:linear-gradient(0deg,#0a0e11,rgba(10,14,17,.86) 23%,transparent 64%),url(assets/atleta-nefralis.webp)}
+  #h-hero{font-size:clamp(40px,11vw,70px);margin-top:10px;letter-spacing:.055em;text-shadow:0 2px 12px #000b}
+  .nf-lema{font-size:29px}
+  .nf-kicker{font-size:9.5px;letter-spacing:.145em;gap:8px;color:#f5d490;text-shadow:0 1px 5px #000}
+  .nf-kicker::before{width:24px}
+  .nf-resumen{font-size:15px;margin:12px 0 17px;line-height:1.55}
+  #introBusca input{padding:0 9px 0 41px;min-height:50px}
+  #introBusca>svg{top:25px;left:14px;width:18px}
+  .nf-acciones{margin-top:14px;gap:15px;width:100%;justify-content:flex-start}
+  .nf-acciones .btn,.nf-acciones #nfPelicula{font-size:13px;gap:7px;min-height:46px}
+  .nf-acciones .btn{flex:0 1 auto;padding-inline:16px}
+  .nf-puertas{grid-template-columns:1fr}
+  .nf-puertas a{grid-template-columns:46px 1fr 22px;gap:4px 14px;padding:17px}
+  .nf-puertas [data-i]:first-child{height:46px;grid-row:1/3;align-self:start;border-radius:12px}
+  .nf-puertas [data-i=avance]{grid-row:1/3}
+  .nf-puertas .nf-via{display:none}
+  .nf-puertas h3,.nf-puertas p{grid-column:2;margin:0}
+  .nf-puertas p{font-size:13px;line-height:1.45}
+  #v-inicio .portal{padding-bottom:12px}
+  .vista>.bloque.compacto:first-child{padding-top:25px}
+  body .cabecera.nf-head{gap:6px;margin-bottom:17px}
+  .nf-head .sub{font-size:10px}
+  .nf-head p{font-size:14px}
+  #subRut,.nf-switch,.nf-atajos{width:100%;margin-bottom:16px}
+  #subRut button,.nf-switch button,.nf-atajos button{padding:6px 3px;flex:1;gap:6px;font-size:13px;white-space:nowrap}
+  .nf-atajos button{font-size:12px}
+  #subRut button svg,.nf-atajos button svg{width:16px;height:16px}
+  #subRut button[data-s=mis] svg{display:none}
+  #nfCatalogo .campos{grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+  #nfCatalogo .campos .campo{grid-column:span 3}
+  #nfCatalogo .campos .busca{grid-column:1/-1}
+  #nfCatalogo .campos .campo:last-child{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-direction:row}
+  #nfCatalogo .campos .campo:last-child label{flex:none}
+  #nfCatalogo .campos .campo:last-child select{flex:1;min-height:42px}
+  #nfCatalogo .musc-filtro button{padding:6px;font-size:11.5px;min-width:76px}
+  #nfCatalogo .musc-filtro img{width:41px;height:41px}
+  #nfCatalogo .filtros-ej{gap:9px}
+  #nfCatalogo .mapa-filtro summary{min-height:44px}
+  #nfCatalogo .mapa-filtro .sub{font-size:11px;letter-spacing:.03em}
+  #nfCatalogo #resN{font-size:13px;flex:1 1 85px}
+  #nfCatalogo label.tenue{font-size:12px!important}
+  #nfCatalogo .ej-card{padding:12px;min-height:76px}
+  body .campo :is(input,select,textarea),body .w :is(input,select){font-size:16px}
+  body .cabecera .sub{white-space:normal}
+  body .btn{max-width:100%;white-space:normal;text-align:center;padding-block:9px}
+}
+@media(max-width:365px){
+  #nave .nave-marca{font-size:14px;letter-spacing:.09em}
+  #nave .nave-barra{gap:5px}
+  .nf-acciones .btn{padding-inline:11px}
+  .nf-acciones .btn [data-i],.nf-atajos [data-i],#subRut button svg{display:none}
+  .nf-acciones{gap:11px}
+  #subRut button{font-size:12px}
+  .nf-puertas a{padding:13px}
+  #ibq::placeholder{font-size:13px}
+  #navBajo a{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nf-puertas a:hover{transform:none}
+  .nf-puertas a{transition:none}
+}

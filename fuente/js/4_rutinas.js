@@ -51,19 +51,20 @@ function pintarAsistente(){
   const c=E.asistente=Object.assign({},CFG_DEF,E.asistente||{});
   if(!Array.isArray(c.diasSel))c.diasSel=[...(DIAS_DEF[c.dias]||[])];
   const pasos=['Objetivo','Semana','Material','Cuidados','Reparto'];
-  const op=(grupo,obj,sel)=>Object.entries(obj).map(([k,v])=>`<button type="button" class="opcion" data-g="${grupo}" data-v="${k}" aria-pressed="${sel===k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
+  const ilustracion={hipertrofia:'pesa',fuerza:'nivel',salud:'palma',volver:'repetir',gym:'inicio',manc:'pesa',bw:'cima'};
+  const op=(grupo,obj,sel)=>Object.entries(obj).map(([k,v])=>`<button type="button" class="opcion" data-g="${grupo}" data-v="${k}" aria-pressed="${sel===k}">${ilustracion[k]?svg(ilustracion[k]):''}<b>${v.n}</b><span>${v.d}</span></button>`).join('');
   let cuerpo='';
   if(c.paso===0)cuerpo=`
     <div class="pregunta"><h3>¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
     <div class="pregunta"><h3>¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
   if(c.paso===1)cuerpo=`
-    <div class="pregunta"><h3>¿Qué días puedes entrenar de verdad?</h3><p>Toca los días. El plan que cabe en tu semana es el que se cumple; mejor tres días constantes que cinco a medias.</p>
+    <div class="pregunta"><h3>¿Qué días entrenas?</h3><p>Elige entre uno y seis días. Puedes cambiarlos después.</p>
       <div class="dias-sel semana-sel">${DIAS_LARGO.map((n,i)=>`<button type="button" data-g="dia" data-v="${i}" aria-pressed="${c.diasSel.includes(i)}" aria-label="${n}"><b>${DIAS_SEM[i]}</b><small>${n.slice(0,3)}</small></button>`).join('')}</div>
       <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana${c.diasSel.length===7?'. Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return '. Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
     <div class="pregunta"><h3>¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
   if(c.paso===2)cuerpo=`<div class="pregunta"><h3>¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
     ${c.material==='gym'?`<div class="pregunta"><h3>¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
-  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Evitamos los ejercicios que suelen dar guerra en esa zona y elegimos alternativas. No sustituye a un fisioterapeuta: si duele, consulta.</p>
+  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Puedes omitir este paso. El filtro evita algunos movimientos, pero no sustituye la valoración de un profesional.</p>
       <div class="chips">${Object.entries(MOLESTIAS).map(([k,n])=>`<button type="button" class="chip" data-g="molestias" data-v="${k}" aria-pressed="${c.molestias.includes(k)}">${n}</button>`).join('')}</div></div>
     <div class="pregunta"><h3>¿Quieres priorizar algún grupo? <span class="muy-tenue" style="font-weight:600">(hasta dos, opcional)</span></h3><p>Añade un ejercicio más de ese grupo en dos días de la semana.</p>
       <div class="chips">${GRUPOS.map(g=>`<button type="button" class="chip" data-g="prioridad" data-v="${g}" aria-pressed="${c.prioridad.includes(g)}"><img src="assets/musculos/${ICONO_GRUPO[g]}.webp" alt="">${g}</button>`).join('')}</div></div>`;
@@ -73,26 +74,41 @@ function pintarAsistente(){
       <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">RECOMENDADO</span>':''}<h4>${s.n}</h4>
         <span class="dias-mini">${s.d.map((k,i)=>`<i>${cf.diasSel[i]!=null?DIAS_SEM[[...cf.diasSel].sort((a,b)=>a-b)[i]]+' · ':''}${PLANTILLA_DIA[k].n}</i>`).join('')}</span><p>${s.p}</p></button>`).join('')}</div></div>`;
   }
-  RC().innerHTML=`<div class="pasos-asis">${pasos.map((p,i)=>`<button type="button" data-paso="${i}" class="${i===c.paso?'on':i<c.paso?'hecho':''}">${i+1}. ${p}</button>`).join('')}</div>
+  RC().innerHTML=`<nav class="pasos-asis" aria-label="Pasos para crear una rutina">
+    ${pasos.map((p,i)=>`<button type="button" data-paso="${i}" aria-label="Paso ${i+1} de 5: ${p}" ${i===c.paso?'aria-current="step"':''} class="${i===c.paso?'on':i<c.paso?'hecho':''}"><i>${i+1}</i><strong>${p}</strong></button>`).join('')}</nav>
    <div class="asis-grid"><div class="tarjeta asis">${cuerpo}
-    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}${c.paso<4?'<button class="btn btn-sec" type="button" data-a="saltar">Crear ya</button>':''}</div>
-     <div class="fila-btns"><button class="link-btn" type="button" data-a="planes">Partir de un plan</button>${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
+    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}${c.paso<4?'<button class="btn btn-sec" type="button" data-a="saltar">Crear ahora</button>':''}</div>
+     <div class="fila-btns"><button class="link-btn" type="button" data-a="planes">Ver planes</button>${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
    </div><aside class="asis-previa">${vistaPrevia(c)}</aside></div>`;
   RC().onclick=e=>{
-    const p=e.target.closest('[data-paso]');if(p){c.paso=+p.dataset.paso;guardar();pintarAsistente();return}
+    const mostrar=()=>{
+      guardar();pintarAsistente();
+      const activo=$('.pasos-asis .on',RC());
+      activo.focus({preventScroll:true});
+      $('.pasos-asis',RC()).scrollIntoView({block:'start',behavior:sinMovimiento()?'instant':'smooth'});
+    };
+    const p=e.target.closest('[data-paso]');if(p){c.paso=+p.dataset.paso;mostrar();return}
     const b=e.target.closest('[data-g],[data-a]');if(!b)return;
     if(b.dataset.g){const g=b.dataset.g,v=b.dataset.v;
       if(g==='prioridad'){const i=c.prioridad.indexOf(v);if(i>=0)c.prioridad.splice(i,1);else{if(c.prioridad.length>=2)c.prioridad.shift();c.prioridad.push(v)}}
       else if(g==='molestias'){const i=c.molestias.indexOf(v);if(i>=0)c.molestias.splice(i,1);else c.molestias.push(v)}
-      else if(g==='dia'){const n=+v,i=c.diasSel.indexOf(n);if(i>=0){if(c.diasSel.length>1)c.diasSel.splice(i,1)}else{c.diasSel.push(n);if(c.diasSel.length>6){c.diasSel.sort((a,b)=>a-b);toast('Seis días como mucho: dejamos uno de descanso');c.diasSel.splice(c.diasSel.indexOf(n===6?5:6),1)}}c.diasSel.sort((a,b)=>a-b);c.dias=c.diasSel.length;c.split=null}
+      else if(g==='dia'){
+        const n=+v,i=c.diasSel.indexOf(n);
+        if(i>=0&&c.diasSel.length===1){toast('Elige al menos un día para entrenar');return}
+        if(i<0&&c.diasSel.length>=6){toast('Máximo seis días. Quita otro día antes de añadir este.');return}
+        if(i>=0)c.diasSel.splice(i,1);else c.diasSel.push(n);
+        c.diasSel.sort((a,b)=>a-b);c.dias=c.diasSel.length;c.split=null;
+      }
       else c[g]=g==='minutos'?+v:v;
-      guardar();const y=scrollY;pintarAsistente();scrollTo(0,y);return}
+      guardar();const y=scrollY;pintarAsistente();
+      const mismo=$$('[data-g]',RC()).find(x=>x.dataset.g===g&&x.dataset.v===v);
+      mismo?.focus({preventScroll:true});scrollTo({top:y,behavior:'instant'});return}
     const a=b.dataset.a;
-    if(a==='planes'){irSub('planes');return}
+    if(a==='planes'){irSub('planes');$('#subRut').scrollIntoView({block:'start'});return}
     if(a==='atras')c.paso=Math.max(0,c.paso-1);
     if(a==='sig')c.paso=Math.min(4,c.paso+1);
     if(a==='saltar'||a==='generar'){crearDesdeCfg(c);return}
-    guardar();pintarAsistente();
+    mostrar();
   };
 }
 function crearDesdeCfg(c){
@@ -150,7 +166,7 @@ function pintarEditor({r,nueva}){
   const tot=a.empuje+a.tiron||1,tot2=a.sup+a.inf||1;
   RC().innerHTML=`
    <div class="editor-cab"><div style="flex:1 1 320px;min-width:0"><label class="sr" for="nomRut">Nombre de la rutina</label><input class="titulo-rutina" id="nomRut" value="${esc(r.nombre)}" maxlength="60"></div>
-    <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Empezar de nuevo</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('copiar',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
+    <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Reiniciar</button><button type="button" class="btn btn-sec btn-peq" data-a="aApp">${svg('movil',2)}A la app</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('movil',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
    ${cfg.objetivo?`<div class="fila-btns" style="margin-bottom:16px"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
    <div class="editor">
     <div class="dias-editor">
@@ -294,7 +310,7 @@ function pintarMis(){
      <div class="info">${r.cfg?.objetivo?`<span class="pill">${OBJETIVOS[r.cfg.objetivo].n}</span>`:''}<span class="pill">${r.dias.length} días</span><span class="pill">${a.series} series/sem</span><span class="pill">≈ ${a.media} min</span></div>
      ${(()=>{const ss=E.sesiones.filter(s=>s.rutinaId===r.id);const u=ss[ss.length-1];return `<div class="rut-resumen"><div class="mapa-mini">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div><div class="rut-cifras"><span><b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}</span><span>${u?'Última: '+new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):'Sin estrenar todavía'}</span>${r.meso?.inicio&&semanaMeso(r)<5?`<span class="pill opc">Bloque: semana ${semanaMeso(r)+1}</span>`:''}</div></div>`})()}
      <div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)} <small>${d.dia!=null?'· '+DIAS_LARGO[d.dia]:''} · ${d.ejs.length} ejercicios</small></span><span class="link-btn" style="padding:0">${svg('play',2).replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} Entrenar</span></button>`).join('')}</div>
-     <div class="fila-btns" style="margin-top:auto"><button class="btn btn-sec btn-peq" type="button" data-a="editar">${svg('editar',2)}Editar</button><button class="btn btn-pri btn-peq" type="button" data-a="app">${svg('copiar',2)}A la app</button><button class="btn btn-sec btn-peq" type="button" data-a="exportar">${svg('descargar',2)}Exportar</button><button class="btn btn-sec btn-peq" type="button" data-a="imagen">Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="enlace">${svg('enlace',2)}Enlace</button><button class="icon-btn peq" type="button" data-a="copiarRut" aria-label="Copiar rutina" title="Copiar">${svg('copiar',2)}</button><button class="icon-btn peq" type="button" data-a="duplicar" aria-label="Duplicar" title="Duplicar">${svg('duplicar',2)}</button><button class="icon-btn peq" type="button" data-a="borrar" aria-label="Eliminar" title="Eliminar">${svg('borrar',2)}</button></div>
+     <div class="fila-btns" style="margin-top:auto"><button class="btn btn-sec btn-peq" type="button" data-a="editar">${svg('editar',2)}Editar</button><button class="btn btn-pri btn-peq" type="button" data-a="app">${svg('movil',2)}A la app</button><button class="btn btn-sec btn-peq" type="button" data-a="exportar">${svg('descargar',2)}Exportar</button><button class="btn btn-sec btn-peq" type="button" data-a="imagen">Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="enlace">${svg('enlace',2)}Enlace</button><button class="icon-btn peq" type="button" data-a="copiarRut" aria-label="Copiar rutina" title="Copiar">${svg('copiar',2)}</button><button class="icon-btn peq" type="button" data-a="duplicar" aria-label="Duplicar" title="Duplicar">${svg('duplicar',2)}</button><button class="icon-btn peq" type="button" data-a="borrar" aria-label="Eliminar" title="Eliminar">${svg('borrar',2)}</button></div>
     </div>`}).join('')}</div>`;
   pintarEstadoGuardado();
   RC().onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;

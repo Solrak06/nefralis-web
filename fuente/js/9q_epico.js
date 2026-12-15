@@ -45,14 +45,11 @@ VISTAS.push('cuenta');
 
 /* ───────── vídeo de la presentación ───────── */
 (function(){
-  const v=$('#introVideo');if(!v)return;
-  let visible=true;const quiereSonar=()=>!sinMovimiento();
-  const ajusta=()=>{if(quiereSonar()&&visible&&vistaActual==='inicio'&&!document.hidden){const p=v.play();p&&p.catch(()=>{})}else v.pause()};
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;ajusta()},{threshold:.05}).observe(v);
-  document.addEventListener('visibilitychange',ajusta);
-  {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
-  ajusta();
-  $('#introBaja').onclick=e=>{e.preventDefault();$('.portal').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
+  $('#nfPelicula').onclick=()=>{
+    const caja=abrirDialogo({titulo:'Nefralis',ancho:'940px',cuerpo:'<video controls playsinline muted autoplay class="nf-video" aria-label="Presentación visual de Nefralis, sin sonido" poster="assets/video/presentacion.jpg" src="assets/video/presentacion.mp4"></video>'});
+    const v=$('video',caja);
+    dlg.addEventListener('close',()=>v.pause(),{once:true});
+  };
 })();
 
 /* ───────── polvo de mármol en toda la web ─────────

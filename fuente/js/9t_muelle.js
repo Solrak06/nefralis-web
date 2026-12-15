@@ -1,4 +1,4 @@
-/* ═════════════ v5.1 · Muelle: barra fija de accesos abajo a la derecha ═════════════
+/* ═════════════ v5.1 · Muelle: accesos de redes en el pie ═════════════
    Botones siempre visibles (no se despliegan). YouTube, TikTok y Google Play abren primero una
    vista previa dentro de la web; desde ahí se decide abrir la pestaña. El último es el asistente. */
 const PLAY={url:'',publicada:false};   /* cuando la ficha sea pública: pon su dirección en url y publicada:true */
@@ -26,7 +26,8 @@ const MUELLE=(function(){
   nav.innerHTML=botones.map(([id,n,ic])=>`<button type="button" class="mu-b" data-mu="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${n}: vista previa" title="${n}">${ic}</button>`).join('')
     +`<span class="mu-sep" aria-hidden="true"></span><button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
   const pop=document.createElement('section');pop.className='muelle-pop';pop.id='muellePop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','mpTit');
-  document.body.append(pop,nav);
+  document.body.append(pop);
+  $('.pie-marca').append(nav);
   let abierto='';
   function cierra(){if(!abierto)return;const b=$(`[data-mu="${abierto}"]`,nav);b&&b.setAttribute('aria-expanded','false');abierto='';pop.hidden=true}
   function abre(id){
