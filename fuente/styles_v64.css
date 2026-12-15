@@ -198,3 +198,9 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 .enl-origen{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12.5px;opacity:.75}
 .enl-origen svg{width:13px;height:13px;flex:none}
 .enl-mat{margin:12px 0 0}
+
+/* W28 · CLS (Lighthouse móvil: 0,92). Hasta que el JS activa una vista, <main> está vacío y el pie asomaba arriba
+   de la pantalla; al pintarse la vista lo empujaba abajo de golpe. Se reserva la pantalla para el contenido, y la
+   barra inferior nace con su altura final en vez de crecer de 13 a 65 px cuando el JS pone sus botones. */
+main{min-height:100vh;min-height:100svh}
+.nav-bajo{min-height:calc(65px + env(safe-area-inset-bottom,0px))}
