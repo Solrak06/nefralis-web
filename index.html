@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 01:56 -->
+<!-- construida 2026-12-15 02:05 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2754,6 +2754,19 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 .alt p.tenue{font-size:13.5px;margin:4px 0 0;max-width:62ch}
 .alt-mat{display:inline;margin-left:8px;font-size:11.5px;opacity:.65;letter-spacing:.02em;font-weight:500}
 .alt .chip{text-align:left}
+/* v6.5 · Últimos 7 días en la ficha del alumno (dosier §11) */
+.sem-caja{margin-top:18px;padding:16px 18px;border:1px solid var(--borde,rgba(255,255,255,.1));border-radius:16px;background:rgba(77,182,220,.05)}
+.sem-t{font-weight:700;font-size:16px;margin:8px 0 2px}
+.sem-caja p.tenue{font-size:13.5px;margin:2px 0 0}
+.sem-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sem-d{font:inherit;font-size:12.5px;font-weight:600;color:var(--acc,#4DB6DC);background:rgba(77,182,220,.13);border:0;border-radius:99px;padding:5px 11px;cursor:pointer;min-height:30px}
+.sem-d:hover{background:rgba(77,182,220,.22)}
+.sem-d:focus-visible{outline:2px solid var(--acc,#4DB6DC);outline-offset:2px}
+.sem-b{border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:10px}
+.sem-b p{margin:0}
+.sem-b .btn{margin-top:10px}
+.sem-pie{border-top:1px solid rgba(255,255,255,.08);margin-top:12px!important;padding-top:10px}
+details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;transition:outline-color .4s}
 
 
 </style>
@@ -5538,6 +5551,7 @@ const VERSIONES_WEB=[
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
   'N:Importar texto entiende las repeticiones y el descanso («Sentadilla 3 x 8–10, 90 s», «1:30», «2 min»), «por lado», «AMRAP», el peso («@ 100 kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.',
+  'N:Para entrenadores: la ficha de cada alumno empieza con «Últimos 7 días»: sesiones y series registradas, la semana anterior, ejercicios que cambió y máquinas ocupadas, cada dato con sus fechas (al tocarlas se abre esa sesión). Solo hechos: si no hay registros, dice eso y no que no haya entrenado. Si un cambio se repite, copia la pregunta para hacérsela.',
   'N:Fichas de ejercicio: «Alternativas» separa el mismo movimiento con otro material, las variantes con el mismo material y, para el mismo músculo, otros movimientos, avisando de que cambian el patrón y su peso no se compara. Las páginas de cada ejercicio enseñan también las rutinas que lo usan y responden «¿Qué puedo hacer en lugar de…?».',
   'M:Las páginas de rutinas enlazan ahora casi todos sus ejercicios a su ficha: «Press banca» o «Sentadilla» no se reconocían porque el catálogo los llama «Press banca con barra» y «Sentadilla con barra».',
   'N:Para entrenadores: «Invita a tus alumnos» enseña tu código y copia una invitación lista para enviar. Tu alumno lo escribe en la app (Social → «¿Tienes entrenador?»), ve qué vas a ver de él y te manda la solicitud, aunque no seáis amigos. Llega con la próxima versión de la app.',
@@ -7133,7 +7147,8 @@ function prepararDatos(crudas){
     const ejercicios=(Array.isArray(s.ejercicios)?s.ejercicios:[]).map(e=>({nombre:String(e.nombre||'Ejercicio'),
       series:(Array.isArray(e.series)?e.series:[]).map(x=>({peso:Number(x.peso)||0,reps:Number(x.repeticiones)||0,cal:!!x.esCalentamiento})).filter(x=>x.reps>0)})).filter(e=>e.series.length);
     let series=0,volumen=0;ejercicios.forEach(e=>e.series.forEach(x=>{if(!x.cal){series++;volumen+=x.peso*x.reps}}));
-    return{fecha:Number(s.fecha),rutinaNombre:String(s.rutinaNombre||'Sesión'),duracion:Number(s.duracionSegundos)||0,conGymbro:!!s.conGymbro,comentario:String(s.comentarioEntrenador||''),respuesta:String(s.respuestaAlumno||''),ejercicios,series,volumen};
+    return{fecha:Number(s.fecha),rutinaNombre:String(s.rutinaNombre||'Sesión'),duracion:Number(s.duracionSegundos)||0,conGymbro:!!s.conGymbro,comentario:String(s.comentarioEntrenador||''),respuesta:String(s.respuestaAlumno||''),ejercicios,series,volumen,
+      sust:sustDe(s),ocup:ocupDe(s),notas:(Array.isArray(s.ejercicios)?s.ejercicios:[]).some(e=>String(e&&e.notas||'').trim())};
   }).sort((a,b)=>a.fecha-b.fecha);
   /* marcas: mejor 1RM estimado por ejercicio, con su historia; y qué series fueron récord en su día */
   const porEj={};
@@ -7362,7 +7377,7 @@ let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30,ctaRank
 const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,solicitudes:null,recibidas:null,eventos:null,muro:null,ranking:null});
 const SOCIAL=SOCIAL_VACIO();
 
-function sesionHTML(s,abierta){const f=new Date(s.fecha);return `<details class="ses"${abierta?' open':''}><summary><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span>
+function sesionHTML(s,abierta){const f=new Date(s.fecha);return `<details class="ses" data-fecha="${s.fecha}"${abierta?' open':''}><summary><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span>
     <span><h4>${esc(s.rutinaNombre)}</h4><small>${f.toLocaleDateString('es-ES',{weekday:'long'})} · ${s.ejercicios.length} ejercicios · ${s.series} series${s.duracion?` · ${Math.round(s.duracion/60)} min`:''}${s.conGymbro?' · con gymbro':''}</small></span><span class="ton">${fmt(s.volumen/1000)} t</span></summary>
     <div class="ses-cuerpo">${s.ejercicios.map(e=>`<div class="ses-ej"><b>${esc(e.nombre)}</b><div>${e.series.map(x=>`<span class="${x.cal?'cal':x.pr?'pr':''}"${x.pr?' title="Récord ese día"':x.cal?' title="Calentamiento"':''}>${x.peso?fmtKg(x.peso)+' kg × ':''}${x.reps}${x.pr?' ★':''}</span>`).join('')}</div></div>`).join('')}
       ${s.comentario?`<p class="ses-nota"><b>Tu entrenador:</b> ${esc(s.comentario)}</p>`:''}${s.respuesta?`<p class="ses-nota"><b>Respuesta:</b> ${esc(s.respuesta)}</p>`:''}
@@ -7552,10 +7567,13 @@ async function verPersona(uid,rol){
     if(p.demo){const base=datosDemo();d=prepararDatos(base.filter((_,i)=>i%3!==(p.nombre==='Mateo'?0:1)).map(s=>Object.assign({},s,{ejercicios:s.ejercicios.map(e=>Object.assign({},e,{series:e.series.map(x=>Object.assign({},x,{peso:Math.round(x.peso*(p.nombre==='Mateo'?1.12:.72)/2.5)*2.5}))}))})))}
     else{const {fs,db}=fb;const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(120)));d=prepararDatos(q.docs.map(x=>x.data()))}
   }catch(e){cuerpo.innerHTML=`<p class="acceso-error">${e&&e.code==='permission-denied'?'Esta persona no comparte sus sesiones contigo.':'No se han podido cargar sus sesiones.'}</p>`;return}
+  // Cuenta de prueba: Marta es la del ejemplo de «Cambios que se repiten» (remo en máquina → con mancuerna, jalón ocupado)
+  if(p.demo&&p.nombre==='Marta')d.sesiones.filter(s=>s.fecha>Date.now()-7*864e5).slice(0,2).forEach((s,i)=>{s.sust=[{de:'Remo en máquina',a:'Remo con mancuerna',fija:false}];s.notas=false;if(!i)s.ocup=['Jalón al pecho']});
   const r=d.resumen,mias=CUENTA.datos?CUENTA.datos.resumen.marcas:[];
   const comunes=r.marcas.map(m=>[m,mias.find(x=>norm(x.nombre)===norm(m.nombre))]).filter(x=>x[1]).slice(0,8);
   cuerpo.innerHTML=!r.sesiones?'<p class="tenue">Todavía no tiene sesiones subidas.</p>':`
     <div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${r.sesiones}</b><span>${r.estaSemana} esta semana</span></div><div class="cifra oro"><small>Peso movido</small><b>${fmt(r.toneladas)}<i>t</i></b></div><div class="cifra"><small>Racha</small><b>${r.racha}<i>sem</i></b></div><div class="cifra"><small>Última</small><b style="font-size:20px">${fechaCorta(r.ultima.fecha)}</b></div></div>
+    ${rol==='alumno'?htmlSemana(resumenSemanaDe(d.sesiones,Date.now())):''}
     <span class="sub" style="margin-top:18px">Constancia</span>${calorHTML(r)}
     ${rol!=='alumno'&&comunes.length?`<span class="sub" style="margin-top:18px">Frente a frente · 1RM estimado</span><div class="duelo">${comunes.map(([o,yo])=>{const t=Math.max(o.rm,yo.rm);return `<div class="duelo-f"><b>${esc(o.nombre)}</b><div><span class="yo" style="width:${yo.rm/t*100}%">Tú · ${fmt(yo.rm)}</span><span class="el" style="width:${o.rm/t*100}%">${esc(String(p.nombre||'').split(' ')[0])} · ${fmt(o.rm)}</span></div></div>`}).join('')}</div>`:''}
     ${rol==='alumno'&&r.marcas.length?`<span class="sub" style="margin-top:18px">Mejores marcas</span><div class="marcas" style="margin-top:10px">${r.marcas.slice(0,5).map(m=>`<div class="marca-f fija"><img src="${icono((CAT_NOMBRE[norm(m.nombre)]||{m:'Pecho'}).m)}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></div>`).join('')}</div>`:''}
@@ -8389,6 +8407,44 @@ function htmlPatrones(){
       <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(p.uid)}" data-rol="alumno">Ver sus sesiones y preguntarle</button></div></div></li>`).join('')}</ul>
   </div>`;
 }
+
+/* ── Últimos 7 días (dosier §11, «Resumir semana») ──
+   Lo mismo que la app (ResumenSemanaAlumno.kt): solo hechos de las sesiones que comparte, cada uno con las fechas
+   de donde sale, y cada fecha abre esa sesión. Nunca una conclusión sobre la persona. Sin registros no es «no ha
+   entrenado». Recibe las sesiones de prepararDatos (con sust, ocup y notas). */
+function resumenSemanaDe(sesiones,ahora,dias=7,inicioHoy=new Date(ahora).setHours(0,0,0,0)){
+  // Días de calendario: hoy y los 6 anteriores (no 7 × 24 h). La semana anterior, los 7 de antes.
+  const D=864e5,desde=inicioHoy-(dias-1)*D,hasta=inicioHoy+D,semana=sesiones.filter(s=>s.fecha>=desde&&s.fecha<hasta).sort((a,b)=>a.fecha-b.fecha);
+  const agrupa=(pares,clave)=>{const m=new Map();for(const[x,f]of pares){const k=clave(x),e=m.get(k);if(e)e.fechas.push(f);else m.set(k,{x,fechas:[f]})}return[...m.values()].sort((a,b)=>b.fechas.length-a.fechas.length)};
+  const cambios=agrupa(semana.flatMap(s=>{const v=new Set();return(s.sust||[]).filter(c=>{const k=sustClave(c.de)+'>'+sustClave(c.a);if(v.has(k))return false;v.add(k);return true}).map(c=>[Object.assign({notas:s.notas},c),s.fecha])}),c=>sustClave(c.de)+'>'+sustClave(c.a))
+    .map(e=>({de:e.x.de,a:e.x.a,fechas:e.fechas,conMotivo:semana.some(s=>e.fechas.includes(s.fecha)&&s.notas)}));
+  const ocupados=agrupa(semana.flatMap(s=>[...new Map((s.ocup||[]).map(o=>[sustClave(o),o])).values()].map(o=>[o,s.fecha])),sustClave).map(e=>({e:e.x,fechas:e.fechas}));
+  const porRutina=[...semana.reduce((m,s)=>m.set(s.rutinaNombre||'Sesión',(m.get(s.rutinaNombre||'Sesión')||0)+1),new Map())].sort((a,b)=>b[1]-a[1]);
+  return{sesiones:semana,anterior:sesiones.filter(s=>s.fecha>=desde-dias*D&&s.fecha<desde).length,series:semana.reduce((t,s)=>t+(s.series||0),0),
+    porRutina,cambios,ocupados,sinComentar:semana.filter(s=>!String(s.comentario||'').trim()).length,respuestas:semana.filter(s=>String(s.respuesta||'').trim()).length}}
+function htmlSemana(r){
+  const dia=f=>new Date(f).toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}).replace('.','');
+  const fechas=l=>`<div class="sem-f">${l.slice().sort((a,b)=>a-b).map(f=>`<button type="button" class="sem-d" data-sem-abrir="${f}">${esc(dia(f))}</button>`).join('')}</div>`;
+  if(!r.sesiones.length)return `<div class="sem-caja"><span class="sub">Últimos 7 días</span><p class="sem-t">Sin sesiones registradas estos 7 días.</p>
+    <p class="tenue">Solo quiere decir que no hay registros: puede haber entrenado sin apuntarlo.${r.anterior?` La semana anterior: ${r.anterior}.`:''}</p></div>`;
+  const n=r.sesiones.length,rep=r.cambios.find(c=>c.fechas.length>=2);
+  return `<div class="sem-caja"><span class="sub">Últimos 7 días</span>
+    <p class="sem-t">${n===1?'1 sesión registrada':n+' sesiones registradas'} · ${r.series} series</p>
+    <p class="tenue">${r.porRutina.map(([x,c])=>esc(x)+(c>1?' ×'+c:'')).join(', ')}</p><p class="tenue">La semana anterior: ${r.anterior}</p>${fechas(r.sesiones.map(s=>s.fecha))}
+    ${r.cambios.slice(0,3).map(c=>`<div class="sem-b"><p>Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b>${c.fechas.length>1?` en ${c.fechas.length} sesiones`:''}</p>${c.conMotivo?'':'<p class="tenue">No hay ninguna nota en esas sesiones.</p>'}${fechas(c.fechas)}
+      ${c===rep?`<button type="button" class="btn btn-sec btn-peq" data-sem-preguntar="${esc(indicacionSugerida({de:c.de,a:c.a,veces:c.fechas.length}))}">Copiar la pregunta</button>`:''}</div>`).join('')}
+    ${r.ocupados.slice(0,2).map(o=>`<div class="sem-b"><p>${esc(o.e)} estaba ocupado</p>${fechas(o.fechas)}</div>`).join('')}
+    ${r.sinComentar||r.respuestas?`<p class="tenue sem-pie">${[r.sinComentar?(r.sinComentar===1?'1 sin comentar':r.sinComentar+' sin comentar'):'',r.respuestas?(r.respuestas===1?'1 respuesta suya':r.respuestas+' respuestas suyas'):''].filter(Boolean).join(' · ')}</p>`:''}
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-sem-abrir]');
+  if(a){const d=a.closest('.dlg-cuerpo')||document,s=d.querySelector(`details.ses[data-fecha="${a.dataset.semAbrir}"]`);
+    if(s){s.open=true;s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});s.classList.add('ses-marca');setTimeout(()=>s.classList.remove('ses-marca'),1600)}
+    else toast('Esa sesión no está entre las que se ven aquí');return}
+  const q=e.target.closest('[data-sem-preguntar]');
+  if(q)copiarTexto(q.dataset.semPreguntar,'Pregunta copiada. Pégala en el comentario de su sesión.');
+});
 
 /* ── Invita a tus alumnos (dosier §06 «Perfil profesional», orden D) ──
    El mismo mensaje que comparte la app (InvitacionEntrenador.kt): el código de la cuenta del entrenador,

@@ -51,7 +51,8 @@ function prepararDatos(crudas){
     const ejercicios=(Array.isArray(s.ejercicios)?s.ejercicios:[]).map(e=>({nombre:String(e.nombre||'Ejercicio'),
       series:(Array.isArray(e.series)?e.series:[]).map(x=>({peso:Number(x.peso)||0,reps:Number(x.repeticiones)||0,cal:!!x.esCalentamiento})).filter(x=>x.reps>0)})).filter(e=>e.series.length);
     let series=0,volumen=0;ejercicios.forEach(e=>e.series.forEach(x=>{if(!x.cal){series++;volumen+=x.peso*x.reps}}));
-    return{fecha:Number(s.fecha),rutinaNombre:String(s.rutinaNombre||'Sesión'),duracion:Number(s.duracionSegundos)||0,conGymbro:!!s.conGymbro,comentario:String(s.comentarioEntrenador||''),respuesta:String(s.respuestaAlumno||''),ejercicios,series,volumen};
+    return{fecha:Number(s.fecha),rutinaNombre:String(s.rutinaNombre||'Sesión'),duracion:Number(s.duracionSegundos)||0,conGymbro:!!s.conGymbro,comentario:String(s.comentarioEntrenador||''),respuesta:String(s.respuestaAlumno||''),ejercicios,series,volumen,
+      sust:sustDe(s),ocup:ocupDe(s),notas:(Array.isArray(s.ejercicios)?s.ejercicios:[]).some(e=>String(e&&e.notas||'').trim())};
   }).sort((a,b)=>a.fecha-b.fecha);
   /* marcas: mejor 1RM estimado por ejercicio, con su historia; y qué series fueron récord en su día */
   const porEj={};
@@ -280,7 +281,7 @@ let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30,ctaRank
 const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,solicitudes:null,recibidas:null,eventos:null,muro:null,ranking:null});
 const SOCIAL=SOCIAL_VACIO();
 
-function sesionHTML(s,abierta){const f=new Date(s.fecha);return `<details class="ses"${abierta?' open':''}><summary><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span>
+function sesionHTML(s,abierta){const f=new Date(s.fecha);return `<details class="ses" data-fecha="${s.fecha}"${abierta?' open':''}><summary><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span>
     <span><h4>${esc(s.rutinaNombre)}</h4><small>${f.toLocaleDateString('es-ES',{weekday:'long'})} · ${s.ejercicios.length} ejercicios · ${s.series} series${s.duracion?` · ${Math.round(s.duracion/60)} min`:''}${s.conGymbro?' · con gymbro':''}</small></span><span class="ton">${fmt(s.volumen/1000)} t</span></summary>
     <div class="ses-cuerpo">${s.ejercicios.map(e=>`<div class="ses-ej"><b>${esc(e.nombre)}</b><div>${e.series.map(x=>`<span class="${x.cal?'cal':x.pr?'pr':''}"${x.pr?' title="Récord ese día"':x.cal?' title="Calentamiento"':''}>${x.peso?fmtKg(x.peso)+' kg × ':''}${x.reps}${x.pr?' ★':''}</span>`).join('')}</div></div>`).join('')}
       ${s.comentario?`<p class="ses-nota"><b>Tu entrenador:</b> ${esc(s.comentario)}</p>`:''}${s.respuesta?`<p class="ses-nota"><b>Respuesta:</b> ${esc(s.respuesta)}</p>`:''}
@@ -470,10 +471,13 @@ async function verPersona(uid,rol){
     if(p.demo){const base=datosDemo();d=prepararDatos(base.filter((_,i)=>i%3!==(p.nombre==='Mateo'?0:1)).map(s=>Object.assign({},s,{ejercicios:s.ejercicios.map(e=>Object.assign({},e,{series:e.series.map(x=>Object.assign({},x,{peso:Math.round(x.peso*(p.nombre==='Mateo'?1.12:.72)/2.5)*2.5}))}))})))}
     else{const {fs,db}=fb;const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(120)));d=prepararDatos(q.docs.map(x=>x.data()))}
   }catch(e){cuerpo.innerHTML=`<p class="acceso-error">${e&&e.code==='permission-denied'?'Esta persona no comparte sus sesiones contigo.':'No se han podido cargar sus sesiones.'}</p>`;return}
+  // Cuenta de prueba: Marta es la del ejemplo de «Cambios que se repiten» (remo en máquina → con mancuerna, jalón ocupado)
+  if(p.demo&&p.nombre==='Marta')d.sesiones.filter(s=>s.fecha>Date.now()-7*864e5).slice(0,2).forEach((s,i)=>{s.sust=[{de:'Remo en máquina',a:'Remo con mancuerna',fija:false}];s.notas=false;if(!i)s.ocup=['Jalón al pecho']});
   const r=d.resumen,mias=CUENTA.datos?CUENTA.datos.resumen.marcas:[];
   const comunes=r.marcas.map(m=>[m,mias.find(x=>norm(x.nombre)===norm(m.nombre))]).filter(x=>x[1]).slice(0,8);
   cuerpo.innerHTML=!r.sesiones?'<p class="tenue">Todavía no tiene sesiones subidas.</p>':`
     <div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${r.sesiones}</b><span>${r.estaSemana} esta semana</span></div><div class="cifra oro"><small>Peso movido</small><b>${fmt(r.toneladas)}<i>t</i></b></div><div class="cifra"><small>Racha</small><b>${r.racha}<i>sem</i></b></div><div class="cifra"><small>Última</small><b style="font-size:20px">${fechaCorta(r.ultima.fecha)}</b></div></div>
+    ${rol==='alumno'?htmlSemana(resumenSemanaDe(d.sesiones,Date.now())):''}
     <span class="sub" style="margin-top:18px">Constancia</span>${calorHTML(r)}
     ${rol!=='alumno'&&comunes.length?`<span class="sub" style="margin-top:18px">Frente a frente · 1RM estimado</span><div class="duelo">${comunes.map(([o,yo])=>{const t=Math.max(o.rm,yo.rm);return `<div class="duelo-f"><b>${esc(o.nombre)}</b><div><span class="yo" style="width:${yo.rm/t*100}%">Tú · ${fmt(yo.rm)}</span><span class="el" style="width:${o.rm/t*100}%">${esc(String(p.nombre||'').split(' ')[0])} · ${fmt(o.rm)}</span></div></div>`}).join('')}</div>`:''}
     ${rol==='alumno'&&r.marcas.length?`<span class="sub" style="margin-top:18px">Mejores marcas</span><div class="marcas" style="margin-top:10px">${r.marcas.slice(0,5).map(m=>`<div class="marca-f fija"><img src="${icono((CAT_NOMBRE[norm(m.nombre)]||{m:'Pecho'}).m)}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></div>`).join('')}</div>`:''}

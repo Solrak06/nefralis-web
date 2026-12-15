@@ -160,6 +160,44 @@ function htmlPatrones(){
   </div>`;
 }
 
+/* ── Últimos 7 días (dosier §11, «Resumir semana») ──
+   Lo mismo que la app (ResumenSemanaAlumno.kt): solo hechos de las sesiones que comparte, cada uno con las fechas
+   de donde sale, y cada fecha abre esa sesión. Nunca una conclusión sobre la persona. Sin registros no es «no ha
+   entrenado». Recibe las sesiones de prepararDatos (con sust, ocup y notas). */
+function resumenSemanaDe(sesiones,ahora,dias=7,inicioHoy=new Date(ahora).setHours(0,0,0,0)){
+  // Días de calendario: hoy y los 6 anteriores (no 7 × 24 h). La semana anterior, los 7 de antes.
+  const D=864e5,desde=inicioHoy-(dias-1)*D,hasta=inicioHoy+D,semana=sesiones.filter(s=>s.fecha>=desde&&s.fecha<hasta).sort((a,b)=>a.fecha-b.fecha);
+  const agrupa=(pares,clave)=>{const m=new Map();for(const[x,f]of pares){const k=clave(x),e=m.get(k);if(e)e.fechas.push(f);else m.set(k,{x,fechas:[f]})}return[...m.values()].sort((a,b)=>b.fechas.length-a.fechas.length)};
+  const cambios=agrupa(semana.flatMap(s=>{const v=new Set();return(s.sust||[]).filter(c=>{const k=sustClave(c.de)+'>'+sustClave(c.a);if(v.has(k))return false;v.add(k);return true}).map(c=>[Object.assign({notas:s.notas},c),s.fecha])}),c=>sustClave(c.de)+'>'+sustClave(c.a))
+    .map(e=>({de:e.x.de,a:e.x.a,fechas:e.fechas,conMotivo:semana.some(s=>e.fechas.includes(s.fecha)&&s.notas)}));
+  const ocupados=agrupa(semana.flatMap(s=>[...new Map((s.ocup||[]).map(o=>[sustClave(o),o])).values()].map(o=>[o,s.fecha])),sustClave).map(e=>({e:e.x,fechas:e.fechas}));
+  const porRutina=[...semana.reduce((m,s)=>m.set(s.rutinaNombre||'Sesión',(m.get(s.rutinaNombre||'Sesión')||0)+1),new Map())].sort((a,b)=>b[1]-a[1]);
+  return{sesiones:semana,anterior:sesiones.filter(s=>s.fecha>=desde-dias*D&&s.fecha<desde).length,series:semana.reduce((t,s)=>t+(s.series||0),0),
+    porRutina,cambios,ocupados,sinComentar:semana.filter(s=>!String(s.comentario||'').trim()).length,respuestas:semana.filter(s=>String(s.respuesta||'').trim()).length}}
+function htmlSemana(r){
+  const dia=f=>new Date(f).toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}).replace('.','');
+  const fechas=l=>`<div class="sem-f">${l.slice().sort((a,b)=>a-b).map(f=>`<button type="button" class="sem-d" data-sem-abrir="${f}">${esc(dia(f))}</button>`).join('')}</div>`;
+  if(!r.sesiones.length)return `<div class="sem-caja"><span class="sub">Últimos 7 días</span><p class="sem-t">Sin sesiones registradas estos 7 días.</p>
+    <p class="tenue">Solo quiere decir que no hay registros: puede haber entrenado sin apuntarlo.${r.anterior?` La semana anterior: ${r.anterior}.`:''}</p></div>`;
+  const n=r.sesiones.length,rep=r.cambios.find(c=>c.fechas.length>=2);
+  return `<div class="sem-caja"><span class="sub">Últimos 7 días</span>
+    <p class="sem-t">${n===1?'1 sesión registrada':n+' sesiones registradas'} · ${r.series} series</p>
+    <p class="tenue">${r.porRutina.map(([x,c])=>esc(x)+(c>1?' ×'+c:'')).join(', ')}</p><p class="tenue">La semana anterior: ${r.anterior}</p>${fechas(r.sesiones.map(s=>s.fecha))}
+    ${r.cambios.slice(0,3).map(c=>`<div class="sem-b"><p>Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b>${c.fechas.length>1?` en ${c.fechas.length} sesiones`:''}</p>${c.conMotivo?'':'<p class="tenue">No hay ninguna nota en esas sesiones.</p>'}${fechas(c.fechas)}
+      ${c===rep?`<button type="button" class="btn btn-sec btn-peq" data-sem-preguntar="${esc(indicacionSugerida({de:c.de,a:c.a,veces:c.fechas.length}))}">Copiar la pregunta</button>`:''}</div>`).join('')}
+    ${r.ocupados.slice(0,2).map(o=>`<div class="sem-b"><p>${esc(o.e)} estaba ocupado</p>${fechas(o.fechas)}</div>`).join('')}
+    ${r.sinComentar||r.respuestas?`<p class="tenue sem-pie">${[r.sinComentar?(r.sinComentar===1?'1 sin comentar':r.sinComentar+' sin comentar'):'',r.respuestas?(r.respuestas===1?'1 respuesta suya':r.respuestas+' respuestas suyas'):''].filter(Boolean).join(' · ')}</p>`:''}
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-sem-abrir]');
+  if(a){const d=a.closest('.dlg-cuerpo')||document,s=d.querySelector(`details.ses[data-fecha="${a.dataset.semAbrir}"]`);
+    if(s){s.open=true;s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});s.classList.add('ses-marca');setTimeout(()=>s.classList.remove('ses-marca'),1600)}
+    else toast('Esa sesión no está entre las que se ven aquí');return}
+  const q=e.target.closest('[data-sem-preguntar]');
+  if(q)copiarTexto(q.dataset.semPreguntar,'Pregunta copiada. Pégala en el comentario de su sesión.');
+});
+
 /* ── Invita a tus alumnos (dosier §06 «Perfil profesional», orden D) ──
    El mismo mensaje que comparte la app (InvitacionEntrenador.kt): el código de la cuenta del entrenador,
    sin enlaces. La web no envía nada: copia el texto para que el entrenador lo mande por donde quiera. */
