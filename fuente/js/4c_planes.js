@@ -42,7 +42,7 @@ function pintarPlanes(){
   };
 }
 function cargarPlan(pl){
-  const go=()=>{const r=rutinaDePlan(pl);E.borrador=r;E.editandoId=null;guardar();irSub('crear');scrollTo({top:0,behavior:'auto'});toast('Plan cargado. Ajústalo y guárdalo')};
+  const go=()=>{const r=rutinaDePlan(pl);marcarCopiaDePlantilla(r,pl);E.borrador=r;E.editandoId=null;guardar();irSub('crear');scrollTo({top:0,behavior:'auto'});toast('Plan cargado. Ajústalo y guárdalo')};
   if(E.borrador)confirmar('Sustituir el borrador','Tienes una rutina sin guardar en el constructor. Si cargas este plan, se sustituye.',go,'Sustituir');else go();
 }
 function verPlan(pl){
@@ -85,7 +85,7 @@ function fichaPlantilla(pl,r){
     <div><dt>Autor</dt><dd>${pl.app?'Nefralis · plantilla de la app':'Nefralis · plan de la web'}</dd></div>
     ${mat.length?`<div><dt>Material</dt><dd>${esc(mat.join(', '))}${dudas?' y lo que indique cada ejercicio':''}</dd></div>`:''}
     <div><dt>Revisión</dt><dd>Indicaciones generales, pendientes de revisión por un profesional cualificado.</dd></div>
-    <div><dt>Tu copia</dt><dd>«Usar este plan» crea tu copia: lo que cambies es tuyo y no toca la plantilla. Compartir una rutina nunca publica tu historial.</dd></div>
+    <div><dt>Tu copia</dt><dd>«Usar este plan» crea tu copia: lo que cambies es tuyo y no toca la plantilla. Si la plantilla cambia después, te lo diremos en Mis rutinas y decidirás si quieres la versión nueva. Compartir una rutina nunca publica tu historial.</dd></div>
   </dl>`}
 /* #plan=<id>: las páginas de /rutinas/ abren su plantilla directamente («Abrir en el generador»). */
 function abrirPlanDeHash(){

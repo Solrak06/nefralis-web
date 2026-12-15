@@ -290,6 +290,7 @@ function pintarMis(){
   RC().innerHTML=`<div class="fila-btns" style="justify-content:space-between;margin-bottom:14px"><span class="estado-guardado"></span><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="importarTxt">${svg('subir',2)}Importar texto</button><button class="btn btn-sec btn-peq" type="button" data-a="importar">${svg('subir',2)}.json</button>${botonPegarRutina()}<button class="btn btn-sec btn-peq" type="button" data-a="irPegar">${svg('subir',2)}Pegar</button><button class="btn btn-pri btn-peq" type="button" data-a="crear">${svg('mas',2)}Nueva rutina</button></div></div>
    <div class="lista-rutinas">${E.rutinas.map(r=>{const a=analizar(r);return `<div class="tarjeta rutina-card" data-r="${r.id}">
      <div class="fila-btns" style="justify-content:space-between"><h3>${esc(r.nombre)}</h3>${E.activa===r.id?'<span class="pill acc">Activa</span>':`<button class="link-btn" type="button" data-a="activa">Marcar activa</button>`}</div>
+     ${avisoPlantilla(r)}
      <div class="info">${r.cfg?.objetivo?`<span class="pill">${OBJETIVOS[r.cfg.objetivo].n}</span>`:''}<span class="pill">${r.dias.length} días</span><span class="pill">${a.series} series/sem</span><span class="pill">≈ ${a.media} min</span></div>
      ${(()=>{const ss=E.sesiones.filter(s=>s.rutinaId===r.id);const u=ss[ss.length-1];return `<div class="rut-resumen"><div class="mapa-mini">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div><div class="rut-cifras"><span><b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}</span><span>${u?'Última: '+new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):'Sin estrenar todavía'}</span>${r.meso?.inicio&&semanaMeso(r)<5?`<span class="pill opc">Bloque: semana ${semanaMeso(r)+1}</span>`:''}</div></div>`})()}
      <div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)} <small>${d.dia!=null?'· '+DIAS_LARGO[d.dia]:''} · ${d.ejs.length} ejercicios</small></span><span class="link-btn" style="padding:0">${svg('play',2).replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} Entrenar</span></button>`).join('')}</div>
@@ -303,6 +304,7 @@ function pintarMis(){
     if(a==='irPegar'){irSub('pegar');return}
     if(a==='pegarRut'){pegarRutinaClip();return}
     const r=E.rutinas.find(x=>x.id===b.closest('[data-r]')?.dataset.r);if(!r)return;
+    if(a==='plCambio'){verCambioPlantilla(r);return}
     if(a==='activa'){E.activa=r.id;guardar();pintarMis();pintarModulos()}
     if(a==='editar'){ORIG_ED[r.id]=JSON.stringify(r);E.editandoId=r.id;guardar();irSub('crear')}
     if(a==='empezar')empezarSesion(r,b.dataset.d);

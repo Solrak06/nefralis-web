@@ -160,3 +160,21 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 .revp-pedir p.tenue{font-size:13px;margin:8px 0 0}
 .revp-aviso{font-size:13.5px;color:var(--warn);margin:10px 0 0}
 .revp-esc{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer;min-height:32px}
+
+/* W22 · La plantilla de tu copia ha cambiado (dosier §13) */
+.pl-cmb-aviso{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0 10px;padding:9px 12px;border-radius:12px;font-size:13.5px;
+  background:rgba(var(--accent-rgb),.08);border:1px solid rgba(var(--accent-rgb),.32);color:var(--fg)}
+.pl-cmb-aviso svg{width:16px;height:16px;flex:none;color:var(--accent)}
+.pl-cmb-aviso span{flex:1 1 180px}
+.pl-cmb-intro{margin:0 0 14px;color:var(--fg-2);line-height:1.55}
+.pl-cmb-lista{display:grid;gap:12px}
+.pl-cmb-lista section{padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.02)}
+.pl-cmb-lista h4{margin:0 0 6px;font-size:15px}
+.pl-cmb-lista h4 small{font-weight:600;color:var(--fg-3);font-size:12px;margin-left:6px}
+.pl-cmb-lista ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.pl-cmb-lista li{padding-left:18px;position:relative}
+.pl-cmb-lista li::before{position:absolute;left:0;top:0;font-weight:800}
+.pl-cmb-lista li.mas::before{content:"+";color:var(--ok)}
+.pl-cmb-lista li.menos::before{content:"−";color:var(--warn)}
+.pl-cmb-lista li.cambia::before{content:"↔";color:var(--accent)}
+.pl-cmb-nada{color:var(--fg-2)}
