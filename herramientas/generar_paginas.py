@@ -165,7 +165,7 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
     <div><a class="s-marca" href="{r}"><img src="{r}assets/logo64.png" alt="" width="34" height="34" loading="lazy"><span>NEFRALIS</span></a><p style="margin-top:10px">Entrena. Comparte. Progresa.</p></div>
     <nav aria-label="Calorías"><b>Calorías</b><a href="{r}calorias/">Tabla de calorías</a><a href="{r}calorias/calculadora-calorias-diarias/">Calorías diarias y macros</a><a href="{r}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a href="{r}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a></nav>
     <nav aria-label="Entrenar"><b>Entrenar</b><a href="{r}ejercicios/">Ejercicios y niveles de fuerza</a><a href="{r}ejercicios/calculadora-1rm/">Calculadora de 1RM</a><a href="{r}rutinas/">Rutinas de gimnasio</a><a href="{r}#rutinas">Generador de rutinas</a><a href="{r}aprende/">Aprende a entrenar</a></nav>
-    <nav aria-label="Nefralis"><b>Nefralis</b><a href="{r}#app">La app</a><a href="{r}#entrenadores">Entrenadores</a><a href="{r}#cuenta">Mi cuenta</a><a href="{r}#privacidad">Privacidad</a></nav>
+    <nav aria-label="Nefralis"><b>Nefralis</b><a href="{r}#app">La app</a><a href="{r}entrenadores/">Para entrenadores</a><a href="{r}gimnasios/">Para gimnasios</a><a href="{r}#cuenta">Mi cuenta</a><a href="{r}#privacidad">Privacidad</a></nav>
   </div>
   <p class="s-pie-base">Don’t Be Afraid. · Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
