@@ -134,9 +134,9 @@ function pintarEditor({r,nueva}){
       ${letra?`<span class="ss-letra" title="Superserie">${letra}</span>`:''}${cab}
        <div class="pres">
         <span class="contador" aria-label="Series"><button type="button" data-a="s-" aria-label="Quitar una serie">−</button><span class="num">${x.series}</span><button type="button" data-a="s+" aria-label="Añadir una serie">+</button></span><span>series</span>
-        <label class="sr" for="r-${x.u}">Repeticiones</label><select class="mini" id="r-${x.u}" data-c="reps">${ops.map(o=>`<option value="${o[0]}-${o[1]}" ${o[0]===x.reps[0]&&o[1]===x.reps[1]?'selected':''}>${o[0]}–${o[1]}${x.seg?' s':' reps'}</option>`).join('')}</select>
+        <label class="sr" for="r-${x.u}">Repeticiones</label><select class="mini" id="r-${x.u}" data-c="reps">${ops.map(o=>`<option value="${o[0]}-${o[1]}" ${o[0]===x.reps[0]&&o[1]===x.reps[1]?'selected':''}>${o[0]===o[1]?o[0]:o[0]+'–'+o[1]}${x.seg?' s':' reps'}</option>`).join('')}</select>
         <label class="sr" for="i-${x.u}">RIR</label><select class="mini" id="i-${x.u}" data-c="rir">${RIR_OP.map(o=>`<option ${o===x.rir?'selected':''}>${o}</option>`).join('')}</select><span>RIR</span>
-        <label class="sr" for="d-${x.u}">Descanso</label><select class="mini" id="d-${x.u}" data-c="desc">${DESC_OP.map(o=>`<option value="${o}" ${o===x.desc?'selected':''}>${tDesc(o)}</option>`).join('')}</select><span>desc.</span>
+        <label class="sr" for="d-${x.u}">Descanso</label><select class="mini" id="d-${x.u}" data-c="desc">${(DESC_OP.includes(x.desc)||!x.desc?DESC_OP:[...DESC_OP,x.desc].sort((p,q)=>p-q)).map(o=>`<option value="${o}" ${o===x.desc?'selected':''}>${tDesc(o)}</option>`).join('')}</select><span>desc.</span>
        </div><label class="sr" for="ind-${x.u}">Indicación</label><input class="indicacion" id="ind-${x.u}" data-c="ind" value="${esc(x.ind||'')}" maxlength="80" placeholder="Indicación: agarre, tempo, pausa…"></div>
       <div class="ej-acc">
        <button class="icon-btn peq" type="button" data-a="up" aria-label="Subir" ${i===0?'disabled':''}>${svg('arriba',2)}</button>

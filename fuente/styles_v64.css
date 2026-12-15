@@ -86,3 +86,7 @@
 /* v6.5 · WEB-03: subir y bajar un día de la rutina */
 .dia-orden{display:inline-flex;gap:2px;margin-left:2px}
 .dia-orden .icon-btn[disabled]{opacity:.3}
+/* v6.5 · Importador (dosier §07): lo que no venía en el texto, en gris; la indicación, aparte */
+.imp-def{opacity:.55;text-decoration:underline dotted;text-underline-offset:3px}
+.imp-ind{color:var(--accent)}
+.imp-nota{margin-top:6px}

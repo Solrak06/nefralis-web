@@ -67,22 +67,86 @@ function appADia(texto){
 }
 
 /* ───────── texto pegado: mismo criterio que ParserRutinaPegada.kt ───────── */
+/* ───────── Importador de texto y de hojas pegadas (dosier §07, «Importador») ─────────
+   Una fila por ejercicio → {n, s, r:[min,max]|null, seg, d (segundos)|null, ind, sinSeries}; {dia} para un título.
+   Entiende «3 x 8–10», «4x6-8», «3x45 s», «90 s», «1:30», «2 min», «1'30», «por lado», «AMRAP», y columnas pegadas
+   de una hoja (tabuladores, «;» o tabla con «|»), con cabecera o en el orden ejercicio · series · reps · descanso ·
+   notas. Una celda vacía deja el valor por defecto y se avisa en la vista previa. */
+const IMP_CAB={n:/^(ejercicios?|exercises?|nombre|movimiento|exercise)$/i,s:/^(series|serie|sets?|s)$/i,r:/^(reps?|repeticiones|rep\.?|r)$/i,d:/^(descanso|desc\.?|rest|pausa|recuperaci[oó]n)$/i,ind:/^(notas?|indicaci[oó]n|indicaciones|comentarios?|observaciones|t[eé]cnica)$/i};
+function leerDescanso(t){t=String(t||'').trim().toLowerCase().replace(/^(?:descanso|desc\.?|rest|pausa)\s*:?\s*/,'');let m;
+  if(m=t.match(/^(\d{1,2}):(\d{2})(?:\s*min)?$/))return +m[1]*60+ +m[2];
+  if(m=t.match(/^(\d{1,2})\s*'\s*(\d{1,2})?\s*(?:"|'')?$/))return +m[1]*60+(+m[2]||0);
+  if(m=t.match(/^(\d{1,2}(?:[.,]\d)?)\s*(?:min|mins|minutos?|m)\.?$/))return Math.round(parseFloat(m[1].replace(',','.'))*60);
+  if(m=t.match(/^(\d{1,3})\s*(?:s|seg|segs|segundos?|sec|secs|")\.?$/))return +m[1];
+  if(m=t.match(/^(\d{2,3})$/))return +m[1];
+  return null}
+function leerReps(t){t=String(t||'').trim();let m;
+  if(m=t.match(/^(\d{1,3})\s*(?:[–—-]|a|hasta)\s*(\d{1,3})\s*(s|seg|segundos|")?(?:\s*reps?)?$/i))return{r:[+m[1],+m[2]].sort((a,b)=>a-b),seg:!!m[3]};
+  if(m=t.match(/^(\d{1,3})\s*(s|seg|segundos|")?(?:\s*reps?)?$/i))return{r:[+m[1],+m[1]],seg:!!m[2]};
+  return null}
+const IMP_LADO=/\b(?:por|cada|x)\s+(?:lado|pierna|brazo)\b|\/\s*lado\b/i,IMP_FALLO=/\bamrap\b|\bal fallo\b|\bm[aá]x(?:imo)?\.?\s+reps?\b/i;
+function indPegado(t){const v=[];if(IMP_LADO.test(t))v.push('Por lado');const m=t.match(IMP_FALLO);if(m)v.push(/amrap/i.test(m[0])?'AMRAP':'Al fallo');return v}
 function parsearPegado(texto){
-  const SXR=/(\d{1,2})\s*[xX×]\s*\d{1,3}/,SX=/[xX×]\s*(\d{1,2})\b/,SL=/(\d{1,2})\s*(?:series?|sets?)\b/i,PRE=/^\s*(?:\d{1,2}\s*[.)\-]\s*|[-•*–—]\s*)/;
-  const RUIDO=/(?:descanso|rest|desc\.?)?\s*\b\d{1,3}\s*(?:s|seg|segs|segundos|sec|secs|min|mins|minutos|'|")(?=\s|$|[,.;)])|\b\d{1,2}:\d{2}\b|\b\d{1,3}\s*(?:reps?|repeticiones)\b|\b(?:rpe|rir)\s*\d{1,2}(?:[–-]\d)?\b/gi;
-  const out=[];let titulo=null;
-  texto.split(/\r?\n/).forEach(l0=>{let l=l0.trim();if(!l)return;
+  const SXR=/(\d{1,2})\s*[xX×]\s*(\d{1,3})(?:\s*(?:[–—-]|a)\s*(\d{1,3}))?(?:\s*(s|seg|segundos|")(?=\s|$|[,.;)]))?/,SX=/[xX×]\s*(\d{1,2})\b/,SL=/(\d{1,2})\s*(?:series?|sets?)\b/i,
+    RL=/(\d{1,3})(?:\s*[–—-]\s*(\d{1,3}))?\s*(?:reps?|repeticiones)\b/i,PRE=/^\s*(?:\d{1,2}\s*[.)\-]\s+|\d{1,2}[.)]\s*|[-•*–—]\s*)/,
+    DESC=/(?:descanso|desc\.?|rest)?\s*:?\s*(\b\d{1,2}:\d{2}\b|\b\d{1,2}\s*'\s*\d{0,2}\s*(?:"|'')?|\b\d{1,3}\s*(?:s|seg|segs|segundos|sec|secs|min|mins|minutos|")(?=\s|$|[,.;)]))/i,
+    RUIDO=/\b(?:rpe|rir)\s*\d{1,2}(?:[–-]\d)?\b|\btempo\s*\d{4}\b/gi;
+  const out=[];let cols=null;
+  const limpiarNombre=l=>l.replace(IMP_LADO,' ').replace(IMP_FALLO,' ').replace(RUIDO,' ').replace(/\bdescanso\b/gi,' ')
+    .replace(/^[\s\-–—:,.·|]+|[\s\-–—:,.·|]+$/g,'').replace(/\s{2,}/g,' ').trim();
+  texto.split(/\r?\n/).forEach(l0=>{let l=l0.replace(/\u00a0/g,' ').trim();if(!l)return;
     if(/^(creada con nefralis|progresi[oó]n:|don.t be afraid)/i.test(l))return;
+    if(/^\|?\s*:?-{3,}/.test(l))return;                                    // separador de tabla «|---|---|»
+    // ── Columnas de una hoja: tabuladores, «;» o «|» ──
+    const sep=l.includes('\t')?'\t':(l.match(/;/g)||[]).length>=1&&!/\d\s*[xX×]\s*\d/.test(l)?';':/^\|.*\|$/.test(l)?'|':null;
+    if(sep){const c=l.replace(/^\||\|$/g,'').split(sep).map(x=>x.trim());
+      const cab={};c.forEach((x,i)=>{for(const k in IMP_CAB)if(cab[k]==null&&IMP_CAB[k].test(x)){cab[k]=i;break}});
+      if(Object.keys(cab).length>=2&&cab.n!=null){cols=cab;return}         // fila de cabecera
+      const m=cols||{n:0,s:1,r:2,d:3,ind:4},nombre=(c[m.n]||'').replace(PRE,'');
+      if(!nombre||/^\d+$/.test(nombre))return;
+      if(c.filter(Boolean).length===1&&!cols&&/:$/.test(nombre)){out.push({dia:nombre.replace(/:$/,'').trim()});return}
+      const sTxt=m.s!=null?c[m.s]||'':'',rTxt=m.r!=null?c[m.r]||'':'',dTxt=m.d!=null?c[m.d]||'':'',iTxt=m.ind!=null?c[m.ind]||'':'';
+      let s=null,r=null,seg=false,mm;
+      if(mm=sTxt.match(SXR)){s=+mm[1];r=mm[3]?[+mm[2],+mm[3]].sort((a,b)=>a-b):[+mm[2],+mm[2]];seg=!!mm[4]}
+      else if(/^\d{1,2}$/.test(sTxt))s=+sTxt;
+      const lr=leerReps(rTxt);if(lr){r=lr.r;seg=lr.seg}
+      const ind=[...new Set([...indPegado(nombre+' '+rTxt),...(iTxt?[iTxt]:[])])];
+      const n=limpiarNombre(nombre);if(!n)return;
+      out.push({n,s:Math.min(20,Math.max(1,s||3)),r,seg,d:leerDescanso(dTxt),ind:ind.join(' · ').slice(0,80),sinSeries:s==null});return}
+    // ── Texto libre ──
     const mayus=l.length>3&&l===l.toUpperCase()&&/[A-ZÁÉÍÓÚÑ]/.test(l)&&!/\d/.test(l);
-    if((/^#+\s*|^■\s*|:$/.test(l)||mayus)&&!/\d\s*[xX×]/.test(l)){titulo=l.replace(/^#+\s*|^■\s*|:$/g,'').replace(/\(.*?\)|·.*$/g,'').trim();out.push({dia:titulo});return}
-    l=l.replace(PRE,'');let s=null,m;
-    if(m=l.match(SXR)){s=+m[1];l=l.replace(m[0],' ')}else if(m=l.match(SL)){s=+m[1];l=l.replace(m[0],' ')}else if(m=l.match(SX)){s=+m[1];l=l.replace(m[0],' ')}
+    if((/^#+\s*|^■\s*|:$/.test(l)||mayus)&&!/\d\s*[xX×]/.test(l)){cols=null;out.push({dia:l.replace(/^#+\s*|^■\s*|:$/g,'').replace(/\(.*?\)|·.*$/g,'').trim()});return}
+    l=l.replace(PRE,'');let s=null,r=null,seg=false,d=null,m;
+    const ind=indPegado(l);
+    if(m=l.match(SXR)){s=+m[1];r=m[3]?[+m[2],+m[3]].sort((a,b)=>a-b):[+m[2],+m[2]];seg=!!m[4];l=l.replace(m[0],' ')}
+    else{if(m=l.match(SL)){s=+m[1];l=l.replace(m[0],' ')}else if(m=l.match(SX)){s=+m[1];l=l.replace(m[0],' ')}
+      if((m=l.match(RL))||(s!=null&&(m=l.match(/\bde\s+(\d{1,3})(?:\s*[–—-]\s*(\d{1,3}))?\b/i)))){r=m[2]?[+m[1],+m[2]].sort((a,b)=>a-b):[+m[1],+m[1]];l=l.replace(m[0],' ')}}
+    // El peso («@ 100 kg», «con 20kg») no es parte del nombre: va a la indicación.
+    if(m=l.match(/(?:@|con)?\s*\b(\d{1,3}(?:[.,]\d{1,2})?)\s*kg\b/i)){ind.push(m[1].replace('.',',')+' kg');l=l.replace(m[0],' ')}
+    if(m=l.match(DESC)){d=leerDescanso(m[1]);l=l.replace(m[0],' ')}
     l=l.split(/\s+[—·|]\s+/)[0];
-    l=l.replace(/[–-]\s*\d{1,3}\b/g,' ').replace(RUIDO,' ').replace(/\bdescanso\b/gi,' ').replace(/^[\s\-–—:,.·|]+|[\s\-–—:,.·|]+$/g,'').replace(/\s{2,}/g,' ').trim();
+    l=limpiarNombre(l.replace(/[–-]\s*\d{1,3}\b/g,' '));
     if(!l||/^\d+$/.test(l))return;
-    out.push({n:l,s:Math.min(20,Math.max(1,s||3))})});
+    out.push({n:l,s:Math.min(20,Math.max(1,s||3)),r,seg,d,ind:ind.join(' · '),sinSeries:s==null})});
   return out.slice(0,60);
 }
+/* El ejercicio de la rutina para una fila leída: lo del texto manda sobre los valores por defecto. */
+function ejDePegado(f){
+  let e=resolverNombre(f.n),propio=null;if(!e){e=registrarPropio(f.n,'','PESO_REPS');propio={n:f.n,m:'',t:'PESO_REPS'}}
+  const x=Object.assign({u:uid(),id:e.id,rol:'A'},esquema(CFG_PLAN,'A',e),{series:f.s});if(propio)x.propio=propio;
+  if(f.r&&f.r[1]>0){x.reps=f.r.slice();if(f.seg||e.t==='ISOMETRICO')x.seg=true}
+  if(f.d&&f.d>=10&&f.d<=600)x.desc=f.d;
+  if(f.ind)x.ind=f.ind.slice(0,80);
+  IMP_LEIDO.set(x,{s:!f.sinSeries,r:!!(f.r&&f.r[1]>0),d:!!x.desc&&x.desc===f.d});
+  return x}
+/* Qué salió del texto y qué se puso por defecto, solo para la vista previa (no se guarda con la rutina). */
+const IMP_LEIDO=new WeakMap();
+function resumenPegado(x){const k=IMP_LEIDO.get(x),def=v=>k&&!v?' class="imp-def" title="No venía en el texto: valor por defecto"':'';
+  const p=[`<span${def(k?.s)}>${x.series} series</span>`];
+  if(x.reps)p.push(`<span${def(k?.r)}>${x.reps[0]===x.reps[1]?x.reps[0]:x.reps[0]+'–'+x.reps[1]}${x.seg?' s':' reps'}</span>`);
+  if(x.desc)p.push(`<span${def(k?.d)}>${tDesc(x.desc)} desc.</span>`);
+  if(x.ind)p.push(`<span class="imp-ind">${esc(x.ind)}</span>`);
+  return p.join(' · ')}
 
 /* ───────── planes: los de la web y las plantillas de la app ───────── */
 const CFG_PLAN={objetivo:'hipertrofia',nivel:'inter',dias:3,minutos:60,material:'gym',prioridad:[]};

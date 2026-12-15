@@ -91,9 +91,8 @@ function analizarTextoRutina(t){
   const dias=[];let d=null;
   parsearPegado(t).forEach(f=>{if(f.dia){d={id:uid(),nombre:f.dia,tipo:'FB',dia:null,ejs:[]};dias.push(d);return}
     if(!d){d={id:uid(),nombre:'Día 1',tipo:'FB',dia:null,ejs:[]};dias.push(d)}
-    let e=resolverNombre(f.n),propio=null;if(!e){e=registrarPropio(f.n,'','PESO_REPS');propio={n:f.n,m:'',t:'PESO_REPS'}}
-    const x=Object.assign({u:uid(),id:e.id,rol:'A'},esquema(CFG_PLAN,'A',e),{series:f.s});if(propio)x.propio=propio;d.ejs.push(x)});
-  return{formato:'Texto libre',nombre:'',dias:dias.filter(x=>x.ejs.length)};
+    d.ejs.push(ejDePegado(f))});
+  return{formato:/\t|;/.test(t)?'Columnas de una hoja':'Texto libre',nombre:'',dias:dias.filter(x=>x.ejs.length)};
 }
 function pintarPegar(){
   let res=null,err='';
@@ -118,7 +117,7 @@ function pintarPegar(){
       :err?`<div class="tarjeta pegar-vacio"><h3>Todavía no</h3><p class="aviso">${err}</p></div>`
       :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue" style="font-size:13.5px">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
         <div class="campo" style="margin-top:12px"><label for="pgNom">Nombre de la rutina</label><input id="pgNom" maxlength="60" value="${esc(res.nombre||leerLS('pgNom','')||(res.dias.length===1?res.dias[0].nombre:'Rutina pegada'))}"></div>
-        <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${x.series} series${x.reps?` · ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}`:''}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
+        <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
         <div class="fila-btns" style="margin-top:14px;justify-content:flex-end">${ed?`<button class="btn btn-sec btn-peq" type="button" data-a="pgAnadir" ${ed.r.dias.length>=7?'disabled':''}>Añadir a “${esc(ed.r.nombre.slice(0,20))}”</button>`:''}<button class="btn btn-sec btn-peq" type="button" data-a="pgCopiar">${svg('copiar',2)}Al portapapeles</button><button class="btn btn-pri" type="button" data-a="pgCrear">${svg('check',2)}Crear rutina</button></div></div>`}
     </div></div>
    <section class="bloques-sec"><div class="cabecera" style="margin:34px 0 16px"><span class="sub">Bloques rápidos</span><h2>Piezas para pegar en cualquier día</h2>

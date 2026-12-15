@@ -6,6 +6,8 @@ const VERSIONES_WEB=[
   'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
+  'N:Importar texto entiende las repeticiones y el descanso («Sentadilla 3 x 8–10, 90 s», «1:30», «2 min»), «por lado», «AMRAP», el peso («@ 100 kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.',
+  'M:Importar texto: «Zancadas 3x12 por lado» o «Plancha 3x45 s» ya no crean un ejercicio propio con «por lado» o «s» en el nombre, y la fila de cabecera de una hoja no se toma como ejercicio.',
   'M:En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda. Antes te sacaba de la sección y dejaba el diálogo abierto encima.',
   'M:Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.',
   'N:Entrenadores: debajo de «Necesitan un vistazo», las respuestas de tus alumnos a tus indicaciones de las tres últimas semanas, la más reciente primero, con la indicación a la que responden. «Marcar como leída» se guarda solo en este navegador.',

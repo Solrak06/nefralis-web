@@ -90,7 +90,7 @@ function pasarAApp(r){
 /* ───────── importar texto ───────── */
 function importarTexto(){
   const c=abrirDialogo({titulo:'Importar texto',ancho:'760px',cuerpo:`
-    <p class="tenue">Pega el código que genera <b>Exportar</b> en la app (uno o varios días) o tus notas tal cual: “Press banca 4x8”, “3x10 Sentadilla”, “- Dominadas”. Las líneas que terminan en dos puntos se toman como nombre del día.</p>
+    <p class="tenue">Pega el código que genera <b>Exportar</b> en la app, tus notas tal cual («Sentadilla 3 x 8–10, 90 s», «Zancadas 3x12 por lado», «- Dominadas») o las columnas de una hoja de cálculo (ejercicio, series, reps, descanso). Las líneas que terminan en dos puntos son el nombre del día.</p>
     <textarea class="input" id="imTxt" rows="8" placeholder="Pierna:\nSentadilla con barra 4x6\nPeso muerto rumano 3x8\n- Curl femoral sentado 3 series\n\nTorso:\nPress banca 4x8\nRemo con barra x4"></textarea>
     <div id="imPrev"></div>`,
     pie:`<button class="btn btn-pri btn-peq" type="button" id="imOk" disabled>Crear rutina</button>`});
@@ -103,8 +103,7 @@ function importarTexto(){
       if(t.includes('NEFRALIS_RUTINA_V1/')){dias=t.split(/(?=NEFRALIS_RUTINA_V1\/)/).filter(x=>x.startsWith('NEFRALIS_RUTINA_V1/')).map(x=>appADia(x.split(/\r?\n/)[0]))}
       else{let d=null;parsearPegado(t).forEach(f=>{if(f.dia){d={id:uid(),nombre:f.dia,tipo:'FB',dia:null,ejs:[]};dias.push(d);return}
         if(!d){d={id:uid(),nombre:'Día 1',tipo:'FB',dia:null,ejs:[]};dias.push(d)}
-        let e=resolverNombre(f.n),propio=null;if(!e){e=registrarPropio(f.n,'','PESO_REPS');propio={n:f.n,m:'',t:'PESO_REPS'}}
-        const x=Object.assign({u:uid(),id:e.id,rol:'A'},esquema(CFG_PLAN,'A',e),{series:f.s});if(propio)x.propio=propio;d.ejs.push(x)});
+        d.ejs.push(ejDePegado(f))});
         dias=dias.filter(d=>d.ejs.length)}
     }catch(err){$('#imPrev',c).innerHTML='<p class="aviso">Ese código no se ha podido leer. Copia el texto completo que genera Exportar en la app.</p>';$('#imOk',c).disabled=true;return}
     if(!dias.length){$('#imPrev',c).innerHTML='<p class="tenue">No encuentro ejercicios en el texto.</p>';$('#imOk',c).disabled=true;return}
@@ -112,7 +111,8 @@ function importarTexto(){
     const nCat=dias.reduce((a,d)=>a+d.ejs.filter(x=>!CATID[x.id]?.propio).length,0),nTot=dias.reduce((a,d)=>a+d.ejs.length,0);
     $('#imPrev',c).innerHTML=`<div class="campo"><label for="imNom">Nombre de la rutina</label><input id="imNom" value="${esc(rutina.nombre)}" maxlength="60"></div>
       <p class="tenue" style="margin-top:10px">${nTot} ejercicios en ${dias.length} ${dias.length===1?'día':'días'} · ${nCat} reconocidos en el catálogo${nTot>nCat?`, ${nTot-nCat} como ejercicio propio`:''}.</p>
-      <div class="lista-sel" style="margin-top:8px">${dias.map(d=>`<p class="etq" style="margin-top:6px">${esc(d.nombre)}</p>`+d.ejs.map(x=>{const e=CATID[x.id];return `<div class="fila-imp"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'Propio: no está en el catálogo':esc(e.m)} · ${x.series} series</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')).join('')}</div>`;
+      ${dias.some(d=>d.ejs.some(x=>{const k=IMP_LEIDO.get(x);return k&&(!k.s||!k.r)}))?'<p class="nota imp-nota">Lo que va en gris no venía en el texto y lleva un valor por defecto. Lo puedes cambiar en el editor después de crearla.</p>':''}
+      <div class="lista-sel" style="margin-top:8px">${dias.map(d=>`<p class="etq" style="margin-top:6px">${esc(d.nombre)}</p>`+d.ejs.map(x=>{const e=CATID[x.id];return `<div class="fila-imp"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'Propio: no está en el catálogo':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')).join('')}</div>`;
     $('#imOk',c).disabled=false;
   };
   let t=null;$('#imTxt',c).oninput=()=>{clearTimeout(t);t=setTimeout(analizarTxt,250)};
