@@ -477,11 +477,12 @@ async function verPersona(uid,rol){
   const comunes=r.marcas.map(m=>[m,mias.find(x=>norm(x.nombre)===norm(m.nombre))]).filter(x=>x[1]).slice(0,8);
   cuerpo.innerHTML=!r.sesiones?'<p class="tenue">Todavía no tiene sesiones subidas.</p>':`
     <div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${r.sesiones}</b><span>${r.estaSemana} esta semana</span></div><div class="cifra oro"><small>Peso movido</small><b>${fmt(r.toneladas)}<i>t</i></b></div><div class="cifra"><small>Racha</small><b>${r.racha}<i>sem</i></b></div><div class="cifra"><small>Última</small><b style="font-size:20px">${fechaCorta(r.ultima.fecha)}</b></div></div>
-    ${rol==='alumno'?htmlSemana(resumenSemanaDe(d.sesiones,Date.now())):''}
+    ${rol==='alumno'?htmlSemana(resumenSemanaDe(d.sesiones,Date.now()))+'<div class="revp-zona" data-revp></div>':''}
     <span class="sub" style="margin-top:18px">Constancia</span>${calorHTML(r)}
     ${rol!=='alumno'&&comunes.length?`<span class="sub" style="margin-top:18px">Frente a frente · 1RM estimado</span><div class="duelo">${comunes.map(([o,yo])=>{const t=Math.max(o.rm,yo.rm);return `<div class="duelo-f"><b>${esc(o.nombre)}</b><div><span class="yo" style="width:${yo.rm/t*100}%">Tú · ${fmt(yo.rm)}</span><span class="el" style="width:${o.rm/t*100}%">${esc(String(p.nombre||'').split(' ')[0])} · ${fmt(o.rm)}</span></div></div>`}).join('')}</div>`:''}
     ${rol==='alumno'&&r.marcas.length?`<span class="sub" style="margin-top:18px">Mejores marcas</span><div class="marcas" style="margin-top:10px">${r.marcas.slice(0,5).map(m=>`<div class="marca-f fija"><img src="${icono((CAT_NOMBRE[norm(m.nombre)]||{m:'Pecho'}).m)}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></div>`).join('')}</div>`:''}
     <span class="sub" style="margin-top:18px">Últimas sesiones</span><div class="sesiones-l" style="margin-top:10px">${d.sesiones.slice(0,8).map(s=>sesionHTML(s,false).replace(/<div class="ses-acc">.*?<\/div>/,'')).join('')}</div>`;
+  if(rol==='alumno')pintarRevisionesPeriodicas($('[data-revp]',cuerpo),uid,!!p.demo);
 }
 function enlazarPanel(raiz){
   indPest(raiz);if(typeof contarCuenta==='function')contarCuenta(raiz);

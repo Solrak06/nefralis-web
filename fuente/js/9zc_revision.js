@@ -198,6 +198,33 @@ document.addEventListener('click',e=>{
   if(q)copiarTexto(q.dataset.semPreguntar,'Pregunta copiada. Pégala en el comentario de su sesión.');
 });
 
+/* ── Revisiones periódicas (app I100 + I213, dosier §07 «Revisión semanal») ──
+   Las que TÚ le mandaste desde la app: sus respuestas, el resumen de su semana (que él ha podido corregir) y si
+   la omitió. Solo lectura: firestore.rules deja al entrenador crearlas y leerlas, no cambiarlas. */
+function htmlRevisionesPeriodicas(l){
+  if(!l.length)return'';
+  const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  return `<span class="sub" style="margin-top:18px">Revisiones que le mandaste</span><div class="revp-l">${l.slice(0,4).map(r=>{
+    const resp=Number(r.respondidaEn)>0,omit=!resp&&Number(r.omitidaEn)>0,pre=Array.isArray(r.preguntas)?r.preguntas:[],res=Array.isArray(r.respuestas)?r.respuestas:[];
+    return `<div class="revp"><div class="revp-c"><b>Revisión del ${esc(f(Number(r.enviadaEn)||0))}</b><span class="${resp?'ok':''}">${resp?'Contestada':omit?'Omitida':'Sin contestar'}</span></div>
+      ${resp&&String(r.resumenSemana||'').trim()?`<p class="revp-et">Su semana (la ha podido corregir)</p><p>${esc(String(r.resumenSemana))}</p>`:''}
+      ${resp&&r.usaEscala&&Number(r.escala)>0?`<p class="revp-et">${esc(String(r.etiquetaEscala||'Escala'))}</p><p>${Number(r.escala)} de 5</p>`:''}
+      ${resp?pre.map((q,i)=>String(res[i]||'').trim()?`<p class="revp-et">${esc(String(q))}</p><p>${esc(String(res[i]))}</p>`:'').join(''):''}</div>`}).join('')}</div>`}
+async function pintarRevisionesPeriodicas(z,uid,demo){
+  if(!z)return;
+  if(demo){if(uid!=='demo-Marta')return;const h=Date.now(),d=864e5;
+    z.innerHTML=htmlRevisionesPeriodicas([
+      {enviadaEn:h-d,preguntas:['¿Has podido con las cargas de esta semana?','¿Qué necesitas de mí?'],respuestas:['Sí, salvo el remo.','Saber si cambio el remo en máquina por el de mancuerna.'],respondidaEn:h-2*36e5,
+       resumenSemana:'Esta semana: 2 sesiones registradas (Torso · Fuerza, Pierna · Fuerza). Cambié Remo en máquina por Remo con mancuerna en las dos. Jalón al pecho estaba ocupado un día (lo he corregido yo).'},
+      {enviadaEn:h-9*d,preguntas:['¿Te molesta algo al entrenar?'],omitidaEn:h-8*d},
+      {enviadaEn:h-16*d,preguntas:['¿Te has saltado alguna sesión? ¿Por qué?'],respuestas:['Una, por trabajo.'],respondidaEn:h-15*d}]);return}
+  if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario)return;
+  const {fs,db}=fb,yo=CUENTA.usuario.uid;
+  try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'revisiones'),fs.orderBy('enviadaEn','desc'),fs.limit(8)));
+    if(z.isConnected)z.innerHTML=htmlRevisionesPeriodicas(q.docs.map(x=>x.data()).filter(r=>r.autorUid===yo))}
+  catch(e){if(z.isConnected)z.innerHTML='<p class="tenue" style="margin-top:14px">No se han podido leer las revisiones que le mandaste.</p>'}
+}
+
 /* ── Invita a tus alumnos (dosier §06 «Perfil profesional», orden D) ──
    El mismo mensaje que comparte la app (InvitacionEntrenador.kt): el código de la cuenta del entrenador,
    sin enlaces. La web no envía nada: copia el texto para que el entrenador lo mande por donde quiera. */
