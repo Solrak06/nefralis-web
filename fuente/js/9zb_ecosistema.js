@@ -30,9 +30,9 @@ const GYM_PILOTO=[
   ['Evaluación','Contamos quién vuelve a consultar una máquina y cuánto tiempo le cuesta al gimnasio. Si no compensa, se retira sin perder tu historial.']
 ];
 const GYM_DEMOS=[
-  ['medalla','Tu primer día','Encuentras la máquina de tu rutina sin saber su nombre técnico, ves cómo se usa y sabes a quién pedir ayuda. Funciona aunque haya poca cobertura. Don’t be afraid.'],
-  ['cambiar','En otro gimnasio','Si no encuentras una máquina, Nefralis distingue «no registrada» de «no existe», te propone alternativas con lo que sí hay y, al volver, recuperas tu rutina de siempre.'],
-  ['reloj','Máquina ocupada','Un botón para pasar al siguiente ejercicio o usar la alternativa que dejó tu entrenador. Lo que ya habías registrado se queda y puedes volver al ejercicio.']
+  ['medalla','Tu primer día','Encuentras la máquina de tu rutina sin saber su nombre técnico, ves cómo se usa y sabes a quién pedir ayuda. Funciona aunque haya poca cobertura. Don’t be afraid.','diseno'],
+  ['cambiar','En otro gimnasio','Si no encuentras una máquina, Nefralis distingue «no registrada» de «no existe», te propone alternativas con lo que sí hay y, al volver, recuperas tu rutina de siempre. Las alternativas explicadas, con aviso si cambia el movimiento, ya están en la versión que estamos probando.','diseno'],
+  ['reloj','Máquina ocupada','Un botón para dejar ese ejercicio para después y seguir con el siguiente; lo que ya habías registrado se queda y vuelves cuando quede libre. Usar la alternativa que dejó tu entrenador aún está en diseño.','prueba']
 ];
 const GYM_ETAPAS=[
   ['social','Dos personas','Pide a un amigo ser tu gymbro, invítale a una sesión y entrenad a la vez. Cualquiera de los dos puede dejarlo sin dar explicaciones.','ya'],
@@ -43,7 +43,7 @@ const GYM_ETAPAS=[
 const GYM_SEGURIDAD=[
   'Dónde y cuándo entrenas se comparte solo si tú lo decides, con quién y hasta cuándo.',
   'Nadie que no conozcas ve quién está entrenando ahora.',
-  'Antes de conocer gente nueva, funcionan pedir, aceptar, silenciar, bloquear y denunciar.',
+  'Antes de abrir Nefralis a gente que no conoces, tienen que funcionar pedir, aceptar, silenciar, bloquear y denunciar.',
   'El gimnasio modera sus espacios, no tus mensajes ni tu historial.',
   'El resumen del año lo revisas antes de compartirlo y puedes quitar lo que quieras.'
 ];
@@ -111,7 +111,7 @@ function pintarGimnasios(){
 
   <section class="bloque compacto"><div class="wrap">
     <div class="cabecera rv8"><span class="sub">Tres pruebas que debe pasar</span><h2>Pensado para los momentos difíciles</h2></div>
-    <div class="ent-poderes">${GYM_DEMOS.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${TAG_DISENO}</article>`).join('')}</div>
+    <div class="ent-poderes">${GYM_DEMOS.map(([ic,t,d,e],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${e==='prueba'?TAG_PRUEBA:TAG_DISENO}</article>`).join('')}</div>
   </div></section>
 
   <section class="bloque compacto"><div class="wrap">
