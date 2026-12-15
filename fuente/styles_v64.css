@@ -181,3 +181,20 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 
 /* W23 · Alumnos en pausa planificada (I220) */
 .rev-pausa{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:13px;color:var(--fg-2);background:linear-gradient(rgba(var(--accent-rgb),.07),rgba(var(--accent-rgb),.07)),rgba(9,12,16,.86);border:1px dashed rgba(var(--accent-rgb),.3)}
+
+/* W24 · Rutina por enlace (dosier §13) */
+.enl-de{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}
+.enl-de svg{width:16px;height:16px;flex:none;color:var(--accent)}
+.enl-aviso-nombre{margin:4px 0 0;font-size:12.5px}
+.enl-nota{margin:12px 0 0;padding:10px 14px;border-left:3px solid rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.06);border-radius:0 10px 10px 0;font-style:italic;line-height:1.5}
+.enl-estado{margin:14px 0 0}
+.enl-nueva{padding:12px 14px;border:1px solid rgba(var(--accent-rgb),.35);border-radius:12px;background:rgba(var(--accent-rgb),.05)}
+.enl-nueva>p{margin:0 0 8px;line-height:1.5}.enl-nueva>p.tenue{margin:8px 0 0}
+.enl-dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.enl-dias h4{margin:0 0 6px;font-size:14px}.enl-dias h4 small{font-weight:400;opacity:.65}
+.enl-dias ol{margin:0;padding:0 0 0 20px;display:grid;gap:4px}
+.enl-dias li{font-size:13.5px;line-height:1.4}.enl-dias li span small{opacity:.6}
+.enl-dias li{display:list-item}.enl-dias li>b{float:right;font-variant-numeric:tabular-nums;font-weight:600;margin-left:10px;opacity:.85}
+.enl-origen{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12.5px;opacity:.75}
+.enl-origen svg{width:13px;height:13px;flex:none}
+.enl-mat{margin:12px 0 0}

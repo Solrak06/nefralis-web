@@ -7,6 +7,7 @@ const VERSIONES_WEB=[
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
   'N:Importar texto entiende las repeticiones y el descanso («Sentadilla 3 x 8–10, 90 s», «1:30», «2 min»), «por lado», «AMRAP», el peso («@ 100 kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.',
+  'N:Compartir por enlace: cada rutina tiene «Enlace». Quien lo abre ve una ficha con autor, fecha, material y días, y decide si la copia. Si ya copió una versión anterior, ve qué ha cambiado. El enlace solo lleva la rutina: nada de tu historial ni de tu cuenta.',
   'M:Para entrenadores: si tu alumno te avisa desde la app de una pausa planificada, no te sale como «sin registrar nada» mientras dura; lo ves en «En pausa planificada» y, al terminar, los días cuentan desde el final de la pausa.',
   'N:Plantillas: si usas una plantilla y después cambia, Mis rutinas te lo dice y te enseña qué ha cambiado en ella. Decides tú: una copia nueva con la versión actual o seguir con la tuya, que nunca se toca.',
   'N:Nuevas páginas para entrenadores personales y gimnasios: qué puedes hacer ya y qué estamos probando o diseñando, función por función.',
