@@ -135,3 +135,13 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 .revp-et{font-size:12px;opacity:.65;margin:10px 0 0!important}
 .revp p{margin:2px 0 0}
 
+
+/* W16 · Proponerle una rutina */
+.prop-ejs{margin:10px 0 8px;padding-left:22px;display:grid;gap:4px;font-size:14px}
+.prop-ejs small{opacity:.65;margin-left:4px}
+.prop-env{margin-top:16px;display:grid;gap:8px}
+.prop-env-f{padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;display:grid;gap:3px}
+.prop-env-f small{opacity:.65;font-size:12.5px}
+.prop-est{font-size:13px;font-weight:600;justify-self:start}
+.prop-aceptada{color:var(--ok)}.prop-rechazada{opacity:.7}.prop-revision{color:var(--warn)}.prop-pendiente{color:var(--accent)}
+.prop-nota{margin:2px 0 0;font-size:14px;font-style:italic}

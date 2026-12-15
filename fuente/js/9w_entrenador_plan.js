@@ -37,6 +37,7 @@ async function panelEntrenador(z,uid){
       <div id="entPlanMsg" aria-live="polite" style="margin-top:10px"></div>
       <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="submit">${plan?'Enviar plan nuevo':'Enviar propuesta'}</button>${plan?'<button class="btn btn-sec btn-peq" type="button" id="entPlanQuitar">Retirar mi plan</button>':''}</div>
     </form>
+    <div data-prop-rut></div>
     ${pats.length?`<div class="pat-ent"><span class="sub">Se repite en sus últimas sesiones</span>${pats.map((r,i)=>`<p class="pat-l">Cambió <b>${esc(r.de)}</b> por <b>${esc(r.a)}</b> en ${r.veces} sesiones.</p>
       <button type="button" class="btn btn-sec btn-peq" data-pat-preguntar="${i}">Escribirle la pregunta</button>`).join('')}<p class="tenue" style="font-size:13px;margin-top:8px">La pregunta se escribe en la sesión más reciente con ese cambio. Revísala y pulsa «Guardar comentario»: no se envía sola.</p></div>`:''}
     ${sesC.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${sesC.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
@@ -45,6 +46,7 @@ async function panelEntrenador(z,uid){
       ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
       ${!s.respuestaAlumno&&vistaIndicacion(s)?`<p class="ent-vista">La vio al empezar a entrenar · ${new Date(vistaIndicacion(s)).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>`:''}
       <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-guardar>Guardar comentario</button><span class="ent-com-msg" aria-live="polite"></span></div></div>`).join('')}</div>`:''}`;
+  pintarProponerRutina($('[data-prop-rut]',z),uid);
   const f=$('#entPlan',z),msg=$('#entPlanMsg',z),pon=(t,ok)=>{msg.innerHTML=t?`<p class="${ok?'acceso-ok':'acceso-error'}">${esc(t)}</p>`:''};
   const leeN=k=>{const x=f.elements[k].value.trim();return x===''?null:Number(x)};
   const suma=()=>{const p=leeN('proteina'),h=leeN('carbohidratos'),g=leeN('grasas');$('#entPlanKcal',z).textContent=p!=null&&h!=null&&g!=null?`Esos macros suman ${Math.round(p*4+h*4+g*9).toLocaleString('es-ES')} kcal.`:''};
@@ -81,4 +83,49 @@ async function panelEntrenador(z,uid){
     }catch(err){console.error(err);m.textContent=err&&err.code==='permission-denied'?'El servidor no lo ha permitido':'No se ha podido guardar'}
     b.disabled=false;
   });
+}
+
+/* ═════════════ W16 · Proponerle una rutina (dosier §06, ciclo paso 3: «El profesional selecciona una plantilla, adapta
+   ejercicios y la envía. El alumno revisa qué cambia y conserva la versión previa»).
+   Escribe lo mismo que la app al compartir con un alumno (MisAlumnosScreen.compartirRutinaConAlumno):
+   users/{alumno}/rutinasCompartidas con emisorUid = tú (firestore.rules: solo si eres su entrenador y no te ha bloqueado).
+   En la app le llega como propuesta: ve qué cambia frente a la que ya tiene (I204) y la acepta, pide cambios o la rechaza.
+   En la app cada día es una rutina, así que se manda un día. Los días por tiempos (boxeo) no: ese formato no lleva los
+   tiempos de cada asalto. ═════════════ */
+const PROP_ESTADO={pendiente:'Sin abrir todavía',aceptada:'La añadió a sus rutinas',rechazada:'No le encaja',revision:'Te ha pedido cambios'};
+function diasProponibles(rutinas){
+  const l=[];(rutinas||[]).forEach(r=>(r.dias||[]).forEach(d=>{if(!d.tiempos&&d.ejs&&d.ejs.length)l.push({k:r.id+'|'+d.id,r,d,nombre:(r.dias.length>1?r.nombre+' · '+d.nombre:r.nombre).slice(0,80)})}));
+  return l}
+function propuestaDeDia(o){return {rutinaNombre:o.nombre,ejercicios:o.d.ejs.map((x,i)=>{const e=CATID[x.id]||{};return {nombre:String(e.n||x.id).slice(0,80),categoria:String(e.m||''),numSeries:Math.max(1,Math.min(20,Number(x.series)||3)),orden:i}})}}
+function htmlPropuestasEnviadas(l){
+  if(!l.length)return '';
+  return `<div class="prop-env"><span class="sub">Lo que le has propuesto</span>${l.map(p=>{const est=String(p.estado||'pendiente').toLowerCase();
+    return `<div class="prop-env-f"><b>${esc(String(p.rutinaNombre||'Rutina'))}</b><small>${[p.timestamp?new Date(Number(p.timestamp)).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'',(p.ejercicios||[]).length+' ejercicios'].filter(Boolean).join(' · ')}</small>
+      <span class="prop-est prop-${esc(est)}">${esc(PROP_ESTADO[est]||est)}</span>${est==='revision'&&String(p.notaDestinatario||'').trim()?`<p class="prop-nota">«${esc(String(p.notaDestinatario).slice(0,300))}»</p>`:''}</div>`}).join('')}</div>`}
+function htmlVistaPropuesta(o){
+  if(!o)return '';const pr=propuestaDeDia(o);
+  return `<ol class="prop-ejs">${pr.ejercicios.map(e=>`<li>${esc(e.nombre)} <small>${e.numSeries} ${e.numSeries===1?'serie':'series'}</small></li>`).join('')}</ol>`}
+async function pintarProponerRutina(z,uid){
+  if(!z)return;const {fs,db}=fb,yo=CUENTA.usuario.uid,col=fs.collection(db,'users',uid,'rutinasCompartidas');
+  let env=[],leidas=true;
+  try{const q=await fs.getDocs(fs.query(col,fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));env=q.docs.map(x=>x.data())}catch(e){leidas=false}
+  if(!z.isConnected)return;
+  const dias=diasProponibles(E.rutinas);
+  z.innerHTML=`<span class="sub" style="margin-top:24px">Proponerle una rutina</span>
+    ${dias.length?`<label class="campo" style="margin-top:10px"><span class="etq">Uno de tus días guardados en Rutinas</span><select class="input" data-prop-sel>${dias.map(o=>`<option value="${esc(o.k)}">${esc(o.nombre)} · ${o.d.ejs.length} ejercicios</option>`).join('')}</select></label>
+      <div data-prop-vista>${htmlVistaPropuesta(dias[0])}</div>
+      <p class="tenue" style="font-size:13px">Le llega a la app como propuesta: ve qué cambia frente a la rutina que ya tiene y la acepta, te pide cambios o la rechaza. Viajan los ejercicios y las series, como cuando la mandas desde la app. Para adaptarla antes, edítala en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button>.</p>
+      <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="button" data-prop-env>Enviar la propuesta</button><span class="ent-com-msg" data-prop-msg aria-live="polite"></span></div>`
+      :`<p class="tenue" style="margin-top:8px">Crea o guarda una rutina en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button> (con una plantilla, el generador o importando tus notas) y aquí podrás mandársela. Los días por tiempos, como los de boxeo, no se pueden enviar desde aquí.</p>`}
+    ${!leidas?'<p class="tenue" style="font-size:13px">No se ha podido comprobar lo que ya le has propuesto.</p>':htmlPropuestasEnviadas(env)}`;
+  z.querySelectorAll('[data-prop-ir]').forEach(b=>b.onclick=()=>{cerrarDialogo();location.hash='rutinas';setTimeout(()=>irSub('mis'),60)});
+  const sel=$('[data-prop-sel]',z),elegido=()=>dias.find(o=>o.k===(sel&&sel.value));
+  if(sel)sel.onchange=()=>{$('[data-prop-vista]',z).innerHTML=htmlVistaPropuesta(elegido())};
+  const b=$('[data-prop-env]',z);if(!b)return;
+  b.onclick=async()=>{const o=elegido();if(!o||b.disabled)return;const m=$('[data-prop-msg]',z);
+    // Como la app (I148): dos toques no mandan la rutina dos veces
+    b.disabled=true;m.textContent='Enviando…';
+    try{await fs.addDoc(col,Object.assign(propuestaDeDia(o),{emisorUid:yo,emisorNombre:nombreCuenta().slice(0,80),emisorFotoUrl:String(CUENTA.perfil&&CUENTA.perfil.fotoPerfilUrl||CUENTA.usuario.photoURL||''),timestamp:Date.now(),estado:'pendiente'}));
+      toast('Propuesta enviada');const n=z.cloneNode(false);z.replaceWith(n);pintarProponerRutina(n,uid)}
+    catch(err){console.error(err);m.textContent=err&&err.code==='permission-denied'?'El servidor no la ha aceptado: comprueba que sigues siendo su entrenador en la app.':'No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.';b.disabled=false}};
 }
