@@ -104,10 +104,13 @@ IC = {'calorias': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
       'ejercicios': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3.500 9v6M20.500 9v6M6.500 12h11"/></svg>',
       'rutinas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.500" width="16" height="16" rx="3"/><path d="M8 3v3M16 3v3M8 11h8M8 15h5"/></svg>'}
 NAV = [('calorias', 'Calorías'), ('ejercicios', 'Ejercicios'), ('rutinas', 'Rutinas')]
-FONDO = {'calorias': 'olimpia', 'ejercicios': 'estatua', 'rutinas': 'partenon', 'aprende': 'biblioteca_estoica'}
+FONDO = {'calorias': 'olimpia', 'ejercicios': 'estatua', 'rutinas': 'partenon', 'aprende': 'biblioteca_estoica',
+         'entrenadores': 'amanecer_espartano', 'gimnasios': 'mar_egeo'}
 APP = {'calorias': ('Deja de calcular a mano', 'En la app de Nefralis haces una foto a tu plato y la IA estima calorías, proteína, hidratos y grasa. Tu día, tus comidas y tu peso, en el mismo sitio que tus entrenos.'),
        'ejercicios': ('Tu progreso, medido de verdad', 'La app de Nefralis apunta cada serie, calcula tu 1RM, guarda tus récords y te dice en qué escalón, de Iniciado a Titán, está cada músculo.'),
        'aprende': ('De la teoría a la barra', 'La app de Nefralis aplica estas reglas por ti: te propone el peso de hoy, cuenta tus series efectivas por músculo y te avisa cuando bates un récord.'),
+       'entrenadores': ('Tus alumnos, en tu bolsillo', 'Con el Modo Entrenador Personal de la app ves las sesiones de tus alumnos serie a serie, las comentas y les mandas rutinas y su plan de nutrición.'),
+       'gimnasios': ('Tu máquina, tus ajustes', 'En la app de Nefralis apuntas cada serie con su peso y sus repeticiones. En la versión que estamos probando, además guardas cada máquina con su alias, tus ajustes y su propio historial.'),
        'rutinas': ('Llévala en el móvil', 'Importa esta rutina en la app de Nefralis y entrena con ella: series, descansos, última sesión, récords y tu semana de un vistazo.')}
 SITEMAP = []
 
@@ -182,7 +185,7 @@ def faq(pares):
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pares]}
     return h, ld
 ANUNCIO = '<div class="s-wrap"><div class="anuncio" data-anuncio></div></div>'
-for c in ('calorias', 'ejercicios', 'rutinas', 'aprende'):
+for c in ('calorias', 'ejercicios', 'rutinas', 'aprende', 'entrenadores', 'gimnasios'):
     shutil.rmtree(os.path.join(web, c), ignore_errors=True)
 
 # ─────────── CALORÍAS ───────────
@@ -630,6 +633,82 @@ pagina('aprende/', 'aprende', 'Aprende a entrenar: principios, guías y glosario
        f'<section class="s-sec"><div class="s-wrap"><h2>Guías paso a paso</h2><div class="s-tarjetas">{t_gu}</div></div></section>'
        f'<section class="s-sec"><div class="s-wrap"><h2>Para consultar</h2><div class="s-tarjetas">{t_co}</div></div></section>{ANUNCIO}',
        [('Aprende', 'aprende/')])
+
+# ─────────── ENTRENADORES Y GIMNASIOS (dosier §06–§10; §13 «promesa editorial») ───────────
+# Páginas que Google puede leer (las vistas #entrenadores y #gimnasios de la web no se indexan). Mismos textos que la
+# web (9u_entrenadores.js, 9zb_ecosistema.js) y cada función con su estado: «Ya en la app», «Ya en la web», «Lo estamos
+# probando» o «En diseño». Sin precios: el dosier §12 dice que sus importes no son tarifas vigentes.
+ESTADO = {'ya': 'Ya en la app', 'web': 'Ya en la web', 'prueba': 'Lo estamos probando', 'diseno': 'En diseño'}
+def func(t, d, est):
+    return f'<div class="s-tarjeta s-func"><span class="s-estado {est}">{ESTADO[est]}</span><b>{e(t)}</b><p>{e(d)}</p></div>'
+def bloque_funcs(lista):
+    return '<div class="s-tarjetas">' + ''.join(func(t, d, est) for t, d, est in lista) + '</div>'
+
+ENT_YA = [('Sus sesiones, serie a serie', 'Fecha, ejercicios, kilos y repeticiones de cada entreno de tu alumno, en cuanto lo termina.', 'ya'),
+          ('Comenta cada sesión', 'Déjale una nota en el entreno. Tu alumno la ve en la app y puede responderte.', 'ya'),
+          ('Asígnale rutinas', 'Envíale una de tus rutinas: le llega como propuesta y decide si la añade a las suyas.', 'ya'),
+          ('Plan y objetivos', 'Escribe su plan por semanas («Semana 1-2: fuerza…») y lo tendrá siempre a mano.', 'ya'),
+          ('Plan de nutrición', 'Propón un rango de calorías, proteína, hidratos, grasas y agua. Tu alumno lo acepta o lo rechaza.', 'ya'),
+          ('Quién necesita un vistazo', 'La app ordena a tus alumnos y cada aviso dice por qué: «Lleva 12 días sin registrar nada» no es lo mismo que «3 sesiones que no has comentado».', 'ya')]
+ENT_SIG = [('Tus alumnos, en el ordenador', 'La misma bandeja en pantalla grande: quién necesita un vistazo y por qué, sus respuestas y los cambios que se repiten. Desde su ficha comentas una sesión, le propones una rutina o le pides una revisión.', 'web'),
+           ('La indicación llega a la siguiente sesión', 'Dejas el comentario en la sesión y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.', 'prueba'),
+           ('La revisión de la semana', 'Tres preguntas: qué pudo completar, qué tuvo que cambiar y qué necesita de ti. Le llega precargada con lo que registró, la corrige si hace falta y puede saltarse una semana sin penalización.', 'prueba'),
+           ('Comparar antes de enviar', 'Si ya le mandaste una rutina con ese nombre, ves en qué quedó y qué cambia antes de mandarle la nueva. Lo que ya entrenó no se reescribe.', 'prueba'),
+           ('Tu código para invitar a los tuyos', 'Un código privado para traer a tus alumnos: lo compartes y te llega su solicitud.', 'prueba'),
+           ('Un editor de bloques', 'Duplica una semana, cambia una variable en varias series y compara antes de enviar.', 'diseno'),
+           ('Una IA que resume, no que decide', 'Te cuenta hechos enlazados a cada sesión y te propone cambios. Nada le llega a tu alumno sin tu aprobación, y puedes apagarla.', 'diseno')]
+ENT_PASOS_S = [('Activa el modo', 'En la app: Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).'),
+               ('Tu alumno te lo pide', 'Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.'),
+               ('Aceptas y empiezas', 'Desde ese momento ves lo que comparte contigo y puedes comentar, asignar rutinas y proponerle su plan. Tu alumno puede desvincularte cuando quiera.')]
+h_ent, ld_ent = faq([
+    ('¿Cómo activo el modo entrenador en Nefralis?', 'En la app, en Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER ». Después tus alumnos te piden vincularte desde tu perfil.'),
+    ('¿Qué ve el entrenador de su alumno?', 'Lo que el alumno decide compartir: sus entrenamientos, cuándo está entrenando y su progreso por músculo. Su peso corporal no se comparte salvo que lo active. Lo puede cambiar o retirar cuando quiera desde su móvil.'),
+    ('¿Puedo revisar a mis alumnos desde el ordenador?', 'Sí. Entra en la web de Nefralis con tu cuenta de entrenador: verás quién necesita un vistazo, sus respuestas y, en la ficha de cada alumno, sus sesiones para comentarlas, proponerle una rutina o pedirle una revisión de la semana.'),
+    ('¿Cuánto cuesta el plan para entrenadores?', 'Aún no tiene precio. Lo publicaremos antes de que salga.'),
+    ('¿Qué pasa si mi alumno deja de entrenar conmigo?', 'Puede desvincularte cuando quiera. Dejas de ver lo suyo y él conserva todos sus registros.')])
+pagina('entrenadores/', 'entrenadores', 'App para entrenadores personales: tus alumnos y sus series | Nefralis',
+       'Modo Entrenador Personal de Nefralis: ves las sesiones de tus alumnos serie a serie, las comentas, les mandas rutinas y su plan de nutrición, y sabes a quién revisar primero.',
+       '<section class="s-hero"{FONDO}><div class="s-wrap">{MIGAS}<span class="s-ante">Para entrenadores personales</span><h1>Tus alumnos. Sus series. <em>Tu criterio.</em></h1>'
+       '<p class="s-lead">Tus alumnos entrenan con la app de Nefralis y tú ves lo que hacen de verdad, sin hojas de cálculo ni capturas por WhatsApp.</p>'
+       '<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="s-btn" href="{R}#cuenta">Entrar como entrenador</a><a class="s-btn sec" href="{R}#entrenadores">Ver el panel en la web</a></p></div></section>'
+       '<section class="s-sec"><div class="s-wrap"><h2>Lo que ya puedes hacer con cada alumno</h2>' + bloque_funcs(ENT_YA) +
+       '<h2 style="margin-top:44px">Cómo empezar</h2><ol class="s-pasos">' + ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in ENT_PASOS_S) + '</ol>'
+       '<h2 style="margin-top:44px">En pruebas y en diseño</h2><p class="s-nota" style="max-width:70ch">Cada función dice en qué punto está. «Lo estamos probando» quiere decir que funciona en la versión de la app que estamos probando y llegará a todos con la próxima actualización.</p>' + bloque_funcs(ENT_SIG) +
+       '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_ent + '</div></section>',
+       [('Entrenadores', 'entrenadores/')], ld=[ld_ent])
+
+GYM_YA = [('Mis máquinas', 'Ponle a cada máquina un nombre que reconozcas («Prensa de la ventana») y anota cómo la ajustas. La próxima vez que la elijas, Nefralis te devuelve tus ajustes y tu última carga. No hace falta que tu gimnasio esté en Nefralis, y se guarda solo en tu móvil.', 'prueba'),
+          ('Cada máquina, su historial', 'Dos prensas no pesan igual: el historial de cada máquina va por separado dentro del mismo ejercicio, y la gráfica marca cada cambio de máquina. Sin inventar equivalencias entre una y otra.', 'prueba'),
+          ('Máquina ocupada', 'Un botón para dejar ese ejercicio para después y seguir con el siguiente; lo que ya habías registrado se queda y vuelves cuando quede libre.', 'prueba'),
+          ('En otro gimnasio', 'Alternativas explicadas con lo que sí hay, con aviso si cambia el movimiento, y al volver recuperas tu rutina de siempre. Distinguir «no registrada» de «no existe» necesita el inventario del gimnasio: eso está en diseño.', 'prueba'),
+          ('Tu primer día', 'Encuentras la máquina de tu rutina sin saber su nombre técnico, ves cómo se usa y sabes a quién pedir ayuda. Funciona aunque haya poca cobertura. Don’t be afraid.', 'diseno')]
+GYM_PILOTO_S = [('Acuerdo', 'Quién mantiene las fichas, qué zonas entran, cuánto dura y qué datos verá el gimnasio. Nunca fotos de socios ni de vestuarios.'),
+                ('Inventario', 'Alias, zona, foto, ejercicios y estado de cada máquina. Si se usa IA, propone y deja en blanco lo que no sabe; el encargado confirma la ficha.'),
+                ('Señalización', 'Una etiqueta legible con un código QR que se puede retirar. Si se estropea, la máquina se busca por su nombre.'),
+                ('Uso', 'La ficha pública explica para qué sirve la máquina y dónde está. Tus ajustes y tu historial solo aparecen cuando te identificas.'),
+                ('Mantenimiento', 'Cualquiera puede avisar de una ficha equivocada, una máquina retirada o una avería. El responsable lo revisa antes de cambiar nada.'),
+                ('Evaluación', 'Contamos quién vuelve a consultar una máquina y cuánto tiempo le cuesta al gimnasio. Si no compensa, se retira sin perder tu historial.')]
+GYM_COM = [('Dos personas', 'Pide a un amigo ser tu gymbro, invítale a una sesión y entrenad a la vez. Cualquiera de los dos puede dejarlo sin dar explicaciones.', 'ya'),
+           ('Un grupo privado', 'Amigos que preparan juntos una semana y comparten el logro que eligen, no todo lo que hacen.', 'diseno'),
+           ('Tu gimnasio', 'Avisos oficiales, un reto opcional y la bienvenida a quien llega. Con alguien que modera de verdad.', 'diseno'),
+           ('Entre gimnasios', 'Retos por equipos en los que cuenta la participación, no los kilos: así un gimnasio pequeño puede ganar a uno grande.', 'diseno')]
+h_gym, ld_gym = faq([
+    ('¿Tiene que estar mi gimnasio en Nefralis para guardar mis máquinas?', 'No. Mis máquinas es tuyo: le pones un nombre a cada máquina, anotas tus ajustes y Nefralis te los devuelve la próxima vez. Está en la versión de la app que estamos probando.'),
+    ('¿Dónde se guardan mis máquinas y mis ajustes?', 'Solo en tu móvil. No se suben a ningún sitio.'),
+    ('¿El gimnasio verá mis entrenamientos?', 'No. El plan para gimnasios está en diseño y parte de esa regla: el gimnasio modera sus espacios, no tus mensajes ni tu historial.'),
+    ('¿Cuánto cuesta el plan para gimnasios?', 'Aún no tiene precio. Lo publicaremos antes de que salga.'),
+    ('Tengo un gimnasio, ¿cómo participo en el piloto?', 'Buscamos un gimnasio independiente, diez máquinas frecuentes y alguien que pueda mantener las fichas. Escríbenos por TikTok (@nefralis).')])
+pagina('gimnasios/', 'gimnasios', 'Nefralis para gimnasios: guarda cada máquina y tus ajustes | Nefralis',
+       'Ponle nombre a cada máquina, guarda tus ajustes y su propio historial sin que tu gimnasio tenga que estar en Nefralis. Y el piloto de sala para gimnasios.',
+       '<section class="s-hero"{FONDO}><div class="s-wrap">{MIGAS}<span class="s-ante">Para gimnasios y su gente</span><h1>La máquina <em>recuerda por ti.</em></h1>'
+       '<p class="s-lead">¿En qué agujero ponías el asiento? Estamos probando en la app una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; el gimnasio entero, después.</p>'
+       '<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="s-btn" href="{R}#app">Ver la app</a><a class="s-btn sec" href="{R}#gimnasios">Tengo un gimnasio</a></p></div></section>'
+       '<section class="s-sec"><div class="s-wrap"><h2>Para ti, ya en pruebas</h2>' + bloque_funcs(GYM_YA) +
+       '<h2 style="margin-top:44px">Para el gimnasio: piloto de sala</h2><p class="s-nota" style="max-width:70ch">En diseño. Empezaremos con un gimnasio independiente y diez máquinas: que un socio identifique una máquina y vuelva a consultar su ajuste. Nada de cuotas, tornos ni reservas.</p>'
+       '<ol class="s-pasos">' + ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in GYM_PILOTO_S) + '</ol>'
+       '<h2 style="margin-top:44px">Nadie llega solo</h2><p class="s-nota" style="max-width:70ch">La comunidad crece por etapas: primero dos personas que vuelven a entrenar juntas, después un grupo y después una sala. Antes de abrir Nefralis a gente que no conoces, tienen que funcionar pedir, aceptar, silenciar, bloquear y denunciar.</p>' + bloque_funcs(GYM_COM) +
+       '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_gym + '</div></section>',
+       [('Gimnasios', 'gimnasios/')], ld=[ld_gym])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────
 _n = len(SITEMAP)
