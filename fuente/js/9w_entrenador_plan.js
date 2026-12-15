@@ -18,7 +18,10 @@ async function panelEntrenador(z,uid){
   z.innerHTML=`<span class="sub" style="margin-top:24px">Plan de nutrición para tu alumno</span><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
   let plan=null,leido=true,ses=[];
   try{const d=await fs.getDoc(ref);plan=d.exists()?d.data():null}catch(e){leido=false}
-  try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(10)));ses=q.docs.map(x=>Object.assign({id:x.id},x.data()))}catch(e){}
+  // Las sesiones para comentar, solo si las comparte contigo (dosier §12; el plan de nutrición no depende de eso, como en la app)
+  let comparte=false;
+  try{const m=await fs.getDoc(fs.doc(db,'users',uid,'mentores',yo));comparte=m.exists()&&!(m.data().permisos&&m.data().permisos.entrenamientos===false)}catch(e){}
+  if(comparte)try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(10)));ses=q.docs.map(x=>Object.assign({id:x.id},x.data()))}catch(e){}
   // I207 — patrones con las 10 últimas; para comentar se siguen enseñando las 6 primeras
   const pats=patronesDe(ses).cambios.slice(0,3),sesC=ses.slice(0,6);
   if(!z.isConnected)return;

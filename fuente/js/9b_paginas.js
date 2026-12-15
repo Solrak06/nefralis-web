@@ -7,6 +7,7 @@ const VERSIONES_WEB=[
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
   'N:Importar texto entiende las repeticiones y el descanso («Sentadilla 3 x 8–10, 90 s», «1:30», «2 min»), «por lado», «AMRAP», el peso («@ 100 kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.',
+  'M:Si un alumno deja de compartir sus entrenamientos desde la app, la web deja de enseñarle sus sesiones a su entrenador (antes solo lo respetaba la app). Si no se puede comprobar, tampoco se enseñan.',
   'N:Para entrenadores: la ficha del alumno enseña las revisiones que le mandaste desde la app, con sus respuestas, el resumen de su semana que él ha podido corregir y si la omitió (omitir no se penaliza).',
   'N:Cada plantilla dice quién la ha hecho, qué material nombran sus ejercicios (sin adivinar el resto), que sus indicaciones están pendientes de revisión profesional y que «Usar este plan» crea tu copia sin tocar la plantilla ni publicar tu historial.',
   'M:«Abrir en el generador», en las páginas de cada rutina, abre esa plantilla y no la sección de rutinas en general.',

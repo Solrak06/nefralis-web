@@ -469,7 +469,16 @@ async function verPersona(uid,rol){
   const cuerpo=$('.dlg-cuerpo',c)||c;let d;
   try{
     if(p.demo){const base=datosDemo();d=prepararDatos(base.filter((_,i)=>i%3!==(p.nombre==='Mateo'?0:1)).map(s=>Object.assign({},s,{ejercicios:s.ejercicios.map(e=>Object.assign({},e,{series:e.series.map(x=>Object.assign({},x,{peso:Math.round(x.peso*(p.nombre==='Mateo'?1.12:.72)/2.5)*2.5}))}))})))}
-    else{const {fs,db}=fb;const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(120)));d=prepararDatos(q.docs.map(x=>x.data()))}
+    else{const {fs,db}=fb;
+      // Dosier §12, «Cambio de permiso»: las reglas dejan al entrenador leer sus sesiones, pero si el alumno ha dejado
+      //   de compartir sus entrenamientos no se enseñan (igual que la app, I102). Sin poder comprobarlo, tampoco.
+      if(rol==='alumno'&&CUENTA.usuario){let m;
+        try{m=await fs.getDoc(fs.doc(db,'users',uid,'mentores',CUENTA.usuario.uid))}
+        catch(e){cuerpo.innerHTML='<p class="acceso-error">No se ha podido comprobar qué comparte contigo. Mientras tanto no se enseña nada suyo.</p>';return}
+        const pm=m.exists()?m.data().permisos:null;
+        if(!m.exists()){cuerpo.innerHTML='<p class="acceso-error">Ya no eres su entrenador en la app, así que no se enseña nada suyo.</p>';return}
+        if(pm&&pm.entrenamientos===false){cuerpo.innerHTML=`<p class="acceso-error">${esc(p.nombre||'Tu alumno')} no comparte sus entrenamientos contigo. Lo desactivó desde su móvil y solo se puede volver a activar desde allí.</p>`;return}}
+      const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(120)));d=prepararDatos(q.docs.map(x=>x.data()))}
   }catch(e){cuerpo.innerHTML=`<p class="acceso-error">${e&&e.code==='permission-denied'?'Esta persona no comparte sus sesiones contigo.':'No se han podido cargar sus sesiones.'}</p>`;return}
   // Cuenta de prueba: Marta es la del ejemplo de «Cambios que se repiten» (remo en máquina → con mancuerna, jalón ocupado)
   if(p.demo&&p.nombre==='Marta')d.sesiones.filter(s=>s.fecha>Date.now()-7*864e5).slice(0,2).forEach((s,i)=>{s.sust=[{de:'Remo en máquina',a:'Remo con mancuerna',fija:false}];s.notas=false;if(!i)s.ocup=['Jalón al pecho']});
