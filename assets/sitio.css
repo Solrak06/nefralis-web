@@ -447,3 +447,18 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 .s-estado.prueba{color:#E9C46A;border-color:rgba(233,196,106,.42);background:rgba(233,196,106,.08)}
 .s-estado.diseno{color:#D9BE85;border-color:rgba(201,169,110,.38);background:rgba(201,169,110,.07)}
 .s-estado.diseno::before{background:transparent;border:1.5px solid currentColor;width:5px;height:5px}
+
+/* W25 · /planes/ */
+.s-planes{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.s-plan{display:flex;flex-direction:column;gap:6px}
+.s-plan h3{margin:6px 0 0;font-size:1.35rem}
+.s-plan-para{margin:0;opacity:.75;font-size:.92rem}
+.s-plan-precio{margin:8px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.s-plan-precio b{font-size:1.9rem;line-height:1}
+.s-plan-precio span{font-size:.85rem;opacity:.7}
+.s-plan ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.s-plan li{position:relative;padding-left:22px;font-size:.93rem;line-height:1.45}
+.s-plan li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.7}
+.s-plan.pro{border-color:rgba(77,182,220,.55);box-shadow:0 0 0 1px rgba(77,182,220,.25) inset}
+.s-plan.pro .s-plan-precio b{color:#4DB6DC}
+.s-plan-mas{margin-top:auto;padding-top:10px;font-size:.9rem}

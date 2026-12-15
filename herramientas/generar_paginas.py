@@ -105,12 +105,13 @@ IC = {'calorias': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
       'rutinas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.500" width="16" height="16" rx="3"/><path d="M8 3v3M16 3v3M8 11h8M8 15h5"/></svg>'}
 NAV = [('calorias', 'Calorías'), ('ejercicios', 'Ejercicios'), ('rutinas', 'Rutinas')]
 FONDO = {'calorias': 'olimpia', 'ejercicios': 'estatua', 'rutinas': 'partenon', 'aprende': 'biblioteca_estoica',
-         'entrenadores': 'amanecer_espartano', 'gimnasios': 'mar_egeo'}
+         'entrenadores': 'amanecer_espartano', 'gimnasios': 'mar_egeo', 'planes': 'estoico_cosmos'}
 APP = {'calorias': ('Deja de calcular a mano', 'En la app de Nefralis haces una foto a tu plato y la IA estima calorías, proteína, hidratos y grasa. Tu día, tus comidas y tu peso, en el mismo sitio que tus entrenos.'),
        'ejercicios': ('Tu progreso, medido de verdad', 'La app de Nefralis apunta cada serie, calcula tu 1RM, guarda tus récords y te dice en qué escalón, de Iniciado a Titán, está cada músculo.'),
        'aprende': ('De la teoría a la barra', 'La app de Nefralis aplica estas reglas por ti: te propone el peso de hoy, cuenta tus series efectivas por músculo y te avisa cuando bates un récord.'),
        'entrenadores': ('Tus alumnos, en tu bolsillo', 'Con el Modo Entrenador Personal de la app ves las sesiones de tus alumnos serie a serie, las comentas y les mandas rutinas y su plan de nutrición.'),
        'gimnasios': ('Tu máquina, tus ajustes', 'En la app de Nefralis apuntas cada serie con su peso y sus repeticiones. En la versión que estamos probando, además guardas cada máquina con su alias, tus ajustes y su propio historial.'),
+       'planes': ('Empieza hoy con la app', 'Registra tus series, tus récords, tus comidas y tu semana con la app de Nefralis. Todo lo que hace hoy no tiene ningún pago.'),
        'rutinas': ('Llévala en el móvil', 'Importa esta rutina en la app de Nefralis y entrena con ella: series, descansos, última sesión, récords y tu semana de un vistazo.')}
 SITEMAP = []
 
@@ -165,7 +166,7 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
     <div><a class="s-marca" href="{r}"><img src="{r}assets/logo64.png" alt="" width="34" height="34" loading="lazy"><span>NEFRALIS</span></a><p style="margin-top:10px">Entrena. Comparte. Progresa.</p></div>
     <nav aria-label="Calorías"><b>Calorías</b><a href="{r}calorias/">Tabla de calorías</a><a href="{r}calorias/calculadora-calorias-diarias/">Calorías diarias y macros</a><a href="{r}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a href="{r}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a></nav>
     <nav aria-label="Entrenar"><b>Entrenar</b><a href="{r}ejercicios/">Ejercicios y niveles de fuerza</a><a href="{r}ejercicios/calculadora-1rm/">Calculadora de 1RM</a><a href="{r}rutinas/">Rutinas de gimnasio</a><a href="{r}#rutinas">Generador de rutinas</a><a href="{r}aprende/">Aprende a entrenar</a></nav>
-    <nav aria-label="Nefralis"><b>Nefralis</b><a href="{r}#app">La app</a><a href="{r}entrenadores/">Para entrenadores</a><a href="{r}gimnasios/">Para gimnasios</a><a href="{r}#cuenta">Mi cuenta</a><a href="{r}#privacidad">Privacidad</a></nav>
+    <nav aria-label="Nefralis"><b>Nefralis</b><a href="{r}#app">La app</a><a href="{r}entrenadores/">Para entrenadores</a><a href="{r}gimnasios/">Para gimnasios</a><a href="{r}planes/">Planes</a><a href="{r}#cuenta">Mi cuenta</a><a href="{r}#privacidad">Privacidad</a></nav>
   </div>
   <p class="s-pie-base">Don’t Be Afraid. · Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
@@ -185,7 +186,7 @@ def faq(pares):
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pares]}
     return h, ld
 ANUNCIO = '<div class="s-wrap"><div class="anuncio" data-anuncio></div></div>'
-for c in ('calorias', 'ejercicios', 'rutinas', 'aprende', 'entrenadores', 'gimnasios'):
+for c in ('calorias', 'ejercicios', 'rutinas', 'aprende', 'entrenadores', 'gimnasios', 'planes'):
     shutil.rmtree(os.path.join(web, c), ignore_errors=True)
 
 # ─────────── CALORÍAS ───────────
@@ -709,6 +710,48 @@ pagina('gimnasios/', 'gimnasios', 'Nefralis para gimnasios: guarda cada máquina
        '<h2 style="margin-top:44px">Nadie llega solo</h2><p class="s-nota" style="max-width:70ch">La comunidad crece por etapas: primero dos personas que vuelven a entrenar juntas, después un grupo y después una sala. Antes de abrir Nefralis a gente que no conoces, tienen que funcionar pedir, aceptar, silenciar, bloquear y denunciar.</p>' + bloque_funcs(GYM_COM) +
        '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_gym + '</div></section>',
        [('Gimnasios', 'gimnasios/')], ld=[ld_gym])
+
+# ─────────── /planes/ (W25): lo mismo que «Precios y planes» de la web y «Planes» de la app (I222) ───────────
+# Solo información: nada está a la venta. Sin schema Product/Offer, que haría creer que se puede comprar.
+PLANES_S = [
+    ('base', 'Nefralis', 'Para entrenar cada día', '0 €', 'lo que ya tiene la app', 'ya',
+     ['Registro de sesiones: series, kilos, descansos y notas', 'Récords, 1RM estimado y gráficas de progreso', 'Rutinas, plantillas y la vista de la semana',
+      'Calorías, macros, comidas y peso corporal', 'Calendario, racha y los 12 escalones', 'Amigos, muro y las rutinas que te mande tu entrenador']),
+    ('pro', 'Nefralis Pro', 'Para ir más lejos', '4,99 €', 'al mes · precio previsto', 'diseno',
+     ['Modo gymbro: entrenad juntos, a la vez', 'Fotos de tus comidas analizadas con IA', 'Sube tus propias rutinas',
+      'Planes personalizados ampliados: más objetivos, más ajustes y adaptados a tu material', 'Y más funciones en camino']),
+    ('ent', 'Para entrenadores', 'Si llevas a varios alumnos', 'Por anunciar', '', 'diseno',
+     ['Tus alumnos en el ordenador, ordenados por quién necesita un vistazo', 'La indicación llega a su siguiente sesión',
+      'Editor de bloques que no reescribe lo ya entrenado', 'Revisión de la semana', 'Una IA que resume y tú apruebas']),
+    ('gym', 'Para gimnasios', 'Si llevas una sala', 'Por anunciar', '', 'diseno',
+     ['Fichas de tus máquinas con su código QR', 'Tus socios recuperan sus ajustes y su historial', 'Modo «Tu primer día» para quien llega',
+      'Avisos, un reto opcional y bienvenida', 'Avisos de averías revisados por tu equipo'])]
+PRINCIPIOS_S = [('Tu historial es tuyo', 'Si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.'),
+                ('Lo básico, siempre rápido', 'Registrar una serie seguirá funcionando sin comunidad, sin conexión y sin IA.'),
+                ('Tú decides quién ve qué', 'Tu entrenador ve lo que compartes; un gimnasio no hereda sus permisos, y un amigo no ve tu peso por compartir una sesión.')]
+ENLACE_PLAN = {'ent': ('entrenadores/', 'Ver lo que viene para entrenadores'), 'gym': ('gimnasios/', 'Ver lo que viene para gimnasios')}
+def tarjeta_plan(pid, n, para, precio, per, est, lista):
+    mas = ENLACE_PLAN.get(pid)
+    return (f'<article class="s-tarjeta s-plan {pid}"><span class="s-estado {est}">{ESTADO[est]}</span><h3>{e(n)}</h3><p class="s-plan-para">{e(para)}</p>'
+            f'<p class="s-plan-precio"><b>{e(precio)}</b>{f"<span>{e(per)}</span>" if per else ""}</p>'
+            '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in lista) + '</ul>'
+            + (f'<a class="s-plan-mas" href="{{R}}{mas[0]}">{e(mas[1])}</a>' if mas else '') + '</article>')
+h_pla, ld_pla = faq([
+    ('¿Cuánto cuesta Nefralis?', 'Lo que la app hace hoy no tiene ningún pago: registro de sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad. Nefralis Pro tendrá un precio previsto de 4,99 € al mes.'),
+    ('¿Qué incluirá Nefralis Pro?', 'El modo gymbro para entrenar a la vez con un amigo, el análisis de las fotos de tus comidas con IA, subir tus propias rutinas y planes personalizados ampliados. Está en diseño.'),
+    ('¿Ya se puede contratar Nefralis Pro?', 'Todavía no. Ningún plan de pago está a la venta. Lo anunciaremos en esta página antes de que salga.'),
+    ('Si termino una suscripción, ¿pierdo mis registros?', 'No. Tu historial es tuyo: si terminas una suscripción, dejas a tu entrenador o cambias de gimnasio, tus registros siguen contigo.'),
+    ('¿Cuánto cuesta el plan para entrenadores o para gimnasios?', 'Aún no tienen precio. Los publicaremos antes de que salgan.')])
+pagina('planes/', 'planes', 'Planes y precios: Nefralis y Nefralis Pro | Nefralis',
+       'Lo que la app de Nefralis hace hoy no tiene ningún pago. Nefralis Pro, en diseño, tendrá un precio previsto de 4,99 € al mes. Y planes para entrenadores y gimnasios.',
+       '<section class="s-hero"{FONDO}><div class="s-wrap">{MIGAS}<span class="s-ante">Planes y precios</span><h1>Entrena hoy. <em>Ve más lejos con Pro.</em></h1>'
+       '<p class="s-lead">Todo lo que la app hace hoy no tiene ningún pago. Nefralis Pro añadirá lo necesario para ir más allá a un precio pensado para que cualquiera pueda tenerlo. Quien entrena a otros o lleva un gimnasio tendrá su propio plan.</p>'
+       '<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="s-btn" href="{R}#app">Ver la app</a><a class="s-btn sec" href="{R}">Usar la web</a></p></div></section>'
+       '<section class="s-sec"><div class="s-wrap"><h2>Los planes</h2><div class="s-tarjetas s-planes">' + ''.join(tarjeta_plan(*x) for x in PLANES_S) + '</div>'
+       '<p class="s-nota" style="max-width:70ch;margin-top:16px">Ningún plan de pago está a la venta todavía. 4,99 € al mes es el precio previsto para Nefralis Pro. Los precios para entrenadores y gimnasios se publicarán aquí antes de que salgan.</p>'
+       '<h2 style="margin-top:44px">Lo que no cambia con ningún plan</h2><div class="s-tarjetas">' + ''.join(f'<div class="s-tarjeta"><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in PRINCIPIOS_S) + '</div>'
+       '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_pla + '</div></section>',
+       [('Planes', 'planes/')], ld=[ld_pla])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────
 _n = len(SITEMAP)
