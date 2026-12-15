@@ -33,7 +33,7 @@ const filaB=r=>r.tipo==='al'
   const inp=$('#ibq',caja),res=$('#ibRes',caja),estado=$('#ibEstado',caja);
   const PRUEBA=[['al','arroz-blanco'],['al','huevo-cocido'],['al','platano'],['ej','press-banca-con-barra'],['ej','sentadilla-con-barra'],['ej','dominadas']];
   let pedido=0;
-  const abre=si=>{res.hidden=!si;if(!si)pedido++};
+  const abre=si=>{res.hidden=!si};
   const pinta=()=>{
     const D=SITIO_B.d,t=inp.value.trim();
     if(!D){res.innerHTML='<p class="ib-nota">Cargando…</p>';abre(true);return}
@@ -41,36 +41,29 @@ const filaB=r=>r.tipo==='al'
       const l=PRUEBA.map(([tipo,s])=>({tipo,x:(tipo==='al'?D.al:D.ej).find(x=>x.s===s)})).filter(r=>r.x);
       res.innerHTML=`<p class="ib-nota">Prueba con</p><div class="ib-chips">${l.map(r=>`<a href="${r.tipo==='al'?'calorias':'ejercicios'}/${r.x.s}/">${esc(r.x.n)}</a>`).join('')}</div>`;
       estado.textContent='';abre(true);return}
-    const l=buscarSitio(t,6),b=leerBusqueda(t);
-    const n=(b.casa||b.pal.length)&&t.length>=2?filtrarEj({q:t}).length:0;
-    const todos=n?`<a class="ib-f nf-busqueda" href="#ejercicios" data-catalogo><span class="ib-k">${svg('pesa')}</span><span class="ib-n"><b>Ver ${n} ${n===1?'ejercicio':'ejercicios'}</b><small>Filtrar la biblioteca por «${esc(t)}»</small></span>${svg('avance')}</a>`:'';
-    res.innerHTML=l.length||n?(l.length?l.slice(0,2).map(filaB).join(''):'')+todos+l.slice(2).map(filaB).join('')
-      :`<p class="ib-nota">Sin coincidencias para «${esc(t)}». Prueba «press», «espalda en casa» o «arroz». También puedes abrir la <a href="calorias/">tabla de alimentos</a> o la <a href="#ejercicios">biblioteca</a>.</p>`;
-    estado.textContent=String(l.length+(n?1:0))+' opciones';abre(true)};
-  res.addEventListener('click',e=>{
-    if(!e.target.closest('[data-catalogo]')||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    $('[aria-controls=nfCatalogo]').click();
-    quitarFiltroEj('todo');
-    $('#buscaEj').value=fEj.q=inp.value.trim();
-    pintarBiblioteca();abre(false);
-  });
+    const l=buscarSitio(t,7);
+    res.innerHTML=l.length?l.map(filaB).join('')
+      :`<p class="ib-nota">Nada coincide con «${esc(t)}». Mira la <a href="calorias/">tabla de calorías</a> o la <a href="ejercicios/">lista de ejercicios</a>.</p>`;
+    estado.textContent=l.length?`${l.length} resultado${l.length>1?'s':''}`:'Sin resultados';abre(true)};
   const carga=()=>{const n=++pedido;if(!SITIO_B.d)pinta();
     cargarSitioB().then(()=>{if(n===pedido&&document.activeElement===inp)pinta()})
-      .catch(()=>{if(n!==pedido||document.activeElement!==inp)return;res.innerHTML='<p class="ib-nota">No se ha podido cargar el buscador. Ve a la <a href="calorias/">tabla de calorías</a> o a los <a href="ejercicios/">ejercicios</a>.</p>';abre(true)})};
+      .catch(()=>{res.innerHTML='<p class="ib-nota">No se ha podido cargar el buscador. Ve a la <a href="calorias/">tabla de calorías</a> o a los <a href="ejercicios/">ejercicios</a>.</p>';abre(true)})};
   /* si la lista no cabe debajo, sube el buscador hasta dejarle sitio */
   const sitio=()=>{if(innerHeight-caja.getBoundingClientRect().bottom<340)caja.scrollIntoView({behavior:sinMovimiento()?'auto':'smooth',block:'start'})};
   inp.addEventListener('focus',()=>{carga();sitio()});
   inp.addEventListener('input',()=>{if(SITIO_B.d)pinta();else carga()});
   const enlaces=()=>$$('a',res);
   inp.addEventListener('keydown',e=>{
-    if(e.key==='ArrowDown'){if(res.hidden)pinta();const a=enlaces()[0];if(a){e.preventDefault();a.focus()}}
-    else if(e.key==='Enter'){e.preventDefault();if(res.hidden)pinta();const a=$('a.ib-f',res);if(a)a.click()}
+    if(e.key==='ArrowDown'){const a=enlaces()[0];if(a){e.preventDefault();a.focus()}}
+    else if(e.key==='Enter'){e.preventDefault();const a=$('a.ib-f',res);if(a)location.href=a.getAttribute('href')}
     else if(e.key==='Escape'&&!res.hidden){e.preventDefault();abre(false)}});
   res.addEventListener('keydown',e=>{const l=enlaces(),i=l.indexOf(document.activeElement);
     if(e.key==='ArrowDown'){e.preventDefault();(l[i+1]||l[i]).focus()}
     else if(e.key==='ArrowUp'){e.preventDefault();(i>0?l[i-1]:inp).focus()}
-    else if(e.key==='Escape'){e.preventDefault();inp.focus({preventScroll:true});abre(false)}});
+    else if(e.key==='Escape'){e.preventDefault();abre(false);inp.focus()}});
   document.addEventListener('pointerdown',e=>{if(!caja.contains(e.target))abre(false)});
+  /* en pantallas estrechas el muelle flotante cae encima del buscador: se aparta mientras el buscador está a la vista */
+  if('IntersectionObserver' in window)new IntersectionObserver(l=>document.body.classList.toggle('busca-a-la-vista',l[0].isIntersecting),{threshold:.2}).observe(caja);
   caja.addEventListener('focusout',()=>setTimeout(()=>{if(!caja.contains(document.activeElement))abre(false)},0));
 })();
 

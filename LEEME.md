@@ -54,11 +54,8 @@ Para enseñarle algo nuevo, añade una regla a `SABE` (expresión regular sobre 
 
 ## Portada
 
-Desde la v7.0 el fondo es la ilustración `assets/atleta-nefralis.webp` y la portada tiene tres accesos (calorías,
-ejercicios y rutinas). El vídeo `assets/video/presentacion.mp4` (los 7,5 primeros segundos de
-`videos/001_presentacion/exports/presentacion.mp4`, sin audio) se abre en un diálogo con «Ver presentación» (`#nfPelicula`).
-Las tipografías (Manrope, Cinzel, Cormorant Garamond, licencia OFL) están en `assets/fonts/`; el logo (`assets/logo.webp`,
-`logo64.png`) es el busto de perfil, el mismo icono de la app. Estilos de la v7: `fuente/styles_v70.css` y `styles_v71.css`.
+El vídeo de fondo es `assets/video/presentacion.mp4` (los 7,5 primeros segundos de
+`videos/001_presentacion/exports/presentacion.mp4`, sin audio y sin la tarjeta final) y su póster `presentacion.jpg`.
 Redes y últimos vídeos: constantes `REDES` y `VIDEOS` en `fuente/js/9q_epico.js` (Instagram está sin enlace).
 
 ## Desde la v5.1

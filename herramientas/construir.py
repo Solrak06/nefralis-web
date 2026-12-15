@@ -13,7 +13,7 @@ datos = os.path.join(web, 'datos')
 leer = lambda p: open(p, encoding='utf8').read()
 
 DESCRIPCION = ("Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, "
-               "sin crear una cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, "
+               "gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, "
                "tu comida y tu progreso.")
 BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_paginas.py
 
@@ -52,10 +52,11 @@ cabeza = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 {ld_html}<link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
-<link rel="preload" as="image" href="assets/atleta-nefralis.webp">
+<link rel="preload" as="image" href="assets/video/presentacion.jpg">
 <link rel="stylesheet" href="assets/sitio.css">
-<link rel="preload" as="font" href="assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="assets/fonts/cinzel.woff2" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
 '''
 import datetime
 sello = '<!-- construida ' + datetime.datetime.now().strftime('%Y-%m-%d %H:%M') + ' -->\n'

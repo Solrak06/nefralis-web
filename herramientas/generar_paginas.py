@@ -144,8 +144,9 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="{r}assets/logo64.png">
-<link rel="preload" as="font" href="{r}assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="{r}assets/fonts/cinzel.woff2" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Manrope:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="{r}assets/sitio.css">
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '</script>' for x in lds)}
 </head>
@@ -348,7 +349,7 @@ fq, fld = faq([
 pagina('calorias/', 'calorias', 'Calorías y macros de los alimentos: tabla y calculadora | Nefralis',
        f'Tabla de calorías de {len(AL)} alimentos y platos españoles con proteína, hidratos y grasa. Suma tu comida, calcula tus calorías diarias y tus macros. Gratis y sin cuenta.',
        f'''<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">Análisis de calorías</span><h1>Calorías y macros de <em>lo que comes</em></h1>
-<p class="s-lead">Busca un alimento, suma tu plato y compáralo con lo que necesitas. <b>{len(AL)} alimentos y platos</b>, sin crear una cuenta.</p></div></section>
+<p class="s-lead">Busca un alimento, suma tu plato y compáralo con lo que necesitas. <b>{len(AL)} alimentos y platos</b>, gratis y sin cuenta.</p></div></section>
 <section class="s-sec"><div class="s-wrap s-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div></section>
 {ANUNCIO}
 <section class="s-sec"><div class="s-wrap"><h2>Tabla de calorías por alimento</h2><p>Kilocalorías por 100 g. Entra en cada alimento para ver sus macros, calcular tu ración y compararlo con los de su grupo.</p>

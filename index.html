@@ -6,7 +6,7 @@
 <title>Nefralis · Calorías, ejercicios y rutinas de gimnasio</title>
 <link rel="canonical" href="https://solrak06.github.io/nefralis-web/">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, sin crear una cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.">
+<meta name="description" content="Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
@@ -14,20 +14,21 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://solrak06.github.io/nefralis-web/">
 <meta property="og:title" content="Nefralis · Calorías, ejercicios y rutinas de gimnasio">
-<meta property="og:description" content="Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, sin crear una cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.">
+<meta property="og:description" content="Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.">
 <meta property="og:image" content="https://solrak06.github.io/nefralis-web/assets/video/presentacion.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://solrak06.github.io/nefralis-web/#web","url":"https://solrak06.github.io/nefralis-web/","name":"Nefralis","description":"Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, sin crear una cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.","inLanguage":"es","publisher":{"@id":"https://solrak06.github.io/nefralis-web/#org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://solrak06.github.io/nefralis-web/#web","url":"https://solrak06.github.io/nefralis-web/","name":"Nefralis","description":"Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, tu comida y tu progreso.","inLanguage":"es","publisher":{"@id":"https://solrak06.github.io/nefralis-web/#org"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://solrak06.github.io/nefralis-web/#org","name":"Nefralis","url":"https://solrak06.github.io/nefralis-web/","logo":{"@type":"ImageObject","url":"https://solrak06.github.io/nefralis-web/assets/logo.webp","width":560,"height":560},"sameAs":["https://www.youtube.com/@nefralisapp","https://www.tiktok.com/@nefralis"]}</script>
 <link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
-<link rel="preload" as="image" href="assets/atleta-nefralis.webp">
+<link rel="preload" as="image" href="assets/video/presentacion.jpg">
 <link rel="stylesheet" href="assets/sitio.css">
-<link rel="preload" as="font" href="assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="assets/fonts/cinzel.woff2" type="font/woff2" crossorigin>
-<!-- construida 2026-12-15 10:01 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<!-- construida 2026-12-15 04:29 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2849,324 +2850,6 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 main{min-height:100vh;min-height:100svh}
 .nav-bajo{min-height:calc(65px + env(safe-area-inset-bottom,0px))}
 
-/* Nefralis · v7. Jerarquía principal, superficies y navegación. */
-:root{--bg:#0b0e11;--fg:#f0f0ee;--fg-2:#c3c9ce;--fg-3:#a7afb8;--card:#171c21;--inner:#222930;--field:#0e1216;--nf-gold:#d6b77c;--nf-text:#f6efdf;--nf-mute:#b5bec6;--nf-ink:#0a0e11;--nf-edge:#ffffff1a;--nf-tint:color-mix(in srgb,var(--accent) 78%,white);--nf-action:color-mix(in srgb,var(--accent) 82%,white);--nave-h:72px}
-html{scroll-padding-top:calc(var(--nave-h) + 10px);scroll-padding-bottom:calc(var(--nav-h) + 16px)}
-body{font-family:Manrope,"Segoe UI",sans-serif}
-button,input,select,textarea{font-family:inherit}
-[data-i]{display:inline-flex;align-items:center;justify-content:center;flex:none}
-[data-i] svg{width:20px;height:20px;display:block}
-.nf-video{display:block;width:100%;aspect-ratio:16/9;max-height:68svh;background:black;border-radius:12px}
-#nave{padding-block:0;background:#080b0ef5;border-bottom:1px solid #ffffff14;backdrop-filter:blur(16px);pointer-events:auto}
-#nave .nave-barra{height:100%;background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;max-width:1168px;backdrop-filter:none}
-#nave .nave-barra::before,#nave .nave-barra::after,#navInd{display:none}
-#nave .nave-marca{font-size:19px;color:var(--nf-text);letter-spacing:.14em}
-#nave .nave-marca img{width:40px;height:40px;box-shadow:none;border:0}
-#nave .nav-top{justify-content:center;gap:4px;align-items:center}
-#nave .nav-top a,#nave .nf-more,.nf-app,#nave .nave-cuenta{font:700 14px/1.3 Manrope,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:9px;color:#d9dcde}
-#nave .nf-more{background:none;border:none}
-.nf-more svg{width:14px;height:14px}
-#nave .nav-top a[aria-current],#nave .nav-top a:hover,#nave .nf-more:hover,.nf-app:hover{background:rgba(var(--accent-rgb),.12);color:var(--nf-tint)}
-#nave .nave-cuenta{background:#ffffff08;color:var(--nf-text);border:1px solid #ffffff36;box-shadow:none;min-height:40px;border-radius:24px;padding:0 17px 0 12px}
-#nave .nc-avatar{background:none;color:inherit;width:22px;height:22px}
-#nave .nave-cuenta:hover{border-color:var(--accent)}
-#nave .icon-btn{background:transparent;color:var(--nf-mute);border-radius:50%}
-#nave .icon-btn:hover{color:white;background:#ffffff0f}
-#nave .acciones{gap:2px}
-#nave .nf-app{margin-right:7px;color:var(--nf-tint)}
-#nave .nave-progreso{left:0;right:0;height:1px;box-shadow:none}
-#navBajo{background:#0b1014f7;border-top:1px solid var(--nf-edge);backdrop-filter:blur(16px)}
-#navBajo a{font-size:10px;font-weight:700;letter-spacing:.01em;text-transform:none;color:#b8c2c9}
-#navBajo a svg{width:22px;height:22px}
-#navBajo a[aria-current]{color:var(--nf-tint)}
-#muelle{display:flex;position:static;flex-direction:row;flex-wrap:wrap;width:fit-content;background:none;border:0;box-shadow:none;padding:0;opacity:1;visibility:visible;transform:none;pointer-events:auto}
-#muelle .mu-sep{display:none}
-#muelle .mu-b{width:40px;height:40px;display:grid;place-items:center}
-#muelle .mu-b img{max-width:100%}
-body.nf-teclado #navBajo{display:none}
-#v-inicio{background:var(--nf-ink)}
-#intro{margin:0;min-height:0;background:var(--nf-ink);overflow:visible;z-index:3;display:block}
-.nf-paisaje{position:absolute;inset:0;z-index:-3;background:linear-gradient(0deg,#0a0e11 0%,transparent 29%),url(assets/atleta-nefralis.webp) center 18% / cover no-repeat}
-#intro .intro-wrap{padding-block:clamp(54px,5.6vw,104px) clamp(58px,6.6vw,130px)}
-#intro .intro-texto{max-width:51%;gap:0;align-items:flex-start}
-.nf-kicker,.nf-via{display:flex;align-items:center;gap:13px;font-size:11px;font-weight:800;letter-spacing:.21em;text-transform:uppercase;color:var(--nf-gold)}
-.nf-kicker::before{content:"";width:36px;height:1px;background:var(--nf-gold)}
-#h-hero{font:600 clamp(56px,6.7vw,100px)/1.07 Cinzel,"Cinzel Reserva",Georgia,serif;text-transform:uppercase;letter-spacing:.043em;margin:19px 0 0 -.044em;color:var(--nf-text);text-shadow:0 3px 20px #0005}
-.nf-lema{font:italic 500 clamp(30px,3vw,44px)/1.12 "Cormorant Garamond",Georgia,serif;color:#e3c58f;margin:3px 0 0}
-.nf-resumen{font-size:clamp(16px,1.22vw,18px);line-height:1.65;color:#d2d7d9;margin:19px 0 24px;max-width:455px;text-wrap:pretty}
-#introBusca{max-width:490px;isolation:isolate}
-#introBusca input{background:#151a20db;box-shadow:none;border:1px solid #ffffff38;border-radius:13px;min-height:54px;font-size:16px;padding-left:49px}
-#introBusca input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)}
-#introBusca>svg{top:27px;left:17px;z-index:1;color:var(--nf-tint)}
-#introBusca .ib-res{max-height:min(350px,48dvh);overscroll-behavior:contain}
-.nf-acciones{display:flex;gap:22px;align-items:center;margin-top:18px}
-.nf-acciones #nfPelicula,.nf-acciones .btn{font:750 14px/1.25 Manrope,sans-serif;letter-spacing:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-transform:none;white-space:nowrap;box-shadow:none}
-.nf-acciones .btn{border-radius:12px;background:var(--nf-action);color:#061217;padding-inline:22px}
-.nf-acciones #nfPelicula{background:none;border:none;color:#e5e5e3;padding:0}
-#nfPelicula span{border:1px solid #ffffff65;width:30px;height:30px;border-radius:50%}
-#nfPelicula svg{height:15px;width:15px}
-#nfPelicula:hover{color:var(--nf-tint)}
-#v-inicio .portal{padding:0 0 38px}
-.nf-puertas{margin-bottom:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.nf-puertas a{isolation:isolate;overflow:hidden;position:relative;text-decoration:none;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px 15px;padding:24px 26px 26px;border:1px solid #ffffff20;background:linear-gradient(125deg,#181f25,#11161a);border-radius:18px;transition:transform .23s,border-color .23s}
-.nf-puertas a:hover{transform:translateY(-3px);border-color:var(--nf-tint)}
-.nf-puertas [data-i]:first-child{border:1px solid rgba(var(--accent-rgb),.28);background:rgba(var(--accent-rgb),.1);color:var(--nf-tint);height:44px;border-radius:13px}
-.nf-puertas [data-i]:first-child svg{width:26px;height:26px}
-.nf-puertas [data-i=avance]{grid-area:1/3;color:var(--nf-mute);transform:rotate(-45deg)}
-.nf-puertas h3,.nf-puertas p{grid-column:1/-1;margin:0}
-.nf-puertas h3{font:600 clamp(21px,1.8vw,27px)/1.24 Cinzel,Georgia,serif;letter-spacing:0;color:var(--nf-text);margin-top:8px}
-.nf-puertas p{color:#bdc6cc;line-height:1.6;font-size:15px}
-.nf-via{font-size:10.5px;letter-spacing:.16em}
-#v-inicio .cifras-hero{margin:32px 0 0}
-
-/* La ilustración elegida por el usuario sigue detrás de los módulos de trabajo. */
-body:not([data-vista=inicio]) #fondoPagina::after{background:linear-gradient(180deg,rgba(8,12,16,calc(.4 + var(--veil)*.52)),rgba(8,11,14,calc(.56 + var(--veil)*.42)) 72%,#0a0e11)}
-body .cabecera .placa{background:none;box-shadow:none;padding:0;border:0;color:#d0d5da;line-height:1.55}
-body .cabecera h1,body .cabecera h2{letter-spacing:.01em;text-shadow:none;color:var(--nf-text);text-wrap:balance;line-height:1.16}
-body .cabecera .sub{background:none;padding:0;box-shadow:none;border:0;color:var(--nf-gold);white-space:normal;letter-spacing:.17em}
-body .cabecera .sub::before{box-shadow:none;flex:none}
-body .cabecera.nf-head{display:grid;gap:8px;margin-bottom:24px;max-width:none}
-.nf-head::after,.nf-head .sub::before{display:none!important}
-.nf-head h1,.nf-head p,.nf-head .sub{margin:0}
-.nf-head p{font-size:16px;line-height:1.55;color:#c7cfd5}
-.nf-head .sub{display:flex;align-items:center;gap:9px;font-size:12px}
-.nf-head h1{font-size:clamp(29px,3vw,42px)}
-.nf-switch,.nf-atajos,#subRut{margin-inline:0;padding:5px;border:1px solid #ffffff20;background:#0e1318eb;border-radius:14px;display:flex;gap:4px;width:fit-content;margin-bottom:22px;max-width:100%;position:static;overflow:visible}
-.nf-switch button,.nf-atajos button,#subRut button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:transparent;color:#ced5da;font-size:14px;font-weight:700;letter-spacing:0;border:0;padding:7px 17px;border-radius:10px;text-transform:none;white-space:normal}
-.nf-switch svg,.nf-atajos svg,#subRut button svg{height:19px;width:19px;flex-shrink:0}
-.nf-switch button:hover,.nf-atajos button:hover,#subRut button:hover{background:#ffffff0b}
-.nf-switch button[aria-pressed=true],#subRut button[aria-selected=true]{background:var(--nf-action);color:#07141b;box-shadow:none}
-#subRut button::after{display:none}
-#subRut .cuenta{padding:1px 5px}
-.nf-atajos{display:none}
-#rutContenido+.sitio-tira{margin-top:32px}
-#v-rutinas.en-sesion .sitio-tira{display:none}
-#nfCatalogo .campos{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:14px}
-#nfCatalogo .campos>div{min-width:0}
-#nfCatalogo .campos input,#nfCatalogo .campos select{min-height:48px}
-#nfCatalogo .musc-filtro{padding:4px 2px 9px;gap:7px}
-#nfCatalogo .musc-filtro button{background:#12171ce6;border-color:var(--nf-edge);border-radius:13px;font-size:12px}
-#nfCatalogo .musc-filtro button[aria-pressed=true]{border-color:var(--accent);color:var(--nf-tint);background:rgba(var(--accent-rgb),.14)}
-#nfCatalogo .mapa-filtro summary{min-height:46px}
-#nfCatalogo .filtros-ej{margin-bottom:14px}
-#nfReset{font-size:13px;color:var(--nf-tint);border-radius:18px;border:1px solid rgba(var(--accent-rgb),.42);background:var(--nf-ink);padding:8px 14px}
-#nfCatalogo .ej-card{padding:16px;min-height:90px;border-radius:15px;box-shadow:none}
-#nfCatalogo .ej-card b{line-height:1.32}
-#nfCatalogo .ej-card small{display:block;line-height:1.6;margin-top:3px}
-#nfCatalogo .ej-card img{border-radius:50%}
-#nfCatalogo .fila-btns{gap:10px}
-#nfCatalogo #resN{flex:1}
-#v-calorias .sitio-dos{align-items:start}
-#v-calorias .w,#nfFuerza .w,body .tarjeta{border-radius:18px;border:1px solid #ffffff1a;box-shadow:0 10px 24px #0001}
-#v-calorias .w:focus,#explAl:focus{outline:none}
-#v-calorias [data-w],#explAl{scroll-margin-block-start:12px}
-body .btn{font:750 14px/1.35 Manrope,"Segoe UI",sans-serif;text-transform:none;letter-spacing:.01em;white-space:normal}
-body .btn-pri{color:#081015;background:var(--nf-action);box-shadow:none}
-body .btn-pri:hover{box-shadow:0 3px 20px -10px var(--accent)}
-body .btn-peq{font-size:13px}
-body .btn-sec{border-color:#ffffff30}
-body .btn-sec:hover{border-color:var(--nf-tint)}
-body :is(.campo,.w-campo) label{font-size:12px;letter-spacing:.06em}
-body [hidden]{display:none!important}
-body :focus-visible{outline:2px solid var(--nf-tint);outline-offset:3px}
-@media(min-width:901px){
-  #nave #navTop{display:flex}
-  #nave .nave-barra{grid-template-columns:auto 1fr auto}
-  #navBajo{display:none}
-}
-
-/* El usuario decide qué día importar. La vista técnica se expande a petición. */
-.nf-balance,.nf-dia-app>div{display:flex;align-items:center;gap:14px}
-.nf-balance{padding-bottom:18px}
-.nf-balance svg{color:var(--nf-gold);width:29px;height:29px;flex-shrink:0}
-.nf-balance b,.nf-dia-app b{display:block;color:var(--nf-text);font-size:16px;line-height:1.35;overflow-wrap:anywhere}
-.nf-balance span,.nf-dia-app small{display:block;color:var(--nf-mute);font-size:13px;margin-top:3px}
-#paModo{width:100%;margin-bottom:16px}
-#paModo button{flex:1;min-height:42px}
-.nf-info-app,.nf-aviso-app,.nf-nota-app p{color:#c7cfd5;font-size:14px;line-height:1.65}
-.nf-info-app strong{color:var(--nf-text);font-weight:700}
-.nf-aviso-app{border-left:2px solid var(--nf-gold);padding:4px 12px;margin:12px 0;overflow-wrap:anywhere}
-#paDias{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:18px 0}
-.nf-dia-app{border:1px solid #ffffff20;background:#11171c;border-radius:14px;padding:14px 18px 8px;min-width:0}
-.nf-dia-app>div{justify-content:space-between}
-.nf-dia-app .btn{min-height:42px;flex-shrink:0}
-.nf-dia-app .copiado{color:var(--nf-tint);border-color:currentColor}
-.nf-dia-app summary{padding:9px 0;min-height:39px;font-size:13px;color:var(--nf-tint);cursor:pointer}
-.nf-dia-app pre.codigo{white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;line-height:1.5;user-select:all;min-width:0}
-.nf-nota-app b{font-size:15px;color:var(--nf-text)}
-.nf-nota-app p{margin:5px 0 0}
-#dlgCaja:has(.nf-traspaso) .dlg-pie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#dlgCaja:has(.nf-traspaso) .dlg-pie .btn{white-space:normal;min-height:46px;padding:8px;font-size:14px;line-height:1.35}
-.editor-cab .titulo-rutina{border:1px solid #ffffff26;border-radius:12px;background:#0d1217dc;padding:12px;font-size:19px}
-.editor-cab .titulo-rutina:focus{border-color:var(--accent);outline:2px solid rgba(var(--accent-rgb),.23)}
-@media(max-width:680px){
-  .editor-cab>.fila-btns{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
-  .editor-cab>.fila-btns .btn{white-space:normal;min-width:0;padding:7px;line-height:1.3;font-size:13px;min-height:44px}
-  .editor-cab>.fila-btns .estado-guardado{grid-column:1/-1}
-  .editor-cab .titulo-rutina{font-size:16px}
-  #paModo button{font-size:13px;white-space:normal;line-height:1.35;padding:6px;min-width:0}
-  .nf-dia-app{padding:12px 13px 6px}
-  .nf-dia-app .btn{padding:6px 12px}
-  #dlgCaja:has(.nf-traspaso) .dlg-pie .btn{font-size:13px}
-  #dlgCaja:has(.nf-traspaso) .dlg-pie .btn svg{display:none}
-}
-
-#introBusca .nf-busqueda{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px}
-#introBusca .nf-busqueda svg{width:20px;height:20px;color:var(--nf-tint)}
-#introBusca .nf-busqueda small{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
-#introBusca .nf-busqueda .ib-k{display:grid;place-items:center;min-height:40px}
-
-/* Asistente de rutinas. El número y la etiqueta del paso activo permanecen visibles. */
-.pasos-asis,#subRut,.nf-head,[data-w],#explAl{scroll-margin-block-start:calc(86px + env(safe-area-inset-top))}
-#rutContenido .pasos-asis{display:flex;flex-flow:row nowrap;gap:6px;margin-bottom:14px;max-width:820px}
-#rutContenido .pasos-asis button{display:flex;flex:1;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:0;border:0;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#b8c2c8;background:#13181dcc;padding:6px}
-#rutContenido .pasos-asis i{width:24px;height:24px;flex-shrink:0;display:grid;place-items:center;font-style:normal;font-variant-numeric:tabular-nums;font-size:12px;border:1px solid #ffffff36;border-radius:50%}
-#rutContenido .pasos-asis button.hecho i{border-color:var(--nf-tint);color:var(--nf-tint)}
-#rutContenido .pasos-asis button.on{background:rgba(var(--accent-rgb),.14);color:var(--nf-text);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.43)}
-#rutContenido .pasos-asis button.on i{background:var(--nf-action);color:#07141b;border:0}
-#rutContenido .pasos-asis button:hover{background:#ffffff18;color:var(--nf-text)}
-.asis .opcion{border-radius:14px;position:relative}
-.asis .opcion:has(>svg){display:grid;align-content:center;grid-template-columns:30px minmax(0,1fr);column-gap:11px;text-align:left}
-.asis .opcion>svg{grid-column:1;grid-row:1/3;align-self:start;margin-top:3px;width:25px;height:25px;color:var(--nf-mute)}
-.asis .opcion:has(>svg) b,.asis .opcion:has(>svg) span{grid-column:2}
-.asis .opcion[aria-pressed=true] svg{color:var(--nf-tint)}
-.asis .opcion span{line-height:1.55}
-.asis .opcion[aria-pressed=true],.asis .split[aria-pressed=true]{border-color:var(--nf-tint);box-shadow:inset 0 0 0 .4px var(--nf-tint)}
-.asis .chip{min-height:43px}
-.asis .pregunta h3{line-height:1.35}
-.asis-previa .previa h3{font-size:20px;line-height:1.3}
-.asis-previa .ts-semana.mini small{font-size:10px;overflow-wrap:anywhere}
-.asis .dias-sel.semana-sel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:514px}
-.asis .dias-sel.semana-sel button{width:100%;padding:0}
-body[data-vista=calorias] .arriba,body[data-vista=rutinas] .arriba,body[data-vista=ejercicios] .arriba{display:none}
-@media(max-width:680px){
-  #rutContenido .pasos-asis{gap:4px}
-  #rutContenido .pasos-asis button{padding:4px 0;flex:1 1 36px}
-  #rutContenido .pasos-asis button.on{flex:1 0 105px;gap:7px}
-  #rutContenido .pasos-asis button:not(.on) strong{display:none}
-  .asis.tarjeta{padding:20px 17px}
-  .asis .pregunta h3{font-size:17px}
-  .asis .pregunta{margin-bottom:20px}
-  .asis .opcion{padding:12px 13px}
-  .asis .opcion span{font-size:13px}
-  .asis .asis-pie{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:14px}
-  .asis .asis-pie .fila-btns{display:contents}
-  .asis .asis-pie [data-a=sig],.asis .asis-pie [data-a=generar]{grid-column:2;grid-row:1}
-  .asis .asis-pie [data-a=atras]{grid-row:1;grid-column:1}
-  .asis .asis-pie [data-a=saltar]{grid-row:2;grid-column:1}
-  .asis .asis-pie:not(:has([data-a=atras])) [data-a=saltar]{grid-row:1}
-  .asis .asis-pie [data-a=planes]{font-size:12px;min-height:42px}
-  .asis .asis-pie .btn{font-size:14px;min-height:46px;padding:8px}
-  .asis .dias-sel.semana-sel{gap:4px}
-  .asis .dias-sel.semana-sel small{font-size:10px}
-  .asis .pregunta .chips:has([data-g=minutos]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-  .asis .chip[data-g=minutos]{padding:4px 0;font-size:12px;line-height:1.3;border-radius:10px}
-}
-@media(max-width:365px){
-  .asis.tarjeta{padding:17px 13px}
-  .asis .dias-sel.semana-sel small{font-size:9px}
-  .asis .asis-pie .btn{font-size:13px;padding:5px}
-}
-@media(max-width:1100px){
-  #nave .nav-top a,#nave .nf-more{padding-inline:10px}
-  #nave .nf-app{display:none}
-  .nf-puertas a{padding:19px;gap:8px 11px}
-  #subRut button{padding-inline:11px}
-}
-@media(max-width:900px){
-  :root{--nave-h:62px}
-  #nave #navTop,#nave .nf-app,#nave #btnPerfil,#nave #btnAppMovil{display:none}
-  #nave .nave-barra{grid-template-columns:1fr auto}
-  #nave .nave-cuenta{width:39px;height:39px;border-radius:50%;padding:0}
-  #nave .nave-marca{font-size:16px}
-  #nave .nave-marca img{width:34px;height:34px}
-  #nave .acciones{gap:4px}
-  #navBajo{display:flex}
-  #navBajo a{flex:1;min-width:0}
-  #intro .intro-texto{max-width:60%}
-  #h-hero{font-size:7vw}
-  .nf-puertas{gap:11px}
-  .nf-via{font-size:9px;letter-spacing:.09em}
-  .nf-puertas a{grid-template-columns:35px 1fr auto;padding:15px}
-  .nf-puertas [data-i]:first-child{height:35px;border-radius:9px}
-  .nf-puertas [data-i]:first-child svg{width:22px;height:22px}
-  .nf-puertas h3{font-size:19px}
-  .nf-puertas p{font-size:14px}
-  .nf-atajos{display:flex}
-  #subRut{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  #nfCatalogo .campos{grid-template-columns:1fr 1fr}
-  .nf-paisaje{background-position:63% 20%}
-}
-
-@media(max-width:680px){
-  #intro .intro-wrap{padding-block:clamp(155px,48vw,248px) 30px}
-  #intro .intro-texto{max-width:100%}
-  .nf-paisaje{bottom:auto;height:clamp(260px,83vw,410px);background-position:76% 10%;background-image:linear-gradient(0deg,#0a0e11,rgba(10,14,17,.86) 23%,transparent 64%),url(assets/atleta-nefralis.webp)}
-  #h-hero{font-size:clamp(40px,11vw,70px);margin-top:10px;letter-spacing:.055em;text-shadow:0 2px 12px #000b}
-  .nf-lema{font-size:29px}
-  .nf-kicker{font-size:9.5px;letter-spacing:.145em;gap:8px;color:#f5d490;text-shadow:0 1px 5px #000}
-  .nf-kicker::before{width:24px}
-  .nf-resumen{font-size:15px;margin:12px 0 17px;line-height:1.55}
-  #introBusca input{padding:0 9px 0 41px;min-height:50px}
-  #introBusca>svg{top:25px;left:14px;width:18px}
-  .nf-acciones{margin-top:14px;gap:15px;width:100%;justify-content:flex-start}
-  .nf-acciones .btn,.nf-acciones #nfPelicula{font-size:13px;gap:7px;min-height:46px}
-  .nf-acciones .btn{flex:0 1 auto;padding-inline:16px}
-  .nf-puertas{grid-template-columns:1fr}
-  .nf-puertas a{grid-template-columns:46px 1fr 22px;gap:4px 14px;padding:17px}
-  .nf-puertas [data-i]:first-child{height:46px;grid-row:1/3;align-self:start;border-radius:12px}
-  .nf-puertas [data-i=avance]{grid-row:1/3}
-  .nf-puertas .nf-via{display:none}
-  .nf-puertas h3,.nf-puertas p{grid-column:2;margin:0}
-  .nf-puertas p{font-size:13px;line-height:1.45}
-  #v-inicio .portal{padding-bottom:12px}
-  .vista>.bloque.compacto:first-child{padding-top:25px}
-  body .cabecera.nf-head{gap:6px;margin-bottom:17px}
-  .nf-head .sub{font-size:10px}
-  .nf-head p{font-size:14px}
-  #subRut,.nf-switch,.nf-atajos{width:100%;margin-bottom:16px}
-  #subRut button,.nf-switch button,.nf-atajos button{padding:6px 3px;flex:1;gap:6px;font-size:13px;white-space:nowrap}
-  .nf-atajos button{font-size:12px}
-  #subRut button svg,.nf-atajos button svg{width:16px;height:16px}
-  #subRut button[data-s=mis] svg{display:none}
-  #nfCatalogo .campos{grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
-  #nfCatalogo .campos .campo{grid-column:span 3}
-  #nfCatalogo .campos .busca{grid-column:1/-1}
-  #nfCatalogo .campos .campo:last-child{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-direction:row}
-  #nfCatalogo .campos .campo:last-child label{flex:none}
-  #nfCatalogo .campos .campo:last-child select{flex:1;min-height:42px}
-  #nfCatalogo .musc-filtro button{padding:6px;font-size:11.5px;min-width:76px}
-  #nfCatalogo .musc-filtro img{width:41px;height:41px}
-  #nfCatalogo .filtros-ej{gap:9px}
-  #nfCatalogo .mapa-filtro summary{min-height:44px}
-  #nfCatalogo .mapa-filtro .sub{font-size:11px;letter-spacing:.03em}
-  #nfCatalogo #resN{font-size:13px;flex:1 1 85px}
-  #nfCatalogo label.tenue{font-size:12px!important}
-  #nfCatalogo .ej-card{padding:12px;min-height:76px}
-  body .campo :is(input,select,textarea),body .w :is(input,select){font-size:16px}
-  body .cabecera .sub{white-space:normal}
-  body .btn{max-width:100%;white-space:normal;text-align:center;padding-block:9px}
-}
-@media(max-width:365px){
-  #nave .nave-marca{font-size:14px;letter-spacing:.09em}
-  #nave .nave-barra{gap:5px}
-  .nf-acciones .btn{padding-inline:11px}
-  .nf-acciones .btn [data-i],.nf-atajos [data-i],#subRut button svg{display:none}
-  .nf-acciones{gap:11px}
-  #subRut button{font-size:12px}
-  .nf-puertas a{padding:13px}
-  #ibq::placeholder{font-size:13px}
-  #navBajo a{font-size:9px}
-}
-@media(prefers-reduced-motion:reduce){
-  .nf-puertas a:hover{transform:none}
-  .nf-puertas a{transition:none}
-}
-
-/* v7.1 · móviles estrechos (320 px): nada se sale por la derecha */
-html{overflow-x:clip}
-@media (max-width:980px){.explorador{grid-template-columns:minmax(0,1fr)}.movil-col>*{max-width:100%}}
-
 </style>
 </head>
 <body>
@@ -3181,10 +2864,15 @@ html{overflow-x:clip}
       <a href="#calorias" data-v="calorias" class="np">Calorías</a>
       <a href="#ejercicios" data-v="ejercicios" class="np">Ejercicios</a>
       <a href="#rutinas" data-v="rutinas" class="np">Rutinas</a>
-      <button type="button" class="nf-more" id="masEscritorio" aria-haspopup="dialog">Más <span data-i="abajo"></span></button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#aprende" data-v="aprende" class="ns">Aprende</a>
+      <a href="#taller" data-v="taller" class="ns">Taller</a>
+      <a href="#entrenadores" data-v="entrenadores" class="ns">Entrenadores</a>
+      <a href="#gimnasios" data-v="gimnasios" class="ns">Gimnasios</a>
+      <a href="#precios" data-v="precios" class="ns">Precios</a>
+      <a href="#app" data-v="app" class="ns">La app</a>
     </nav>
     <div class="acciones">
-      <a class="nf-app" href="#app"><span data-i="movil"></span>La app</a>
       <a class="icon-btn" href="#app" id="btnAppMovil" aria-label="La app" title="La app" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></a>
       <button class="icon-btn" id="btnBuscar" aria-label="Buscar (Ctrl+K)" title="Buscar · Ctrl+K">
@@ -3208,36 +2896,61 @@ html{overflow-x:clip}
 <!-- ═══════════════════ INICIO ═══════════════════ -->
 <div class="vista" data-vista="inicio" id="v-inicio">
   <section class="intro" id="intro" aria-labelledby="h-hero">
-    <div class="nf-paisaje" aria-hidden="true"></div>
+    <div class="intro-video" aria-hidden="true">
+      <video id="introVideo" muted loop playsinline preload="metadata" poster="assets/video/presentacion.jpg">
+        <source src="assets/video/presentacion.mp4" type="video/mp4">
+      </video>
+    </div>
     <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="intro-vineta" aria-hidden="true"></div>
     <div class="wrap intro-wrap">
       <div class="intro-texto">
-        <span class="nf-kicker">Entrena · Comparte · Progresa</span>
-        <h1 id="h-hero">Nefralis</h1>
-        <p class="nf-lema" lang="en">Don’t Be Afraid.</p>
-        <p class="nf-resumen">Planifica tu semana, descubre ejercicios y calcula tus macros. Empieza aquí, sin crear una cuenta.</p>
-        <div class="intro-busca" id="introBusca" role="search">
+        <span class="eyebrow intro-in" style="--i:0">La app de gimnasio para Android</span>
+        <h1 id="h-hero" class="intro-titulo" aria-label="Nefralis"><span aria-hidden="true">N</span><span aria-hidden="true">E</span><span aria-hidden="true">F</span><span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span></h1>
+        <p class="intro-lema intro-in" style="--i:1">Don’t Be Afraid.</p>
+        <p class="intro-sub intro-in" style="--i:2">Nadie nace esculpido. Apunta cada serie, bate tu récord y mira cómo subes, de Iniciado a Titán.</p>
+        <div class="intro-busca intro-in" style="--i:3" id="introBusca" role="search">
           <label for="ibq" class="sr">Busca un alimento o un ejercicio</label>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <input id="ibq" type="search" placeholder="Busca un alimento o un ejercicio" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
           <div class="ib-res" id="ibRes" hidden></div>
           <span class="sr" id="ibEstado" role="status"></span>
         </div>
-        <div class="nf-acciones">
-          <a class="btn btn-pri" href="#rutinas" data-nuevo-plan>Crear mi rutina <span data-i="avance"></span></a>
-          <button type="button" id="nfPelicula"><span data-i="play"></span>Ver presentación</button>
+        <div class="fila-btns intro-puertas intro-in" style="--i:4">
+          <a class="btn btn-sec" href="#calorias">Calorías</a>
+          <a class="btn btn-sec" href="#ejercicios">Ejercicios</a>
+          <a class="btn btn-pri" href="#rutinas">Crea tu rutina</a>
         </div>
+        <div class="intro-redes intro-in" style="--i:5">
+          <span>Síguenos</span>
+          <div class="redes-fila" data-redes="iconos"></div>
+        </div>
+      <dl class="intro-datos intro-in" style="--o:7" id="introDatos">
+      <div><dd>273</dd><dt>ejercicios y técnicas</dt></div>
+      <div><dd>39</dd><dt>planes listos</dt></div>
+      <div><dd>XII</dd><dt>escalones, de Iniciado a Titán</dt></div>
+    </dl>
       </div>
     </div>
+    <a class="intro-baja" href="#h-frase" id="introBaja" aria-label="Seguir bajando"><span></span></a>
   </section>
 
+  <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span></div></div>
   <section class="bloque portal" aria-labelledby="h-mod">
     <div class="wrap">
-      <h2 class="sr" id="h-mod">Herramientas de entrenamiento</h2>
-      <div class="nf-puertas">
-        <a href="#calorias"><span data-i="vasija"></span><span class="nf-via">Nutrición</span><h3>Calorías y macros</h3><p>Suma los alimentos de tu plato y calcula tu objetivo diario.</p><span data-i="avance"></span></a>
-        <a href="#ejercicios"><span data-i="pesa"></span><span class="nf-via">Biblioteca</span><h3>Ejercicios</h3><p>Filtra por músculo y material o comprueba tu nivel de fuerza.</p><span data-i="avance"></span></a>
-        <a href="#rutinas"><span data-i="rutina"></span><span class="nf-via">Planificación</span><h3>Rutinas</h3><p>Crea tu plan, adapta una plantilla o continúa donde lo dejaste.</p><span data-i="avance"></span></a>
+      <div class="cabecera centro">
+        <span class="sub">Por dónde empezar</span>
+        <h2 id="h-mod">Un templo, siete puertas</h2>
+        <p class="lead">Analiza lo que comes, mide tu fuerza en cada ejercicio y monta una rutina que quepa en tu semana. Todo funciona sin registrarte.</p>
+      </div>
+      <div class="bento">
+        <a class="b-t b-rutinas rv8" href="#calorias" style="--bg:url(assets/fondos/olimpia.webp)"><span class="b-n">I</span><div><span class="b-ante">Calorías</span><h3>Calorías y macros<br>de lo que comes</h3><p>Busca un alimento, suma tu plato y compáralo con lo que necesitas. 311 alimentos y platos, cada uno con su ficha.</p><span class="b-ir">Analizar</span></div></a>
+        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Ejercicios</span><h3>¿Cuánto deberías levantar?</h3><p>Tu escalón en cada ejercicio, técnica y variantes.</p><span class="b-ir">Medirme</span></div></a>
+        <a class="b-t rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Rutinas</span><h3>Tu rutina en cinco preguntas</h3><p>Generador, 16 plantillas y volumen por músculo.</p><span class="b-ir">Empezar</span></div></a>
+        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
+        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
+        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado y descansos.</p><span class="b-ir">Abrir</span></div></a>
+        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
       </div>
       <div id="primerosPasos" hidden></div>
       <div id="tuSemana" hidden></div>
@@ -3250,13 +2963,13 @@ html{overflow-x:clip}
     <div class="wrap">
       <div class="cabecera centro rv8">
         <span class="sub">Un solo Nefralis</span>
-        <h2 id="h-eco">Entrenar en equipo</h2>
-        <p class="lead">Conecta con tu entrenador y descubre qué estamos preparando para las salas de entrenamiento.</p>
+        <h2 id="h-eco">Para ti, para quien te entrena y para donde entrenas</h2>
+        <p class="lead">Una misma cuenta para el que entrena, su entrenador y su gimnasio. Tu historial es tuyo aunque cambies de entrenador o de gimnasio.</p>
       </div>
       <div class="eco-tri">
         <a class="eco-puerta rv8" href="#precios" style="--rk:0"><span class="eco-n">I</span><span class="eco-ante">Para ti</span><h3>Nefralis Pro</h3><p>Modo gymbro, fotos analizadas con IA, tus propias rutinas y planes a tu medida.</p><span class="eco-precio">4,99 € al mes · precio previsto</span></a>
         <a class="eco-puerta oro rv8" href="#entrenadores" style="--rk:1"><span class="eco-n">II</span><span class="eco-ante">Para entrenadores</span><h3>Tus alumnos, en orden</h3><p>Quién necesita un vistazo y por qué. Y tu indicación, en su siguiente sesión.</p><span class="eco-precio">El modo entrenador ya está en la app</span></a>
-        <a class="eco-puerta oro rv8" href="#gimnasios" style="--rk:2"><span class="eco-n">III</span><span class="eco-ante">Para gimnasios</span><h3>Tu gimnasio</h3><p>El proyecto para identificar el material de tu sala y entrenar en comunidad.</p><span class="eco-precio">En diseño</span></a>
+        <a class="eco-puerta oro rv8" href="#gimnasios" style="--rk:2"><span class="eco-n">III</span><span class="eco-ante">Para gimnasios</span><h3>La máquina recuerda por ti</h3><p>Cada máquina con tus ajustes y su propio historial, y una comunidad que entrena junta.</p><span class="eco-precio">En diseño</span></a>
       </div>
     </div>
   </section>
@@ -3265,7 +2978,7 @@ html{overflow-x:clip}
     <div class="wrap">
       <div class="cabecera">
         <span class="sub">La app, por dentro</span>
-        <h2 id="h-esc">Tu entrenamiento en el móvil</h2>
+        <h2 id="h-esc">Si no lo mides, no progresas</h2>
         <p><span class="placa">Ocho pantallas reales de Nefralis para Android. Toca una para verla en grande.</span></p>
       </div>
     </div>
@@ -3395,16 +3108,11 @@ html{overflow-x:clip}
 <div class="vista" data-vista="calorias" id="v-calorias">
   <section class="bloque compacto">
     <div class="wrap">
-      <div class="cabecera nf-head">
-        <span class="sub"><span data-i="vasija"></span> Nutrición</span>
-        <h1>Calorías y macros</h1>
-        <p>Calcula una comida y compárala con tu objetivo diario.</p>
+      <div class="cabecera" style="margin-bottom:22px">
+        <span class="sub">Análisis de calorías</span>
+        <h1>Calorías y macros de lo que comes</h1>
+        <p><span class="placa">Busca un alimento, suma tu plato y compáralo con lo que necesitas cada día. Sin cuenta: se queda en tu navegador.</span></p>
       </div>
-      <nav class="nf-atajos" aria-label="Ir a nutrición">
-        <button data-ir="plato"><span data-i="plato"></span>Mi plato</button>
-        <button data-ir="necesidades"><span data-i="destino"></span>Mi objetivo</button>
-        <button data-ir="alimentos"><span data-i="palma"></span>Alimentos</button>
-      </nav>
       <div class="sitio-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div>
       <section class="expl" id="explAl" aria-labelledby="h-expl"><h2 id="h-expl" class="s-salto">Explora los alimentos</h2></section>
       <nav class="clasif" aria-label="Clasificaciones de alimentos"><h2>Clasificaciones por nutriente</h2><div><a href="calorias/">Tabla completa de calorías</a><a href="calorias/alimentos-con-mas-proteina/">Más proteína</a><a href="calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a><a href="calorias/alimentos-bajos-en-calorias/">Bajos en calorías</a><a href="calorias/alimentos-con-mas-calorias/">Más calóricos</a><a href="calorias/alimentos-ricos-en-hidratos/">Ricos en hidratos</a><a href="calorias/alimentos-con-mas-fibra/">Más fibra</a><a href="calorias/alimentos-ricos-en-hierro/">Hierro</a><a href="calorias/alimentos-ricos-en-calcio/">Calcio</a><a href="calorias/alimentos-ricos-en-potasio/">Potasio</a><a href="calorias/alimentos-ricos-en-magnesio/">Magnesio</a><a href="calorias/alimentos-con-vitamina-c/">Vitamina C</a><a href="calorias/alimentos-con-menos-azucar/">Azúcar de dulces y bebidas</a></div></nav>
@@ -3416,10 +3124,11 @@ html{overflow-x:clip}
 <div class="vista" data-vista="rutinas" id="v-rutinas">
   <section class="bloque compacto">
     <div class="wrap">
-      <div class="cabecera nf-head">
-        <span class="sub"><span data-i="rutina"></span> Planificación</span>
-        <h1 id="h-rut">Tus rutinas</h1>
-        <p>Diseña tu semana, adapta una plantilla o importa tus notas.</p>
+      <a class="sitio-tira" href="rutinas/"><b>16 plantillas listas</b><span>Push/pull/legs, torso-pierna, full body, 5x5, calistenia, en casa y boxeo, con sus ejercicios y series día a día.</span><i>Ver las rutinas →</i></a>
+      <div class="cabecera" style="margin-bottom:22px">
+        <span class="sub">Rutinas</span>
+        <h1 id="h-rut">Tu plan, a tu medida</h1>
+        <p><span class="placa">Responde cinco preguntas o parte de un plan, ajusta cada ejercicio y pásala a la app con un código. El panel te dice en todo momento cuánto trabaja cada músculo.</span></p>
       </div>
       <div class="subtabs" role="tablist" aria-label="Rutinas" id="subRut">
         <button role="tab" data-s="crear" aria-selected="true">Crear</button>
@@ -3429,8 +3138,7 @@ html{overflow-x:clip}
         <button role="tab" data-s="entrenar" aria-selected="false">Entrenar</button>
         <button role="tab" data-s="historial" aria-selected="false">Historial</button>
       </div>
-      <div id="rutContenido" role="tabpanel"></div>
-      <a class="sitio-tira" href="rutinas/"><b>16 plantillas</b><span>Consulta los ejercicios y las series de cada día antes de elegir.</span><i>Ver plantillas →</i></a>
+      <div id="rutContenido"></div>
     </div>
   </section>
 </div>
@@ -3439,21 +3147,24 @@ html{overflow-x:clip}
 <div class="vista" data-vista="ejercicios" id="v-ejercicios">
   <section class="bloque compacto">
     <div class="wrap">
-      <div class="cabecera nf-head">
-        <span class="sub"><span data-i="pesa"></span> Entrenamiento</span>
-        <h1>Ejercicios</h1>
-        <p>Encuentra un movimiento o compara tu marca con los niveles de fuerza.</p>
+      <div class="cabecera" style="margin-bottom:18px">
+        <span class="sub">Análisis de ejercicios</span>
+        <h1>¿Cuánto deberías levantar?</h1>
+        <p><span class="placa">Elige un ejercicio y escribe tu marca: verás tu escalón, de Iniciado a Titán, y a cuánta gente que entrena superas.</span></p>
       </div>
-      <div class="nf-switch" role="group" aria-label="Herramientas de ejercicios">
-        <button type="button" aria-controls="nfCatalogo" aria-pressed="true"><span data-i="ficha"></span>Biblioteca</button>
-        <button type="button" aria-controls="nfFuerza" aria-pressed="false"><span data-i="cima"></span>Mi fuerza</button>
-      </div>
-      <div class="sitio-dos fuerza" id="nfFuerza" hidden><div data-w="fuerza"></div>
+      <div class="sitio-dos fuerza"><div data-w="fuerza"></div>
         <div class="perfil-col"><div data-w="perfil"></div>
           <nav class="clasif col" aria-label="Fichas de ejercicios"><h2>Fichas con niveles por peso</h2><div><a href="ejercicios/">Los 216 ejercicios</a><a href="ejercicios/press-banca-con-barra/">Press banca</a><a href="ejercicios/sentadilla-con-barra/">Sentadilla</a><a href="ejercicios/peso-muerto-con-barra/">Peso muerto</a><a href="ejercicios/press-militar-con-barra/">Press militar</a><a href="ejercicios/dominadas/">Dominadas</a></div></nav>
         </div></div>
-      <div id="nfCatalogo">
+      <div style="height:34px"></div>
+      <div class="cabecera" style="margin-bottom:22px">
+        <span class="sub">Biblioteca</span>
+        <h1>El catálogo de Nefralis</h1>
+        <p><span class="placa">Los mismos ejercicios que trae la app, con su músculo, material, ejercicios similares y diez niveles de fuerza calculados con tu peso corporal.</span></p>
+      </div>
       <div class="filtros-ej">
+        <details class="tarjeta mapa-filtro" id="mapaFiltro"><summary><span class="sub">Elegir en el mapa muscular</span><span class="muy-tenue" id="mapaSel">Toca un músculo</span></summary><div id="mapaFiltroSvg"></div></details>
+        <div class="musc-filtro" id="muscFiltro" role="group" aria-label="Filtrar por músculo"></div>
         <div class="campos" style="align-items:flex-end">
           <div class="campo busca" style="flex:2 1 260px"><label for="buscaEj">Buscar</label>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -3462,12 +3173,10 @@ html{overflow-x:clip}
           <div class="campo"><label for="filtroMat">Puedo hacerlo con</label><select id="filtroMat"><option value="">Cualquier material</option><option value="manc">Mancuernas y banco</option><option value="bw">Solo peso corporal</option></select></div>
           <div class="campo"><label for="filtroOrden">Mostrar</label><select id="filtroOrden"><option value="base">Básicos primero</option><option value="az">A–Z</option><option value="tec">Con ficha técnica</option></select></div>
         </div>
-        <div class="musc-filtro" id="muscFiltro" role="group" aria-label="Filtrar por músculo"></div>
-        <details class="tarjeta mapa-filtro" id="mapaFiltro"><summary><span class="sub">Elegir en el mapa muscular</span><span class="muy-tenue" id="mapaSel">Toca un músculo</span></summary><div id="mapaFiltroSvg"></div></details>
       </div>
-      <div class="fila-btns" style="justify-content:space-between;margin-bottom:10px"><button type="button" id="nfReset" hidden>Limpiar filtros</button><p class="resultados-n" id="resN" role="status" style="margin:0"></p><label class="tenue" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="agrupar"> Agrupar por movimiento</label></div>
+      <div class="fila-btns" style="justify-content:space-between;margin-bottom:10px"><p class="resultados-n" id="resN" style="margin:0"></p><label class="tenue" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="agrupar"> Agrupar por movimiento</label></div>
       <div class="rejilla-ej" id="rejillaEj"></div>
-      <div class="fila-btns" style="justify-content:center;margin-top:16px"><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div></div>
+      <div class="fila-btns" style="justify-content:center;margin-top:16px"><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
     </div>
   </section>
 </div>
@@ -3743,22 +3452,9 @@ function rm(p,r){if(!(p>0)||!(r>=1)||r>12)return null;if(r===1)return p;return(p
 
 /* iconos de interfaz */
 const I={
- repetir:'<path d="M3 8h16l-4-4m6 12H5l4 4"/>',
- historia:'<path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h5m4-4v5l3 2"/>',
- movil:'<path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 17h4M10 5h4"/>',
- brujula:'<path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 16l2.5-5.5L16 8l-2.5 5.5Z"/>',
- destino:'<path d="M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4L20 4m-3 3V3l3-2v3h3l-2 3Z"/>',
- palma:'<path d="M5 20C6 13 10 9 16 6M6 16C4 7 13 3 21 3c-1 9-4 15-15 13Z"/>',
- cima:'<path d="M2 20h20M4 17v-4h5V9h5V5h6v12M4 8l5-5M4 3h5v5"/>',
- ficha:'<path d="M6 4h14v16H6a3 3 0 0 1 0-6h14M3 17V7a3 3 0 0 1 3-3m3 5h7M6 17h12"/>',
- plato:'<path d="M4 3v6m-2-6v4a2 2 0 1 0 4 0V3M4 9v12m17 0V3c-3 3-3 7-3 10h3M8 6a7 7 0 0 1 8 0m-8 12a7 7 0 0 0 8 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>',
- vasija:'<path d="M8 3h8m-7 0 1 4C7 9 5 11 6 14c1 4 4 4 4 7m4 0c0-3 3-3 4-7 1-3-1-5-4-7l1-4M8 21h8M9 8C1 3 0 12 6 13M15 8c8-5 9 4 3 5M6 12h12M7 15h10"/>',
- lupa:'<path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/>',
- avance:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
- opciones:'<path d="M3 8h6V3H3zM15 8h6V3h-6zM3 21h6v-6H3zM15 21h6v-6h-6z"/>',
- pesa:'<path d="m7 7 10 10M5 10 2 7l5-5 3 3-5 5Zm9 9 5-5 3 3-5 5-3-3ZM2 11l-1-1 1-1m9-7-1-1-1 1m13 11 1 1-1 1m-9 7 1 1 1-1"/>',
- rutina:'<path d="M5 4h14a2 2 0 0 1 2 2v3h-5V6a2 2 0 0 1 2-2M16 9v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-1h9v1a3 3 0 0 0 3 3M5 17V6a2 2 0 0 1 2-2m1 5h5m-5 4h4"/>',
- inicio:'<path d="M2 9 12 3l10 6H2Zm2 11h16M2 22h20M6 12v5m4-5v5m4-5v5m4-5v5"/>',
+ pesa:'<path d="M6 7v10M3.5 9.5v5M18 7v10M20.5 9.5v5M6 12h12"/>',
+ rutina:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+ inicio:'<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5Z"/>',
  calendario:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  libro:'<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0Z"/><path d="M12 5.5V19"/>',
  nutri:'<path d="M12 21c4.5 0 8-3.2 8-8.5C20 8 16.5 5 12 5S4 8 4 12.5C4 17.8 7.5 21 12 21Z"/><path d="M12 5c0-1.5 1-2.5 2.5-2.5"/>',
@@ -3771,7 +3467,7 @@ const I={
  nivel:'<path d="M4 20h16M6 20v-5M10 20V10M14 20V7M18 20V4"/>',
  reloj:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.5 2.5h5"/>',
  escalera:'<path d="M4 20h4v-4h4v-4h4V8h4"/>',
- llama:'<path d="M12 2c1 5-5 6-4 11-2-1-2-3-2-4-5 6-1 13 6 13 8 0 11-9 5-14 0 3-1 4-2 5 1-5 0-8-3-11ZM9 21c-1-3 1-4 3-7 0 3 4 3 3 7"/>',
+ llama:'<path d="M12 3c1.5 4.5 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.5 2-5 3-8 .8 2 2 3 3 3-.8-3-.8-4.5.5-6.5Z"/>',
  ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.3 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/>',
  medalla:'<circle cx="12" cy="14" r="5.5"/><path d="M8.5 9.5 6 3h4l2 5 2-5h4l-2.5 6.5"/>',
  mas:'<path d="M12 5v14M5 12h14"/>',
@@ -3916,14 +3612,13 @@ function copiarTexto(t,msg){
 /* ───────── Navegación entre vistas ───────── */
 const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
 const NAVB=[['inicio','Inicio','inicio'],['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina']];
-$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('opciones')}MÁS</a>`;
+$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}MÁS</a>`;
 $('#navBajo').addEventListener('click',e=>{if(e.target.closest('#navMas')){e.preventDefault();abrirMas()}});
 const alEntrar={};
 let vistaActual=null;
 function irA(v,{scroll=true}={}){
   if(!VISTAS.includes(v))v='inicio';
   const antes=vistaActual;vistaActual=v;
-  document.body.dataset.vista=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
     const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios'].includes(v);
@@ -3937,7 +3632,7 @@ function irA(v,{scroll=true}={}){
 }
 /* indicador deslizante bajo la pestaña activa */
 function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
-  const a=n.querySelector('a[aria-current]:not(.ns)');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
+  const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
 addEventListener('resize',()=>moverIndicador());
 function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';guardarLS('subRut','planes');return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';guardarLS('subRut','mis');return 'rutinas'}if(['origen','mentores'].includes(h))return 'inicio';return 'inicio'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=vistaDeHash();irA(v,{scroll:!['origen','mentores'].includes(h)});if(['origen','mentores'].includes(h))setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:reducido?'auto':'smooth'}),30)});
@@ -4082,13 +3777,9 @@ function credito(ej){
 const EMPUJE_F=new Set(['press_horizontal','press_inclinado','press_declinado','flexiones','press_vertical','fondos_triceps','press_triceps']);
 const TIRON_F=new Set(['dominada','jalon_dorsal','remo_horizontal','pajaro_posterior']);
 
-/* Casa: no asumir que todo el peso corporal se puede hacer sin accesorios.
-   Usamos una lista explícita para no asignar barra, anclajes o kettlebells por error. */
-const SIN_ACCESORIOS=new Set(['gemelos_bw','flexiones','flexiones_diamante','flexiones_declinadas','flexiones_inclinadas',
-  'fondos_banco','plancha','crunch_abdominal','pistol_squat','sissy_squat','pike_push_ups']);
 const MATERIALES={
   gym:{n:'Gimnasio completo',d:'Barras, mancuernas, poleas y máquinas.',ok:()=>true},
-  manc:{n:'Mancuernas y banco',d:'Solo mancuernas, banco y ejercicios sin accesorios.',ok:e=>e.eq==='MANCUERNAS'||(e.eq==='PESO_CORPORAL'&&SIN_ACCESORIOS.has(e.id))},
+  manc:{n:'Mancuernas y banco',d:'Mancuernas, banco, kettlebell y peso corporal.',ok:e=>['MANCUERNAS','PESO_CORPORAL','KETTLEBELL','OTRO'].includes(e.eq)},
   bw:{n:'Peso corporal',d:'Suelo, una barra de dominadas y poco más.',ok:e=>e.eq==='PESO_CORPORAL'}
 };
 const OBJETIVOS={
@@ -4347,7 +4038,8 @@ const EXTRA_EJ=[
  ['saltos_tijera','Saltos de tijera','Gemelos','PESO_CORPORAL','ISOMETRICO','conditioning','Abre y cierra brazos y piernas a la vez con saltos ligeros.']
 ];
 EXTRA_EJ.forEach(([id,n,m,eq,t,f,d])=>{const e={id:'w_'+id,n,m,eq,t,f,d,web:true};CAT.push(e);CATID[e.id]=e});
-/* Las fichas extra respetan los mismos filtros de material que el generador. */
+MATERIALES.manc.ok=e=>['MANCUERNAS','PESO_CORPORAL','KETTLEBELL','OTRO','BANDA','DISCO'].includes(e.eq);
+MATERIALES.bw.ok=e=>['PESO_CORPORAL','BANDA'].includes(e.eq);
 
 /* fichas técnicas escritas para la web (la app tiene diez; estas amplían) */
 const FICHAS_WEB={
@@ -4663,20 +4355,19 @@ function pintarAsistente(){
   const c=E.asistente=Object.assign({},CFG_DEF,E.asistente||{});
   if(!Array.isArray(c.diasSel))c.diasSel=[...(DIAS_DEF[c.dias]||[])];
   const pasos=['Objetivo','Semana','Material','Cuidados','Reparto'];
-  const ilustracion={hipertrofia:'pesa',fuerza:'nivel',salud:'palma',volver:'repetir',gym:'inicio',manc:'pesa',bw:'cima'};
-  const op=(grupo,obj,sel)=>Object.entries(obj).map(([k,v])=>`<button type="button" class="opcion" data-g="${grupo}" data-v="${k}" aria-pressed="${sel===k}">${ilustracion[k]?svg(ilustracion[k]):''}<b>${v.n}</b><span>${v.d}</span></button>`).join('');
+  const op=(grupo,obj,sel)=>Object.entries(obj).map(([k,v])=>`<button type="button" class="opcion" data-g="${grupo}" data-v="${k}" aria-pressed="${sel===k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
   let cuerpo='';
   if(c.paso===0)cuerpo=`
     <div class="pregunta"><h3>¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
     <div class="pregunta"><h3>¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
   if(c.paso===1)cuerpo=`
-    <div class="pregunta"><h3>¿Qué días entrenas?</h3><p>Elige entre uno y seis días. Puedes cambiarlos después.</p>
+    <div class="pregunta"><h3>¿Qué días puedes entrenar de verdad?</h3><p>Toca los días. El plan que cabe en tu semana es el que se cumple; mejor tres días constantes que cinco a medias.</p>
       <div class="dias-sel semana-sel">${DIAS_LARGO.map((n,i)=>`<button type="button" data-g="dia" data-v="${i}" aria-pressed="${c.diasSel.includes(i)}" aria-label="${n}"><b>${DIAS_SEM[i]}</b><small>${n.slice(0,3)}</small></button>`).join('')}</div>
       <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana${c.diasSel.length===7?'. Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return '. Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
     <div class="pregunta"><h3>¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
   if(c.paso===2)cuerpo=`<div class="pregunta"><h3>¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
     ${c.material==='gym'?`<div class="pregunta"><h3>¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
-  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Puedes omitir este paso. El filtro evita algunos movimientos, pero no sustituye la valoración de un profesional.</p>
+  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Evitamos los ejercicios que suelen dar guerra en esa zona y elegimos alternativas. No sustituye a un fisioterapeuta: si duele, consulta.</p>
       <div class="chips">${Object.entries(MOLESTIAS).map(([k,n])=>`<button type="button" class="chip" data-g="molestias" data-v="${k}" aria-pressed="${c.molestias.includes(k)}">${n}</button>`).join('')}</div></div>
     <div class="pregunta"><h3>¿Quieres priorizar algún grupo? <span class="muy-tenue" style="font-weight:600">(hasta dos, opcional)</span></h3><p>Añade un ejercicio más de ese grupo en dos días de la semana.</p>
       <div class="chips">${GRUPOS.map(g=>`<button type="button" class="chip" data-g="prioridad" data-v="${g}" aria-pressed="${c.prioridad.includes(g)}"><img src="assets/musculos/${ICONO_GRUPO[g]}.webp" alt="">${g}</button>`).join('')}</div></div>`;
@@ -4686,41 +4377,26 @@ function pintarAsistente(){
       <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">RECOMENDADO</span>':''}<h4>${s.n}</h4>
         <span class="dias-mini">${s.d.map((k,i)=>`<i>${cf.diasSel[i]!=null?DIAS_SEM[[...cf.diasSel].sort((a,b)=>a-b)[i]]+' · ':''}${PLANTILLA_DIA[k].n}</i>`).join('')}</span><p>${s.p}</p></button>`).join('')}</div></div>`;
   }
-  RC().innerHTML=`<nav class="pasos-asis" aria-label="Pasos para crear una rutina">
-    ${pasos.map((p,i)=>`<button type="button" data-paso="${i}" aria-label="Paso ${i+1} de 5: ${p}" ${i===c.paso?'aria-current="step"':''} class="${i===c.paso?'on':i<c.paso?'hecho':''}"><i>${i+1}</i><strong>${p}</strong></button>`).join('')}</nav>
+  RC().innerHTML=`<div class="pasos-asis">${pasos.map((p,i)=>`<button type="button" data-paso="${i}" class="${i===c.paso?'on':i<c.paso?'hecho':''}">${i+1}. ${p}</button>`).join('')}</div>
    <div class="asis-grid"><div class="tarjeta asis">${cuerpo}
-    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}${c.paso<4?'<button class="btn btn-sec" type="button" data-a="saltar">Crear ahora</button>':''}</div>
-     <div class="fila-btns"><button class="link-btn" type="button" data-a="planes">Ver planes</button>${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
+    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}${c.paso<4?'<button class="btn btn-sec" type="button" data-a="saltar">Crear ya</button>':''}</div>
+     <div class="fila-btns"><button class="link-btn" type="button" data-a="planes">Partir de un plan</button>${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
    </div><aside class="asis-previa">${vistaPrevia(c)}</aside></div>`;
   RC().onclick=e=>{
-    const mostrar=()=>{
-      guardar();pintarAsistente();
-      const activo=$('.pasos-asis .on',RC());
-      activo.focus({preventScroll:true});
-      $('.pasos-asis',RC()).scrollIntoView({block:'start',behavior:sinMovimiento()?'instant':'smooth'});
-    };
-    const p=e.target.closest('[data-paso]');if(p){c.paso=+p.dataset.paso;mostrar();return}
+    const p=e.target.closest('[data-paso]');if(p){c.paso=+p.dataset.paso;guardar();pintarAsistente();return}
     const b=e.target.closest('[data-g],[data-a]');if(!b)return;
     if(b.dataset.g){const g=b.dataset.g,v=b.dataset.v;
       if(g==='prioridad'){const i=c.prioridad.indexOf(v);if(i>=0)c.prioridad.splice(i,1);else{if(c.prioridad.length>=2)c.prioridad.shift();c.prioridad.push(v)}}
       else if(g==='molestias'){const i=c.molestias.indexOf(v);if(i>=0)c.molestias.splice(i,1);else c.molestias.push(v)}
-      else if(g==='dia'){
-        const n=+v,i=c.diasSel.indexOf(n);
-        if(i>=0&&c.diasSel.length===1){toast('Elige al menos un día para entrenar');return}
-        if(i<0&&c.diasSel.length>=6){toast('Máximo seis días. Quita otro día antes de añadir este.');return}
-        if(i>=0)c.diasSel.splice(i,1);else c.diasSel.push(n);
-        c.diasSel.sort((a,b)=>a-b);c.dias=c.diasSel.length;c.split=null;
-      }
+      else if(g==='dia'){const n=+v,i=c.diasSel.indexOf(n);if(i>=0){if(c.diasSel.length>1)c.diasSel.splice(i,1)}else{c.diasSel.push(n);if(c.diasSel.length>6){c.diasSel.sort((a,b)=>a-b);toast('Seis días como mucho: dejamos uno de descanso');c.diasSel.splice(c.diasSel.indexOf(n===6?5:6),1)}}c.diasSel.sort((a,b)=>a-b);c.dias=c.diasSel.length;c.split=null}
       else c[g]=g==='minutos'?+v:v;
-      guardar();const y=scrollY;pintarAsistente();
-      const mismo=$$('[data-g]',RC()).find(x=>x.dataset.g===g&&x.dataset.v===v);
-      mismo?.focus({preventScroll:true});scrollTo({top:y,behavior:'instant'});return}
+      guardar();const y=scrollY;pintarAsistente();scrollTo(0,y);return}
     const a=b.dataset.a;
-    if(a==='planes'){irSub('planes');$('#subRut').scrollIntoView({block:'start'});return}
+    if(a==='planes'){irSub('planes');return}
     if(a==='atras')c.paso=Math.max(0,c.paso-1);
     if(a==='sig')c.paso=Math.min(4,c.paso+1);
     if(a==='saltar'||a==='generar'){crearDesdeCfg(c);return}
-    mostrar();
+    guardar();pintarAsistente();
   };
 }
 function crearDesdeCfg(c){
@@ -4778,7 +4454,7 @@ function pintarEditor({r,nueva}){
   const tot=a.empuje+a.tiron||1,tot2=a.sup+a.inf||1;
   RC().innerHTML=`
    <div class="editor-cab"><div style="flex:1 1 320px;min-width:0"><label class="sr" for="nomRut">Nombre de la rutina</label><input class="titulo-rutina" id="nomRut" value="${esc(r.nombre)}" maxlength="60"></div>
-    <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Reiniciar</button><button type="button" class="btn btn-sec btn-peq" data-a="aApp">${svg('movil',2)}A la app</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('movil',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
+    <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Empezar de nuevo</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('copiar',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
    ${cfg.objetivo?`<div class="fila-btns" style="margin-bottom:16px"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
    <div class="editor">
     <div class="dias-editor">
@@ -4922,7 +4598,7 @@ function pintarMis(){
      <div class="info">${r.cfg?.objetivo?`<span class="pill">${OBJETIVOS[r.cfg.objetivo].n}</span>`:''}<span class="pill">${r.dias.length} días</span><span class="pill">${a.series} series/sem</span><span class="pill">≈ ${a.media} min</span></div>
      ${(()=>{const ss=E.sesiones.filter(s=>s.rutinaId===r.id);const u=ss[ss.length-1];return `<div class="rut-resumen"><div class="mapa-mini">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div><div class="rut-cifras"><span><b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}</span><span>${u?'Última: '+new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):'Sin estrenar todavía'}</span>${r.meso?.inicio&&semanaMeso(r)<5?`<span class="pill opc">Bloque: semana ${semanaMeso(r)+1}</span>`:''}</div></div>`})()}
      <div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)} <small>${d.dia!=null?'· '+DIAS_LARGO[d.dia]:''} · ${d.ejs.length} ejercicios</small></span><span class="link-btn" style="padding:0">${svg('play',2).replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} Entrenar</span></button>`).join('')}</div>
-     <div class="fila-btns" style="margin-top:auto"><button class="btn btn-sec btn-peq" type="button" data-a="editar">${svg('editar',2)}Editar</button><button class="btn btn-pri btn-peq" type="button" data-a="app">${svg('movil',2)}A la app</button><button class="btn btn-sec btn-peq" type="button" data-a="exportar">${svg('descargar',2)}Exportar</button><button class="btn btn-sec btn-peq" type="button" data-a="imagen">Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="enlace">${svg('enlace',2)}Enlace</button><button class="icon-btn peq" type="button" data-a="copiarRut" aria-label="Copiar rutina" title="Copiar">${svg('copiar',2)}</button><button class="icon-btn peq" type="button" data-a="duplicar" aria-label="Duplicar" title="Duplicar">${svg('duplicar',2)}</button><button class="icon-btn peq" type="button" data-a="borrar" aria-label="Eliminar" title="Eliminar">${svg('borrar',2)}</button></div>
+     <div class="fila-btns" style="margin-top:auto"><button class="btn btn-sec btn-peq" type="button" data-a="editar">${svg('editar',2)}Editar</button><button class="btn btn-pri btn-peq" type="button" data-a="app">${svg('copiar',2)}A la app</button><button class="btn btn-sec btn-peq" type="button" data-a="exportar">${svg('descargar',2)}Exportar</button><button class="btn btn-sec btn-peq" type="button" data-a="imagen">Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="enlace">${svg('enlace',2)}Enlace</button><button class="icon-btn peq" type="button" data-a="copiarRut" aria-label="Copiar rutina" title="Copiar">${svg('copiar',2)}</button><button class="icon-btn peq" type="button" data-a="duplicar" aria-label="Duplicar" title="Duplicar">${svg('duplicar',2)}</button><button class="icon-btn peq" type="button" data-a="borrar" aria-label="Eliminar" title="Eliminar">${svg('borrar',2)}</button></div>
     </div>`}).join('')}</div>`;
   pintarEstadoGuardado();
   RC().onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -5100,69 +4776,26 @@ if(document.readyState==='complete')setTimeout(abrirPlanDeHash,0);else addEventL
 
 /* ───────── pasar a la app ───────── */
 function textoSimple(d){return d.ejs.map(x=>{const e=CATID[x.id]||{};return `${e.n} ${x.series}x${d.tiempos?x.trab:x.reps[0]}`}).join('\n')}
-function pasarAApp(origen){
-  // Fijamos el plan visible al abrir: la descarga y cada copia son de la misma revisión.
-  const r=JSON.parse(JSON.stringify(origen));
-  const copia=r.dias.map(d=>({d,codigo:diaAApp(d,r),simple:textoSimple(d)}));
-  const ejercicios=r.dias.flatMap(d=>d.ejs);
-  const sinId=new Set(ejercicios.filter(x=>{const e=CATID[x.id];return !e||e.web||e.propio||e.box}).map(x=>CATID[x.id]?.n||x.id));
-  const sinSeries=copia.every(({d})=>!d.ejs.length);
-  const nombre=norm(r.nombre||'mi-rutina').replace(/[^a-z0-9]+/g,'-');
+function pasarAApp(r){
   let modo='codigo';
-  const c=abrirDialogo({titulo:'Llevar a Nefralis',ancho:'720px',cuerpo:`
-    <div class="nf-traspaso">
-      <div class="nf-balance">${svg('movil')}<div><b>${esc(r.nombre)}</b>
-        <span>${copia.length} ${copia.length===1?'día':'días'} · ${ejercicios.length} ejercicios · ${ejercicios.reduce((sum,x)=>sum+Number(x.series||0),0)} series</span></div></div>
-      <div class="segmento" id="paModo" role="group" aria-label="Formato de transferencia">
-        <button type="button" data-m="codigo" aria-pressed="true">Código de la app</button>
-        <button type="button" data-m="simple" aria-pressed="false">Texto simple</button>
-      </div>
-      <p class="nf-info-app" id="paPasos" aria-live="polite"></p>
-      ${sinId.size?`<p class="nf-aviso-app">Revisa en la app estos ejercicios sin identificador de catálogo: ${[...sinId].map(esc).join(', ')}.</p>`:''}
-      <div id="paDias"></div>
-      <div class="nf-nota-app"><b>¿Todavía no tienes la app?</b><p>Descarga la guía con el orden, las series, las repeticiones y los descansos. Las notas del día y tu historial se quedan fuera.</p></div>
-    </div>`,
-    pie:`<button class="btn btn-sec btn-peq" type="button" id="paTodo" ${sinSeries?'disabled':''}>${svg('descargar',2)}Descargar códigos</button>
-      <button class="btn btn-pri btn-peq" type="button" id="paGuia" ${sinSeries?'disabled':''}>${svg('ficha',2)}Guardar guía (.txt)</button>`});
+  const c=abrirDialogo({titulo:'Pasar a Nefralis',ancho:'760px',cuerpo:`
+    <div class="segmento" id="paModo" style="max-width:460px"><button type="button" data-m="codigo" aria-pressed="true">Código exacto</button><button type="button" data-m="simple" aria-pressed="false">Texto simple</button></div>
+    <ol class="pasos-app" id="paPasos"></ol>
+    <div id="paDias" style="display:flex;flex-direction:column;gap:10px"></div>`,
+    pie:`<button class="btn btn-sec btn-peq" type="button" id="paTodo">${svg('descargar',2)}Descargar todo (.txt)</button>`});
   const pinta=()=>{
     $$('#paModo button',c).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===modo));
-    $('#paTodo',c).innerHTML=svg('descargar',2)+(modo==='codigo'?'Descargar códigos':'Descargar texto');
-    $('#paPasos',c).innerHTML=sinSeries?'Añade ejercicios a tu rutina antes de pasarla a la app.':modo==='codigo'
-      ?'Copia un día y pégalo en <b>Rutinas → Importar / Exportar</b>. Repite con cada día. El código conserva el orden, el día, las series, los descansos y los tiempos de boxeo. <strong>Las repeticiones objetivo y el RIR van en la guía aparte.</strong>'
-      :'Pega cada día en <b>Rutinas → Importar rutina</b>. El texto usa el nombre, las series y el primer valor del rango. Revisa las repeticiones y los descansos antes de guardar.';
-    $('#paDias',c).innerHTML=copia.map(({d,...formatos},i)=>`
-      <div class="nf-dia-app">
-        <div><div><b>${esc(d.nombre)}</b><small>${d.dia!=null?DIAS_LARGO[d.dia]+' · ':''}${d.ejs.length} ${d.ejs.length===1?'ejercicio':'ejercicios'}</small></div>
-        <button class="btn btn-sec btn-peq" type="button" data-copiar="${i}" aria-label="Copiar ${esc(d.nombre)}" ${d.ejs.length?'':'disabled'}>${svg('copiar',2)}Copiar</button></div>
-        ${d.ejs.length?`<details><summary>Revisar ${modo==='codigo'?'el código':'el texto'}</summary><pre class="codigo" tabindex="0">${esc(formatos[modo])}</pre></details>`:'<small>No se exportará este día vacío.</small>'}
-      </div>`).join('');
+    $('#paPasos',c).innerHTML=modo==='codigo'
+      ?'<li>Copia el código de un día.</li><li>En la app: <b>Rutinas → Importar / Exportar</b>, pega el código e importa.</li><li>Repite con cada día: en Nefralis cada día es una rutina. Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.</li>'
+      :'<li>Copia el texto de un día.</li><li>En la app: <b>Rutinas → Importar rutina</b>, pégalo y ponle el nombre del día.</li><li>Revisa las filas antes de importar. Este formato solo lleva nombre y series.</li>';
+    $('#paDias',c).innerHTML=r.dias.map((d,i)=>{const t=modo==='codigo'?diaAApp(d,r):textoSimple(d);
+      return `<div class="tarjeta codigo-dia"><div class="fila-btns" style="justify-content:space-between"><span><b>${esc(d.nombre)}</b> <small class="muy-tenue">${d.ejs.length} ejercicios${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><button class="btn btn-pri btn-peq" type="button" data-copiar="${i}">${svg('copiar',2)}Copiar</button></div>
+        <pre class="codigo">${esc(t)}</pre></div>`}).join('');
   };
   pinta();
-  c.onclick=async e=>{
-    const m=e.target.closest('[data-m]');
-    if(m){modo=m.dataset.m;pinta();return}
-    const b=e.target.closest('[data-copiar]');
-    if(b){
-      const linea=copia[+b.dataset.copiar];
-      try{await navigator.clipboard.writeText(linea[modo])}
-      catch{
-        const details=$('details',b.closest('.nf-dia-app'));details.open=true;
-        const pre=$('pre',details);pre.focus();
-        const range=document.createRange(),sel=window.getSelection();
-        range.selectNodeContents(pre);sel.removeAllRanges();sel.addRange(range);
-        toast('Copia la selección manualmente');return;
-      }
-      b.innerHTML=svg('check',2)+'Copiado';b.classList.add('copiado');
-      toast(`Copiado: ${linea.d.nombre}. Pégalo en la app`);
-      if(!E.flags?.app){E.flags=Object.assign({},E.flags,{app:true});guardar()}
-      return;
-    }
-    if(e.target.closest('#paTodo')){
-      const t=copia.filter(x=>x.d.ejs.length).map(x=>`■ ${x.d.nombre}\n${x[modo]}`).join('\n\n');
-      ofrecerArchivo(nombre+'-para-nefralis.txt',t,'text/plain');
-    }
-    if(e.target.closest('#paGuia'))ofrecerArchivo(nombre+'-guia.txt',rutinaATexto(r),'text/plain;charset=utf-8');
-  };
+  c.onclick=e=>{const m=e.target.closest('[data-m]');if(m){modo=m.dataset.m;pinta();return}
+    const b=e.target.closest('[data-copiar]');if(b){const d=r.dias[+b.dataset.copiar];copiarTexto(modo==='codigo'?diaAApp(d,r):textoSimple(d),`Copiado: ${d.nombre}. Pégalo en la app`);b.innerHTML=svg('check',2)+'Copiado';b.classList.add('copiado');if(!E.flags?.app){E.flags=Object.assign({},E.flags,{app:true});guardar()}return}
+    if(e.target.closest('#paTodo')){const t=r.dias.map(d=>`■ ${d.nombre}\n${modo==='codigo'?diaAApp(d,r):textoSimple(d)}`).join('\n\n');ofrecerArchivo(norm(r.nombre).replace(/[^a-z0-9]+/g,'-')+'-para-nefralis.txt',t,'text/plain')}};
 }
 
 /* ───────── importar texto ───────── */
@@ -5497,7 +5130,7 @@ $('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.valu
 $('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-function filtrarMusculo(m){$('[aria-controls=nfCatalogo]').click();fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
+function filtrarMusculo(m){fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
 /* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
    nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
@@ -5512,7 +5145,7 @@ function leerBusqueda(texto){
   return{casa,pal:resto.map(w=>({w,r:raizBusca(w),g:BUSCA_GRUPOS[w]||BUSCA_GRUPOS[raizBusca(w)]||null}))};
 }
 const pajarEj=e=>norm(`${e.n} ${e.m} ${FAMILIA_TXT[e.f]||''} ${MATERIAL[e.eq]||''} ${e.box?e.box.tl:''}`);
-const enCasa=e=>e.box?e.eq==='OTRO':MATERIALES.manc.ok(e)||e.eq==='KETTLEBELL';
+const enCasa=e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES.manc.ok(e);
 function filtrarEj(f){
   const esp=['Boxeo','Favoritos','Extra'].includes(f.m),b=leerBusqueda(f.q);
   let l=(f.m==='Boxeo'?TODOS_EJ.filter(e=>e.box):f.m==='Favoritos'?TODOS_EJ.filter(e=>esFav(e.id)):f.m==='Extra'?CAT.filter(e=>e.web):f.m?CAT:TODOS_EJ)
@@ -5520,13 +5153,13 @@ function filtrarEj(f){
   if(b.pal.length)l=l.filter(e=>{const h=pajarEj(e);return b.pal.every(p=>p.g?p.g.includes(e.m):h.includes(p.r))});
   if(b.casa)l=l.filter(enCasa);
   if(f.orden==='tec')l=l.filter(e=>conFicha.has(e.id));
-  if(f.mat&&MATERIALES[f.mat])l=l.filter(e=>e.box?e.eq==='OTRO':MATERIALES[f.mat].ok(e));
+  if(f.mat&&MATERIALES[f.mat])l=l.filter(e=>e.box?['OTRO','COMBA'].includes(e.eq):MATERIALES[f.mat].ok(e));
   return l;
 }
 /* Qué se entendió de la búsqueda, para que no sea una caja negra. */
 function lecturaBusqueda(b){
   const t=b.pal.filter(p=>p.g&&p.g.length>1).map(p=>`«${p.w}» = ${p.g.map(m=>m.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1')}`);
-  if(b.casa)t.push('en casa, sin máquinas');
+  if(b.casa)t.push('en casa: mancuernas, kettlebell y peso corporal');
   return t.join(' · ');
 }
 /* Dosier §04: si no hay coincidencias, decir qué filtro limita el resultado y dejar quitarlo. */
@@ -5543,8 +5176,8 @@ function htmlSinResultadosEj(){
   const a=filtrosActivosEj();
   if(!a.length)return'<p class="tenue">Nada coincide.</p>';
   const utiles=a.filter(x=>x.n>0).sort((x,y)=>y.n-x.n);
-  return`<div class="ej-vacio"><p><b>Ningún ejercicio cumple todo a la vez.</b> ${a.length>1?'Tienes activos '+a.map(x=>esc(x.t)).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Lo limita '+esc(a[0].t)+'.'}</p>
-    ${utiles.length?`<div class="ej-vacio-btns">${utiles.map(x=>`<button type="button" class="ej-quitar" data-quitar="${x.k}"><span aria-hidden="true">×</span> Quitar ${esc(x.t)}<small>${x.n} ${x.n===1?'ejercicio':'ejercicios'}</small></button>`).join('')}</div>`:'<p class="tenue">Ni quitando uno solo aparece nada: prueba a quitar varios.</p>'}
+  return`<div class="ej-vacio"><p><b>Ningún ejercicio cumple todo a la vez.</b> ${a.length>1?'Tienes activos '+a.map(x=>x.t).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':'Lo limita '+a[0].t+'.'}</p>
+    ${utiles.length?`<div class="ej-vacio-btns">${utiles.map(x=>`<button type="button" class="ej-quitar" data-quitar="${x.k}"><span aria-hidden="true">×</span> Quitar ${x.t}<small>${x.n} ${x.n===1?'ejercicio':'ejercicios'}</small></button>`).join('')}</div>`:'<p class="tenue">Ni quitando uno solo aparece nada: prueba a quitar varios.</p>'}
     ${a.length>1?'<button type="button" class="ej-quitar-todo" data-quitar="todo">Quitar todos los filtros</button>':''}</div>`;
 }
 function quitarFiltroEj(k){
@@ -5557,7 +5190,6 @@ function quitarFiltroEj(k){
   fEj.max=48;pintarBiblioteca();
 }
 function pintarBiblioteca(){
-  $('#nfReset').hidden=!(fEj.m||fEj.q||fEj.eq||fEj.mat||fEj.orden==='tec');
   $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
   const cuenta={};CAT.forEach(e=>cuenta[e.m]=(cuenta[e.m]||0)+1);const mx=Math.max(...Object.values(cuenta));
   $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:Object.fromEntries(Object.entries(cuenta).map(([m,n])=>[m,.25+.55*n/mx])),sel:fEj.m,leyenda:'Más intenso = más ejercicios en el catálogo. Toca un músculo para filtrar; tócalo otra vez para quitar el filtro.'});
@@ -6049,17 +5681,6 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
- {v:'7.0',f:'15 de diciembre de 2026',t:'Una portada más clara y las tres herramientas, a mano en el móvil',p:[
-  'N:Portada nueva: tres accesos directos (calorías, ejercicios y rutinas), una ilustración propia y la presentación en vídeo a un toque, sin arrancar sola. El resto de secciones está en «Más».',
-  'N:Ejercicios separa la biblioteca de «Mi fuerza»: los filtros aparecen sin pasar por la calculadora.',
-  'N:Calorías: «Deshacer» al quitar un alimento o vaciar el plato, y el cálculo nuevo se compara con tu objetivo anterior antes de sustituirlo.',
-  'N:«A la app» se abre desde el borrador sin guardarlo. Separa el código de la app de la guía con repeticiones objetivo y RIR, y si el navegador bloquea el portapapeles ofrece copiarlo a mano.',
-  'M:Las tipografías y el logo se sirven desde la propia web, sin depender de Google Fonts. El logo es el busto de Nefralis, el mismo de la app.',
-  'M:Iconos vectoriales nuevos que toman tu color de acento.',
-  'A:«Mancuernas y banco» ya no propone dominadas, kettlebells ni ejercicios con anclaje, y el catálogo extra no vuelve a activar material que hayas descartado.',
-  'A:Elegir un séptimo día ya no quita otro sin avisar.',
-  'A:En móviles de 320 px nada se sale por la derecha: botones de nutrición, barra superior de las páginas de consulta y la vista «La app».',
-  'A:La barra de redes ya no tapa la calculadora de fuerza ni el generador, y el aviso flotante de la app ya no tapa los campos.']},
  {v:'6.5',f:'15 de diciembre de 2026',t:'Las tres herramientas, más claras cuando algo no encaja',p:[
   'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
@@ -6321,10 +5942,8 @@ const PRIVACIDAD=[
 function abrirMas(){
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
     ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#gimnasios','inicio','Gimnasios y comunidad','Tus máquinas, el piloto de sala y gymbros'],['#precios','check','Precios','Nefralis Pro y planes para entrenadores y gimnasios'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
-    <button type="button" id="masAyuda"><span class="ic">${svg('brujula')}</span><span><b>Asistente</b><small>Consulta dudas sobre la web y el catálogo</small></span></button>
     <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
     <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
-  $('#masAyuda',c).onclick=()=>{cerrarDialogo();$('.pie [data-asistente]').click()};
   $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
 }
 
@@ -7292,11 +6911,14 @@ VISTAS.push('cuenta');
 
 /* ───────── vídeo de la presentación ───────── */
 (function(){
-  $('#nfPelicula').onclick=()=>{
-    const caja=abrirDialogo({titulo:'Nefralis',ancho:'940px',cuerpo:'<video controls playsinline muted autoplay class="nf-video" aria-label="Presentación visual de Nefralis, sin sonido" poster="assets/video/presentacion.jpg" src="assets/video/presentacion.mp4"></video>'});
-    const v=$('video',caja);
-    dlg.addEventListener('close',()=>v.pause(),{once:true});
-  };
+  const v=$('#introVideo');if(!v)return;
+  let visible=true;const quiereSonar=()=>!sinMovimiento();
+  const ajusta=()=>{if(quiereSonar()&&visible&&vistaActual==='inicio'&&!document.hidden){const p=v.play();p&&p.catch(()=>{})}else v.pause()};
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;ajusta()},{threshold:.05}).observe(v);
+  document.addEventListener('visibilitychange',ajusta);
+  {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
+  ajusta();
+  $('#introBaja').onclick=e=>{e.preventDefault();$('.portal').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
 })();
 
 /* ───────── polvo de mármol en toda la web ─────────
@@ -8173,7 +7795,7 @@ if(leerLS('sesionApp',false))setTimeout(()=>cargarFirebase().catch(sinServidor),
 /* la cuenta, en el menú «Más» del móvil y en el buscador */
 {const _ib=indiceBusqueda;indiceBusqueda=function(){const l=_ib();l.unshift({tipo:'Sección',t:'Mi cuenta',d:'Entra con tu cuenta de la app y mira tus sesiones',ir:()=>{location.hash='cuenta'}});return l}}
 
-/* ═════════════ v5.1 · Muelle: accesos de redes en el pie ═════════════
+/* ═════════════ v5.1 · Muelle: barra fija de accesos abajo a la derecha ═════════════
    Botones siempre visibles (no se despliegan). YouTube, TikTok y Google Play abren primero una
    vista previa dentro de la web; desde ahí se decide abrir la pestaña. El último es el asistente. */
 const PLAY={url:'',publicada:false};   /* cuando la ficha sea pública: pon su dirección en url y publicada:true */
@@ -8201,8 +7823,7 @@ const MUELLE=(function(){
   nav.innerHTML=botones.map(([id,n,ic])=>`<button type="button" class="mu-b" data-mu="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${n}: vista previa" title="${n}">${ic}</button>`).join('')
     +`<span class="mu-sep" aria-hidden="true"></span><button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
   const pop=document.createElement('section');pop.className='muelle-pop';pop.id='muellePop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','mpTit');
-  document.body.append(pop);
-  $('.pie-marca').append(nav);
+  document.body.append(pop,nav);
   let abierto='';
   function cierra(){if(!abierto)return;const b=$(`[data-mu="${abierto}"]`,nav);b&&b.setAttribute('aria-expanded','false');abierto='';pop.hidden=true}
   function abre(id){
@@ -8551,7 +8172,7 @@ const filaB=r=>r.tipo==='al'
   const inp=$('#ibq',caja),res=$('#ibRes',caja),estado=$('#ibEstado',caja);
   const PRUEBA=[['al','arroz-blanco'],['al','huevo-cocido'],['al','platano'],['ej','press-banca-con-barra'],['ej','sentadilla-con-barra'],['ej','dominadas']];
   let pedido=0;
-  const abre=si=>{res.hidden=!si;if(!si)pedido++};
+  const abre=si=>{res.hidden=!si};
   const pinta=()=>{
     const D=SITIO_B.d,t=inp.value.trim();
     if(!D){res.innerHTML='<p class="ib-nota">Cargando…</p>';abre(true);return}
@@ -8559,36 +8180,29 @@ const filaB=r=>r.tipo==='al'
       const l=PRUEBA.map(([tipo,s])=>({tipo,x:(tipo==='al'?D.al:D.ej).find(x=>x.s===s)})).filter(r=>r.x);
       res.innerHTML=`<p class="ib-nota">Prueba con</p><div class="ib-chips">${l.map(r=>`<a href="${r.tipo==='al'?'calorias':'ejercicios'}/${r.x.s}/">${esc(r.x.n)}</a>`).join('')}</div>`;
       estado.textContent='';abre(true);return}
-    const l=buscarSitio(t,6),b=leerBusqueda(t);
-    const n=(b.casa||b.pal.length)&&t.length>=2?filtrarEj({q:t}).length:0;
-    const todos=n?`<a class="ib-f nf-busqueda" href="#ejercicios" data-catalogo><span class="ib-k">${svg('pesa')}</span><span class="ib-n"><b>Ver ${n} ${n===1?'ejercicio':'ejercicios'}</b><small>Filtrar la biblioteca por «${esc(t)}»</small></span>${svg('avance')}</a>`:'';
-    res.innerHTML=l.length||n?(l.length?l.slice(0,2).map(filaB).join(''):'')+todos+l.slice(2).map(filaB).join('')
-      :`<p class="ib-nota">Sin coincidencias para «${esc(t)}». Prueba «press», «espalda en casa» o «arroz». También puedes abrir la <a href="calorias/">tabla de alimentos</a> o la <a href="#ejercicios">biblioteca</a>.</p>`;
-    estado.textContent=String(l.length+(n?1:0))+' opciones';abre(true)};
-  res.addEventListener('click',e=>{
-    if(!e.target.closest('[data-catalogo]')||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    $('[aria-controls=nfCatalogo]').click();
-    quitarFiltroEj('todo');
-    $('#buscaEj').value=fEj.q=inp.value.trim();
-    pintarBiblioteca();abre(false);
-  });
+    const l=buscarSitio(t,7);
+    res.innerHTML=l.length?l.map(filaB).join('')
+      :`<p class="ib-nota">Nada coincide con «${esc(t)}». Mira la <a href="calorias/">tabla de calorías</a> o la <a href="ejercicios/">lista de ejercicios</a>.</p>`;
+    estado.textContent=l.length?`${l.length} resultado${l.length>1?'s':''}`:'Sin resultados';abre(true)};
   const carga=()=>{const n=++pedido;if(!SITIO_B.d)pinta();
     cargarSitioB().then(()=>{if(n===pedido&&document.activeElement===inp)pinta()})
-      .catch(()=>{if(n!==pedido||document.activeElement!==inp)return;res.innerHTML='<p class="ib-nota">No se ha podido cargar el buscador. Ve a la <a href="calorias/">tabla de calorías</a> o a los <a href="ejercicios/">ejercicios</a>.</p>';abre(true)})};
+      .catch(()=>{res.innerHTML='<p class="ib-nota">No se ha podido cargar el buscador. Ve a la <a href="calorias/">tabla de calorías</a> o a los <a href="ejercicios/">ejercicios</a>.</p>';abre(true)})};
   /* si la lista no cabe debajo, sube el buscador hasta dejarle sitio */
   const sitio=()=>{if(innerHeight-caja.getBoundingClientRect().bottom<340)caja.scrollIntoView({behavior:sinMovimiento()?'auto':'smooth',block:'start'})};
   inp.addEventListener('focus',()=>{carga();sitio()});
   inp.addEventListener('input',()=>{if(SITIO_B.d)pinta();else carga()});
   const enlaces=()=>$$('a',res);
   inp.addEventListener('keydown',e=>{
-    if(e.key==='ArrowDown'){if(res.hidden)pinta();const a=enlaces()[0];if(a){e.preventDefault();a.focus()}}
-    else if(e.key==='Enter'){e.preventDefault();if(res.hidden)pinta();const a=$('a.ib-f',res);if(a)a.click()}
+    if(e.key==='ArrowDown'){const a=enlaces()[0];if(a){e.preventDefault();a.focus()}}
+    else if(e.key==='Enter'){e.preventDefault();const a=$('a.ib-f',res);if(a)location.href=a.getAttribute('href')}
     else if(e.key==='Escape'&&!res.hidden){e.preventDefault();abre(false)}});
   res.addEventListener('keydown',e=>{const l=enlaces(),i=l.indexOf(document.activeElement);
     if(e.key==='ArrowDown'){e.preventDefault();(l[i+1]||l[i]).focus()}
     else if(e.key==='ArrowUp'){e.preventDefault();(i>0?l[i-1]:inp).focus()}
-    else if(e.key==='Escape'){e.preventDefault();inp.focus({preventScroll:true});abre(false)}});
+    else if(e.key==='Escape'){e.preventDefault();abre(false);inp.focus()}});
   document.addEventListener('pointerdown',e=>{if(!caja.contains(e.target))abre(false)});
+  /* en pantallas estrechas el muelle flotante cae encima del buscador: se aparta mientras el buscador está a la vista */
+  if('IntersectionObserver' in window)new IntersectionObserver(l=>document.body.classList.toggle('busca-a-la-vista',l[0].isIntersecting),{threshold:.2}).observe(caja);
   caja.addEventListener('focusout',()=>setTimeout(()=>{if(!caja.contains(document.activeElement))abre(false)},0));
 })();
 
@@ -9372,59 +8986,6 @@ function abrirEnlaceDeHash(){
 }
 addEventListener('hashchange',abrirEnlaceDeHash);
 if(document.readyState==='complete')setTimeout(abrirEnlaceDeHash,0);else addEventListener('load',()=>setTimeout(abrirEnlaceDeHash,0));
-
-/* Controles compartidos. Los iconos usan el mismo trazo que la barra de la app. */
-(function interfaz(){
-  $$('[data-i]').forEach(n=>{n.innerHTML=svg(n.dataset.i,1.65);n.setAttribute('aria-hidden','true')});
-  $('#masEscritorio').onclick=abrirMas;
-  const tabs=$$('#subRut [role=tab]');
-  const iconos={crear:'mas',pegar:'copiar',planes:'libro',mis:'rutina',entrenar:'pesa',historial:'historia'};
-  tabs.forEach(b=>{
-    b.insertAdjacentHTML('afterbegin',svg(iconos[b.dataset.s]));
-    b.id='rt-'+b.dataset.s;
-    b.setAttribute('aria-controls','rutContenido');
-  });
-  const actualizar=()=>{
-    tabs.forEach(b=>b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1);
-    const actual=tabs.find(b=>b.tabIndex===0);
-    if(actual)$('#rutContenido').setAttribute('aria-labelledby',actual.id);
-  };
-  new MutationObserver(actualizar).observe($('#subRut'),{attributes:true,attributeFilter:['aria-selected'],subtree:true});
-  actualizar();
-  $('#subRut').addEventListener('keydown',e=>{
-    const i=tabs.indexOf(e.target);
-    if(i<0)return;
-    const salto=matchMedia('(max-width:680px)').matches?3:0;
-    const pos={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1};
-    if(salto){pos.ArrowDown=i+salto;pos.ArrowUp=i-salto}
-    if(!(e.key in pos))return;
-    e.preventDefault();
-    const b=tabs[(pos[e.key]+tabs.length)%tabs.length];
-    b.focus();b.click();
-  });
-  $('[data-nuevo-plan]').onclick=()=>{subRut='crear';guardarLS('subRut',subRut)};
-  $$('.nf-switch button').forEach(b=>b.onclick=()=>{
-    $$('.nf-switch button').forEach(tab=>{
-      tab.setAttribute('aria-pressed',tab===b);
-      document.getElementById(tab.getAttribute('aria-controls')).hidden=tab!==b;
-    });
-  });
-  $('#nfReset').onclick=()=>{quitarFiltroEj('todo');$('#buscaEj').focus({preventScroll:true})};
-  $$('[data-ir]').forEach(b=>b.onclick=()=>{
-    const destino=b.dataset.ir;
-    const n=destino==='alimentos'?$('#explAl'):$('[data-w="'+destino+'"]');
-    n.tabIndex=-1;
-    n.focus({preventScroll:true});
-    n.scrollIntoView({block:'start',behavior:sinMovimiento()?'instant':'smooth'});
-  });
-  /* Cuando el teclado ocupa parte de la pantalla las barras no deben tapar el campo ni sus opciones. */
-  const vv=window.visualViewport;
-  const teclado=()=>document.body.classList.toggle('nf-teclado',
-    !!vv && vv.scale===1 && innerHeight-vv.height>135 && !!document.activeElement?.matches('input,textarea,[contenteditable=true]'));
-  vv?.addEventListener('resize',teclado);
-  document.addEventListener('focusin',teclado);
-  document.addEventListener('focusout',()=>requestAnimationFrame(teclado));
-})();
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
