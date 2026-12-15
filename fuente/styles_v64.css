@@ -152,3 +152,11 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 .prop-cmp-t{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .prop-cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
 .prop-cmp .mas{color:var(--accent);font-weight:600}.prop-cmp .menos{opacity:.7}
+
+/* W19 · Pedirle una revisión */
+.revp-pedir{margin-top:14px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px}
+.revp-pedir summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center}
+.revp-pedir .campo{margin-top:10px}
+.revp-pedir p.tenue{font-size:13px;margin:8px 0 0}
+.revp-aviso{font-size:13.5px;color:var(--warn);margin:10px 0 0}
+.revp-esc{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer;min-height:32px}

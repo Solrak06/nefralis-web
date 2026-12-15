@@ -210,6 +210,34 @@ function htmlRevisionesPeriodicas(l){
       ${resp&&String(r.resumenSemana||'').trim()?`<p class="revp-et">Su semana (la ha podido corregir)</p><p>${esc(String(r.resumenSemana))}</p>`:''}
       ${resp&&r.usaEscala&&Number(r.escala)>0?`<p class="revp-et">${esc(String(r.etiquetaEscala||'Escala'))}</p><p>${Number(r.escala)} de 5</p>`:''}
       ${resp?pre.map((q,i)=>String(res[i]||'').trim()?`<p class="revp-et">${esc(String(q))}</p><p>${esc(String(res[i]))}</p>`:'').join(''):''}</div>`}).join('')}</div>`}
+/* W19 · Pedirle una revisión de la semana desde la web (dosier §07: «Formular pocas preguntas: qué pudo completar,
+   qué tuvo que sustituir y qué necesita del entrenador»). Escribe lo mismo que RevisionesPeriodicas.enviar en la app:
+   users/{alumno}/revisiones con autorUid = tú (firestore.rules: solo su entrenador), máx. 3 preguntas de 120. */
+const REVP_PREG=['¿Qué has podido completar esta semana?','¿Has tenido que cambiar algún ejercicio? ¿Por qué?','¿Qué necesitas de mí?'];
+function htmlPedirRevision(l,demo){
+  const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  const pend=l.find(r=>!(Number(r.respondidaEn)>0)&&!(Number(r.omitidaEn)>0));
+  return `<details class="revp-pedir"${l.length?'':' open'}><summary>Pedirle una revisión de la semana</summary>
+    <p class="tenue">La verá la próxima vez que abra la app, donde ya te lee: no le suena ni le tapa nada. Con la versión que estamos probando, le llega con su semana precargada para corregirla y puede omitirla sin penalización.</p>
+    ${pend?`<p class="revp-aviso">Tiene una sin contestar del ${esc(f(Number(pend.enviadaEn)||0))}. Si mandas otra, verá las dos.</p>`:''}
+    ${REVP_PREG.map((q,i)=>`<label class="campo"><span class="etq">Pregunta ${i+1}</span><textarea class="input" rows="2" maxlength="120" data-revp-q>${esc(q)}</textarea></label>`).join('')}
+    <label class="revp-esc"><input type="checkbox" data-revp-escala> Añadir una escala del 1 al 5</label>
+    <label class="campo" data-revp-etq hidden><span class="etq">Qué mide la escala</span><input class="input" maxlength="120" value="¿Cómo de dura fue la semana?"></label>
+    <div class="fila-btns" style="margin-top:10px"><button class="btn btn-pri btn-peq" type="button" data-revp-enviar${demo?' disabled':''}>Enviar la revisión</button><span class="ent-com-msg" data-revp-msg aria-live="polite">${demo?'En la cuenta de prueba no se envía nada.':''}</span></div></details>`}
+function enlazarPedirRevision(z,uid){
+  const b=$('[data-revp-enviar]',z),chk=$('[data-revp-escala]',z),etq=$('[data-revp-etq]',z);
+  if(chk&&etq)chk.onchange=()=>{etq.hidden=!chk.checked};
+  if(!b||b.disabled)return;
+  b.onclick=async()=>{const m=$('[data-revp-msg]',z);
+    const preguntas=[...z.querySelectorAll('[data-revp-q]')].map(i=>i.value.trim().slice(0,120)).filter(Boolean).slice(0,3);
+    if(!preguntas.length){m.textContent='Escribe al menos una pregunta.';return}
+    b.disabled=true;m.textContent='Enviando…';
+    const {fs,db}=fb;
+    try{await fs.addDoc(fs.collection(db,'users',uid,'revisiones'),{autorUid:CUENTA.usuario.uid,autorNombre:nombreCuenta().slice(0,80),enviadaEn:Date.now(),preguntas,
+        usaEscala:chk.checked,etiquetaEscala:chk.checked?$('input',etq).value.trim().slice(0,120):'',respuestas:[],escala:0,respondidaEn:0});
+      toast('Revisión enviada');const n=z.cloneNode(false);z.replaceWith(n);pintarRevisionesPeriodicas(n,uid,false)}
+    catch(e){console.error(e);m.textContent=e&&e.code==='permission-denied'?'El servidor no la ha aceptado: comprueba que sigues siendo su entrenador en la app.':'No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.';b.disabled=false}};
+}
 async function pintarRevisionesPeriodicas(z,uid,demo){
   if(!z)return;
   if(demo){if(uid!=='demo-Marta')return;const h=Date.now(),d=864e5;
@@ -217,12 +245,14 @@ async function pintarRevisionesPeriodicas(z,uid,demo){
       {enviadaEn:h-d,preguntas:['¿Has podido con las cargas de esta semana?','¿Qué necesitas de mí?'],respuestas:['Sí, salvo el remo.','Saber si cambio el remo en máquina por el de mancuerna.'],respondidaEn:h-2*36e5,
        resumenSemana:'Esta semana: 2 sesiones registradas (Torso · Fuerza, Pierna · Fuerza). Cambié Remo en máquina por Remo con mancuerna en las dos. Jalón al pecho estaba ocupado un día (lo he corregido yo).'},
       {enviadaEn:h-9*d,preguntas:['¿Te molesta algo al entrenar?'],omitidaEn:h-8*d},
-      {enviadaEn:h-16*d,preguntas:['¿Te has saltado alguna sesión? ¿Por qué?'],respuestas:['Una, por trabajo.'],respondidaEn:h-15*d}]);return}
+      {enviadaEn:h-16*d,preguntas:['¿Te has saltado alguna sesión? ¿Por qué?'],respuestas:['Una, por trabajo.'],respondidaEn:h-15*d}])+htmlPedirRevision([{respondidaEn:1}],true);
+    enlazarPedirRevision(z,uid);return}
   if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario)return;
   const {fs,db}=fb,yo=CUENTA.usuario.uid;
   try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'revisiones'),fs.orderBy('enviadaEn','desc'),fs.limit(8)));
-    if(z.isConnected)z.innerHTML=htmlRevisionesPeriodicas(q.docs.map(x=>x.data()).filter(r=>r.autorUid===yo))}
-  catch(e){if(z.isConnected)z.innerHTML='<p class="tenue" style="margin-top:14px">No se han podido leer las revisiones que le mandaste.</p>'}
+    const l=q.docs.map(x=>x.data()).filter(r=>r.autorUid===yo);
+    if(z.isConnected){z.innerHTML=htmlRevisionesPeriodicas(l)+htmlPedirRevision(l,false);enlazarPedirRevision(z,uid)}}
+  catch(e){if(z.isConnected){z.innerHTML='<p class="tenue" style="margin-top:14px">No se han podido leer las revisiones que le mandaste.</p>'+htmlPedirRevision([],false);enlazarPedirRevision(z,uid)}}
 }
 
 /* ── Invita a tus alumnos (dosier §06 «Perfil profesional», orden D) ──
