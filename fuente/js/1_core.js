@@ -131,7 +131,23 @@ function confirmar(titulo,texto,accion,etq='Eliminar'){
    Siempre se guarda en este navegador. Si el visitante tiene sesión en claude.ai y puede
    escribir, además se sincroniza en su espacio privado del artefacto (data/users/<id>). */
 const ESTADO_VACIO=()=>({v:2,actualizado:0,perfil:{sexo:'m',peso:75,altura:175,edad:28},rutinas:[],activa:null,sesiones:[],enCurso:null,asistente:null});
-let E=Object.assign(ESTADO_VACIO(),leerLS('estado',{}));
+/* W27 — Dosier §14, «operación prudente»: «una reversión que elimina sesiones no es aceptable». Si lo guardado en este
+   navegador no se entiende (dañado, o de una versión que lo guardó de otra forma), se aparta en nef_estado_danado
+   antes de que el primer guardado lo pise, y se avisa una vez. Igual que ArchivoLocal en la app (I224). */
+function cargarEstadoLocal(){
+  let crudo=null;try{crudo=localStorage.getItem('nef_estado')}catch(e){}
+  if(crudo==null)return ESTADO_VACIO();
+  let d=null;try{d=JSON.parse(crudo)}catch(e){}
+  const ok=d&&typeof d==='object'&&!Array.isArray(d)&&['rutinas','sesiones'].every(k=>d[k]==null||Array.isArray(d[k]));
+  if(!ok){
+    try{if(localStorage.getItem('nef_estado_danado')==null)localStorage.setItem('nef_estado_danado',crudo)}catch(e){}
+    setTimeout(()=>toast('No se ha podido leer lo guardado en este navegador. Se ha apartado una copia: no se ha borrado nada.'),1500);
+    return ESTADO_VACIO()}
+  ['rutinas','sesiones'].forEach(k=>{if(d[k]==null)delete d[k]});
+  if(!d.perfil||typeof d.perfil!=='object'||Array.isArray(d.perfil))delete d.perfil;
+  return Object.assign(ESTADO_VACIO(),d);
+}
+let E=cargarEstadoLocal();
 const nube={db:null,ref:null,ok:false};
 let tGuardar=null;
 function guardar(){
