@@ -145,3 +145,10 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 .prop-est{font-size:13px;font-weight:600;justify-self:start}
 .prop-aceptada{color:var(--ok)}.prop-rechazada{opacity:.7}.prop-revision{color:var(--warn)}.prop-pendiente{color:var(--accent)}
 .prop-nota{margin:2px 0 0;font-size:14px;font-style:italic}
+
+/* W18 · Comparar antes de proponer */
+.prop-cmp{margin:4px 0 12px;padding:12px 14px;border-radius:12px;background:rgba(var(--accent-rgb),.07);border:1px solid rgba(var(--accent-rgb),.22);font-size:14px}
+.prop-cmp p{margin:0 0 8px}
+.prop-cmp-t{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.prop-cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.prop-cmp .mas{color:var(--accent);font-weight:600}.prop-cmp .menos{opacity:.7}

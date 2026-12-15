@@ -102,9 +102,30 @@ function htmlPropuestasEnviadas(l){
   return `<div class="prop-env"><span class="sub">Lo que le has propuesto</span>${l.map(p=>{const est=String(p.estado||'pendiente').toLowerCase();
     return `<div class="prop-env-f"><b>${esc(String(p.rutinaNombre||'Rutina'))}</b><small>${[p.timestamp?new Date(Number(p.timestamp)).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'',(p.ejercicios||[]).length+' ejercicios'].filter(Boolean).join(' · ')}</small>
       <span class="prop-est prop-${esc(est)}">${esc(PROP_ESTADO[est]||est)}</span>${est==='revision'&&String(p.notaDestinatario||'').trim()?`<p class="prop-nota">«${esc(String(p.notaDestinatario).slice(0,300))}»</p>`:''}</div>`}).join('')}</div>`}
-function htmlVistaPropuesta(o){
+/* W18 · «Comparar antes de proponer» (dosier §06), como DiferenciasRutina.kt en la app (I204/I217):
+   se empareja por nombre sin mayúsculas, tildes ni espacios de más; cada aparición con una sola de la otra versión. */
+const claveRut=t=>norm(String(t||'').trim()).replace(/\s+/g,' ');
+function difRutina(ant,nue){
+  const libres=ant.map((_,i)=>i),parejas=[],entran=[];
+  nue.forEach((l,j)=>{const k=libres.findIndex(i=>claveRut(ant[i].nombre)===claveRut(l.nombre));if(k<0)entran.push(l);else{parejas.push([libres[k],j]);libres.splice(k,1)}});
+  const salen=libres.sort((a,b)=>a-b).map(i=>ant[i]);
+  const series=parejas.filter(([i,j])=>ant[i].numSeries!==nue[j].numSeries).map(([i,j])=>({nombre:nue[j].nombre,antes:ant[i].numSeries,ahora:nue[j].numSeries}));
+  const orden=parejas.slice().sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  const cambiaOrden=orden.some((x,i)=>i>0&&orden[i-1]>x);
+  return {entran,salen,series,cambiaOrden,igual:!entran.length&&!salen.length&&!series.length&&!cambiaOrden}}
+function ultimaEnviadaCon(nombre,env){const k=claveRut(nombre);if(!k)return null;
+  return env.filter(p=>claveRut(p.rutinaNombre)===k).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0))[0]||null}
+function htmlQueCambia(prev,pr){
+  if(!prev||!(prev.ejercicios||[]).length)return '';
+  const ant=prev.ejercicios.slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>({nombre:String(e.nombre||''),numSeries:Number(e.numSeries)||3}));
+  const d=difRutina(ant,pr.ejercicios),est=String(prev.estado||'pendiente').toLowerCase();
+  const f=prev.timestamp?new Date(Number(prev.timestamp)).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'';
+  return `<div class="prop-cmp"><p>Ya le enviaste «${esc(String(prev.rutinaNombre))}»${f?' el '+esc(f):''}: <b class="prop-est prop-${esc(est)}">${esc(PROP_ESTADO[est]||est)}</b>.${est==='revision'&&String(prev.notaDestinatario||'').trim()?` <i>«${esc(String(prev.notaDestinatario).slice(0,300))}»</i>`:''}</p>
+    <span class="prop-cmp-t">Qué cambia frente a esa versión</span>
+    ${d.igual?'<p class="tenue">Nada: es la misma rutina. Si la envías, le llegará otra vez igual.</p>':`<ul>${d.entran.map(e=>`<li class="mas">+ Entra ${esc(e.nombre)} · ${e.numSeries} series</li>`).join('')}${d.salen.map(e=>`<li class="menos">− Sale ${esc(e.nombre)}</li>`).join('')}${d.series.map(e=>`<li>• ${esc(e.nombre)}: de ${e.antes} a ${e.ahora} series</li>`).join('')}${d.cambiaOrden?'<li>• Cambia el orden de los ejercicios</li>':''}</ul>`}</div>`}
+function htmlVistaPropuesta(o,env){
   if(!o)return '';const pr=propuestaDeDia(o);
-  return `<ol class="prop-ejs">${pr.ejercicios.map(e=>`<li>${esc(e.nombre)} <small>${e.numSeries} ${e.numSeries===1?'serie':'series'}</small></li>`).join('')}</ol>`}
+  return `<ol class="prop-ejs">${pr.ejercicios.map(e=>`<li>${esc(e.nombre)} <small>${e.numSeries} ${e.numSeries===1?'serie':'series'}</small></li>`).join('')}</ol>${htmlQueCambia(ultimaEnviadaCon(pr.rutinaNombre,env||[]),pr)}`}
 async function pintarProponerRutina(z,uid){
   if(!z)return;const {fs,db}=fb,yo=CUENTA.usuario.uid,col=fs.collection(db,'users',uid,'rutinasCompartidas');
   let env=[],leidas=true;
@@ -113,14 +134,14 @@ async function pintarProponerRutina(z,uid){
   const dias=diasProponibles(E.rutinas);
   z.innerHTML=`<span class="sub" style="margin-top:24px">Proponerle una rutina</span>
     ${dias.length?`<label class="campo" style="margin-top:10px"><span class="etq">Uno de tus días guardados en Rutinas</span><select class="input" data-prop-sel>${dias.map(o=>`<option value="${esc(o.k)}">${esc(o.nombre)} · ${o.d.ejs.length} ejercicios</option>`).join('')}</select></label>
-      <div data-prop-vista>${htmlVistaPropuesta(dias[0])}</div>
+      <div data-prop-vista>${htmlVistaPropuesta(dias[0],env)}</div>
       <p class="tenue" style="font-size:13px">Le llega a la app como propuesta: ve qué cambia frente a la rutina que ya tiene y la acepta, te pide cambios o la rechaza. Viajan los ejercicios y las series, como cuando la mandas desde la app. Para adaptarla antes, edítala en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button>.</p>
       <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="button" data-prop-env>Enviar la propuesta</button><span class="ent-com-msg" data-prop-msg aria-live="polite"></span></div>`
       :`<p class="tenue" style="margin-top:8px">Crea o guarda una rutina en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button> (con una plantilla, el generador o importando tus notas) y aquí podrás mandársela. Los días por tiempos, como los de boxeo, no se pueden enviar desde aquí.</p>`}
     ${!leidas?'<p class="tenue" style="font-size:13px">No se ha podido comprobar lo que ya le has propuesto.</p>':htmlPropuestasEnviadas(env)}`;
   z.querySelectorAll('[data-prop-ir]').forEach(b=>b.onclick=()=>{cerrarDialogo();location.hash='rutinas';setTimeout(()=>irSub('mis'),60)});
   const sel=$('[data-prop-sel]',z),elegido=()=>dias.find(o=>o.k===(sel&&sel.value));
-  if(sel)sel.onchange=()=>{$('[data-prop-vista]',z).innerHTML=htmlVistaPropuesta(elegido())};
+  if(sel)sel.onchange=()=>{$('[data-prop-vista]',z).innerHTML=htmlVistaPropuesta(elegido(),env)};
   const b=$('[data-prop-env]',z);if(!b)return;
   b.onclick=async()=>{const o=elegido();if(!o||b.disabled)return;const m=$('[data-prop-msg]',z);
     // Como la app (I148): dos toques no mandan la rutina dos veces
