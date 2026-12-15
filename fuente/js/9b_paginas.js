@@ -2,6 +2,9 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.6',f:'15 de diciembre de 2026',t:'Una portada más limpia',p:[
+  'M:La portada ya no lleva el buscador de alimentos y ejercicios: se entra directo a Calorías, Ejercicios o Rutinas. El buscador general (lupa o Ctrl+K) sigue igual.',
+  'M:Fuera el botón flotante de volver arriba.']},
  {v:'6.5',f:'15 de diciembre de 2026',t:'Las tres herramientas, más claras cuando algo no encaja',p:[
   'N:Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en 45 minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.',
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',

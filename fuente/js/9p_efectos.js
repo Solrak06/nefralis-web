@@ -28,12 +28,8 @@ const conRaton=matchMedia('(hover:hover) and (pointer:fine)').matches;
   document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.btn-pri');if(b&&!b.contains(e.relatedTarget))b.style.translate=''},{passive:true});
 })();
 
-/* barra superior al bajar y botón de volver arriba con el progreso */
-(function(){const tb=$('.topbar');const b=document.createElement('button');b.type='button';b.className='arriba';b.setAttribute('aria-label','Volver arriba');
-  b.innerHTML='<svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" stroke="rgba(232,234,236,.12)"></circle><circle cx="23" cy="23" r="21" stroke="var(--accent)" stroke-dasharray="132" stroke-dashoffset="132" stroke-linecap="round" class="av"></circle></svg>'+svg('arriba',2.2).replace('<svg','<svg class="flecha"');
-  document.body.appendChild(b);b.onclick=()=>scrollTo({top:0,behavior:sinMovimiento()?'auto':'smooth'});const av=$('.av',b);
-  const f=()=>{const h=document.documentElement.scrollHeight-innerHeight,k=h>0?Math.min(1,scrollY/h):0;tb.classList.toggle('bajado',scrollY>12);b.classList.toggle('on',scrollY>innerHeight*.9);av.style.strokeDashoffset=132*(1-k)};
-  addEventListener('scroll',f,{passive:true});f()})();
+/* barra superior al bajar (v6.6: sin botón de volver arriba) */
+(function(){const tb=$('.topbar');const f=()=>tb.classList.toggle('bajado',scrollY>12);addEventListener('scroll',f,{passive:true});f()})();
 
 /* títulos que entran palabra a palabra (los fijos de la página) */
 (function(){$$('.cabecera h1,.cabecera h2,.cierre h2').forEach(h=>{if(h.children.length||!h.textContent.trim())return;
