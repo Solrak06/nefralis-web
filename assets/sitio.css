@@ -462,3 +462,4 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 .s-plan.pro{border-color:rgba(77,182,220,.55);box-shadow:0 0 0 1px rgba(77,182,220,.25) inset}
 .s-plan.pro .s-plan-precio b{color:#4DB6DC}
 .s-plan-mas{margin-top:auto;padding-top:10px;font-size:.9rem}
+.s-plan-precio.txt b{font-family:inherit;font-size:1.15rem;font-weight:700;text-transform:none;letter-spacing:0;opacity:.85}

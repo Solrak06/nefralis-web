@@ -733,7 +733,7 @@ ENLACE_PLAN = {'ent': ('entrenadores/', 'Ver lo que viene para entrenadores'), '
 def tarjeta_plan(pid, n, para, precio, per, est, lista):
     mas = ENLACE_PLAN.get(pid)
     return (f'<article class="s-tarjeta s-plan {pid}"><span class="s-estado {est}">{ESTADO[est]}</span><h3>{e(n)}</h3><p class="s-plan-para">{e(para)}</p>'
-            f'<p class="s-plan-precio"><b>{e(precio)}</b>{f"<span>{e(per)}</span>" if per else ""}</p>'
+            f'<p class="s-plan-precio{"" if any(ch.isdigit() for ch in precio) else " txt"}"><b>{e(precio)}</b>{f"<span>{e(per)}</span>" if per else ""}</p>'
             '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in lista) + '</ul>'
             + (f'<a class="s-plan-mas" href="{{R}}{mas[0]}">{e(mas[1])}</a>' if mas else '') + '</article>')
 h_pla, ld_pla = faq([
