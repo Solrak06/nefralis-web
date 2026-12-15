@@ -178,3 +178,6 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 .pl-cmb-lista li.menos::before{content:"−";color:var(--warn)}
 .pl-cmb-lista li.cambia::before{content:"↔";color:var(--accent)}
 .pl-cmb-nada{color:var(--fg-2)}
+
+/* W23 · Alumnos en pausa planificada (I220) */
+.rev-pausa{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:13px;color:var(--fg-2);background:linear-gradient(rgba(var(--accent-rgb),.07),rgba(var(--accent-rgb),.07)),rgba(9,12,16,.86);border:1px dashed rgba(var(--accent-rgb),.3)}

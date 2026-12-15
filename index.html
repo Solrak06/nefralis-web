@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 03:22 -->
+<!-- construida 2026-12-15 03:37 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2823,6 +2823,9 @@ details.ses.ses-marca{outline:2px solid var(--acc,#4DB6DC);outline-offset:3px;tr
 .pl-cmb-lista li.menos::before{content:"−";color:var(--warn)}
 .pl-cmb-lista li.cambia::before{content:"↔";color:var(--accent)}
 .pl-cmb-nada{color:var(--fg-2)}
+
+/* W23 · Alumnos en pausa planificada (I220) */
+.rev-pausa{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:13px;color:var(--fg-2);background:linear-gradient(rgba(var(--accent-rgb),.07),rgba(var(--accent-rgb),.07)),rgba(9,12,16,.86);border:1px dashed rgba(var(--accent-rgb),.3)}
 
 </style>
 </head>
@@ -5643,6 +5646,7 @@ const VERSIONES_WEB=[
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
   'N:Importar texto entiende las repeticiones y el descanso («Sentadilla 3 x 8–10, 90 s», «1:30», «2 min»), «por lado», «AMRAP», el peso («@ 100 kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.',
+  'M:Para entrenadores: si tu alumno te avisa desde la app de una pausa planificada, no te sale como «sin registrar nada» mientras dura; lo ves en «En pausa planificada» y, al terminar, los días cuentan desde el final de la pausa.',
   'N:Plantillas: si usas una plantilla y después cambia, Mis rutinas te lo dice y te enseña qué ha cambiado en ella. Decides tú: una copia nueva con la versión actual o seguir con la tuya, que nunca se toca.',
   'N:Nuevas páginas para entrenadores personales y gimnasios: qué puedes hacer ya y qué estamos probando o diseñando, función por función.',
   'N:Para entrenadores: desde la ficha del alumno puedes pedirle una revisión de la semana, con tres preguntas que puedes cambiar y una escala opcional.',
@@ -8451,14 +8455,17 @@ const REV_RAZONES=[['pausa','Pausa planificada'],['pocos_dias','Entrena menos d�
 const REV_DURACION=[[3,'3 días'],[7,'1 semana'],[14,'2 semanas']];
 let REVISION=null,revN=0;
 
-/* Copia de RevisionAlumnos.evaluar. ses: [{fecha, comentada}]; devuelve null o {motivo, prioridad, texto}. */
-function evaluarRevision(ses,ultimaRutina,ahora=Date.now()){
+/* Copia de RevisionAlumnos.evaluar. ses: [{fecha, comentada}]; devuelve null o {motivo, prioridad, texto}.
+   pausaHasta (I220, dosier §06): la pausa planificada que el alumno avisó desde la app. Mientras dura no se le reclama
+   nada por no aparecer; al terminar, los días cuentan desde el final de la pausa. */
+function evaluarRevision(ses,ultimaRutina,ahora=Date.now(),pausaHasta=0){
   const dias=ms=>Math.trunc(ms/864e5);
   const ult=ses.length?Math.max(...ses.map(s=>s.fecha)):null;
-  if(ult!=null){const p=dias(ahora-ult);if(p>=REV.sinAparecer)return{motivo:'DESAPARECIDO',prioridad:3,texto:`Lleva ${p} días sin registrar nada`}}
+  const enPausa=pausaHasta>ahora,finPausa=pausaHasta>0&&pausaHasta<=ahora?pausaHasta:0;
+  if(ult!=null&&!enPausa){const ref=finPausa>ult?finPausa:ult;const p=dias(ahora-ref);if(p>=REV.sinAparecer)return{motivo:'DESAPARECIDO',prioridad:3,texto:`Lleva ${p} días sin registrar nada`}}
   const sin=ses.filter(s=>!s.comentada&&dias(ahora-s.fecha)<=REV.ventana).length;
   if(sin>0)return{motivo:'SESIONES_SIN_COMENTAR',prioridad:2,texto:sin===1?'1 sesión reciente que no has comentado':`${sin} sesiones recientes que no has comentado`};
-  const vencida=ultimaRutina>0&&dias(ahora-ultimaRutina)>=REV.graciaRutina;
+  const vencida=!enPausa&&ultimaRutina>0&&dias(ahora-Math.max(ultimaRutina,finPausa))>=REV.graciaRutina;
   if(ult==null)return vencida?{motivo:'RUTINA_SIN_ESTRENAR',prioridad:1,texto:'Aún no ha registrado ninguna sesión con la rutina que le mandaste'}:null;
   if(vencida&&ult<ultimaRutina)return{motivo:'RUTINA_SIN_ESTRENAR',prioridad:1,texto:'No ha registrado ninguna sesión desde que le mandaste la última rutina'};
   return null}
@@ -8479,12 +8486,13 @@ async function cargarRevision(){
   if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario||!Array.isArray(SOCIAL.alumnos))return;
   const yo=CUENTA.usuario.uid;if(REVISION&&REVISION.para===yo)return;
   const lista=SOCIAL.alumnos.slice(0,40);
-  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],patrones:[],incompleta:false};
-  const {fs,db}=fb,ahora=Date.now(),respuestas=[],patrones=[];let incompleta=false;
+  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],patrones:[],enPausa:[],incompleta:false};
+  const {fs,db}=fb,ahora=Date.now(),respuestas=[],patrones=[],enPausa=[];let incompleta=false;
   const res=await Promise.all(lista.map(async a=>{
-    let permisos;
-    try{const d=await fs.getDoc(fs.doc(db,'users',a.uid,'mentores',yo));if(!d.exists())return null;permisos=d.data().permisos}
+    let permisos,pausaHasta=0;
+    try{const d=await fs.getDoc(fs.doc(db,'users',a.uid,'mentores',yo));if(!d.exists())return null;permisos=d.data().permisos;pausaHasta=Math.max(0,Number(d.data().pausaHasta)||0)}
     catch(e){incompleta=true;return null}
+    if(pausaHasta>ahora)enPausa.push({nombre:a.nombre||'Alumno',hasta:pausaHasta});
     if(permisos&&permisos.entrenamientos===false)return null;
     let ses,datos;
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(40)));
@@ -8502,17 +8510,19 @@ async function cargarRevision(){
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo)));
       ult=Math.max(0,...q.docs.map(x=>x.data()).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
     catch(e){incompleta=true}
-    const av=evaluarRevision(ses,ult,ahora);
+    const av=evaluarRevision(ses,ult,ahora,pausaHasta);
     return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));
   if(!REVISION||REVISION.para!==yo)return;
-  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),patrones,incompleta};
+  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),patrones,enPausa:enPausa.sort((a,b)=>a.hasta-b.hasta),incompleta};
   if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();
 }
 
 /* Datos de ejemplo para la cuenta de prueba: tres alumnos con una razón cada uno y uno al día. */
 function revisionDemo(){
   const h=Date.now(),d=864e5,s=(dias,c)=>dias.map(x=>({fecha:h-x*d,comentada:c}));
-  const al=[['Alejandro',s([12,15,19],true),0],['Marta',s([1,3,5],false).concat(s([8,10],true)),0],['David',[],h-7*d],['Lucía',s([2,4,6],true),0]];
+  const al=[['Alejandro',s([12,15,19],true),0],['Marta',s([1,3,5],false).concat(s([8,10],true)),0],['David',[],h-7*d],['Lucía',s([2,4,6],true),0],
+    // I220: Nuria lleva 16 días sin registrar, pero avisó de una pausa planificada: no sale como aviso.
+    ['Nuria',s([16,18,21],true),0,h+5*d]];
   SOCIAL.alumnos=al.map(([n])=>({uid:'demo-'+n,nombre:n,friendCode:'',demo:true}));
   // Respuestas de ejemplo; la de Lucía es el caso del dosier (§06): la prensa que no existe en la sede nueva.
   const resp=[['Lucía',2,'Veo que cambiaste la prensa por sentadilla dos veces. ¿Estaba ocupada o no la tienes en esta sala?','En la sede nueva no hay prensa.',1],
@@ -8523,7 +8533,7 @@ function revisionDemo(){
     {sustituciones:[sm('Remo en máquina','Remo con mancuerna')],ocupados:['Jalón al pecho']},{},
     {sustituciones:[sm('Remo en máquina','Remo con mancuerna')]},{ocupados:['Jalón al pecho']},
     {sustituciones:[sm('Remo en máquina','Remo con mancuerna')]}]);
-  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),patrones:[{uid:'demo-Marta',nombre:'Marta',...pm}],incompleta:false};
+  REVISION={para:'demo',enPausa:al.filter(x=>x[3]>h).map(x=>({nombre:x[0],hasta:x[3]})),avisos:al.map(([n,ses,r,p])=>{const av=evaluarRevision(ses,r,h,p||0);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),patrones:[{uid:'demo-Marta',nombre:'Marta',...pm}],incompleta:false};
 }
 
 function htmlRevision(){
@@ -8541,6 +8551,7 @@ function htmlRevision(){
       <button type="button" class="btn btn-sec btn-peq" data-rev-aplazar="${esc(a.uid)}" data-motivo="${a.motivo}">Aplazar</button></li>`).join('')}</ul>`
       :`<p class="rev-vacio">${REVISION.avisos.length?'Lo que queda pendiente lo has aplazado tú.':'Todo al día: ninguno de tus alumnos cumple ahora ninguna de las tres razones.'}</p>`}
     ${REVISION.incompleta?'<p class="nota" style="margin-top:10px">De alguno de tus alumnos no se ha podido comprobar nada. Puede que falte red: la lista está incompleta.</p>':''}
+    ${(REVISION.enPausa||[]).length?`<p class="rev-pausa">En pausa planificada: ${REVISION.enPausa.map(p=>`${esc(String(p.nombre).trim().split(/\s+/)[0])} hasta el ${revFecha(p.hasta)}`).join(', ')}. Te lo avisó desde la app: mientras dure no sale aquí por no registrar.</p>`:''}
     ${apl.length?`<details class="rev-apl"><summary>Revisiones aplazadas · ${apl.length}</summary><ul>${apl.map(a=>`<li><span><b>${esc(a.nombre)}</b><small>${esc(revRazon(a.est.ap.r))} · hasta el ${revFecha(a.est.ap.hasta)}</small></span><button type="button" class="btn btn-sec btn-peq" data-rev-mostrar="${esc(a.uid)}" data-motivo="${a.motivo}">Volver a mostrar</button></li>`).join('')}</ul></details>`:''}
   </div>`;
 }
