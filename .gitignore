@@ -14,3 +14,8 @@ test.html
 PLAN.md
 DONE*.md
 PLAN.*.md
+
+# intro: dependencias y banco de pruebas
+intro/node_modules
+intro/prueba.js
+intro/out

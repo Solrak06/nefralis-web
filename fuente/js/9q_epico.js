@@ -46,10 +46,10 @@ VISTAS.push('cuenta');
 /* ───────── vídeo de la presentación ───────── */
 (function(){
   const v=$('#introVideo');if(!v)return;
-  let visible=true;const quiereSonar=()=>!sinMovimiento();
+  let visible=true;const quiereSonar=()=>!sinMovimiento()&&!tapada();
   const ajusta=()=>{if(quiereSonar()&&visible&&vistaActual==='inicio'&&!document.hidden){const p=v.play();p&&p.catch(()=>{})}else v.pause()};
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;ajusta()},{threshold:.05}).observe(v);
-  document.addEventListener('visibilitychange',ajusta);
+  document.addEventListener('visibilitychange',ajusta);document.addEventListener('nefralis:umbral',ajusta);
   {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
   ajusta();
   $('#introBaja').onclick=e=>{e.preventDefault();$('.portal').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
@@ -65,7 +65,7 @@ VISTAS.push('cuenta');
     const n=Math.min(130,Math.round(W*H/16000));P=[];
     for(let i=0;i<n;i++){const z=Math.random();P.push({x:Math.random()*W,y:Math.random()*H,z:.3+z*.7,r:.5+z*1.5,f:Math.random()*6.28,oro:Math.random()<.42,vx:0,vy:0})}}
   function frame(t){
-    requestAnimationFrame(frame);if(!vivo||ap.quieto)return;
+    requestAnimationFrame(frame);if(!vivo||ap.quieto||tapada())return;
     const T=(t-t0)/1000,k=Math.min(intensidad(),1.5);
     const dy=scrollY-ys;ys=scrollY;vs+=(dy-vs)*.2;
     cx.clearRect(0,0,W,H);if(k<=0)return;

@@ -7,7 +7,7 @@
     part=[];const n=Math.round(W*H/9000);for(let i=0;i<n;i++)part.push({x:Math.random()*W,y:Math.random()*H,z:[.35,.65,1][i%3],r:Math.random()*1.4+.3,f:Math.random()*6.28})}
   function frame(t){
     requestAnimationFrame(frame);
-    if(!vivo||vistaActual!=='inicio'||!W)return;
+    if(!vivo||vistaActual!=='inicio'||!W||tapada())return;
     const k=intensidad(),T=(t-t0)/1000,[r,g,b]=hexRgb(ap.color);
     cx.clearRect(0,0,W,H);cx.save();cx.globalCompositeOperation='lighter';
     for(let i=0;i<5;i++){const a=-.55+i*.27+Math.sin(T*.12+i)*.05,len=H*1.4,ox=W*.72,oy=-40;

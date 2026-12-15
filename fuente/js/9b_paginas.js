@@ -2,6 +2,10 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.8',f:'15 de diciembre de 2026',t:'Nadie nace esculpido',p:[
+  'N:Al entrar, una brasa parte un bloque de mármol a golpes, aparece el busto y la oscuridad se rompe para dejar ver la portada.',
+  'N:Se ve una vez por visita y se salta con un clic, una tecla o la rueda.',
+  'M:Con «menos movimiento», ahorro de datos o entrando por un enlace directo, la web se abre sin ella.']},
  {v:'6.7',f:'15 de diciembre de 2026',t:'Barra de arriba más clara',p:[
   'M:Logo del busto de perfil, el de la app.',
   'M:Entrenadores y Gimnasios pasan a la barra de arriba, con «La app» a la vista.',

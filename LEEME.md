@@ -58,6 +58,30 @@ El vídeo de fondo es `assets/video/presentacion.mp4` (los 7,5 primeros segundos
 `videos/001_presentacion/exports/presentacion.mp4`, sin audio y sin la tarjeta final) y su póster `presentacion.jpg`.
 Redes y últimos vídeos: constantes `REDES` y `VIDEOS` en `fuente/js/9q_epico.js` (Instagram está sin enlace).
 
+## La intro (desde la v6.8)
+
+«Nadie nace esculpido»: una brasa golpea un bloque de mármol, lo parte, aparece el busto con oro en los surcos, graba
+NEFRALIS y la oscuridad se rompe en placas; el busto, el nombre, el rombo y el lema vuelan a su sitio exacto en la portada.
+Dura 6,75 s. Es una composición de **Remotion** que se reproduce en vivo en la página (no hay MP4) sobre un motor WebGL2 propio.
+
+| Archivo | Qué es |
+|---|---|
+| `fuente/umbral.js` | Va en la cabecera: decide si se ve, la carga y abre la página pase lo que pase. |
+| `fuente/styles_v73_umbral.css` | La brasa de espera, el botón «Saltar» y el relevo con la portada. |
+| `intro/src/tiempos.ts`, `guion.ts` | **Lo que se toca para retocarla**: los tiempos, la cámara, la luz y los destinos. |
+| `intro/src/rocas.ts`, `sombras.ts`, `escena.ts` | Bloque y física de los trozos, sombreadores y dibujo. |
+| `intro/src/Intro.tsx`, `web.tsx`, `Root.tsx` | La composición, su montaje en la web y las de Remotion Studio. |
+| `intro/piezas.py` | Saca del busto y de las fuentes las texturas de `assets/intro/` y `intro/src/piezas.ts`. |
+| `assets/intro/` | Lo que se publica (unos 300 KB comprimido). Se genera; no se edita. |
+
+- **Cambiarla:** edita `intro/src/`, luego `node intro/construir.mjs` y `python herramientas/construir.py`.
+- **Verla en Remotion Studio:** `cd intro` y `npm run estudio`. `intro/node_modules` es un enlace al de
+  `Videos/009_presentacion_escalones`; en otro equipo, `npm install` dentro de `intro/`.
+- **Cuándo se ve:** una vez por sesión y solo entrando por la portada. No sale con «menos movimiento», ahorro de datos, red 2G/3G,
+  equipos con menos de 3 GB, buscadores, ni si no hay WebGL2. Si no arranca en 6 s, la página se abre sin ella.
+- **Para probar:** `?intro` la fuerza, `?intro=4.9` la deja parada en ese segundo y `?sinintro` la quita.
+- La resolución se ajusta sola al equipo. El vídeo de la portada espera a que la marca aterrice.
+
 ## Desde la v5.1
 
 - **Mapa muscular** (`fuente/js/9e_mapa.js`): estatua de mármol. Se dibuja media figura y se refleja; cada zona es `[músculo, forma, central]`.

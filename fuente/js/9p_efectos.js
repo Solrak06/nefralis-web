@@ -2,9 +2,9 @@
 const sinMovimiento=()=>reducido||!!ap.quieto;
 const conRaton=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-/* telón con el nombre, solo la primera vez de cada sesión */
+/* telón con el nombre, solo la primera vez de cada sesión (y solo si no se ha visto la intro) */
 (function(){let visto=false;try{visto=sessionStorage.getItem('nef_telon')==='1';sessionStorage.setItem('nef_telon','1')}catch(e){visto=true}
-  if(visto||sinMovimiento())return;const t=document.createElement('div');t.className='telon';t.setAttribute('aria-hidden','true');t.innerHTML='<span>NEFRALIS</span>';
+  if(visto||sinMovimiento()||document.documentElement.classList.contains('con-umbral'))return;const t=document.createElement('div');t.className='telon';t.setAttribute('aria-hidden','true');t.innerHTML='<span>NEFRALIS</span>';
   document.body.appendChild(t);const fuera=()=>t.remove();t.onclick=fuera;setTimeout(fuera,1900)})();
 
 /* aurora del acento detrás de todo */

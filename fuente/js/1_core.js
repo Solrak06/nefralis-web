@@ -1,6 +1,7 @@
 /* ═════════════ Núcleo: utilidades, datos, apariencia, navegación, guardado ═════════════ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tapada=()=>{const c=document.documentElement.classList;return c.contains('umbral-viva')&&!c.contains('umbral-posa')};   // mientras se ve la intro no se anima nada debajo: la portada arranca cuando la marca llega a su sitio
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number(n).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fmtKg=n=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:2});

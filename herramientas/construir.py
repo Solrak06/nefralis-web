@@ -17,6 +17,14 @@ DESCRIPCION = ("Calorías y macros de los alimentos, niveles de fuerza por ejerc
                "tu comida y tu progreso.")
 BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_paginas.py
 
+# La intro de la portada: quien decide si se ve (fuente/umbral.js) va en la cabecera, antes de las hojas de estilo para
+# no esperar por ellas. Su paquete sale de intro/ (ver LEEME) y lleva la huella de los archivos para no quedarse en caché.
+import hashlib, re
+huella = hashlib.sha1(b''.join(open(os.path.join(web, 'assets', 'intro', n), 'rb').read() for n in ('intro.js', 'contornos.webp', 'volumen.webp'))).hexdigest()[:8]
+umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)
+UMBRAL = ('<div id="umbral"><div class="umbral-brasa" aria-hidden="true"><i></i><i></i></div><div class="umbral-obra" aria-hidden="true"></div>'
+          '<button type="button" class="umbral-salta">Saltar</button></div>\n')
+
 js = '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'js', '*.js'))))
 # Datos estructurados de la portada: qué es el sitio y de quién. Solo lo que se ve en la página
 # (sin precio ni valoraciones de la app: no hay dato). Las redes son las de fuente/js/9q_epico.js.
@@ -52,6 +60,7 @@ cabeza = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 {ld_html}<link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
+<script>{umbral}</script>
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
 <link rel="stylesheet" href="assets/sitio.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +71,7 @@ import datetime
 sello = '<!-- construida ' + datetime.datetime.now().strftime('%Y-%m-%d %H:%M') + ' -->\n'
 partes = [
     cabeza + sello,
-    '<style>\n' + '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))) + '\n</style>\n</head>\n<body>\n',
+    '<style>\n' + '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
     leer(os.path.join(fuente, 'body.html')),
     '\n<script id="datosFrases" type="application/json">' + leer(os.path.join(datos, 'frases.json')) + '</script>\n',
     '<script id="datosCatalogo" type="application/json">' + leer(os.path.join(datos, 'catalogo.json')) + '</script>\n',
