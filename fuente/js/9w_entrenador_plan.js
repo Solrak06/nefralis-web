@@ -18,7 +18,9 @@ async function panelEntrenador(z,uid){
   z.innerHTML=`<span class="sub" style="margin-top:24px">Plan de nutrición para tu alumno</span><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
   let plan=null,leido=true,ses=[];
   try{const d=await fs.getDoc(ref);plan=d.exists()?d.data():null}catch(e){leido=false}
-  try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(6)));ses=q.docs.map(x=>Object.assign({id:x.id},x.data()))}catch(e){}
+  try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(10)));ses=q.docs.map(x=>Object.assign({id:x.id},x.data()))}catch(e){}
+  // I207 — patrones con las 10 últimas; para comentar se siguen enseñando las 6 primeras
+  const pats=patronesDe(ses).cambios.slice(0,3),sesC=ses.slice(0,6);
   if(!z.isConnected)return;
   const v=k=>plan&&plan[k]!=null?plan[k]:'';
   const campo=(k,t,ph,extra='')=>`<label class="campo"><span class="etq">${t}</span><input name="${k}" type="number" inputmode="numeric" step="1" min="${PLAN_LIM[k][0]}" max="${PLAN_LIM[k][1]}" value="${esc(v(k))}" placeholder="${ph}" ${extra}></label>`;
@@ -32,8 +34,11 @@ async function panelEntrenador(z,uid){
       <div id="entPlanMsg" aria-live="polite" style="margin-top:10px"></div>
       <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="submit">${plan?'Enviar plan nuevo':'Enviar propuesta'}</button>${plan?'<button class="btn btn-sec btn-peq" type="button" id="entPlanQuitar">Retirar mi plan</button>':''}</div>
     </form>
-    ${ses.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${ses.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
+    ${pats.length?`<div class="pat-ent"><span class="sub">Se repite en sus últimas sesiones</span>${pats.map((r,i)=>`<p class="pat-l">Cambió <b>${esc(r.de)}</b> por <b>${esc(r.a)}</b> en ${r.veces} sesiones.</p>
+      <button type="button" class="btn btn-sec btn-peq" data-pat-preguntar="${i}">Escribirle la pregunta</button>`).join('')}<p class="tenue" style="font-size:13px;margin-top:8px">La pregunta se escribe en la sesión más reciente con ese cambio. Revísala y pulsa «Guardar comentario»: no se envía sola.</p></div>`:''}
+    ${sesC.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${sesC.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
       <textarea class="input" rows="2" maxlength="500" placeholder="Escribe un comentario para tu alumno…">${esc(String(s.comentarioEntrenador||''))}</textarea>
+      ${sustDe(s).length||ocupDe(s).length?`<div class="ent-cambios"><span>Cambios de ese día</span>${sustDe(s).map(c=>`<p>${esc(c.de)} → ${esc(c.a)}${c.fija?' · cambiado en su rutina':''}</p>`).join('')}${ocupDe(s).map(o=>`<p class="tenue">Estaba ocupado: ${esc(o)}</p>`).join('')}</div>`:''}
       ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
       ${!s.respuestaAlumno&&vistaIndicacion(s)?`<p class="ent-vista">La vio al empezar a entrenar · ${new Date(vistaIndicacion(s)).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>`:''}
       <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-guardar>Guardar comentario</button><span class="ent-com-msg" aria-live="polite"></span></div></div>`).join('')}</div>`:''}`;
@@ -58,6 +63,12 @@ async function panelEntrenador(z,uid){
   const q=$('#entPlanQuitar',z);
   if(q)q.onclick=async()=>{q.disabled=true;try{await fs.deleteDoc(ref);toast('Plan retirado');const n=z.cloneNode(false);z.replaceWith(n);panelEntrenador(n,uid)}catch(err){pon('No se ha podido retirar el plan.');q.disabled=false}};
   z.addEventListener('click',async e=>{
+    const pq=e.target.closest('[data-pat-preguntar]');
+    if(pq){const r=pats[+pq.dataset.patPreguntar];if(!r)return;
+      const s=sesC.find(x=>sustDe(x).some(c=>sustClave(c.de)===sustClave(r.de)&&sustClave(c.a)===sustClave(r.a)))||sesC[0];
+      const caja=s&&z.querySelector(`.ent-com[data-id="${CSS.escape(String(s.id))}"]`);if(!caja)return;
+      const ta=$('textarea',caja);ta.value=indicacionSugerida(r);caja.scrollIntoView({block:'center',behavior:'smooth'});ta.focus();
+      $('.ent-com-msg',caja).textContent='Sin guardar';return}
     const b=e.target.closest('[data-guardar]');if(!b)return;
     const caja=b.closest('.ent-com'),txt=$('textarea',caja).value.trim(),m=$('.ent-com-msg',caja);b.disabled=true;m.textContent='';
     try{

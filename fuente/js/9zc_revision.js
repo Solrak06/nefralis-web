@@ -43,8 +43,8 @@ async function cargarRevision(){
   if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario||!Array.isArray(SOCIAL.alumnos))return;
   const yo=CUENTA.usuario.uid;if(REVISION&&REVISION.para===yo)return;
   const lista=SOCIAL.alumnos.slice(0,40);
-  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],incompleta:false};
-  const {fs,db}=fb,ahora=Date.now(),respuestas=[];let incompleta=false;
+  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],patrones:[],incompleta:false};
+  const {fs,db}=fb,ahora=Date.now(),respuestas=[],patrones=[];let incompleta=false;
   const res=await Promise.all(lista.map(async a=>{
     let permisos;
     try{const d=await fs.getDoc(fs.doc(db,'users',a.uid,'mentores',yo));if(!d.exists())return null;permisos=d.data().permisos}
@@ -58,6 +58,9 @@ async function cargarRevision(){
     // Respuestas a MIS indicaciones (dosier §06, zona «Hoy»): que diez sesiones antiguas no tapen una respuesta reciente.
     respuestas.push(...datos.filter(s=>String(s.respuestaAlumno||'').trim()&&String(s.comentarioEntrenador||'').trim()&&(!s.comentarioEntrenadorUid||s.comentarioEntrenadorUid===yo))
       .map(s=>({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',fecha:Number(s.fecha),comentario:String(s.comentarioEntrenador),respuesta:String(s.respuestaAlumno),en:Number(s.respuestaAlumnoEn)||Number(s.fecha)})));
+    // Cambios de ejercicio que se repiten en sus 10 últimas sesiones (los anota la app desde la 6.5, I207).
+    const pat=patronesDe(datos.slice(0,10));
+    if(pat.cambios.length||pat.ocupados.length)patrones.push({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',...pat});
     let ult=0;
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));
       ult=Math.max(0,...q.docs.map(x=>x.data()).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
@@ -65,7 +68,7 @@ async function cargarRevision(){
     const av=evaluarRevision(ses,ult,ahora);
     return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));
   if(!REVISION||REVISION.para!==yo)return;
-  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),incompleta};
+  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),patrones,incompleta};
   if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();
 }
 
@@ -78,7 +81,12 @@ function revisionDemo(){
   const resp=[['Lucía',2,'Veo que cambiaste la prensa por sentadilla dos veces. ¿Estaba ocupada o no la tienes en esta sala?','En la sede nueva no hay prensa.',1],
     ['Marta',5,'Esta semana baja a 3 series de sentadilla y cuéntame cómo va la rodilla.','Hecho. La rodilla mucho mejor, sin molestias.',4]]
     .map(([n,dias,c,r,hace])=>({uid:'demo-'+n,nombre:n,fecha:h-dias*d,comentario:c,respuesta:r,en:h-hace*d}));
-  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),incompleta:false};
+  // Patrón de ejemplo: Marta cambia el remo en máquina por el de mancuerna y encuentra ocupado el jalón.
+  const sm=(de,a)=>({de,a,fija:false}),pm=patronesDe([
+    {sustituciones:[sm('Remo en máquina','Remo con mancuerna')],ocupados:['Jalón al pecho']},{},
+    {sustituciones:[sm('Remo en máquina','Remo con mancuerna')]},{ocupados:['Jalón al pecho']},
+    {sustituciones:[sm('Remo en máquina','Remo con mancuerna')]}]);
+  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),patrones:[{uid:'demo-Marta',nombre:'Marta',...pm}],incompleta:false};
 }
 
 function htmlRevision(){
@@ -122,6 +130,33 @@ function htmlRespuestas(){
     <div class="rev-cab"><span class="sub">Respuestas de tus alumnos${nuevas.length?' · '+nuevas.length+(nuevas.length===1?' nueva':' nuevas'):''}</span></div>
     ${nuevas.length?`<ul class="resp-lista">${nuevas.map(r=>fila(r,true)).join('')}</ul>`:'<p class="rev-vacio">Las has leído todas. Las nuevas aparecerán aquí, por delante de las sesiones antiguas.</p>'}
     ${viejas.length?`<details class="rev-apl"><summary>Ya leídas · ${viejas.length}</summary><ul class="resp-lista">${viejas.map(r=>fila(r,false)).join('')}</ul></details>`:''}
+  </div>`;
+}
+
+/* ── Cambios que se repiten (dosier §06: «Veo que cambiaste la prensa por sentadilla dos veces…») ──
+   Copia de SustitucionesSesion.kt: la app guarda en cada sesión los ejercicios cambiados (de → a) y los que
+   estaban ocupados. Un cambio en 2 o más de sus 10 últimas sesiones se enseña con la pregunta propuesta,
+   para revisarla y guardarla como comentario de una sesión. No se envía nada solo. */
+const sustClave=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function sustDe(s){return(Array.isArray(s&&s.sustituciones)?s.sustituciones:[]).map(x=>({de:String(x&&x.de||'').trim(),a:String(x&&x.a||'').trim(),fija:!!(x&&x.fija)})).filter(x=>x.de&&x.a)}
+function ocupDe(s){return(Array.isArray(s&&s.ocupados)?s.ocupados:[]).map(x=>String(x||'').trim()).filter(Boolean)}
+function patronesDe(sesiones,minimo=2){
+  const cuenta=(listas,clave)=>{const m=new Map();for(const l of listas){const vistas=new Set();for(const x of l){const k=clave(x);if(vistas.has(k))continue;vistas.add(k);const e=m.get(k);if(e)e.veces++;else m.set(k,{x,veces:1})}}
+    return[...m.values()].filter(e=>e.veces>=minimo).sort((a,b)=>b.veces-a.veces)};
+  return{cambios:cuenta(sesiones.map(sustDe),x=>sustClave(x.de)+'>'+sustClave(x.a)).map(e=>({de:e.x.de,a:e.x.a,veces:e.veces})),
+    ocupados:cuenta(sesiones.map(ocupDe),sustClave).map(e=>({e:e.x,veces:e.veces}))}}
+const VECES={2:'dos veces',3:'tres veces',4:'cuatro veces'};
+const indicacionSugerida=r=>`Veo que cambiaste ${r.de} por ${r.a} ${VECES[r.veces]||r.veces+' veces'}. ¿Estaba ocupado o no lo hay en tu sala?`;
+function htmlPatrones(){
+  if(!REVISION||REVISION.cargando||!(REVISION.patrones||[]).length)return'';
+  const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
+  return `<div class="rev-caja pat-caja">
+    <div class="rev-cab"><span class="sub">Cambios que se repiten · ${REVISION.patrones.length}</span></div>
+    <p class="pat-int">Ejercicios que tus alumnos cambian o encuentran ocupados una y otra vez. Antes de suponer nada, pregúntales.</p>
+    <ul class="resp-lista">${REVISION.patrones.map(p=>`<li class="resp-f"><span class="pf">${pf(p)}</span><div class="resp-t"><b>${esc(p.nombre)}</b>
+      ${p.cambios.slice(0,3).map(c=>`<p class="pat-l">Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b> en ${c.veces} sesiones</p>`).join('')}
+      ${p.ocupados.slice(0,3).map(o=>`<p class="pat-l pat-o">${esc(o.e)} estaba ocupado en ${o.veces} sesiones</p>`).join('')}
+      <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(p.uid)}" data-rol="alumno">Ver sus sesiones y preguntarle</button></div></div></li>`).join('')}</ul>
   </div>`;
 }
 

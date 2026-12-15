@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 01:16 -->
+<!-- construida 2026-12-15 01:28 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2735,6 +2735,18 @@ body:has(#v-cuenta.activa .acceso) .muelle,body:has(#v-cuenta.activa .acceso-esp
 .imp-def{opacity:.55;text-decoration:underline dotted;text-underline-offset:3px}
 .imp-ind{color:var(--accent)}
 .imp-nota{margin-top:6px}
+/* v6.5 · Cambios que se repiten (dosier §06) */
+.pat-caja{margin-top:14px}
+.pat-int{font-size:14px;color:var(--fg-2);margin:8px 0 4px;max-width:62ch}
+.pat-l{font-size:14.5px;margin:4px 0 0;color:var(--fg)}
+.pat-l b{font-weight:650}
+.pat-o{color:var(--fg-2)}
+.pat-ent{margin-top:24px;padding:14px 16px;border-radius:12px;border:1px solid rgba(77,182,220,.28);background:rgba(77,182,220,.06)}
+.pat-ent .btn{margin-top:8px}
+.ent-cambios{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.035)}
+.ent-cambios span{display:block;font-size:12px;letter-spacing:.06em;color:var(--fg-2);margin-bottom:2px}
+.ent-cambios p{font-size:14px;margin:2px 0}
+
 
 </style>
 </head>
@@ -5510,6 +5522,7 @@ const VERSIONES_WEB=[
   'N:Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.',
   'N:Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.',
   'N:Importar texto entiende las repeticiones y el descanso («Sentadilla 3 x 8–10, 90 s», «1:30», «2 min»), «por lado», «AMRAP», el peso («@ 100 kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.',
+  'N:Para entrenadores: «Cambios que se repiten» avisa cuando un alumno cambia el mismo ejercicio, o lo encuentra ocupado, en dos o más de sus últimas sesiones, y en la ficha de cada sesión se ve qué cambió ese día. «Escribirle la pregunta» deja escrita una pregunta para que la revises antes de guardarla. Hace falta la app 6.5 en el móvil del alumno.',
   'M:Importar texto: «Zancadas 3x12 por lado» o «Plancha 3x45 s» ya no crean un ejercicio propio con «por lado» o «s» en el nombre, y la fila de cabecera de una hoja no se toma como ejercicio.',
   'M:En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda. Antes te sacaba de la sección y dejaba el diálogo abierto encima.',
   'M:Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.',
@@ -7367,7 +7380,7 @@ function vistaPest(d,r,demo){
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
+    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas()+htmlPatrones():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Tienen que pedírtelo desde tu perfil en la app.</p>'}</div>`;
     h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídeselo desde su perfil en la app.</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
@@ -7702,7 +7715,7 @@ function pintarEntrenadores(){
   if(!dentro)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Entra con tu cuenta de entrenador</h3><p>Verás aquí a tus alumnos, con sus últimas sesiones, su constancia y sus mejores marcas, en una pantalla grande.</p></div><a class="btn btn-pri" href="#cuenta">Entrar</a></div>`;
   else if(!esEnt)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Tu cuenta no tiene activado el modo entrenador</h3><p>Actívalo en la app (Ajustes → Social → Modo Entrenador Personal) y vuelve: tus alumnos aparecerán aquí.</p></div><a class="btn btn-sec" href="#cuenta">Mi cuenta</a></div>`;
   else if(al===null)panel=`<div class="ent-panel"><div class="esqueleto" style="height:90px;flex:1"></div></div>`;
-  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
+  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas()+htmlPatrones():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida desde tu perfil en la app y lo aceptes, aparecerá aquí.</p>'}</div>`;
   raiz.innerHTML=`
   <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
     <span class="eyebrow-oro">Para entrenadores personales</span>
@@ -7792,7 +7805,9 @@ async function panelEntrenador(z,uid){
   z.innerHTML=`<span class="sub" style="margin-top:24px">Plan de nutrición para tu alumno</span><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
   let plan=null,leido=true,ses=[];
   try{const d=await fs.getDoc(ref);plan=d.exists()?d.data():null}catch(e){leido=false}
-  try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(6)));ses=q.docs.map(x=>Object.assign({id:x.id},x.data()))}catch(e){}
+  try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(10)));ses=q.docs.map(x=>Object.assign({id:x.id},x.data()))}catch(e){}
+  // I207 — patrones con las 10 últimas; para comentar se siguen enseñando las 6 primeras
+  const pats=patronesDe(ses).cambios.slice(0,3),sesC=ses.slice(0,6);
   if(!z.isConnected)return;
   const v=k=>plan&&plan[k]!=null?plan[k]:'';
   const campo=(k,t,ph,extra='')=>`<label class="campo"><span class="etq">${t}</span><input name="${k}" type="number" inputmode="numeric" step="1" min="${PLAN_LIM[k][0]}" max="${PLAN_LIM[k][1]}" value="${esc(v(k))}" placeholder="${ph}" ${extra}></label>`;
@@ -7806,8 +7821,11 @@ async function panelEntrenador(z,uid){
       <div id="entPlanMsg" aria-live="polite" style="margin-top:10px"></div>
       <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="submit">${plan?'Enviar plan nuevo':'Enviar propuesta'}</button>${plan?'<button class="btn btn-sec btn-peq" type="button" id="entPlanQuitar">Retirar mi plan</button>':''}</div>
     </form>
-    ${ses.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${ses.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
+    ${pats.length?`<div class="pat-ent"><span class="sub">Se repite en sus últimas sesiones</span>${pats.map((r,i)=>`<p class="pat-l">Cambió <b>${esc(r.de)}</b> por <b>${esc(r.a)}</b> en ${r.veces} sesiones.</p>
+      <button type="button" class="btn btn-sec btn-peq" data-pat-preguntar="${i}">Escribirle la pregunta</button>`).join('')}<p class="tenue" style="font-size:13px;margin-top:8px">La pregunta se escribe en la sesión más reciente con ese cambio. Revísala y pulsa «Guardar comentario»: no se envía sola.</p></div>`:''}
+    ${sesC.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${sesC.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
       <textarea class="input" rows="2" maxlength="500" placeholder="Escribe un comentario para tu alumno…">${esc(String(s.comentarioEntrenador||''))}</textarea>
+      ${sustDe(s).length||ocupDe(s).length?`<div class="ent-cambios"><span>Cambios de ese día</span>${sustDe(s).map(c=>`<p>${esc(c.de)} → ${esc(c.a)}${c.fija?' · cambiado en su rutina':''}</p>`).join('')}${ocupDe(s).map(o=>`<p class="tenue">Estaba ocupado: ${esc(o)}</p>`).join('')}</div>`:''}
       ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
       ${!s.respuestaAlumno&&vistaIndicacion(s)?`<p class="ent-vista">La vio al empezar a entrenar · ${new Date(vistaIndicacion(s)).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>`:''}
       <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-guardar>Guardar comentario</button><span class="ent-com-msg" aria-live="polite"></span></div></div>`).join('')}</div>`:''}`;
@@ -7832,6 +7850,12 @@ async function panelEntrenador(z,uid){
   const q=$('#entPlanQuitar',z);
   if(q)q.onclick=async()=>{q.disabled=true;try{await fs.deleteDoc(ref);toast('Plan retirado');const n=z.cloneNode(false);z.replaceWith(n);panelEntrenador(n,uid)}catch(err){pon('No se ha podido retirar el plan.');q.disabled=false}};
   z.addEventListener('click',async e=>{
+    const pq=e.target.closest('[data-pat-preguntar]');
+    if(pq){const r=pats[+pq.dataset.patPreguntar];if(!r)return;
+      const s=sesC.find(x=>sustDe(x).some(c=>sustClave(c.de)===sustClave(r.de)&&sustClave(c.a)===sustClave(r.a)))||sesC[0];
+      const caja=s&&z.querySelector(`.ent-com[data-id="${CSS.escape(String(s.id))}"]`);if(!caja)return;
+      const ta=$('textarea',caja);ta.value=indicacionSugerida(r);caja.scrollIntoView({block:'center',behavior:'smooth'});ta.focus();
+      $('.ent-com-msg',caja).textContent='Sin guardar';return}
     const b=e.target.closest('[data-guardar]');if(!b)return;
     const caja=b.closest('.ent-com'),txt=$('textarea',caja).value.trim(),m=$('.ent-com-msg',caja);b.disabled=true;m.textContent='';
     try{
@@ -8230,8 +8254,8 @@ async function cargarRevision(){
   if(CUENTA.estado!=='dentro'||!fb||!CUENTA.usuario||!Array.isArray(SOCIAL.alumnos))return;
   const yo=CUENTA.usuario.uid;if(REVISION&&REVISION.para===yo)return;
   const lista=SOCIAL.alumnos.slice(0,40);
-  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],incompleta:false};
-  const {fs,db}=fb,ahora=Date.now(),respuestas=[];let incompleta=false;
+  REVISION={para:yo,cargando:true,avisos:[],respuestas:[],patrones:[],incompleta:false};
+  const {fs,db}=fb,ahora=Date.now(),respuestas=[],patrones=[];let incompleta=false;
   const res=await Promise.all(lista.map(async a=>{
     let permisos;
     try{const d=await fs.getDoc(fs.doc(db,'users',a.uid,'mentores',yo));if(!d.exists())return null;permisos=d.data().permisos}
@@ -8245,6 +8269,9 @@ async function cargarRevision(){
     // Respuestas a MIS indicaciones (dosier §06, zona «Hoy»): que diez sesiones antiguas no tapen una respuesta reciente.
     respuestas.push(...datos.filter(s=>String(s.respuestaAlumno||'').trim()&&String(s.comentarioEntrenador||'').trim()&&(!s.comentarioEntrenadorUid||s.comentarioEntrenadorUid===yo))
       .map(s=>({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',fecha:Number(s.fecha),comentario:String(s.comentarioEntrenador),respuesta:String(s.respuestaAlumno),en:Number(s.respuestaAlumnoEn)||Number(s.fecha)})));
+    // Cambios de ejercicio que se repiten en sus 10 últimas sesiones (los anota la app desde la 6.5, I207).
+    const pat=patronesDe(datos.slice(0,10));
+    if(pat.cambios.length||pat.ocupados.length)patrones.push({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',...pat});
     let ult=0;
     try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));
       ult=Math.max(0,...q.docs.map(x=>x.data()).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
@@ -8252,7 +8279,7 @@ async function cargarRevision(){
     const av=evaluarRevision(ses,ult,ahora);
     return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));
   if(!REVISION||REVISION.para!==yo)return;
-  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),incompleta};
+  REVISION={para:yo,avisos:res.filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(respuestas,ahora),patrones,incompleta};
   if(vistaActual==='cuenta')pintarCuenta();if(vistaActual==='entrenadores')pintarEntrenadores();
 }
 
@@ -8265,7 +8292,12 @@ function revisionDemo(){
   const resp=[['Lucía',2,'Veo que cambiaste la prensa por sentadilla dos veces. ¿Estaba ocupada o no la tienes en esta sala?','En la sede nueva no hay prensa.',1],
     ['Marta',5,'Esta semana baja a 3 series de sentadilla y cuéntame cómo va la rodilla.','Hecho. La rodilla mucho mejor, sin molestias.',4]]
     .map(([n,dias,c,r,hace])=>({uid:'demo-'+n,nombre:n,fecha:h-dias*d,comentario:c,respuesta:r,en:h-hace*d}));
-  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),incompleta:false};
+  // Patrón de ejemplo: Marta cambia el remo en máquina por el de mancuerna y encuentra ocupado el jalón.
+  const sm=(de,a)=>({de,a,fija:false}),pm=patronesDe([
+    {sustituciones:[sm('Remo en máquina','Remo con mancuerna')],ocupados:['Jalón al pecho']},{},
+    {sustituciones:[sm('Remo en máquina','Remo con mancuerna')]},{ocupados:['Jalón al pecho']},
+    {sustituciones:[sm('Remo en máquina','Remo con mancuerna')]}]);
+  REVISION={para:'demo',avisos:al.map(([n,ses,r])=>{const av=evaluarRevision(ses,r,h);return av&&Object.assign({uid:'demo-'+n,nombre:n},av)}).filter(Boolean).sort((a,b)=>b.prioridad-a.prioridad),respuestas:respuestasRecientes(resp,h),patrones:[{uid:'demo-Marta',nombre:'Marta',...pm}],incompleta:false};
 }
 
 function htmlRevision(){
@@ -8309,6 +8341,33 @@ function htmlRespuestas(){
     <div class="rev-cab"><span class="sub">Respuestas de tus alumnos${nuevas.length?' · '+nuevas.length+(nuevas.length===1?' nueva':' nuevas'):''}</span></div>
     ${nuevas.length?`<ul class="resp-lista">${nuevas.map(r=>fila(r,true)).join('')}</ul>`:'<p class="rev-vacio">Las has leído todas. Las nuevas aparecerán aquí, por delante de las sesiones antiguas.</p>'}
     ${viejas.length?`<details class="rev-apl"><summary>Ya leídas · ${viejas.length}</summary><ul class="resp-lista">${viejas.map(r=>fila(r,false)).join('')}</ul></details>`:''}
+  </div>`;
+}
+
+/* ── Cambios que se repiten (dosier §06: «Veo que cambiaste la prensa por sentadilla dos veces…») ──
+   Copia de SustitucionesSesion.kt: la app guarda en cada sesión los ejercicios cambiados (de → a) y los que
+   estaban ocupados. Un cambio en 2 o más de sus 10 últimas sesiones se enseña con la pregunta propuesta,
+   para revisarla y guardarla como comentario de una sesión. No se envía nada solo. */
+const sustClave=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function sustDe(s){return(Array.isArray(s&&s.sustituciones)?s.sustituciones:[]).map(x=>({de:String(x&&x.de||'').trim(),a:String(x&&x.a||'').trim(),fija:!!(x&&x.fija)})).filter(x=>x.de&&x.a)}
+function ocupDe(s){return(Array.isArray(s&&s.ocupados)?s.ocupados:[]).map(x=>String(x||'').trim()).filter(Boolean)}
+function patronesDe(sesiones,minimo=2){
+  const cuenta=(listas,clave)=>{const m=new Map();for(const l of listas){const vistas=new Set();for(const x of l){const k=clave(x);if(vistas.has(k))continue;vistas.add(k);const e=m.get(k);if(e)e.veces++;else m.set(k,{x,veces:1})}}
+    return[...m.values()].filter(e=>e.veces>=minimo).sort((a,b)=>b.veces-a.veces)};
+  return{cambios:cuenta(sesiones.map(sustDe),x=>sustClave(x.de)+'>'+sustClave(x.a)).map(e=>({de:e.x.de,a:e.x.a,veces:e.veces})),
+    ocupados:cuenta(sesiones.map(ocupDe),sustClave).map(e=>({e:e.x,veces:e.veces}))}}
+const VECES={2:'dos veces',3:'tres veces',4:'cuatro veces'};
+const indicacionSugerida=r=>`Veo que cambiaste ${r.de} por ${r.a} ${VECES[r.veces]||r.veces+' veces'}. ¿Estaba ocupado o no lo hay en tu sala?`;
+function htmlPatrones(){
+  if(!REVISION||REVISION.cargando||!(REVISION.patrones||[]).length)return'';
+  const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
+  return `<div class="rev-caja pat-caja">
+    <div class="rev-cab"><span class="sub">Cambios que se repiten · ${REVISION.patrones.length}</span></div>
+    <p class="pat-int">Ejercicios que tus alumnos cambian o encuentran ocupados una y otra vez. Antes de suponer nada, pregúntales.</p>
+    <ul class="resp-lista">${REVISION.patrones.map(p=>`<li class="resp-f"><span class="pf">${pf(p)}</span><div class="resp-t"><b>${esc(p.nombre)}</b>
+      ${p.cambios.slice(0,3).map(c=>`<p class="pat-l">Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b> en ${c.veces} sesiones</p>`).join('')}
+      ${p.ocupados.slice(0,3).map(o=>`<p class="pat-l pat-o">${esc(o.e)} estaba ocupado en ${o.veces} sesiones</p>`).join('')}
+      <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(p.uid)}" data-rol="alumno">Ver sus sesiones y preguntarle</button></div></div></li>`).join('')}</ul>
   </div>`;
 }
 

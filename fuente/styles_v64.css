@@ -90,3 +90,15 @@
 .imp-def{opacity:.55;text-decoration:underline dotted;text-underline-offset:3px}
 .imp-ind{color:var(--accent)}
 .imp-nota{margin-top:6px}
+/* v6.5 · Cambios que se repiten (dosier §06) */
+.pat-caja{margin-top:14px}
+.pat-int{font-size:14px;color:var(--fg-2);margin:8px 0 4px;max-width:62ch}
+.pat-l{font-size:14.5px;margin:4px 0 0;color:var(--fg)}
+.pat-l b{font-weight:650}
+.pat-o{color:var(--fg-2)}
+.pat-ent{margin-top:24px;padding:14px 16px;border-radius:12px;border:1px solid rgba(77,182,220,.28);background:rgba(77,182,220,.06)}
+.pat-ent .btn{margin-top:8px}
+.ent-cambios{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.035)}
+.ent-cambios span{display:block;font-size:12px;letter-spacing:.06em;color:var(--fg-2);margin-bottom:2px}
+.ent-cambios p{font-size:14px;margin:2px 0}
+
