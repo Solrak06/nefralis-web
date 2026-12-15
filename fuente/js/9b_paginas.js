@@ -2,6 +2,10 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'6.7',f:'15 de diciembre de 2026',t:'Barra de arriba más clara',p:[
+  'M:Logo del busto de perfil, el de la app.',
+  'M:Entrenadores y Gimnasios pasan a la barra de arriba, con «La app» a la vista.',
+  'M:El menú «Más» es una lista corta: solo lo que no está ya en la barra.']},
  {v:'6.6',f:'15 de diciembre de 2026',t:'Una portada más limpia',p:[
   'M:La portada ya no lleva el buscador de alimentos y ejercicios: se entra directo a Calorías, Ejercicios o Rutinas. El buscador general (lupa o Ctrl+K) sigue igual.',
   'M:Fuera el botón flotante de volver arriba.']},
@@ -262,11 +266,16 @@ const PRIVACIDAD=[
   $('#privacidadTxt').onclick=e=>{if(e.target.closest('[data-copiar-correo]'))copiarTexto(CONTACTO,'Correo copiado')};
 })();
 
-/* menú «Más» (móvil) */
+/* menú «Más»: solo lo que no está ya a la vista en la barra */
 function abrirMas(){
-  const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista">
-    ${[['#cuenta','social','Mi cuenta','Tus sesiones, marcas, amigos y entrenador'],['#entrenadores','medalla','Entrenadores','Lleva a tus alumnos con Nefralis'],['#gimnasios','inicio','Gimnasios y comunidad','Tus máquinas, el piloto de sala y gymbros'],['#precios','check','Precios','Nefralis Pro y planes para entrenadores y gimnasios'],['#aprende','libro','Aprende','Guías, glosario y principios'],['#taller','calc','Taller','Calculadoras y temporizador'],['#app','pesa','La app','Recorrido interactivo, insignias y preguntas'],['#versiones','resumen','Versiones','Historial de cambios de la web y la app'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']].map(([h,k,t,d])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}
-    <button type="button" id="masPerfil"><span class="ic">${svg('inicio')}</span><span><b>Tu perfil</b><small>Sexo, peso, altura y edad</small></span></button>
-    <button type="button" id="masAp"><span class="ic">${svg('ajustes')}</span><span><b>Apariencia</b><small>Color de acento, fondo y celebraciones</small></span></button></div>`});
-  $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};$('#masAp',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
+  const movil=matchMedia('(max-width:900px)').matches;
+  const items=[
+    ...(movil?[['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],['#app','pesa','La app']]:[]),
+    ['#aprende','libro','Aprende'],['#taller','calc','Taller'],['#precios','check','Precios'],
+    ['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
+  const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista mas-corta">
+    ${items.map(([h,k,t])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><b>${t}</b></a>`).join('')}
+    ${movil?`<button type="button" id="masPerfil"><span class="ic">${svg('nivel')}</span><b>Tus medidas</b></button>`:''}</div>`});
+  const mp=$('#masPerfil',c);if(mp)mp.onclick=()=>{cerrarDialogo();abrirPerfil()};
 }
+$('#masEscritorio').onclick=abrirMas;

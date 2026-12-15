@@ -1,0 +1,55 @@
+/* Nefralis · v6.7. Barra superior de la v7 (lo único que se conserva de ella) y menú «Más» corto. */
+:root{--nf-text:#f6efdf;--nf-mute:#b5bec6;--nf-tint:color-mix(in srgb,var(--accent) 78%,white);--nave-h:72px}
+#nave{padding-block:0;background:#080b0ef5;border-bottom:1px solid #ffffff14;backdrop-filter:blur(16px);pointer-events:auto}
+#nave .nave-barra{height:100%;background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;max-width:1168px;backdrop-filter:none}
+#nave .nave-barra::before,#nave .nave-barra::after,#navInd{display:none}
+#nave .nave-marca{font-size:19px;color:var(--nf-text);letter-spacing:.14em}
+#nave .nave-marca img{width:40px;height:40px;box-shadow:none;border:0}
+#nave .nav-top{justify-content:center;gap:4px;align-items:center}
+#nave .nav-top a,#nave .nav-top a.np,#nave .nf-more,#nave .nf-app,#nave .nave-cuenta{font:700 14px/1.3 Manrope,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 15px;border-radius:9px;color:#d9dcde;white-space:nowrap}
+#nave .nf-more{background:none;border:none;cursor:pointer}
+#nave .nf-more svg{width:14px;height:14px}
+#nave .nf-app svg{width:20px;height:20px}
+#nave .nav-top a[aria-current],#nave .nav-top a:hover,#nave .nf-more:hover,#nave .nf-app:hover{background:rgba(var(--accent-rgb),.12);color:var(--nf-tint)}
+#nave .nave-cuenta{background:#ffffff08;color:var(--nf-text);border:1px solid #ffffff36;box-shadow:none;min-height:40px;height:auto;border-radius:24px;padding:0 17px 0 12px;margin-left:0}
+#nave .nave-cuenta:hover{border-color:var(--accent);transform:none;box-shadow:none}
+#nave .nc-avatar{background:none;color:inherit;width:22px;height:22px}
+#nave .icon-btn{background:transparent;color:var(--nf-mute);border-radius:50%;border:0;box-shadow:none}
+#nave .icon-btn:hover{color:white;background:#ffffff0f}
+#nave .acciones{gap:2px;align-items:center}
+#nave .nf-app{margin-right:7px;color:var(--nf-tint)}
+#nave .nave-progreso{left:0;right:0;height:1px;box-shadow:none}
+#nave #btnAppMovil{display:none}
+@media(min-width:901px){
+  #nave #navTop{display:flex}
+  #nave .nave-barra{grid-template-columns:auto 1fr auto}
+}
+@media(max-width:1180px){
+  #nave .nav-top a,#nave .nav-top a.np,#nave .nf-more{padding-inline:10px}
+  #nave .nf-app{display:none}
+}
+@media(max-width:1000px){
+  #nave .nav-top a,#nave .nav-top a.np,#nave .nf-more{padding-inline:7px;font-size:13px}
+  #nave .nave-marca span{display:none}
+}
+@media(max-width:900px){
+  :root{--nave-h:62px}
+  #nave #navTop,#nave .nf-app,#nave #btnPerfil{display:none}
+  #nave .nave-barra{grid-template-columns:1fr auto}
+  #nave .nave-marca span{display:inline}
+  #nave .nave-cuenta{width:39px;height:39px;min-height:39px;border-radius:50%;padding:0}
+  #nave .nave-cuenta .nc-txt{display:none}
+  #nave .nave-marca{font-size:16px}
+  #nave .nave-marca img{width:34px;height:34px}
+  #nave .acciones{gap:4px}
+}
+@media(max-width:365px){
+  #nave .nave-marca{font-size:14px;letter-spacing:.09em}
+  #nave .nave-barra{gap:5px}
+}
+/* menú «Más» corto: una línea por opción, dos columnas si cabe */
+.mas-lista.mas-corta{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.mas-lista.mas-corta a,.mas-lista.mas-corta button{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:10px 12px}
+.mas-lista.mas-corta .ic{width:36px;height:36px;border-radius:10px}
+.mas-lista.mas-corta .ic svg{width:19px;height:19px}
+.mas-lista.mas-corta b{font-size:15px}
