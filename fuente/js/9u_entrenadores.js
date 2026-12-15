@@ -17,13 +17,16 @@ const ENT_PASOS=[
 ];
 /* v6.3 · Lo que viene para entrenadores (dosier §06–07). Estados de la promesa editorial: «Ya en la app» y «En diseño». */
 const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>',TAG_PRUEBA='<span class="eco-tag prueba">Lo estamos probando</span>';
+/* Dosier §13, «Promesa editorial»: distinguir «lo estoy diseñando», «lo estamos probando» y «ya puedes usarlo».
+   Cada tarjeta lleva su estado: web = ya en esta web con tu cuenta; prueba = en la versión de la app que estamos probando. */
+const TAG_COACH={web:'<span class="eco-tag ya">Ya en la web</span>',prueba:TAG_PRUEBA,diseno:TAG_DISENO};
 const COACH_DISENO=[
- ['resumen','Tus alumnos, en el ordenador','La misma bandeja que ya ordena a tus alumnos en la app, en pantalla grande: quién necesita un vistazo y por qué. Si no es el momento, lo aplazas con un motivo.'],
- ['diario','La indicación llega a la siguiente sesión','Dejas el comentario en la sesión o en el ejercicio y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.'],
- ['rutina','Un editor de bloques','Duplica una semana, cambia una variable en varias series y compara antes de enviar. Lo que tu alumno ya entrenó no se reescribe.'],
- ['calendario','La revisión de la semana','Tres preguntas: qué pudo completar, qué tuvo que cambiar y qué necesita de ti. Puede saltarse una semana sin penalización.'],
- ['ia','Una IA que resume, no que decide','Te cuenta hechos enlazados a cada sesión y te propone cambios. Nada le llega a tu alumno sin tu aprobación, y puedes apagarla.'],
- ['enlace','Un enlace para invitar a los tuyos','Primero, un enlace privado para traer a tus alumnos. El directorio público llegará cuando haya entrenadores suficientes.']
+ ['resumen','Tus alumnos, en el ordenador','La misma bandeja que ordena a tus alumnos en la app, en pantalla grande: quién necesita un vistazo y por qué, sus respuestas y los cambios que se repiten. Desde su ficha comentas una sesión o le propones una rutina.','web'],
+ ['diario','La indicación llega a la siguiente sesión','Dejas el comentario en la sesión y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.','prueba'],
+ ['calendario','La revisión de la semana','Tres preguntas: qué pudo completar, qué tuvo que cambiar y qué necesita de ti. Le llega precargada con lo que registró, la corrige si hace falta y puede saltarse una semana sin penalización.','prueba'],
+ ['enlace','Tu código para invitar a los tuyos','Un código privado para traer a tus alumnos: lo compartes y te llega su solicitud. El directorio público llegará cuando haya entrenadores suficientes.','prueba'],
+ ['rutina','Un editor de bloques','Duplica una semana, cambia una variable en varias series y compara antes de enviar. Lo que tu alumno ya entrenó no se reescribe.','diseno'],
+ ['ia','Una IA que resume, no que decide','Te cuenta hechos enlazados a cada sesión y te propone cambios. Nada le llega a tu alumno sin tu aprobación, y puedes apagarla. Mientras tanto, «Últimos 7 días» ya te da los hechos de su semana con sus fechas, sin IA.','diseno']
 ];
 /* Los motivos y sus frases son los de RevisionAlumnos.kt en la app: la web no inventa otro criterio. */
 const COACH_AVISOS=[
@@ -33,7 +36,7 @@ const COACH_AVISOS=[
 ];
 function htmlCoachFuturo(){
   return `<section class="bloque compacto coach-futuro"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Lo que viene · en diseño</span><h2>Abre la semana sabiendo a quién revisar</h2><p class="lead">El modo entrenador ya ordena a tus alumnos según quién necesita un vistazo. El siguiente paso es llevar esa revisión al ordenador y que tu indicación llegue a la siguiente sesión del alumno, no a un chat.</p></div>
+    <div class="cabecera rv8"><span class="sub">Lo que viene · en pruebas y en diseño</span><h2>Abre la semana sabiendo a quién revisar</h2><p class="lead">El modo entrenador ya ordena a tus alumnos según quién necesita un vistazo. Esa revisión ya está también en esta web, y tu indicación llegará a la siguiente sesión del alumno, no a un chat. Cada tarjeta dice en qué punto está.</p></div>
     <figure class="coach-demo rv8">
       <div class="coach-barra" aria-hidden="true"><i></i><i></i><i></i><span>Nefralis · Mis alumnos</span></div>
       <div class="coach-cuerpo">
@@ -49,7 +52,7 @@ function htmlCoachFuturo(){
       </div>
       <figcaption>Maqueta con datos inventados, no una función disponible. Los avisos usan las mismas frases que la app.</figcaption>
     </figure>
-    <div class="ent-poderes">${COACH_DISENO.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${TAG_DISENO}</article>`).join('')}</div>
+    <div class="ent-poderes">${COACH_DISENO.map(([ic,t,d,e],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${TAG_COACH[e]||TAG_DISENO}</article>`).join('')}</div>
     <div class="eco-banda rv8"><div><span class="sub">Piloto para entrenadores</span><h3>Buscamos entrenadores para probarlo</h3><p>Cuatro semanas con tres a cinco entrenadores y dos alumnos voluntarios cada uno, para medir si de verdad te ahorra tiempo. Si llevas a varios alumnos, escríbenos por TikTok. El plan para entrenadores no tiene precio todavía: lo publicaremos antes de que salga.</p></div><div class="eco-banda-acc"><a class="btn btn-pri" href="${'https://www.tiktok.com/@nefralis'}" target="_blank" rel="noopener">Escribir por TikTok</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div></div>
   </div></section>`;
 }

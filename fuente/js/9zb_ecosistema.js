@@ -81,7 +81,7 @@ function pintarGimnasios(){
       <span class="sub">Cada máquina, su historial</span>
       <h2 class="gym-h2">Por qué hoy levantas menos en otra prensa</h2>
       <p class="lead">Dos prensas no pesan igual. Nefralis guarda el historial de cada máquina por separado dentro del mismo ejercicio: al elegir la de la ventana ves lo que hiciste en ella, no en la del fondo. Sin calcular una caída de fuerza que no existe ni inventar equivalencias entre una máquina y otra.</p>
-      <p class="gym-estado">El historial por máquina ya está en la versión que estamos probando. Que la gráfica del ejercicio marque cada cambio de máquina aún está en diseño.</p>
+      <p class="gym-estado">El historial por máquina y la gráfica que marca cada cambio de máquina ya están en la versión que estamos probando. Si apuntaste una sesión en la máquina equivocada, la corriges y ves antes qué cifras cambian.</p>
       ${TAG_PRUEBA}
     </div>
     <ol class="gym-hist rv8" aria-label="Ejemplo: prensa de piernas en dos máquinas">
