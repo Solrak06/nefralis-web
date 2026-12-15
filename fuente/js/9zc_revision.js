@@ -62,8 +62,9 @@ async function cargarRevision(){
     const pat=patronesDe(datos.slice(0,10));
     if(pat.cambios.length||pat.ocupados.length)patrones.push({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',...pat});
     let ult=0;
-    try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));
-      ult=Math.max(0,...q.docs.map(x=>x.data()).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
+    // Sin orderBy: filtro por emisor + orden en el navegador, para no depender de un índice compuesto (ver 9w).
+    try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo)));
+      ult=Math.max(0,...q.docs.map(x=>x.data()).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
     catch(e){incompleta=true}
     const av=evaluarRevision(ses,ult,ahora);
     return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));

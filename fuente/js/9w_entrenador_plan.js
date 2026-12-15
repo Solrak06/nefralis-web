@@ -129,7 +129,9 @@ function htmlVistaPropuesta(o,env){
 async function pintarProponerRutina(z,uid){
   if(!z)return;const {fs,db}=fb,yo=CUENTA.usuario.uid,col=fs.collection(db,'users',uid,'rutinasCompartidas');
   let env=[],leidas=true;
-  try{const q=await fs.getDocs(fs.query(col,fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));env=q.docs.map(x=>x.data())}catch(e){leidas=false}
+  // Solo el filtro por emisor (índice de un campo, automático) y el orden aquí: con orderBy en otro campo Firestore
+  //   exige un índice compuesto que el proyecto no declara, y sin él la consulta falla.
+  try{const q=await fs.getDocs(fs.query(col,fs.where('emisorUid','==',yo)));env=q.docs.map(x=>x.data()).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5)}catch(e){leidas=false}
   if(!z.isConnected)return;
   const dias=diasProponibles(E.rutinas);
   z.innerHTML=`<span class="sub" style="margin-top:24px">Proponerle una rutina</span>

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 02:57 -->
+<!-- construida 2026-12-15 03:01 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -8046,7 +8046,9 @@ function htmlVistaPropuesta(o,env){
 async function pintarProponerRutina(z,uid){
   if(!z)return;const {fs,db}=fb,yo=CUENTA.usuario.uid,col=fs.collection(db,'users',uid,'rutinasCompartidas');
   let env=[],leidas=true;
-  try{const q=await fs.getDocs(fs.query(col,fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));env=q.docs.map(x=>x.data())}catch(e){leidas=false}
+  // Solo el filtro por emisor (índice de un campo, automático) y el orden aquí: con orderBy en otro campo Firestore
+  //   exige un índice compuesto que el proyecto no declara, y sin él la consulta falla.
+  try{const q=await fs.getDocs(fs.query(col,fs.where('emisorUid','==',yo)));env=q.docs.map(x=>x.data()).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5)}catch(e){leidas=false}
   if(!z.isConnected)return;
   const dias=diasProponibles(E.rutinas);
   z.innerHTML=`<span class="sub" style="margin-top:24px">Proponerle una rutina</span>
@@ -8474,8 +8476,9 @@ async function cargarRevision(){
     const pat=patronesDe(datos.slice(0,10));
     if(pat.cambios.length||pat.ocupados.length)patrones.push({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||'',...pat});
     let ult=0;
-    try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo),fs.orderBy('timestamp','desc'),fs.limit(5)));
-      ult=Math.max(0,...q.docs.map(x=>x.data()).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
+    // Sin orderBy: filtro por emisor + orden en el navegador, para no depender de un índice compuesto (ver 9w).
+    try{const q=await fs.getDocs(fs.query(fs.collection(db,'users',a.uid,'rutinasCompartidas'),fs.where('emisorUid','==',yo)));
+      ult=Math.max(0,...q.docs.map(x=>x.data()).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5).filter(r=>String(r.estado||'').toLowerCase()!=='rechazada').map(r=>Number(r.timestamp)||0))}
     catch(e){incompleta=true}
     const av=evaluarRevision(ses,ult,ahora);
     return av?Object.assign({uid:a.uid,nombre:a.nombre||'Alumno',fotoPerfilUrl:a.fotoPerfilUrl||''},av):null}));
