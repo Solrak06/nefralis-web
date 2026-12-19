@@ -48,8 +48,8 @@ const barraObj=(n,v,obj,u)=>`<div class="w-ob"><div class="w-ob-t"><span>${n}</s
 /* añadir rápido: alimentos que casi todo el mundo come; si alguno desaparece de los datos, simplemente no sale */
 const RAPIDOS=['huevo','pollo_pechuga','arroz_blanco','platano','avena','yogur_natural','pan_integral','aceite_oliva','salmon','lentejas'];
 async function wPlato(el){
-  el.innerHTML=`<div class="w-tit"><b>Analiza tu comida</b><span class="w-tit-meta">Se guarda en este navegador</span></div>
-    <div class="w-busca"><label class="s-salto" for="wpB">Busca un alimento</label><input class="s-campo" id="wpB" style="width:100%" type="search" autocomplete="off" placeholder="Busca un alimento: pollo, arroz, tortilla de patatas…" role="combobox" aria-expanded="false" aria-controls="wpS"><div class="w-sug" id="wpS" role="listbox" hidden></div></div>
+  el.innerHTML=`<div class="w-tit"><b>Tu plato</b></div>
+    <div class="w-busca"><label class="s-salto" for="wpB">Busca un alimento</label><input class="s-campo" id="wpB" style="width:100%" type="search" autocomplete="off" placeholder="Busca un alimento" role="combobox" aria-expanded="false" aria-controls="wpS"><div class="w-sug" id="wpS" role="listbox" hidden></div></div>
     <div class="w-rapidos" id="wpQ"></div>
     <div class="w-plato" id="wpL"></div><div class="w-res" id="wpR" aria-live="polite"></div>`;
   let D;try{D=await cargar()}catch(e){el.innerHTML='<p class="w-hueco">No se han podido cargar los alimentos. Recarga la página.</p>';return}
@@ -63,18 +63,19 @@ async function wPlato(el){
     Q.innerHTML=l.length?`<span>${plato.length?'Añade':'Prueba con'}</span>${l.map(id=>`<button type="button" data-rapido="${id}">${esc(mayus(porId[id].n))}</button>`).join('')}`:'';
   };
   const pintaTotal=()=>{
+    const t=total();dispatchEvent(new CustomEvent('nef-plato-total',{detail:{n:plato.length,k:t.k}}));
     if(!plato.length){R.innerHTML='';R.hidden=true;return}
     R.hidden=false;
-    const t=total(),pc=pcts(t.p,t.h,t.g),M=objetivo();
+    const pc=pcts(t.p,t.h,t.g),M=objetivo();
     R.innerHTML=`<div class="w-total">${anillo(t.p,t.h,t.g,t.k)}<div class="w-macros">${[['p','Proteína',t.p,pc[0]],['h','Hidratos',t.h,pc[1]],['g','Grasa',t.g,pc[2]]].map(([c,n,gr,p])=>`<div class="w-mac ${c}"><span>${n}</span><b>${n1(gr)} g</b><em>${p} %</em></div>`).join('')}</div></div>`+
       (M?`<div class="w-obj">${barraObj('Calorías',t.k,M.k,'kcal')}${M.p?barraObj('Proteína',t.p,M.p,'g'):''}<p class="w-meta">${t.k<=M.k?`Te quedan <b>${n0(M.k-t.k)} kcal</b> de tus ${n0(M.k)} diarias.`:`Te pasas <b>${n0(t.k-M.k)} kcal</b> de tus ${n0(M.k)} diarias.`}</p></div>`:'')+
-      `<div class="w-pastillas"><button type="button" data-ac="copiar">Copiar resumen</button><button type="button" data-ac="vaciar">Vaciar el plato</button></div>`;
+      `<div class="w-pastillas"><button type="button" data-ac="copiar">Copiar</button><button type="button" data-ac="vaciar">Vaciar</button></div>`;
   };
-  const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n);return `<div class="w-linea" data-i="${i}"><div class="w-n"><a href="${RAIZ}calorias/${a.s}/">${esc(mayus(a.n))}</a><small>${n0(a.k)} kcal · ${n1(a.p)} g prot. por 100 g${a.u?` · 1 ud ≈ ${n0(a.u)} g`:''}</small></div>
+  const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n);return `<div class="w-linea" data-i="${i}"><div class="w-n"><a href="${RAIZ}calorias/${a.s}/">${esc(mayus(a.n))}</a><small>${n1(a.p*x.g/100)} g prot.</small></div>
       <div class="w-cant"><button type="button" class="w-paso" data-d="-1" aria-label="Menos ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" min="0" step="5" value="${x.g}" aria-label="Gramos de ${nom}"><span class="w-g" aria-hidden="true">g</span><button type="button" class="w-paso" data-d="1" aria-label="Más ${nom}">+</button></div>
       <output>${n0(a.k*x.g/100)} <small>kcal</small></output><button class="w-x" type="button" aria-label="Quitar ${nom}">×</button></div>`};
   const pinta=()=>{
-    L.innerHTML=plato.length?plato.map(linea).join(''):'<div class="w-hueco">Añade lo que has comido y verás calorías, proteína, hidratos y grasa al momento.</div>';
+    L.innerHTML=plato.length?plato.map(linea).join(''):'<div class="w-hueco">Aún no has añadido nada.</div>';
     pintaRapidos();pintaTotal();
   };
   const guarda=()=>LS.guardar('plato',plato);
@@ -100,7 +101,7 @@ async function wPlato(el){
   s.addEventListener('click',e=>{const x=e.target.closest('[data-i]');if(x)anade(ops[+x.dataset.i],0,true)});
   Q.addEventListener('click',e=>{const x=e.target.closest('[data-rapido]');if(x)anade(porId[x.dataset.rapido],0,false)});
   document.addEventListener('click',e=>{if(!el.contains(e.target))cierra()});
-  const ponGramos=(l,g)=>{const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*10)/10);guarda();$('output',l).innerHTML=`${n0(porId[x.id].k*x.g/100)} <small>kcal</small>`;pintaTotal()};
+  const ponGramos=(l,g)=>{const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*10)/10);guarda();const a=porId[x.id];$('output',l).innerHTML=`${n0(a.k*x.g/100)} <small>kcal</small>`;const sm=$('.w-n small',l);if(sm)sm.textContent=`${n1(a.p*x.g/100)} g prot.`;pintaTotal()};
   L.addEventListener('input',e=>{const l=e.target.closest('.w-linea');if(l&&e.target.matches('input'))ponGramos(l,num(e.target.value))});
   L.addEventListener('click',e=>{
     const p=e.target.closest('.w-paso');
@@ -109,7 +110,7 @@ async function wPlato(el){
   R.addEventListener('click',e=>{const a=e.target.closest('[data-ac]');if(!a)return;
     if(a.dataset.ac==='vaciar'){plato=[];guarda();pinta()}
     else{const t=total();const txt=plato.map(x=>`${mayus(porId[x.id].n)} · ${n0(x.g)} g · ${n0(porId[x.id].k*x.g/100)} kcal`).join('\n')+`\nTotal: ${n0(t.k)} kcal · P ${n1(t.p)} g · H ${n1(t.h)} g · G ${n1(t.g)} g\n(nefralis)`;
-      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{a.textContent='Copiado'},()=>{a.textContent='No se ha podido copiar'});setTimeout(()=>{a.textContent='Copiar resumen'},1600)}});
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{a.textContent='Copiado'},()=>{a.textContent='No se ha podido copiar'});setTimeout(()=>{a.textContent='Copiar'},1600)}});
   addEventListener('nef-meta',pintaTotal);
   /* otras partes de la página (el explorador de alimentos) añaden con este evento */
   addEventListener('nef-plato',e=>{const a=porId[e.detail&&e.detail.id];if(a)anade(a,e.detail.g,false)});
@@ -122,7 +123,7 @@ const RANGO_NEC=[['edad',14,90,'años','la edad'],['alto',120,230,'cm','la altur
 function wNecesidades(el){
   const v=Object.assign({sexo:'h',edad:30,alto:175,peso:75,act:'1.55',obj:'mantener',comidas:4},LS.leer('necesidades',{}));
   if(!COMIDAS[v.comidas])v.comidas=4;
-  el.innerHTML=`<div class="w-tit"><b>Tus calorías diarias</b><span class="w-tit-meta">Mifflin-St Jeor</span></div>
+  el.innerHTML=`<div class="w-tit"><b>Tu objetivo diario</b></div>
     <div class="w-fila"><div class="w-c"><span>Sexo</span><div class="w-seg" data-k="sexo">${segHTML([['h','Hombre'],['m','Mujer']],v.sexo)}</div></div>
       <label class="w-c"><span>Edad</span><input class="w-in" data-k="edad" type="number" inputmode="numeric" min="14" max="90" value="${v.edad}"></label>
       <label class="w-c"><span>Altura · cm</span><input class="w-in" data-k="alto" type="number" inputmode="numeric" min="120" max="230" value="${v.alto}"></label>
@@ -143,15 +144,16 @@ function wNecesidades(el){
     if(fuera.length){res.innerHTML=`<p class="w-ayuda w-fuera">Este cálculo cubre ${RANGO_NEC.map(([,a,b,u])=>`de ${a} a ${b} ${u}`).join(', ').replace(/, ([^,]*)$/,' y $1')}. Con ${fuera.map(f=>f[4]).join(' y ')} fuera de ese rango no te damos una cifra: sería inventada.${fuera.some(f=>f[0]==='edad')?' Para menores de 14 años, consulta con su pediatra.':''}</p>`;LS.guardar('necesidades',v);return}
     if(!(basal>0)||!(v.peso>0)){res.innerHTML='<p class="w-ayuda">Revisa los datos.</p>';return}
     const lista=COMIDAS[v.comidas],max=Math.max(...lista.map(x=>x[1])),pp=p/lista.length;
-    res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Metabolismo basal: <b>${n0(basal)} kcal</b> · gasto diario: <b>${n0(gasto)} kcal</b>. ${v.obj==='perder'?'Déficit del 15 %.':v.obj==='ganar'?'Superávit del 10 %.':'Para mantener el peso.'} Es una estimación: ajústala según cómo cambie tu peso en 2-3 semanas.</p>
-      <div class="w-comidas"><div class="w-comidas-cab"><span>Repartido en</span><div class="w-seg w-seg-peq" role="group" aria-label="Número de comidas">${[3,4,5].map(n=>`<button type="button" data-comidas="${n}" aria-pressed="${n===v.comidas}">${n} comidas</button>`).join('')}</div></div>
+    res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Gasto diario <b>${n0(gasto)} kcal</b>${v.obj==='perder'?' · déficit del 15 %':v.obj==='ganar'?' · superávit del 10 %':''}. Estimación con Mifflin-St Jeor: ajústala si tu peso no cambia como esperas en 2-3 semanas.</p>
+      <details class="w-comidas"${v.verComidas?' open':''}><summary>Repartir en comidas</summary><div class="w-comidas-cab"><span>Comidas al día</span><div class="w-seg w-seg-peq" role="group" aria-label="Número de comidas">${[3,4,5].map(n=>`<button type="button" data-comidas="${n}" aria-pressed="${n===v.comidas}">${n}</button>`).join('')}</div></div>
         <div class="w-com-lista">${lista.map(([n,f])=>`<div class="w-com"><span>${n}</span><i aria-hidden="true"><em style="width:${Math.round(f/max*100)}%"></em></i><b>${n0(kcal*f)} kcal</b><small>${n0(pp)} g prot.</small></div>`).join('')}</div>
-        <p class="w-ayuda">Reparto orientativo de las calorías. La proteína, a partes iguales: unos ${n0(pp)} g por comida (${n1(pp/v.peso)} g por kilo). Repartirla en varias tomas ayuda a aprovecharla (Schoenfeld y Aragon, 2018).</p></div>`;
+</details>`;
     LS.guardar('necesidades',v);LS.guardar('metaKcal',Math.round(kcal));LS.guardar('metaMacros',{k:Math.round(kcal),p:Math.round(p),h:Math.round(h),g:Math.round(g)});dispatchEvent(new Event('nef-meta'));
   };
   el.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;v[k]=k==='act'?e.target.value:num(e.target.value);v.mio=true;pinta()});
   $$('.w-seg[data-k]',el).forEach(s=>seg(s,x=>{v[s.dataset.k]=x;v.mio=true;pinta()}));
-  res.addEventListener('click',e=>{const b=e.target.closest('[data-comidas]');if(!b)return;v.comidas=+b.dataset.comidas;pinta();const n=$(`[data-comidas="${v.comidas}"]`,res);if(n)n.focus()});
+  res.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.w-comidas'))v.verComidas=e.target.open},true);
+  res.addEventListener('click',e=>{const b=e.target.closest('[data-comidas]');if(!b)return;v.comidas=+b.dataset.comidas;v.verComidas=true;pinta();const n=$(`[data-comidas="${v.comidas}"]`,res);if(n)n.focus()});
   pinta();
 }
 
@@ -171,7 +173,7 @@ async function wFuerza(el){
   el.innerHTML='<div class="w-tit"><b>¿Qué nivel tienes?</b><span>Cargando…</span></div>';
   let D;try{D=await cargar()}catch(e){el.innerHTML='<p class="w-hueco">No se han podido cargar los ejercicios. Recarga la página.</p>';return}
   const porId=Object.fromEntries(D.ej.map(e=>[e.id,e]));if(!porId[v.id])v.id='press_banca_barra';
-  el.innerHTML=`<div class="w-tit"><b>¿Qué nivel tienes?</b><span>Los 12 escalones de la app</span></div>
+  el.innerHTML=`<div class="w-tit"><b>Tu nivel de fuerza</b></div>
     ${fijo?'':`<label class="w-c" style="margin-bottom:12px"><span>Ejercicio</span><select class="w-sel" data-k="id">${[...new Set(D.ej.map(e=>e.m))].map(m=>`<optgroup label="${esc(m)}">${D.ej.filter(e=>e.m===m).map(e=>`<option value="${e.id}"${e.id===v.id?' selected':''}>${esc(e.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>`}
     <div class="w-fila"><div class="w-c"><span>Sexo</span><div class="w-seg" data-k="sexo">${segHTML([['h','Hombre'],['m','Mujer']],v.sexo)}</div></div>
       <label class="w-c" data-solo="0"><span>Tu peso · kg</span><input class="w-in" data-k="pc" type="text" inputmode="decimal" autocomplete="off" min="30" max="250" step="0.5" value="${v.pc}"></label>
@@ -188,13 +190,13 @@ async function wFuerza(el){
     const r=nivelDe(rm,um,D.top),nombre=D.esc[r.i];
     const falta=r.sig!=null?r.sig-rm:0;
     const gm=guardadas()[v.id],yaG=!!gm&&gm.reps===v.reps&&(!peso||gm.kg===v.kg);
-    res.innerHTML=`<div class="w-nivel"><img src="${RAIZ}assets/escalones/${slugEsc(nombre)}.webp" alt="" width="96" height="96"><div><em>${esc(e.n)}</em><b>${esc(nombre)}</b><p>Superas aproximadamente al <strong>${fSup(100-r.top)} %</strong> de quienes entrenan${peso?` · 1RM estimado: <b>${n1(rm)} kg</b> (${(Math.round(rm/v.pc*100)/100).toLocaleString('es-ES')} × tu peso)`:''}</p></div></div>
+    res.innerHTML=`<div class="w-nivel"><img src="${RAIZ}assets/escalones/${slugEsc(nombre)}.webp" alt="" width="96" height="96"><div><em>${esc(e.n)}</em><b>${esc(nombre)}</b><p>Superas al <strong>${fSup(100-r.top)} %</strong> de quienes entrenan${peso?` · 1RM <b>${n1(rm)} kg</b>`:''}</p></div></div>
       <div class="w-escalera" role="img" aria-label="Escalón ${r.i+1} de 12: ${esc(nombre)}">${D.esc.map((n,i)=>`<i class="${i<r.i?'hecho':i===r.i?'aqui':''}" style="--h:${((i+2)/13).toFixed(3)}" title="${esc(n)}: ${peso?n1(um[i])+' kg':n0(um[i])+' '+uni}">${i===r.i?`<em style="--f:${r.frac.toFixed(2)}"></em>`:''}</i>`).join('')}</div><div class="w-escala-pie"><span>Iniciado</span><span>Titán</span></div>
-      <p class="w-sig">${r.sig!=null?`Para subir a <b>${esc(D.esc[r.i+1])}</b> (top ${fTop(D.top[r.i+1])} %) necesitas <b>${peso?n1(r.sig)+' kg de 1RM':n0(r.sig)+' '+uni}</b>: te ${!peso&&Math.ceil(falta)===1?'falta':'faltan'} <b>${peso?n1(falta)+' kg':n0(Math.ceil(falta))+' '+(Math.ceil(falta)===1?(e.t===2?'segundo':'rep'):(e.t===2?'segundos':'reps'))}</b>.`:'Estás en el último escalón: <b>Titán</b>. Menos del 0,1 % llega aquí.'}</p>
-      <div class="w-acciones"><button type="button" class="w-guardar" data-guardar aria-pressed="${yaG}">${yaG?'Guardada en tu perfil':'Guardar en tu perfil de fuerza'}</button>
-      ${fijo?'':`<a href="${RAIZ}ejercicios/${e.s}/">Técnica y tabla completa de ${esc(e.n.toLowerCase())}</a>`}</div>`;
+      <p class="w-sig">${r.sig!=null?`<span>Siguiente: <b>${esc(D.esc[r.i+1])}</b>, a ${peso?n1(r.sig)+' kg de 1RM':n0(r.sig)+' '+uni}</span><span>Te ${!peso&&Math.ceil(falta)===1?'falta':'faltan'} <b>${peso?n1(falta)+' kg':n0(Math.ceil(falta))+' '+(Math.ceil(falta)===1?(e.t===2?'segundo':'rep'):(e.t===2?'segundos':'reps'))}</b></span>`:'<span>Último escalón: <b>Titán</b>. Menos del 0,1 % llega aquí.</span>'}</p>
+      <div class="w-acciones"><button type="button" class="w-guardar" data-guardar aria-pressed="${yaG}">${yaG?'Guardada':'Guardar en mi perfil'}</button>
+      ${fijo?'':`<a href="${RAIZ}ejercicios/${e.s}/">Ver la ficha</a>`}</div>`;
     LS.guardar('fuerza',v);
-    document.dispatchEvent(new CustomEvent('nef-fuerza',{detail:{id:v.id,um,i:r.i,sexo:v.sexo,pc:v.pc}}));
+    document.dispatchEvent(new CustomEvent('nef-fuerza',{detail:{id:v.id,um,i:r.i,sexo:v.sexo,pc:v.pc,nombre}}));
   };
   /* mio: el peso y el sexo los ha escrito la persona (no son los de partida); otras partes de la web solo los usan entonces */
   el.addEventListener('input',x=>{const k=x.target.dataset.k;if(!k)return;v[k]=k==='id'?x.target.value:num(x.target.value);if(k==='pc')v.mio=true;pinta()});
@@ -224,13 +226,13 @@ async function wPerfil(el){
       rm=peso?(m.reps<=1?m.kg:m.kg*(1+m.reps/30)):m.reps;return {id,e,m,peso,r:nivelDe(rm,um,D.top)}}).sort((a,b)=>b.r.i-a.r.i||b.r.frac-a.r.frac);
     const faltan=BASICOS.filter(id=>porId[id]&&!M[id]);
     const chips=faltan.length?`<div class="w-perfil-anade"><span>${filas.length?'Añade':'Empieza por'}</span>${faltan.map(id=>`<button type="button" data-elige="${id}">${esc(porId[id].n)}</button>`).join('')}</div>`:'';
-    if(!filas.length){el.innerHTML=`<div class="w-tit"><b>Tu perfil de fuerza</b><span>En este navegador</span></div>
-      <div class="w-perfil-vacio">${img(0,72)}<p>Calcula tu nivel en un ejercicio y pulsa <b>Guardar en tu perfil</b>. Con varios verás tu escalón en cada uno y tu escalón medio.</p></div>${chips}`;return}
+    if(!filas.length){el.innerHTML=`<div class="w-tit"><b>Tu perfil de fuerza</b></div>
+      <p class="w-hueco">Guarda una marca y verás aquí tu escalón en cada ejercicio.</p>${chips}`;dispatchEvent(new CustomEvent('nef-perfil-total',{detail:{n:0}}));return}
     const media=filas.reduce((t,f)=>t+f.r.i+f.r.frac,0)/filas.length,gi=Math.min(11,Math.floor(media)),top=filas[0],floja=filas.length>1?filas[filas.length-1]:null;
     el.innerHTML=`<div class="w-tit"><b>Tu perfil de fuerza</b><span>${filas.length} ${filas.length===1?'ejercicio':'ejercicios'}</span></div>
       <div class="w-perfil-cab">${img(gi,84)}<div><em>${filas.length>1?'Escalón medio':'Tu escalón'}</em><b>${esc(D.esc[gi])}</b><p>${filas.length>1?`Tu punto fuerte: <strong>${esc(top.e.n)}</strong>${floja&&floja.r.i<top.r.i?` · por subir: ${esc(floja.e.n)}`:''}`:'Guarda más ejercicios para ver tu escalón medio.'}</p></div></div>
       <ul class="w-perfil-lista">${filas.map(f=>`<li>${img(f.r.i,40)}<button type="button" class="w-perfil-n" data-elige="${f.id}"><b>${esc(f.e.n)}</b><small>${esc(D.esc[f.r.i])} · top ${fTop(f.r.top)} % · ${f.peso?`${n1(f.m.kg)} kg × ${n0(f.m.reps)}`:`${n0(f.m.reps)} ${f.e.t===2?'s':'reps'}`}</small></button><span class="w-perfil-esc" aria-hidden="true">${f.r.i+1}</span><button type="button" class="w-x" data-quita="${f.id}" aria-label="Quitar ${esc(f.e.n)} del perfil">×</button></li>`).join('')}</ul>${chips}
-      <p class="w-ayuda">Con tu peso (${n1(v.pc)} kg) y sexo de la calculadora. Toca un ejercicio para cambiar su marca.</p>`;
+      `;dispatchEvent(new CustomEvent('nef-perfil-total',{detail:{n:filas.length,esc:D.esc[gi]}}));
   };
   el.addEventListener('click',e=>{const q=e.target.closest('[data-quita]');if(q){const M=guardadas();delete M[q.dataset.quita];LS.guardar('marcas',M);pinta();dispatchEvent(new Event('nef-marcas'));return}
     const c=e.target.closest('[data-elige]');if(c)dispatchEvent(new CustomEvent('nef-elige',{detail:{id:c.dataset.elige}}))});

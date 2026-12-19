@@ -1,7 +1,7 @@
 /* ═════════════ Buscador global (Ctrl+K) ═════════════ */
 function indiceBusqueda(){
   const l=[];
-  [['inicio','Inicio','Portada, frase del día y mentores'],['rutinas','Crear rutina','Constructor de rutinas'],['planes','Planes','Planes listos para usar o pasar a la app'],['ejercicios','Biblioteca de ejercicios','Catálogo completo'],['aprende','Aprende','Principios, métricas, RIR, mitos y glosario'],['taller','Taller','Calculadoras y temporizador'],['app','La app','Recorrido por la app Android'],['versiones','Versiones','Historial de cambios'],['privacidad','Privacidad','Política de privacidad']]
+  [['inicio','Inicio','Portada'],['marca','La marca','Manifiesto, origen del nombre, mentores y redes'],['rutinas','Crear rutina','Constructor de rutinas'],['planes','Planes','Planes listos para usar o pasar a la app'],['ejercicios','Biblioteca de ejercicios','Catálogo completo'],['aprende','Aprende','Principios, métricas, RIR, mitos y glosario'],['taller','Taller','Calculadoras y temporizador'],['app','La app','Recorrido por la app Android'],['versiones','Versiones','Historial de cambios'],['privacidad','Privacidad','Política de privacidad']]
     .forEach(([h,t,d])=>l.push({tipo:'Sección',t,d,ir:()=>{location.hash=h}}));
   [...CAT,...Object.values(CATID).filter(e=>e.box)].forEach(e=>l.push({tipo:e.box?'Boxeo':e.web?'Ejercicio extra':'Ejercicio',t:e.n,d:`${e.m} · ${MATERIAL[e.eq]||''}`,img:icono(e.m),ir:()=>{location.hash='ejercicios';setTimeout(()=>abrirFicha(e.id),60)}}));
   PLANES.forEach(p=>l.push({tipo:'Plan',t:p.n,d:p.cat+(p.app?' · plantilla de la app':''),ir:()=>{location.hash='rutinas';setTimeout(()=>{irSub('planes');verPlan(p)},60)}}));

@@ -187,9 +187,9 @@ function copiarTexto(t,msg){
 }
 
 /* ───────── Navegación entre vistas ───────── */
-const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
+const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad','marca'];
 const NAVB=[['inicio','Inicio','inicio'],['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina']];
-$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}MÁS</a>`;
+$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}Más</a>`;
 $('#navBajo').addEventListener('click',e=>{if(e.target.closest('#navMas')){e.preventDefault();abrirMas()}});
 const alEntrar={};
 let vistaActual=null;
@@ -198,7 +198,7 @@ function irA(v,{scroll=true}={}){
   const antes=vistaActual;vistaActual=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
-    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios'].includes(v);
+    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios','marca'].includes(v);
     $$('#navTop a,#navBajo a').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});
@@ -211,7 +211,7 @@ function irA(v,{scroll=true}={}){
 function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
   const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
 addEventListener('resize',()=>moverIndicador());
-function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';guardarLS('subRut','planes');return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';guardarLS('subRut','mis');return 'rutinas'}if(['origen','mentores'].includes(h))return 'inicio';return 'inicio'}
+function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';guardarLS('subRut','planes');return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';guardarLS('subRut','mis');return 'rutinas'}if(['origen','mentores'].includes(h))return 'marca';return 'inicio'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=vistaDeHash();irA(v,{scroll:!['origen','mentores'].includes(h)});if(['origen','mentores'].includes(h))setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:reducido?'auto':'smooth'}),30)});
 addEventListener('resize',()=>{$('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches});
 

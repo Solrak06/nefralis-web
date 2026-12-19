@@ -36,7 +36,9 @@ void main(){
   vec3 n=normalize(vec3(cos(des)*vN.x,vN.y,sin(des)*vN.x));
   float arista=fuste*ac*smoothstep(.82,1.,abs(g)),hueco=mix(1.,.55+.45*abs(g),fuste*ac);
   vec4 r=texture(uRuido,vec2(a*.6,vP.y*.35)+vP.xz*.13);
-  vec3 alb=vec3(.42,.385,.335)*(.62+.62*r.r)*hueco;n=normalize(n+vec3(r.g-.5,0.,r.b-.5)*.22);
+  float tamb=(1.-smoothstep(0.,.012+fwidth(vP.y)*1.5,abs(fract(vP.y/1.18+.5)-.5)*1.18))*fuste;   // juntas entre tambores
+  vec4 rg=texture(uRuido,vec2(a*2.3,vP.y*1.9)+vP.xz*.31);
+  vec3 alb=vec3(.42,.385,.335)*(.62+.62*r.r)*hueco*(1.-.5*tamb)*(.86+.28*rg.r)*(1.-.3*smoothstep(.56,.7,rg.a));n=normalize(n+vec3(r.g-.5,0.,r.b-.5)*.22+vec3(rg.g-.5,0.,rg.b-.5)*.12);
   vec3 l,c=punto(vP,l);float s=sombra(vP),nl=max(0.,dot(n,l));
   vec3 v=normalize(uOjo-vP),h=normalize(l+v);
   vec3 col=alb*c*s*(nl+arista*.25)+c*s*pow(max(0.,dot(n,h)),26.)*.12;
@@ -51,13 +53,59 @@ export const PANT_V = `#version 300 es
 precision highp float;out vec2 vU;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vU=p;gl_Position=vec4(p*2.-1.,.99999,1.);}`;
 export const FONDO_F = `${CAB}${LUZ}
 in vec2 vU;out vec4 o;uniform vec3 uRayo[4];
+float az2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float tramo2(vec2 p,vec2 a,vec2 b){vec2 d=abs(p-(a+b)*.5)-abs(b-a)*.5;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+/* greca: la línea de base y un gancho en cada paso de 6 */
+float greca(vec2 g){g.x=mod(g.x,6.);float d=abs(g.y);
+  d=min(d,tramo2(g,vec2(0.,0.),vec2(0.,4.)));d=min(d,tramo2(g,vec2(6.,0.),vec2(6.,4.)));d=min(d,tramo2(g,vec2(0.,4.),vec2(4.,4.)));
+  d=min(d,tramo2(g,vec2(4.,1.5),vec2(4.,4.)));d=min(d,tramo2(g,vec2(1.5,1.5),vec2(4.,1.5)));return d;}
+/* sillería a soga: cada bloque con su tono, su veta y la junta rehundida; n es la normal dentro del plano del muro */
+vec3 sillar(vec2 u,out vec2 n){
+  vec2 b=vec2(1.84,.92);float hil=floor(u.y/b.y);vec2 q=vec2(u.x+mod(hil,2.)*b.x*.5,u.y),id=floor(q/b),f=fract(q/b),dj=min(f,1.-f)*b;
+  float an=max(fwidth(u.x),fwidth(u.y)),dm=min(dj.x,dj.y),junta=1.-smoothstep(.014,.03+an*1.5,dm),bis=1.-smoothstep(0.,.075,dm),h=az2(id);
+  vec4 r=texture(uRuido,u*.19+h*5.),r2=texture(uRuido,u*.83+id*.37);
+  n=(r2.gb-.5)*.55+(dj.x<dj.y?vec2(sign(f.x-.5),0.):vec2(0.,sign(f.y-.5)))*bis*.8;
+  float mancha=smoothstep(.42,.66,r.g)*.4,veta=(1.-smoothstep(0.,.05,abs(r.a-.5)))*.3;
+  return vec3(.33,.30,.26)*(.56+.5*h)*(.62+.62*r.r)*(1.-mancha)*(1.-veta*vec3(.4,.5,.6))*(1.-.82*junta);}
 void main(){vec3 rd=normalize(mix(mix(uRayo[0],uRayo[1],vU.x),mix(uRayo[2],uRayo[3],vU.x),vU.y));
-  // al fondo de la nave, una puerta por la que entra la noche
-  float t=(-19.-uOjo.z)/min(rd.z,-.05);vec3 p=uOjo+rd*t;
-  float x=abs(p.x)/1.35,y=p.y,luz=exp(-pow(max(0.,x-.55),2.)*2.6)*(1.-smoothstep(4.6,6.4,y))*smoothstep(-1.2,.6,y);
+  // la nave se cierra: un muro al fondo, con la puerta por la que entra la noche, y dos a los lados con hornacinas
+  float sx=rd.x<0.?-1.:1.,tz=(-19.-uOjo.z)/min(rd.z,-.05),tx=(sx*8.4-uOjo.x)/(sx*max(abs(rd.x),1e-4));
+  bool lado=tx<tz;vec3 p=uOjo+rd*min(tx,tz);float y=p.y;
+  vec2 u=lado?vec2(p.z+3.7,y):p.xy,nn;vec3 alb=sillar(u,nn);
+  vec4 rr=texture(uRuido,u*.31+.17);
+  // el hueco: puerta al fondo, hornacina entre cada pareja de columnas a los lados
+  float ax=lado?abs(mod(p.z+4.35,2.6)-1.3):abs(p.x),a=lado?.78:1.35,ya=lado?3.5:4.15;
+  float d=y<ya?ax-a:length(vec2(ax,y-ya))-a,an=fwidth(d)+.004;
+  float marco=smoothstep(0.,an,d)*(1.-smoothstep(.42,.42+an,d)),dentro=1.-smoothstep(-an,0.,d);
+  // dovelas del arco y sillares de las jambas, con dos molduras
+  float dj=y<ya?abs(fract(y/.92+.5)-.5)*.92:abs(fract(atan(y-ya,ax)*7./3.14159+.5)-.5)*(a+d)*3.14159/7.;
+  float rayas=max(1.-smoothstep(.012,.03+an,dj),max(1.-smoothstep(.0,.02+an,abs(d-.07)),1.-smoothstep(.0,.02+an,abs(d-.36))));
+  alb=mix(alb,vec3(.40,.365,.31)*(.72+.45*rr.r)*(1.-.7*rayas),marco);
+  nn=mix(nn,(rr.gb-.5)*.3,marco);
+  // cornisa con greca y zócalo
+  float cy=(y-6.35)/.15,cor=smoothstep(0.,.3,cy)*(1.-smoothstep(5.7,6.,cy)),fino=1.-smoothstep(.35,.9,fwidth(u.x)/.15);
+  vec2 g=vec2(u.x/.15,cy-1.);float dg=greca(g),ag=fwidth(g.x)*1.2+.02;
+  float llave=(1.-smoothstep(.3,.3+ag,dg))*step(-.5,g.y)*step(g.y,4.5)*fino,cae=(1.-smoothstep(.3,.8,greca(g+vec2(.25,.5))))*step(-.5,g.y)*step(g.y,4.8)*fino;
+  float filete=max(1.-smoothstep(.0,.22,abs(cy-.3)),1.-smoothstep(.0,.22,abs(cy-5.7)));
+  alb=mix(alb,vec3(.37,.335,.285)*(.74+.4*rr.r)*(1.+.42*llave)*(1.-.5*cae*(1.-llave))*(1.+.3*filete),cor*(1.-dentro)*(1.-marco));
+  nn=mix(nn,(rr.gb-.5)*.25+vec2(0.,(llave-cae)*.5),cor);
+  float zoc=1.-smoothstep(.5,.56,y);alb*=1.-.38*zoc;alb*=1.+.5*(1.-smoothstep(0.,.03,abs(y-.58)));
+  // sombra que deja arriba cada cornisa y cada arco
+  alb*=1.-.5*(1.-smoothstep(0.,.5,6.35-y))*step(y,6.35);
+  alb*=1.-dentro*(lado?.5+.32*exp(d*5.):1.);
+  vec3 N=lado?vec3(-sx,0.,0.):vec3(0.,0.,1.),Tg=lado?vec3(0.,0.,1.):vec3(1.,0.,0.),n=normalize(N+Tg*nn.x+vec3(0.,nn.y,0.));
+  vec3 l,c=punto(p,l);float nl=max(0.,dot(n,l)),fr=lado?0.:exp(-max(d,0.)*1.1);
+  vec3 col=alb*(c*sombra(p)*nl*2.6+FRIO*(.085+.34*fr)+FOCO*uFoco*(.05+.11*max(0.,dot(n,normalize(vec3(-sx*.3,.5,.8))))));
+  col*=smoothstep(-.1,.5,y)*.6+.4;
+  col=velo(col,p);
+  // por la puerta: bruma fría, estrellas y el resplandor que se cuela en la nave
+  float x=abs(p.x)/1.35,luz=exp(-pow(max(0.,x-.55),2.)*2.6)*(1.-smoothstep(4.6,6.4,y))*smoothstep(-1.2,.6,y);
   vec4 r=texture(uRuido,vec2(p.x*.06+uT*.006,p.y*.05-uT*.004));
-  vec3 col=BRUMA+FRIO*luz*(.004+.020*r.r*r.r)*step(rd.z,-.05);
-  o=vec4(col+ORO*halo(uOjo,rd,26.)*uFuerza*.0135,1.);}`;
+  vec3 noche=FRIO*luz*(.004+.020*r.r*r.r);
+  if(!lado){vec2 sg=p.xy*8.,sf=fract(sg)-.5;float st=az2(floor(sg));
+    noche+=vec3(.62,.76,1.)*step(.9,st)*exp(-dot(sf,sf)*(40.+st*80.))*(.6+.4*sin(uT*2.6+st*50.))*.045*dentro*smoothstep(1.2,3.,y)*(1.-.7*r.g);
+    noche+=FRIO*.010*exp(-y*.55)*dentro;}
+  o=vec4(col+noche*(lado?.35:1.)*step(rd.z,-.05),1.);}`;
 
 // ───────── suelo ─────────
 export const SUELO_V = `${CAB}layout(location=0)in vec2 aP;out vec3 vP;void main(){vP=vec3(aP.x*36.-18.,0.,aP.y*46.-23.);gl_Position=uVP*vec4(vP,1.);}`;
@@ -188,10 +236,17 @@ void main(){
   n=normalize(n-vec3(g*.13*bisel,0.)*(1.-lado));
   vec3 P=q*uC.z+vec3(uC.xy,0.);
   vec4 r=texture(uRuido,q.xy*1.15+.21),r2=texture(uRuido,q.xy*4.3);
-  n=normalize(n+vec3(r2.g-.5,r2.b-.5,0.)*.10);
-  float ve=(1.-smoothstep(0.,.05,abs(r.a-.5)))*.22;
-  vec3 alb=vec3(.76,.715,.63)*(.82+.3*r.r)*(1.-ve*vec3(.5,.6,.75));
-  float ao=mix(.10,1.,pieza)*(.55+.45*smoothstep(0.,.62,m.b))*(1.-.45*lado);alb*=ao;
+  vec4 r3=texture(uRuido,q.xy*.52+r.gb*.16+.4),r4=texture(uRuido,q.xy*15.),ci=texture(uRuido,vec2(dot(q.xy,vec2(.8,.6))*21.,dot(q.xy,vec2(-.6,.8))*2.6));
+  // el bulto grande: la pendiente del relieve visto de lejos redondea la cabeza y el hombro
+  vec2 e2=vec2(.026,0.),gm=vec2(textureLod(uVol,uvV(q.xy+e2.xy),uLod+2.4).b-textureLod(uVol,uvV(q.xy-e2.xy),uLod+2.4).b,textureLod(uVol,uvV(q.xy+e2.yx),uLod+2.4).b-textureLod(uVol,uvV(q.xy-e2.yx),uLod+2.4).b)*(PROF/(2.*e2.x));
+  n=normalize(n-vec3(clamp(gm,-1.,1.)*.75,0.)*(1.-lado));
+  // grano del mármol y la huella del cincel dentado, que cruza la pieza en diagonal
+  n=normalize(n+vec3(r2.g-.5,r2.b-.5,0.)*.11+vec3(r4.g-.5,r4.b-.5,0.)*.09+vec3(.8,.6,0.)*(ci.g-.5)*.11*(1.-lado));
+  float ve=(1.-smoothstep(0.,.05,abs(r.a-.5)))*.26,ve2=(1.-smoothstep(0.,.034,abs(r3.r-.5+.06*(r2.r-.5))))*.40;
+  vec3 alb=vec3(.76,.715,.63)*(.80+.3*r.r+.07*(r4.r-.5))*(1.-ve*vec3(.5,.6,.75))*(1.-ve2*vec3(.62,.58,.5))*mix(vec3(1.,.965,.91),vec3(.94,.97,1.02),r3.g);
+  // lo hundido se oscurece y lo que sobresale se aclara: el relieve se lee sin luz dura
+  float hb=textureLod(uVol,uvV(q.xy),uLod+2.4).b,cav=clamp((m.b-hb)*8.,-1.,1.);
+  float ao=mix(.10,1.,pieza)*(.55+.45*smoothstep(0.,.62,m.b))*(1.-.45*lado)*(1.+.58*min(cav,0.)+.12*max(cav,0.));alb*=ao;
   vec3 l,c=punto(P,l),v=normalize(uOjo-P),h=normalize(l+v);
   float nl=dot(n,l),env=max(0.,nl*.8+.2),surco=(1.-pieza)*(1.-lado);
   float hondo=smoothstep(1.,11.,-d);alb=mix(alb,mix(vec3(.50,.315,.115),vec3(.105,.060,.022),hondo)*(.55+.45*smoothstep(0.,.5,m.b)),surco*.96);   // oro en los surcos, como en el kintsugi
@@ -200,7 +255,11 @@ void main(){
   float borde=1.-smoothstep(.5,1.,sb),rim=pow(1.-max(0.,n.z),1.7);
   col+=ORO*uFuerza*(1.-smoothstep(-.5,.1,uLuz.z))*(borde*.34+rim*.20)*(.4+pieza)/(.5+dot(uLuz-P,uLuz-P)*.35);
   vec3 lf=normalize(vec3(-.62,.62,.62));float nf=max(0.,dot(n,lf));
-  col+=alb*FOCO*uFoco*(1.22*nf*nf+.17*nf)+FOCO*uFoco*pow(max(0.,dot(n,normalize(lf+v))),38.)*.22*pieza+vec3(1.,.62,.24)*uFoco*surco*pow(max(0.,dot(n,normalize(lf+v))),7.)*.26*(1.-.85*hondo);
+  // sombra propia: cada rizo y cada pliegue tapa la luz del foco al que tiene detrás
+  float so=0.;for(int i=1;i<6;i++){vec3 sp=q+lf*(.015*float(i)+.004);float hh=sil(sp.xy)>.5?textureLod(uVol,uvV(sp.xy),uLod-.3).b*PROF:0.;so=max(so,(hh-sp.z)*26./float(i+1));}
+  so=1.-.84*clamp(so,0.,1.)*pieza;
+  col+=alb*vec3(1.,.80,.62)*FOCO*uFoco*.085*(1.-nf)*(1.-nf);   // el mármol deja pasar algo de luz: la sombra no es negra
+  col+=alb*FOCO*uFoco*(1.22*nf*nf+.17*nf)*so+FOCO*uFoco*pow(max(0.,dot(n,normalize(lf+v))),38.)*.22*pieza*so*(.55+.9*r4.r)+vec3(1.,.62,.24)*uFoco*surco*pow(max(0.,dot(n,normalize(lf+v))),7.)*.26*(1.-.85*hondo);
   col+=alb*FRIO*(.035+.5*uFoco*pow(max(0.,dot(n,normalize(vec3(.95,.1,.1)))),2.2)+.16*rim);
   // oro líquido en los surcos: la luz se quedó dentro de la piedra
   float edad=max(0.,uR-uNace);

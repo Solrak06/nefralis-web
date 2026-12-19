@@ -52,7 +52,7 @@ VISTAS.push('cuenta');
   document.addEventListener('visibilitychange',ajusta);document.addEventListener('nefralis:umbral',ajusta);
   {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
   ajusta();
-  $('#introBaja').onclick=e=>{e.preventDefault();$('.portal').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
+  $('#introBaja').onclick=e=>{e.preventDefault();$('.escaparate').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
 })();
 
 /* ───────── polvo de mármol en toda la web ─────────

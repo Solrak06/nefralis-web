@@ -13,7 +13,7 @@ function tarjetaMeso(r){
   const s=semanaMeso(r);
   return `<div class="tarjeta"><span class="sub">Progresión de 5 semanas</span>
     <div class="meso">${MESO.map((m,i)=>`<div class="${s===i?'actual':s!=null&&i<s?'hecha':''}"><b>S${i+1}</b><span>${m.n}</span><small>RIR ${m.rir}</small></div>`).join('')}</div>
-    <p class="nota" style="margin-top:8px">${s==null?'Un bloque de cinco semanas: adaptación, tres de carga y una de descarga. El modo Entrenar ajusta series y RIR según la semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
+    <p class="nota" style="margin-top:8px">${s==null?'Entrenar ajusta series y RIR cada semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
     <div class="fila-btns" style="margin-top:10px">${s==null||s>=5?'<button class="btn btn-sec btn-peq" type="button" data-a="mesoIni">Empezar bloque hoy</button>':'<button class="link-btn" type="button" data-a="mesoFin">Quitar el bloque</button>'}</div></div>`;
 }
 

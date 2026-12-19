@@ -2,6 +2,13 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.0',f:'19 de diciembre de 2026',t:'Calma',p:[
+  'M:Toda la web más pequeña y con menos adornos: sin brillos, sin partículas, sin textos de relleno.',
+  'M:Calorías: un solo buscador y una tabla con kcal, proteína, hidratos y grasa; tu plato y tu objetivo al lado.',
+  'M:Ejercicios: buscador arriba, músculos en una fila y tu nivel de fuerza al lado. La ficha, más corta.',
+  'M:Rutinas: el asistente y el editor caben en una pantalla; el mapa de la semana se pliega.',
+  'M:Portada: las tres herramientas a la vista. La historia de la marca pasa a «Más → La marca».',
+  'M:Intro: mármol con vetas y sombra propia en el busto, y una nave con muros, puerta y cornisa con greca.']},
  {v:'6.8',f:'15 de diciembre de 2026',t:'Nadie nace esculpido',p:[
   'N:Al entrar, una brasa parte un bloque de mármol a golpes, aparece el busto y la oscuridad se rompe para dejar ver la portada.',
   'N:Se ve una vez por visita y se salta con un clic, una tecla o la rueda.',
@@ -276,10 +283,12 @@ function abrirMas(){
   const items=[
     ...(movil?[['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],['#app','pesa','La app']]:[]),
     ['#aprende','libro','Aprende'],['#taller','calc','Taller'],['#precios','check','Precios'],
-    ['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
+    ['#marca','medalla','La marca'],['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista mas-corta">
     ${items.map(([h,k,t])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><b>${t}</b></a>`).join('')}
-    ${movil?`<button type="button" id="masPerfil"><span class="ic">${svg('nivel')}</span><b>Tus medidas</b></button>`:''}</div>`});
-  const mp=$('#masPerfil',c);if(mp)mp.onclick=()=>{cerrarDialogo();abrirPerfil()};
+    <button type="button" id="masPerfil"><span class="ic">${svg('nivel')}</span><b>Tus medidas</b></button>
+    <button type="button" id="masApariencia"><span class="ic">${svg('ajustes')}</span><b>Apariencia</b></button></div>`});
+  $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};
+  $('#masApariencia',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
 }
 $('#masEscritorio').onclick=abrirMas;

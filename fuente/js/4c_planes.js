@@ -5,6 +5,7 @@ const fPlan=Object.assign({dias:0,dur:0,origen:'',q:'',orden:'rec'},leerLS('fPla
 const cachePlan={};
 function vistaPlan(pl){if(!cachePlan[pl.id])cachePlan[pl.id]=rutinaDePlan(pl);return cachePlan[pl.id]}
 function datosPlan(pl){const r=vistaPlan(pl),a=analizar(r);const nivel=pl.cfg?.nivel||(/inici|primeros|volver|fundamentos|salud/i.test(pl.n+pl.d)?'princ':/avanz|powerlifting|531|fuerte|phul/i.test(pl.n+pl.id)?'avanz':'inter');return{r,a,dias:r.dias.length,min:a.media,nivel,ejs:r.dias.reduce((s,d)=>s+d.ejs.length,0)}}
+let maxPlan=12;   /* v8.0: doce de entrada; el resto, a un toque */
 function pintarPlanes(){
   guardarLS('fPlan',fPlan);
   const q=norm(fPlan.q).trim();
@@ -22,16 +23,16 @@ function pintarPlanes(){
       <div class="campo"><label for="pOrd">Orden</label><select id="pOrd"><option value="rec">Recomendado</option><option value="dias" ${fPlan.orden==='dias'?'selected':''}>Menos días</option><option value="min" ${fPlan.orden==='min'?'selected':''}>Sesiones más cortas</option><option value="az" ${fPlan.orden==='az'?'selected':''}>A–Z</option></select></div>
      </div></div>
    <p class="resultados-n">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
-   <div class="planes">${l.map(([p,x],i)=>`<article class="tarjeta plan" data-p="${p.id}">
-      <div class="plan-cab"><span class="pill ${p.app?'opc':'acc'}">${p.app?'Plantilla de la app':'Plan Nefralis web'}</span><span class="pill">${p.cat}</span><span class="pill">${NIV[x.nivel]}</span></div>
+   <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="tarjeta plan" data-p="${p.id}">
+      <div class="plan-cab">${p.cat} · ${NIV[x.nivel]}${p.app?' · plantilla de la app':''}</div>
       <h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
       <div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div>
       <div class="plan-dias">${x.r.dias.map(d=>`<span><b>${esc(d.nombre)}</b><small>${d.ejs.length} ${d.tiempos?'por tiempos':'ejercicios'}</small></span>`).join('')}</div>
       <div class="fila-btns" style="margin-top:auto"><button class="btn btn-pri btn-peq" type="button" data-a="cargar">Usar este plan</button><button class="btn btn-sec btn-peq" type="button" data-a="ver">Ver</button><button class="btn btn-sec btn-peq" type="button" data-a="app" title="Copiar el código para importar en la app">${svg('copiar',2)}A la app</button></div>
-     </article>`).join('')||'<div class="tarjeta vacio"><h3>Ningún plan con esos filtros</h3><p>Prueba con otro número de días o quita algún filtro. También puedes crear el tuyo en cinco preguntas.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>`;
-  let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
-  RC().onchange=e=>{const id=e.target.id;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pOrig')fPlan.origen=e.target.value;if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
-  RC().onclick=e=>{const c=e.target.closest('[data-cat]');if(c){catPlan=c.dataset.cat;guardarLS('catPlan',catPlan);pintarPlanes();return}
+     </article>`).join('')||'<div class="tarjeta vacio"><h3>Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
+  let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
+  RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pOrig')fPlan.origen=e.target.value;if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
+  RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}const c=e.target.closest('[data-cat]');if(c){maxPlan=12;catPlan=c.dataset.cat;guardarLS('catPlan',catPlan);pintarPlanes();return}
     const b=e.target.closest('[data-a]');if(!b)return;
     if(b.dataset.a==='limpiar'){Object.assign(fPlan,{dias:0,dur:0,origen:'',q:''});catPlan='Todos';guardarLS('catPlan',catPlan);pintarPlanes();return}
     if(b.dataset.a==='crear'){irSub('crear');return}

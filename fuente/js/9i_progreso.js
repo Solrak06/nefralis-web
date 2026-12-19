@@ -106,7 +106,7 @@ function pintarPrimerosPasos(){
   const f=E.flags||{};
   const pasos=[['Configura tu perfil','Sexo y peso para los niveles de fuerza.',!!f.perfil,'perfil'],['Crea tu rutina','Cinco preguntas o un plan.',E.rutinas.length>0,'rutina'],['Entrena una sesión','Apunta tus series y mira la sugerencia.',E.sesiones.length>0,'entrenar'],['Pásala a la app','Copia el código y pégalo en Nefralis.',!!f.app,'app']];
   const hechos=pasos.filter(p=>p[2]).length;
-  if(f.ocultarPasos||hechos===pasos.length){c.hidden=true;return}
+  if(f.ocultarPasos||hechos===pasos.length||!hechos){c.hidden=true;return}   /* v8.0: a quien llega de nuevas no se le pone una lista de tareas */
   c.hidden=false;
   c.innerHTML=`<div class="tarjeta primeros"><div class="fila-btns" style="justify-content:space-between"><span class="sub">Primeros pasos · ${hechos} de ${pasos.length}</span><button class="link-btn" type="button" data-pp="ocultar">Ocultar</button></div>
     <div class="pp-barra"><i style="width:${hechos/pasos.length*100}%"></i></div>

@@ -8,19 +8,19 @@ const conFicha=new Set(CAT.filter(e=>fichaTecnica(e)).map(e=>e.id));
 const esFav=id=>(E.fav||[]).includes(id);
 function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav.splice(i,1);else E.fav.push(id);guardar();toast(i>=0?'Quitado de favoritos':'Añadido a favoritos');if(vistaActual==='ejercicios')pintarBiblioteca()}
 
-const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:48,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
+const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true"><span class="todos">TODO</span>Todos</button><button type="button" data-m="Favoritos" aria-pressed="false"><span class="todos fav">★</span>Favoritos</button><button type="button" data-m="Extra" aria-pressed="false"><span class="todos">+${EXTRA_EJ.length}</span>Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false"><img src="${icono(m)}" alt="" width="54" height="54" loading="lazy">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false"><span class="todos boxeo">${svg('llama',1.6)}</span>Boxeo</button>`:'');
+$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false"><img src="${icono(m)}" alt="" width="54" height="54" loading="lazy">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false"><span class="todos boxeo">${svg('llama',1.6)}</span>Boxeo</button>`:'');
 $('#filtroEq').innerHTML='<option value="">Todo el material</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=48;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
-$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=48;pintarBiblioteca()};
-$('#filtroEq').onchange=e=>{fEj.eq=e.target.value;fEj.max=48;pintarBiblioteca()};
+$('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
+$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
+$('#filtroEq').onchange=e=>{fEj.eq=e.target.value;fEj.max=24;pintarBiblioteca()};
 $('#filtroOrden').onchange=e=>{fEj.orden=e.target.value;pintarBiblioteca()};
-$('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=48;pintarBiblioteca()};
+$('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=24;pintarBiblioteca()};
 $('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-function filtrarMusculo(m){fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
+function filtrarMusculo(m){fEj.m=m;fEj.max=24;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
 /* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
    nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
@@ -77,19 +77,19 @@ function quitarFiltroEj(k){
   if(todo||k==='mat'){fEj.mat='';guardarLS('fEjMat','');$('#filtroMat').value=''}
   if(todo||k==='tec'){if(fEj.orden==='tec'){fEj.orden='base';$('#filtroOrden').value='base'}}
   if(todo||k==='q'){fEj.q='';$('#buscaEj').value=''}
-  fEj.max=48;pintarBiblioteca();
+  fEj.max=24;pintarBiblioteca();
 }
 function pintarBiblioteca(){
   $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
   const cuenta={};CAT.forEach(e=>cuenta[e.m]=(cuenta[e.m]||0)+1);const mx=Math.max(...Object.values(cuenta));
   $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:Object.fromEntries(Object.entries(cuenta).map(([m,n])=>[m,.25+.55*n/mx])),sel:fEj.m,leyenda:'Más intenso = más ejercicios en el catálogo. Toca un músculo para filtrar; tócalo otra vez para quitar el filtro.'});
-  $('#mapaSel').textContent=fEj.m&&ICONO[fEj.m]?fEj.m:'Toca un músculo';
+  $('#mapaSel').textContent=fEj.m&&ICONO[fEj.m]?fEj.m:'';
   const busq=leerBusqueda(fEj.q);
   let l=filtrarEj(fEj);
   l.sort(fEj.orden==='az'?(a,b)=>a.n.localeCompare(b.n,'es'):(a,b)=>(!!a.box-!!b.box)||((!b.b)-(!a.b))||(conFicha.has(b.id)-conFicha.has(a.id))||a.n.localeCompare(b.n,'es'));
   const lect=lecturaBusqueda(busq);
   $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}${lect?' · '+lect:''}`;
-  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="52" height="52" loading="lazy"><span style="min-width:0"><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${conFicha.has(e.id)?'<span class="tec">FICHA</span>':''}${e.web?'<span class="tec extra">EXTRA</span>':''}${esFav(e.id)?'<span class="tec fav">★</span>':''}</small></span></button>`;
+  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="52" height="52" loading="lazy"><span style="min-width:0"><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${esFav(e.id)?'<span class="tec fav" aria-label="favorito">★</span>':''}</small></span></button>`;
   if(fEj.agrupar&&l.length){const grupos={};l.forEach(e=>{const k=e.box?'Boxeo':FAMILIA_TXT[e.f]||'Otros';(grupos[k]=grupos[k]||[]).push(e)});
     $('#rejillaEj').innerHTML=Object.entries(grupos).sort((a,b)=>(['Boxeo','Otros'].includes(a[0])-['Boxeo','Otros'].includes(b[0]))||b[1].length-a[1].length).map(([k,v])=>`<div class="grupo-mov"><h3 class="sub">${esc(k)} <span class="muy-tenue">${v.length}</span></h3><div class="rejilla-ej">${v.map(tarj).join('')}</div></div>`).join('');$('#btnMasEj').hidden=true;$('#rejillaEj').classList.add('agrupada');return}
   $('#rejillaEj').classList.remove('agrupada');
@@ -117,12 +117,12 @@ function abrirFicha(id){
   const unidad=e.u==='RATIO_PESO_CORPORAL'?'kg':e.u==='SEGUNDOS'?'s':'reps';
   const valNivel=t=>e.u==='RATIO_PESO_CORPORAL'?fmt(t*peso,0):fmt(t,0);
   const mejor=mejor1RM(e.id);
-  const c=abrirDialogo({titulo:'Ficha del ejercicio',ancho:'760px',cuerpo:`
-    <div class="ficha-top"><img src="${icono(e.m)}" alt="Icono de ${esc(e.m.toLowerCase())}"><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><h2>${esc(e.n)}</h2><p class="tenue" style="margin-top:4px">${esc(e.d)}</p><a class="link-btn video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">▶ Ver técnica en vídeo</a></div></div>
-    <div class="ficha-mapa">${mapaSVG({valores:Object.fromEntries(Object.entries(cred).flatMap(([g,w])=>(ZONAS_DE_GRUPO[g]||[]).filter(z=>z===e.m||w<1||ZONAS_DE_GRUPO[g].length===1||!ZONAS_DE_GRUPO[g].includes(e.m)).map(z=>[z,w>=1?1:.45]))),sel:ICONO[e.m]?e.m:''})}</div>
-    <div class="fila-btns">${e.web?'<span class="pill opc">Extra de la web · al pasarlo a la app se crea como ejercicio propio</span>':''}<span class="pill">${FAMILIA_TXT[e.f]||'Otro'}</span><span class="pill">${TIPO_TXT[e.t]||''}</span>${Object.entries(cred).map(([g,w])=>`<span class="pill ${w>=1?'acc':''}">${g} ${w>=1?'· principal':'· ayuda'}</span>`).join('')}</div>
+  const c=abrirDialogo({titulo:esc(e.n),ancho:'720px',cuerpo:`
+    <div class="ficha-cab"><div class="ficha-top"><img src="${icono(e.m)}" alt=""><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><p>${esc(e.d)}</p><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a></div></div>
+    <div class="ficha-mapa">${mapaSVG({valores:Object.fromEntries(Object.entries(cred).flatMap(([g,w])=>(ZONAS_DE_GRUPO[g]||[]).filter(z=>z===e.m||w<1||ZONAS_DE_GRUPO[g].length===1||!ZONAS_DE_GRUPO[g].includes(e.m)).map(z=>[z,w>=1?1:.45]))),sel:ICONO[e.m]?e.m:''})}</div></div>
+    <div class="fila-btns ficha-pills">${e.web?'<span class="pill opc">Extra de la web · al pasarlo a la app se crea como ejercicio propio</span>':''}<span class="pill">${FAMILIA_TXT[e.f]||'Otro'}</span><span class="pill">${TIPO_TXT[e.t]||''}</span>${Object.entries(cred).map(([g,w])=>`<span class="pill ${w>=1?'acc':''}">${g} ${w>=1?'· principal':'· ayuda'}</span>`).join('')}</div>
     ${fi?`<div><span class="sub">Técnica</span><div class="tecnica" style="margin-top:12px"><div><h4>Preparación</h4><ul>${fi[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Ejecución</h4><ul>${fi[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="err"><h4>Errores frecuentes</h4><ul>${fi[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
-      <p class="nota" style="margin-top:8px">${FICHAS_WEB[e.id]?'Ficha escrita para esta web.':'Ficha de la app.'} Indicaciones generales pendientes de revisión cualificada: no sustituyen a que alguien te mire haciéndolo.</p></div>`:''}
+      <p class="nota" style="margin-top:8px">Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.</p></div>`:''}
     ${historialEjercicio(e.id)}
     ${u?`<div><div class="fila-btns" style="justify-content:space-between"><span class="sub">Niveles de fuerza</span><button class="link-btn" type="button" id="fPerfil">${E.perfil.sexo==='f'?'Mujer':'Hombre'} · ${fmtKg(peso)} kg · cambiar</button></div>
       <p class="tenue" style="font-size:13.5px;margin-top:6px">${e.u==='RATIO_PESO_CORPORAL'?'1RM necesario para cada nivel con tu peso corporal.':e.u==='SEGUNDOS'?'Segundos aguantados para cada nivel.':'Repeticiones seguidas para cada nivel.'}</p>

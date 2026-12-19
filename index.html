@@ -34,7 +34,7 @@ if((location.hash&&location.hash!=='#inicio')||lee('nef_umbral')||quieto||naviga
 }
 try{sessionStorage.setItem('nef_umbral','1')}catch(e){}
 h.classList.add('con-umbral','umbral','umbral-tapa');
-var B='assets/intro/',V='?v=847f523e',U=window.__umbral={viva:false,abierta:false,img:{}},vigila=0;
+var B='assets/intro/',V='?v=8ae64ee9',U=window.__umbral={viva:false,abierta:false,img:{}},vigila=0;
 ['contornos','volumen'].forEach(function(n){(U.img[n]=fetch(B+n+'.webp'+V)).catch(function(){})});
 var s=d.createElement('script');s.src=B+'intro.js'+V;s.async=true;s.onerror=function(){U.fuera('red')};d.head.appendChild(s);
 U.paso=function(k){
@@ -64,11 +64,11 @@ d.addEventListener('visibilitychange',function(){if(d.hidden&&U.viva)U.fuera('oc
 })();
 </script>
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
-<link rel="stylesheet" href="assets/sitio.css">
+<link rel="stylesheet" href="assets/sitio.css?v=a729b36e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-15 20:39 -->
+<!-- construida 2026-12-19 21:37 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -2985,13 +2985,541 @@ html.con-umbral.umbral-entra .nave-barra>:not(.nave-marca){animation:umbralSalta
 html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubic-bezier(.16,1,.3,1)}
 @keyframes umbralPosa{0%{transform:scale(1);filter:brightness(1)}22%{transform:scale(1.13);filter:brightness(1.5)}100%{transform:none;filter:none}}
 
+/* ═════════════ v8.0 · Calma ═════════════
+   Se carga la última y manda sobre las hojas anteriores. Una sola idea: el marco se calla y el dato habla.
+   · Marco (barra, botones, tarjetas, diálogos): grafito, líneas finas, sin brillos ni sombras de color.
+   · Tamaños: una escala corta (12 · 13 · 14 · 15 · 18 · 24 · 30) y espacios en múltiplos de 4.
+   · Movimiento: una curva (--e) y tres duraciones (--t1 respuesta, --t2 cambio, --t3 entrada).
+   · El color queda para lo que significa algo: el acento en la acción principal y en lo elegido, los tres
+     colores de los macros, el oro de los escalones. */
+:root{
+  --bg:#0C0D0F; --surface:#121316; --card:#15171A; --card-2:#191B1F; --inner:#1D1F23; --field:#0E0F11;
+  --line:rgba(232,234,236,.08); --line-2:rgba(232,234,236,.15);
+  --fg:#E7E8EA; --fg-2:#B2B6BD; --fg-3:#838993;
+  --r-card:14px; --r-ctl:10px;
+  --e:cubic-bezier(.2,.7,.2,1); --t1:.12s; --t2:.2s; --t3:.32s;
+  --sombra-1:none; --sombra-2:0 24px 64px -28px rgba(0,0,0,.9);
+}
+
+/* ───────── fondo: una franja de ambiente arriba y grafito liso donde se trabaja ───────── */
+.fondo-pagina{-webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 260px,transparent 560px);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 260px,transparent 560px)}
+.polvo{display:none}
+
+/* ───────── cabeceras de pantalla: un título, como mucho una línea debajo ───────── */
+section.bloque{padding-block:56px}
+section.bloque.compacto{padding-block:32px 56px}
+.cabecera{gap:8px;margin-bottom:20px;max-width:640px}
+.cabecera::after{content:none}
+.cabecera h1,.cabecera h2{font-size:clamp(22px,2.3vw,30px);letter-spacing:.02em;line-height:1.15;text-shadow:none}
+.cabecera p,.cabecera .lead{font-size:15px;line-height:1.55;color:var(--fg-2);max-width:60ch}
+.cabecera .sub{display:none}
+.placa{background:none;padding:0;border-radius:0;line-height:inherit}
+.sub{background:none;padding:0;border-radius:0;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg-2);gap:0}
+.sub::before{content:none}
+
+/* ───────── botones y controles ───────── */
+.btn{min-height:40px;padding:0 16px;border-radius:var(--r-ctl);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;gap:8px;
+  transition:background-color var(--t2) var(--e),border-color var(--t2) var(--e),color var(--t2) var(--e),transform var(--t1) var(--e),filter var(--t2) var(--e)}
+.btn svg{width:16px;height:16px}
+.btn-pri{box-shadow:none}
+.btn-pri::before,.btn-pri::after{content:none}
+.btn-pri:hover{box-shadow:none;transform:none;filter:brightness(1.1)}
+.btn-sec{background:transparent;border-color:var(--line-2)}
+.btn-sec:hover{box-shadow:none;border-color:rgba(232,234,236,.32);background:rgba(255,255,255,.04)}
+.btn:not(:disabled):active,.icon-btn:not(:disabled):active,.chip:not(:disabled):active{transform:scale(.98)}
+.link-btn{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;padding:6px 8px}
+.icon-btn{width:40px;height:40px;border-radius:var(--r-ctl);background:transparent}
+.icon-btn:hover{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.icon-btn svg{width:18px;height:18px}
+.chip{border-radius:8px;min-height:32px;padding:4px 12px;font-size:13px;font-weight:600;background:transparent;border-color:var(--line-2)}
+.chip[aria-pressed="true"],.chip.on{box-shadow:none;background:var(--inner);border-color:rgba(232,234,236,.3)}
+.campo label{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+.campo input,.campo select,.input{min-height:44px;border-radius:var(--r-ctl);border-color:var(--line-2);padding:8px 12px;font-size:15px}
+.subtabs{gap:4px;padding:4px;border-radius:12px;background:var(--card);margin-bottom:20px}
+.subtabs button{min-height:36px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;transition:background-color var(--t2) var(--e),color var(--t2) var(--e)}
+.subtabs button[aria-selected="true"]{background:var(--inner);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line-2)}
+.subtabs .cuenta{background:none;padding:0;font-size:12px;color:var(--fg-3);font-weight:500}
+.pill{border-radius:6px;font-size:12px;font-weight:600;padding:2px 8px}
+
+/* ───────── tarjetas ───────── */
+.tarjeta{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line);border-radius:var(--r-card);
+  transition:border-color var(--t2) var(--e)}
+
+/* ───────── diálogos: una hoja lisa, título en letra de texto y cierre discreto ───────── */
+.dlg-caja{border-radius:16px;border-color:var(--line-2);background:var(--surface);box-shadow:var(--sombra-2)}
+.dlg-caja::before{content:none}
+.dlg-cab{padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);background:none}
+.dlg-cab h3{font-family:var(--f-sans);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.dlg-cab h3::before{content:none}
+.dlg-cab button{width:36px;height:36px;border-radius:var(--r-ctl);border-color:transparent;background:transparent}
+.dlg-cab button:hover{background:rgba(255,255,255,.06);transform:none}
+.dlg-cab button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dlg-cuerpo{padding:20px;gap:16px;-webkit-mask-image:none;mask-image:none;scrollbar-color:rgba(232,234,236,.2) transparent}
+.dlg-pie{background:none;border-top:1px solid var(--line);padding:12px 16px;gap:8px}
+.dlg-pie .btn{min-width:0}
+
+/* ═════════════ CALORÍAS ═════════════ */
+.nutri{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:24px;align-items:start}
+.nutri-lado{display:grid;gap:12px;position:sticky;top:84px;min-width:0;max-height:calc(100dvh - 100px);overflow-y:auto;scrollbar-width:none}
+.nutri-lado::-webkit-scrollbar{display:none}
+.al{min-width:0;margin:0;padding:0;background:none;border:0;border-radius:0}
+.al-ctrl{display:grid;grid-template-columns:minmax(0,1fr) 212px;gap:8px}
+.al-busca{position:relative;display:block}
+.al-busca svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--fg-3);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.al-busca input,.al-orden select{width:100%;height:48px;border-radius:12px;border:1px solid var(--line-2);background:var(--field);color:var(--fg);font:inherit;font-size:16px;transition:border-color var(--t2) var(--e)}
+.al-busca input{padding:0 12px 0 42px}
+.al-busca input::placeholder{color:var(--fg-3)}
+.al-orden{display:block}
+.al-orden select{padding:0 36px 0 12px;font-size:14px;font-weight:600;appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838993' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.al-busca input:focus,.al-orden select:focus{outline:none;border-color:var(--accent)}
+.al-grupos{display:flex;gap:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.al-grupos::-webkit-scrollbar{display:none}
+.al-grupos button{flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--fg-3);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color var(--t2) var(--e),color var(--t2) var(--e)}
+.al-grupos button:hover{color:var(--fg)}
+.al-grupos button[aria-pressed="true"]{background:var(--inner);border-color:var(--line-2);color:var(--fg)}
+.al-grupos button:last-child{margin-right:40px}
+.al-tabla{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.al-cab,.al-f{display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 56px 40px;column-gap:8px;align-items:center;padding:0 8px 0 16px}
+.al-cab{height:36px;font-size:12px;font-weight:600;color:var(--fg-3);border-bottom:1px solid var(--line)}
+.al-cab [data-c]{text-align:right;white-space:nowrap}
+.al-cab [data-c="p"]::before,.al-cab [data-c="h"]::before,.al-cab [data-c="g"]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--c)}
+.al-cab [data-c="p"]{--c:var(--protein)}.al-cab [data-c="h"]{--c:var(--carbs)}.al-cab [data-c="g"]{--c:var(--fat)}
+.al-lista{list-style:none;margin:0;padding:0;min-height:44px}
+.al-f{height:44px;border-bottom:1px solid var(--line);transition:background-color var(--t1) var(--e)}
+.al-f:last-child{border-bottom:0}
+.al-f:hover{background:rgba(255,255,255,.025)}
+.al-n{min-width:0;font-size:14.5px;font-weight:500;color:var(--fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color var(--t1) var(--e)}
+.al-n:hover{color:var(--accent)}
+.al-v{text-align:right;font-size:14px;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.al-tabla[data-orden="k"] [data-c="k"],.al-tabla[data-orden="p"] [data-c="p"],.al-tabla[data-orden="h"] [data-c="h"],.al-tabla[data-orden="g"] [data-c="g"]{color:var(--fg);font-weight:700}
+.al-add{justify-self:end;width:32px;height:32px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--fg-2);display:grid;place-items:center;cursor:pointer;
+  transition:background-color var(--t2) var(--e),border-color var(--t2) var(--e),color var(--t2) var(--e),transform var(--t1) var(--e)}
+.al-add svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.al-add:hover,.al-add.hecho{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.al-add:active{transform:scale(.94)}
+.al-vacio{padding:32px 16px;text-align:center;color:var(--fg-3);font-size:14px}
+.al-vacio button{border:0;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+.al-vacio button:hover{text-decoration:underline;text-underline-offset:3px}
+.al-carga{padding:8px}
+.al-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;min-height:40px;font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+
+/* plegables del lado (plato y objetivo): la tarjeta es el plegable; el widget va dentro sin su marco */
+.plegable{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);min-width:0}
+.plegable>summary{list-style:none;display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600;border-radius:var(--r-card)}
+.plegable>summary::-webkit-details-marker{display:none}
+.plegable>summary em{margin-left:auto;font-style:normal;font-weight:500;font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.plegable>summary::after{content:"";flex:none;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838993' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform var(--t2) var(--e)}
+.plegable[open]>summary::after{transform:rotate(180deg)}
+.plegable[open]>summary{border-bottom:1px solid var(--line);border-radius:var(--r-card) var(--r-card) 0 0}
+.plegable>[data-w]{min-height:0}
+.plegable>.w{background:none;border:0;border-radius:0;box-shadow:none;padding:16px}
+.plegable .w-tit{display:none}
+#calPlato .w-busca,#calPlato .w-rapidos{display:none}
+#calPlato .w-plato{margin-top:0}
+@media (min-width:901px){.plegable.fijo>summary{pointer-events:none}.plegable.fijo>summary::after{display:none}}
+
+.clasif{margin-top:32px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.clasif h2{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+.clasif div{gap:4px 16px}
+.clasif a,.clasif a:first-child{height:auto;padding:0;border:0;border-radius:0;background:none;font-size:13px;font-weight:500;color:var(--fg-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;transition:color var(--t1) var(--e)}
+.clasif a:hover{color:var(--fg);text-decoration-color:currentColor}
+.nota-pie{margin-top:12px;font-size:13px;color:var(--fg-3)}
+
+@media (max-width:900px){
+  .nutri{grid-template-columns:1fr;gap:16px}
+  .nutri-lado{position:static;order:-1;max-height:none;overflow:visible}
+}
+@media (max-width:560px){
+  .al-ctrl{grid-template-columns:1fr}
+  .al-orden select{height:44px}
+  .al-cab,.al-f{grid-template-columns:minmax(0,1fr) 40px 40px 40px 40px 36px;column-gap:4px;padding:0 8px 0 12px}
+  .al-cab{font-size:11px}
+  .al-cab [data-c]::before{display:none!important}
+  .al-n{font-size:14px}.al-v{font-size:13px}
+}
+
+/* ═════════════ BARRA, MUELLE, AVISOS Y PIE ═════════════ */
+.nave-progreso{display:none}
+.nav-ind{box-shadow:none}
+.icon-btn[hidden]{display:none}
+.muelle{padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mu-asis{box-shadow:none;border-color:var(--line-2)}
+.mu-asis:hover{box-shadow:none;transform:none;border-color:rgba(232,234,236,.4)}
+.toast{border-radius:10px;padding:10px 16px;border-color:var(--line-2);background:var(--card-2);backdrop-filter:none;-webkit-backdrop-filter:none;font-weight:600;font-size:14px;
+  transition:transform var(--t3) var(--e),opacity var(--t3) var(--e),visibility 0s var(--t3)}
+.mas-lista.mas-corta{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mas-lista.mas-corta a,.mas-lista.mas-corta button{grid-template-columns:20px minmax(0,1fr);gap:12px;padding:10px 12px;background:none;border:0;border-radius:var(--r-ctl);transition:background-color var(--t1) var(--e)}
+.mas-lista.mas-corta a:hover,.mas-lista.mas-corta button:hover{background:rgba(255,255,255,.05)}
+.mas-lista.mas-corta .ic{width:20px;height:20px;border-radius:0;background:none;color:var(--fg-3)}
+.mas-lista.mas-corta .ic svg{width:18px;height:18px}
+.mas-lista.mas-corta b{font-size:14px;font-weight:600}
+.pie-marca{gap:12px}
+.pie-marca p{font-family:var(--f-sans);font-style:normal;font-size:14px;color:var(--fg-3)}
+.pie-col{gap:8px}
+.pie-col b{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg-3);margin-bottom:4px}
+.pie-col a{font-size:14px;transition:color var(--t1) var(--e)}
+.pie-col a:hover{transform:none;color:var(--fg)}
+.pie-base span:first-child{font-family:var(--f-sans);letter-spacing:0}
+
+/* ═════════════ PORTADA ═════════════ */
+.intro-wrap{padding-block:calc(var(--nave-h) + 24px) 56px}
+.intro-texto{gap:16px;max-width:720px}
+.intro .eyebrow{font-size:12px;letter-spacing:.2em}
+.intro-titulo{font-size:clamp(44px,8.8vw,128px);letter-spacing:.06em}
+.intro-lema{font-size:clamp(24px,3vw,40px);padding-top:16px}
+.intro-sub{font-size:16px;line-height:1.55;max-width:44ch}
+.intro-baja[hidden]{display:none}
+/* las tres herramientas, a la vista y con su cifra */
+.puertas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:880px;margin-top:40px}
+.puertas a{display:grid;gap:4px;align-content:start;padding:16px;border-radius:12px;border:1px solid rgba(232,234,236,.16);background:rgba(11,12,14,.72);text-decoration:none;
+  transition:border-color var(--t2) var(--e),background-color var(--t2) var(--e)}
+.puertas a b{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;font-weight:600;color:var(--fg)}
+.puertas a b::after{content:"";flex:none;width:16px;height:16px;background:currentColor;opacity:.5;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform var(--t2) var(--e),opacity var(--t2) var(--e)}
+.puertas a span{font-size:13px;line-height:1.45;color:var(--fg-2)}
+.puertas a i{font-style:normal;color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.puertas a:hover{border-color:rgba(var(--accent-rgb),.7);background:rgba(11,12,14,.86)}
+.puertas a:hover b::after{transform:translateX(3px);opacity:1}
+@media (max-width:700px){
+  .puertas{grid-template-columns:1fr;gap:8px;margin-top:24px}
+  .puertas a{grid-template-columns:minmax(0,1fr);padding:12px 16px}
+}
+.marca-sub{font-family:var(--f-sans);font-size:15px;font-weight:600;margin:32px 0 12px}
+
+/* ═════════════ EJERCICIOS ═════════════ */
+.ej-col{min-width:0}
+.musc-filtro{gap:4px;margin-top:12px;padding-bottom:0;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.musc-filtro::-webkit-scrollbar{display:none}
+.musc-filtro button{flex-direction:row;gap:8px;width:auto;height:36px;padding:0 12px 0 4px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:600;color:var(--fg-3);white-space:nowrap;transition:background-color var(--t2) var(--e),color var(--t2) var(--e)}
+.musc-filtro button:not(:has(img)){padding-left:12px}
+.musc-filtro button:last-child{margin-right:40px}
+.musc-filtro img,.musc-filtro .todos{width:28px;height:28px;box-shadow:none;transition:none}
+.musc-filtro .todos{font-family:var(--f-sans);font-size:11px;background:var(--inner)}
+.musc-filtro .todos svg{width:14px;height:14px}
+.musc-filtro button:hover{color:var(--fg)}
+.musc-filtro button[aria-pressed="true"]{background:var(--inner);border-color:var(--line-2);color:var(--fg)}
+.musc-filtro button[aria-pressed="true"] img,.musc-filtro button[aria-pressed="true"] .todos{box-shadow:none}
+.ej-mas{margin-top:8px}
+.ej-mas>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 4px;cursor:pointer;font-size:13px;font-weight:600;color:var(--fg-3);border-radius:8px;transition:color var(--t1) var(--e)}
+.ej-mas>summary::-webkit-details-marker{display:none}
+.ej-mas>summary::after{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838993' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform var(--t2) var(--e)}
+.ej-mas[open]>summary::after{transform:rotate(180deg)}
+.ej-mas>summary:hover{color:var(--fg)}
+.ej-mas-c{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;margin-top:8px}
+.ej-mas-c label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--fg-3)}
+.ej-mas-c select{height:40px;min-width:200px;padding:0 32px 0 12px;border-radius:var(--r-ctl);border:1px solid var(--line-2);background-color:var(--field);color:var(--fg);font:inherit;font-size:14px;font-weight:500;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838993' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.ej-mas-c .ej-check{display:flex;align-items:center;gap:8px;height:40px;font-size:14px;font-weight:500;color:var(--fg-2);cursor:pointer}
+.ej-check input{width:16px;height:16px;accent-color:var(--accent)}
+.ej-mas .mapa-filtro{margin-top:12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.ej-mas .mapa-filtro summary{padding:0 16px;height:44px;font-size:14px;font-weight:600}
+.mapa-filtro #mapaFiltroSvg{padding:0 16px 16px}
+.resultados-n{margin:12px 0 8px;font-size:13px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.rejilla-ej{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+.rejilla-ej>*{animation:none}
+.ej-card{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:8px 12px 8px 8px;min-height:56px;background:var(--card);border-color:var(--line);border-radius:12px;box-shadow:none;
+  transition:border-color var(--t2) var(--e),background-color var(--t2) var(--e)}
+.ej-card:hover{transform:none;border-color:rgba(232,234,236,.28);background:var(--card-2)}
+.ej-card:active{transform:scale(.99)}
+.ej-card img{width:36px;height:36px;box-shadow:none;transition:none}
+.ej-card b{font-size:14px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ej-card small{font-size:12px;font-weight:500}
+.ej-card .tec.fav{font-size:11px;letter-spacing:0;margin-left:6px}
+.grupo-mov{gap:8px;margin-bottom:24px}
+.grupo-mov .sub{font-size:13px;color:var(--fg-2)}
+.ej-vacio{padding:16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.ej-vacio p{font-size:14px}
+.ej-quitar{min-height:36px;padding:4px 12px;border-radius:8px;background:transparent;font-size:13px}
+.ej-quitar-todo{min-height:36px;margin-top:8px;font-size:13px;font-weight:600;text-decoration:none}
+@media (max-width:560px){
+  .rejilla-ej{grid-template-columns:1fr}
+  .ej-mas-c select{min-width:0;width:100%}.ej-mas-c label{flex:1 1 140px}
+}
+
+/* ═════════════ FICHA DE EJERCICIO (diálogo) ═════════════ */
+.ficha-cab{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:16px;align-items:center}
+.ficha-top{gap:12px;align-items:flex-start}
+.ficha-top img{width:48px;height:48px}
+.ficha-top .etq{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg-3)}
+.ficha-top p{font-size:14px;line-height:1.5;color:var(--fg-2);margin-top:4px;max-width:52ch}
+.video-link{display:inline-block;margin-top:8px;padding:0;font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.ficha-mapa{max-width:152px;justify-self:end}
+.ficha-mapa .mapa-musc{gap:4px}
+.ficha-mapa .mapa-musc .figura{max-height:136px;filter:none}
+.ficha-mapa .mapa-musc .etq-vista,.ficha-mapa .mapa-ley{display:none}
+.ficha-mapa .mapa-musc .zona{pointer-events:none;filter:none}
+.ficha-pills{gap:6px}
+.ficha-top img{box-shadow:none}
+.tecnica{gap:0}
+.tecnica div{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;padding:0 16px;border-left:1px solid var(--line)}
+.tecnica div::before{content:none}
+.tecnica div:nth-child(2) h4{color:var(--fg)}
+.tecnica li{padding-left:12px;line-height:1.45}
+.tecnica li::before,.tecnica div:nth-child(2) li::before{left:0;top:.6em;width:4px;height:4px;border-radius:50%;transform:none;background:var(--fg-3);opacity:1}
+.tecnica div:first-child{padding-left:0;border-left:0}
+.tecnica div:last-child{padding-right:0}
+.tecnica h4{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:6px}
+.tecnica div.err h4{color:var(--danger)}
+.tecnica ul{font-size:13.5px;gap:4px;padding-left:0}
+.niveles10{gap:4px}
+.niveles10 div{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.niveles10 div.tuyo{border-color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+.niveles10 span{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none}
+.niveles10 b{font-size:14px;font-weight:600}
+.alt h4{font-size:13px;font-weight:600;margin:12px 0 0;color:var(--fg-2)}
+.alt p.tenue{display:none}
+.alt .chips{margin-top:6px!important;gap:6px}
+.chip-par .chip:first-child{border-radius:8px 0 0 8px}
+.cmp-mini{border-radius:0 8px 8px 0!important;font-size:11px;font-weight:600;letter-spacing:0;color:var(--fg-3)!important}
+.alt-mat{font-size:12px;opacity:1;color:var(--fg-3);letter-spacing:0}
+.hist-ej{gap:0}
+.hist-ej div{background:none;border-radius:0;border-top:1px solid var(--line);padding:6px 0}
+.dlg-pie .btn-sec{border-color:transparent;background:none;color:var(--fg-2)}
+.dlg-pie .btn-sec:hover{background:rgba(255,255,255,.05);color:var(--fg);border-color:transparent}
+.fav-btn[aria-pressed="true"]{border-color:transparent;color:var(--sepia)}
+@media (max-width:640px){
+  .ficha-cab{grid-template-columns:minmax(0,1fr)}
+  .ficha-mapa{display:none}
+  .tecnica{grid-template-columns:1fr}
+  .tecnica div{padding:12px 0 0;margin-top:12px;border-left:0;border-top:1px solid var(--line)}
+  .tecnica div:first-child{padding-top:0;margin-top:0;border-top:0}
+  .niveles10{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ═════════════ RUTINAS · asistente ═════════════ */
+.pasos-asis{gap:4px;margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pasos-asis::-webkit-scrollbar{display:none}
+.pasos-asis button{flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 0;border:0;background:none;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fg-3);white-space:nowrap;transition:color var(--t1) var(--e)}
+.pasos-asis button i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);font-style:normal;font-size:12px;font-variant-numeric:tabular-nums}
+.pasos-asis button:hover{color:var(--fg)}
+.pasos-asis button.on{color:var(--fg);background:none;border:0}
+.pasos-asis button.on i{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pasos-asis button.hecho i{border-color:rgba(var(--accent-rgb),.7);color:var(--accent)}
+.asis-grid{grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.tarjeta.asis{padding:20px;gap:24px}
+.pregunta{gap:12px}
+.pregunta h3{font-size:15px;font-weight:600}
+.pregunta>p{font-size:13px;color:var(--fg-3);margin-top:-8px}
+.opciones{gap:8px;grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}
+.opcion{padding:12px;border-radius:10px;min-height:0;gap:2px;border-color:var(--line);background:none;transition:border-color var(--t2) var(--e),background-color var(--t2) var(--e)}
+.opcion b{font-size:14px;font-weight:600}
+.opcion span{font-size:13px;line-height:1.4;color:var(--fg-3)}
+.opcion:hover{border-color:rgba(232,234,236,.28)}
+.opcion[aria-pressed="true"]{border-color:var(--accent);background:rgba(var(--accent-rgb),.08);box-shadow:none}
+.dias-sel{gap:6px}
+.dias-sel button,.semana-sel button{border-radius:10px;border-color:var(--line);background:none;transition:border-color var(--t2) var(--e),background-color var(--t2) var(--e)}
+.semana-sel button{width:52px;height:52px}
+.semana-sel button b{font-size:16px;font-weight:600}
+.semana-sel button small{font-size:11px;font-weight:500;text-transform:none;opacity:1;color:var(--fg-3)}
+.dias-sel button[aria-pressed="true"]{background:rgba(var(--accent-rgb),.14);color:var(--fg);border-color:var(--accent)}
+.asis-pie{padding-top:16px;gap:8px}
+.splits{gap:8px}
+.split{padding:12px;border-radius:10px;gap:8px;border-color:var(--line);background:none;transition:border-color var(--t2) var(--e),background-color var(--t2) var(--e)}
+.split:hover{border-color:rgba(232,234,236,.28)}
+.split[aria-pressed="true"]{border-color:var(--accent);background:rgba(var(--accent-rgb),.08);box-shadow:none}
+.split h4{font-family:var(--f-sans);font-size:14px;font-weight:600;letter-spacing:0}
+.split .dias-mini i{font-size:11px;font-weight:500;letter-spacing:0;border-radius:4px;padding:2px 6px}
+.split p{font-size:13px;line-height:1.4;color:var(--fg-3)}
+.split .rec{font-size:11px;font-weight:600;letter-spacing:0;color:var(--accent);background:none;padding:0}
+.previa{padding:16px;gap:12px}
+.previa-etq{font-size:12px;color:var(--fg-3)}
+.previa h3{font-family:var(--f-sans);font-size:15px;font-weight:600;letter-spacing:0;line-height:1.3}
+.previa .mapa-musc{max-width:220px;margin-inline:auto}
+.previa .mapa-musc .figura{max-height:176px;filter:none}
+.previa .mapa-musc .etq-vista{display:none}
+.previa .mapa-musc .zona{filter:none}
+.previa .kpis{gap:0;margin-top:0;border-block:1px solid var(--line)}
+.previa .kpis div{background:none;border-radius:0;padding:8px 0}
+.previa .kpis div+div{border-left:1px solid var(--line);padding-left:12px}
+.previa .kpis b{font-size:18px;font-weight:600}
+.previa .kpis span{font-size:12px;font-weight:500}
+.previa .nota{font-size:12px;line-height:1.45}
+.ts-semana.mini div{font-size:11px;font-weight:500}
+.ts-semana.mini i{border-radius:6px}
+.ts-semana.mini small{font-size:10px}
+.recorte{margin:0;padding:12px;border-radius:10px}
+@media (max-width:1040px){.asis-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.semana-sel button{width:calc((100% - 36px)/7);height:48px}.tarjeta.asis{padding:16px}}
+
+/* ═════════════ RUTINAS · editor ═════════════ */
+.editor{grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.editor-cab{gap:8px 12px;margin-bottom:12px}
+.editor-cab input.titulo-rutina{font-family:var(--f-sans)!important;font-size:20px!important;font-weight:600;letter-spacing:0;border-bottom:1px solid transparent;padding:4px 0;transition:border-color var(--t2) var(--e)}
+.editor-cab input.titulo-rutina:hover{border-bottom-color:var(--line-2)}
+.editor-cab input.titulo-rutina:focus{border-bottom-color:var(--accent);box-shadow:none}
+.dias-editor{gap:12px}
+.dia-cab{padding:8px 12px 8px 16px;gap:8px;background:none;border-bottom:1px solid var(--line)}
+.dia-cab input{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.dia-cab .meta{font-size:12px;font-weight:500;gap:12px;color:var(--fg-3)}
+.dia-cab select{height:32px;padding:0 8px;border-color:var(--line);background:none;border-radius:8px}
+.nota-dia{width:calc(100% - 32px);margin:8px 16px 0;padding:6px 0;border:0;border-radius:0;background:none;font-size:13px}
+.nota-dia::placeholder,.indicacion::placeholder{color:var(--fg-3)}
+.nota-dia:focus{box-shadow:inset 0 -1px 0 var(--accent)}
+.ej{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:8px 12px 8px 16px}
+.ej img{width:36px;height:36px}
+.ej .nombre{font-size:14px;font-weight:600;gap:8px}
+.ej .nombre button{font-weight:600;text-decoration:none}
+.ej .nombre button:hover{text-decoration:underline;text-underline-offset:3px}
+.rol,.rol.P{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;padding:0;background:none;color:var(--fg-3)}
+.pres{gap:4px 8px;font-size:12px;color:var(--fg-3)}
+.contador{border-color:var(--line);border-radius:8px}
+.contador button{background:none;font-weight:500;color:var(--fg-2)}
+.contador span{font-weight:600}
+select.mini{height:28px;border-color:var(--line);background-color:transparent;border-radius:8px}
+.indicacion{display:block;margin-top:4px;padding:2px 0;border-bottom:0;font-size:12.5px}
+.indicacion:focus{box-shadow:inset 0 -1px 0 var(--accent)}
+.ej-acc{gap:0}
+.ej-acc .icon-btn{width:32px;height:32px;border-color:transparent;background:none;color:var(--fg-3)}
+.ej-acc .icon-btn svg{width:16px;height:16px}
+.ej-acc .icon-btn:hover:not(:disabled){background:rgba(255,255,255,.06);color:var(--fg);border-color:transparent}
+.ej-acc .icon-btn.activo{color:var(--accent)}
+.ss-letra{font-weight:600;font-size:10px}
+/* con ratón, la nota vacía y las acciones aparecen al pasar por la fila: la lista se lee de un vistazo */
+@media (hover:hover) and (pointer:fine){
+  .ej .indicacion:placeholder-shown:not(:focus){height:0;margin:0;padding:0;opacity:0}
+  .ej:hover .indicacion:placeholder-shown,.ej:focus-within .indicacion:placeholder-shown{height:auto;margin-top:4px;padding:2px 0;opacity:1}
+  .ej-acc{opacity:.35;transition:opacity var(--t2) var(--e)}
+  .ej:hover .ej-acc,.ej:focus-within .ej-acc{opacity:1}
+}
+.dia-pie{padding:8px 12px;background:none;border-top:1px solid var(--line)}
+.dia-pie .link-btn{font-size:13px;padding-inline:8px}
+.analisis{gap:12px}
+.analisis .tarjeta{padding:16px}
+.analisis .sub{font-size:13px;font-weight:600;color:var(--fg)}
+.semana{gap:4px;margin-top:12px}
+.semana div{font-size:11px;font-weight:500}
+.semana span{border-radius:6px;font-size:10px}
+.semana span.on{background:rgba(var(--accent-rgb),.22);color:var(--fg)}
+.analisis .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.analisis .kpis div{background:none;border-radius:0;padding:0}
+.analisis .kpis b{font-size:16px;font-weight:600}
+.analisis .kpis span{display:block;font-size:11px;font-weight:500;line-height:1.3}
+.meso{gap:4px}
+.meso div{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 2px}
+.meso b{font-size:12px;font-weight:600}
+.meso span{font-size:10px}
+.meso .actual{background:rgba(var(--accent-rgb),.1)}
+.vol-lista{gap:8px}
+.vol{grid-template-columns:88px minmax(0,1fr) 36px;font-size:13px}
+.vol .pista{height:6px;border-radius:3px}
+.vol .relleno{border-radius:3px;transition:width var(--t3) var(--e)}
+.vol .rango{top:-3px;bottom:-3px;border-radius:3px}
+.vol b{font-weight:600}
+.leyenda{gap:4px 12px;font-size:12px}
+.balanza .barra{height:6px;border-radius:3px}
+.consejos{gap:6px}
+.consejos li{font-size:13px;line-height:1.45;padding-left:16px}
+.consejos li::before{left:0;top:7px;width:6px;height:6px}
+.det-mapa>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.det-mapa>summary::-webkit-details-marker{display:none}
+.det-mapa>summary::after{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838993' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform var(--t2) var(--e)}
+.det-mapa[open]>summary::after{transform:rotate(180deg)}
+.det-mapa .mapa-musc{max-width:240px;margin:12px auto 0}
+.det-mapa .mapa-musc .figura{max-height:220px;filter:none}
+@media (max-width:1040px){.editor{grid-template-columns:minmax(0,1fr)}.analisis{position:static}}
+
+/* ═════════════ RUTINAS · planes y pegar ═════════════ */
+.filtros-plan{padding:0;gap:12px;margin-bottom:8px;background:none;border:0}
+.filtros-plan .campos{gap:8px}
+.filtros-plan .campo label{font-size:12px;color:var(--fg-3)}
+.campo.busca input{padding-left:40px}
+.campo.busca svg{left:12px;width:16px;height:16px;color:var(--fg-3)}
+.planes{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.plan{padding:16px;gap:8px;border-radius:var(--r-card);transition:border-color var(--t2) var(--e)}
+.plan:hover{transform:none;box-shadow:none;border-color:rgba(232,234,236,.24)}
+.plan-cab{display:block;font-size:12px;color:var(--fg-3)}
+.plan h3{font-family:var(--f-sans);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3}
+.plan p{font-size:13px;line-height:1.45}
+.plan-cifras{gap:12px;font-size:12px;color:var(--fg-3);padding-block:8px;border-block:1px solid var(--line)}
+.plan-cifras b{font-size:14px;font-weight:600}
+.plan-dias{display:flex;flex-wrap:wrap;gap:4px 12px}
+.plan-dias span{flex-direction:row;align-items:baseline;gap:4px;padding:0;background:none;border-radius:0}
+.plan-dias b{font-size:12.5px;font-weight:500;color:var(--fg-2)}
+.plan-dias small{font-size:12px;color:var(--fg-3)}
+.plan-dias small::before{content:"· "}
+.plan .fila-btns{padding-top:8px;gap:4px;flex-wrap:nowrap}
+.plan .fila-btns .btn{height:36px;padding:0 12px;font-size:13px;white-space:nowrap}
+.plan .fila-btns .btn-sec{border-color:transparent;background:none;color:var(--fg-2)}
+.plan .fila-btns .btn-sec:hover{background:rgba(255,255,255,.05);color:var(--fg)}
+.plan .fila-btns .btn-sec svg{display:none}
+.pegar-grid{gap:16px}
+.pegar-zona{padding:20px;border-style:solid;gap:12px}
+.pegar-zona h2{font-family:var(--f-sans);font-size:15px;font-weight:600;letter-spacing:0;max-width:none}
+.pegar-zona p.tenue{font-size:13px;margin-top:-8px;color:var(--fg-3)}
+.pegar-zona textarea{font-size:13px;min-height:176px;border-radius:var(--r-ctl)}
+.pegar-ils{display:none}
+.pegar-vacio{padding:24px;gap:8px}
+.pegar-vacio h3{font-size:15px;font-weight:600}
+.pegar-vacio p{font-size:13px;max-width:36ch}
+.pv-demo{max-width:240px;gap:6px;margin-bottom:8px}
+.pv-demo span{height:28px;border-radius:8px;background:var(--inner);animation:none}
+.pegar-res{padding:16px}
+.pegar-dia,.pegar-dia .fila-imp{animation:none}
+.pegar-dia h4{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+.pegar-dia h4 small{letter-spacing:0;font-weight:500}
+.fila-imp{background:none;border-radius:0;border-top:1px solid var(--line);padding:6px 0}
+.pegar-aqui{animation:none}
+.bloques{gap:12px}
+.bloque-r{padding:16px;gap:8px}
+.bloque-r img{display:none}
+.bloque-r h3{font-size:15px;font-weight:600;max-width:none}
+.bloque-r p{font-size:13px}
+.bloque-r li{font-size:13px;padding-bottom:4px}
+.cabecera>p{font-size:14px;color:var(--fg-3);margin-top:4px}
+
+/* ═════════════ BUSCADOR ═════════════ */
+.dlg-cuerpo>.campo.busca{width:100%;max-width:none}
+.dlg-cuerpo>.campo.busca input{width:100%}
+.res-busca{gap:0}
+.res-busca button{grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:8px;background:none;border:0;border-radius:8px;transition:background-color var(--t1) var(--e)}
+.res-busca button[aria-selected="true"],.res-busca button:hover{background:rgba(255,255,255,.06);border:0}
+.res-busca img,.res-busca .g-ic{width:28px;height:28px}
+.res-busca .g-ic{font-family:var(--f-sans);font-size:12px;font-weight:600;color:var(--fg-3)}
+.res-busca b{font-size:14px;font-weight:600}
+.res-busca .pill{background:none;padding:0;font-weight:500;color:var(--fg-3)}
+
+/* ═════════════ MOVIMIENTO: una curva, tres duraciones, nada en bucle ═════════════ */
+@keyframes calmaEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vista.activa{animation:calmaEntra var(--t3) var(--e)}
+.rv8{transform:translateY(12px);transition:opacity var(--t3) var(--e),transform var(--t3) var(--e);transition-delay:calc(var(--rk,0) * 40ms)}
+.rv-on{animation:calmaEntra var(--t3) var(--e) both;animation-delay:calc(var(--rv,0) * 40ms)}
+.aurora i,.busto::before,.busto::after{animation:none}
+.as-boton.nuevo::after{display:none}
+/* nada salta al pasar el ratón: cambia el borde o el fondo */
+.insignia:hover,.mentor:hover,.guia:hover,.btn-pri:hover,.icon-btn:hover,.nave .icon-btn:hover,.nave-cuenta:hover,.red-ic:hover,.red-t:hover,.video-t:hover,.as-boton:hover,.mp-v:hover,button.persona:hover,.ent-poder:hover,.ent-u:hover,.b-t:hover,.ahora:hover,.recibida:hover,.evento:hover,.modulo:hover{transform:none}
+@media (prefers-reduced-motion:reduce){.vista.activa,.rv-on{animation:none}.rv8{transition:none;transform:none;opacity:1}}
+
+/* barra inferior del móvil */
+@media (max-width:900px){
+  .nav-bajo a{font-size:11px;font-weight:600;letter-spacing:0;gap:4px}
+  .nav-bajo a svg{width:20px;height:20px}
+}
+
+/* ═════════════ PORTADA · lo tuyo (solo si ya has empezado) ═════════════ */
+.inicio-tuyo:not(:has(>.wrap>div:not([hidden]))){display:none}
+.inicio-tuyo>.wrap{display:grid;gap:12px}
+.tu-semana{gap:12px}
+.tu-semana>div{padding:16px;gap:8px;background:var(--card);border-radius:var(--r-card)}
+.ts-hoy{border-color:var(--line-2)!important;background:var(--card)!important}
+.ts-hoy h3{font-family:var(--f-sans);font-size:20px;font-weight:600;letter-spacing:0}
+.ts-ult b{font-size:15px;font-weight:600}
+.primeros{padding:16px;gap:12px;background:var(--card)}
+.pp-barra{height:4px;border-radius:2px}
+.pp-barra i{transition:width var(--t3) var(--e)}
+.pp-lista button{grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px;background:none;border-radius:10px}
+.pp-lista button:hover:not(:disabled){border-color:rgba(232,234,236,.28)}
+.pp-n{width:24px;height:24px;font-size:12px;font-weight:600}
+.pp-lista b{font-size:13px;font-weight:600}
+.pp-lista small{display:none}
+@media (max-width:900px){.pp-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
 </style>
 </head>
 <body>
 <div id="umbral"><div class="umbral-brasa" aria-hidden="true"><i></i><i></i></div><div class="umbral-obra" aria-hidden="true"></div><button type="button" class="umbral-salta">Saltar</button></div>
 <div class="fondo-pagina" id="fondoPagina" aria-hidden="true"></div>
 
-<canvas id="polvo" class="polvo" aria-hidden="true"></canvas>
 
 <header class="topbar nave" id="nave">
   <div class="nave-barra">
@@ -3010,10 +3538,10 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></a>
       <button class="icon-btn" id="btnBuscar" aria-label="Buscar (Ctrl+K)" title="Buscar · Ctrl+K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-      <button class="icon-btn" id="btnPerfil" aria-label="Tus medidas: sexo, peso y nivel" title="Tus medidas">
+      <button class="icon-btn" id="btnPerfil" hidden aria-label="Tus medidas: sexo, peso y nivel" title="Tus medidas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-5M10 20V10M14 20V7M18 20V4"/></svg>
       </button>
-      <button class="icon-btn" id="btnApariencia" aria-label="Apariencia: color y fondo" aria-expanded="false" aria-controls="panel">
+      <button class="icon-btn" id="btnApariencia" hidden aria-label="Apariencia: color y fondo" aria-expanded="false" aria-controls="panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.500 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
       </button>
       <a class="nave-cuenta" href="#cuenta" id="btnCuenta" aria-label="Entrar con tu cuenta de Nefralis">
@@ -3041,71 +3569,29 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
         <span class="eyebrow intro-in" style="--i:0">La app de gimnasio para Android</span>
         <h1 id="h-hero" class="intro-titulo" aria-label="Nefralis"><span aria-hidden="true">N</span><span aria-hidden="true">E</span><span aria-hidden="true">F</span><span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span></h1>
         <p class="intro-lema intro-in" style="--i:1">Don’t Be Afraid.</p>
-        <p class="intro-sub intro-in" style="--i:2">Nadie nace esculpido. Apunta cada serie, bate tu récord y mira cómo subes, de Iniciado a Titán.</p>
-        <div class="fila-btns intro-puertas intro-in" style="--i:3">
-          <a class="btn btn-sec" href="#calorias">Calorías</a>
-          <a class="btn btn-sec" href="#ejercicios">Ejercicios</a>
-          <a class="btn btn-pri" href="#rutinas">Crea tu rutina</a>
-        </div>
-        <div class="intro-redes intro-in" style="--i:4">
-          <span>Síguenos</span>
-          <div class="redes-fila" data-redes="iconos"></div>
-        </div>
-      <dl class="intro-datos intro-in" style="--o:7" id="introDatos">
-      <div><dd>273</dd><dt>ejercicios y técnicas</dt></div>
-      <div><dd>39</dd><dt>planes listos</dt></div>
-      <div><dd>XII</dd><dt>escalones, de Iniciado a Titán</dt></div>
-    </dl>
+        <p class="intro-sub intro-in" style="--i:2">Apunta cada serie, bate tu récord y sube de Iniciado a Titán.</p>
       </div>
+      <nav class="puertas intro-in" style="--i:3" aria-label="Herramientas de la web">
+        <a href="#calorias"><b>Calorías y macros</b><span><i data-cuenta="alimentos">311</i> alimentos</span></a>
+        <a href="#ejercicios"><b>Ejercicios</b><span><i data-cuenta="ejercicios">216</i> con tu nivel de fuerza</span></a>
+        <a href="#rutinas"><b>Rutinas</b><span><i data-cuenta="planes">39</i> planes, o la tuya en cinco preguntas</span></a>
+      </nav>
     </div>
-    <a class="intro-baja" href="#h-frase" id="introBaja" aria-label="Seguir bajando"><span></span></a>
+    <a class="intro-baja" href="#h-esc" id="introBaja" aria-label="Seguir bajando" hidden><span></span></a>
   </section>
 
-  <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span></div></div>
-  <section class="bloque portal" aria-labelledby="h-mod">
+  <section class="bloque compacto inicio-tuyo" aria-label="Tu semana">
     <div class="wrap">
-      <div class="cabecera centro">
-        <span class="sub">Por dónde empezar</span>
-        <h2 id="h-mod">Un templo, siete puertas</h2>
-        <p class="lead">Analiza lo que comes, mide tu fuerza en cada ejercicio y monta una rutina que quepa en tu semana. Todo funciona sin registrarte.</p>
-      </div>
-      <div class="bento">
-        <a class="b-t b-rutinas rv8" href="#calorias" style="--bg:url(assets/fondos/olimpia.webp)"><span class="b-n">I</span><div><span class="b-ante">Calorías</span><h3>Calorías y macros<br>de lo que comes</h3><p>Busca un alimento, suma tu plato y compáralo con lo que necesitas. 311 alimentos y platos, cada uno con su ficha.</p><span class="b-ir">Analizar</span></div></a>
-        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Ejercicios</span><h3>¿Cuánto deberías levantar?</h3><p>Tu escalón en cada ejercicio, técnica y variantes.</p><span class="b-ir">Medirme</span></div></a>
-        <a class="b-t rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Rutinas</span><h3>Tu rutina en cinco preguntas</h3><p>Generador, 16 plantillas y volumen por músculo.</p><span class="b-ir">Empezar</span></div></a>
-        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
-        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
-        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado y descansos.</p><span class="b-ir">Abrir</span></div></a>
-        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
-      </div>
-      <div id="primerosPasos" hidden></div>
       <div id="tuSemana" hidden></div>
-      <div class="modulos" id="modulos" hidden></div>
-      <div class="cifras-hero" id="cifrasHero"></div>
+      <div id="primerosPasos" hidden></div>
     </div>
   </section>
-
-  <section class="bloque eco-portada" aria-labelledby="h-eco">
-    <div class="wrap">
-      <div class="cabecera centro rv8">
-        <span class="sub">Un solo Nefralis</span>
-        <h2 id="h-eco">Para ti, para quien te entrena y para donde entrenas</h2>
-        <p class="lead">Una misma cuenta para el que entrena, su entrenador y su gimnasio. Tu historial es tuyo aunque cambies de entrenador o de gimnasio.</p>
-      </div>
-      <div class="eco-tri">
-        <a class="eco-puerta rv8" href="#precios" style="--rk:0"><span class="eco-n">I</span><span class="eco-ante">Para ti</span><h3>Nefralis Pro</h3><p>Modo gymbro, fotos analizadas con IA, tus propias rutinas y planes a tu medida.</p><span class="eco-precio">4,99 € al mes · precio previsto</span></a>
-        <a class="eco-puerta oro rv8" href="#entrenadores" style="--rk:1"><span class="eco-n">II</span><span class="eco-ante">Para entrenadores</span><h3>Tus alumnos, en orden</h3><p>Quién necesita un vistazo y por qué. Y tu indicación, en su siguiente sesión.</p><span class="eco-precio">El modo entrenador ya está en la app</span></a>
-        <a class="eco-puerta oro rv8" href="#gimnasios" style="--rk:2"><span class="eco-n">III</span><span class="eco-ante">Para gimnasios</span><h3>La máquina recuerda por ti</h3><p>Cada máquina con tus ajustes y su propio historial, y una comunidad que entrena junta.</p><span class="eco-precio">En diseño</span></a>
-      </div>
-    </div>
-  </section>
-
   <section class="bloque escaparate" aria-labelledby="h-esc">
     <div class="wrap">
       <div class="cabecera">
         <span class="sub">La app, por dentro</span>
         <h2 id="h-esc">Si no lo mides, no progresas</h2>
-        <p><span class="placa">Ocho pantallas reales de Nefralis para Android. Toca una para verla en grande.</span></p>
+        <p>Ocho pantallas reales de la app para Android.</p>
       </div>
     </div>
     <div class="carrete" id="carrete" tabindex="0" aria-label="Capturas de la app"></div>
@@ -3118,37 +3604,18 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
       <div class="cabecera">
         <span class="sub">Progreso muscular</span>
         <h2 id="h-escal">De Iniciado a Titán</h2>
-        <p><span class="placa">Cada músculo sube por los doce escalones de la app según lo que levantas. Pasa por encima de cada figura.</span></p>
+        <p>Cada músculo sube doce escalones según lo que levantas.</p>
       </div>
       <ol class="escalones" id="escalones"></ol>
       <p class="escalon-pie" id="escalonPie" aria-live="polite"></p>
     </div>
   </section>
+  <!-- los rellenan scripts antiguos de la portada; no se enseñan -->
+  <div hidden><div class="modulos" id="modulos"></div><div class="cifras-hero" id="cifrasHero"></div><div class="planes" id="planesDestacados"></div></div>
+</div>
 
-  <section class="bloque compacto" aria-labelledby="h-copia">
-    <div class="wrap">
-      <div class="cabecera"><span class="sub">Copia y pega</span><h2 id="h-copia">Tus notas se convierten en rutina</h2>
-        <p><span class="placa">Pega lo que tengas apuntado en el móvil y cada línea se busca en el catálogo de la app. Copia ejercicios, días o rutinas enteras y pégalos donde quieras.</span></p></div>
-      <div class="demo-pegar">
-        <div class="tarjeta"><div class="dp-cab"><span class="sub">Tus notas</span><span class="pill">Texto libre</span></div><div class="dp-nota" id="dpNota"></div>
-          <span class="dp-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        <div class="tarjeta"><div class="dp-cab"><span class="sub">Tu rutina</span><span class="pill acc">Torso · 5 ejercicios</span></div><div class="dp-filas" id="dpFilas"></div>
-          <img class="ils" src="assets/ilustraciones/escudo.webp" alt="" aria-hidden="true"></div>
-      </div>
-      <div class="demo-pasos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copia un ejercicio, un día o una rutina</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V9m0 0-4.5 4.5M12 9l4.5 4.5M5 4.5h14"/></svg>Pega con «Pegar aquí» o Ctrl+V</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Bloques listos para cualquier día</span></div>
-      <div class="fila-btns" style="margin-top:18px"><a class="btn btn-pri" href="#rutinas" id="irPegarInicio">Pegar mi rutina</a></div>
-    </div>
-  </section>
-
-  <section class="bloque compacto" aria-labelledby="h-pasar">
-    <div class="wrap">
-      <div class="cabecera"><span class="sub">Planes destacados</span><h2 id="h-pasar">Empieza con un plan hecho</h2>
-        <p class="lead">Cárgalo, ajústalo a tu semana y pásalo a la app: en la rutina pulsa <b>A la app</b>, copia el código y pégalo en <b>Rutinas → Importar / Exportar</b>.</p></div>
-      <div class="planes" id="planesDestacados"></div>
-      <div class="fila-btns" style="margin-top:16px"><a class="btn btn-sec" href="#planes">Ver todos los planes</a></div>
-    </div>
-  </section>
-
+<!-- ═══════════════════ LA MARCA (v8.0: lo que antes alargaba la portada) ═══════════════════ -->
+<div class="vista" data-vista="marca" id="v-marca">
   <section class="manifiesto v51" aria-labelledby="h-manif">
     <div class="manif-fondo" aria-hidden="true"></div>
     <div class="wrap">
@@ -3201,7 +3668,7 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
       <div class="cabecera">
         <span class="sub">Modo mentor</span>
         <h2 id="h-ment">Elige quién te acompaña</h2>
-        <p><span class="placa">En la app, el mentor filtra la frase del día, los saludos y las despedidas. Aquí cambia la frase de arriba.</span></p>
+        <p>En la app, el mentor elige la frase del día, los saludos y las despedidas.</p>
       </div>
       <div class="mentores" id="mentoresLista" role="group" aria-label="Mentores"></div>
       <div class="fila-btns" style="justify-content:space-between;margin-top:12px"><span class="tenue" id="mentorEstado" style="font-size:14px"></span><button class="link-btn" id="btnSinMentor" type="button">Quitar mentor</button></div>
@@ -3211,20 +3678,12 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
     <div class="wrap">
       <div class="cabecera">
         <span class="sub">Síguenos</span>
-        <h2 id="h-redes">El camino, documentado</h2>
-        <p><span class="placa">Historias de quien volvió tras caer, ciencia sin ruido y cómo se construye Nefralis, semana a semana.</span></p>
+        <h2 id="h-redes">Síguenos</h2>
+        
       </div>
       <div class="redes-tarjetas" data-redes="tarjetas"></div>
-      <div class="cabecera" style="margin:44px 0 18px"><span class="sub">Últimos vídeos</span></div>
+      <h3 class="marca-sub">Últimos vídeos</h3>
       <div class="videos" id="videos"></div>
-    </div>
-  </section>
-  <section class="cierre-v51" aria-labelledby="h-cierre">
-    <div class="wrap">
-      <img src="assets/busto.webp" alt="" width="220" height="160" loading="lazy">
-      <h2 id="h-cierre">Nadie nace esculpido.</h2>
-      <p>Entrena. Comparte. Progresa.</p>
-      <div class="fila-btns"><a class="btn btn-pri" href="#rutinas">Crea tu rutina</a><a class="btn btn-sec" href="#cuenta">Entrar con mi cuenta</a><button class="btn btn-sec" type="button" data-asistente>Preguntar al asistente</button></div>
     </div>
   </section>
 </div>
@@ -3234,15 +3693,16 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
 <div class="vista" data-vista="calorias" id="v-calorias">
   <section class="bloque compacto">
     <div class="wrap">
-      <div class="cabecera" style="margin-bottom:22px">
-        <span class="sub">Análisis de calorías</span>
-        <h1>Calorías y macros de lo que comes</h1>
-        <p><span class="placa">Busca un alimento, suma tu plato y compáralo con lo que necesitas cada día. Sin cuenta: se queda en tu navegador.</span></p>
+      <div class="cabecera"><h1>Calorías y macros</h1></div>
+      <div class="nutri">
+        <section class="al" id="explAl" aria-labelledby="h-expl"><h2 id="h-expl" class="s-salto">Tabla de alimentos</h2></section>
+        <aside class="nutri-lado" aria-label="Tu plato y tu objetivo">
+          <details class="plegable fijo" id="calPlato" open><summary><span>Tu plato</span><em id="calPlatoRes">vacío</em></summary><div data-w="plato"></div></details>
+          <details class="plegable" id="calMeta"><summary><span>Objetivo diario</span><em id="calMetaRes"></em></summary><div data-w="necesidades"></div></details>
+        </aside>
       </div>
-      <div class="sitio-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div>
-      <section class="expl" id="explAl" aria-labelledby="h-expl"><h2 id="h-expl" class="s-salto">Explora los alimentos</h2></section>
-      <nav class="clasif" aria-label="Clasificaciones de alimentos"><h2>Clasificaciones por nutriente</h2><div><a href="calorias/">Tabla completa de calorías</a><a href="calorias/alimentos-con-mas-proteina/">Más proteína</a><a href="calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a><a href="calorias/alimentos-bajos-en-calorias/">Bajos en calorías</a><a href="calorias/alimentos-con-mas-calorias/">Más calóricos</a><a href="calorias/alimentos-ricos-en-hidratos/">Ricos en hidratos</a><a href="calorias/alimentos-con-mas-fibra/">Más fibra</a><a href="calorias/alimentos-ricos-en-hierro/">Hierro</a><a href="calorias/alimentos-ricos-en-calcio/">Calcio</a><a href="calorias/alimentos-ricos-en-potasio/">Potasio</a><a href="calorias/alimentos-ricos-en-magnesio/">Magnesio</a><a href="calorias/alimentos-con-vitamina-c/">Vitamina C</a><a href="calorias/alimentos-con-menos-azucar/">Azúcar de dulces y bebidas</a></div></nav>
-      <p class="tenue" style="margin-top:18px;font-size:13.5px">Valores por 100 g del alimento tal y como se come. Fuente: USDA FoodData Central (dominio público), la misma tabla que usa la app. Los platos preparados son orientativos.</p>
+      <nav class="clasif" aria-label="Clasificaciones de alimentos"><h2>Listas</h2><div><a href="calorias/">Tabla completa de calorías</a><a href="calorias/alimentos-con-mas-proteina/">Más proteína</a><a href="calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a><a href="calorias/alimentos-bajos-en-calorias/">Bajos en calorías</a><a href="calorias/alimentos-con-mas-calorias/">Más calóricos</a><a href="calorias/alimentos-ricos-en-hidratos/">Ricos en hidratos</a><a href="calorias/alimentos-con-mas-fibra/">Más fibra</a><a href="calorias/alimentos-ricos-en-hierro/">Hierro</a><a href="calorias/alimentos-ricos-en-calcio/">Calcio</a><a href="calorias/alimentos-ricos-en-potasio/">Potasio</a><a href="calorias/alimentos-ricos-en-magnesio/">Magnesio</a><a href="calorias/alimentos-con-vitamina-c/">Vitamina C</a><a href="calorias/alimentos-con-menos-azucar/">Azúcar de dulces y bebidas</a></div></nav>
+      <p class="nota-pie">Valores por 100 g. Fuente: USDA FoodData Central, la misma tabla que usa la app.</p>
     </div>
   </section>
 </div>
@@ -3250,12 +3710,7 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
 <div class="vista" data-vista="rutinas" id="v-rutinas">
   <section class="bloque compacto">
     <div class="wrap">
-      <a class="sitio-tira" href="rutinas/"><b>16 plantillas listas</b><span>Push/pull/legs, torso-pierna, full body, 5x5, calistenia, en casa y boxeo, con sus ejercicios y series día a día.</span><i>Ver las rutinas →</i></a>
-      <div class="cabecera" style="margin-bottom:22px">
-        <span class="sub">Rutinas</span>
-        <h1 id="h-rut">Tu plan, a tu medida</h1>
-        <p><span class="placa">Responde cinco preguntas o parte de un plan, ajusta cada ejercicio y pásala a la app con un código. El panel te dice en todo momento cuánto trabaja cada músculo.</span></p>
-      </div>
+      <div class="cabecera"><h1 id="h-rut">Rutinas</h1></div>
       <div class="subtabs" role="tablist" aria-label="Rutinas" id="subRut">
         <button role="tab" data-s="crear" aria-selected="true">Crear</button>
         <button role="tab" data-s="pegar" aria-selected="false">Pegar</button>
@@ -3265,6 +3720,7 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
         <button role="tab" data-s="historial" aria-selected="false">Historial</button>
       </div>
       <div id="rutContenido"></div>
+      <nav class="clasif" aria-label="Rutinas listas"><h2>Plantillas</h2><div><a href="rutinas/">Las 16 rutinas listas</a></div></nav>
     </div>
   </section>
 </div>
@@ -3273,36 +3729,32 @@ html.con-umbral.umbral-posa #nave .nave-marca img{animation:umbralPosa .62s cubi
 <div class="vista" data-vista="ejercicios" id="v-ejercicios">
   <section class="bloque compacto">
     <div class="wrap">
-      <div class="cabecera" style="margin-bottom:18px">
-        <span class="sub">Análisis de ejercicios</span>
-        <h1>¿Cuánto deberías levantar?</h1>
-        <p><span class="placa">Elige un ejercicio y escribe tu marca: verás tu escalón, de Iniciado a Titán, y a cuánta gente que entrena superas.</span></p>
-      </div>
-      <div class="sitio-dos fuerza"><div data-w="fuerza"></div>
-        <div class="perfil-col"><div data-w="perfil"></div>
-          <nav class="clasif col" aria-label="Fichas de ejercicios"><h2>Fichas con niveles por peso</h2><div><a href="ejercicios/">Los 216 ejercicios</a><a href="ejercicios/press-banca-con-barra/">Press banca</a><a href="ejercicios/sentadilla-con-barra/">Sentadilla</a><a href="ejercicios/peso-muerto-con-barra/">Peso muerto</a><a href="ejercicios/press-militar-con-barra/">Press militar</a><a href="ejercicios/dominadas/">Dominadas</a></div></nav>
-        </div></div>
-      <div style="height:34px"></div>
-      <div class="cabecera" style="margin-bottom:22px">
-        <span class="sub">Biblioteca</span>
-        <h1>El catálogo de Nefralis</h1>
-        <p><span class="placa">Los mismos ejercicios que trae la app, con su músculo, material, ejercicios similares y diez niveles de fuerza calculados con tu peso corporal.</span></p>
-      </div>
-      <div class="filtros-ej">
-        <details class="tarjeta mapa-filtro" id="mapaFiltro"><summary><span class="sub">Elegir en el mapa muscular</span><span class="muy-tenue" id="mapaSel">Toca un músculo</span></summary><div id="mapaFiltroSvg"></div></details>
-        <div class="musc-filtro" id="muscFiltro" role="group" aria-label="Filtrar por músculo"></div>
-        <div class="campos" style="align-items:flex-end">
-          <div class="campo busca" style="flex:2 1 260px"><label for="buscaEj">Buscar</label>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="buscaEj" type="search" placeholder="Press, remo, sentadilla…" autocomplete="off"></div>
-          <div class="campo"><label for="filtroEq">Material</label><select id="filtroEq"></select></div>
-          <div class="campo"><label for="filtroMat">Puedo hacerlo con</label><select id="filtroMat"><option value="">Cualquier material</option><option value="manc">Mancuernas y banco</option><option value="bw">Solo peso corporal</option></select></div>
-          <div class="campo"><label for="filtroOrden">Mostrar</label><select id="filtroOrden"><option value="base">Básicos primero</option><option value="az">A–Z</option><option value="tec">Con ficha técnica</option></select></div>
+      <div class="cabecera"><h1>Ejercicios</h1></div>
+      <div class="nutri">
+        <div class="ej-col">
+          <div class="al-ctrl">
+            <label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un ejercicio</span><input id="buscaEj" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca: press banca, espalda en casa…"></label>
+            <label class="al-orden"><span class="s-salto">Material</span><select id="filtroEq"></select></label>
+          </div>
+          <div class="musc-filtro" id="muscFiltro" role="group" aria-label="Filtrar por músculo"></div>
+          <details class="ej-mas" id="ejMas"><summary>Más filtros</summary>
+            <div class="ej-mas-c">
+              <label><span>Tengo</span><select id="filtroMat"><option value="">Cualquier material</option><option value="manc">Mancuernas y banco</option><option value="bw">Solo peso corporal</option></select></label>
+              <label><span>Orden</span><select id="filtroOrden"><option value="base">Básicos primero</option><option value="az">A–Z</option><option value="tec">Solo con ficha técnica</option></select></label>
+              <label class="ej-check"><input type="checkbox" id="agrupar"> Agrupar por movimiento</label>
+            </div>
+            <details class="mapa-filtro" id="mapaFiltro"><summary><span>Elegir en el mapa muscular</span><span class="muy-tenue" id="mapaSel"></span></summary><div id="mapaFiltroSvg"></div></details>
+          </details>
+          <p class="resultados-n" id="resN"></p>
+          <div class="rejilla-ej" id="rejillaEj"></div>
+          <div class="al-pie"><span></span><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
         </div>
+        <aside class="nutri-lado" aria-label="Tu fuerza">
+          <details class="plegable fijo" id="ejNivel" open><summary><span>Tu nivel de fuerza</span><em id="ejNivelRes"></em></summary><div data-w="fuerza"></div></details>
+          <details class="plegable" id="ejPerfil"><summary><span>Tu perfil</span><em id="ejPerfilRes"></em></summary><div data-w="perfil"></div></details>
+        </aside>
       </div>
-      <div class="fila-btns" style="justify-content:space-between;margin-bottom:10px"><p class="resultados-n" id="resN" style="margin:0"></p><label class="tenue" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="agrupar"> Agrupar por movimiento</label></div>
-      <div class="rejilla-ej" id="rejillaEj"></div>
-      <div class="fila-btns" style="justify-content:center;margin-top:16px"><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
+      <nav class="clasif" aria-label="Fichas de ejercicios"><h2>Fichas</h2><div><a href="ejercicios/">Los 216 ejercicios</a><a href="ejercicios/press-banca-con-barra/">Press banca</a><a href="ejercicios/sentadilla-con-barra/">Sentadilla</a><a href="ejercicios/peso-muerto-con-barra/">Peso muerto</a><a href="ejercicios/press-militar-con-barra/">Press militar</a><a href="ejercicios/dominadas/">Dominadas</a></div></nav>
     </div>
   </section>
 </div>
@@ -3737,9 +4189,9 @@ function copiarTexto(t,msg){
 }
 
 /* ───────── Navegación entre vistas ───────── */
-const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad'];
+const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad','marca'];
 const NAVB=[['inicio','Inicio','inicio'],['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina']];
-$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n.toUpperCase()}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}MÁS</a>`;
+$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}Más</a>`;
 $('#navBajo').addEventListener('click',e=>{if(e.target.closest('#navMas')){e.preventDefault();abrirMas()}});
 const alEntrar={};
 let vistaActual=null;
@@ -3748,7 +4200,7 @@ function irA(v,{scroll=true}={}){
   const antes=vistaActual;vistaActual=v;
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
-    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios'].includes(v);
+    const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios','marca'].includes(v);
     $$('#navTop a,#navBajo a').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});
@@ -3761,7 +4213,7 @@ function irA(v,{scroll=true}={}){
 function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
   const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
 addEventListener('resize',()=>moverIndicador());
-function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';guardarLS('subRut','planes');return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';guardarLS('subRut','mis');return 'rutinas'}if(['origen','mentores'].includes(h))return 'inicio';return 'inicio'}
+function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';guardarLS('subRut','planes');return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';guardarLS('subRut','mis');return 'rutinas'}if(['origen','mentores'].includes(h))return 'marca';return 'inicio'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=vistaDeHash();irA(v,{scroll:!['origen','mentores'].includes(h)});if(['origen','mentores'].includes(h))setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:reducido?'auto':'smooth'}),30)});
 addEventListener('resize',()=>{$('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches});
 
@@ -4459,7 +4911,7 @@ const CFG_DEF={objetivo:'hipertrofia',nivel:'inter',dias:4,diasSel:[0,1,3,4],min
 function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);return{objetivo:c.objetivo,nivel:c.nivel,dias,diasSel:(c.diasSel||[]).length?[...c.diasSel]:DIAS_DEF[dias],minutos:c.minutos,material:c.material,reducir:c.reducir||'ejercicios',pref:c.pref||'mixto',molestias:[...(c.molestias||[])],prioridad:[...(c.prioridad||[])],split:(SPLITS[dias]||[]).some(s=>s.id===c.split)?c.split:splitRecomendado({...c,dias})}}
 function vistaPrevia(c){
   const r=generarRutina(cfgDe(c)),a=analizar(r);
-  return `<div class="tarjeta previa"><span class="sub">Vista previa</span>
+  return `<div class="tarjeta previa"><span class="previa-etq">Vista previa</span>
     <h3>${esc(r.nombre)}</h3>
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
@@ -4488,26 +4940,26 @@ function pintarAsistente(){
     <div class="pregunta"><h3>¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
     <div class="pregunta"><h3>¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
   if(c.paso===1)cuerpo=`
-    <div class="pregunta"><h3>¿Qué días puedes entrenar de verdad?</h3><p>Toca los días. El plan que cabe en tu semana es el que se cumple; mejor tres días constantes que cinco a medias.</p>
+    <div class="pregunta"><h3>¿Qué días puedes entrenar?</h3>
       <div class="dias-sel semana-sel">${DIAS_LARGO.map((n,i)=>`<button type="button" data-g="dia" data-v="${i}" aria-pressed="${c.diasSel.includes(i)}" aria-label="${n}"><b>${DIAS_SEM[i]}</b><small>${n.slice(0,3)}</small></button>`).join('')}</div>
       <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana${c.diasSel.length===7?'. Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return '. Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
     <div class="pregunta"><h3>¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
   if(c.paso===2)cuerpo=`<div class="pregunta"><h3>¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
     ${c.material==='gym'?`<div class="pregunta"><h3>¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
-  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Evitamos los ejercicios que suelen dar guerra en esa zona y elegimos alternativas. No sustituye a un fisioterapeuta: si duele, consulta.</p>
+  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Se evitan los ejercicios que suelen molestar ahí. Si duele, consulta a un fisioterapeuta.</p>
       <div class="chips">${Object.entries(MOLESTIAS).map(([k,n])=>`<button type="button" class="chip" data-g="molestias" data-v="${k}" aria-pressed="${c.molestias.includes(k)}">${n}</button>`).join('')}</div></div>
-    <div class="pregunta"><h3>¿Quieres priorizar algún grupo? <span class="muy-tenue" style="font-weight:600">(hasta dos, opcional)</span></h3><p>Añade un ejercicio más de ese grupo en dos días de la semana.</p>
+    <div class="pregunta"><h3>¿Priorizar algún grupo?</h3><p>Hasta dos. Suma un ejercicio de ese grupo dos días por semana.</p>
       <div class="chips">${GRUPOS.map(g=>`<button type="button" class="chip" data-g="prioridad" data-v="${g}" aria-pressed="${c.prioridad.includes(g)}"><img src="assets/musculos/${ICONO_GRUPO[g]}.webp" alt="">${g}</button>`).join('')}</div></div>`;
   if(c.paso===4){
     const cf=cfgDe(c),l=SPLITS[cf.dias]||[],rec=splitRecomendado(cf);if(!c.split||!l.some(s=>s.id===c.split))c.split=rec;
-    cuerpo=`<div class="pregunta"><h3>¿Cómo repartimos la semana?</h3><p>Con ${cf.dias} ${cf.dias===1?'día':'días'}, estas son las opciones que mejor funcionan.</p>
-      <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">RECOMENDADO</span>':''}<h4>${s.n}</h4>
+    cuerpo=`<div class="pregunta"><h3>¿Cómo repartimos tus ${cf.dias} ${cf.dias===1?'día':'días'}?</h3>
+      <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">Recomendado</span>':''}<h4>${s.n}</h4>
         <span class="dias-mini">${s.d.map((k,i)=>`<i>${cf.diasSel[i]!=null?DIAS_SEM[[...cf.diasSel].sort((a,b)=>a-b)[i]]+' · ':''}${PLANTILLA_DIA[k].n}</i>`).join('')}</span><p>${s.p}</p></button>`).join('')}</div></div>`;
   }
-  RC().innerHTML=`<div class="pasos-asis">${pasos.map((p,i)=>`<button type="button" data-paso="${i}" class="${i===c.paso?'on':i<c.paso?'hecho':''}">${i+1}. ${p}</button>`).join('')}</div>
+  RC().innerHTML=`<div class="pasos-asis">${pasos.map((p,i)=>`<button type="button" data-paso="${i}" class="${i===c.paso?'on':i<c.paso?'hecho':''}"${i===c.paso?' aria-current="step"':''}><i>${i+1}</i>${p}</button>`).join('')}</div>
    <div class="asis-grid"><div class="tarjeta asis">${cuerpo}
-    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}${c.paso<4?'<button class="btn btn-sec" type="button" data-a="saltar">Crear ya</button>':''}</div>
-     <div class="fila-btns"><button class="link-btn" type="button" data-a="planes">Partir de un plan</button>${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
+    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}</div>
+     <div class="fila-btns">${c.paso<4?'<button class="link-btn" type="button" data-a="saltar">Crear ya</button>':''}${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
    </div><aside class="asis-previa">${vistaPrevia(c)}</aside></div>`;
   RC().onclick=e=>{
     const p=e.target.closest('[data-paso]');if(p){c.paso=+p.dataset.paso;guardar();pintarAsistente();return}
@@ -4542,6 +4994,7 @@ const tDesc=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s}
 const PILA_ED={};
 /* WEB-03 (dosier §16): cómo estaba cada rutina guardada al abrirla, para «Descartar cambios». Solo en esta pestaña. */
 const ORIG_ED={};
+let verMapaEd=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('det-mapa'))verMapaEd=e.target.open},true);
 function pintarEditor({r,nueva}){
   const a=analizar(r),cfg=r.cfg||{};const antes=JSON.stringify(r);const pila=PILA_ED[r.id]||(PILA_ED[r.id]=[]);
   const TRAB_OP=[30,45,60,90,120,150,180];
@@ -4568,7 +5021,7 @@ function pintarEditor({r,nueva}){
         <label class="sr" for="r-${x.u}">Repeticiones</label><select class="mini" id="r-${x.u}" data-c="reps">${ops.map(o=>`<option value="${o[0]}-${o[1]}" ${o[0]===x.reps[0]&&o[1]===x.reps[1]?'selected':''}>${o[0]===o[1]?o[0]:o[0]+'–'+o[1]}${x.seg?' s':' reps'}</option>`).join('')}</select>
         <label class="sr" for="i-${x.u}">RIR</label><select class="mini" id="i-${x.u}" data-c="rir">${RIR_OP.map(o=>`<option ${o===x.rir?'selected':''}>${o}</option>`).join('')}</select><span>RIR</span>
         <label class="sr" for="d-${x.u}">Descanso</label><select class="mini" id="d-${x.u}" data-c="desc">${(DESC_OP.includes(x.desc)||!x.desc?DESC_OP:[...DESC_OP,x.desc].sort((p,q)=>p-q)).map(o=>`<option value="${o}" ${o===x.desc?'selected':''}>${tDesc(o)}</option>`).join('')}</select><span>desc.</span>
-       </div><label class="sr" for="ind-${x.u}">Indicación</label><input class="indicacion" id="ind-${x.u}" data-c="ind" value="${esc(x.ind||'')}" maxlength="80" placeholder="Indicación: agarre, tempo, pausa…"></div>
+       </div><label class="sr" for="ind-${x.u}">Indicación</label><input class="indicacion" id="ind-${x.u}" data-c="ind" value="${esc(x.ind||'')}" maxlength="80" placeholder="Añadir nota: agarre, tempo, pausa…"></div>
       <div class="ej-acc">
        <button class="icon-btn peq" type="button" data-a="up" aria-label="Subir" ${i===0?'disabled':''}>${svg('arriba',2)}</button>
        <button class="icon-btn peq" type="button" data-a="down" aria-label="Bajar" ${i===d.ejs.length-1?'disabled':''}>${svg('abajo',2)}</button>
@@ -4589,13 +5042,13 @@ function pintarEditor({r,nueva}){
        <div class="dia-cab"><label class="sr" for="dn-${d.id}">Nombre del día</label><input id="dn-${d.id}" data-c="dnombre" value="${esc(d.nombre)}" maxlength="30">
         <span class="meta"><label class="sr" for="ds-${d.id}">Día de la semana</label><select id="ds-${d.id}" data-c="dsem"><option value="">Sin día</option>${DIAS_LARGO.map((n,i)=>`<option value="${i}" ${d.dia===i?'selected':''}>${n}</option>`).join('')}</select>
         ${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="num">≈ ${a.mins[di]} min</span><span class="num">${d.ejs.reduce((s,x)=>s+x.series,0)} series</span>${r.dias.length>1?`<span class="dia-orden"><button class="icon-btn peq" type="button" data-a="diaUp" aria-label="Subir «${esc(d.nombre)}»" title="Subir el día" ${di===0?'disabled':''}>${svg('arriba',2)}</button><button class="icon-btn peq" type="button" data-a="diaDown" aria-label="Bajar «${esc(d.nombre)}»" title="Bajar el día" ${di===r.dias.length-1?'disabled':''}>${svg('abajo',2)}</button></span>`:''}</span></div>
-       <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(d.nota||'')}" maxlength="200" placeholder="Nota del día (opcional): calentar 10 min de bici, terminar con estiramientos…">
+       <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(d.nota||'')}" maxlength="200" placeholder="Nota del día">
        <div class="ejs">${d.ejs.map((x,i)=>filaEj(x,i,d)).join('')||'<p class="tenue" style="padding:16px">Sin ejercicios. Añade el primero.</p>'}</div>
        <div class="dia-pie"><button class="btn btn-sec btn-peq" type="button" data-a="add">${svg('mas',2)}Añadir ejercicio</button>
         <div class="fila-btns">${d.ejs.some(x=>x.slot)?'<button class="link-btn" type="button" data-a="variar" title="Cambia cada ejercicio por otro del mismo patrón">Variar ejercicios</button>':''}${botonPegarAqui(d)}<button class="link-btn" type="button" data-a="copiarDia">Copiar día</button><button class="link-btn" type="button" data-a="dupDia">Duplicar día</button><button class="link-btn" type="button" data-a="delDia" style="color:#F2A29D">Quitar día</button></div></div>
       </div>`).join('')}
      <div class="fila-btns">${botonPegarDia(r)}<button class="btn btn-sec" type="button" data-a="addDia" ${r.dias.length>=7?'disabled':''}>${svg('mas',2)}Añadir día</button><button class="btn btn-sec" type="button" data-a="addDiaT" ${r.dias.length>=7?'disabled':''}>${svg('reloj',2)}Añadir día por tiempos</button></div>
-     <p class="nota">Arrastra los ejercicios para reordenarlos, también de un día a otro. Une dos con el eslabón para hacerlos en superserie.</p>
+     <p class="nota">Arrastra para reordenar, también entre días. El eslabón une dos ejercicios en superserie.</p>
     </div>
     <aside class="analisis" aria-label="Análisis de la rutina">
      <div class="tarjeta"><span class="sub">Tu semana</span>
@@ -4604,9 +5057,8 @@ function pintarEditor({r,nueva}){
      ${tarjetaMeso(r)}
      <div class="tarjeta"><span class="sub">Series por músculo</span>
       <div class="vol-lista">${volHtml}</div>
-      <div class="leyenda"><span><i style="border:1px dashed rgba(232,234,236,.5)"></i>rango orientativo</span><span><i style="background:#7d8590"></i>bajo</span><span><i style="background:var(--accent)"></i>en rango</span><span><i style="background:var(--warn)"></i>alto</span></div>
-      <p class="nota" style="margin-top:8px">Series semanales directas; los músculos que ayudan suman media serie.</p></div>
-     <div class="tarjeta"><span class="sub">Mapa de la semana</span>${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16)),leyenda:'Color según las series semanales frente a lo alto del rango. Toca un músculo para ver sus ejercicios.'})}</div>
+      <div class="leyenda"><span><i style="border:1px dashed rgba(232,234,236,.5)"></i>rango</span><span><i style="background:#7d8590"></i>bajo</span><span><i style="background:var(--accent)"></i>en rango</span><span><i style="background:var(--warn)"></i>alto</span></div></div>
+     <details class="tarjeta det-mapa"${verMapaEd?' open':''}><summary><span class="sub">Mapa de la semana</span></summary>${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16))})}</details>
      <div class="tarjeta"><span class="sub">Equilibrio</span>
       <div class="balanza"><div class="barra"><i style="width:${a.empuje/tot*100}%;background:var(--accent)"></i><i style="width:${a.tiron/tot*100}%;background:var(--sepia)"></i></div><div class="etqs"><span>Empuje ${fmt(a.empuje,0)}</span><span>Tirón ${fmt(a.tiron,0)}</span></div></div>
       <div class="balanza"><div class="barra"><i style="width:${a.sup/tot2*100}%;background:var(--accent)"></i><i style="width:${a.inf/tot2*100}%;background:#7d8590"></i></div><div class="etqs"><span>Tren superior ${a.sup}</span><span>Pierna ${a.inf}</span></div></div>
@@ -4808,6 +5260,7 @@ const fPlan=Object.assign({dias:0,dur:0,origen:'',q:'',orden:'rec'},leerLS('fPla
 const cachePlan={};
 function vistaPlan(pl){if(!cachePlan[pl.id])cachePlan[pl.id]=rutinaDePlan(pl);return cachePlan[pl.id]}
 function datosPlan(pl){const r=vistaPlan(pl),a=analizar(r);const nivel=pl.cfg?.nivel||(/inici|primeros|volver|fundamentos|salud/i.test(pl.n+pl.d)?'princ':/avanz|powerlifting|531|fuerte|phul/i.test(pl.n+pl.id)?'avanz':'inter');return{r,a,dias:r.dias.length,min:a.media,nivel,ejs:r.dias.reduce((s,d)=>s+d.ejs.length,0)}}
+let maxPlan=12;   /* v8.0: doce de entrada; el resto, a un toque */
 function pintarPlanes(){
   guardarLS('fPlan',fPlan);
   const q=norm(fPlan.q).trim();
@@ -4825,16 +5278,16 @@ function pintarPlanes(){
       <div class="campo"><label for="pOrd">Orden</label><select id="pOrd"><option value="rec">Recomendado</option><option value="dias" ${fPlan.orden==='dias'?'selected':''}>Menos días</option><option value="min" ${fPlan.orden==='min'?'selected':''}>Sesiones más cortas</option><option value="az" ${fPlan.orden==='az'?'selected':''}>A–Z</option></select></div>
      </div></div>
    <p class="resultados-n">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
-   <div class="planes">${l.map(([p,x],i)=>`<article class="tarjeta plan" data-p="${p.id}">
-      <div class="plan-cab"><span class="pill ${p.app?'opc':'acc'}">${p.app?'Plantilla de la app':'Plan Nefralis web'}</span><span class="pill">${p.cat}</span><span class="pill">${NIV[x.nivel]}</span></div>
+   <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="tarjeta plan" data-p="${p.id}">
+      <div class="plan-cab">${p.cat} · ${NIV[x.nivel]}${p.app?' · plantilla de la app':''}</div>
       <h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
       <div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div>
       <div class="plan-dias">${x.r.dias.map(d=>`<span><b>${esc(d.nombre)}</b><small>${d.ejs.length} ${d.tiempos?'por tiempos':'ejercicios'}</small></span>`).join('')}</div>
       <div class="fila-btns" style="margin-top:auto"><button class="btn btn-pri btn-peq" type="button" data-a="cargar">Usar este plan</button><button class="btn btn-sec btn-peq" type="button" data-a="ver">Ver</button><button class="btn btn-sec btn-peq" type="button" data-a="app" title="Copiar el código para importar en la app">${svg('copiar',2)}A la app</button></div>
-     </article>`).join('')||'<div class="tarjeta vacio"><h3>Ningún plan con esos filtros</h3><p>Prueba con otro número de días o quita algún filtro. También puedes crear el tuyo en cinco preguntas.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>`;
-  let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
-  RC().onchange=e=>{const id=e.target.id;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pOrig')fPlan.origen=e.target.value;if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
-  RC().onclick=e=>{const c=e.target.closest('[data-cat]');if(c){catPlan=c.dataset.cat;guardarLS('catPlan',catPlan);pintarPlanes();return}
+     </article>`).join('')||'<div class="tarjeta vacio"><h3>Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
+  let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
+  RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pOrig')fPlan.origen=e.target.value;if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
+  RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}const c=e.target.closest('[data-cat]');if(c){maxPlan=12;catPlan=c.dataset.cat;guardarLS('catPlan',catPlan);pintarPlanes();return}
     const b=e.target.closest('[data-a]');if(!b)return;
     if(b.dataset.a==='limpiar'){Object.assign(fPlan,{dias:0,dur:0,origen:'',q:''});catPlan='Todos';guardarLS('catPlan',catPlan);pintarPlanes();return}
     if(b.dataset.a==='crear'){irSub('crear');return}
@@ -5245,19 +5698,19 @@ const conFicha=new Set(CAT.filter(e=>fichaTecnica(e)).map(e=>e.id));
 const esFav=id=>(E.fav||[]).includes(id);
 function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav.splice(i,1);else E.fav.push(id);guardar();toast(i>=0?'Quitado de favoritos':'Añadido a favoritos');if(vistaActual==='ejercicios')pintarBiblioteca()}
 
-const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:48,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
+const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true"><span class="todos">TODO</span>Todos</button><button type="button" data-m="Favoritos" aria-pressed="false"><span class="todos fav">★</span>Favoritos</button><button type="button" data-m="Extra" aria-pressed="false"><span class="todos">+${EXTRA_EJ.length}</span>Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false"><img src="${icono(m)}" alt="" width="54" height="54" loading="lazy">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false"><span class="todos boxeo">${svg('llama',1.6)}</span>Boxeo</button>`:'');
+$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false"><img src="${icono(m)}" alt="" width="54" height="54" loading="lazy">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false"><span class="todos boxeo">${svg('llama',1.6)}</span>Boxeo</button>`:'');
 $('#filtroEq').innerHTML='<option value="">Todo el material</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=48;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
-$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=48;pintarBiblioteca()};
-$('#filtroEq').onchange=e=>{fEj.eq=e.target.value;fEj.max=48;pintarBiblioteca()};
+$('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
+$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
+$('#filtroEq').onchange=e=>{fEj.eq=e.target.value;fEj.max=24;pintarBiblioteca()};
 $('#filtroOrden').onchange=e=>{fEj.orden=e.target.value;pintarBiblioteca()};
-$('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=48;pintarBiblioteca()};
+$('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=24;pintarBiblioteca()};
 $('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-function filtrarMusculo(m){fEj.m=m;fEj.max=48;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
+function filtrarMusculo(m){fEj.m=m;fEj.max=24;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
 /* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
    nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
@@ -5314,19 +5767,19 @@ function quitarFiltroEj(k){
   if(todo||k==='mat'){fEj.mat='';guardarLS('fEjMat','');$('#filtroMat').value=''}
   if(todo||k==='tec'){if(fEj.orden==='tec'){fEj.orden='base';$('#filtroOrden').value='base'}}
   if(todo||k==='q'){fEj.q='';$('#buscaEj').value=''}
-  fEj.max=48;pintarBiblioteca();
+  fEj.max=24;pintarBiblioteca();
 }
 function pintarBiblioteca(){
   $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
   const cuenta={};CAT.forEach(e=>cuenta[e.m]=(cuenta[e.m]||0)+1);const mx=Math.max(...Object.values(cuenta));
   $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:Object.fromEntries(Object.entries(cuenta).map(([m,n])=>[m,.25+.55*n/mx])),sel:fEj.m,leyenda:'Más intenso = más ejercicios en el catálogo. Toca un músculo para filtrar; tócalo otra vez para quitar el filtro.'});
-  $('#mapaSel').textContent=fEj.m&&ICONO[fEj.m]?fEj.m:'Toca un músculo';
+  $('#mapaSel').textContent=fEj.m&&ICONO[fEj.m]?fEj.m:'';
   const busq=leerBusqueda(fEj.q);
   let l=filtrarEj(fEj);
   l.sort(fEj.orden==='az'?(a,b)=>a.n.localeCompare(b.n,'es'):(a,b)=>(!!a.box-!!b.box)||((!b.b)-(!a.b))||(conFicha.has(b.id)-conFicha.has(a.id))||a.n.localeCompare(b.n,'es'));
   const lect=lecturaBusqueda(busq);
   $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}${lect?' · '+lect:''}`;
-  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="52" height="52" loading="lazy"><span style="min-width:0"><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${conFicha.has(e.id)?'<span class="tec">FICHA</span>':''}${e.web?'<span class="tec extra">EXTRA</span>':''}${esFav(e.id)?'<span class="tec fav">★</span>':''}</small></span></button>`;
+  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="52" height="52" loading="lazy"><span style="min-width:0"><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${esFav(e.id)?'<span class="tec fav" aria-label="favorito">★</span>':''}</small></span></button>`;
   if(fEj.agrupar&&l.length){const grupos={};l.forEach(e=>{const k=e.box?'Boxeo':FAMILIA_TXT[e.f]||'Otros';(grupos[k]=grupos[k]||[]).push(e)});
     $('#rejillaEj').innerHTML=Object.entries(grupos).sort((a,b)=>(['Boxeo','Otros'].includes(a[0])-['Boxeo','Otros'].includes(b[0]))||b[1].length-a[1].length).map(([k,v])=>`<div class="grupo-mov"><h3 class="sub">${esc(k)} <span class="muy-tenue">${v.length}</span></h3><div class="rejilla-ej">${v.map(tarj).join('')}</div></div>`).join('');$('#btnMasEj').hidden=true;$('#rejillaEj').classList.add('agrupada');return}
   $('#rejillaEj').classList.remove('agrupada');
@@ -5354,12 +5807,12 @@ function abrirFicha(id){
   const unidad=e.u==='RATIO_PESO_CORPORAL'?'kg':e.u==='SEGUNDOS'?'s':'reps';
   const valNivel=t=>e.u==='RATIO_PESO_CORPORAL'?fmt(t*peso,0):fmt(t,0);
   const mejor=mejor1RM(e.id);
-  const c=abrirDialogo({titulo:'Ficha del ejercicio',ancho:'760px',cuerpo:`
-    <div class="ficha-top"><img src="${icono(e.m)}" alt="Icono de ${esc(e.m.toLowerCase())}"><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><h2>${esc(e.n)}</h2><p class="tenue" style="margin-top:4px">${esc(e.d)}</p><a class="link-btn video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">▶ Ver técnica en vídeo</a></div></div>
-    <div class="ficha-mapa">${mapaSVG({valores:Object.fromEntries(Object.entries(cred).flatMap(([g,w])=>(ZONAS_DE_GRUPO[g]||[]).filter(z=>z===e.m||w<1||ZONAS_DE_GRUPO[g].length===1||!ZONAS_DE_GRUPO[g].includes(e.m)).map(z=>[z,w>=1?1:.45]))),sel:ICONO[e.m]?e.m:''})}</div>
-    <div class="fila-btns">${e.web?'<span class="pill opc">Extra de la web · al pasarlo a la app se crea como ejercicio propio</span>':''}<span class="pill">${FAMILIA_TXT[e.f]||'Otro'}</span><span class="pill">${TIPO_TXT[e.t]||''}</span>${Object.entries(cred).map(([g,w])=>`<span class="pill ${w>=1?'acc':''}">${g} ${w>=1?'· principal':'· ayuda'}</span>`).join('')}</div>
+  const c=abrirDialogo({titulo:esc(e.n),ancho:'720px',cuerpo:`
+    <div class="ficha-cab"><div class="ficha-top"><img src="${icono(e.m)}" alt=""><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><p>${esc(e.d)}</p><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a></div></div>
+    <div class="ficha-mapa">${mapaSVG({valores:Object.fromEntries(Object.entries(cred).flatMap(([g,w])=>(ZONAS_DE_GRUPO[g]||[]).filter(z=>z===e.m||w<1||ZONAS_DE_GRUPO[g].length===1||!ZONAS_DE_GRUPO[g].includes(e.m)).map(z=>[z,w>=1?1:.45]))),sel:ICONO[e.m]?e.m:''})}</div></div>
+    <div class="fila-btns ficha-pills">${e.web?'<span class="pill opc">Extra de la web · al pasarlo a la app se crea como ejercicio propio</span>':''}<span class="pill">${FAMILIA_TXT[e.f]||'Otro'}</span><span class="pill">${TIPO_TXT[e.t]||''}</span>${Object.entries(cred).map(([g,w])=>`<span class="pill ${w>=1?'acc':''}">${g} ${w>=1?'· principal':'· ayuda'}</span>`).join('')}</div>
     ${fi?`<div><span class="sub">Técnica</span><div class="tecnica" style="margin-top:12px"><div><h4>Preparación</h4><ul>${fi[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Ejecución</h4><ul>${fi[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="err"><h4>Errores frecuentes</h4><ul>${fi[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
-      <p class="nota" style="margin-top:8px">${FICHAS_WEB[e.id]?'Ficha escrita para esta web.':'Ficha de la app.'} Indicaciones generales pendientes de revisión cualificada: no sustituyen a que alguien te mire haciéndolo.</p></div>`:''}
+      <p class="nota" style="margin-top:8px">Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.</p></div>`:''}
     ${historialEjercicio(e.id)}
     ${u?`<div><div class="fila-btns" style="justify-content:space-between"><span class="sub">Niveles de fuerza</span><button class="link-btn" type="button" id="fPerfil">${E.perfil.sexo==='f'?'Mujer':'Hombre'} · ${fmtKg(peso)} kg · cambiar</button></div>
       <p class="tenue" style="font-size:13.5px;margin-top:6px">${e.u==='RATIO_PESO_CORPORAL'?'1RM necesario para cada nivel con tu peso corporal.':e.u==='SEGUNDOS'?'Segundos aguantados para cada nivel.':'Repeticiones seguidas para cada nivel.'}</p>
@@ -5808,6 +6261,13 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.0',f:'19 de diciembre de 2026',t:'Calma',p:[
+  'M:Toda la web más pequeña y con menos adornos: sin brillos, sin partículas, sin textos de relleno.',
+  'M:Calorías: un solo buscador y una tabla con kcal, proteína, hidratos y grasa; tu plato y tu objetivo al lado.',
+  'M:Ejercicios: buscador arriba, músculos en una fila y tu nivel de fuerza al lado. La ficha, más corta.',
+  'M:Rutinas: el asistente y el editor caben en una pantalla; el mapa de la semana se pliega.',
+  'M:Portada: las tres herramientas a la vista. La historia de la marca pasa a «Más → La marca».',
+  'M:Intro: mármol con vetas y sombra propia en el busto, y una nave con muros, puerta y cornisa con greca.']},
  {v:'6.8',f:'15 de diciembre de 2026',t:'Nadie nace esculpido',p:[
   'N:Al entrar, una brasa parte un bloque de mármol a golpes, aparece el busto y la oscuridad se rompe para dejar ver la portada.',
   'N:Se ve una vez por visita y se salta con un clic, una tecla o la rueda.',
@@ -6082,11 +6542,13 @@ function abrirMas(){
   const items=[
     ...(movil?[['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],['#app','pesa','La app']]:[]),
     ['#aprende','libro','Aprende'],['#taller','calc','Taller'],['#precios','check','Precios'],
-    ['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
+    ['#marca','medalla','La marca'],['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista mas-corta">
     ${items.map(([h,k,t])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><b>${t}</b></a>`).join('')}
-    ${movil?`<button type="button" id="masPerfil"><span class="ic">${svg('nivel')}</span><b>Tus medidas</b></button>`:''}</div>`});
-  const mp=$('#masPerfil',c);if(mp)mp.onclick=()=>{cerrarDialogo();abrirPerfil()};
+    <button type="button" id="masPerfil"><span class="ic">${svg('nivel')}</span><b>Tus medidas</b></button>
+    <button type="button" id="masApariencia"><span class="ic">${svg('ajustes')}</span><b>Apariencia</b></button></div>`});
+  $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};
+  $('#masApariencia',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
 }
 $('#masEscritorio').onclick=abrirMas;
 
@@ -6295,7 +6757,7 @@ async function compartirImagen(cv,nombre){
 /* ═════════════ Buscador global (Ctrl+K) ═════════════ */
 function indiceBusqueda(){
   const l=[];
-  [['inicio','Inicio','Portada, frase del día y mentores'],['rutinas','Crear rutina','Constructor de rutinas'],['planes','Planes','Planes listos para usar o pasar a la app'],['ejercicios','Biblioteca de ejercicios','Catálogo completo'],['aprende','Aprende','Principios, métricas, RIR, mitos y glosario'],['taller','Taller','Calculadoras y temporizador'],['app','La app','Recorrido por la app Android'],['versiones','Versiones','Historial de cambios'],['privacidad','Privacidad','Política de privacidad']]
+  [['inicio','Inicio','Portada'],['marca','La marca','Manifiesto, origen del nombre, mentores y redes'],['rutinas','Crear rutina','Constructor de rutinas'],['planes','Planes','Planes listos para usar o pasar a la app'],['ejercicios','Biblioteca de ejercicios','Catálogo completo'],['aprende','Aprende','Principios, métricas, RIR, mitos y glosario'],['taller','Taller','Calculadoras y temporizador'],['app','La app','Recorrido por la app Android'],['versiones','Versiones','Historial de cambios'],['privacidad','Privacidad','Política de privacidad']]
     .forEach(([h,t,d])=>l.push({tipo:'Sección',t,d,ir:()=>{location.hash=h}}));
   [...CAT,...Object.values(CATID).filter(e=>e.box)].forEach(e=>l.push({tipo:e.box?'Boxeo':e.web?'Ejercicio extra':'Ejercicio',t:e.n,d:`${e.m} · ${MATERIAL[e.eq]||''}`,img:icono(e.m),ir:()=>{location.hash='ejercicios';setTimeout(()=>abrirFicha(e.id),60)}}));
   PLANES.forEach(p=>l.push({tipo:'Plan',t:p.n,d:p.cat+(p.app?' · plantilla de la app':''),ir:()=>{location.hash='rutinas';setTimeout(()=>{irSub('planes');verPlan(p)},60)}}));
@@ -6339,7 +6801,7 @@ function tarjetaMeso(r){
   const s=semanaMeso(r);
   return `<div class="tarjeta"><span class="sub">Progresión de 5 semanas</span>
     <div class="meso">${MESO.map((m,i)=>`<div class="${s===i?'actual':s!=null&&i<s?'hecha':''}"><b>S${i+1}</b><span>${m.n}</span><small>RIR ${m.rir}</small></div>`).join('')}</div>
-    <p class="nota" style="margin-top:8px">${s==null?'Un bloque de cinco semanas: adaptación, tres de carga y una de descarga. El modo Entrenar ajusta series y RIR según la semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
+    <p class="nota" style="margin-top:8px">${s==null?'Entrenar ajusta series y RIR cada semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
     <div class="fila-btns" style="margin-top:10px">${s==null||s>=5?'<button class="btn btn-sec btn-peq" type="button" data-a="mesoIni">Empezar bloque hoy</button>':'<button class="link-btn" type="button" data-a="mesoFin">Quitar el bloque</button>'}</div></div>`;
 }
 
@@ -6505,7 +6967,7 @@ function pintarPrimerosPasos(){
   const f=E.flags||{};
   const pasos=[['Configura tu perfil','Sexo y peso para los niveles de fuerza.',!!f.perfil,'perfil'],['Crea tu rutina','Cinco preguntas o un plan.',E.rutinas.length>0,'rutina'],['Entrena una sesión','Apunta tus series y mira la sugerencia.',E.sesiones.length>0,'entrenar'],['Pásala a la app','Copia el código y pégalo en Nefralis.',!!f.app,'app']];
   const hechos=pasos.filter(p=>p[2]).length;
-  if(f.ocultarPasos||hechos===pasos.length){c.hidden=true;return}
+  if(f.ocultarPasos||hechos===pasos.length||!hechos){c.hidden=true;return}   /* v8.0: a quien llega de nuevas no se le pone una lista de tareas */
   c.hidden=false;
   c.innerHTML=`<div class="tarjeta primeros"><div class="fila-btns" style="justify-content:space-between"><span class="sub">Primeros pasos · ${hechos} de ${pasos.length}</span><button class="link-btn" type="button" data-pp="ocultar">Ocultar</button></div>
     <div class="pp-barra"><i style="width:${hechos/pasos.length*100}%"></i></div>
@@ -6867,27 +7329,25 @@ function pintarPegar(){
   const ed=rutinaEnEdicion();
   RC().innerHTML=`<div class="pegar-grid">
     <div class="tarjeta pegar-zona ${textoPegar.trim()?'con-texto':''}">
-      <img class="pegar-ils" src="assets/ilustraciones/escudo.webp" alt="" aria-hidden="true">
-      <span class="sub">Pegar rutina</span>
-      <h2>Pega tu rutina y se monta sola</h2>
-      <p class="tenue">Notas del móvil, una foto pasada a texto, el código que exporta la app o lo que copias con el botón ${svg('copiar',2).replace('<svg','<svg style="width:15px;height:15px;vertical-align:-3px"')} de esta web. Cada línea con un ejercicio; las líneas que acaban en dos puntos son días.</p>
+      <h2>Pega tu rutina</h2>
+      <p class="tenue">Un ejercicio por línea. Las líneas que acaban en dos puntos son días. También vale el código de la app.</p>
       <label class="sr" for="pgTxt">Texto de la rutina</label>
       <textarea class="input" id="pgTxt" rows="9" spellcheck="false" placeholder="Torso:\nPress banca 4x8\nRemo con barra 4x10\nElevaciones laterales 3x15">${esc(textoPegar)}</textarea>
       <div class="fila-btns" style="justify-content:space-between">
         <div class="chips">${EJEMPLOS_PEGAR.map(([n],i)=>`<button type="button" class="chip" data-ej="${i}">${n}</button>`).join('')}</div>
         ${textoPegar?'<button type="button" class="link-btn" data-a="limpiarPg">Borrar</button>':''}
       </div>
-      <p class="nota">También puedes pulsar Ctrl+V en cualquier sitio de Rutinas.</p>
+      <p class="nota">Ctrl+V funciona en cualquier pestaña de Rutinas.</p>
     </div>
-    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="tarjeta pegar-vacio"><div class="pv-demo" aria-hidden="true"><span></span><span></span><span></span></div><h3>Aquí verás tu rutina</h3><p class="tenue">Cada ejercicio se busca en el catálogo de la app: los que encuentra se marcan con ✓ y el resto entra como ejercicio propio.</p></div>`
+    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="tarjeta pegar-vacio"><div class="pv-demo" aria-hidden="true"><span></span><span></span><span></span></div><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
       :err?`<div class="tarjeta pegar-vacio"><h3>Todavía no</h3><p class="aviso">${err}</p></div>`
       :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue" style="font-size:13.5px">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
         <div class="campo" style="margin-top:12px"><label for="pgNom">Nombre de la rutina</label><input id="pgNom" maxlength="60" value="${esc(res.nombre||leerLS('pgNom','')||(res.dias.length===1?res.dias[0].nombre:'Rutina pegada'))}"></div>
         <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
         <div class="fila-btns" style="margin-top:14px;justify-content:flex-end">${ed?`<button class="btn btn-sec btn-peq" type="button" data-a="pgAnadir" ${ed.r.dias.length>=7?'disabled':''}>Añadir a “${esc(ed.r.nombre.slice(0,20))}”</button>`:''}<button class="btn btn-sec btn-peq" type="button" data-a="pgCopiar">${svg('copiar',2)}Al portapapeles</button><button class="btn btn-pri" type="button" data-a="pgCrear">${svg('check',2)}Crear rutina</button></div></div>`}
     </div></div>
-   <section class="bloques-sec"><div class="cabecera" style="margin:34px 0 16px"><span class="sub">Bloques rápidos</span><h2>Piezas para pegar en cualquier día</h2>
-     <p><span class="placa">Cópialos y usa «Pegar aquí» en el día que quieras de tu rutina. Se añaden al final, con sus series y repeticiones.</span></p></div>
+   <section class="bloques-sec"><div class="cabecera" style="margin:32px 0 12px"><h2>Bloques rápidos</h2>
+     <p>Cópialos y usa «Pegar aquí» en el día que quieras.</p></div>
     <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="tarjeta bloque-r" style="--i:${i}"><img src="assets/ilustraciones/${b.ils}.webp" alt="" aria-hidden="true"><h3>${b.n}</h3><p class="tenue">${b.d}</p>
       <ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul>
       <button class="btn btn-sec btn-peq" type="button" data-bloque="${i}">${svg('copiar',2)}Copiar bloque</button></article>`}).join('')}</div></section>`;
@@ -7057,7 +7517,7 @@ VISTAS.push('cuenta');
   document.addEventListener('visibilitychange',ajusta);document.addEventListener('nefralis:umbral',ajusta);
   {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
   ajusta();
-  $('#introBaja').onclick=e=>{e.preventDefault();$('.portal').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
+  $('#introBaja').onclick=e=>{e.preventDefault();$('.escaparate').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
 })();
 
 /* ───────── polvo de mármol en toda la web ─────────
@@ -7955,12 +8415,10 @@ const MUELLE=(function(){
       boton:PLAY.publicada?['Abrir Google Play',PLAY.url]:null,
       nota:PLAY.publicada?'':'La ficha de Google Play todavía no es pública. El enlace de descarga está en la bio de nuestras redes.'})
   };
-  const botones=[['youtube','YouTube',yt.ic],['tiktok','TikTok',tk.ic]];
-  if(ig&&ig.url)botones.push(['instagram','Instagram',ig.ic]);
-  botones.push(['play','Google Play',IC_PLAY]);
+  const botones=[];   /* v8.0: las redes y la descarga ya están en el pie y en «La app»; aquí queda solo el asistente */
   const nav=document.createElement('nav');nav.className='muelle';nav.id='muelle';nav.setAttribute('aria-label','Redes, descarga y asistente');
   nav.innerHTML=botones.map(([id,n,ic])=>`<button type="button" class="mu-b" data-mu="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${n}: vista previa" title="${n}">${ic}</button>`).join('')
-    +`<span class="mu-sep" aria-hidden="true"></span><button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
+    +`<button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
   const pop=document.createElement('section');pop.className='muelle-pop';pop.id='muellePop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','mpTit');
   document.body.append(pop,nav);
   let abierto='';
@@ -8351,71 +8809,93 @@ const filaB=r=>r.tipo==='al'
   if(SITIO_B.d)SITIO_B.d.al.forEach(a=>l.push({tipo:'Alimento',t:a.n,d:`${Math.round(a.k)} kcal por 100 g · ${a.gr}`,ir:()=>{location.href='calorias/'+a.s+'/'}}));
   return l}}
 
-/* ═════════════ v6.2 · Explorador de alimentos en la pantalla de Calorías ═════════════
-   Los 311 alimentos de assets/datos/sitio.json, filtrables por nombre y grupo y ordenables por lo que se busca
-   (proteína, calorías…). El botón + los añade al plato de arriba (evento nef-plato, lo escucha la calculadora). */
-const EXPL={d:null,q:'',gr:'',orden:'prot',ver:24,montado:false};
+/* ═════════════ Tabla de alimentos de la pantalla de Calorías (v8.0) ═════════════
+   Un solo buscador: lo que escribes filtra la tabla (311 alimentos de assets/datos/sitio.json) y cada fila enseña
+   kcal, proteína, hidratos y grasa por 100 g. El botón + lo añade al plato (evento nef-plato, lo escucha sitio.js). */
+const EXPL={d:null,q:'',gr:'',orden:'prot',ver:12,montado:false};
+/* [clave, texto, orden, filtro, columna que destaca] */
 const EXPL_ORDEN=[
-  ['prot','Más proteína',a=>-a.p,()=>true,a=>a.p],
-  ['ppk','Más proteína por caloría',a=>-a.p/a.k,a=>a.k>=20&&a.p>=3,a=>a.p/a.k*100],
-  ['menos','Menos calorías',a=>a.k,()=>true,a=>a.k],
-  ['mas','Más calorías',a=>-a.k,()=>true,a=>a.k],
-  ['hid','Más hidratos',a=>-a.h,()=>true,a=>a.h],
-  ['grasa','Menos grasa',a=>a.g,()=>true,a=>a.g],
-  ['az','Alfabético',null,()=>true,null]
+  ['prot','Más proteína',a=>-a.p,()=>true,'p'],
+  ['ppk','Más proteína por caloría',a=>-a.p/a.k,a=>a.k>=20&&a.p>=3,'p'],
+  ['menos','Menos calorías',a=>a.k,()=>true,'k'],
+  ['mas','Más calorías',a=>-a.k,()=>true,'k'],
+  ['hid','Más hidratos',a=>-a.h,()=>true,'h'],
+  ['grasa','Menos grasa',a=>a.g,()=>true,'g'],
+  ['az','Alfabético',null,()=>true,'']
 ];
 const EXPL_GRUPOS=['Carnes y aves','Pescado y marisco','Huevos','Lácteos','Cereales, pan y féculas','Legumbres','Verduras','Frutas','Frutos secos y grasas','Dulces, bebidas y otros','Platos españoles','Comida rápida y preparados'];
 const fx1=n=>(Math.round(n*10)/10).toLocaleString('es-ES',{maximumFractionDigits:1});
 const f0=n=>Math.round(n).toLocaleString("es-ES");
 const mayus1=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
+/* Cada palabra de la búsqueda tiene que estar en el nombre o en un alias; «huevos» encuentra «huevo».
+   Devuelve lo bien que encaja (0 = es ese alimento, 3 = lo contiene) o -1 si no encaja. */
+function encajeAlimento(a,q,pals){
+  const n=a._n||(a._n=norm(a.n)),al=a._al||(a._al=(a.al||[]).map(norm));
+  if(n===q||al.includes(q))return 0;
+  const todo=n+' '+al.join(' ');
+  for(const p of pals){const s=p.length>3?p.replace(/e?s$/,''):p;if(!todo.includes(p)&&!todo.includes(s))return -1}
+  return n.startsWith(pals[0])?1:(' '+n).includes(' '+pals[0])?2:3;
+}
 function listaExpl(){
-  const o=EXPL_ORDEN.find(x=>x[0]===EXPL.orden)||EXPL_ORDEN[0],q=norm(EXPL.q.trim());
-  let l=EXPL.d.filter(a=>(!EXPL.gr||a.gr===EXPL.gr)&&o[3](a)&&(!q||norm(a.n).includes(q)||(a.al||[]).some(x=>norm(x).includes(q))));
-  l=o[2]?l.sort((x,y)=>o[2](x)-o[2](y)||x.n.length-y.n.length):l.sort((x,y)=>x.n.localeCompare(y.n,'es'));
+  const o=EXPL_ORDEN.find(x=>x[0]===EXPL.orden)||EXPL_ORDEN[0],q=norm(EXPL.q.trim()),pals=q.split(/\s+/).filter(Boolean);
+  let l=EXPL.d.filter(a=>(!EXPL.gr||a.gr===EXPL.gr)&&o[3](a));
+  if(q){l=l.map(a=>[encajeAlimento(a,q,pals),a]).filter(x=>x[0]>=0);
+    /* buscando, manda el parecido con lo escrito; el orden elegido desempata */
+    l.sort((x,y)=>x[0]-y[0]||(o[2]?o[2](x[1])-o[2](y[1]):0)||x[1].n.length-y[1].n.length||x[1].n.localeCompare(y[1].n,'es'));
+    l=l.map(x=>x[1])}
+  else l=o[2]?l.sort((x,y)=>o[2](x)-o[2](y)||x.n.length-y.n.length):l.sort((x,y)=>x.n.localeCompare(y.n,'es'));
   return {l,o};
 }
-function filaExpl(a,i,o,max){
-  const destaca=o[0],v=o[4]?o[4](a):0,ancho=o[4]&&max>0?Math.max(3,Math.round(v/max*100)):0;
-  const m=(c,t,x)=>`<span class="ex-m ${c}${(destaca==='prot'||destaca==='ppk')&&c==='p'||destaca==='hid'&&c==='h'||destaca==='grasa'&&c==='g'?' on':''}"><i aria-hidden="true"></i>${t} ${fx1(x)} g</span>`;
-  return `<li class="ex-f" style="--v:${(ancho/100).toFixed(2)}"><span class="ex-pos" aria-hidden="true">${i+1}</span>
-    <a class="ex-n" href="calorias/${a.s}/"><b>${esc(mayus1(a.n))}</b><small>${esc(a.gr)}${a.u?` · 1 ud ≈ ${f0(a.u)} g`:''}</small></a>
-    <span class="ex-k${destaca==='menos'||destaca==='mas'?' on':''}"><b>${f0(a.k)}</b> kcal</span>
-    <span class="ex-ms">${m('p','P',a.p)}${m('h','H',a.h)}${m('g','G',a.g)}</span>
-    <button type="button" class="ex-add" data-add="${a.id}" aria-label="Añadir ${esc(a.n)} al plato" title="Añadir al plato">+</button></li>`;
+function filaExpl(a){
+  const nom=esc(mayus1(a.n));
+  return `<li class="al-f"><a class="al-n" href="calorias/${a.s}/">${nom}</a>
+    <span class="al-v" data-c="k">${f0(a.k)}</span><span class="al-v" data-c="p">${fx1(a.p)}</span><span class="al-v" data-c="h">${fx1(a.h)}</span><span class="al-v" data-c="g">${fx1(a.g)}</span>
+    <button type="button" class="al-add" data-add="${a.id}" aria-label="Añadir ${esc(a.n)} al plato" title="Añadir al plato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></li>`;
 }
 function pintarExpl(){
   const caja=$('#explAl');if(!caja||!EXPL.d)return;
-  const {l,o}=listaExpl(),max=o[4]?Math.max(...l.slice(0,EXPL.ver).map(o[4]),0):0;
-  $('#exN').textContent=(l.length===1?'1 alimento':`${f0(l.length)} alimentos`)+(o[0]==='ppk'?' con proteína':'');
-  $('#exL').innerHTML=l.length?l.slice(0,EXPL.ver).map((a,i)=>filaExpl(a,i,o,max)).join(''):
-    `<li class="ex-vacio">Ningún alimento coincide${EXPL.gr?` en «${esc(EXPL.gr)}»`:''}. <button type="button" class="ex-limpia" data-limpia>Quitar los filtros</button></li>`;
-  const resto=l.length-EXPL.ver,mas=$('#exMas');mas.hidden=resto<=0;if(resto>0)mas.textContent=`Ver ${Math.min(24,resto)} más · quedan ${f0(resto)}`;
+  const {l,o}=listaExpl(),q=EXPL.q.trim();
+  $('#exTabla').dataset.orden=o[4];
+  $('#exN').textContent=l.length===1?'1 alimento':`${f0(l.length)} alimentos`;
+  $('#exL').innerHTML=l.length?l.slice(0,EXPL.ver).map(filaExpl).join(''):
+    `<li class="al-vacio">${q?`Nada con «${esc(q)}»`:'Ningún alimento'}${EXPL.gr?` en ${esc(EXPL.gr.toLowerCase())}`:''}${o[0]==='ppk'&&q?' entre los que tienen proteína':''}. <button type="button" data-limpia>${EXPL.gr||o[0]==='ppk'?'Buscar en todos':'Borrar la búsqueda'}</button></li>`;
+  const resto=l.length-EXPL.ver,mas=$('#exMas');mas.hidden=resto<=0;if(resto>0)mas.textContent=`Ver ${Math.min(24,resto)} más`;
   $$('#exGr button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gr===EXPL.gr)));
 }
 function montarExpl(){
   const caja=$('#explAl');if(!caja||EXPL.montado||!window.NefralisSitio)return;EXPL.montado=true;
-  const cuenta=g=>EXPL.d?EXPL.d.filter(a=>!g||a.gr===g).length:'';
-  caja.innerHTML=`<div class="expl-cab"><div><h2 id="h-expl">Explora los alimentos</h2><p>Ordena la tabla por lo que buscas y añade al plato con el botón +. Cada nombre abre su ficha con vitaminas y minerales.</p></div><span class="expl-n" id="exN" aria-live="polite"></span></div>
-    <div class="expl-ctrl"><label class="s-salto" for="exQ">Filtrar alimentos</label><input class="s-campo" id="exQ" type="search" autocomplete="off" placeholder="Filtra: queso, merluza, garbanzos…">
-      <label class="expl-orden"><span>Ordenar por</span><select class="w-sel" id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label></div>
-    <div class="expl-grupos" id="exGr" role="group" aria-label="Grupo de alimentos"><button type="button" data-gr="" aria-pressed="true">Todos</button>${EXPL_GRUPOS.map(g=>`<button type="button" data-gr="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join('')}</div>
-    <ol class="expl-lista" id="exL"><li class="ex-carga"><div class="esqueleto" style="height:340px"></div></li></ol>
-    <button type="button" class="btn btn-sec expl-mas" id="exMas" hidden></button>`;
-  NefralisSitio.datos().then(D=>{EXPL.d=D.al;
-    $$('#exGr button').forEach(b=>{const n=cuenta(b.dataset.gr);if(n)b.insertAdjacentHTML('beforeend',` <small>${n}</small>`)});pintarExpl()})
-    .catch(()=>{$('#exL').innerHTML='<li class="ex-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
-  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{EXPL.q=e.target.value;EXPL.ver=24;pintarExpl()},120)});
-  $('#exOrden').addEventListener('change',e=>{EXPL.orden=e.target.value;EXPL.ver=24;pintarExpl()});
-  $('#exGr').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;EXPL.gr=b.dataset.gr;EXPL.ver=24;pintarExpl()});
+  caja.innerHTML=`<h2 id="h-expl" class="s-salto">Tabla de alimentos</h2>
+    <div class="al-ctrl"><label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un alimento</span><input id="exQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca un alimento: pollo, arroz…"></label>
+      <label class="al-orden"><span class="s-salto">Ordenar por</span><select id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="al-grupos" id="exGr" role="group" aria-label="Grupo de alimentos"><button type="button" data-gr="" aria-pressed="true">Todos</button>${EXPL_GRUPOS.map(g=>`<button type="button" data-gr="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join('')}</div>
+    <div class="al-tabla" id="exTabla" data-orden="p">
+      <div class="al-cab" aria-hidden="true"><span>Por 100 g</span><span data-c="k">kcal</span><span data-c="p">Prot.</span><span data-c="h">Hidr.</span><span data-c="g">Grasa</span><span></span></div>
+      <ol class="al-lista" id="exL"><li class="al-carga"><div class="esqueleto" style="height:420px"></div></li></ol>
+    </div>
+    <div class="al-pie"><span id="exN" aria-live="polite"></span><button type="button" class="btn btn-sec" id="exMas" hidden></button></div>`;
+  NefralisSitio.datos().then(D=>{EXPL.d=D.al;pintarExpl()})
+    .catch(()=>{$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
+  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{EXPL.q=e.target.value;EXPL.ver=12;pintarExpl()},90)});
+  $('#exOrden').addEventListener('change',e=>{EXPL.orden=e.target.value;EXPL.ver=12;pintarExpl()});
+  $('#exGr').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;EXPL.gr=b.dataset.gr;EXPL.ver=12;pintarExpl()});
   $('#exMas').addEventListener('click',()=>{EXPL.ver+=24;pintarExpl()});
   $('#exL').addEventListener('click',e=>{
-    if(e.target.closest('[data-limpia]')){EXPL.q='';EXPL.gr='';$('#exQ').value='';pintarExpl();return}
+    if(e.target.closest('[data-limpia]')){
+      if(EXPL.gr||EXPL.orden==='ppk'){EXPL.gr='';if(EXPL.orden==='ppk'){EXPL.orden='prot';$('#exOrden').value='prot'}}else{EXPL.q='';$('#exQ').value=''}
+      pintarExpl();$('#exQ').focus();return}
     const b=e.target.closest('[data-add]');if(!b)return;const a=EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
     dispatchEvent(new CustomEvent('nef-plato',{detail:{id:a.id}}));
-    b.textContent='✓';b.classList.add('hecho');setTimeout(()=>{b.textContent='+';b.classList.remove('hecho')},1100);
-    toast(`${mayus1(a.n)} añadido al plato (${a.u?f0(a.u)+' g, 1 unidad':'100 g'})`);
+    b.classList.add('hecho');setTimeout(()=>b.classList.remove('hecho'),900);
+    toast(`${mayus1(a.n)}: ${a.u?f0(a.u)+' g (1 unidad)':'100 g'} al plato`);
   });
+  /* los dos plegables del lado: el plato abierto en escritorio y resumido en el móvil; el objetivo, con su cifra */
+  const dp=$('#calPlato'),ancho=matchMedia('(min-width:901px)');
+  if(dp){const pon=()=>{dp.open=ancho.matches||dp.dataset.abierto==='1'};pon();ancho.addEventListener('change',pon);
+    dp.addEventListener('toggle',()=>{if(!ancho.matches)dp.dataset.abierto=dp.open?'1':''});
+    addEventListener('nef-plato-total',e=>{const d=e.detail;$('#calPlatoRes').textContent=d.n?`${d.n} ${d.n===1?'alimento':'alimentos'} · ${f0(d.k)} kcal`:'vacío'})}
+  const pm=()=>{let k=0;try{k=JSON.parse(localStorage.getItem('nef_metaKcal'))||0}catch(e){}const r=$('#calMetaRes');if(r)r.textContent=k?f0(k)+' kcal':''};
+  addEventListener('nef-meta',pm);pm();
 }
 /* sitio.js (que trae los datos) se carga con defer, después de este script: si aún no está, se espera a load */
 const entrarCalorias=()=>{if(window.NefralisSitio)montarExpl();else addEventListener('load',montarExpl,{once:true})};
@@ -9126,6 +9606,20 @@ function abrirEnlaceDeHash(){
 addEventListener('hashchange',abrirEnlaceDeHash);
 if(document.readyState==='complete')setTimeout(abrirEnlaceDeHash,0);else addEventListener('load',()=>setTimeout(abrirEnlaceDeHash,0));
 
+/* ═════════════ v8.0 · Calma: los plegables del lado y las cifras de la portada ═════════════ */
+(function(){
+  /* un plegable que en escritorio va siempre abierto y en el móvil se resume en una línea */
+  const ancho=matchMedia('(min-width:901px)');
+  const fijo=id=>{const d=$('#'+id);if(!d)return;const pon=()=>{d.open=ancho.matches||d.dataset.abierto==='1'};pon();ancho.addEventListener('change',pon);
+    d.addEventListener('toggle',()=>{if(!ancho.matches)d.dataset.abierto=d.open?'1':''})};
+  fijo('ejNivel');
+  document.addEventListener('nef-fuerza',e=>{const r=$('#ejNivelRes');if(r)r.textContent=(e.detail&&e.detail.nombre)||''});
+  addEventListener('nef-perfil-total',e=>{const r=$('#ejPerfilRes'),d=e.detail||{};if(r)r.textContent=d.n?`${d.esc} · ${d.n} ${d.n===1?'marca':'marcas'}`:'sin marcas'});
+  /* la portada dice cuánto hay de verdad */
+  const pon=(k,n)=>{const el=$(`[data-cuenta="${k}"]`);if(el&&n>0)el.textContent=n};
+  try{pon('ejercicios',CAT.filter(e=>!e.web).length);pon('planes',PLANES.length)}catch(e){}
+})();
+
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
 pintarMentores();mostrarFrase(false);pintarModulos();pintarTuSemana();pintarPrimerosPasos();pintarVitrina();pintarTest();
@@ -9144,6 +9638,6 @@ if(['origen','mentores'].includes(location.hash.slice(1)))setTimeout(()=>documen
 
 })();
 </script>
-<script src="assets/sitio.js" defer></script>
+<script src="assets/sitio.js?v=3e5f3c91" defer></script>
 </body>
 </html>

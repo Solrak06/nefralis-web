@@ -28,7 +28,7 @@ const CFG_DEF={objetivo:'hipertrofia',nivel:'inter',dias:4,diasSel:[0,1,3,4],min
 function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);return{objetivo:c.objetivo,nivel:c.nivel,dias,diasSel:(c.diasSel||[]).length?[...c.diasSel]:DIAS_DEF[dias],minutos:c.minutos,material:c.material,reducir:c.reducir||'ejercicios',pref:c.pref||'mixto',molestias:[...(c.molestias||[])],prioridad:[...(c.prioridad||[])],split:(SPLITS[dias]||[]).some(s=>s.id===c.split)?c.split:splitRecomendado({...c,dias})}}
 function vistaPrevia(c){
   const r=generarRutina(cfgDe(c)),a=analizar(r);
-  return `<div class="tarjeta previa"><span class="sub">Vista previa</span>
+  return `<div class="tarjeta previa"><span class="previa-etq">Vista previa</span>
     <h3>${esc(r.nombre)}</h3>
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
@@ -57,26 +57,26 @@ function pintarAsistente(){
     <div class="pregunta"><h3>¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
     <div class="pregunta"><h3>¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
   if(c.paso===1)cuerpo=`
-    <div class="pregunta"><h3>¿Qué días puedes entrenar de verdad?</h3><p>Toca los días. El plan que cabe en tu semana es el que se cumple; mejor tres días constantes que cinco a medias.</p>
+    <div class="pregunta"><h3>¿Qué días puedes entrenar?</h3>
       <div class="dias-sel semana-sel">${DIAS_LARGO.map((n,i)=>`<button type="button" data-g="dia" data-v="${i}" aria-pressed="${c.diasSel.includes(i)}" aria-label="${n}"><b>${DIAS_SEM[i]}</b><small>${n.slice(0,3)}</small></button>`).join('')}</div>
       <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana${c.diasSel.length===7?'. Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return '. Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
     <div class="pregunta"><h3>¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
   if(c.paso===2)cuerpo=`<div class="pregunta"><h3>¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
     ${c.material==='gym'?`<div class="pregunta"><h3>¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
-  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Evitamos los ejercicios que suelen dar guerra en esa zona y elegimos alternativas. No sustituye a un fisioterapeuta: si duele, consulta.</p>
+  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Se evitan los ejercicios que suelen molestar ahí. Si duele, consulta a un fisioterapeuta.</p>
       <div class="chips">${Object.entries(MOLESTIAS).map(([k,n])=>`<button type="button" class="chip" data-g="molestias" data-v="${k}" aria-pressed="${c.molestias.includes(k)}">${n}</button>`).join('')}</div></div>
-    <div class="pregunta"><h3>¿Quieres priorizar algún grupo? <span class="muy-tenue" style="font-weight:600">(hasta dos, opcional)</span></h3><p>Añade un ejercicio más de ese grupo en dos días de la semana.</p>
+    <div class="pregunta"><h3>¿Priorizar algún grupo?</h3><p>Hasta dos. Suma un ejercicio de ese grupo dos días por semana.</p>
       <div class="chips">${GRUPOS.map(g=>`<button type="button" class="chip" data-g="prioridad" data-v="${g}" aria-pressed="${c.prioridad.includes(g)}"><img src="assets/musculos/${ICONO_GRUPO[g]}.webp" alt="">${g}</button>`).join('')}</div></div>`;
   if(c.paso===4){
     const cf=cfgDe(c),l=SPLITS[cf.dias]||[],rec=splitRecomendado(cf);if(!c.split||!l.some(s=>s.id===c.split))c.split=rec;
-    cuerpo=`<div class="pregunta"><h3>¿Cómo repartimos la semana?</h3><p>Con ${cf.dias} ${cf.dias===1?'día':'días'}, estas son las opciones que mejor funcionan.</p>
-      <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">RECOMENDADO</span>':''}<h4>${s.n}</h4>
+    cuerpo=`<div class="pregunta"><h3>¿Cómo repartimos tus ${cf.dias} ${cf.dias===1?'día':'días'}?</h3>
+      <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">Recomendado</span>':''}<h4>${s.n}</h4>
         <span class="dias-mini">${s.d.map((k,i)=>`<i>${cf.diasSel[i]!=null?DIAS_SEM[[...cf.diasSel].sort((a,b)=>a-b)[i]]+' · ':''}${PLANTILLA_DIA[k].n}</i>`).join('')}</span><p>${s.p}</p></button>`).join('')}</div></div>`;
   }
-  RC().innerHTML=`<div class="pasos-asis">${pasos.map((p,i)=>`<button type="button" data-paso="${i}" class="${i===c.paso?'on':i<c.paso?'hecho':''}">${i+1}. ${p}</button>`).join('')}</div>
+  RC().innerHTML=`<div class="pasos-asis">${pasos.map((p,i)=>`<button type="button" data-paso="${i}" class="${i===c.paso?'on':i<c.paso?'hecho':''}"${i===c.paso?' aria-current="step"':''}><i>${i+1}</i>${p}</button>`).join('')}</div>
    <div class="asis-grid"><div class="tarjeta asis">${cuerpo}
-    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}${c.paso<4?'<button class="btn btn-sec" type="button" data-a="saltar">Crear ya</button>':''}</div>
-     <div class="fila-btns"><button class="link-btn" type="button" data-a="planes">Partir de un plan</button>${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
+    <div class="asis-pie"><div class="fila-btns">${c.paso>0?'<button class="btn btn-sec" type="button" data-a="atras">Atrás</button>':''}</div>
+     <div class="fila-btns">${c.paso<4?'<button class="link-btn" type="button" data-a="saltar">Crear ya</button>':''}${c.paso<4?'<button class="btn btn-pri" type="button" data-a="sig">Siguiente</button>':'<button class="btn btn-pri" type="button" data-a="generar">Crear mi rutina</button>'}</div></div>
    </div><aside class="asis-previa">${vistaPrevia(c)}</aside></div>`;
   RC().onclick=e=>{
     const p=e.target.closest('[data-paso]');if(p){c.paso=+p.dataset.paso;guardar();pintarAsistente();return}
@@ -111,6 +111,7 @@ const tDesc=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s}
 const PILA_ED={};
 /* WEB-03 (dosier §16): cómo estaba cada rutina guardada al abrirla, para «Descartar cambios». Solo en esta pestaña. */
 const ORIG_ED={};
+let verMapaEd=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('det-mapa'))verMapaEd=e.target.open},true);
 function pintarEditor({r,nueva}){
   const a=analizar(r),cfg=r.cfg||{};const antes=JSON.stringify(r);const pila=PILA_ED[r.id]||(PILA_ED[r.id]=[]);
   const TRAB_OP=[30,45,60,90,120,150,180];
@@ -137,7 +138,7 @@ function pintarEditor({r,nueva}){
         <label class="sr" for="r-${x.u}">Repeticiones</label><select class="mini" id="r-${x.u}" data-c="reps">${ops.map(o=>`<option value="${o[0]}-${o[1]}" ${o[0]===x.reps[0]&&o[1]===x.reps[1]?'selected':''}>${o[0]===o[1]?o[0]:o[0]+'–'+o[1]}${x.seg?' s':' reps'}</option>`).join('')}</select>
         <label class="sr" for="i-${x.u}">RIR</label><select class="mini" id="i-${x.u}" data-c="rir">${RIR_OP.map(o=>`<option ${o===x.rir?'selected':''}>${o}</option>`).join('')}</select><span>RIR</span>
         <label class="sr" for="d-${x.u}">Descanso</label><select class="mini" id="d-${x.u}" data-c="desc">${(DESC_OP.includes(x.desc)||!x.desc?DESC_OP:[...DESC_OP,x.desc].sort((p,q)=>p-q)).map(o=>`<option value="${o}" ${o===x.desc?'selected':''}>${tDesc(o)}</option>`).join('')}</select><span>desc.</span>
-       </div><label class="sr" for="ind-${x.u}">Indicación</label><input class="indicacion" id="ind-${x.u}" data-c="ind" value="${esc(x.ind||'')}" maxlength="80" placeholder="Indicación: agarre, tempo, pausa…"></div>
+       </div><label class="sr" for="ind-${x.u}">Indicación</label><input class="indicacion" id="ind-${x.u}" data-c="ind" value="${esc(x.ind||'')}" maxlength="80" placeholder="Añadir nota: agarre, tempo, pausa…"></div>
       <div class="ej-acc">
        <button class="icon-btn peq" type="button" data-a="up" aria-label="Subir" ${i===0?'disabled':''}>${svg('arriba',2)}</button>
        <button class="icon-btn peq" type="button" data-a="down" aria-label="Bajar" ${i===d.ejs.length-1?'disabled':''}>${svg('abajo',2)}</button>
@@ -158,13 +159,13 @@ function pintarEditor({r,nueva}){
        <div class="dia-cab"><label class="sr" for="dn-${d.id}">Nombre del día</label><input id="dn-${d.id}" data-c="dnombre" value="${esc(d.nombre)}" maxlength="30">
         <span class="meta"><label class="sr" for="ds-${d.id}">Día de la semana</label><select id="ds-${d.id}" data-c="dsem"><option value="">Sin día</option>${DIAS_LARGO.map((n,i)=>`<option value="${i}" ${d.dia===i?'selected':''}>${n}</option>`).join('')}</select>
         ${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="num">≈ ${a.mins[di]} min</span><span class="num">${d.ejs.reduce((s,x)=>s+x.series,0)} series</span>${r.dias.length>1?`<span class="dia-orden"><button class="icon-btn peq" type="button" data-a="diaUp" aria-label="Subir «${esc(d.nombre)}»" title="Subir el día" ${di===0?'disabled':''}>${svg('arriba',2)}</button><button class="icon-btn peq" type="button" data-a="diaDown" aria-label="Bajar «${esc(d.nombre)}»" title="Bajar el día" ${di===r.dias.length-1?'disabled':''}>${svg('abajo',2)}</button></span>`:''}</span></div>
-       <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(d.nota||'')}" maxlength="200" placeholder="Nota del día (opcional): calentar 10 min de bici, terminar con estiramientos…">
+       <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(d.nota||'')}" maxlength="200" placeholder="Nota del día">
        <div class="ejs">${d.ejs.map((x,i)=>filaEj(x,i,d)).join('')||'<p class="tenue" style="padding:16px">Sin ejercicios. Añade el primero.</p>'}</div>
        <div class="dia-pie"><button class="btn btn-sec btn-peq" type="button" data-a="add">${svg('mas',2)}Añadir ejercicio</button>
         <div class="fila-btns">${d.ejs.some(x=>x.slot)?'<button class="link-btn" type="button" data-a="variar" title="Cambia cada ejercicio por otro del mismo patrón">Variar ejercicios</button>':''}${botonPegarAqui(d)}<button class="link-btn" type="button" data-a="copiarDia">Copiar día</button><button class="link-btn" type="button" data-a="dupDia">Duplicar día</button><button class="link-btn" type="button" data-a="delDia" style="color:#F2A29D">Quitar día</button></div></div>
       </div>`).join('')}
      <div class="fila-btns">${botonPegarDia(r)}<button class="btn btn-sec" type="button" data-a="addDia" ${r.dias.length>=7?'disabled':''}>${svg('mas',2)}Añadir día</button><button class="btn btn-sec" type="button" data-a="addDiaT" ${r.dias.length>=7?'disabled':''}>${svg('reloj',2)}Añadir día por tiempos</button></div>
-     <p class="nota">Arrastra los ejercicios para reordenarlos, también de un día a otro. Une dos con el eslabón para hacerlos en superserie.</p>
+     <p class="nota">Arrastra para reordenar, también entre días. El eslabón une dos ejercicios en superserie.</p>
     </div>
     <aside class="analisis" aria-label="Análisis de la rutina">
      <div class="tarjeta"><span class="sub">Tu semana</span>
@@ -173,9 +174,8 @@ function pintarEditor({r,nueva}){
      ${tarjetaMeso(r)}
      <div class="tarjeta"><span class="sub">Series por músculo</span>
       <div class="vol-lista">${volHtml}</div>
-      <div class="leyenda"><span><i style="border:1px dashed rgba(232,234,236,.5)"></i>rango orientativo</span><span><i style="background:#7d8590"></i>bajo</span><span><i style="background:var(--accent)"></i>en rango</span><span><i style="background:var(--warn)"></i>alto</span></div>
-      <p class="nota" style="margin-top:8px">Series semanales directas; los músculos que ayudan suman media serie.</p></div>
-     <div class="tarjeta"><span class="sub">Mapa de la semana</span>${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16)),leyenda:'Color según las series semanales frente a lo alto del rango. Toca un músculo para ver sus ejercicios.'})}</div>
+      <div class="leyenda"><span><i style="border:1px dashed rgba(232,234,236,.5)"></i>rango</span><span><i style="background:#7d8590"></i>bajo</span><span><i style="background:var(--accent)"></i>en rango</span><span><i style="background:var(--warn)"></i>alto</span></div></div>
+     <details class="tarjeta det-mapa"${verMapaEd?' open':''}><summary><span class="sub">Mapa de la semana</span></summary>${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16))})}</details>
      <div class="tarjeta"><span class="sub">Equilibrio</span>
       <div class="balanza"><div class="barra"><i style="width:${a.empuje/tot*100}%;background:var(--accent)"></i><i style="width:${a.tiron/tot*100}%;background:var(--sepia)"></i></div><div class="etqs"><span>Empuje ${fmt(a.empuje,0)}</span><span>Tirón ${fmt(a.tiron,0)}</span></div></div>
       <div class="balanza"><div class="barra"><i style="width:${a.sup/tot2*100}%;background:var(--accent)"></i><i style="width:${a.inf/tot2*100}%;background:#7d8590"></i></div><div class="etqs"><span>Tren superior ${a.sup}</span><span>Pierna ${a.inf}</span></div></div>

@@ -101,27 +101,25 @@ function pintarPegar(){
   const ed=rutinaEnEdicion();
   RC().innerHTML=`<div class="pegar-grid">
     <div class="tarjeta pegar-zona ${textoPegar.trim()?'con-texto':''}">
-      <img class="pegar-ils" src="assets/ilustraciones/escudo.webp" alt="" aria-hidden="true">
-      <span class="sub">Pegar rutina</span>
-      <h2>Pega tu rutina y se monta sola</h2>
-      <p class="tenue">Notas del móvil, una foto pasada a texto, el código que exporta la app o lo que copias con el botón ${svg('copiar',2).replace('<svg','<svg style="width:15px;height:15px;vertical-align:-3px"')} de esta web. Cada línea con un ejercicio; las líneas que acaban en dos puntos son días.</p>
+      <h2>Pega tu rutina</h2>
+      <p class="tenue">Un ejercicio por línea. Las líneas que acaban en dos puntos son días. También vale el código de la app.</p>
       <label class="sr" for="pgTxt">Texto de la rutina</label>
       <textarea class="input" id="pgTxt" rows="9" spellcheck="false" placeholder="Torso:\nPress banca 4x8\nRemo con barra 4x10\nElevaciones laterales 3x15">${esc(textoPegar)}</textarea>
       <div class="fila-btns" style="justify-content:space-between">
         <div class="chips">${EJEMPLOS_PEGAR.map(([n],i)=>`<button type="button" class="chip" data-ej="${i}">${n}</button>`).join('')}</div>
         ${textoPegar?'<button type="button" class="link-btn" data-a="limpiarPg">Borrar</button>':''}
       </div>
-      <p class="nota">También puedes pulsar Ctrl+V en cualquier sitio de Rutinas.</p>
+      <p class="nota">Ctrl+V funciona en cualquier pestaña de Rutinas.</p>
     </div>
-    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="tarjeta pegar-vacio"><div class="pv-demo" aria-hidden="true"><span></span><span></span><span></span></div><h3>Aquí verás tu rutina</h3><p class="tenue">Cada ejercicio se busca en el catálogo de la app: los que encuentra se marcan con ✓ y el resto entra como ejercicio propio.</p></div>`
+    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="tarjeta pegar-vacio"><div class="pv-demo" aria-hidden="true"><span></span><span></span><span></span></div><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
       :err?`<div class="tarjeta pegar-vacio"><h3>Todavía no</h3><p class="aviso">${err}</p></div>`
       :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue" style="font-size:13.5px">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
         <div class="campo" style="margin-top:12px"><label for="pgNom">Nombre de la rutina</label><input id="pgNom" maxlength="60" value="${esc(res.nombre||leerLS('pgNom','')||(res.dias.length===1?res.dias[0].nombre:'Rutina pegada'))}"></div>
         <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
         <div class="fila-btns" style="margin-top:14px;justify-content:flex-end">${ed?`<button class="btn btn-sec btn-peq" type="button" data-a="pgAnadir" ${ed.r.dias.length>=7?'disabled':''}>Añadir a “${esc(ed.r.nombre.slice(0,20))}”</button>`:''}<button class="btn btn-sec btn-peq" type="button" data-a="pgCopiar">${svg('copiar',2)}Al portapapeles</button><button class="btn btn-pri" type="button" data-a="pgCrear">${svg('check',2)}Crear rutina</button></div></div>`}
     </div></div>
-   <section class="bloques-sec"><div class="cabecera" style="margin:34px 0 16px"><span class="sub">Bloques rápidos</span><h2>Piezas para pegar en cualquier día</h2>
-     <p><span class="placa">Cópialos y usa «Pegar aquí» en el día que quieras de tu rutina. Se añaden al final, con sus series y repeticiones.</span></p></div>
+   <section class="bloques-sec"><div class="cabecera" style="margin:32px 0 12px"><h2>Bloques rápidos</h2>
+     <p>Cópialos y usa «Pegar aquí» en el día que quieras.</p></div>
     <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="tarjeta bloque-r" style="--i:${i}"><img src="assets/ilustraciones/${b.ils}.webp" alt="" aria-hidden="true"><h3>${b.n}</h3><p class="tenue">${b.d}</p>
       <ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul>
       <button class="btn btn-sec btn-peq" type="button" data-bloque="${i}">${svg('copiar',2)}Copiar bloque</button></article>`}).join('')}</div></section>`;

@@ -19,12 +19,10 @@ const MUELLE=(function(){
       boton:PLAY.publicada?['Abrir Google Play',PLAY.url]:null,
       nota:PLAY.publicada?'':'La ficha de Google Play todavía no es pública. El enlace de descarga está en la bio de nuestras redes.'})
   };
-  const botones=[['youtube','YouTube',yt.ic],['tiktok','TikTok',tk.ic]];
-  if(ig&&ig.url)botones.push(['instagram','Instagram',ig.ic]);
-  botones.push(['play','Google Play',IC_PLAY]);
+  const botones=[];   /* v8.0: las redes y la descarga ya están en el pie y en «La app»; aquí queda solo el asistente */
   const nav=document.createElement('nav');nav.className='muelle';nav.id='muelle';nav.setAttribute('aria-label','Redes, descarga y asistente');
   nav.innerHTML=botones.map(([id,n,ic])=>`<button type="button" class="mu-b" data-mu="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${n}: vista previa" title="${n}">${ic}</button>`).join('')
-    +`<span class="mu-sep" aria-hidden="true"></span><button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
+    +`<button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
   const pop=document.createElement('section');pop.className='muelle-pop';pop.id='muellePop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','mpTit');
   document.body.append(pop,nav);
   let abierto='';

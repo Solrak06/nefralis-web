@@ -21,6 +21,8 @@ BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_pa
 # no esperar por ellas. Su paquete sale de intro/ (ver LEEME) y lleva la huella de los archivos para no quedarse en caché.
 import hashlib, re
 huella = hashlib.sha1(b''.join(open(os.path.join(web, 'assets', 'intro', n), 'rb').read() for n in ('intro.js', 'contornos.webp', 'volumen.webp'))).hexdigest()[:8]
+# sitio.css y sitio.js cambian con la web: llevan la huella de su contenido para que nadie se quede con los antiguos en caché
+vs = {n: '?v=' + hashlib.sha1(open(os.path.join(web, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('sitio.css', 'sitio.js')}
 umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)
 UMBRAL = ('<div id="umbral"><div class="umbral-brasa" aria-hidden="true"><i></i><i></i></div><div class="umbral-obra" aria-hidden="true"></div>'
           '<button type="button" class="umbral-salta">Saltar</button></div>\n')
@@ -62,7 +64,7 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <script>{umbral}</script>
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
-<link rel="stylesheet" href="assets/sitio.css">
+<link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -76,7 +78,7 @@ partes = [
     '\n<script id="datosFrases" type="application/json">' + leer(os.path.join(datos, 'frases.json')) + '</script>\n',
     '<script id="datosCatalogo" type="application/json">' + leer(os.path.join(datos, 'catalogo.json')) + '</script>\n',
     '<script id="datosExtra" type="application/json">' + leer(os.path.join(datos, 'extra.json')) + '</script>\n',
-    '<script>\n(()=>{"use strict";\n' + js + '\n})();\n</script>\n<script src="assets/sitio.js" defer></script>\n</body>\n</html>\n',
+    '<script>\n(()=>{"use strict";\n' + js + '\n})();\n</script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
 ]
 salida = ''.join(partes)
 open(os.path.join(web, 'index.html'), 'w', encoding='utf8', newline='\n').write(salida)

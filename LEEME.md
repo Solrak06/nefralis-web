@@ -52,6 +52,31 @@ Si cambias ese formato en la app, cambia también `diaAApp` y `appADia` en `fuen
 (catálogo y fichas, glosario, principios, guías, planes, herramientas) y, con la sesión iniciada, con tus sesiones.
 Para enseñarle algo nuevo, añade una regla a `SABE` (expresión regular sobre el texto sin tildes, respuesta y botones).
 
+## Desde la v8.0: «calma» (19/12/2026)
+
+Vuelta de diseño para quitar ruido. **Regla:** el marco se calla y el dato habla.
+
+- **Dónde vive:** `fuente/styles_v80_calma.css` (la última hoja en cargarse: manda sobre las demás) y, para los widgets
+  que también usan las páginas estáticas, el bloque «v8.0 · calma» al final de `assets/sitio.css`.
+- **Fichas del sistema** (arriba de esa hoja): fondos grafito, líneas finas, radios 14 (tarjetas) y 10 (controles),
+  tamaños 12·13·14·15·18·24·30, espacios múltiplos de 4, **una curva** (`--e`) y **tres duraciones** (`--t1/2/3`).
+  Sin brillos, sombras de color, partículas ni animaciones en bucle (solo quedan las que avisan de una espera).
+- **Calorías, Ejercicios y Rutinas** comparten estructura: buscador arriba, resultados y, al lado, lo tuyo en plegables
+  (`.nutri`, `.nutri-lado`, `.plegable`; con `.fijo` se queda abierto en escritorio). En el móvil, lo tuyo va arriba plegado.
+  - Calorías: `fuente/js/9y_calorias.js` (tabla `.al-*`; la búsqueda exige todas las palabras y ordena por parecido).
+  - Ejercicios: `fuente/js/6_ejercicios.js` (24 de entrada y «Ver más»; los filtros finos, en «Más filtros»).
+  - Rutinas: `4_rutinas.js` (asistente y editor), `4c_planes.js` (12 planes de entrada), `9o_portapapeles.js` (Pegar).
+    En el editor, con ratón, la nota vacía y los botones de cada ejercicio aparecen al pasar por la fila.
+- **Portada:** héroe con el vídeo, el lema y las tres herramientas (`nav.puertas`; sus cifras las pone
+  `fuente/js/9zz_calma.js`), las capturas y los escalones. Manifiesto, origen, mentores y redes están en la vista
+  **«La marca»** (`#marca`, en «Más»). Los contenedores que aún rellenan otros scripts (`#modulos`, `#cifrasHero`,
+  `#planesDestacados`) siguen en la página, ocultos: no los borres sin quitar antes el script que los usa.
+- «Tus medidas» y «Apariencia» pasan de la barra a «Más». El muelle flotante se queda solo con el asistente.
+- `herramientas/construir.py` añade `?v=<huella>` a `sitio.css` y `sitio.js` para que el navegador no sirva los viejos.
+- **Intro:** el fondo (`FONDO_F` en `intro/src/sombras.ts`) pinta los muros de la nave: sillería, puerta en arco con la
+  noche detrás, hornacinas a los lados y cornisa con greca. El busto (`BUSTO_F`) lleva vetas, grano, huella de cincel,
+  oclusión en los huecos y sombra propia; las columnas, juntas de tambor.
+
 ## Portada
 
 El vídeo de fondo es `assets/video/presentacion.mp4` (los 7,5 primeros segundos de

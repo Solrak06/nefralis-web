@@ -1,6 +1,5 @@
 <div class="fondo-pagina" id="fondoPagina" aria-hidden="true"></div>
 
-<canvas id="polvo" class="polvo" aria-hidden="true"></canvas>
 
 <header class="topbar nave" id="nave">
   <div class="nave-barra">
@@ -19,10 +18,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></a>
       <button class="icon-btn" id="btnBuscar" aria-label="Buscar (Ctrl+K)" title="Buscar · Ctrl+K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-      <button class="icon-btn" id="btnPerfil" aria-label="Tus medidas: sexo, peso y nivel" title="Tus medidas">
+      <button class="icon-btn" id="btnPerfil" hidden aria-label="Tus medidas: sexo, peso y nivel" title="Tus medidas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-5M10 20V10M14 20V7M18 20V4"/></svg>
       </button>
-      <button class="icon-btn" id="btnApariencia" aria-label="Apariencia: color y fondo" aria-expanded="false" aria-controls="panel">
+      <button class="icon-btn" id="btnApariencia" hidden aria-label="Apariencia: color y fondo" aria-expanded="false" aria-controls="panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.500 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
       </button>
       <a class="nave-cuenta" href="#cuenta" id="btnCuenta" aria-label="Entrar con tu cuenta de Nefralis">
@@ -50,71 +49,29 @@
         <span class="eyebrow intro-in" style="--i:0">La app de gimnasio para Android</span>
         <h1 id="h-hero" class="intro-titulo" aria-label="Nefralis"><span aria-hidden="true">N</span><span aria-hidden="true">E</span><span aria-hidden="true">F</span><span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span></h1>
         <p class="intro-lema intro-in" style="--i:1">Don’t Be Afraid.</p>
-        <p class="intro-sub intro-in" style="--i:2">Nadie nace esculpido. Apunta cada serie, bate tu récord y mira cómo subes, de Iniciado a Titán.</p>
-        <div class="fila-btns intro-puertas intro-in" style="--i:3">
-          <a class="btn btn-sec" href="#calorias">Calorías</a>
-          <a class="btn btn-sec" href="#ejercicios">Ejercicios</a>
-          <a class="btn btn-pri" href="#rutinas">Crea tu rutina</a>
-        </div>
-        <div class="intro-redes intro-in" style="--i:4">
-          <span>Síguenos</span>
-          <div class="redes-fila" data-redes="iconos"></div>
-        </div>
-      <dl class="intro-datos intro-in" style="--o:7" id="introDatos">
-      <div><dd>273</dd><dt>ejercicios y técnicas</dt></div>
-      <div><dd>39</dd><dt>planes listos</dt></div>
-      <div><dd>XII</dd><dt>escalones, de Iniciado a Titán</dt></div>
-    </dl>
+        <p class="intro-sub intro-in" style="--i:2">Apunta cada serie, bate tu récord y sube de Iniciado a Titán.</p>
       </div>
+      <nav class="puertas intro-in" style="--i:3" aria-label="Herramientas de la web">
+        <a href="#calorias"><b>Calorías y macros</b><span><i data-cuenta="alimentos">311</i> alimentos</span></a>
+        <a href="#ejercicios"><b>Ejercicios</b><span><i data-cuenta="ejercicios">216</i> con tu nivel de fuerza</span></a>
+        <a href="#rutinas"><b>Rutinas</b><span><i data-cuenta="planes">39</i> planes, o la tuya en cinco preguntas</span></a>
+      </nav>
     </div>
-    <a class="intro-baja" href="#h-frase" id="introBaja" aria-label="Seguir bajando"><span></span></a>
+    <a class="intro-baja" href="#h-esc" id="introBaja" aria-label="Seguir bajando" hidden><span></span></a>
   </section>
 
-  <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span><span><i></i>ENTRENA<i></i>COMPARTE<i></i>PROGRESA<i></i><b>DON’T BE AFRAID</b><i></i>CUERPO · MENTE · ESPÍRITU</span></div></div>
-  <section class="bloque portal" aria-labelledby="h-mod">
+  <section class="bloque compacto inicio-tuyo" aria-label="Tu semana">
     <div class="wrap">
-      <div class="cabecera centro">
-        <span class="sub">Por dónde empezar</span>
-        <h2 id="h-mod">Un templo, siete puertas</h2>
-        <p class="lead">Analiza lo que comes, mide tu fuerza en cada ejercicio y monta una rutina que quepa en tu semana. Todo funciona sin registrarte.</p>
-      </div>
-      <div class="bento">
-        <a class="b-t b-rutinas rv8" href="#calorias" style="--bg:url(assets/fondos/olimpia.webp)"><span class="b-n">I</span><div><span class="b-ante">Calorías</span><h3>Calorías y macros<br>de lo que comes</h3><p>Busca un alimento, suma tu plato y compáralo con lo que necesitas. 311 alimentos y platos, cada uno con su ficha.</p><span class="b-ir">Analizar</span></div></a>
-        <a class="b-t rv8" href="#ejercicios" style="--bg:url(assets/fondos/estatua.webp);--rk:1"><span class="b-n">II</span><div><span class="b-ante">Ejercicios</span><h3>¿Cuánto deberías levantar?</h3><p>Tu escalón en cada ejercicio, técnica y variantes.</p><span class="b-ir">Medirme</span></div></a>
-        <a class="b-t rv8" href="#rutinas" style="--bg:url(assets/fondos/partenon.webp);--rk:2"><span class="b-n">III</span><div><span class="b-ante">Rutinas</span><h3>Tu rutina en cinco preguntas</h3><p>Generador, 16 plantillas y volumen por músculo.</p><span class="b-ir">Empezar</span></div></a>
-        <a class="b-t rv8" href="#cuenta" style="--bg:url(assets/fondos/mar_egeo.webp);--rk:3"><span class="b-n">IV</span><div><span class="b-ante">Mi cuenta</span><h3>Tu progreso de la app, en grande</h3><p>Sesiones, marcas, amigos en directo y muro.</p><span class="b-ir">Entrar</span></div></a>
-        <a class="b-t rv8" href="#entrenadores" style="--bg:url(assets/fondos/amanecer_espartano.webp);--rk:4"><span class="b-n">V</span><div><span class="b-ante">Entrenadores</span><h3>Tus alumnos, sus series</h3><p>El modo entrenador personal de la app.</p><span class="b-ir">Ver</span></div></a>
-        <a class="b-t rv8" href="#taller" style="--bg:url(assets/fondos/biblioteca_estoica.webp);--rk:5"><span class="b-n">VI</span><div><span class="b-ante">Taller</span><h3>Las cuentas, hechas</h3><p>1RM, discos por lado y descansos.</p><span class="b-ir">Abrir</span></div></a>
-        <a class="b-t rv8" href="#aprende" style="--bg:url(assets/fondos/estoico_cosmos.webp);--rk:6"><span class="b-n">VII</span><div><span class="b-ante">Aprende</span><h3>Ciencia sin ruido</h3><p>Volumen, RIR, frecuencia y progresión.</p><span class="b-ir">Leer</span></div></a>
-      </div>
-      <div id="primerosPasos" hidden></div>
       <div id="tuSemana" hidden></div>
-      <div class="modulos" id="modulos" hidden></div>
-      <div class="cifras-hero" id="cifrasHero"></div>
+      <div id="primerosPasos" hidden></div>
     </div>
   </section>
-
-  <section class="bloque eco-portada" aria-labelledby="h-eco">
-    <div class="wrap">
-      <div class="cabecera centro rv8">
-        <span class="sub">Un solo Nefralis</span>
-        <h2 id="h-eco">Para ti, para quien te entrena y para donde entrenas</h2>
-        <p class="lead">Una misma cuenta para el que entrena, su entrenador y su gimnasio. Tu historial es tuyo aunque cambies de entrenador o de gimnasio.</p>
-      </div>
-      <div class="eco-tri">
-        <a class="eco-puerta rv8" href="#precios" style="--rk:0"><span class="eco-n">I</span><span class="eco-ante">Para ti</span><h3>Nefralis Pro</h3><p>Modo gymbro, fotos analizadas con IA, tus propias rutinas y planes a tu medida.</p><span class="eco-precio">4,99 € al mes · precio previsto</span></a>
-        <a class="eco-puerta oro rv8" href="#entrenadores" style="--rk:1"><span class="eco-n">II</span><span class="eco-ante">Para entrenadores</span><h3>Tus alumnos, en orden</h3><p>Quién necesita un vistazo y por qué. Y tu indicación, en su siguiente sesión.</p><span class="eco-precio">El modo entrenador ya está en la app</span></a>
-        <a class="eco-puerta oro rv8" href="#gimnasios" style="--rk:2"><span class="eco-n">III</span><span class="eco-ante">Para gimnasios</span><h3>La máquina recuerda por ti</h3><p>Cada máquina con tus ajustes y su propio historial, y una comunidad que entrena junta.</p><span class="eco-precio">En diseño</span></a>
-      </div>
-    </div>
-  </section>
-
   <section class="bloque escaparate" aria-labelledby="h-esc">
     <div class="wrap">
       <div class="cabecera">
         <span class="sub">La app, por dentro</span>
         <h2 id="h-esc">Si no lo mides, no progresas</h2>
-        <p><span class="placa">Ocho pantallas reales de Nefralis para Android. Toca una para verla en grande.</span></p>
+        <p>Ocho pantallas reales de la app para Android.</p>
       </div>
     </div>
     <div class="carrete" id="carrete" tabindex="0" aria-label="Capturas de la app"></div>
@@ -127,37 +84,18 @@
       <div class="cabecera">
         <span class="sub">Progreso muscular</span>
         <h2 id="h-escal">De Iniciado a Titán</h2>
-        <p><span class="placa">Cada músculo sube por los doce escalones de la app según lo que levantas. Pasa por encima de cada figura.</span></p>
+        <p>Cada músculo sube doce escalones según lo que levantas.</p>
       </div>
       <ol class="escalones" id="escalones"></ol>
       <p class="escalon-pie" id="escalonPie" aria-live="polite"></p>
     </div>
   </section>
+  <!-- los rellenan scripts antiguos de la portada; no se enseñan -->
+  <div hidden><div class="modulos" id="modulos"></div><div class="cifras-hero" id="cifrasHero"></div><div class="planes" id="planesDestacados"></div></div>
+</div>
 
-  <section class="bloque compacto" aria-labelledby="h-copia">
-    <div class="wrap">
-      <div class="cabecera"><span class="sub">Copia y pega</span><h2 id="h-copia">Tus notas se convierten en rutina</h2>
-        <p><span class="placa">Pega lo que tengas apuntado en el móvil y cada línea se busca en el catálogo de la app. Copia ejercicios, días o rutinas enteras y pégalos donde quieras.</span></p></div>
-      <div class="demo-pegar">
-        <div class="tarjeta"><div class="dp-cab"><span class="sub">Tus notas</span><span class="pill">Texto libre</span></div><div class="dp-nota" id="dpNota"></div>
-          <span class="dp-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        <div class="tarjeta"><div class="dp-cab"><span class="sub">Tu rutina</span><span class="pill acc">Torso · 5 ejercicios</span></div><div class="dp-filas" id="dpFilas"></div>
-          <img class="ils" src="assets/ilustraciones/escudo.webp" alt="" aria-hidden="true"></div>
-      </div>
-      <div class="demo-pasos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copia un ejercicio, un día o una rutina</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V9m0 0-4.5 4.5M12 9l4.5 4.5M5 4.5h14"/></svg>Pega con «Pegar aquí» o Ctrl+V</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Bloques listos para cualquier día</span></div>
-      <div class="fila-btns" style="margin-top:18px"><a class="btn btn-pri" href="#rutinas" id="irPegarInicio">Pegar mi rutina</a></div>
-    </div>
-  </section>
-
-  <section class="bloque compacto" aria-labelledby="h-pasar">
-    <div class="wrap">
-      <div class="cabecera"><span class="sub">Planes destacados</span><h2 id="h-pasar">Empieza con un plan hecho</h2>
-        <p class="lead">Cárgalo, ajústalo a tu semana y pásalo a la app: en la rutina pulsa <b>A la app</b>, copia el código y pégalo en <b>Rutinas → Importar / Exportar</b>.</p></div>
-      <div class="planes" id="planesDestacados"></div>
-      <div class="fila-btns" style="margin-top:16px"><a class="btn btn-sec" href="#planes">Ver todos los planes</a></div>
-    </div>
-  </section>
-
+<!-- ═══════════════════ LA MARCA (v8.0: lo que antes alargaba la portada) ═══════════════════ -->
+<div class="vista" data-vista="marca" id="v-marca">
   <section class="manifiesto v51" aria-labelledby="h-manif">
     <div class="manif-fondo" aria-hidden="true"></div>
     <div class="wrap">
@@ -210,7 +148,7 @@
       <div class="cabecera">
         <span class="sub">Modo mentor</span>
         <h2 id="h-ment">Elige quién te acompaña</h2>
-        <p><span class="placa">En la app, el mentor filtra la frase del día, los saludos y las despedidas. Aquí cambia la frase de arriba.</span></p>
+        <p>En la app, el mentor elige la frase del día, los saludos y las despedidas.</p>
       </div>
       <div class="mentores" id="mentoresLista" role="group" aria-label="Mentores"></div>
       <div class="fila-btns" style="justify-content:space-between;margin-top:12px"><span class="tenue" id="mentorEstado" style="font-size:14px"></span><button class="link-btn" id="btnSinMentor" type="button">Quitar mentor</button></div>
@@ -220,20 +158,12 @@
     <div class="wrap">
       <div class="cabecera">
         <span class="sub">Síguenos</span>
-        <h2 id="h-redes">El camino, documentado</h2>
-        <p><span class="placa">Historias de quien volvió tras caer, ciencia sin ruido y cómo se construye Nefralis, semana a semana.</span></p>
+        <h2 id="h-redes">Síguenos</h2>
+        
       </div>
       <div class="redes-tarjetas" data-redes="tarjetas"></div>
-      <div class="cabecera" style="margin:44px 0 18px"><span class="sub">Últimos vídeos</span></div>
+      <h3 class="marca-sub">Últimos vídeos</h3>
       <div class="videos" id="videos"></div>
-    </div>
-  </section>
-  <section class="cierre-v51" aria-labelledby="h-cierre">
-    <div class="wrap">
-      <img src="assets/busto.webp" alt="" width="220" height="160" loading="lazy">
-      <h2 id="h-cierre">Nadie nace esculpido.</h2>
-      <p>Entrena. Comparte. Progresa.</p>
-      <div class="fila-btns"><a class="btn btn-pri" href="#rutinas">Crea tu rutina</a><a class="btn btn-sec" href="#cuenta">Entrar con mi cuenta</a><button class="btn btn-sec" type="button" data-asistente>Preguntar al asistente</button></div>
     </div>
   </section>
 </div>
@@ -243,15 +173,16 @@
 <div class="vista" data-vista="calorias" id="v-calorias">
   <section class="bloque compacto">
     <div class="wrap">
-      <div class="cabecera" style="margin-bottom:22px">
-        <span class="sub">Análisis de calorías</span>
-        <h1>Calorías y macros de lo que comes</h1>
-        <p><span class="placa">Busca un alimento, suma tu plato y compáralo con lo que necesitas cada día. Sin cuenta: se queda en tu navegador.</span></p>
+      <div class="cabecera"><h1>Calorías y macros</h1></div>
+      <div class="nutri">
+        <section class="al" id="explAl" aria-labelledby="h-expl"><h2 id="h-expl" class="s-salto">Tabla de alimentos</h2></section>
+        <aside class="nutri-lado" aria-label="Tu plato y tu objetivo">
+          <details class="plegable fijo" id="calPlato" open><summary><span>Tu plato</span><em id="calPlatoRes">vacío</em></summary><div data-w="plato"></div></details>
+          <details class="plegable" id="calMeta"><summary><span>Objetivo diario</span><em id="calMetaRes"></em></summary><div data-w="necesidades"></div></details>
+        </aside>
       </div>
-      <div class="sitio-dos"><div data-w="plato"></div><div data-w="necesidades"></div></div>
-      <section class="expl" id="explAl" aria-labelledby="h-expl"><h2 id="h-expl" class="s-salto">Explora los alimentos</h2></section>
-      <nav class="clasif" aria-label="Clasificaciones de alimentos"><h2>Clasificaciones por nutriente</h2><div><a href="calorias/">Tabla completa de calorías</a><a href="calorias/alimentos-con-mas-proteina/">Más proteína</a><a href="calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a><a href="calorias/alimentos-bajos-en-calorias/">Bajos en calorías</a><a href="calorias/alimentos-con-mas-calorias/">Más calóricos</a><a href="calorias/alimentos-ricos-en-hidratos/">Ricos en hidratos</a><a href="calorias/alimentos-con-mas-fibra/">Más fibra</a><a href="calorias/alimentos-ricos-en-hierro/">Hierro</a><a href="calorias/alimentos-ricos-en-calcio/">Calcio</a><a href="calorias/alimentos-ricos-en-potasio/">Potasio</a><a href="calorias/alimentos-ricos-en-magnesio/">Magnesio</a><a href="calorias/alimentos-con-vitamina-c/">Vitamina C</a><a href="calorias/alimentos-con-menos-azucar/">Azúcar de dulces y bebidas</a></div></nav>
-      <p class="tenue" style="margin-top:18px;font-size:13.5px">Valores por 100 g del alimento tal y como se come. Fuente: USDA FoodData Central (dominio público), la misma tabla que usa la app. Los platos preparados son orientativos.</p>
+      <nav class="clasif" aria-label="Clasificaciones de alimentos"><h2>Listas</h2><div><a href="calorias/">Tabla completa de calorías</a><a href="calorias/alimentos-con-mas-proteina/">Más proteína</a><a href="calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a><a href="calorias/alimentos-bajos-en-calorias/">Bajos en calorías</a><a href="calorias/alimentos-con-mas-calorias/">Más calóricos</a><a href="calorias/alimentos-ricos-en-hidratos/">Ricos en hidratos</a><a href="calorias/alimentos-con-mas-fibra/">Más fibra</a><a href="calorias/alimentos-ricos-en-hierro/">Hierro</a><a href="calorias/alimentos-ricos-en-calcio/">Calcio</a><a href="calorias/alimentos-ricos-en-potasio/">Potasio</a><a href="calorias/alimentos-ricos-en-magnesio/">Magnesio</a><a href="calorias/alimentos-con-vitamina-c/">Vitamina C</a><a href="calorias/alimentos-con-menos-azucar/">Azúcar de dulces y bebidas</a></div></nav>
+      <p class="nota-pie">Valores por 100 g. Fuente: USDA FoodData Central, la misma tabla que usa la app.</p>
     </div>
   </section>
 </div>
@@ -259,12 +190,7 @@
 <div class="vista" data-vista="rutinas" id="v-rutinas">
   <section class="bloque compacto">
     <div class="wrap">
-      <a class="sitio-tira" href="rutinas/"><b>16 plantillas listas</b><span>Push/pull/legs, torso-pierna, full body, 5x5, calistenia, en casa y boxeo, con sus ejercicios y series día a día.</span><i>Ver las rutinas →</i></a>
-      <div class="cabecera" style="margin-bottom:22px">
-        <span class="sub">Rutinas</span>
-        <h1 id="h-rut">Tu plan, a tu medida</h1>
-        <p><span class="placa">Responde cinco preguntas o parte de un plan, ajusta cada ejercicio y pásala a la app con un código. El panel te dice en todo momento cuánto trabaja cada músculo.</span></p>
-      </div>
+      <div class="cabecera"><h1 id="h-rut">Rutinas</h1></div>
       <div class="subtabs" role="tablist" aria-label="Rutinas" id="subRut">
         <button role="tab" data-s="crear" aria-selected="true">Crear</button>
         <button role="tab" data-s="pegar" aria-selected="false">Pegar</button>
@@ -274,6 +200,7 @@
         <button role="tab" data-s="historial" aria-selected="false">Historial</button>
       </div>
       <div id="rutContenido"></div>
+      <nav class="clasif" aria-label="Rutinas listas"><h2>Plantillas</h2><div><a href="rutinas/">Las 16 rutinas listas</a></div></nav>
     </div>
   </section>
 </div>
@@ -282,36 +209,32 @@
 <div class="vista" data-vista="ejercicios" id="v-ejercicios">
   <section class="bloque compacto">
     <div class="wrap">
-      <div class="cabecera" style="margin-bottom:18px">
-        <span class="sub">Análisis de ejercicios</span>
-        <h1>¿Cuánto deberías levantar?</h1>
-        <p><span class="placa">Elige un ejercicio y escribe tu marca: verás tu escalón, de Iniciado a Titán, y a cuánta gente que entrena superas.</span></p>
-      </div>
-      <div class="sitio-dos fuerza"><div data-w="fuerza"></div>
-        <div class="perfil-col"><div data-w="perfil"></div>
-          <nav class="clasif col" aria-label="Fichas de ejercicios"><h2>Fichas con niveles por peso</h2><div><a href="ejercicios/">Los 216 ejercicios</a><a href="ejercicios/press-banca-con-barra/">Press banca</a><a href="ejercicios/sentadilla-con-barra/">Sentadilla</a><a href="ejercicios/peso-muerto-con-barra/">Peso muerto</a><a href="ejercicios/press-militar-con-barra/">Press militar</a><a href="ejercicios/dominadas/">Dominadas</a></div></nav>
-        </div></div>
-      <div style="height:34px"></div>
-      <div class="cabecera" style="margin-bottom:22px">
-        <span class="sub">Biblioteca</span>
-        <h1>El catálogo de Nefralis</h1>
-        <p><span class="placa">Los mismos ejercicios que trae la app, con su músculo, material, ejercicios similares y diez niveles de fuerza calculados con tu peso corporal.</span></p>
-      </div>
-      <div class="filtros-ej">
-        <details class="tarjeta mapa-filtro" id="mapaFiltro"><summary><span class="sub">Elegir en el mapa muscular</span><span class="muy-tenue" id="mapaSel">Toca un músculo</span></summary><div id="mapaFiltroSvg"></div></details>
-        <div class="musc-filtro" id="muscFiltro" role="group" aria-label="Filtrar por músculo"></div>
-        <div class="campos" style="align-items:flex-end">
-          <div class="campo busca" style="flex:2 1 260px"><label for="buscaEj">Buscar</label>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="buscaEj" type="search" placeholder="Press, remo, sentadilla…" autocomplete="off"></div>
-          <div class="campo"><label for="filtroEq">Material</label><select id="filtroEq"></select></div>
-          <div class="campo"><label for="filtroMat">Puedo hacerlo con</label><select id="filtroMat"><option value="">Cualquier material</option><option value="manc">Mancuernas y banco</option><option value="bw">Solo peso corporal</option></select></div>
-          <div class="campo"><label for="filtroOrden">Mostrar</label><select id="filtroOrden"><option value="base">Básicos primero</option><option value="az">A–Z</option><option value="tec">Con ficha técnica</option></select></div>
+      <div class="cabecera"><h1>Ejercicios</h1></div>
+      <div class="nutri">
+        <div class="ej-col">
+          <div class="al-ctrl">
+            <label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un ejercicio</span><input id="buscaEj" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca: press banca, espalda en casa…"></label>
+            <label class="al-orden"><span class="s-salto">Material</span><select id="filtroEq"></select></label>
+          </div>
+          <div class="musc-filtro" id="muscFiltro" role="group" aria-label="Filtrar por músculo"></div>
+          <details class="ej-mas" id="ejMas"><summary>Más filtros</summary>
+            <div class="ej-mas-c">
+              <label><span>Tengo</span><select id="filtroMat"><option value="">Cualquier material</option><option value="manc">Mancuernas y banco</option><option value="bw">Solo peso corporal</option></select></label>
+              <label><span>Orden</span><select id="filtroOrden"><option value="base">Básicos primero</option><option value="az">A–Z</option><option value="tec">Solo con ficha técnica</option></select></label>
+              <label class="ej-check"><input type="checkbox" id="agrupar"> Agrupar por movimiento</label>
+            </div>
+            <details class="mapa-filtro" id="mapaFiltro"><summary><span>Elegir en el mapa muscular</span><span class="muy-tenue" id="mapaSel"></span></summary><div id="mapaFiltroSvg"></div></details>
+          </details>
+          <p class="resultados-n" id="resN"></p>
+          <div class="rejilla-ej" id="rejillaEj"></div>
+          <div class="al-pie"><span></span><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
         </div>
+        <aside class="nutri-lado" aria-label="Tu fuerza">
+          <details class="plegable fijo" id="ejNivel" open><summary><span>Tu nivel de fuerza</span><em id="ejNivelRes"></em></summary><div data-w="fuerza"></div></details>
+          <details class="plegable" id="ejPerfil"><summary><span>Tu perfil</span><em id="ejPerfilRes"></em></summary><div data-w="perfil"></div></details>
+        </aside>
       </div>
-      <div class="fila-btns" style="justify-content:space-between;margin-bottom:10px"><p class="resultados-n" id="resN" style="margin:0"></p><label class="tenue" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="agrupar"> Agrupar por movimiento</label></div>
-      <div class="rejilla-ej" id="rejillaEj"></div>
-      <div class="fila-btns" style="justify-content:center;margin-top:16px"><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
+      <nav class="clasif" aria-label="Fichas de ejercicios"><h2>Fichas</h2><div><a href="ejercicios/">Los 216 ejercicios</a><a href="ejercicios/press-banca-con-barra/">Press banca</a><a href="ejercicios/sentadilla-con-barra/">Sentadilla</a><a href="ejercicios/peso-muerto-con-barra/">Peso muerto</a><a href="ejercicios/press-militar-con-barra/">Press militar</a><a href="ejercicios/dominadas/">Dominadas</a></div></nav>
     </div>
   </section>
 </div>
