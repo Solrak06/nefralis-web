@@ -526,3 +526,8 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
 .pp-lista small{display:none}
 @media (max-width:900px){.pp-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* etiquetas de campo: todas iguales (algunos campos usan <span class="etq">) */
+.campo>.etq{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0}
+#muelle{transition:opacity var(--t2) var(--e),transform var(--t2) var(--e)}
+#muelle.oculto{opacity:0;transform:translateY(8px);pointer-events:none}

@@ -68,7 +68,7 @@ d.addEventListener('visibilitychange',function(){if(d.hidden&&U.viva)U.fuera('oc
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-19 21:37 -->
+<!-- construida 2026-12-19 21:44 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -3513,6 +3513,11 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
 .pp-lista small{display:none}
 @media (max-width:900px){.pp-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* etiquetas de campo: todas iguales (algunos campos usan <span class="etq">) */
+.campo>.etq{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0}
+#muelle{transition:opacity var(--t2) var(--e),transform var(--t2) var(--e)}
+#muelle.oculto{opacity:0;transform:translateY(8px);pointer-events:none}
 
 </style>
 </head>
@@ -9616,6 +9621,10 @@ if(document.readyState==='complete')setTimeout(abrirEnlaceDeHash,0);else addEven
   document.addEventListener('nef-fuerza',e=>{const r=$('#ejNivelRes');if(r)r.textContent=(e.detail&&e.detail.nombre)||''});
   addEventListener('nef-perfil-total',e=>{const r=$('#ejPerfilRes'),d=e.detail||{};if(r)r.textContent=d.n?`${d.esc} · ${d.n} ${d.n===1?'marca':'marcas'}`:'sin marcas'});
   /* la portada dice cuánto hay de verdad */
+  /* en el móvil el botón del asistente tapaba controles de las filas: se esconde al bajar y vuelve al subir */
+  (function(){const m=$('#muelle');if(!m)return;const movil=matchMedia('(max-width:900px)');let y0=scrollY,tic=false;
+    addEventListener('scroll',()=>{if(tic)return;tic=true;requestAnimationFrame(()=>{tic=false;const y=scrollY;
+      if(Math.abs(y-y0)<8)return;m.classList.toggle('oculto',movil.matches&&y>y0&&y>120);y0=y})},{passive:true})})();
   const pon=(k,n)=>{const el=$(`[data-cuenta="${k}"]`);if(el&&n>0)el.textContent=n};
   try{pon('ejercicios',CAT.filter(e=>!e.web).length);pon('planes',PLANES.length)}catch(e){}
 })();
