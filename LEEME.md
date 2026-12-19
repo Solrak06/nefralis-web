@@ -73,6 +73,9 @@ Vuelta de diseño para quitar ruido. **Regla:** el marco se calla y el dato habl
   `#planesDestacados`) siguen en la página, ocultos: no los borres sin quitar antes el script que los usa.
 - «Tus medidas» y «Apariencia» pasan de la barra a «Más». El muelle flotante se queda solo con el asistente.
 - `herramientas/construir.py` añade `?v=<huella>` a `sitio.css` y `sitio.js` para que el navegador no sirva los viejos.
+- **v8.1:** la portada es una pantalla (héroe + tres herramientas); barra con las tres herramientas y «Más»; pie en una
+  línea. En las páginas estáticas, `calmar()` de `generar_paginas.py` deja abierta solo la primera sección y pliega las
+  demás (y los subbloques de las fichas de alimento) en `details.s-plega`; quita antetítulos y el banner de la app.
 - **Intro:** el fondo (`FONDO_F` en `intro/src/sombras.ts`) pinta los muros de la nave: sillería, puerta en arco con la
   noche detrás, hornacinas a los lados y cornisa con greca. El busto (`BUSTO_F`) lleva vetas, grano, huella de cincel,
   oclusión en los huecos y sombra propia; las columnas, juntas de tambor.

@@ -115,8 +115,40 @@ APP = {'calorias': ('Deja de calcular a mano', 'En la app de Nefralis haces una 
        'rutinas': ('Llévala en el móvil', 'Importa esta rutina en la app de Nefralis y entrena con ella: series, descansos, última sesión, récords y tu semana de un vistazo.')}
 SITEMAP = []
 
+def calmar(cuerpo):
+    """v8.1: menos ruido. Fuera antetítulos y relleno; la primera sección queda abierta y las demás se pliegan
+    con su título a la vista (el contenido sigue en la página para buscadores y lectores)."""
+    cuerpo = re.sub(r'\s*<span class="s-ante">.*?</span>', '', cuerpo, flags=re.S)
+    cuerpo = cuerpo.replace(', gratis y sin cuenta', '')
+    # subbloques de la primera sección (fichas de alimento): también plegados
+    def sub(mm):
+        bloques = re.split(r'\n\s*<h2 style="margin-top:38px">', mm.group(2))
+        out = bloques[0]
+        for b in bloques[1:]:
+            t, resto = b.split('</h2>', 1)
+            out += f'\n  <details class="s-plega s-plega-sub"><summary><h2>{t}</h2></summary>{resto.rstrip()}</details>'
+        return mm.group(1) + out + mm.group(3)
+    cuerpo = re.sub(r'(<section class="s-sec">)(.*?)(\n?</div></section>)', sub, cuerpo, count=1, flags=re.S)
+    primera = cuerpo.find('<section class="s-sec"')
+    partes, pos, n = [], 0, 0
+    for m in re.finditer(r'<section class="s-sec"([^>]*)><div class="s-wrap">\s*<h2([^>]*)>(.*?)</h2>', cuerpo, flags=re.S):
+        if m.start() < pos:
+            continue
+        n += 1
+        fin = cuerpo.find('</section>', m.end())
+        if m.start() == primera or fin < 0:
+            continue
+        cierre = cuerpo.rfind('</div>', m.end(), fin)
+        partes.append(cuerpo[pos:m.start()])
+        partes.append(f'<section class="s-sec s-sec-plega"{m.group(1)}><div class="s-wrap"><details class="s-plega"><summary><h2{m.group(2)}>{m.group(3)}</h2></summary>'
+                      + cuerpo[m.end():cierre] + '</details>' + cuerpo[cierre:fin])
+        pos = fin
+    partes.append(cuerpo[pos:])
+    return ''.join(partes)
+
 def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
     """ruta: 'calorias/pollo/' (acaba en /). Escribe ruta/index.html."""
+    cuerpo, fondo = calmar(cuerpo), False
     r = '../' * ruta.count('/')
     url = BASE + ruta
     lds = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -159,16 +191,11 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
 </div></header>
 <main id="contenido">
 {cuerpo.replace('{MIGAS}', migas_html).replace('{R}', r).replace('{FONDO}', f' style="--hero-img:url({r}assets/fondos/{FONDO[sec]}.webp)"' if fondo else '')}
-<div class="s-wrap"><aside class="s-app" aria-label="La app de Nefralis"><img src="{r}assets/logo64.png" alt="" width="74" height="74" loading="lazy"><div><b>{APP[sec][0]}</b><p>{APP[sec][1]}</p></div><a class="s-btn" href="{r}#app">Ver la app</a></aside></div>
 </main>
-<footer class="s-pie"><div class="s-wrap">
-  <div class="s-pie-in">
-    <div><a class="s-marca" href="{r}"><img src="{r}assets/logo64.png" alt="" width="34" height="34" loading="lazy"><span>NEFRALIS</span></a><p style="margin-top:10px">Entrena. Comparte. Progresa.</p></div>
-    <nav aria-label="Calorías"><b>Calorías</b><a href="{r}calorias/">Tabla de calorías</a><a href="{r}calorias/calculadora-calorias-diarias/">Calorías diarias y macros</a><a href="{r}calorias/alimentos-con-mas-proteina/">Alimentos con más proteína</a><a href="{r}calorias/alimentos-bajos-en-calorias/">Alimentos bajos en calorías</a></nav>
-    <nav aria-label="Entrenar"><b>Entrenar</b><a href="{r}ejercicios/">Ejercicios y niveles de fuerza</a><a href="{r}ejercicios/calculadora-1rm/">Calculadora de 1RM</a><a href="{r}rutinas/">Rutinas de gimnasio</a><a href="{r}#rutinas">Generador de rutinas</a><a href="{r}aprende/">Aprende a entrenar</a></nav>
-    <nav aria-label="Nefralis"><b>Nefralis</b><a href="{r}#app">La app</a><a href="{r}entrenadores/">Para entrenadores</a><a href="{r}gimnasios/">Para gimnasios</a><a href="{r}planes/">Planes</a><a href="{r}#cuenta">Mi cuenta</a><a href="{r}#privacidad">Privacidad</a></nav>
-  </div>
-  <p class="s-pie-base">Don’t Be Afraid. · Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
+<footer class="s-pie s-pie-corto"><div class="s-wrap s-pie-linea">
+  <a class="s-marca" href="{r}"><img src="{r}assets/logo64.png" alt="" width="28" height="28" loading="lazy"><span>NEFRALIS</span></a>
+  <nav aria-label="Pie"><a href="{r}calorias/">Calorías</a><a href="{r}ejercicios/">Ejercicios</a><a href="{r}rutinas/">Rutinas</a><a href="{r}aprende/">Aprende</a><a href="{r}#app">La app</a><a href="{r}#privacidad">Privacidad</a></nav>
+  <p>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
 <nav class="s-bajo" aria-label="Secciones">{''.join(f'<a href="{r}{k}/"{" aria-current=page" if k == sec else ""}>{IC[k]}{n}</a>' for k, n in NAV)}<a href="{r}#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></svg>La app</a></nav>
 <script src="{r}assets/sitio.js" defer></script>

@@ -10,7 +10,7 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 
 const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false"><img src="${icono(m)}" alt="" width="54" height="54" loading="lazy">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false"><span class="todos boxeo">${svg('llama',1.6)}</span>Boxeo</button>`:'');
+$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false">Boxeo</button>`:'');
 $('#filtroEq').innerHTML='<option value="">Todo el material</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
 $('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};

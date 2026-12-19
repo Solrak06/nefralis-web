@@ -64,11 +64,11 @@ d.addEventListener('visibilitychange',function(){if(d.hidden&&U.viva)U.fuera('oc
 })();
 </script>
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
-<link rel="stylesheet" href="assets/sitio.css?v=a729b36e">
+<link rel="stylesheet" href="assets/sitio.css?v=ea5a60bc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<!-- construida 2026-12-19 21:44 -->
+<!-- construida 2026-12-19 21:59 -->
 <style>
 /* Concepto: la web es un templo nocturno como la app. Fondo ilustrado con velo,
    superficies grafito separadas por tono, un único acento elegido por quien visita.
@@ -3519,6 +3519,23 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
 #muelle{transition:opacity var(--t2) var(--e),transform var(--t2) var(--e)}
 #muelle.oculto{opacity:0;transform:translateY(8px);pointer-events:none}
 
+/* ═════════════ v8.1 · pie en una línea ═════════════ */
+.pie-corto{padding:24px 0 calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.pie-linea{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.pie-linea nav{display:flex;gap:20px;flex-wrap:wrap;flex:1}
+.pie-linea nav a,.pie-linea nav .link-btn{font-size:13px;color:var(--fg-3);text-decoration:none;padding:0}
+.pie-linea nav a:hover,.pie-linea nav .link-btn:hover{color:var(--fg)}
+.pie-linea .nave-marca span{font-size:13px}
+.pie-aviso{margin-top:12px;font-size:12px;color:var(--fg-3)}
+@media (max-width:900px){.pie-corto{padding-bottom:96px}}
+.pie-corto::before,.pie-corto::after{content:none!important;display:none!important}
+.pie-linea nav .link-btn{font-weight:400;font-family:inherit}
+.pie-linea .redes-fila{gap:4px}
+.pie-linea .redes-fila a,.pie-linea .redes-fila button{width:32px;height:32px;min-width:0;border:0;background:none;box-shadow:none;color:var(--fg-3)}
+.pie-linea .redes-fila a:hover,.pie-linea .redes-fila button:hover{color:var(--fg);background:none}
+.pie-linea .redes-fila svg{width:18px;height:18px}
+.pie-linea .nave-marca img{width:28px;height:28px;box-shadow:none}
+
 </style>
 </head>
 <body>
@@ -3533,8 +3550,6 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
       <a href="#calorias" data-v="calorias" class="np">Calorías</a>
       <a href="#ejercicios" data-v="ejercicios" class="np">Ejercicios</a>
       <a href="#rutinas" data-v="rutinas" class="np">Rutinas</a>
-      <a href="#entrenadores" data-v="entrenadores" class="np">Entrenadores</a>
-      <a href="#gimnasios" data-v="gimnasios" class="np">Gimnasios</a>
       <button type="button" class="nf-more" id="masEscritorio" aria-haspopup="dialog">Más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     </nav>
     <div class="acciones">
@@ -3591,36 +3606,22 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
       <div id="primerosPasos" hidden></div>
     </div>
   </section>
-  <section class="bloque escaparate" aria-labelledby="h-esc">
-    <div class="wrap">
-      <div class="cabecera">
-        <span class="sub">La app, por dentro</span>
-        <h2 id="h-esc">Si no lo mides, no progresas</h2>
-        <p>Ocho pantallas reales de la app para Android.</p>
-      </div>
-    </div>
-    <div class="carrete" id="carrete" tabindex="0" aria-label="Capturas de la app"></div>
-    <div class="wrap carrete-pie"><div class="carrete-puntos" id="carretePuntos" aria-hidden="true"></div>
-      <div class="fila-btns"><button class="icon-btn" type="button" id="carreteAntes" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button class="icon-btn" type="button" id="carreteDespues" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
-  </section>
-
-  <section class="bloque escalones-sec" aria-labelledby="h-escal">
-    <div class="wrap">
-      <div class="cabecera">
-        <span class="sub">Progreso muscular</span>
-        <h2 id="h-escal">De Iniciado a Titán</h2>
-        <p>Cada músculo sube doce escalones según lo que levantas.</p>
-      </div>
-      <ol class="escalones" id="escalones"></ol>
-      <p class="escalon-pie" id="escalonPie" aria-live="polite"></p>
-    </div>
-  </section>
   <!-- los rellenan scripts antiguos de la portada; no se enseñan -->
   <div hidden><div class="modulos" id="modulos"></div><div class="cifras-hero" id="cifrasHero"></div><div class="planes" id="planesDestacados"></div></div>
 </div>
 
 <!-- ═══════════════════ LA MARCA (v8.0: lo que antes alargaba la portada) ═══════════════════ -->
 <div class="vista" data-vista="marca" id="v-marca">
+  <section class="bloque escalones-sec" aria-labelledby="h-escal">
+    <div class="wrap">
+      <div class="cabecera">
+                <h2 id="h-escal">De Iniciado a Titán</h2>
+        <p>Cada músculo sube doce escalones según lo que levantas.</p>
+      </div>
+      <ol class="escalones" id="escalones"></ol>
+      <p class="escalon-pie" id="escalonPie" aria-live="polite"></p>
+    </div>
+  </section>
   <section class="manifiesto v51" aria-labelledby="h-manif">
     <div class="manif-fondo" aria-hidden="true"></div>
     <div class="wrap">
@@ -3706,7 +3707,6 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
           <details class="plegable" id="calMeta"><summary><span>Objetivo diario</span><em id="calMetaRes"></em></summary><div data-w="necesidades"></div></details>
         </aside>
       </div>
-      <nav class="clasif" aria-label="Clasificaciones de alimentos"><h2>Listas</h2><div><a href="calorias/">Tabla completa de calorías</a><a href="calorias/alimentos-con-mas-proteina/">Más proteína</a><a href="calorias/alimentos-con-mas-proteina-por-caloria/">Más proteína por caloría</a><a href="calorias/alimentos-bajos-en-calorias/">Bajos en calorías</a><a href="calorias/alimentos-con-mas-calorias/">Más calóricos</a><a href="calorias/alimentos-ricos-en-hidratos/">Ricos en hidratos</a><a href="calorias/alimentos-con-mas-fibra/">Más fibra</a><a href="calorias/alimentos-ricos-en-hierro/">Hierro</a><a href="calorias/alimentos-ricos-en-calcio/">Calcio</a><a href="calorias/alimentos-ricos-en-potasio/">Potasio</a><a href="calorias/alimentos-ricos-en-magnesio/">Magnesio</a><a href="calorias/alimentos-con-vitamina-c/">Vitamina C</a><a href="calorias/alimentos-con-menos-azucar/">Azúcar de dulces y bebidas</a></div></nav>
       <p class="nota-pie">Valores por 100 g. Fuente: USDA FoodData Central, la misma tabla que usa la app.</p>
     </div>
   </section>
@@ -3725,7 +3725,6 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
         <button role="tab" data-s="historial" aria-selected="false">Historial</button>
       </div>
       <div id="rutContenido"></div>
-      <nav class="clasif" aria-label="Rutinas listas"><h2>Plantillas</h2><div><a href="rutinas/">Las 16 rutinas listas</a></div></nav>
     </div>
   </section>
 </div>
@@ -3755,11 +3754,10 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
           <div class="al-pie"><span></span><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
         </div>
         <aside class="nutri-lado" aria-label="Tu fuerza">
-          <details class="plegable fijo" id="ejNivel" open><summary><span>Tu nivel de fuerza</span><em id="ejNivelRes"></em></summary><div data-w="fuerza"></div></details>
+          <details class="plegable" id="ejNivel"><summary><span>Tu nivel de fuerza</span><em id="ejNivelRes"></em></summary><div data-w="fuerza"></div></details>
           <details class="plegable" id="ejPerfil"><summary><span>Tu perfil</span><em id="ejPerfilRes"></em></summary><div data-w="perfil"></div></details>
         </aside>
       </div>
-      <nav class="clasif" aria-label="Fichas de ejercicios"><h2>Fichas</h2><div><a href="ejercicios/">Los 216 ejercicios</a><a href="ejercicios/press-banca-con-barra/">Press banca</a><a href="ejercicios/sentadilla-con-barra/">Sentadilla</a><a href="ejercicios/peso-muerto-con-barra/">Peso muerto</a><a href="ejercicios/press-militar-con-barra/">Press militar</a><a href="ejercicios/dominadas/">Dominadas</a></div></nav>
     </div>
   </section>
 </div>
@@ -3958,21 +3956,27 @@ select.mini{height:28px;border-color:var(--line);background-color:transparent;bo
       </div>
     </div>
   </section>
+  <section class="bloque escaparate" aria-labelledby="h-esc">
+    <div class="wrap">
+      <div class="cabecera">
+                <h2 id="h-esc">Pantallas de la app</h2>
+              </div>
+    </div>
+    <div class="carrete" id="carrete" tabindex="0" aria-label="Capturas de la app"></div>
+    <div class="wrap carrete-pie"><div class="carrete-puntos" id="carretePuntos" aria-hidden="true"></div>
+      <div class="fila-btns"><button class="icon-btn" type="button" id="carreteAntes" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button class="icon-btn" type="button" id="carreteDespues" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  </section>
+
 </div>
 </main>
 
-<footer class="pie">
-  <div class="wrap pie-rejilla">
-    <div class="pie-marca">
-      <a class="marca nave-marca" href="#inicio"><img src="assets/logo64.png" alt="" width="34" height="34" loading="lazy"><span>NEFRALIS</span></a>
-      <p>Entrena. Comparte. Progresa.</p>
-      <div class="redes-fila" data-redes="iconos"></div>
-    </div>
-    <nav class="pie-col" aria-label="La web"><b>La web</b><a href="calorias/">Tabla de calorías</a><a href="ejercicios/">Ejercicios y niveles de fuerza</a><a href="rutinas/">Rutinas de gimnasio</a><a href="aprende/">Aprende a entrenar</a><a href="#taller">Taller</a></nav>
-    <nav class="pie-col" aria-label="Nefralis"><b>Nefralis</b><a href="#app">La app</a><a href="#precios">Precios y planes</a><a href="#entrenadores">Para entrenadores</a><a href="#gimnasios">Para gimnasios</a><a href="#cuenta">Mi cuenta</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a></nav>
-    <div class="pie-col"><b>¿Dudas?</b><button class="link-btn" type="button" data-asistente>Pregunta al asistente</button><button class="link-btn" type="button" id="pieBuscar">Buscar en la web</button></div>
+<footer class="pie pie-corto">
+  <div class="wrap pie-linea">
+    <a class="marca nave-marca" href="#inicio"><img src="assets/logo64.png" alt="" width="28" height="28" loading="lazy"><span>NEFRALIS</span></a>
+    <nav aria-label="Pie"><a href="#app">La app</a><a href="#aprende">Aprende</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a><button class="link-btn" type="button" id="pieBuscar">Buscar</button></nav>
+    <div class="redes-fila" data-redes="iconos"></div>
   </div>
-  <div class="wrap pie-base"><span>Don’t Be Afraid.</span><span>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</span></div>
+  <p class="wrap pie-aviso">Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </footer>
 
 <nav class="nav-bajo" aria-label="Secciones" id="navBajo"></nav>
@@ -4921,8 +4925,7 @@ function vistaPrevia(c){
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
     ${htmlRecortePrevia(r,c)}
-    ${mapaSVG({valores:valoresDeGrupos(a.vol,rangoGrupo(r.cfg,'Pecho')[1])})}
-    <p class="nota">${r.dias[0]?`${esc(r.dias[0].nombre)}: `+r.dias[0].ejs.slice(0,4).map(x=>esc(CATID[x.id]?.n||'')).join(', ')+(r.dias[0].ejs.length>4?'…':''):''}</p></div>`;
+</div>`;   /* v8.1: sin muñecos ni lista: los días y dos cifras bastan */
 }
 /* Dosier §04: «No cabe todo en 30 minutos. ¿Qué prefieres reducir?» antes de crear la rutina. */
 function htmlRecortePrevia(r,c){
@@ -5705,7 +5708,7 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 
 const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false"><img src="${icono(m)}" alt="" width="54" height="54" loading="lazy">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false"><span class="todos boxeo">${svg('llama',1.6)}</span>Boxeo</button>`:'');
+$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false">Boxeo</button>`:'');
 $('#filtroEq').innerHTML='<option value="">Todo el material</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
 $('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
@@ -6266,6 +6269,11 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.1',f:'19 de diciembre de 2026',t:'Menos todavía',p:[
+  'M:Portada en una pantalla: el lema y las tres herramientas. Las capturas pasan a «La app» y los escalones a «La marca».',
+  'M:Barra con solo Calorías, Ejercicios y Rutinas; Entrenadores y Gimnasios van a «Más». El pie, en una línea.',
+  'M:Páginas de alimentos, ejercicios y rutinas: se ve la herramienta y lo demás se despliega al tocar su título.',
+  'M:Ejercicios: filtros de músculo sin iconos y el nivel de fuerza plegado. Rutinas: vista previa sin muñecos.']},
  {v:'8.0',f:'19 de diciembre de 2026',t:'Calma',p:[
   'M:Toda la web más pequeña y con menos adornos: sin brillos, sin partículas, sin textos de relleno.',
   'M:Calorías: un solo buscador y una tabla con kcal, proteína, hidratos y grasa; tu plato y tu objetivo al lado.',
@@ -6545,7 +6553,7 @@ const PRIVACIDAD=[
 function abrirMas(){
   const movil=matchMedia('(max-width:900px)').matches;
   const items=[
-    ...(movil?[['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],['#app','pesa','La app']]:[]),
+    ...(movil?[['#app','pesa','La app']]:[]),['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],
     ['#aprende','libro','Aprende'],['#taller','calc','Taller'],['#precios','check','Precios'],
     ['#marca','medalla','La marca'],['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista mas-corta">
@@ -9617,7 +9625,6 @@ if(document.readyState==='complete')setTimeout(abrirEnlaceDeHash,0);else addEven
   const ancho=matchMedia('(min-width:901px)');
   const fijo=id=>{const d=$('#'+id);if(!d)return;const pon=()=>{d.open=ancho.matches||d.dataset.abierto==='1'};pon();ancho.addEventListener('change',pon);
     d.addEventListener('toggle',()=>{if(!ancho.matches)d.dataset.abierto=d.open?'1':''})};
-  fijo('ejNivel');
   document.addEventListener('nef-fuerza',e=>{const r=$('#ejNivelRes');if(r)r.textContent=(e.detail&&e.detail.nombre)||''});
   addEventListener('nef-perfil-total',e=>{const r=$('#ejPerfilRes'),d=e.detail||{};if(r)r.textContent=d.n?`${d.esc} · ${d.n} ${d.n===1?'marca':'marcas'}`:'sin marcas'});
   /* la portada dice cuánto hay de verdad */

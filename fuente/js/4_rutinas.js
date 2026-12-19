@@ -33,8 +33,7 @@ function vistaPrevia(c){
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
     ${htmlRecortePrevia(r,c)}
-    ${mapaSVG({valores:valoresDeGrupos(a.vol,rangoGrupo(r.cfg,'Pecho')[1])})}
-    <p class="nota">${r.dias[0]?`${esc(r.dias[0].nombre)}: `+r.dias[0].ejs.slice(0,4).map(x=>esc(CATID[x.id]?.n||'')).join(', ')+(r.dias[0].ejs.length>4?'…':''):''}</p></div>`;
+</div>`;   /* v8.1: sin muñecos ni lista: los días y dos cifras bastan */
 }
 /* Dosier §04: «No cabe todo en 30 minutos. ¿Qué prefieres reducir?» antes de crear la rutina. */
 function htmlRecortePrevia(r,c){

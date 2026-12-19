@@ -2,6 +2,11 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.1',f:'19 de diciembre de 2026',t:'Menos todavía',p:[
+  'M:Portada en una pantalla: el lema y las tres herramientas. Las capturas pasan a «La app» y los escalones a «La marca».',
+  'M:Barra con solo Calorías, Ejercicios y Rutinas; Entrenadores y Gimnasios van a «Más». El pie, en una línea.',
+  'M:Páginas de alimentos, ejercicios y rutinas: se ve la herramienta y lo demás se despliega al tocar su título.',
+  'M:Ejercicios: filtros de músculo sin iconos y el nivel de fuerza plegado. Rutinas: vista previa sin muñecos.']},
  {v:'8.0',f:'19 de diciembre de 2026',t:'Calma',p:[
   'M:Toda la web más pequeña y con menos adornos: sin brillos, sin partículas, sin textos de relleno.',
   'M:Calorías: un solo buscador y una tabla con kcal, proteína, hidratos y grasa; tu plato y tu objetivo al lado.',
@@ -281,7 +286,7 @@ const PRIVACIDAD=[
 function abrirMas(){
   const movil=matchMedia('(max-width:900px)').matches;
   const items=[
-    ...(movil?[['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],['#app','pesa','La app']]:[]),
+    ...(movil?[['#app','pesa','La app']]:[]),['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],
     ['#aprende','libro','Aprende'],['#taller','calc','Taller'],['#precios','check','Precios'],
     ['#marca','medalla','La marca'],['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
   const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista mas-corta">

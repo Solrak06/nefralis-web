@@ -563,3 +563,28 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 .w-perfil-anade button{height:30px;padding:0 10px;border-radius:8px;border-style:solid;font-weight:600;font-size:12.5px}
 
 @media (max-width:760px){[data-w="perfil"]{min-height:260px}}
+
+/* ═════════════ v8.1 · páginas estáticas sin ruido ═════════════ */
+.s-hero::before,.s-hero::after{content:none}
+.s-hero{padding:32px 0 24px}
+.s-hero h1{font-size:clamp(28px,4vw,40px)}
+.s-lead{font-size:15px;color:var(--fg-2)}
+.s-sec{padding:32px 0}
+.s-sec h2{font-size:clamp(20px,2.4vw,24px)}
+.s-sec-plega{padding:0}
+.s-plega>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.s-plega>summary::-webkit-details-marker{display:none}
+.s-plega>summary h2{margin:0;font-family:var(--f-sans,Manrope,sans-serif);font-size:16px;font-weight:600;letter-spacing:0;color:var(--fg)}
+.s-plega>summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid var(--fg-3);border-bottom:1.5px solid var(--fg-3);transform:rotate(45deg) translateY(-3px);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.s-plega[open]>summary::after{transform:rotate(-135deg) translateY(-3px)}
+.s-plega>summary:hover h2{color:var(--ivory)}
+.s-plega[open]{padding-bottom:28px}
+.s-pie-corto{margin-top:40px;padding:24px 0 calc(24px + env(safe-area-inset-bottom));font-size:13px}
+.s-pie-linea{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.s-pie-linea nav{display:flex;gap:20px;flex-wrap:wrap;flex:1}
+.s-pie-linea nav a{display:inline;padding:0}
+.s-pie-linea p{flex-basis:100%;font-size:12px;margin:0}
+@media (max-width:760px){.s-pie-corto{padding-bottom:96px}}
+.s-plega-sub{border-top:1px solid var(--line);margin-top:24px}
+.s-plega-sub+.s-plega-sub{margin-top:0}
+.s-plega-sub[open]{padding-bottom:20px}
