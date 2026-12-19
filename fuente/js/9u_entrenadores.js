@@ -84,7 +84,7 @@ function pintarEntrenadores(){
     <div class="cabecera rv8"><span class="sub">Desde esta web</span><h2>Prepara el trabajo en grande</h2><p class="lead">Monta la rutina en el ordenador y pásala a la app con un código. Tu alumno la importa en segundos.</p></div>
     <div class="ent-util">
       <a class="ent-u rv8" href="#rutinas"><img src="assets/ilustraciones/entrenamiento.webp" alt=""><div><h3>Constructor de rutinas</h3><p>Cinco preguntas, el volumen por músculo a la vista y cada ejercicio editable.</p></div></a>
-      <a class="ent-u rv8" href="#ejercicios"><img src="assets/ilustraciones/casco.webp" alt=""><div><h3>216 ejercicios con ficha</h3><p>Ejecución, errores típicos y alternativas para explicar la técnica.</p></div></a>
+      <a class="ent-u rv8" href="#ejercicios"><img src="assets/ilustraciones/casco.webp" alt=""><div><h3>489 ejercicios con ficha</h3><p>Ejecución, errores típicos y alternativas para explicar la técnica.</p></div></a>
       <a class="ent-u rv8" href="#taller"><img src="assets/ilustraciones/estadisticas.webp" alt=""><div><h3>Calculadoras</h3><p>1RM y carga del día, calorías y proteína, discos por lado y calentamiento.</p></div></a>
     </div>
     <p class="nota" style="margin-top:18px">El alumno decide: es él quien pide vincularse y puede quitarte como entrenador cuando quiera. Desde la web puedes ver sus sesiones, comentarlas y proponerle un plan de nutrición; las rutinas se le envían desde la app.</p>

@@ -2,6 +2,7 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.2',f:'19 de diciembre de 2026',t:'Más datos, mejor orden',p:['562 alimentos (antes 311) y 489 ejercicios con su nivel de fuerza (antes 216).','Tráiler de la app en la portada y en «La app», en lugar del carrusel de pantallas.','Barra: «La app» junto al logo; Entrenadores y Gimnasios a la derecha. «Más» es un menú agrupado.','Rutinas: pestañas con icono y dos grupos (planificar y entrenar). Ejercicios usa todo el ancho.']},
  {v:'8.1',f:'19 de diciembre de 2026',t:'Menos todavía',p:[
   'M:Portada en una pantalla: el lema y las tres herramientas. Las capturas pasan a «La app» y los escalones a «La marca».',
   'M:Barra con solo Calorías, Ejercicios y Rutinas; Entrenadores y Gimnasios van a «Más». El pie, en una línea.',
@@ -68,7 +69,7 @@ const VERSIONES_WEB=[
   'M:El asistente responde sobre precios y gimnasios, y entiende «¿cómo se hace la sentadilla?» como la sentadilla con barra.'
  ]},
  {v:'6.2',f:'14 de diciembre de 2026',t:'Calorías, ejercicios y rutinas más útiles',p:[
-  'N:Calorías: explora los 311 alimentos, ordénalos por proteína, calorías o proteína por caloría y añádelos al plato con un toque.',
+  'N:Calorías: explora los 562 alimentos, ordénalos por proteína, calorías o proteína por caloría y añádelos al plato con un toque.',
   'N:Tu plato enseña sus macros en un anillo, cuántas calorías te quedan del día y cuánta proteína llevas.',
   'N:Tus calorías diarias, repartidas en 3, 4 o 5 comidas, con la proteína de cada una.',
   'N:Ejercicios: guarda tus marcas en tu perfil de fuerza y mira tu escalón en cada ejercicio y tu escalón medio.',
@@ -89,7 +90,7 @@ const VERSIONES_WEB=[
   'A:Los títulos de las fichas ya no dan un salto al cargar la tipografía.',
   'A:El busto del cierre de la portada salía achatado.']},
  {v:'6.0',f:'14 de diciembre de 2026',t:'Tres grandes pantallas: calorías, ejercicios y rutinas',p:[
-  'N:Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. 311 alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.',
+  'N:Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. 562 alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.',
   'N:Ejercicios: escribe tu marca y mira en qué escalón estás, de Iniciado a Titán, y a cuánta gente que entrena superas.',
   'N:Cada alimento, cada ejercicio y cada plantilla de rutina tiene ahora su propia página (más de 570 en total), con su calculadora, sus tablas y sus preguntas frecuentes.',
   'N:Cada alimento trae también fibra, azúcares, sal y minerales. Clasificaciones: más proteína, más proteína por caloría, bajos en calorías, más fibra, ricos en hierro, calcio, potasio y magnesio.',
@@ -232,7 +233,7 @@ const VERSIONES_WEB=[
   'N:Constructor de rutinas con panel de análisis en vivo.',
   'N:Mis rutinas, modo Entrenar con doble progresión, récords y descanso automático.',
   'N:Historial con volumen semanal, constancia y 1RM por ejercicio.',
-  'N:Biblioteca con los 216 ejercicios del catálogo de la app.',
+  'N:Biblioteca con los 489 ejercicios del catálogo de la app.',
   'N:Aprende y Taller ampliados. Guardado en tu cuenta cuando es posible.']},
  {v:'1.0',f:'15 de octubre de 2026',t:'Primera web',p:[
   'N:Presentación, origen del nombre, manifiesto y ritual.',
@@ -282,18 +283,36 @@ const PRIVACIDAD=[
   $('#privacidadTxt').onclick=e=>{if(e.target.closest('[data-copiar-correo]'))copiarTexto(CONTACTO,'Correo copiado')};
 })();
 
-/* menú «Más»: solo lo que no está ya a la vista en la barra */
-function abrirMas(){
-  const movil=matchMedia('(max-width:900px)').matches;
-  const items=[
-    ...(movil?[['#app','pesa','La app']]:[]),['#entrenadores','medalla','Entrenadores'],['#gimnasios','inicio','Gimnasios'],
-    ['#aprende','libro','Aprende'],['#taller','calc','Taller'],['#precios','check','Precios'],
-    ['#marca','medalla','La marca'],['#versiones','resumen','Versiones'],['#privacidad','libro','Privacidad']];
-  const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-lista mas-corta">
-    ${items.map(([h,k,t])=>`<a href="${h}" data-cerrar><span class="ic">${svg(k)}</span><b>${t}</b></a>`).join('')}
-    <button type="button" id="masPerfil"><span class="ic">${svg('nivel')}</span><b>Tus medidas</b></button>
-    <button type="button" id="masApariencia"><span class="ic">${svg('ajustes')}</span><b>Apariencia</b></button></div>`});
-  $('#masPerfil',c).onclick=()=>{cerrarDialogo();abrirPerfil()};
-  $('#masApariencia',c).onclick=()=>{cerrarDialogo();abrirPanel(true)};
+/* v8.2 · menú «Más»: desplegable agrupado en escritorio, hoja inferior en el móvil */
+const MAS_GRUPOS=[
+  ['Aprender',[['#aprende','libro','Aprende','Volumen, RIR, frecuencia y progresión'],['#taller','calc','Taller','1RM, discos por lado y descansos']]],
+  ['Nefralis',[['#marca','medalla','La marca','Manifiesto, origen y mentores'],['#precios','check','Precios','Qué incluye cada plan de la app'],['#versiones','resumen','Versiones','Qué ha cambiado en la web'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']]],
+  ['Tú',[['perfil','nivel','Tus medidas','Sexo, peso y altura para tus niveles'],['apariencia','ajustes','Apariencia','Color y tamaño de letra']]]];
+function htmlMas(movil){
+  const extra=movil?[['Web',[['#app','pesa','La app','Qué hace y cómo conseguirla'],['#entrenadores','medalla','Entrenadores','El modo entrenador personal'],['#gimnasios','inicio','Gimnasios','Nefralis para tu centro']]]]:[];
+  return [...extra,...MAS_GRUPOS].map(([g,l])=>`<div class="mas-grupo"><span class="mas-g">${g}</span>${l.map(([h,k,t,d])=>{
+    const dentro=`<span class="ic">${svg(k)}</span><span class="mas-t"><b>${t}</b><small>${d}</small></span>`;
+    return h.startsWith('#')?`<a href="${h}" role="menuitem">${dentro}</a>`:`<button type="button" role="menuitem" data-mas="${h}">${dentro}</button>`}).join('')}</div>`).join('');
 }
+function accionMas(k){if(k==='perfil')abrirPerfil();if(k==='apariencia')abrirPanel(true)}
+let masPop=null;
+function cerrarMasPop(){if(!masPop)return;masPop.remove();masPop=null;$('#masEscritorio').setAttribute('aria-expanded','false')}
+function abrirMas(){
+  if(matchMedia('(max-width:900px)').matches){
+    const c=abrirDialogo({titulo:'Más',cuerpo:`<div class="mas-menu mas-hoja">${htmlMas(true)}</div>`});
+    c.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){cerrarDialogo();return}const b=e.target.closest('[data-mas]');if(b){cerrarDialogo();accionMas(b.dataset.mas)}});
+    return;
+  }
+  if(masPop){cerrarMasPop();return}
+  const btn=$('#masEscritorio'),r=btn.getBoundingClientRect();
+  masPop=document.createElement('div');masPop.className='mas-menu mas-pop';masPop.setAttribute('role','menu');masPop.innerHTML=htmlMas(false);
+  document.body.appendChild(masPop);
+  const w=masPop.offsetWidth;masPop.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';masPop.style.top=(r.bottom+8)+'px';
+  btn.setAttribute('aria-expanded','true');
+  masPop.addEventListener('click',e=>{const b=e.target.closest('[data-mas]');if(b){cerrarMasPop();accionMas(b.dataset.mas)}else if(e.target.closest('a'))cerrarMasPop()});
+  masPop.querySelector('a,button').focus({preventScroll:true});
+}
+document.addEventListener('pointerdown',e=>{if(masPop&&!masPop.contains(e.target)&&!e.target.closest('#masEscritorio'))cerrarMasPop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&masPop){cerrarMasPop();$('#masEscritorio').focus()}});
+addEventListener('hashchange',cerrarMasPop);addEventListener('resize',cerrarMasPop);
 $('#masEscritorio').onclick=abrirMas;

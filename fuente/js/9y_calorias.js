@@ -1,5 +1,5 @@
 /* ═════════════ Tabla de alimentos de la pantalla de Calorías (v8.0) ═════════════
-   Un solo buscador: lo que escribes filtra la tabla (311 alimentos de assets/datos/sitio.json) y cada fila enseña
+   Un solo buscador: lo que escribes filtra la tabla (562 alimentos de assets/datos/sitio.json) y cada fila enseña
    kcal, proteína, hidratos y grasa por 100 g. El botón + lo añade al plato (evento nef-plato, lo escucha sitio.js). */
 const EXPL={d:null,q:'',gr:'',orden:'prot',ver:12,montado:false};
 /* [clave, texto, orden, filtro, columna que destaca] */

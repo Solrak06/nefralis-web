@@ -322,6 +322,6 @@ function anuncios(){
   $$('.anuncio').forEach(a=>{a.classList.add('activo');a.innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.cliente}" data-ad-format="auto" data-full-width-responsive="true"${a.dataset.hueco?` data-ad-slot="${a.dataset.hueco}"`:''}></ins>`;(window.adsbygoogle=window.adsbygoogle||[]).push({})});
 }
 
-const arranca=()=>{quemar();montar();barraApp();anuncios()};
+const arranca=()=>{quemar();montar();anuncios()};   /* v8.2: sin barra promocional al deslizar */
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',arranca):arranca();
 })();

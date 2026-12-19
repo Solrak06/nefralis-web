@@ -3,15 +3,19 @@
 
 <header class="topbar nave" id="nave">
   <div class="nave-barra">
-    <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img src="assets/logo64.png" alt="" width="34" height="34"><span>NEFRALIS</span></a>
+    <div class="nave-izq">
+      <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img src="assets/logo64.png" alt="" width="34" height="34"><span>NEFRALIS</span></a>
+  <a class="nf-app" href="#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 17h4M10 5h4"/></svg>La app</a>
+    </div>
     <nav class="nav-top" aria-label="Secciones" id="navTop">
       <a href="#calorias" data-v="calorias" class="np">Calorías</a>
       <a href="#ejercicios" data-v="ejercicios" class="np">Ejercicios</a>
       <a href="#rutinas" data-v="rutinas" class="np">Rutinas</a>
-      <button type="button" class="nf-more" id="masEscritorio" aria-haspopup="dialog">Más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button" class="nf-more" id="masEscritorio" aria-haspopup="menu" aria-expanded="false">Más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     </nav>
     <div class="acciones">
-      <a class="nf-app" href="#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 17h4M10 5h4"/></svg>La app</a>
+      <a class="nf-sec" href="#entrenadores" data-v="entrenadores">Entrenadores</a>
+      <a class="nf-sec" href="#gimnasios" data-v="gimnasios">Gimnasios</a>
       <a class="icon-btn" href="#app" id="btnAppMovil" aria-label="La app" title="La app" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></a>
       <button class="icon-btn" id="btnBuscar" aria-label="Buscar (Ctrl+K)" title="Buscar · Ctrl+K">
@@ -50,7 +54,7 @@
         <p class="intro-sub intro-in" style="--i:2">Apunta cada serie, bate tu récord y sube de Iniciado a Titán.</p>
       </div>
       <nav class="puertas intro-in" style="--i:3" aria-label="Herramientas de la web">
-        <a href="#calorias"><b>Calorías y macros</b><span><i data-cuenta="alimentos">311</i> alimentos</span></a>
+        <a href="#calorias"><b>Calorías y macros</b><span><i data-cuenta="alimentos">562</i> alimentos</span></a>
         <a href="#ejercicios"><b>Ejercicios</b><span><i data-cuenta="ejercicios">216</i> con tu nivel de fuerza</span></a>
         <a href="#rutinas"><b>Rutinas</b><span><i data-cuenta="planes">39</i> planes, o la tuya en cinco preguntas</span></a>
       </nav>
@@ -58,6 +62,21 @@
     <a class="intro-baja" href="#h-esc" id="introBaja" aria-label="Seguir bajando" hidden><span></span></a>
   </section>
 
+  <section class="bloque trailer-sec" aria-labelledby="h-trailer">
+    <div class="wrap trailer-rej">
+      <div class="trailer-txt">
+        <span class="trailer-etq">Tráiler · 27 s</span>
+        <h2 id="h-trailer">La app, en movimiento</h2>
+        <p>Series, récords, progreso, rutinas, calorías y tus doce escalones, de Iniciado a Titán.</p>
+        <div class="fila-btns"><a class="btn btn-pri" href="#app">Ver la app</a><button type="button" class="btn btn-sec trailer-sonido" aria-pressed="false">Activar sonido</button></div>
+        <small class="trailer-cred">Música: «Clash Defiant», Kevin MacLeod (incompetech.com), CC BY 4.0</small>
+      </div>
+      <figure class="trailer-movil">
+        <video class="trailer-video" src="assets/video/trailer.mp4" poster="assets/video/trailer.jpg" muted loop playsinline preload="none" aria-label="Tráiler de la app Nefralis"></video>
+        <button type="button" class="trailer-play" aria-label="Reproducir el tráiler"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></button>
+      </figure>
+    </div>
+  </section>
   <section class="bloque compacto inicio-tuyo" aria-label="Tu semana">
     <div class="wrap">
       <div id="tuSemana" hidden></div>
@@ -174,13 +193,14 @@
   <section class="bloque compacto">
     <div class="wrap">
       <div class="cabecera"><h1 id="h-rut">Rutinas</h1></div>
-      <div class="subtabs" role="tablist" aria-label="Rutinas" id="subRut">
-        <button role="tab" data-s="crear" aria-selected="true">Crear</button>
-        <button role="tab" data-s="pegar" aria-selected="false">Pegar</button>
-        <button role="tab" data-s="planes" aria-selected="false">Planes</button>
-        <button role="tab" data-s="mis" aria-selected="false">Mis rutinas <span class="cuenta" id="cuentaRut">0</span></button>
-        <button role="tab" data-s="entrenar" aria-selected="false">Entrenar</button>
-        <button role="tab" data-s="historial" aria-selected="false">Historial</button>
+      <div class="subtabs subtabs-rut" role="tablist" aria-label="Rutinas" id="subRut">
+        <button role="tab" data-s="crear" aria-selected="true"><i data-ic="mas"></i>Crear</button>
+        <button role="tab" data-s="pegar" aria-selected="false"><i data-ic="copiar"></i>Importar</button>
+        <button role="tab" data-s="planes" aria-selected="false"><i data-ic="libro"></i>Plantillas</button>
+        <button role="tab" data-s="mis" aria-selected="false"><i data-ic="rutina"></i>Mis rutinas <span class="cuenta" id="cuentaRut">0</span></button>
+        <span class="subtabs-sep" aria-hidden="true"></span>
+        <button role="tab" data-s="entrenar" aria-selected="false"><i data-ic="play"></i>Entrenar</button>
+        <button role="tab" data-s="historial" aria-selected="false"><i data-ic="calendario"></i>Historial</button>
       </div>
       <div id="rutContenido"></div>
     </div>
@@ -414,15 +434,20 @@
       </div>
     </div>
   </section>
-  <section class="bloque escaparate" aria-labelledby="h-esc">
-    <div class="wrap">
-      <div class="cabecera">
-                <h2 id="h-esc">Pantallas de la app</h2>
-              </div>
+  <section class="bloque trailer-sec" aria-labelledby="h-trailer-app">
+    <div class="wrap trailer-rej">
+      <div class="trailer-txt">
+        <span class="trailer-etq">Tráiler · 27 s</span>
+        <h2 id="h-trailer-app">La app, en movimiento</h2>
+        <p>Series, récords, progreso, rutinas, calorías y tus doce escalones, de Iniciado a Titán.</p>
+        <div class="fila-btns"><a class="btn btn-pri" href="#app">Ver la app</a><button type="button" class="btn btn-sec trailer-sonido" aria-pressed="false">Activar sonido</button></div>
+        <small class="trailer-cred">Música: «Clash Defiant», Kevin MacLeod (incompetech.com), CC BY 4.0</small>
+      </div>
+      <figure class="trailer-movil">
+        <video class="trailer-video" src="assets/video/trailer.mp4" poster="assets/video/trailer.jpg" muted loop playsinline preload="none" aria-label="Tráiler de la app Nefralis"></video>
+        <button type="button" class="trailer-play" aria-label="Reproducir el tráiler"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></button>
+      </figure>
     </div>
-    <div class="carrete" id="carrete" tabindex="0" aria-label="Capturas de la app"></div>
-    <div class="wrap carrete-pie"><div class="carrete-puntos" id="carretePuntos" aria-hidden="true"></div>
-      <div class="fila-btns"><button class="icon-btn" type="button" id="carreteAntes" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button class="icon-btn" type="button" id="carreteDespues" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
   </section>
 
 </div>

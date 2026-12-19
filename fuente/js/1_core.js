@@ -18,7 +18,7 @@ const CAT=CATD.e.filter(e=>e&&e.id&&e.n);
 const CATID=Object.fromEntries(CAT.map(e=>[e.id,e]));
 
 /* músculos e iconos */
-const ICONO={'Pecho':'pecho','Espalda':'espalda','Dorsales':'dorsales','Hombros':'hombros','Trapecio':'trapecio','Bíceps':'biceps','Tríceps':'triceps','Antebrazos':'antebrazos','Abdominales':'abdominales','Lumbar':'lumbar','Glúteos':'gluteos','Cuádriceps':'cuadriceps','Femoral':'femoral','Gemelos':'gemelos','Abductores':'abductores','Aductores':'abductores','Cuello':'cuello','Boxeo':'antebrazos'};
+const ICONO={'Pecho':'pecho','Espalda':'espalda','Dorsales':'dorsales','Hombros':'hombros','Trapecio':'trapecio','Bíceps':'biceps','Tríceps':'triceps','Antebrazos':'antebrazos','Abdominales':'abdominales','Lumbar':'lumbar','Glúteos':'gluteos','Cuádriceps':'cuadriceps','Femoral':'femoral','Gemelos':'gemelos','Abductores':'abductores','Aductores':'abductores','Cuello':'cuello','Cardio':'cuadriceps','Boxeo':'antebrazos'};
 const icono=m=>`assets/musculos/${ICONO[m]||'pecho'}.webp`;
 const MATERIAL={BARRA:'Barra',MANCUERNAS:'Mancuernas',POLEA:'Polea',MAQUINA:'Máquina',MULTIPOWER:'Multipower',KETTLEBELL:'Kettlebell',PESO_CORPORAL:'Peso corporal',OTRO:'Otro'};
 const NIVELES10=['Reposo','Novato','Principiante','Básico','Regular','Intermedio','Avanzado','Experto','Élite','Mítico'];
@@ -199,7 +199,7 @@ function irA(v,{scroll=true}={}){
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
     const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios','marca'].includes(v);
-    $$('#navTop a,#navBajo a').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    $$('#navTop a,#navBajo a,.nf-sec').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});
     alEntrar[v]&&alEntrar[v]();

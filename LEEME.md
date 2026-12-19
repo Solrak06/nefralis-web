@@ -76,6 +76,7 @@ Vuelta de diseño para quitar ruido. **Regla:** el marco se calla y el dato habl
 - **v8.1:** la portada es una pantalla (héroe + tres herramientas); barra con las tres herramientas y «Más»; pie en una
   línea. En las páginas estáticas, `calmar()` de `generar_paginas.py` deja abierta solo la primera sección y pliega las
   demás (y los subbloques de las fichas de alimento) en `details.s-plega`; quita antetítulos y el banner de la app.
+- **v8.2:** 562 alimentos (`herramientas/alimentos_mas.py`, USDA SR Legacy) y 489 ejercicios (`herramientas/extraer_catalogo.py` lee `CatalogoAmpliado.kt` de la app). Tráiler `assets/video/trailer.mp4` (033 v05 a 720×1280; música «Clash Defiant», Kevin MacLeod, CC BY 4.0, crédito en la página) en portada y «La app». Barra reordenada, menú «Más» agrupado (`abrirMas` en `9b_paginas.js`), pestañas de Rutinas con icono, Ejercicios a todo el ancho y sin la barra promocional al deslizar.
 - **Intro:** el fondo (`FONDO_F` en `intro/src/sombras.ts`) pinta los muros de la nave: sillería, puerta en arco con la
   noche detrás, hornacinas a los lados y cornisa con greca. El busto (`BUSTO_F`) lleva vetas, grano, huella de cincel,
   oclusión en los huecos y sombra propia; las columnas, juntas de tambor.

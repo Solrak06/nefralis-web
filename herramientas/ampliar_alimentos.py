@@ -168,6 +168,9 @@ EXTRA = [
  ('tacos', 'taco', R, ['fast foods, taco with beef, cheese and lettuce, hard shell'], []),
 ]
 
+from alimentos_mas import MAS   # v8.2: ampliación grande
+EXTRA = EXTRA + MAS
+
 foods = {r['fdc_id']: r['description'] for r in csv.DictReader(open(os.path.join(base, 'food.csv'), encoding='utf-8'))}
 NUT = {'1008': 'k', '1003': 'p', '1004': 'g', '1005': 'h', '1079': 'fi', '2000': 'az', '1258': 'sat', '1093': 'na', '1253': 'col',
        '1092': 'pot', '1087': 'ca', '1089': 'fe', '1090': 'mg', '1162': 'vc', '1051': 'ag', '1018': 'alc'}

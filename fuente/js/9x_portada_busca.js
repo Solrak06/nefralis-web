@@ -1,5 +1,5 @@
 /* ═════════════ v6.1 · Buscador de la portada y alimentos en el buscador global ═════════════
-   Los alimentos (311) y los ejercicios con baremo viven en assets/datos/sitio.json, el mismo archivo que
+   Los alimentos (562) y los ejercicios con baremo viven en assets/datos/sitio.json, el mismo archivo que
    usan las páginas de consulta. Se pide la primera vez que alguien va a buscar, no al cargar la portada. */
 const SITIO_B={d:null,p:null};
 function cargarSitioB(){

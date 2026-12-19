@@ -11,6 +11,9 @@
   (function(){const m=$('#muelle');if(!m)return;const movil=matchMedia('(max-width:900px)');let y0=scrollY,tic=false;
     addEventListener('scroll',()=>{if(tic)return;tic=true;requestAnimationFrame(()=>{tic=false;const y=scrollY;
       if(Math.abs(y-y0)<8)return;m.classList.toggle('oculto',movil.matches&&y>y0&&y>120);y0=y})},{passive:true})})();
+  /* iconos de las pestañas de Rutinas y la cuenta solo si hay rutinas */
+  document.querySelectorAll('#subRut [data-ic]').forEach(i=>{i.outerHTML=svg(i.dataset.ic,1.7)});
+  (function(){const c=$('#cuentaRut');if(!c)return;const ver=()=>{c.hidden=!(+c.textContent>0)};ver();new MutationObserver(ver).observe(c,{childList:true,characterData:true,subtree:true})})();
   const pon=(k,n)=>{const el=$(`[data-cuenta="${k}"]`);if(el&&n>0)el.textContent=n};
   try{pon('ejercicios',CAT.filter(e=>!e.web).length);pon('planes',PLANES.length)}catch(e){}
 })();

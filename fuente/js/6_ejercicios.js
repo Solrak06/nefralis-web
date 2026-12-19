@@ -1,5 +1,5 @@
 /* ═════════════ Biblioteca de ejercicios ═════════════ */
-const MUSC_ORDEN=['Pecho','Dorsales','Espalda','Hombros','Trapecio','Bíceps','Tríceps','Antebrazos','Abdominales','Lumbar','Glúteos','Cuádriceps','Femoral','Gemelos','Abductores','Aductores'];
+const MUSC_ORDEN=['Pecho','Dorsales','Espalda','Hombros','Trapecio','Bíceps','Tríceps','Antebrazos','Abdominales','Lumbar','Glúteos','Cuádriceps','Femoral','Gemelos','Abductores','Aductores','Cuello','Cardio'];
 const FAMILIA_TXT={press_horizontal:'Empuje horizontal',press_inclinado:'Press inclinado',press_declinado:'Press declinado',flexiones:'Flexiones',aperturas_pecho:'Aperturas',press_vertical:'Empuje vertical',elevacion_lateral:'Elevación lateral',elevacion_frontal:'Elevación frontal',pajaro_posterior:'Deltoides posterior',remo_menton:'Remo al mentón',dominada:'Tracción vertical',jalon_dorsal:'Tracción vertical',remo_horizontal:'Tracción horizontal',sentadilla:'Sentadilla',zancada:'Zancada',prensa_piernas:'Prensa',extension_cuadriceps:'Extensión de rodilla',curl_femoral:'Flexión de rodilla',peso_muerto:'Bisagra de cadera',hip_thrust_familia:'Empuje de cadera',gemelos:'Gemelos',curl_biceps:'Curl de bíceps',extension_triceps:'Extensión de tríceps',press_triceps:'Press de tríceps',fondos_triceps:'Fondos',encogimiento:'Encogimientos',antebrazo:'Antebrazo',abdominal_dinamico:'Abdominal',abdominal_isometrico:'Isométrico de core',lumbar:'Lumbar',abductor:'Cadera',olimpico:'Olímpico / potencia',explosivo_piernas:'Pliometría',conditioning:'Acondicionamiento'};
 const TIPO_TXT={PESO_REPS:'Peso y repeticiones',SOLO_REPS:'Solo repeticiones',ISOMETRICO:'Isométrico (segundos)'};
 const FAM_FICHA={curl_biceps:'curl de biceps',hip_thrust_familia:'hip thrust',dominada:'dominadas'};
@@ -8,19 +8,19 @@ const conFicha=new Set(CAT.filter(e=>fichaTecnica(e)).map(e=>e.id));
 const esFav=id=>(E.fav||[]).includes(id);
 function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav.splice(i,1);else E.fav.push(id);guardar();toast(i>=0?'Quitado de favoritos':'Añadido a favoritos');if(vistaActual==='ejercicios')pintarBiblioteca()}
 
-const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
+const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:32,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
 $('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false">Boxeo</button>`:'');
 $('#filtroEq').innerHTML='<option value="">Todo el material</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
-$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
-$('#filtroEq').onchange=e=>{fEj.eq=e.target.value;fEj.max=24;pintarBiblioteca()};
+$('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=32;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
+$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=32;pintarBiblioteca()};
+$('#filtroEq').onchange=e=>{fEj.eq=e.target.value;fEj.max=32;pintarBiblioteca()};
 $('#filtroOrden').onchange=e=>{fEj.orden=e.target.value;pintarBiblioteca()};
-$('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=24;pintarBiblioteca()};
+$('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=32;pintarBiblioteca()};
 $('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-function filtrarMusculo(m){fEj.m=m;fEj.max=24;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
+function filtrarMusculo(m){fEj.m=m;fEj.max=32;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
 /* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
    nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
@@ -77,7 +77,7 @@ function quitarFiltroEj(k){
   if(todo||k==='mat'){fEj.mat='';guardarLS('fEjMat','');$('#filtroMat').value=''}
   if(todo||k==='tec'){if(fEj.orden==='tec'){fEj.orden='base';$('#filtroOrden').value='base'}}
   if(todo||k==='q'){fEj.q='';$('#buscaEj').value=''}
-  fEj.max=24;pintarBiblioteca();
+  fEj.max=32;pintarBiblioteca();
 }
 function pintarBiblioteca(){
   $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
@@ -114,7 +114,7 @@ function abrirFicha(id){
   const sinMat=e.eq==='PESO_CORPORAL'||e.eq==='OTRO',matTxt=(MATERIAL[e.eq]||'').toLowerCase();
   const chipsAlt=l=>`<div class="chips" style="margin-top:10px">${l.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}<small class="alt-mat">${esc(MATERIAL[x.eq]||'')}</small></button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div>`;
   const cred=credito(e);
-  const unidad=e.u==='RATIO_PESO_CORPORAL'?'kg':e.u==='SEGUNDOS'?'s':'reps';
+  const unidad=e.u==='RATIO_PESO_CORPORAL'||e.u==='KG'?'kg':e.u==='SEGUNDOS'?'s':'reps';
   const valNivel=t=>e.u==='RATIO_PESO_CORPORAL'?fmt(t*peso,0):fmt(t,0);
   const mejor=mejor1RM(e.id);
   const c=abrirDialogo({titulo:esc(e.n),ancho:'720px',cuerpo:`
