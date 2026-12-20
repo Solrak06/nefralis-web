@@ -621,3 +621,22 @@ html.sitio body{background:transparent}
 .w::after{content:"";position:absolute;right:-8px;bottom:-10px;width:130px;height:130px;background:var(--sil,none) right bottom/contain no-repeat;opacity:.08;pointer-events:none;z-index:-1}
 [data-w="gramos"]{--sil:url(siluetas/nutricion.webp)}[data-w="plato"]{--sil:url(siluetas/agua_anfora.webp)}[data-w="necesidades"]{--sil:url(siluetas/peso.webp)}
 [data-w="fuerza"]{--sil:url(siluetas/nivel.webp)}[data-w="rm"]{--sil:url(siluetas/record.webp)}[data-w="perfil"]{--sil:url(siluetas/fotos_busto.webp)}
+
+/* ═══ v9.2 · Cabecera igual que la de la web principal (misma altura, letra y estados) y componentes de la app ═══ */
+html.sitio{--f-sans:"Roboto",system-ui,"Segoe UI",sans-serif}
+.s-top{background:rgba(8,11,14,.96);border-bottom-color:rgba(255,255,255,.06)}
+.s-top-in{height:72px}
+.s-nav{margin-left:auto;margin-right:auto}
+.s-nav a{font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;padding:0 15px;min-height:42px;border-radius:10px}
+.s-nav a svg{display:none}
+.s-nav a[aria-current="page"]{color:#4AA6C4;background:rgba(74,166,196,.12);box-shadow:none}
+.s-btn{border-radius:999px;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.s-btn.peq{font-size:14px}
+.s-marca{font-size:18px;letter-spacing:.2em;font-weight:800}
+/* ítems de la app en tarjetas y chips */
+.s-tarjeta{border-radius:20px;border:0}
+.s-chip{border-radius:999px;border:1px solid #6C7075;background:#15171A;color:#BCC0C6;font-weight:500;min-height:38px}
+.s-chip:hover{color:#E7E8EA}
+.w{border-radius:20px;border:0;background:#1C1E22}
+.w-in,.w-sel{border-radius:14px;border:1.5px solid #6C7075;background:#15171A;min-height:50px}
+.w-seg button[aria-pressed="true"],.w-seg [aria-checked="true"]{background:#0E3A47;color:#BEE7F1}

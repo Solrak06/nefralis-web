@@ -117,7 +117,8 @@ APP = {'calorias': ('Deja de calcular a mano', 'En la app de Nefralis haces una 
 SITEMAP = []
 
 def calmar(cuerpo):
-    """v8.1: menos ruido. Fuera antetítulos y relleno; la primera sección queda abierta y las demás se pliegan
+    """v8.1: menos ruido. Fuera antetítulos y relleno. v9.2: las secciones se quedan abiertas (los clientes simulados
+    las creían vacías al verlas plegadas); solo «Preguntas frecuentes» se pliega
     con su título a la vista (el contenido sigue en la página para buscadores y lectores)."""
     cuerpo = re.sub(r'\s*<span class="s-ante">.*?</span>', '', cuerpo, flags=re.S)
     cuerpo = cuerpo.replace(', gratis y sin cuenta', '')
@@ -127,7 +128,7 @@ def calmar(cuerpo):
         out = bloques[0]
         for b in bloques[1:]:
             t, resto = b.split('</h2>', 1)
-            out += f'\n  <details class="s-plega s-plega-sub"><summary><h2>{t}</h2></summary>{resto.rstrip()}</details>'
+            out += f'\n  <details class="s-plega s-plega-sub" open><summary><h2>{t}</h2></summary>{resto.rstrip()}</details>'
         return mm.group(1) + out + mm.group(3)
     cuerpo = re.sub(r'(<section class="s-sec">)(.*?)(\n?</div></section>)', sub, cuerpo, count=1, flags=re.S)
     primera = cuerpo.find('<section class="s-sec"')
@@ -141,7 +142,8 @@ def calmar(cuerpo):
             continue
         cierre = cuerpo.rfind('</div>', m.end(), fin)
         partes.append(cuerpo[pos:m.start()])
-        partes.append(f'<section class="s-sec s-sec-plega"{m.group(1)}><div class="s-wrap"><details class="s-plega"><summary><h2{m.group(2)}>{m.group(3)}</h2></summary>'
+        abierto = '' if 'Preguntas frecuentes' in m.group(3) else ' open'   # v9.2: nada escondido (norma del usuario); solo las preguntas se pliegan
+        partes.append(f'<section class="s-sec s-sec-plega"{m.group(1)}><div class="s-wrap"><details class="s-plega"{abierto}><summary><h2{m.group(2)}>{m.group(3)}</h2></summary>'
                       + cuerpo[m.end():cierre] + '</details>' + cuerpo[cierre:fin])
         pos = fin
     partes.append(cuerpo[pos:])
