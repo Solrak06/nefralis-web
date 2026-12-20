@@ -588,3 +588,36 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 .s-plega-sub{border-top:1px solid var(--line);margin-top:24px}
 .s-plega-sub+.s-plega-sub{margin-top:0}
 .s-plega-sub[open]{padding-bottom:20px}
+
+
+/* ═══ v9.0 · Estética de la app (misma dirección que la web: estatua de fondo, sans espaciada, etiqueta con barra cian,
+   siluetas de la app como marca de agua en las calculadoras) ═══ */
+html.sitio{--f-display:"Manrope","Segoe UI",Roboto,sans-serif;--f-serif:"Manrope","Segoe UI",Roboto,sans-serif;--ivory:#E7E8EA;--card:rgba(28,30,34,.92)}
+html.sitio body::before{content:"";position:fixed;inset:0;z-index:-2;background:#0E0F11 url(fondos/estatua.webp) center 40%/cover no-repeat;filter:grayscale(1) contrast(1.05)}
+html.sitio body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(14,15,17,.62),rgba(14,15,17,.55) 35%,rgba(14,15,17,.8))}
+@media (min-width:981px){html.sitio body::after{background:linear-gradient(90deg,rgba(14,15,17,.88) 15%,rgba(14,15,17,.56) 55%,rgba(14,15,17,.3)),linear-gradient(0deg,rgba(14,15,17,.9),transparent 45%)}}
+html.sitio body{background:transparent}
+.s-anillo .n,
+.s-app b,
+.s-glosario dt,
+.s-hero h1,
+.s-marca,
+.s-pasos li::before,
+.s-quemar-t b,
+.s-sec h2,
+.s-tarjeta b,
+.w-anillo .n,
+.w-nivel div>b,
+.w-perfil-cab b,
+.w-perfil-esc{text-transform:uppercase;font-weight:800}
+.s-marca{letter-spacing:.2em;font-size:16px}
+.s-hero h1{letter-spacing:.06em;line-height:1.08}
+.s-sec h2{display:inline-flex;align-items:center;gap:10px;font-size:13px!important;letter-spacing:.14em;padding:7px 12px 7px 10px;border-radius:6px;background:rgba(22,24,27,.92);color:var(--fg)}
+.s-sec h2::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--accent,#4AA6C4);flex:none}
+.s-ante{color:var(--fg-2,#BCC0C6);letter-spacing:.42em;font-weight:700}
+.s-btn,.w button,.w .w-chip{border-radius:999px}
+.w,.s-caja,.s-tarjeta{background:var(--card);border-color:rgba(255,255,255,.06)}
+.w{position:relative;overflow:hidden;isolation:isolate}
+.w::after{content:"";position:absolute;right:-8px;bottom:-10px;width:130px;height:130px;background:var(--sil,none) right bottom/contain no-repeat;opacity:.08;pointer-events:none;z-index:-1}
+[data-w="gramos"]{--sil:url(siluetas/nutricion.webp)}[data-w="plato"]{--sil:url(siluetas/agua_anfora.webp)}[data-w="necesidades"]{--sil:url(siluetas/peso.webp)}
+[data-w="fuerza"]{--sil:url(siluetas/nivel.webp)}[data-w="rm"]{--sil:url(siluetas/record.webp)}[data-w="perfil"]{--sil:url(siluetas/fotos_busto.webp)}

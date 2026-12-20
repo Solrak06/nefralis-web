@@ -73,7 +73,7 @@ const svg=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 /* ───────── Apariencia ───────── */
 const COLORES=[["Predeterminado","#4AA6C4"],["Rojo","#CB6A6A"],["Granate","#A8546B"],["Naranja","#CB8243"],["Mostaza","#CFA84D"],["Verde","#59A565"],["Teal","#4DB6AC"],["Cian","#3FA6BB"],["Azul","#5398D4"],["Morado","#BA68C8"],["Marrón","#A1887F"],["Grafito","#90A4AE"]];
 const FONDOS=[["liso","Sin imagen",""],["wallpaper2","La espalda","assets/wallpaper2.webp"],["estatua","Estatua","assets/fondos/estatua.webp"],["partenon","Partenón","assets/fondos/partenon.webp"],["olimpia","Olimpia","assets/fondos/olimpia.webp"],["amanecer_espartano","Amanecer espartano","assets/fondos/amanecer_espartano.webp"],["angel_caido","Ángel caído","assets/fondos/angel_caido.webp"],["biblioteca_estoica","Biblioteca estoica","assets/fondos/biblioteca_estoica.webp"],["estoico_cosmos","Cosmos estoico","assets/fondos/estoico_cosmos.webp"],["mar_egeo","Mar Egeo","assets/fondos/mar_egeo.webp"],["ronin","Ronin","assets/fondos/ronin.webp"]];
-const ap={color:leerLS('color','#4AA6C4'),fondo:leerLS('fondo','liso'),velo:leerLS('velo',.5),estilo:leerLS('estilo','clasico')};
+const ap={color:leerLS('color','#4AA6C4'),fondo:leerLS('fondo','estatua'),velo:leerLS('velo',.5),estilo:leerLS('estilo','clasico')};
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
 function aplicarColor(h){
   const [r,g,b]=hexRgb(h),R=document.documentElement.style;
@@ -84,7 +84,6 @@ function aplicarColor(h){
 function aplicarFondo(id){
   const f=FONDOS.find(x=>x[0]===id)||FONDOS[0];const img=f[2]?`url("${f[2]}")`:'none';
   $('#fondoPagina').style.backgroundImage=img;
-  const p=$('#pantalla');if(p)p.style.backgroundImage=f[2]?img:`url("assets/fondos/partenon.webp")`;
   $$('.fondo-op').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f[0]));
 }
 function aplicarVelo(v){document.documentElement.style.setProperty('--veil',v);$('#velo').value=v}
@@ -2225,6 +2224,7 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'9.0',f:'20 de diciembre de 2026',t:'Como dentro de la app',p:['La web adopta la estética de la app: la estatua en gris de fondo, tarjetas grafito, títulos en letra recta y espaciada, y el cian de Nefralis.','Las siluetas de la app (el ánfora, el laurel, el reloj de sol, el búho…) marcan cada tarjeta principal, igual que en la app.','La portada enseña la pantalla de Inicio de la app, y las páginas de alimentos y ejercicios llevan el mismo estilo.']},
  {v:'8.9',f:'20 de diciembre de 2026',t:'La app, de verdad',p:['La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.','M:Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.']},
  {v:'8.8',f:'20 de diciembre de 2026',t:'Más limpio en el móvil',p:['En Ejercicios, el buscador y la lista van primero; tu nivel y tu perfil, debajo.','M:En esta página, la etiqueta solo aparece en las mejoras y los arreglos: lo nuevo ya no lleva una pastilla en cada línea.']},
  {v:'8.7',f:'20 de diciembre de 2026',t:'Menos trabajo al abrir',p:['Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.','Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.']},

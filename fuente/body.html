@@ -39,25 +39,24 @@
 <!-- ═══════════════════ INICIO ═══════════════════ -->
 <div class="vista" data-vista="inicio" id="v-inicio">
   <section class="intro" id="intro" aria-labelledby="h-hero">
-    <div class="intro-video" aria-hidden="true">
-      <video id="introVideo" muted loop playsinline preload="metadata" poster="assets/video/presentacion.jpg">
-        <source src="assets/video/presentacion.mp4" type="video/mp4">
-      </video>
-    </div>
-    <canvas id="lienzo" aria-hidden="true"></canvas>
-    <div class="intro-vineta" aria-hidden="true"></div>
     <div class="wrap intro-wrap">
       <div class="intro-texto">
+        <span class="intro-pantalla" aria-hidden="true">INICIO</span>
         <span class="eyebrow intro-in" style="--i:0">La app de gimnasio para Android</span>
         <h1 id="h-hero" class="intro-titulo" aria-label="Nefralis"><span aria-hidden="true">N</span><span aria-hidden="true">E</span><span aria-hidden="true">F</span><span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span></h1>
-        <p class="intro-lema intro-in" style="--i:1">Don’t Be Afraid.</p>
+        <p class="intro-lema intro-in" style="--i:1">Don’t be afraid.</p>
         <p class="intro-sub intro-in" style="--i:2">La app de gimnasio para Android: apunta cada serie, bate tu récord y sube de Iniciado a Titán.</p>
+        <div class="intro-acc intro-in" style="--i:2"><a class="btn btn-pri" href="#app">Ver la app</a><a class="btn btn-sec" href="#rutinas">Crear mi rutina</a></div>
       </div>
-      <nav class="puertas intro-in" style="--i:3" aria-label="Herramientas de la web">
-        <a href="#calorias"><b>Calorías y macros</b><span><i data-cuenta="alimentos">562</i> alimentos</span></a>
-        <a href="#ejercicios"><b>Ejercicios</b><span><i data-cuenta="ejercicios">532</i> por músculo y material</span></a>
-        <a href="#rutinas"><b>Rutinas</b><span><i data-cuenta="planes">39</i> planes, o la tuya en cinco preguntas</span></a>
-      </nav>
+      <div class="intro-movil intro-in" style="--i:2"><div class="telefono"><div class="tel-pantalla"><img class="cap on" src="assets/app/hoy.webp" alt="Inicio de la app Nefralis: racha, entreno de hoy, nutrición del día y tareas." width="600" height="1333" fetchpriority="high" loading="eager"></div></div></div>
+      <div class="intro-empieza intro-in" style="--i:3">
+        <span class="etq-app">Empieza aquí</span>
+        <nav class="puertas" aria-label="Herramientas de la web">
+          <a href="#calorias" style="--sil:url(assets/siluetas/nutricion.webp)"><b>Calorías y macros</b><span>Busca un alimento y calcula tu ración.</span><em class="p-cifra"><i data-cuenta="alimentos">562</i> alimentos</em></a>
+          <a href="#ejercicios" style="--sil:url(assets/siluetas/entrenamiento.webp)"><b>Ejercicios</b><span>Por músculo y material, con su técnica.</span><em class="p-cifra"><i data-cuenta="ejercicios">532</i> ejercicios</em></a>
+          <a href="#rutinas" style="--sil:url(assets/siluetas/calendario.webp)"><b>Rutinas</b><span>Un plan hecho o el tuyo en cinco preguntas.</span><em class="p-cifra"><i data-cuenta="planes">39</i> planes</em></a>
+        </nav>
+      </div>
     </div>
     <a class="intro-baja" href="#h-esc" id="introBaja" aria-label="Seguir bajando" hidden><span></span></a>
   </section>

@@ -71,7 +71,7 @@ const svg=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 /* ───────── Apariencia ───────── */
 const COLORES=[["Predeterminado","#4AA6C4"],["Rojo","#CB6A6A"],["Granate","#A8546B"],["Naranja","#CB8243"],["Mostaza","#CFA84D"],["Verde","#59A565"],["Teal","#4DB6AC"],["Cian","#3FA6BB"],["Azul","#5398D4"],["Morado","#BA68C8"],["Marrón","#A1887F"],["Grafito","#90A4AE"]];
 const FONDOS=[["liso","Sin imagen",""],["wallpaper2","La espalda","assets/wallpaper2.webp"],["estatua","Estatua","assets/fondos/estatua.webp"],["partenon","Partenón","assets/fondos/partenon.webp"],["olimpia","Olimpia","assets/fondos/olimpia.webp"],["amanecer_espartano","Amanecer espartano","assets/fondos/amanecer_espartano.webp"],["angel_caido","Ángel caído","assets/fondos/angel_caido.webp"],["biblioteca_estoica","Biblioteca estoica","assets/fondos/biblioteca_estoica.webp"],["estoico_cosmos","Cosmos estoico","assets/fondos/estoico_cosmos.webp"],["mar_egeo","Mar Egeo","assets/fondos/mar_egeo.webp"],["ronin","Ronin","assets/fondos/ronin.webp"]];
-const ap={color:leerLS('color','#4AA6C4'),fondo:leerLS('fondo','liso'),velo:leerLS('velo',.5),estilo:leerLS('estilo','clasico')};
+const ap={color:leerLS('color','#4AA6C4'),fondo:leerLS('fondo','estatua'),velo:leerLS('velo',.5),estilo:leerLS('estilo','clasico')};
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
 function aplicarColor(h){
   const [r,g,b]=hexRgb(h),R=document.documentElement.style;
@@ -82,7 +82,6 @@ function aplicarColor(h){
 function aplicarFondo(id){
   const f=FONDOS.find(x=>x[0]===id)||FONDOS[0];const img=f[2]?`url("${f[2]}")`:'none';
   $('#fondoPagina').style.backgroundImage=img;
-  const p=$('#pantalla');if(p)p.style.backgroundImage=f[2]?img:`url("assets/fondos/partenon.webp")`;
   $$('.fondo-op').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f[0]));
 }
 function aplicarVelo(v){document.documentElement.style.setProperty('--veil',v);$('#velo').value=v}
