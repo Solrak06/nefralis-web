@@ -178,7 +178,7 @@
 }
 
 /* tráiler de la portada con el titular nuevo */
-.trailer-txt .titulo-cond{font-size:clamp(44px,5vw,72px)!important;margin:6px 0 14px!important;text-align:inherit}
+.trailer-txt .titulo-cond{font-size:clamp(40px,4vw,56px)!important;white-space:nowrap;margin:6px 0 14px!important;text-align:inherit}
 /* móvil: una sola tarjeta flotante, menos hueco y puertas más compactas */
 @media (max-width:560px){
   .dato-flota.d2{display:none}
@@ -222,3 +222,8 @@
 .intro-ent{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;color:#4AA6C4;font-weight:700;font-size:15px;text-decoration:none}
 .intro-ent::after{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat}
 .intro-ent:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* rendimiento: lo que queda por debajo del primer pantallazo no se calcula hasta que se acerca */
+.trailer-sec,.esc12-sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* rendimiento: el móvil del héroe es el elemento más grande (LCP); se pinta desde el principio, sin esperar al telón ni a la animación */
+.intro .intro-movil.intro-in,html.con-umbral .intro .intro-movil.intro-in,html.con-umbral:not(.umbral-entra) .intro .intro-movil.intro-in{animation:none!important;opacity:1!important;transform:none!important}
