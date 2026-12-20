@@ -2262,6 +2262,7 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.8',f:'20 de diciembre de 2026',t:'Más limpio en el móvil',p:['En Ejercicios, el buscador y la lista van primero; tu nivel y tu perfil, debajo.','M:En esta página, la etiqueta solo aparece en las mejoras y los arreglos: lo nuevo ya no lleva una pastilla en cada línea.']},
  {v:'8.7',f:'20 de diciembre de 2026',t:'Menos trabajo al abrir',p:['Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.','Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.']},
  {v:'8.6',f:'20 de diciembre de 2026',t:'La portada, al instante',p:['La portada (o la sección del enlace) se ve sin esperar a que cargue el código, y sin fundido la primera vez.']},
  {v:'8.5',f:'20 de diciembre de 2026',t:'Abre antes',p:['El código y los datos de la web van en un archivo aparte que el navegador guarda: la página pesa un 70 % menos al abrirla.','La portada cuenta los mismos ejercicios que ves al entrar en Ejercicios (532, con los de boxeo).']},
@@ -2522,7 +2523,7 @@ function pintarVersiones(){
   $('#versionesWeb').innerHTML=filtradas.map((x,i)=>`<article class="version ${i===0&&x.origen==='web'&&x.v===VERSIONES_WEB[0].v?'ultima':''}">
      <div class="v-marca ${x.origen}"><span class="num">${x.origen==='web'?'v'+x.v:'APP'}</span></div>
      <details class="tarjeta v-cuerpo" ${i<2||q||fVer.tipo?'open':''}><summary><span class="v-fecha">${x.f.toUpperCase()}${x.origen==='web'&&x.v===VERSIONES_WEB[0].v?' · <b>ACTUAL</b>':''}${x.origen==='app'?' · NEFRALIS PARA ANDROID':''}</span><h3>${esc(x.t)}</h3><span class="v-cuenta">${x.items.length} ${x.items.length===1?'cambio':'cambios'}</span></summary>
-      <ul class="v-items">${x.items.map(it=>`<li>${it.t?`<span class="tipo ${TIPOS_V[it.t][1]}">${TIPOS_V[it.t][0]}</span>`:''}<span>${esc(it.txt)}</span></li>`).join('')}</ul></details></article>`).join('')||'<p class="tenue">Ningún cambio coincide con la búsqueda.</p>';
+      <ul class="v-items">${x.items.map(it=>`<li>${it.t&&it.t!=='N'?`<span class="tipo ${TIPOS_V[it.t][1]}">${TIPOS_V[it.t][0]}</span>`:''}<span>${esc(it.txt)}</span></li>`).join('')}</ul></details></article>`).join('')||'<p class="tenue">Ningún cambio coincide con la búsqueda.</p>';
   $('#versionesFiltros').onclick=e=>{const f=e.target.closest('[data-f]');if(f){fVer.fuente=f.dataset.f;if(f.dataset.f==='app')fVer.tipo='';pintarVersiones();return}const t=e.target.closest('[data-t]');if(t){fVer.tipo=t.dataset.t;pintarVersiones()}};
   let tq=null;$('#vQ').oninput=e=>{fVer.q=e.target.value;clearTimeout(tq);tq=setTimeout(()=>{const p=e.target.selectionStart;pintarVersiones();const i=$('#vQ');i.focus();i.setSelectionRange(p,p)},200)};
 }

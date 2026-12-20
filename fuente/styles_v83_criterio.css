@@ -58,3 +58,5 @@
 
 /* v8.6 · la primera vista se pinta antes de que llegue el código y sin fundido de entrada */
 .vista.activa.primera{animation:none}
+/* v8.8 · Ejercicios en móvil: primero el buscador y la lista; nivel y perfil, debajo */
+@media (max-width:640px){#v-ejercicios .nutri-lado{order:1;margin-top:24px}}
