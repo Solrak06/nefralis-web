@@ -2262,6 +2262,7 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.7',f:'20 de diciembre de 2026',t:'Menos trabajo al abrir',p:['Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.','Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.']},
  {v:'8.6',f:'20 de diciembre de 2026',t:'La portada, al instante',p:['La portada (o la sección del enlace) se ve sin esperar a que cargue el código, y sin fundido la primera vez.']},
  {v:'8.5',f:'20 de diciembre de 2026',t:'Abre antes',p:['El código y los datos de la web van en un archivo aparte que el navegador guarda: la página pesa un 70 % menos al abrirla.','La portada cuenta los mismos ejercicios que ves al entrar en Ejercicios (532, con los de boxeo).']},
  {v:'8.4',f:'20 de diciembre de 2026',t:'Segunda revisión a fondo',p:['Seguridad: la política de contenido ya no permite código en línea y las cifras de las publicaciones de amigos se tratan siempre como números.','Privacidad: base legal, servidores, conservación y cómo reclamar ante la AEPD; el apartado de la web describe la versión publicada.','En el móvil el asistente está en «Más»: la burbuja ya no tapa botones.','Aprende en una sola columna, Versiones sin cifras de relleno y sin antetítulos en Entrenadores, Gimnasios y Marca.','Arranque más ligero: los fondos, las figuras de los escalones y otras vistas ocultas se cargan al abrirlas.']},
@@ -2585,11 +2586,13 @@ $('#masEscritorio').onclick=abrirMas;
 
 /* ═════════════ Movimiento ═════════════ */
 /* barra de progreso de lectura */
-(function(){const b=document.createElement('div');b.className='progreso-lectura';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
+(function(){return;   /* v8.7: la barra de lectura estaba oculta y medía la página en cada desplazamiento */
+  const b=document.createElement('div');b.className='progreso-lectura';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
   const f=()=>{const h=document.documentElement.scrollHeight-innerHeight;b.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 
 /* cifras que cuentan */
-function contar(raiz){if(reducido)return;$$('b',raiz).forEach(b=>{const t=b.textContent.trim();const m=t.match(/^([\d.,]+)(.*)$/);if(!m)return;
+function contar(raiz){return;   /* v8.7: las cifras ya no «cuentan» al aparecer (decoración y CPU al arrancar) */
+  if(reducido)return;$$('b',raiz).forEach(b=>{const t=b.textContent.trim();const m=t.match(/^([\d.,]+)(.*)$/);if(!m)return;
   const fin=parseFloat(m[1].replace(/\./g,'').replace(',','.'));if(!isFinite(fin)||fin===0)return;const dec=(m[1].split(',')[1]||'').length,t0=performance.now(),dur=900;
   const paso=n=>{const k=Math.max(0,Math.min(1,(n-t0)/dur)),v=fin*(1-Math.pow(1-k,3));b.textContent=v.toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[2];if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)})}
 const _pm=pintarModulos;pintarModulos=function(){_pm();contar($('#cifrasHero'))};
@@ -3530,8 +3533,7 @@ VISTAS.push('cuenta');
 /* ───────── barra: portada, progreso de lectura ───────── */
 (function(){
   const prog=$('#naveProgreso');let pend=false;
-  const f=()=>{pend=false;const h=document.documentElement.scrollHeight-innerHeight;
-    prog.style.setProperty('--prog',h>0?Math.min(1,scrollY/h).toFixed(4):0);
+  const f=()=>{pend=false;   /* v8.7: sin barra de progreso (estaba oculta): ya no mide la página */
     document.body.classList.toggle('en-portada',vistaActual==='inicio'&&scrollY<innerHeight*.55)};
   const pide=()=>{if(!pend){pend=true;requestAnimationFrame(f)}};
   addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);

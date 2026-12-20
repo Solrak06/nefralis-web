@@ -8,8 +8,10 @@ const ADS={cliente:''};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const n0=n=>Math.round(n).toLocaleString('es-ES');
-const n1=n=>(Math.round(n*10)/10).toLocaleString('es-ES',{maximumFractionDigits:1});
+/* v8.7: un formateador reutilizado (toLocaleString crea uno nuevo en cada llamada y era lo más lento del arranque) */
+const F0=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}),F1=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
+const n0=n=>F0.format(Math.round(n));
+const n1=n=>F1.format(Math.round(n*10)/10);
 const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
 const mayus=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const LS={leer(k,d){try{const v=localStorage.getItem('nef_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},guardar(k,v){try{localStorage.setItem('nef_'+k,JSON.stringify(v))}catch(e){}}};

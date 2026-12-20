@@ -34,8 +34,7 @@ VISTAS.push('cuenta');
 /* ───────── barra: portada, progreso de lectura ───────── */
 (function(){
   const prog=$('#naveProgreso');let pend=false;
-  const f=()=>{pend=false;const h=document.documentElement.scrollHeight-innerHeight;
-    prog.style.setProperty('--prog',h>0?Math.min(1,scrollY/h).toFixed(4):0);
+  const f=()=>{pend=false;   /* v8.7: sin barra de progreso (estaba oculta): ya no mide la página */
     document.body.classList.toggle('en-portada',vistaActual==='inicio'&&scrollY<innerHeight*.55)};
   const pide=()=>{if(!pend){pend=true;requestAnimationFrame(f)}};
   addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);
