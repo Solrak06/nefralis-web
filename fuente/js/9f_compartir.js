@@ -6,7 +6,7 @@ async function lienzoBase(){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   try{await document.fonts.load('700 60px Cinzel');await document.fonts.load('600 40px Manrope');await document.fonts.load('italic 500 40px "Cormorant Garamond"')}catch(e){}
   c.fillStyle='#0E0F11';c.fillRect(0,0,W,H);
-  try{const f=FONDOS.find(x=>x[0]===ap.fondo)||FONDOS[2];const img=await cargarImg(f[2]);const esc=Math.max(W/img.width,H/img.height);c.globalAlpha=.55;c.drawImage(img,(W-img.width*esc)/2,(H-img.height*esc)/2,img.width*esc,img.height*esc);c.globalAlpha=1}catch(e){}
+  try{const f=FONDOS.find(x=>x[0]===ap.fondo&&x[2])||FONDOS.find(x=>x[0]==='partenon');const img=await cargarImg(f[2]);const esc=Math.max(W/img.width,H/img.height);c.globalAlpha=.55;c.drawImage(img,(W-img.width*esc)/2,(H-img.height*esc)/2,img.width*esc,img.height*esc);c.globalAlpha=1}catch(e){}
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,15,17,.55)');g.addColorStop(.45,'rgba(14,15,17,.82)');g.addColorStop(1,'rgba(14,15,17,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);
   return{cv,c,W,H};
 }

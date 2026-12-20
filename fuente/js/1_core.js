@@ -89,12 +89,13 @@ function aplicarVelo(v){document.documentElement.style.setProperty('--veil',v);$
 function marcarEstilo(){$$('#estilo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ap.estilo))}
 const intensidad=()=>reducido||ap.quieto?0:({sobrio:.35,clasico:1,expresivo:1.9})[ap.estilo]||1;
 $('#colores').innerHTML=COLORES.map(([n,h])=>`<button class="color" type="button" data-c="${h}" style="background:${h}" aria-label="${n}" title="${n}"></button>`).join('');
-$('#fondos').innerHTML=FONDOS.map(([id,n,src])=>`<button class="fondo-op" type="button" data-f="${id}" style="background-image:${src?`url('${src}')`:'none'}" aria-label="Fondo ${n}"><span>${n}</span></button>`).join('');
+$('#fondos').innerHTML=FONDOS.map(([id,n,src])=>`<button class="fondo-op" type="button" data-f="${id}" data-src="${src}" aria-label="Fondo ${n}"><span>${n}</span></button>`).join('');
 $('#colores').addEventListener('click',e=>{const b=e.target.closest('.color');if(!b)return;ap.color=b.dataset.c;guardarLS('color',ap.color);aplicarColor(ap.color)});
 $('#fondos').addEventListener('click',e=>{const b=e.target.closest('.fondo-op');if(!b)return;ap.fondo=b.dataset.f;guardarLS('fondo',ap.fondo);aplicarFondo(ap.fondo)});
 $('#velo').addEventListener('input',e=>{ap.velo=+e.target.value;guardarLS('velo',ap.velo);aplicarVelo(ap.velo)});
 $('#estilo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ap.estilo=b.dataset.v;guardarLS('estilo',ap.estilo);marcarEstilo();toast('Estilo '+b.textContent.toLowerCase())});
-function abrirPanel(si){const p=$('#panel');p.classList.toggle('abierto',si);p.setAttribute('aria-hidden',!si);$('#veloPanel').classList.toggle('on',si);$('#btnApariencia').setAttribute('aria-expanded',si);if(si)setTimeout(()=>$('#cerrarPanel').focus(),60);else $('#btnApariencia').focus()}
+function abrirPanel(si){const p=$('#panel');if(si)$$('.fondo-op[data-src]').forEach(b=>{if(b.dataset.src)b.style.backgroundImage=`url('${b.dataset.src}')`;b.removeAttribute('data-src')});   /* v8.4: miniaturas solo al abrir */
+  p.classList.toggle('abierto',si);p.setAttribute('aria-hidden',!si);$('#veloPanel').classList.toggle('on',si);$('#btnApariencia').setAttribute('aria-expanded',si);if(si)setTimeout(()=>$('#cerrarPanel').focus(),60);else $('#btnApariencia').focus()}
 $('#btnApariencia').onclick=()=>abrirPanel(true);$('#cerrarPanel').onclick=()=>abrirPanel(false);$('#veloPanel').onclick=()=>abrirPanel(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('abierto'))abrirPanel(false)});
 

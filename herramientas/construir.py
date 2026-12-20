@@ -65,7 +65,8 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <script>{umbral}</script>
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
-<link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" onload="this.media='all'">
+<link rel="preload" href="assets/sitio.css{vs['sitio.css']}" as="style">
+<link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" id="sitioCss">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/manrope-normal-3.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/cinzel-normal-0.woff2" crossorigin>
@@ -80,8 +81,16 @@ partes = [
     '\n<script id="datosFrases" type="application/json">' + leer(os.path.join(datos, 'frases.json')) + '</script>\n',
     '<script id="datosCatalogo" type="application/json">' + leer(os.path.join(datos, 'catalogo.json')) + '</script>\n',
     '<script id="datosExtra" type="application/json">' + leer(os.path.join(datos, 'extra.json')) + '</script>\n',
-    '<script>\n(()=>{"use strict";\n' + js + '\n})();\n</script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
+    '<script>(()=>{const l=document.getElementById("sitioCss");const on=()=>{l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})()</script>\n<script>\n(()=>{"use strict";\n' + js + '\n})();\n</script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
 ]
 salida = ''.join(partes)
+import re as _re0
+# v8.4: toda imagen sin «loading» se carga al acercarse (las vistas ocultas ya no descargan sus fotos al arrancar); el logo, no
+salida = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', salida)
+# v8.4: la CSP no permite código en línea: cada <script> ejecutable se autoriza por su huella SHA-256.
+import re as _re, hashlib as _hl, base64 as _b64
+_huellas = ["'sha256-" + _b64.b64encode(_hl.sha256(m.encode('utf8')).digest()).decode() + "'"
+            for m in _re.findall(r'<script>(.*?)</script>', salida, _re.S)]
+salida = salida.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' " + ' '.join(_huellas), 1)
 open(os.path.join(web, 'index.html'), 'w', encoding='utf8', newline='\n').write(salida)
 print('index.html', len(salida), 'caracteres')

@@ -39,3 +39,19 @@
   .puertas a::after{opacity:1}
 }
 .mu-asis .punto,.mu-b .punto{display:none!important}
+
+/* v8.4 · en el móvil el asistente vive en «Más»: la burbuja flotante tapaba botones (el «+» de Calorías, tarjetas) */
+@media (max-width:900px){.muelle{display:none!important}}
+
+/* v8.4 · segunda revisión: menos marco, más contenido */
+/* Antetítulos con filete («— PARA ENTRENADORES PERSONALES», «— MANIFIESTO») fuera: el titular ya lo dice */
+.eyebrow-oro{display:none!important}
+/* Versiones: las cinco cifras eran relleno; la línea de tiempo es el contenido */
+#versionesStats{display:none!important}
+/* Estado de cada plan como texto discreto, sin cápsula ni punto */
+.eco-tag{padding:0!important;border:0!important;background:none!important;border-radius:0!important;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.eco-tag::before{display:none!important}
+/* Aprende: una sola columna de lectura (con dos columnas, abrir un principio dejaba un hueco al lado) */
+.principios{grid-template-columns:1fr!important;max-width:820px}
+/* Una sola entrada al cargar (la del héroe): las listas aparecen sin escalonado */
+:is(.modulos,.planes,.principios,.glosario,.mitos,.vitrina,.lista-rutinas,.ritual,.rejilla-ej,.versiones,.hist-top,.privacidad)>*,.privacidad>.ley{animation:none!important}

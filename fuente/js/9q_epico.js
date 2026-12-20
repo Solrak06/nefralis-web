@@ -133,7 +133,7 @@ const CAPTURAS=[
 const ESCALONES=[['iniciado','Iniciado'],['aprendiz','Aprendiz'],['discipulo','Discípulo'],['hoplita','Hoplita'],['legionario','Legionario'],['centurion','Centurión'],['gladiador','Gladiador'],['espartano','Espartano'],['pretoriano','Pretoriano'],['heroe','Héroe'],['semidios','Semidiós'],['titan','Titán']];
 (function(){
   const o=$('#escalones'),pie=$('#escalonPie');if(!o)return;
-  o.innerHTML=ESCALONES.map(([id,n],i)=>`<li class="escalon" tabindex="0" data-i="${i}" style="--n:${i}"><b>${n}</b><img src="assets/escalones/${id}.webp" alt="Figura del escalón ${n}" loading="lazy"><span class="peana" data-n="${ROM[i]}"></span></li>`).join('');
+  o.innerHTML=ESCALONES.map(([id,n],i)=>`<li class="escalon" tabindex="0" data-i="${i}" style="--n:${i}"><b>${n}</b><img data-src="assets/escalones/${id}.webp" alt="Figura del escalón ${n}" loading="lazy"><span class="peana" data-n="${ROM[i]}"></span></li>`).join('');
   const els=$$('.escalon',o);let fijo=null,auto=0,t=null;
   const pon=i=>{els.forEach((e,k)=>e.classList.toggle('on',k===i));pie.innerHTML=i==null?'':`<b>${ROM[i]} · ${ESCALONES[i][1].toUpperCase()}</b>Escalón ${i+1} de 12`};
   o.addEventListener('pointerover',e=>{const el=e.target.closest('.escalon');if(el){fijo=+el.dataset.i;pon(fijo)}});

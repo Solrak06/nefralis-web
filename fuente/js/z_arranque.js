@@ -1,6 +1,10 @@
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
-pintarMentores();mostrarFrase(false);pintarModulos();pintarTuSemana();pintarPrimerosPasos();pintarVitrina();pintarTest();
+mostrarFrase(false);pintarModulos();pintarTuSemana();pintarPrimerosPasos();
+/* v8.4: lo de vistas ocultas se pinta al entrar en ellas (arranque más ligero) */
+const unaVez=(f)=>{let hecho=false;return()=>{if(!hecho){hecho=true;f()}}};
+{const _m=alEntrar.marca,pm=unaVez(pintarMentores);alEntrar.marca=()=>{_m&&_m();pm();document.querySelectorAll('#v-marca img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}}
+{const _t=alEntrar.aprende,pt=unaVez(pintarTest);alEntrar.aprende=()=>{_t&&_t();pt()}}
 {const _aa=alEntrar.app;alEntrar.app=()=>{_aa&&_aa();pintarVitrina()}}
 {const _ai=alEntrar.inicio;alEntrar.inicio=()=>{_ai&&_ai();pintarTuSemana();pintarPrimerosPasos()}}
 irA(vistaDeHash(),{scroll:false});
