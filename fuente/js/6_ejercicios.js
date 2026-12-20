@@ -100,13 +100,13 @@ alEntrar.ejercicios=pintarBiblioteca;
 
 /* nivel en 10 escalones con el peso corporal del perfil */
 function nivelDe(e,valor){
-  const u=umbrales10(E.perfil.sexo==='f'?e.w:e.h);if(!u)return -1;
-  const v=e.u==='RATIO_PESO_CORPORAL'?valor/(E.perfil.peso||75):valor;let n=0;u.forEach((t,i)=>{if(v>=t)n=i});return n;
+  const u=umbrales12(e,E.perfil.sexo,E.perfil.peso);if(!u)return -1;
+  let n=0;u.forEach((t,i)=>{if(valor>=t)n=i});return n;
 }
 function abrirFicha(id){
   const e=CATID[id];if(!e)return;
   if(e.box)return fichaBoxeo(e);
-  const fi=fichaTecnica(e),u=umbrales10(E.perfil.sexo==='f'?e.w:e.h),peso=E.perfil.peso||75;
+  const fi=fichaTecnica(e),u=umbrales12(e,E.perfil.sexo,E.perfil.peso),peso=E.perfil.peso||75;
   // v6.5 · Dosier §04: alternativas explicadas. Mismo gesto con otro material, variantes con el mismo, y el mismo
   //   músculo con otro movimiento (eso cambia el patrón y se dice). Igual que las páginas de /ejercicios/.
   const fam=CAT.filter(x=>e.f&&x.f===e.f&&x.id!==e.id),otroMat=fam.filter(x=>x.eq!==e.eq).slice(0,8),mismoMat=fam.filter(x=>x.eq===e.eq).slice(0,8);
@@ -114,35 +114,35 @@ function abrirFicha(id){
   const sinMat=e.eq==='PESO_CORPORAL'||e.eq==='OTRO',matTxt=(MATERIAL[e.eq]||'').toLowerCase();
   const chipsAlt=l=>`<div class="chips" style="margin-top:10px">${l.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}<small class="alt-mat">${esc(MATERIAL[x.eq]||'')}</small></button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div>`;
   const cred=credito(e);
-  const unidad=e.u==='RATIO_PESO_CORPORAL'||e.u==='KG'?'kg':e.u==='SEGUNDOS'?'s':'reps';
-  const valNivel=t=>e.u==='RATIO_PESO_CORPORAL'?fmt(t*peso,0):fmt(t,0);
+  const unidad=conPeso(e)?'kg':e.u==='SEGUNDOS'?'s':'reps';
+  const valNivel=t=>fmt(t,conPeso(e)?1:0);
   const mejor=mejor1RM(e.id);
   const c=abrirDialogo({titulo:esc(e.n),ancho:'720px',cuerpo:`
-    <div class="ficha-cab"><div class="ficha-top"><img src="${icono(e.m)}" alt=""><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><p>${esc(e.d)}</p><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a></div></div>
+    <div class="ficha-cab"><div class="ficha-top"><span class="fr-ico"><img src="${icono(e.m)}" alt="" width="64" height="64"></span><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><p>${esc(e.d)}</p><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a></div></div>
     <div class="ficha-mapa">${mapaSVG({valores:Object.fromEntries(Object.entries(cred).flatMap(([g,w])=>(ZONAS_DE_GRUPO[g]||[]).filter(z=>z===e.m||w<1||ZONAS_DE_GRUPO[g].length===1||!ZONAS_DE_GRUPO[g].includes(e.m)).map(z=>[z,w>=1?1:.45]))),sel:ICONO[e.m]?e.m:''})}</div></div>
     <div class="fila-btns ficha-pills">${e.web?'<span class="pill opc">Extra de la web · al pasarlo a la app se crea como ejercicio propio</span>':''}<span class="pill">${FAMILIA_TXT[e.f]||'Otro'}</span><span class="pill">${TIPO_TXT[e.t]||''}</span>${Object.entries(cred).map(([g,w])=>`<span class="pill ${w>=1?'acc':''}">${g} ${w>=1?'· principal':'· ayuda'}</span>`).join('')}</div>
-    ${fi?`<div><span class="sub">Técnica</span><div class="tecnica" style="margin-top:12px"><div><h4>Preparación</h4><ul>${fi[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Ejecución</h4><ul>${fi[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="err"><h4>Errores frecuentes</h4><ul>${fi[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    ${fi?`<div><span class="etq-app">Técnica</span><div class="tecnica" style="margin-top:14px"><div><h4><span class="t-ico">${svg('check',2)}</span>Preparación</h4><ul>${fi[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4><span class="t-ico">${svg('play',2)}</span>Ejecución</h4><ul>${fi[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="err"><h4><span class="t-ico">${svg('cerrar',2)}</span>Errores frecuentes</h4><ul>${fi[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
       <p class="nota" style="margin-top:8px">Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.</p></div>`:''}
     ${historialEjercicio(e.id)}
-    ${u?`<div><div class="fila-btns" style="justify-content:space-between"><span class="sub">Niveles de fuerza</span><button class="link-btn" type="button" id="fPerfil">${E.perfil.sexo==='f'?'Mujer':'Hombre'} · ${fmtKg(peso)} kg · cambiar</button></div>
-      <p class="tenue" style="font-size:13.5px;margin-top:6px">${e.u==='RATIO_PESO_CORPORAL'?'1RM necesario para cada nivel con tu peso corporal.':e.u==='SEGUNDOS'?'Segundos aguantados para cada nivel.':'Repeticiones seguidas para cada nivel.'}</p>
-      <div class="niveles10" id="fNiv" style="margin-top:10px">${NIVELES10.map((n,i)=>`<div data-n="${i}"><span>${n}</span><b>${i===0?'—':valNivel(u[i])+' '+unidad}</b></div>`).join('')}</div>
-      <div class="campos" style="margin-top:14px;align-items:flex-end">${e.u==='RATIO_PESO_CORPORAL'?`<div class="campo"><label for="fKg">Tu mejor peso (kg)</label><input id="fKg" type="number" inputmode="decimal" placeholder="80"></div><div class="campo"><label for="fReps">Repeticiones</label><input id="fReps" type="number" inputmode="numeric" placeholder="5" min="1" max="12"></div>`:`<div class="campo"><label for="fReps">Tu mejor marca (${unidad})</label><input id="fReps" type="number" inputmode="numeric" placeholder="10"></div>`}
-       <p class="tenue" id="fRes" style="flex:2 1 200px;font-size:14px">${mejor&&e.u==='RATIO_PESO_CORPORAL'?'':'Escribe tu mejor marca para ver tu nivel.'}</p></div></div>`:''}
-    ${otroMat.length||mismoMat.length||otroMov.length?`<div class="alt"><span class="sub">Alternativas</span>
+    ${u?`<div><div class="fila-btns" style="justify-content:space-between"><span class="etq-app">Niveles de fuerza</span><button class="link-btn" type="button" id="fPerfil">${E.perfil.sexo==='f'?'Mujer':'Hombre'} · ${fmtKg(peso)} kg · cambiar</button></div>
+      <p class="tenue" style="font-size:13.5px;margin-top:6px">Los 12 escalones de Nefralis. ${conPeso(e)?'1RM necesario para cada uno con tu peso corporal.':e.u==='SEGUNDOS'?'Segundos aguantados para cada uno.':'Repeticiones seguidas para cada uno.'}</p>
+      <div class="escalones12" id="fNiv">${ESC12.map((n,i)=>`<div data-n="${i}"><img src="assets/escalones/${slugEsc12(n)}.webp" alt="" width="40" height="40" loading="lazy"><span>${n}</span><b>${i===0?'—':valNivel(u[i])+' '+unidad}</b></div>`).join('')}</div>
+      <div class="campos" style="margin-top:14px;align-items:flex-end">${conPeso(e)?`<div class="campo"><label for="fKg">Tu mejor peso (kg)</label><input id="fKg" type="number" inputmode="decimal" placeholder="80"></div><div class="campo"><label for="fReps">Repeticiones</label><input id="fReps" type="number" inputmode="numeric" placeholder="5" min="1" max="12"></div>`:`<div class="campo"><label for="fReps">Tu mejor marca (${unidad})</label><input id="fReps" type="number" inputmode="numeric" placeholder="10"></div>`}
+       <p class="tenue" id="fRes" style="flex:2 1 200px;font-size:14px">${mejor&&conPeso(e)?'':'Escribe tu mejor marca para ver tu escalón.'}</p></div></div>`:''}
+    ${otroMat.length||mismoMat.length||otroMov.length?`<div class="alt"><span class="etq-app">Alternativas</span>
       ${otroMat.length?`<h4>${sinMat?'El mismo movimiento con material':'El mismo movimiento con otro material'}</h4><p class="tenue">${sinMat?'El gesto es el mismo; con carga, el peso depende de lo que uses.':`Por si no tienes ${esc(matTxt)} o no está libre. El gesto es el mismo; el peso cambia según el material.`}</p>${chipsAlt(otroMat)}`:''}
       ${mismoMat.length?`<h4>${e.eq==='OTRO'?'Variantes':'Variantes con '+esc(matTxt)}</h4>${chipsAlt(mismoMat)}`:''}
       ${otroMov.length?`<h4>Para ${esc(e.m.toLowerCase())}, con otro movimiento</h4><p class="tenue">Cambian el patrón: trabajan el mismo músculo con otro gesto, así que su peso no se compara con este.</p>${chipsAlt(otroMov)}`:''}</div>`:''}`,
-    pie:`${u&&e.u==='RATIO_PESO_CORPORAL'?`<button class="btn btn-sec btn-peq" type="button" id="fObj">Fijar objetivo</button>`:''}<button class="btn btn-sec btn-peq fav-btn" type="button" id="fFav" aria-pressed="${esFav(e.id)}">${esFav(e.id)?'★ En favoritos':'☆ Favorito'}</button><button class="btn btn-sec btn-peq" type="button" id="fCmp">Comparar</button><button class="btn btn-pri btn-peq" type="button" id="fAdd">${svg('mas',2)}Añadir a una rutina</button>`});
+    pie:`${u&&conPeso(e)?`<button class="btn btn-ter btn-peq" type="button" id="fObj">Fijar objetivo</button>`:''}<button class="btn btn-sec btn-peq fav-btn" type="button" id="fFav" aria-pressed="${esFav(e.id)}">${esFav(e.id)?'★ En favoritos':'☆ Favorito'}</button><button class="btn btn-sec btn-peq" type="button" id="fCmp">Comparar</button><button class="btn btn-pri btn-peq" type="button" id="fAdd">${svg('mas',2)}Añadir a una rutina</button>`});
   $('#fCmp',c).onclick=()=>compararEjercicios(e.id,null);
   const fo=$('#fObj',c);if(fo)fo.onclick=()=>fijarObjetivo(e.id);
   $('#fFav',c).onclick=ev=>{alternarFav(e.id);ev.currentTarget.setAttribute('aria-pressed',esFav(e.id));ev.currentTarget.textContent=esFav(e.id)?'★ En favoritos':'☆ Favorito'};
   const calcular=v=>{const n=nivelDe(e,v);if(n<0)return;$$('#fNiv div',c).forEach(d=>d.classList.toggle('tuyo',+d.dataset.n===n));
-    const sig=u[n+1];$('#fRes',c).innerHTML=`Tu nivel: <b style="color:var(--fg)">${NIVELES10[n]}</b>${sig!=null?` · para ${NIVELES10[n+1].toLowerCase()}: ${valNivel(sig)} ${unidad}`:' · lo más alto de la tabla'}`};
+    const sig=u[n+1];$('#fRes',c).innerHTML=`Tu escalón: <b class="esc-oro">${ESC12[n]}</b>${sig!=null?` · para ${ESC12[n+1]}: ${valNivel(sig)} ${unidad}`:' · el más alto'}`};
   if(u){const kg=$('#fKg',c),rp=$('#fReps',c);
-    const leer=()=>{if(e.u==='RATIO_PESO_CORPORAL'){const v=rm(+kg.value,+rp.value||1);if(v)calcular(v);else if(+rp.value>12)$('#fRes',c).textContent='Con más de 12 repeticiones el 1RM no es fiable.'}else if(+rp.value>0)calcular(+rp.value)};
+    const leer=()=>{if(conPeso(e)){const v=rm(+kg.value,+rp.value||1);if(v)calcular(v);else if(+rp.value>12)$('#fRes',c).textContent='Con más de 12 repeticiones el 1RM no es fiable.'}else if(+rp.value>0)calcular(+rp.value)};
     kg&&(kg.oninput=leer);rp.oninput=leer;
-    if(mejor&&e.u==='RATIO_PESO_CORPORAL'){calcular(mejor);$('#fRes',c).innerHTML+=` <span class="muy-tenue">(con tu mejor registro: ${fmt(mejor)} kg)</span>`}
+    if(mejor&&conPeso(e)){calcular(mejor);$('#fRes',c).innerHTML+=` <span class="muy-tenue">(con tu mejor registro: ${fmt(mejor)} kg)</span>`}
     $('#fPerfil',c).onclick=()=>abrirPerfil(()=>abrirFicha(id));}
   c.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>abrirFicha(b.dataset.sim));
   c.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>compararEjercicios(e.id,b.dataset.cmp));

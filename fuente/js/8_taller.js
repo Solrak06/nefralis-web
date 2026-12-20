@@ -95,17 +95,17 @@ function pintarHerr(id){
     <div class="resultado"><div class="gran" id="nRes" style="font-family:var(--f-display);font-size:clamp(32px,5vw,52px)">—</div><p class="res-pie" id="nPie"></p></div>
     <div class="escala10" id="nEsc" aria-hidden="true"></div>
     <div class="niveles10" id="nNiv" style="margin-top:14px"></div>
-    <p class="fuente">Umbrales del catálogo de Nefralis, calibrados con Strength Level cuando hay datos. Los niveles intermedios se interpolan como en la app.</p>`;
+    <p class="fuente">Umbrales del catálogo de Nefralis, calibrados con Strength Level cuando hay datos. Son los 12 escalones de la app, de Iniciado a Titán.</p>`;
     $('#nE').value=leerLS('nE','press_banca_barra');if(!$('#nE').value)$('#nE').selectedIndex=0;
     const calc=()=>{const e=CATID[$('#nE').value];if(!e)return;guardarLS('nE',e.id);const kg=+$('#nKg').value,r=+$('#nR').value;guardarLS('nKg',kg);guardarLS('nR',r);
-      const u=umbrales10(E.perfil.sexo==='f'?e.w:e.h),pc=E.perfil.peso||75,v=rm(kg,r);
-      $('#nNiv').innerHTML=NIVELES10.map((n,i)=>`<div data-n="${i}"><span>${n}</span><b>${i?fmt(u[i]*pc,0)+' kg':'—'}</b></div>`).join('');
+      const u=umbrales12(e,E.perfil.sexo,E.perfil.peso),pc=E.perfil.peso||75,v=rm(kg,r);if(!u){$('#nNiv').innerHTML='';$('#nRes').textContent='—';$('#nPie').textContent='Este ejercicio aún no tiene escalones.';$('#nEsc').innerHTML='';return}
+      $('#nNiv').innerHTML=ESC12.map((n,i)=>`<div data-n="${i}"><span>${n}</span><b>${i?fmt(u[i],0)+' kg':'—'}</b></div>`).join('');
       if(!v){$('#nRes').textContent='—';$('#nPie').textContent='Introduce un peso y entre 1 y 12 repeticiones.';$('#nEsc').innerHTML='';return}
       const n=nivelDe(e,v);$$('#nNiv div').forEach(d=>d.classList.toggle('tuyo',+d.dataset.n===n));
-      const pos=n>=9?1:(n+Math.min(1,(v/pc-u[n])/((u[n+1]-u[n])||1)))/10;
-      $('#nEsc').innerHTML=`${NIVELES10.map((x,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}<span class="marca-esc" style="left:${Math.min(100,pos*100)}%"></span>`;
-      $('#nRes').textContent=NIVELES10[n];
-      $('#nPie').textContent=`1RM estimado ${fmt(v)} kg (${fmt(v/pc,2)} × tu peso).`+(n<9?` Para ${NIVELES10[n+1].toLowerCase()}: ${fmt(u[n+1]*pc,0)} kg.`:' Lo más alto de la tabla.')};
+      const pos=n>=11?1:(n+Math.min(1,(v-u[n])/((u[n+1]-u[n])||1)))/12;
+      $('#nEsc').innerHTML=`${ESC12.map((x,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}<span class="marca-esc" style="left:${Math.min(100,pos*100)}%"></span>`;
+      $('#nRes').textContent=ESC12[n];
+      $('#nPie').textContent=`1RM estimado ${fmt(v)} kg (${fmt(v/pc,2)} × tu peso).`+(n<11?` Para ${ESC12[n+1]}: ${fmt(u[n+1],0)} kg.`:' El escalón más alto.')};
     H.oninput=calc;H.onchange=calc;$('#nPerfil').onclick=()=>abrirPerfil(()=>pintarHerr('nivel'));calc();
   }
   if(id==='dots'){

@@ -58,25 +58,10 @@
 .intro-movil{grid-area:movil;margin:0;justify-self:end}
 .intro-movil .telefono{width:296px}
 .intro-empieza{grid-area:empieza;margin-top:72px}
-.intro-empieza .puertas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px!important;max-width:none!important;margin-top:16px!important;border:0!important}
-.intro-empieza .puertas a{position:relative;overflow:hidden;isolation:isolate;min-height:150px;padding:22px 24px!important;border-radius:16px!important;background:var(--tarjeta-app)!important;border:1px solid var(--borde-app)!important;align-content:start}
-.intro-empieza .puertas a+a{padding-left:24px!important}
-.intro-empieza .puertas a b{font-size:20px!important;font-weight:700!important}
-.intro-empieza .puertas a span{font-size:14.5px!important;margin-top:4px}
-.intro-empieza .puertas a i{display:block;font-size:30px;font-weight:800;margin-top:22px;color:var(--fg)}
-.intro-empieza .puertas a:first-child{background:rgba(14,58,71,.92)!important;border-color:rgba(74,166,196,.35)!important}
-.intro-empieza .puertas a:first-child i{color:var(--on-cont)}
-.intro-empieza .puertas a:hover{border-color:rgba(74,166,196,.6)!important}
-.intro-empieza .puertas a::after{content:"";position:absolute;right:-6px;bottom:-12px;width:128px;height:128px;background:var(--sil) right bottom/contain no-repeat;opacity:.1;z-index:-1;pointer-events:none}
 @media (max-width:980px){
   .intro-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"texto" "movil" "empieza";padding-top:40px!important;padding-bottom:40px!important;row-gap:36px}
   .intro-movil{justify-self:center}.intro-movil .telefono{width:min(240px,64vw)}
   .intro-empieza{margin-top:0}
-  .intro-empieza .puertas{grid-template-columns:1fr;gap:10px!important}
-  .intro-empieza .puertas a{min-height:0;padding:18px 20px!important}
-  .intro-empieza .puertas a+a{padding-left:20px!important}
-  .intro-empieza .puertas a i{display:inline;font-size:inherit;margin:0}
-  .intro-empieza .puertas a::after{width:92px;height:92px}
 }
 
 /* ── la Cinzel pasa a la sans de la app en mayúsculas (selectores generados de las capas anteriores) ── */
@@ -215,10 +200,6 @@
 .mentor q,
 .origen-texto blockquote,
 .pie-marca p{font-style:normal;font-weight:500}
-.p-cifra{display:block;margin-top:22px;font-style:normal;font-size:14px;color:var(--fg-2)}
-.p-cifra i{font-style:normal;font-size:30px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
-.intro-empieza .puertas a:first-child .p-cifra i{color:var(--on-cont)}
-@media (max-width:980px){.p-cifra{display:inline;margin:0 0 0 6px}.p-cifra i{font-size:inherit}.intro-empieza .puertas a span{display:none}}
 
 /* ── ajustes tras la primera captura ── */
 .btn,.intro .btn,.acceso-form .btn,.mp-pie .btn{border-radius:999px}
@@ -236,9 +217,8 @@
 #ejNivel{--sil:url(assets/siluetas/nivel.webp)}#ejPerfil{--sil:url(assets/siluetas/fotos_busto.webp)}
 .asis-previa{--sil:url(assets/siluetas/calendario.webp)}.principio{--sil:url(assets/siluetas/estudio_buho.webp)}
 .planes>*{--sil:url(assets/siluetas/casco.webp)}.guia{--sil:url(assets/siluetas/catalogo_biblioteca.webp)}
-#calPlato,#calMeta,#ejNivel,#ejPerfil,.asis-previa,.principio,.planes>*,.guia{position:relative;overflow:hidden;isolation:isolate}
-#calPlato::after,#calMeta::after,#ejNivel::after,#ejPerfil::after,.asis-previa::after,.principio::after,.planes>*::after,.guia::after{content:"";position:absolute;right:-6px;bottom:-10px;width:120px;height:120px;background:var(--sil) right bottom/contain no-repeat;opacity:.09;pointer-events:none;z-index:-1}
-.intro-empieza .puertas a::after{width:150px;height:150px;opacity:.13}
+#calPlato,#calMeta,#ejNivel,#ejPerfil,.asis-previa,.planes>*,.guia{position:relative;overflow:hidden;isolation:isolate}
+#calPlato::after,#calMeta::after,#ejNivel::after,#ejPerfil::after,.asis-previa::after,.planes>*::after,.guia::after{content:"";position:absolute;right:-6px;bottom:-10px;width:120px;height:120px;background:var(--sil) right bottom/contain no-repeat;opacity:.09;pointer-events:none;z-index:-1}
 #calPlato:not([open])::after,#calMeta:not([open])::after,#ejNivel:not([open])::after,#ejPerfil:not([open])::after{display:none}
 
 /* ── radios: un sistema corto (controles 10 · tarjetas 16 · cápsula · el teléfono) ── */

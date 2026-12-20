@@ -21,6 +21,13 @@ const CATID=Object.fromEntries(CAT.map(e=>[e.id,e]));
 const ICONO={'Pecho':'pecho','Espalda':'espalda','Dorsales':'dorsales','Hombros':'hombros','Trapecio':'trapecio','Bíceps':'biceps','Tríceps':'triceps','Antebrazos':'antebrazos','Abdominales':'abdominales','Lumbar':'lumbar','Glúteos':'gluteos','Cuádriceps':'cuadriceps','Femoral':'femoral','Gemelos':'gemelos','Abductores':'abductores','Aductores':'abductores','Cuello':'cuello','Cardio':'cuadriceps','Boxeo':'antebrazos'};
 const icono=m=>`assets/musculos/${ICONO[m]||'pecho'}.webp`;
 const MATERIAL={BARRA:'Barra',MANCUERNAS:'Mancuernas',POLEA:'Polea',MAQUINA:'Máquina',MULTIPOWER:'Multipower',KETTLEBELL:'Kettlebell',PESO_CORPORAL:'Peso corporal',OTRO:'Otro'};
+/* v9.1 · los 12 escalones de la app (LigaNefralis.kt). Umbrales reales en __NEF_DATOS.u12, los mismos que las fichas
+   sueltas: en los ejercicios con peso son veces el peso corporal; en repeticiones y segundos, el número tal cual. */
+const ESC12=['Iniciado','Aprendiz','Discípulo','Hoplita','Legionario','Centurión','Gladiador','Espartano','Pretoriano','Héroe','Semidiós','Titán'];
+const slugEsc12=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const conPeso=e=>e.u==='RATIO_PESO_CORPORAL'||e.u==='KG';
+function umbrales12(e,sexo,peso){const d=((window.__NEF_DATOS||{}).u12||{})[e.id];if(!d)return null;const b=d[sexo==='f'?1:0];
+  return conPeso(e)?b.map(x=>Math.round(x*(peso||75)*2)/2):b}
 const NIVELES10=['Reposo','Novato','Principiante','Básico','Regular','Intermedio','Avanzado','Experto','Élite','Mítico'];
 /* misma interpolación que CatalogoEjercicios.fromPct5 en la app */
 function umbrales10(p){if(!p)return null;const[b,n,i,a,e]=p;return[0,b,b+.467*(n-b),n,n+.5*(i-n),i,i+.5*(a-i),a,a+.8*(e-a),e+.5*(e-a)]}

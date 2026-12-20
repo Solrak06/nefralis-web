@@ -68,7 +68,7 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="preload" href="assets/sitio.css{vs['sitio.css']}" as="style">
 <link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" id="sitioCss">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/manrope-normal-3.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/cinzel-normal-0.woff2" crossorigin>
 <style>{FUENTES}</style>
 '''
@@ -83,8 +83,12 @@ partes = [
 ]
 # v8.5: el código y los datos van en assets/app.js (defer): el HTML pesa ~350 KB menos de lo que hay que analizar antes de
 # pintar, y el navegador guarda el script en caché entre visitas. La huella de su contenido evita versiones viejas.
+# v9.1: los 12 escalones de la app (Iniciado…Titán) con sus umbrales reales, los mismos que las fichas sueltas.
+#   En los de peso son veces el peso corporal; en los de repeticiones y segundos, el número tal cual.
+def _n(v): return int(v) if float(v).is_integer() else round(v, 2)
+U12 = json.dumps({i: [[_n(x) for x in v['h']], [_n(x) for x in v['m']]] for i, v in json.load(open(os.path.join(datos, 'umbrales.json'), encoding='utf8'))['u'].items()}, separators=(',', ':'), ensure_ascii=False)
 APP = ('window.__NEF_DATOS={frases:' + leer(os.path.join(datos, 'frases.json')) + ',catalogo:' + leer(os.path.join(datos, 'catalogo.json'))
-       + ',extra:' + leer(os.path.join(datos, 'extra.json')) + '};\n(()=>{"use strict";\n' + js + '\n})();\n')
+       + ',extra:' + leer(os.path.join(datos, 'extra.json')) + ',u12:' + U12 + '};\n(()=>{"use strict";\n' + js + '\n})();\n')
 salida = ''.join(partes)
 import re as _re0
 # v8.4: toda imagen sin «loading» se carga al acercarse (las vistas ocultas ya no descargan sus fotos al arrancar); el logo, no
