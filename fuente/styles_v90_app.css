@@ -240,3 +240,8 @@
 #calPlato::after,#calMeta::after,#ejNivel::after,#ejPerfil::after,.asis-previa::after,.principio::after,.planes>*::after,.guia::after{content:"";position:absolute;right:-6px;bottom:-10px;width:120px;height:120px;background:var(--sil) right bottom/contain no-repeat;opacity:.09;pointer-events:none;z-index:-1}
 .intro-empieza .puertas a::after{width:150px;height:150px;opacity:.13}
 #calPlato:not([open])::after,#calMeta:not([open])::after,#ejNivel:not([open])::after,#ejPerfil:not([open])::after{display:none}
+
+/* ── radios: un sistema corto (controles 10 · tarjetas 16 · cápsula · el teléfono) ── */
+.nf-app,.np,.nf-more,.nf-sec,.link-btn,.red-ic,.etq-app,.bloque+.bloque .cabecera h2,.bloque~.bloque .cabecera h2,.marca img,.nc-avatar{border-radius:10px!important}
+.nave-cuenta,.muelle{border-radius:999px!important}
+.trailer-movil{border-radius:50px!important}.trailer-video{border-radius:41px!important}
