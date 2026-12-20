@@ -55,3 +55,6 @@
 .principios{grid-template-columns:1fr!important;max-width:820px}
 /* Una sola entrada al cargar (la del héroe): las listas aparecen sin escalonado */
 :is(.modulos,.planes,.principios,.glosario,.mitos,.vitrina,.lista-rutinas,.ritual,.rejilla-ej,.versiones,.hist-top,.privacidad)>*,.privacidad>.ley{animation:none!important}
+
+/* v8.6 · la primera vista se pinta antes de que llegue el código y sin fundido de entrada */
+.vista.activa.primera{animation:none}

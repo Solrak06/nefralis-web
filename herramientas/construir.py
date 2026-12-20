@@ -64,7 +64,7 @@ cabeza = f'''<!DOCTYPE html>
 {ld_html}<link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <script>{umbral}</script>
-<link rel="preload" as="image" href="assets/video/presentacion.jpg">
+<link rel="preload" as="image" href="assets/video/presentacion.jpg" fetchpriority="high">
 <link rel="preload" href="assets/sitio.css{vs['sitio.css']}" as="style">
 <link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" id="sitioCss">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
