@@ -592,7 +592,7 @@ a.s-chip:hover{border-color:var(--line-2);color:var(--fg)}
 
 /* ═══ v9.0 · Estética de la app (misma dirección que la web: estatua de fondo, sans espaciada, etiqueta con barra cian,
    siluetas de la app como marca de agua en las calculadoras) ═══ */
-html.sitio{--f-display:"Manrope","Segoe UI",Roboto,sans-serif;--f-serif:"Manrope","Segoe UI",Roboto,sans-serif;--ivory:#E7E8EA;--card:rgba(28,30,34,.92)}
+html.sitio{--f-sans:"Roboto",system-ui,"Segoe UI",sans-serif;--f-display:"Roboto",system-ui,"Segoe UI",sans-serif;--f-serif:"Roboto",system-ui,"Segoe UI",sans-serif;--ivory:#E7E8EA;--card:rgba(28,30,34,.92)}
 html.sitio body::before{content:"";position:fixed;inset:0;z-index:-2;background:#0E0F11 url(fondos/estatua.webp) center 40%/cover no-repeat}
 html.sitio body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(14,15,17,.62),rgba(14,15,17,.55) 35%,rgba(14,15,17,.8))}
 @media (min-width:981px){html.sitio body::after{background:linear-gradient(90deg,rgba(14,15,17,.88) 15%,rgba(14,15,17,.56) 55%,rgba(14,15,17,.3)),linear-gradient(0deg,rgba(14,15,17,.9),transparent 45%)}}
