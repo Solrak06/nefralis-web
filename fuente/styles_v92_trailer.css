@@ -176,3 +176,39 @@
   .mu-asis .mu-etq{display:inline;font-size:14px;font-weight:700;color:#E7E8EA}
   .mu-asis:hover{border-color:#4AA6C4!important}
 }
+
+/* tráiler de la portada con el titular nuevo */
+.trailer-txt .titulo-cond{font-size:clamp(44px,5vw,72px)!important;margin:6px 0 14px!important;text-align:inherit}
+/* móvil: una sola tarjeta flotante, menos hueco y puertas más compactas */
+@media (max-width:560px){
+  .dato-flota.d2{display:none}
+  .intro-busca{margin-bottom:14px}
+  .intro-acc{margin-top:0!important}
+  .intro-empieza .puertas a{min-height:76px!important;padding-block:12px!important}
+}
+/* pie en móvil: los enlaces en una fila que salta de línea */
+@media (max-width:700px){
+  .pie-linea{display:grid!important;grid-template-columns:1fr auto;gap:16px 12px;align-items:center}
+  .pie-linea nav{grid-column:1/-1;grid-row:2;display:flex!important;flex-wrap:wrap;gap:4px 18px;flex-direction:row!important}
+  .pie-linea nav a,.pie-linea nav button{padding:8px 0!important;min-height:40px;display:inline-flex;align-items:center}
+}
+
+/* alternativas de la ficha: filas como en la app, con el VS dentro de la fila */
+.alt-filas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+.alt-filas .chip-par{display:flex;align-items:stretch;min-height:56px;border-radius:16px;background:#1C1E22;border:1px solid #3A3D42;overflow:hidden;transition:border-color .14s}
+.alt-filas .chip-par:hover{border-color:#6C7075}
+.alt-filas .chip-par>.chip{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 14px;cursor:pointer;color:#E7E8EA;font-size:15px;font-weight:700;line-height:1.25}
+.alt-filas .chip-par>.chip .alt-mat{font-size:13px;font-weight:500;color:#BCC0C6;margin:0!important}
+.alt-filas .chip-par>.cmp-mini{all:unset;box-sizing:border-box;flex:none;width:56px;display:grid;place-items:center;cursor:pointer;border-left:1px solid #3A3D42;color:#4AA6C4;font-size:13px;font-weight:700}
+.alt-filas .chip-par>.chip:hover{background:#23272C}
+.alt-filas .chip-par>.cmp-mini:hover{background:#0E3A47;color:#BEE7F1}
+.alt-filas .chip-par>.chip:focus-visible,.alt-filas .chip-par>.cmp-mini:focus-visible{outline:2px solid #4AA6C4;outline-offset:-2px}
+@media (max-width:640px){.alt-filas{grid-template-columns:1fr}}
+.cmp-col h3{font-family:var(--f-cond)!important;font-weight:400!important;font-size:24px!important;letter-spacing:.01em!important}
+.cmp-vs{font-family:var(--f-cond)!important;font-weight:400!important;font-size:28px!important;color:#4DB6DC!important}
+.alt-filas .chip-par>.chip,.alt-filas .chip-par>.cmp-mini{border:0!important;border-radius:0!important;background:transparent!important;min-height:0!important;height:auto!important;box-shadow:none!important}
+.alt-filas .chip-par>.chip{padding:8px 14px!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important}
+.alt-filas .chip-par>.cmp-mini{width:56px!important;padding:0!important;border-left:1px solid #3A3D42!important;color:#4AA6C4!important}
+.alt-filas .chip-par>.chip:hover{background:#23272C!important}
+.alt-filas .chip-par>.cmp-mini:hover{background:#0E3A47!important;color:#BEE7F1!important}
+.alt-filas .chip-par>.cmp-mini{display:flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important}

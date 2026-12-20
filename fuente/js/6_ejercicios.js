@@ -112,7 +112,7 @@ function abrirFicha(id){
   const fam=CAT.filter(x=>e.f&&x.f===e.f&&x.id!==e.id),otroMat=fam.filter(x=>x.eq!==e.eq).slice(0,8),mismoMat=fam.filter(x=>x.eq===e.eq).slice(0,8);
   const famsVistas=new Set(),otroMov=[];CAT.forEach(x=>{if(x.m===e.m&&x.f&&x.f!==e.f&&!famsVistas.has(x.f)&&otroMov.length<8){famsVistas.add(x.f);otroMov.push(x)}});
   const sinMat=e.eq==='PESO_CORPORAL'||e.eq==='OTRO',matTxt=(MATERIAL[e.eq]||'').toLowerCase();
-  const chipsAlt=l=>`<div class="chips" style="margin-top:10px">${l.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}<small class="alt-mat">${esc(MATERIAL[x.eq]||'')}</small></button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div>`;
+  const chipsAlt=l=>`<div class="chips alt-filas" style="margin-top:10px">${l.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}<small class="alt-mat">${esc(MATERIAL[x.eq]||'')}</small></button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div>`;
   const cred=credito(e);
   const unidad=conPeso(e)?'kg':e.u==='SEGUNDOS'?'s':'reps';
   const valNivel=t=>fmt(t,conPeso(e)?1:0);
