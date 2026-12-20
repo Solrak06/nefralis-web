@@ -66,7 +66,7 @@ function pintarEntrenadores(){
   else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas()+htmlPatrones():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}</div>`;
   raiz.innerHTML=`
   <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
-    <span class="eyebrow-oro">Para entrenadores personales</span>
+    <span class="intro-ante">Para entrenadores personales</span>
     <h1>Tus alumnos.<br>Sus series.<br><em>Tu criterio.</em></h1>
     <p>Nefralis tiene un Modo Entrenador Personal: tus alumnos entrenan con la app y tú ves lo que hacen de verdad, sin hojas de cálculo ni capturas por WhatsApp.</p>
     <div class="fila-btns"><a class="btn btn-pri" href="#cuenta">${dentro?'Mi cuenta':'Entrar como entrenador'}</a><a class="btn btn-sec" href="#rutinas">Crear una rutina para un alumno</a></div>

@@ -22,7 +22,7 @@ const MUELLE=(function(){
   const botones=[];   /* v8.0: las redes y la descarga ya están en el pie y en «La app»; aquí queda solo el asistente */
   const nav=document.createElement('nav');nav.className='muelle';nav.id='muelle';nav.setAttribute('aria-label','Redes, descarga y asistente');
   nav.innerHTML=botones.map(([id,n,ic])=>`<button type="button" class="mu-b" data-mu="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${n}: vista previa" title="${n}">${ic}</button>`).join('')
-    +`<button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
+    +`<button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img src="assets/busto.webp" alt="" width="40" height="40"><span class="mu-etq" aria-hidden="true">Asistente</span><i class="punto" aria-hidden="true"></i></button>`;
   const pop=document.createElement('section');pop.className='muelle-pop';pop.id='muellePop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','mpTit');
   document.body.append(pop,nav);
   let abierto='';

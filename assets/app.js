@@ -4429,7 +4429,7 @@ const MUELLE=(function(){
   const botones=[];   /* v8.0: las redes y la descarga ya están en el pie y en «La app»; aquí queda solo el asistente */
   const nav=document.createElement('nav');nav.className='muelle';nav.id='muelle';nav.setAttribute('aria-label','Redes, descarga y asistente');
   nav.innerHTML=botones.map(([id,n,ic])=>`<button type="button" class="mu-b" data-mu="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${n}: vista previa" title="${n}">${ic}</button>`).join('')
-    +`<button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img loading="lazy" src="assets/busto.webp" alt="" width="40" height="40"><i class="punto" aria-hidden="true"></i></button>`;
+    +`<button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img loading="lazy" src="assets/busto.webp" alt="" width="40" height="40"><span class="mu-etq" aria-hidden="true">Asistente</span><i class="punto" aria-hidden="true"></i></button>`;
   const pop=document.createElement('section');pop.className='muelle-pop';pop.id='muellePop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','mpTit');
   document.body.append(pop,nav);
   let abierto='';
@@ -4523,7 +4523,7 @@ function pintarEntrenadores(){
   else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas()+htmlPatrones():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}</div>`;
   raiz.innerHTML=`
   <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
-    <span class="eyebrow-oro">Para entrenadores personales</span>
+    <span class="intro-ante">Para entrenadores personales</span>
     <h1>Tus alumnos.<br>Sus series.<br><em>Tu criterio.</em></h1>
     <p>Nefralis tiene un Modo Entrenador Personal: tus alumnos entrenan con la app y tú ves lo que hacen de verdad, sin hojas de cálculo ni capturas por WhatsApp.</p>
     <div class="fila-btns"><a class="btn btn-pri" href="#cuenta">${dentro?'Mi cuenta':'Entrar como entrenador'}</a><a class="btn btn-sec" href="#rutinas">Crear una rutina para un alumno</a></div>

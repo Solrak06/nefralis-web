@@ -640,3 +640,10 @@ html.sitio{--f-sans:"Roboto",system-ui,"Segoe UI",sans-serif}
 .w{border-radius:20px;border:0;background:#1C1E22}
 .w-in,.w-sel{border-radius:14px;border:1.5px solid #6C7075;background:#15171A;min-height:50px}
 .w-seg button[aria-pressed="true"],.w-seg [aria-checked="true"]{background:#0E3A47;color:#BEE7F1}
+
+/* ═══ v9.2 · Letras declaradas aquí (las páginas sueltas no cargan fuentes.css) y titular del tráiler ═══ */
+@font-face{font-family:"Roboto";font-style:normal;font-weight:400 700;font-display:swap;src:local("Roboto"),url(fuentes/roboto-normal-4.woff2) format("woff2")}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/anton-normal-5.woff2) format("woff2")}
+.s-hero h1{font-family:"Anton","Arial Narrow",Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em!important;line-height:1!important;font-size:clamp(40px,5vw,72px)!important;color:#F4F1EA}
+.s-hero h1 em,.s-hero h1 .s-kcal{color:#4DB6DC}
+.w-nivel b{color:#E0A75E}
