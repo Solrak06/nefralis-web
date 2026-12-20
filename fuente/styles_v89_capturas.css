@@ -1,0 +1,49 @@
+/* v8.9 · La app: índice numerado + capturas reales en un móvil.
+   Referencias: linear (la app real como protagonista), are-na / fontshare (índice con números y filetes finos),
+   apple-airpods (un solo objeto bien iluminado, sin brillos alrededor). */
+.vitrina-app{display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-template-areas:"lista tel";gap:72px;align-items:start;margin-top:8px}
+.indice-app{grid-area:lista;display:flex;flex-direction:column;border-bottom:1px solid rgba(244,241,234,.08)}
+.fila-app{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:baseline;width:100%;padding:18px 0;border:0;border-top:1px solid rgba(244,241,234,.08);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;transition:color .2s var(--e,ease)}
+.fila-app .n{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--fg-3);transition:color .2s var(--e,ease)}
+.fila-app .t{display:block;font-size:22px;font-weight:600;letter-spacing:-.005em;line-height:1.2;color:var(--fg-2);transition:color .2s var(--e,ease)}
+.fila-app .d,.fila-app .mas{display:none}
+.fila-app:hover .t{color:var(--fg)}
+.fila-app[aria-selected="true"] .n{color:var(--accent)}
+.fila-app[aria-selected="true"] .t{color:var(--fg);font-size:30px}
+.fila-app[aria-selected="true"] .d{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--fg-2);max-width:52ch}
+.fila-app[aria-selected="true"] .mas{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px;line-height:1.45;color:var(--fg-3);max-width:56ch}
+.mas>span{padding-left:16px;position:relative}
+.mas>span::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:1px;background:currentColor}
+.fila-app:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+
+/* el teléfono: cuerpo de metal oscuro, cristal con la captura, cámara perforada y botones laterales */
+.tel-col{grid-area:tel;position:sticky;top:96px;display:flex;justify-content:center}
+.telefono{position:relative;width:316px;padding:9px;border-radius:50px;background:linear-gradient(155deg,#34363b 0%,#17181b 38%,#0f1012 70%,#232428 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px #050506,0 60px 100px -40px rgba(0,0,0,.85),0 24px 40px -24px rgba(0,0,0,.7)}
+.telefono::before{content:"";position:absolute;right:-3px;top:138px;width:3px;height:70px;border-radius:0 3px 3px 0;background:#2b2d31;box-shadow:0 96px 0 -14px #2b2d31}
+.tel-pantalla{position:relative;aspect-ratio:600/1333;border-radius:41px;overflow:hidden;background:#0c0d0f;touch-action:pan-y;user-select:none}
+.tel-pantalla::after{content:"";position:absolute;top:11px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#030304;box-shadow:0 0 0 1.5px rgba(255,255,255,.06);z-index:2;pointer-events:none}
+.tel-pantalla .cap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .32s var(--e,ease);-webkit-user-drag:none}
+.tel-pantalla .cap.on{opacity:1}
+.tel-pie{display:none}
+.app-tambien{margin-top:40px;font-size:15px;line-height:1.6;color:var(--fg-3);max-width:70ch}
+.app-tambien b{color:var(--fg-2);font-weight:600}
+
+@media (max-width:980px){
+  .vitrina-app{grid-template-columns:minmax(0,1fr);grid-template-areas:"tel" "lista" "pie";gap:16px}
+  #v-app .vitrina-app{max-width:100%;overflow:hidden}
+  .tel-col{position:static}
+  .telefono{width:min(228px,60vw);border-radius:42px;padding:8px}
+  .tel-pantalla{border-radius:35px}
+  .indice-app{flex-direction:row;overflow-x:auto;gap:4px;border:0;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 calc(-1 * var(--wrap-pad,16px));padding:0 var(--wrap-pad,16px)}
+  .indice-app::-webkit-scrollbar{display:none}
+  .fila-app{display:flex;gap:6px;width:auto;flex:none;padding:10px 12px;border:0;border-radius:10px;scroll-snap-align:center;min-height:44px;align-items:center}
+  .fila-app .t,.fila-app[aria-selected="true"] .t{font-size:15px;font-weight:600}
+  .fila-app[aria-selected="true"]{background:rgba(244,241,234,.07)}
+  .fila-app[aria-selected="true"] .d,.fila-app[aria-selected="true"] .mas{display:none}
+  .tel-pie{grid-area:pie;display:block;text-align:center;margin:0 auto;max-width:40ch}
+  .tel-pie .t{display:none}
+  .tel-pie .d{display:block;font-size:16px;line-height:1.5;color:var(--fg-2)}
+  .tel-pie .mas{display:none}
+  .app-tambien{margin-top:28px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.tel-pantalla .cap{transition:none}}

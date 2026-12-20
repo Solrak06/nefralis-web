@@ -2,6 +2,7 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.9',f:'20 de diciembre de 2026',t:'La app, de verdad',p:['La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.','M:Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.']},
  {v:'8.8',f:'20 de diciembre de 2026',t:'Más limpio en el móvil',p:['En Ejercicios, el buscador y la lista van primero; tu nivel y tu perfil, debajo.','M:En esta página, la etiqueta solo aparece en las mejoras y los arreglos: lo nuevo ya no lleva una pastilla en cada línea.']},
  {v:'8.7',f:'20 de diciembre de 2026',t:'Menos trabajo al abrir',p:['Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.','Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.']},
  {v:'8.6',f:'20 de diciembre de 2026',t:'La portada, al instante',p:['La portada (o la sección del enlace) se ve sin esperar a que cargue el código, y sin fundido la primera vez.']},

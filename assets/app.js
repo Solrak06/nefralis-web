@@ -2178,73 +2178,36 @@ function pintarHerr(id){
 }
 
 /* ═════════════ La app: móvil interactivo, insignias, Analytics ═════════════ */
+/* v8.9 · capturas reales de la app (Imágenes/Capturas_PlayStore/originales, en assets/app/*.webp) en un móvil.
+   Cada fila del índice enseña su pantalla; en el móvil se cambia también deslizando sobre el teléfono. */
 const ZONAS=[
- {id:'sesion',ic:'pesa',t:'Sesión',d:'Apunta series sin pensar. El récord se calcula por 1RM estimado.',mas:['Desliza para cambiar de ejercicio; añade otro justo después del actual.','Avisa con “Comprueba esto” si una serie parece un dedo de más.','Al terminar, una línea opcional: “¿Cómo ha ido?”.'],nav:0},
- {id:'inicio',ic:'calendario',t:'Inicio y racha',d:'Calendario, racha y lo de hoy de un vistazo.',mas:['Toca la racha: la llama prende y los días aparecen uno a uno.','Peso, nutrición, salud, diario y tareas de cada día en el mismo sitio.','La racha celebra la continuidad; no castiga el descanso.'],nav:2},
- {id:'nutricion',ic:'nutri',t:'Nutrición',d:'Anillo de kcal con rango, macros, agua y análisis con IA.',mas:['Foto, galería, código de barras, a mano o repetir una comida.','10 análisis de IA al día; lo que propone, lo revisas tú.','Tu entrenador puede proponerte un plan; tú lo aceptas o no.'],nav:3},
- {id:'social',ic:'social',t:'Social',d:'Amigos, gymbros, entrenador y un muro sin ranking agresivo.',mas:['Mira a tu gymbro entrenar en directo y entrenad juntos.','Reacciones propias, comentarios y bloqueo sin aviso.','“Ver mi perfil como…” amigo, gymbro o entrenador.'],nav:4},
- {id:'alarma',ic:'alarma',t:'Avisos y alarmas',d:'Recordatorios con plan y alarmas con misión.',mas:['Misiones para apagar la alarma: matemáticas, agitar, frase o memoria.','Horas tranquilas y pausa de avisos sin tocar tu configuración.','Si ya entrenaste hoy, no suena.'],nav:2},
- {id:'resumen',ic:'resumen',t:'Resumen mensual',d:'Tu mes en una imagen lista para compartir.',mas:['Cuatro cifras con ▲/▼ frente al mes anterior.','Récords “antes → ahora” y calendario a todo lo ancho.','Eliges qué partes salen; el orden es fijo.'],nav:4}
+ {id:'sesion',t:'Sesión',d:'Kilos y repeticiones de cada serie, con tu récord y la última sesión delante.',mas:['Desliza para cambiar de ejercicio o añade otro justo después.','Avisa si una serie parece un dedo de más.','Cronómetro de la sesión y guardado automático.'],alt:'Sesión de Torso · Fuerza en curso: press banca con barra, récord 82,5 kg × 5, última sesión y tres series apuntadas.'},
+ {id:'record',t:'Récords',d:'Tu mejor marca y el 1RM estimado de cada ejercicio, con su gráfica.',mas:['El récord se calcula por 1RM estimado, no solo por el peso.','La tendencia dice si vas subiendo.'],alt:'Detalle de press banca con barra: mejor marca 82,5 kg × 5, 1RM estimado 94,5 kg y la gráfica de su progresión.'},
+ {id:'hoy',t:'Hoy',d:'El entreno, la nutrición y las tareas del día en una sola pantalla.',mas:['Peso, salud, diario y tareas de cada día en el mismo sitio.'],alt:'Inicio de la app: racha de 2 días, entreno de hoy Torso · Fuerza, nutrición del día y tareas.'},
+ {id:'calendario',t:'Constancia',d:'Cada entreno, marcado en el calendario. Y tu racha.',mas:['La racha celebra la continuidad; no castiga el descanso.'],alt:'Calendario mensual de octubre con los días entrenados marcados y la racha.'},
+ {id:'rutinas',t:'Rutinas',d:'Tu semana con la rutina de cada día; lo hecho, marcado.',mas:['Plantillas o tu propio plan, día a día.'],alt:'Vista de la semana: la rutina de cada día, las ya hechas con check y el día de descanso.'},
+ {id:'nutricion',t:'Nutrición',d:'Calorías con rango, macros y cada comida del día.',mas:['Foto, galería, código de barras, a mano o repetir una comida.','10 análisis de IA al día; lo que propone, lo revisas tú.'],alt:'Nutrición de hoy: anillo de 1.019 kcal de un objetivo de 2.850 a 3.150, macros, peso corporal y el desayuno.'},
+ {id:'peso',t:'Peso',d:'La media de tus pesajes y hacia dónde va la tendencia.',mas:[],alt:'Peso corporal: 77,7 kg de media de 7 pesajes, ha bajado 0,4 kg, con la gráfica de evolución.'},
+ {id:'musculos',t:'Músculos',d:'Cada músculo, puntuado por escalones: de Iniciado a Titán.',mas:[],alt:'Progreso muscular por nivel: cinco de trece músculos puntuados y el escalón de cada uno.'}
 ];
-const NAVP=['EJERCICIOS','RUTINAS','INICIO','NUTRICIÓN','SOCIAL'];
-$('#tabsApp').innerHTML=ZONAS.map((z,i)=>`<button class="tab-app" role="tab" aria-selected="${i===0}" aria-controls="pantalla" data-z="${z.id}"><span class="ic">${svg(z.ic)}</span><span><span class="t">${z.t}</span><span class="d">${z.d}</span><span class="mas">${z.mas.map(m=>'· '+m).join('<br>')}</span></span></button>`).join('');
-$('#tabsApp').onclick=e=>{const b=e.target.closest('.tab-app');if(!b)return;$$('.tab-app').forEach(x=>x.setAttribute('aria-selected',x===b));pintarZona(b.dataset.z)};
-function marco(z,titulo,cuerpo){const a=new Date();return `<div class="p-estado"><span class="num">${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}</span><span>●●● ▮</span></div>
-  <div class="p-top"><i>${svg('medalla')}</i><span>${titulo}</span><i>${svg('ajustes')}</i></div><div class="p-cuerpo">${cuerpo}</div>
-  <div class="p-nav">${NAVP.map((n,i)=>`<span class="${i===z.nav?'on':''}">${n}</span>`).join('')}</div>`}
-const mock={series:[[60,10],[80,8]]};
-function pintarZona(id){
-  const z=ZONAS.find(x=>x.id===id)||ZONAS[0],P=$('#pantalla');
-  if(id==='sesion'){
-    const base=rm(80,8);
-    const filas=()=>{let mejor=base;return mock.series.map(([k,r],i)=>{const v=rm(k,r);const pr=v&&v>mejor;if(pr)mejor=v;return `<div class="p-card p-row" style="padding:7px 10px"><span class="p-tenue num">${i+1}</span><span class="num">${fmtKg(k)} kg × ${r}</span><span class="num">${v?fmt(v):'—'}${pr?'<span class="pr-tag">PR</span>':''}</span></div>`}).join('')};
-    P.innerHTML=marco(z,'SESIÓN',`<span class="p-sub">Empuje · ejercicio 1 de 5</span>
-      <div class="p-card" style="display:flex;gap:10px;align-items:center"><img loading="lazy" src="assets/musculos/pecho.webp" alt="" style="width:40px;height:40px;border-radius:50%"><div><b>PRESS BANCA CON BARRA</b><div class="p-tenue">1RM est. de referencia: ${fmt(base)} kg</div></div></div>
-      <div id="mLista" style="display:flex;flex-direction:column;gap:5px">${filas()}</div>
-      <form id="mForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px" autocomplete="off"><input id="mKg" class="input" style="min-height:36px;padding:6px 8px;font-size:13px" inputmode="decimal" aria-label="Kilos" value="82.5"><input id="mR" class="input" style="min-height:36px;padding:6px 8px;font-size:13px" inputmode="numeric" aria-label="Repeticiones" value="7"><button class="p-btn" type="submit">+ Serie</button></form>
-      <p class="p-tenue">Prueba 82,5 × 7: su 1RM estimado supera al de 80 × 8 y sale PR.</p>`);
-    $('#mForm').onsubmit=e=>{e.preventDefault();const k=+$('#mKg').value.replace(',','.'),r=+$('#mR').value;if(!(k>0&&r>0))return;
-      const antes=Math.max(base,...mock.series.map(([a,b])=>rm(a,b)||0));mock.series.push([k,r]);$('#mLista').innerHTML=filas();
-      const v=rm(k,r);if(r>12)toast('Más de 12 reps: no cuenta como PR');else if(v>antes){toast('Nuevo récord: '+fmt(v)+' kg de 1RM estimado');celebrar(P)}};
-  }
-  if(id==='inicio'){
-    const hoy=new Date(),y=hoy.getFullYear(),m=hoy.getMonth(),d0=(new Date(y,m,1).getDay()+6)%7,dias=new Date(y,m+1,0).getDate();
-    const ent=new Set();for(let d=1;d<=hoy.getDate();d++)if([1,2,4,5].includes((d0+d-1)%7)||d>hoy.getDate()-4)ent.add(d);
-    P.innerHTML=marco(z,'NEFRALIS',`<button class="p-card" id="mRacha" type="button" style="display:flex;gap:10px;align-items:center;text-align:left;border:0;width:100%"><span style="color:#F08A3C">${svg('llama',1.6).replace('<svg','<svg style="width:34px;height:34px"')}</span><span><span class="p-tenue">RACHA</span><br><b id="mRachaN" style="font-size:24px" class="num">12</b> <span class="p-tenue">días</span></span></button>
-      <span class="p-sub">${hoy.toLocaleDateString('es-ES',{month:'long'}).toUpperCase()}</span>
-      <div class="p-card"><div class="cal">${'LMXJVSD'.split('').map(x=>`<b>${x}</b>`).join('')}${'<span class="vacio">.</span>'.repeat(d0)}${Array.from({length:dias},(_,i)=>`<span class="${ent.has(i+1)?'h':''} ${i+1===hoy.getDate()?'hoy':''}">${i+1}</span>`).join('')}</div></div>
-      <div class="p-card p-row"><span>Peso</span><b class="num">78,4 kg</b></div><div class="p-card p-row"><span>Nutrición</span><span class="num">2.140 kcal · <span style="color:var(--ok)">en rango</span></span></div>`);
-    $('#mRacha').onclick=()=>{let i=0;const n=$('#mRachaN'),t=setInterval(()=>{n.textContent=++i;if(i>=12){clearInterval(t);celebrar(P)}},60)};
-  }
-  if(id==='nutricion'){
-    let quedan=10;
-    P.innerHTML=marco(z,'NUTRICIÓN',`<div class="p-card" style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 80 80" width="88" height="88" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" style="stroke:var(--inner)" stroke-width="8"/><circle cx="40" cy="40" r="32" fill="none" style="stroke:var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="161 201" transform="rotate(-90 40 40)"/><text x="40" y="44" text-anchor="middle" style="fill:var(--fg);font:800 14px var(--f-sans)">1.720</text></svg>
-      <div style="flex:1;display:flex;flex-direction:column;gap:5px"><div class="macro"><span>Proteína</span><span class="barra"><i style="width:78%;background:var(--protein)"></i></span><span class="num">118 g</span></div><div class="macro"><span>Hidratos</span><span class="barra"><i style="width:64%;background:var(--carbs)"></i></span><span class="num">190 g</span></div><div class="macro"><span>Grasas</span><span class="barra"><i style="width:55%;background:var(--fat)"></i></span><span class="num">52 g</span></div><span class="p-tenue">Rango 2.050–2.260 kcal</span></div></div>
-      <div class="escaner"><div class="plato"></div><div class="linea"></div></div><button class="p-btn" type="button" id="mIA">Analizar con IA</button><p class="p-tenue" id="mIARes" style="text-align:center">Te quedan 10 análisis de IA hoy</p>`);
-    $('#mIA').onclick=()=>{if(quedan<=0){toast('Sin análisis hoy: usa código de barras o apúntalo a mano');return}quedan--;$('#mIARes').textContent='Analizando…';setTimeout(()=>{const el=$('#mIARes');if(el)el.innerHTML=`<b style="color:var(--fg)">Pollo, arroz y ensalada</b> · ≈ 640 kcal · confianza alta<br>Te quedan ${quedan} análisis de IA hoy`},1300)};
-  }
-  if(id==='social'){
-    P.innerHTML=marco(z,'SOCIAL',`<span class="p-sub">Mis gymbros</span><div class="p-card p-row"><span style="display:flex;gap:8px;align-items:center"><span class="avatar">LU</span><span><b>Lucía</b><br><span class="vivo">ENTRENANDO · TORSO</span></span></span><button class="p-btn sec" type="button" id="mJuntos">Juntos</button></div>
-      <span class="p-sub">Muro</span><div class="p-card"><div style="display:flex;gap:8px;align-items:center"><span class="avatar">DI</span><b>Diego</b><span class="p-tenue">· hace 2 h</span></div><p style="margin:6px 0">Peso muerto: <b class="num">160 kg × 3</b>. Antes 150 × 3. Despacio, pero sale.</p><div class="fila-btns" style="gap:6px" id="mReac">${['💪 4','🔥 2','👏 7'].map(r=>`<button class="chip" type="button" style="min-height:28px;padding:2px 10px;font-size:11px">${r}</button>`).join('')}</div></div>
-      <div class="p-card"><b>Tu entrenador</b> <span class="p-tenue">· comentó tu sesión</span><p style="margin-top:4px">Buena bajada en la sentadilla. La semana que viene, mismo peso y una repetición más.</p></div>`);
-    $('#mReac').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=b.textContent.replace(/\d+/,n=>+n+(on?1:-1))};
-    $('#mJuntos').onclick=()=>toast('Invitación enviada a Lucía');
-  }
-  if(id==='alarma'){
-    const a=6+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*7);let val='';
-    P.innerHTML=marco(z,'ALARMA',`<div style="text-align:center"><div style="font-size:42px;font-weight:300" class="num">07:00</div><div style="font-family:var(--f-display);letter-spacing:.2em">HOY TOCA: PIERNA</div></div>
-      <div class="p-card"><span class="p-tenue">MISIÓN · MATEMÁTICAS</span><div class="mision-num">${a} × ${b}</div><div class="mision-num" id="mVal" style="font-size:20px;color:var(--accent);min-height:28px">&nbsp;</div></div>
-      <div class="teclado" id="mTec">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>`);
-    $('#mTec').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;if(k==='⌫')val=val.slice(0,-1);else if(k==='OK'){if(+val===a*b){$('#mVal').textContent='Apagada. Buen día.';celebrar(P);return}toast('No es correcto');val=''}else if(val.length<3)val+=k;$('#mVal').textContent=val||' '};
-  }
-  if(id==='resumen'){
-    const mes=new Date(new Date().getFullYear(),new Date().getMonth()-1,1).toLocaleDateString('es-ES',{month:'long'}).toUpperCase();
-    P.innerHTML=marco(z,'RESUMEN',`<div style="text-align:center;font-family:var(--f-display);font-size:28px;letter-spacing:.14em">‹ ${mes} ›</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${[['Sesiones','16','▲ 3'],['Volumen','48,2 t','▲ 6 %'],['Récords','7','▲ 2'],['Racha máx.','9 días','▼ 1']].map(([a,b,c])=>`<div class="p-card"><span class="p-tenue">${a}</span><br><b style="font-size:16px" class="num">${b}</b> <span style="font-size:9.5px;font-weight:800;color:${c[0]==='▲'?'var(--ok)':'var(--danger)'}">${c}</span></div>`).join('')}</div>
-      <span class="p-sub">Récords</span><div class="p-card p-row"><span>Press banca</span><span class="num">80 × 8 → <b>82,5 × 7</b></span></div><div class="p-card p-row"><span>Sentadilla</span><span class="num">100 × 5 → <b>105 × 5</b></span></div>`);
-  }
+let zonaApp=0;
+const masHTML=z=>z.mas.length?`<span class="mas">${z.mas.map(m=>`<span>${esc(m)}</span>`).join('')}</span>`:'';
+$('#tabsApp').innerHTML=ZONAS.map((z,i)=>`<button class="fila-app" type="button" role="tab" id="tab-${z.id}" aria-selected="${i===0}" aria-controls="pantalla" tabindex="${i===0?0:-1}" data-z="${z.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="cuerpo"><span class="t">${z.t}</span><span class="d">${z.d}</span>${masHTML(z)}</span></button>`).join('');
+$('#pantalla').innerHTML=ZONAS.map((z,i)=>`<img loading="lazy" class="cap${i===0?' on':''}" data-src="assets/app/${z.id}.webp" alt="${esc(z.alt)}" width="600" height="1333" decoding="async"${i?' aria-hidden="true"':''}>`).join('');
+function verZona(i,foco){
+  zonaApp=(i+ZONAS.length)%ZONAS.length;const z=ZONAS[zonaApp];
+  $$('#tabsApp .fila-app').forEach((b,k)=>{const on=k===zonaApp;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&foco)b.focus()});
+  $$('#pantalla .cap').forEach((im,k)=>{im.classList.toggle('on',k===zonaApp);if(k===zonaApp)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true')});
+  $('#pantalla').setAttribute('aria-labelledby','tab-'+z.id);
+  $('#appPie').innerHTML=`<span class="t">${z.t}</span><span class="d">${z.d}</span>${masHTML(z)}`;
+  const l=$('#tabsApp'),b=l.children[zonaApp];if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:reducido?'auto':'smooth'});
 }
-alEntrar.app=()=>{if(!$('#pantalla').innerHTML)pintarZona('sesion')};
+$('#tabsApp').onclick=e=>{const b=e.target.closest('.fila-app');if(b)verZona([...b.parentNode.children].indexOf(b))};
+$('#tabsApp').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(e.key==='Home'||e.key==='End'){e.preventDefault();verZona(e.key==='Home'?0:ZONAS.length-1,true)}else if(d){e.preventDefault();verZona(zonaApp+d,true)}};
+{let x0=null;const t=$('#pantalla');t.addEventListener('pointerdown',e=>{x0=e.clientX},{passive:true});
+ t.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)verZona(zonaApp+(dx<0?1:-1))},{passive:true});}
+verZona(0);
+alEntrar.app=()=>{$$('#pantalla img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
 
 /* insignias de la app (data/Insignia.kt) */
 const RANGOS_M={bronce:['#C98A55','#7A4A26','Bronce'],plata:['#E3E6EA','#8E959E','Plata'],oro:['#E6C77A','#9A7428','Oro'],platino:['#DDEFF5','#6FA3B5','Platino']};
@@ -2262,6 +2225,7 @@ $('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musc
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.9',f:'20 de diciembre de 2026',t:'La app, de verdad',p:['La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.','M:Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.']},
  {v:'8.8',f:'20 de diciembre de 2026',t:'Más limpio en el móvil',p:['En Ejercicios, el buscador y la lista van primero; tu nivel y tu perfil, debajo.','M:En esta página, la etiqueta solo aparece en las mejoras y los arreglos: lo nuevo ya no lleva una pastilla en cada línea.']},
  {v:'8.7',f:'20 de diciembre de 2026',t:'Menos trabajo al abrir',p:['Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.','Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.']},
  {v:'8.6',f:'20 de diciembre de 2026',t:'La portada, al instante',p:['La portada (o la sección del enlace) se ve sin esperar a que cargue el código, y sin fundido la primera vez.']},
