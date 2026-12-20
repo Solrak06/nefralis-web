@@ -9,6 +9,12 @@ import os, json, re, html, shutil, unicodedata, datetime
 
 BASE = 'https://solrak06.github.io/nefralis-web/'
 web = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import hashlib
+def _huella(rel):
+    # v9.2: versión en la URL para que nadie se quede con el estilo o el código de antes en caché
+    with open(os.path.join(web, rel), 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+V_CSS, V_JS = _huella('assets/sitio.css'), _huella('assets/sitio.js')
 FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
 cargar = lambda n: json.load(open(os.path.join(web, 'datos', n), encoding='utf8'))
 HOY = datetime.date.today().isoformat()
@@ -182,7 +188,7 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="{r}assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <style>{FUENTES.replace('url(assets/', 'url(' + r + 'assets/')}</style>
-<link rel="stylesheet" href="{r}assets/sitio.css">
+<link rel="stylesheet" href="{r}assets/sitio.css?v={V_CSS}">
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '</script>' for x in lds)}
 </head>
 <body data-seccion="{sec}">
@@ -201,7 +207,7 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
   <p>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
 <nav class="s-bajo" aria-label="Secciones">{''.join(f'<a href="{r}{k}/"{" aria-current=page" if k == sec else ""}>{IC[k]}{n}</a>' for k, n in NAV)}<a href="{r}#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></svg>La app</a></nav>
-<script src="{r}assets/sitio.js" defer></script>
+<script src="{r}assets/sitio.js?v={V_JS}" defer></script>
 </body>
 </html>
 '''

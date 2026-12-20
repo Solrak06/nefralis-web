@@ -647,3 +647,12 @@ html.sitio{--f-sans:"Roboto",system-ui,"Segoe UI",sans-serif}
 .s-hero h1{font-family:"Anton","Arial Narrow",Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em!important;line-height:1!important;font-size:clamp(40px,5vw,72px)!important;color:#F4F1EA}
 .s-hero h1 em,.s-hero h1 .s-kcal{color:#4DB6DC}
 .w-nivel b{color:#E0A75E}
+@media (max-width:560px){
+  .s-tabla-caja table{font-size:13px;min-width:0!important;width:100%}
+  .s-tabla-caja th,.s-tabla-caja td{padding:10px 5px!important;white-space:nowrap}
+  .s-tabla-caja th{font-size:11.5px!important;letter-spacing:0!important;text-transform:none!important}
+  .s-tabla-caja th:first-child{white-space:normal;width:64px}
+  .s-tabla-caja td:first-child,.s-tabla-caja th:first-child{padding-left:12px!important}
+}
+/* barra inferior igual que la de la web principal */
+.s-bajo a{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:500!important}
