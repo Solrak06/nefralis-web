@@ -1982,7 +1982,7 @@ const HERR=[
  ['rir','nivel','Cargas por RIR','Tabla de pesos según reps y reserva'],
  ['discos','disco','Discos por lado','La barra cargada, en kg o en libras'],
  ['aprox','escalera','Calentamiento','Series de aproximación con discos'],
- ['nivel','medalla','Nivel de fuerza','Los diez niveles de la app con tu peso'],
+ ['nivel','medalla','Nivel de fuerza','Los 12 escalones de la app con tu peso'],
  ['dots','resumen','Total y DOTS','Sentadilla, banca y muerto, comparables'],
  ['intervalos','alarma','Intervalos','EMOM, Tabata, AMRAP o a tu medida'],
  ['descanso','reloj','Descanso','Cuenta atrás entre series'],
@@ -2065,7 +2065,7 @@ function pintarHerr(id){
   }
   if(id==='nivel'){
     const ops=CAT.filter(e=>e.h&&e.u==='RATIO_PESO_CORPORAL'&&!e.b).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');
-    H.innerHTML=`<h3>Nivel de fuerza</h3><p class="desc">Los diez niveles de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
+    H.innerHTML=`<h3>Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
     <div class="campos"><div class="campo" style="flex-basis:240px"><label for="nE">Ejercicio</label><select id="nE">${ops}</select></div>
     <div class="campo"><label for="nKg">Peso (kg)</label><input id="nKg" type="number" inputmode="decimal" value="${leerLS('nKg',100)}"></div>
     <div class="campo"><label for="nR">Repeticiones</label><input id="nR" type="number" inputmode="numeric" value="${leerLS('nR',1)}" min="1" max="12"></div></div>
@@ -2187,25 +2187,29 @@ function pintarHerr(id){
 /* v8.9 · capturas reales de la app (Imágenes/Capturas_PlayStore/originales, en assets/app/*.webp) en un móvil.
    Cada fila del índice enseña su pantalla; en el móvil se cambia también deslizando sobre el teléfono. */
 const ZONAS=[
- {id:'sesion',t:'Sesión',d:'Kilos y repeticiones de cada serie, con tu récord y la última sesión delante.',mas:['Desliza para cambiar de ejercicio o añade otro justo después.','Avisa si una serie parece un dedo de más.','Cronómetro de la sesión y guardado automático.'],alt:'Sesión de Torso · Fuerza en curso: press banca con barra, récord 82,5 kg × 5, última sesión y tres series apuntadas.'},
- {id:'record',t:'Récords',d:'Tu mejor marca y el 1RM estimado de cada ejercicio, con su gráfica.',mas:['El récord se calcula por 1RM estimado, no solo por el peso.','La tendencia dice si vas subiendo.'],alt:'Detalle de press banca con barra: mejor marca 82,5 kg × 5, 1RM estimado 94,5 kg y la gráfica de su progresión.'},
- {id:'hoy',t:'Hoy',d:'El entreno, la nutrición y las tareas del día en una sola pantalla.',mas:['Peso, salud, diario y tareas de cada día en el mismo sitio.'],alt:'Inicio de la app: racha de 2 días, entreno de hoy Torso · Fuerza, nutrición del día y tareas.'},
- {id:'calendario',t:'Constancia',d:'Cada entreno, marcado en el calendario. Y tu racha.',mas:['La racha celebra la continuidad; no castiga el descanso.'],alt:'Calendario mensual de octubre con los días entrenados marcados y la racha.'},
- {id:'rutinas',t:'Rutinas',d:'Tu semana con la rutina de cada día; lo hecho, marcado.',mas:['Plantillas o tu propio plan, día a día.'],alt:'Vista de la semana: la rutina de cada día, las ya hechas con check y el día de descanso.'},
- {id:'nutricion',t:'Nutrición',d:'Calorías con rango, macros y cada comida del día.',mas:['Foto, galería, código de barras, a mano o repetir una comida.','10 análisis de IA al día; lo que propone, lo revisas tú.'],alt:'Nutrición de hoy: anillo de 1.019 kcal de un objetivo de 2.850 a 3.150, macros, peso corporal y el desayuno.'},
- {id:'peso',t:'Peso',d:'La media de tus pesajes y hacia dónde va la tendencia.',mas:[],alt:'Peso corporal: 77,7 kg de media de 7 pesajes, ha bajado 0,4 kg, con la gráfica de evolución.'},
- {id:'musculos',t:'Músculos',d:'Cada músculo, puntuado por escalones: de Iniciado a Titán.',mas:[],alt:'Progreso muscular por nivel: cinco de trece músculos puntuados y el escalón de cada uno.'}
+ {id:'sesion',h:['Apunta','cada serie.'],k:'c',dato:{e:'Serie 2 · Press banca',v:'82,5',u:'kg × 5',s:'Récord: 82,5 kg × 5'},t:'Sesión',d:'Kilos y repeticiones de cada serie, con tu récord y la última sesión delante.',mas:['Desliza para cambiar de ejercicio o añade otro justo después.','Avisa si una serie parece un dedo de más.','Cronómetro de la sesión y guardado automático.'],alt:'Sesión de Torso · Fuerza en curso: press banca con barra, récord 82,5 kg × 5, última sesión y tres series apuntadas.'},
+ {id:'record',h:['Bate tu','récord.'],k:'o',dato:{e:'1RM estimado · Press banca',v:'94,5',u:'kg',g:1},t:'Récords',d:'Tu mejor marca y el 1RM estimado de cada ejercicio, con su gráfica.',mas:['El récord se calcula por 1RM estimado, no solo por el peso.','La tendencia dice si vas subiendo.'],alt:'Detalle de press banca con barra: mejor marca 82,5 kg × 5, 1RM estimado 94,5 kg y la gráfica de su progresión.'},
+ {id:'hoy',h:['Tu día,','de un vistazo.'],k:'c',dato:{e:'Entreno de hoy',v:'21',u:'series',s:'Torso · Fuerza · 9,9/10'},t:'Hoy',d:'El entreno, la nutrición y las tareas del día en una sola pantalla.',mas:['Peso, salud, diario y tareas de cada día en el mismo sitio.'],alt:'Inicio de la app: racha de 2 días, entreno de hoy Torso · Fuerza, nutrición del día y tareas.'},
+ {id:'calendario',h:['Cada','entreno.'],k:'c',dato:{e:'Racha actual',v:'2',u:'días',s:'Octubre, marcado día a día'},t:'Constancia',d:'Cada entreno, marcado en el calendario. Y tu racha.',mas:['La racha celebra la continuidad; no castiga el descanso.'],alt:'Calendario mensual de octubre con los días entrenados marcados y la racha.'},
+ {id:'rutinas',h:['Tu plan.','Cada día.'],k:'c',dato:{e:'Hecho esta semana',v:'2',u:'rutinas',s:'Pierna · Fuerza y Torso · Volumen'},t:'Rutinas',d:'Tu semana con la rutina de cada día; lo hecho, marcado.',mas:['Plantillas o tu propio plan, día a día.'],alt:'Vista de la semana: la rutina de cada día, las ya hechas con check y el día de descanso.'},
+ {id:'nutricion',h:['Cada','caloría.'],k:'c',dato:{e:'Nutrición de hoy',v:'1.019',u:'kcal',b:36,s:'Objetivo: 2.850–3.150 kcal'},t:'Nutrición',d:'Calorías con rango, macros y cada comida del día.',mas:['Foto, galería, código de barras, a mano o repetir una comida.','10 análisis de IA al día; lo que propone, lo revisas tú.'],alt:'Nutrición de hoy: anillo de 1.019 kcal de un objetivo de 2.850 a 3.150, macros, peso corporal y el desayuno.'},
+ {id:'peso',h:['Cada','kilo.'],k:'c',dato:{e:'Peso · media de 7 pesajes',v:'77,7',u:'kg',s:'Ha bajado 0,4 kg'},t:'Peso',d:'La media de tus pesajes y hacia dónde va la tendencia.',mas:[],alt:'Peso corporal: 77,7 kg de media de 7 pesajes, ha bajado 0,4 kg, con la gráfica de evolución.'},
+ {id:'musculos',h:['Cada músculo,','puntuado.'],k:'o',dato:{e:'Dorsales',v:'Legionario',u:'',s:'5 de 13 músculos puntuados',oro:1},t:'Músculos',d:'Cada músculo, puntuado por escalones: de Iniciado a Titán.',mas:[],alt:'Progreso muscular por nivel: cinco de trece músculos puntuados y el escalón de cada uno.'}
 ];
 let zonaApp=0;
 const masHTML=z=>z.mas.length?`<span class="mas">${z.mas.map(m=>`<span>${esc(m)}</span>`).join('')}</span>`:'';
-$('#tabsApp').innerHTML=ZONAS.map((z,i)=>`<button class="fila-app" type="button" role="tab" id="tab-${z.id}" aria-selected="${i===0}" aria-controls="pantalla" tabindex="${i===0?0:-1}" data-z="${z.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="cuerpo"><span class="t">${z.t}</span><span class="d">${z.d}</span>${masHTML(z)}</span></button>`).join('');
+$('#tabsApp').innerHTML=ZONAS.map((z,i)=>`<button class="fila-app" type="button" role="tab" id="tab-${z.id}" aria-selected="${i===0}" aria-controls="pantalla" tabindex="${i===0?0:-1}" data-z="${z.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${z.t}</span></button>`).join('');
+/* v9.2: el capítulo como en el tráiler (antetítulo numerado, titular de dos líneas y una tarjeta con un dato de la captura) */
+const CURVA='<svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M2 30 L18 26 L30 27 L44 20 L58 22 L72 15 L86 16 L100 9 L118 4"/></svg>';
+const capHTML=(z,i)=>`<span class="intro-ante${z.k==='o'?' oro':''}">${String(i+1).padStart(2,'0')} · ${esc(z.t)}</span><h2 class="titulo-cond"><span>${esc(z.h[0])}</span> <span class="${z.k==='o'?'clave-oro':'clave'}">${esc(z.h[1])}</span></h2><p class="d">${esc(z.d)}</p>${z.mas.length?`<ul class="mas">${z.mas.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}`;
+const datoHTML=d=>`<span>${esc(d.e)}</span><b class="${d.oro?'oro':''}">${esc(d.v)}${d.u?`<small>${esc(d.u)}</small>`:''}</b>${d.g?CURVA:''}${d.b?`<i class="barra"><i style="width:${d.b}%"></i></i>`:''}${d.s?`<em>${esc(d.s)}</em>`:''}`;
 $('#pantalla').innerHTML=ZONAS.map((z,i)=>`<img loading="lazy" class="cap${i===0?' on':''}" data-src="assets/app/${z.id}.webp" alt="${esc(z.alt)}" width="600" height="1333" decoding="async"${i?' aria-hidden="true"':''}>`).join('');
 function verZona(i,foco){
   zonaApp=(i+ZONAS.length)%ZONAS.length;const z=ZONAS[zonaApp];
   $$('#tabsApp .fila-app').forEach((b,k)=>{const on=k===zonaApp;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&foco)b.focus()});
   $$('#pantalla .cap').forEach((im,k)=>{im.classList.toggle('on',k===zonaApp);if(k===zonaApp)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true')});
   $('#pantalla').setAttribute('aria-labelledby','tab-'+z.id);
-  $('#appPie').innerHTML=`<span class="t">${z.t}</span><span class="d">${z.d}</span>${masHTML(z)}`;
+  $('#appPie').innerHTML=capHTML(z,zonaApp);const dt=$('#appDato');dt.innerHTML=datoHTML(z.dato);dt.classList.remove('entra');void dt.offsetWidth;dt.classList.add('entra');
   const l=$('#tabsApp'),b=l.children[zonaApp];if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:reducido?'auto':'smooth'});
 }
 $('#tabsApp').onclick=e=>{const b=e.target.closest('.fila-app');if(b)verZona([...b.parentNode.children].indexOf(b))};
@@ -2231,6 +2235,7 @@ if($('#romanos'))$('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Réco
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'9.2',f:'20 de diciembre de 2026',t:'Con el lenguaje del tráiler',p:['La portada dice en una frase lo que ofrece la web, con el buscador de alimentos y ejercicios en el primer pantallazo.','Titulares como los del tráiler: dos líneas, la segunda en cian, o en oro para récords y escalones.','Los 12 escalones, de Iniciado a Titán, ahora también en la portada.','La app se cuenta por capítulos, del 01 · Sesión al 08 · Músculos, cada uno con su captura y un dato real.','Las páginas de alimentos y ejercicios tienen la misma cabecera que la web y ya no esconden secciones plegadas.']},
  {v:'9.1',f:'20 de diciembre de 2026',t:'Fichas e ítems como en la app',p:['Los ejercicios, las tarjetas de la portada y las opciones del generador son ahora filas como las de la app: icono en su casilla, nombre, dato y flecha.','La ficha de cada ejercicio se rehace: panel con el mapa muscular, la técnica en tarjetas y los 12 escalones de la app, de Iniciado a Titán, con su figura.','La web usa Roboto, la misma letra que la app.']},
  {v:'9.0',f:'20 de diciembre de 2026',t:'Como dentro de la app',p:['Menos ruido: fuera las secciones de métricas y mitos de Aprende, el programa de escritorio y el tráiler repetido de La app.','La web adopta la estética de la app: la estatua en gris de fondo, tarjetas grafito, títulos en letra recta y espaciada, y el cian de Nefralis.','Las siluetas de la app (el ánfora, el laurel, el reloj de sol, el búho…) marcan cada tarjeta principal, igual que en la app.','La portada enseña la pantalla de Inicio de la app, y las páginas de alimentos y ejercicios llevan el mismo estilo.']},
  {v:'8.9',f:'20 de diciembre de 2026',t:'La app, de verdad',p:['La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.','M:Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.']},
@@ -2605,7 +2610,7 @@ pintarDestacados();
 /* cómo leer las métricas (dossier, sección 35) */
 const METRICAS=[
  ['1RM estimado','Una estimación de tu máximo a una repetición, con la media de Epley y Brzycki y solo con series de 1 a 12 repeticiones.','Que equivale a una prueba máxima real. Puede variar varios kilos.','Los PR se marcan cuando tu 1RM estimado supera tu mejor marca anterior.'],
- ['Nivel de fuerza','Dónde está tu marca frente a estándares de gimnasio para tu sexo y peso corporal, en diez niveles.','Un diagnóstico de lo que vales ni una comparación justa entre cuerpos distintos.','Cada ficha de la biblioteca enseña los diez umbrales con tu peso.'],
+ ['Nivel de fuerza','Dónde está tu marca frente a estándares de gimnasio para tu sexo y peso corporal, en los 12 escalones de la app.','Un diagnóstico de lo que vales ni una comparación justa entre cuerpos distintos.','Cada ficha de la biblioteca enseña los diez umbrales con tu peso.'],
  ['Volumen','Las series de trabajo que haces por músculo y semana; los músculos que ayudan cuentan media serie.','Que más volumen siempre es mejor. Hay un punto a partir del cual cuesta recuperar.','El constructor marca un rango orientativo según tu objetivo y tu nivel.'],
  ['Tonelaje','La suma de kilos por repeticiones de una sesión o una semana. Sirve para ver tendencias.','Que puedas comparar ejercicios distintos o a dos personas por esa cifra.','El historial lo enseña por semanas.'],
  ['Racha y constancia','Los días o semanas seguidos en los que has entrenado. Una sesión registrada cuenta; una serie suelta, no.','Que descansar es fracasar. Un descanso planificado no rompe nada importante.','El mapa de constancia mira semanas, no días sueltos.'],

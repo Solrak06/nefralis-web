@@ -183,3 +183,8 @@ Dura 6,75 s. Es una composición de **Remotion** que se reproduce en vivo en la 
 - **Tipografía de reserva:** `Cinzel Reserva` (en `assets/sitio.css`) es Georgia negrita al 107,5 %; evita el salto de los títulos
   cuando llega Cinzel. Si se cambia la tipografía de los títulos, hay que volver a medir ese porcentaje.
 - **Estilos:** lo nuevo de la web principal va en `fuente/styles_v61.css` (se carga el último).
+
+## v9.2 · Con el lenguaje del tráiler (20/12/2026)
+- `fuente/styles_v92_trailer.css`: portada (titular Anton, haces cian, rejilla en perspectiva, tarjetas `.dato-flota` con datos de las capturas), sección `.esc12` (los 12 escalones teñidos de oro con máscara CSS sobre `assets/escalones/*.webp`) y La app por capítulos (`.vitrina-app.v92`).
+- Anton (OFL) en `assets/fuentes/anton-normal-5.woff2`, solo para titulares grandes; el resto sigue en Roboto.
+- `generar_paginas.py`: las secciones de las páginas sueltas quedan abiertas (solo «Preguntas frecuentes» se pliega). `assets/sitio.css`: cabecera igual que la de la web principal.

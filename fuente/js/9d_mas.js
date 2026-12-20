@@ -15,7 +15,7 @@ pintarDestacados();
 /* cómo leer las métricas (dossier, sección 35) */
 const METRICAS=[
  ['1RM estimado','Una estimación de tu máximo a una repetición, con la media de Epley y Brzycki y solo con series de 1 a 12 repeticiones.','Que equivale a una prueba máxima real. Puede variar varios kilos.','Los PR se marcan cuando tu 1RM estimado supera tu mejor marca anterior.'],
- ['Nivel de fuerza','Dónde está tu marca frente a estándares de gimnasio para tu sexo y peso corporal, en diez niveles.','Un diagnóstico de lo que vales ni una comparación justa entre cuerpos distintos.','Cada ficha de la biblioteca enseña los diez umbrales con tu peso.'],
+ ['Nivel de fuerza','Dónde está tu marca frente a estándares de gimnasio para tu sexo y peso corporal, en los 12 escalones de la app.','Un diagnóstico de lo que vales ni una comparación justa entre cuerpos distintos.','Cada ficha de la biblioteca enseña los diez umbrales con tu peso.'],
  ['Volumen','Las series de trabajo que haces por músculo y semana; los músculos que ayudan cuentan media serie.','Que más volumen siempre es mejor. Hay un punto a partir del cual cuesta recuperar.','El constructor marca un rango orientativo según tu objetivo y tu nivel.'],
  ['Tonelaje','La suma de kilos por repeticiones de una sesión o una semana. Sirve para ver tendencias.','Que puedas comparar ejercicios distintos o a dos personas por esa cifra.','El historial lo enseña por semanas.'],
  ['Racha y constancia','Los días o semanas seguidos en los que has entrenado. Una sesión registrada cuenta; una serie suelta, no.','Que descansar es fracasar. Un descanso planificado no rompe nada importante.','El mapa de constancia mira semanas, no días sueltos.'],

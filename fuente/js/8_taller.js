@@ -4,7 +4,7 @@ const HERR=[
  ['rir','nivel','Cargas por RIR','Tabla de pesos según reps y reserva'],
  ['discos','disco','Discos por lado','La barra cargada, en kg o en libras'],
  ['aprox','escalera','Calentamiento','Series de aproximación con discos'],
- ['nivel','medalla','Nivel de fuerza','Los diez niveles de la app con tu peso'],
+ ['nivel','medalla','Nivel de fuerza','Los 12 escalones de la app con tu peso'],
  ['dots','resumen','Total y DOTS','Sentadilla, banca y muerto, comparables'],
  ['intervalos','alarma','Intervalos','EMOM, Tabata, AMRAP o a tu medida'],
  ['descanso','reloj','Descanso','Cuenta atrás entre series'],
@@ -87,7 +87,7 @@ function pintarHerr(id){
   }
   if(id==='nivel'){
     const ops=CAT.filter(e=>e.h&&e.u==='RATIO_PESO_CORPORAL'&&!e.b).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');
-    H.innerHTML=`<h3>Nivel de fuerza</h3><p class="desc">Los diez niveles de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
+    H.innerHTML=`<h3>Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
     <div class="campos"><div class="campo" style="flex-basis:240px"><label for="nE">Ejercicio</label><select id="nE">${ops}</select></div>
     <div class="campo"><label for="nKg">Peso (kg)</label><input id="nKg" type="number" inputmode="decimal" value="${leerLS('nKg',100)}"></div>
     <div class="campo"><label for="nR">Repeticiones</label><input id="nR" type="number" inputmode="numeric" value="${leerLS('nR',1)}" min="1" max="12"></div></div>
