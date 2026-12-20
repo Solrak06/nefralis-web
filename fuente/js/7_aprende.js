@@ -56,7 +56,7 @@ $('#principios').innerHTML=PRINCIPIOS.map((p,i)=>`<details class="tarjeta princi
   $('#rirR').oninput=e=>pinta(+e.target.value);pinta(2);
 })();
 
-$('#irPlanes').onclick=e=>{e.preventDefault();location.hash='rutinas';setTimeout(()=>irSub('planes'),0)};
+if($('#irPlanes'))$('#irPlanes').onclick=e=>{e.preventDefault();location.hash='rutinas';setTimeout(()=>irSub('planes'),0)};
 
 /* mitos */
 const MITOS=[
@@ -67,10 +67,10 @@ const MITOS=[
  ['Archivo clásico','Milo de Crotona demostró la sobrecarga progresiva.','Milo cargando un ternero que crecía es una metáfora poderosa, no un estudio. El principio útil: el estímulo debe evolucionar con carga, repeticiones, técnica, volumen y recuperación.','Guarda la metáfora. Aplica el matiz.'],
  ['Esto no es motivación','Si faltas, no lo quieres suficiente.','Faltaste ayer. Eso ya ocurrió. Hoy tienes otra decisión, no una deuda infinita. La constancia no exige una biografía perfecta; exige encontrar una manera de regresar.','Vuelve a una práctica que puedas mantener. Volver también cuenta.']
 ];
-$('#mitos').innerHTML=MITOS.map(([s,f,b,p])=>`<button class="mito" type="button" aria-pressed="false"><span class="gira">
+if($('#mitos'))$('#mitos').innerHTML=MITOS.map(([s,f,b,p])=>`<button class="mito" type="button" aria-pressed="false"><span class="gira">
   <span class="cara f"><span class="serie-n">${s}</span><span class="h">“${f}”</span><span class="girar">Ver contexto ↻</span></span>
   <span class="cara b" aria-hidden="true"><span class="serie-n">Contexto</span><span class="p">${b}</span><span class="prueba"><b>Qué probar esta semana</b>${p}</span></span></span></button>`).join('');
-$('#mitos').onclick=e=>{const b=e.target.closest('.mito');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.cara.b').setAttribute('aria-hidden',!on);b.querySelector('.cara.f').setAttribute('aria-hidden',on)};
+if($('#mitos'))$('#mitos').onclick=e=>{const b=e.target.closest('.mito');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.cara.b').setAttribute('aria-hidden',!on);b.querySelector('.cara.f').setAttribute('aria-hidden',on)};
 
 /* glosario */
 const GLOSARIO=[

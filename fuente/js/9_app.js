@@ -40,4 +40,4 @@ $('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],o
     <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
     <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
     <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p></div>`}).join('');
-$('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musculares','Rutinas','Sesiones','Constancia','Comparar periodos','Peso corporal','Nutrición','Diario y salud','Calculadoras','Exportar a Excel','Ajustes'].map((a,i)=>`<div><b>${ROM[i]}</b><span>${a}</span></div>`).join('');
+if($('#romanos'))$('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musculares','Rutinas','Sesiones','Constancia','Comparar periodos','Peso corporal','Nutrición','Diario y salud','Calculadoras','Exportar a Excel','Ajustes'].map((a,i)=>`<div><b>${ROM[i]}</b><span>${a}</span></div>`).join('');

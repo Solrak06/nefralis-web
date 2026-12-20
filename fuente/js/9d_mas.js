@@ -21,7 +21,7 @@ const METRICAS=[
  ['Racha y constancia','Los días o semanas seguidos en los que has entrenado. Una sesión registrada cuenta; una serie suelta, no.','Que descansar es fracasar. Un descanso planificado no rompe nada importante.','El mapa de constancia mira semanas, no días sueltos.'],
  ['Sugerencia de peso','Una propuesta basada en tu última sesión: si completaste el rango, sube; si no, mantén.','Una prescripción. Si un día no estás, quédate en el peso de siempre.','Es la doble progresión del modo Entrenar.']
 ];
-$('#metricas').innerHTML=METRICAS.map(([t,si,no,en])=>`<div class="tarjeta metrica"><h3>${t}</h3><p class="si">${si}</p><p class="no">${no}</p><p class="en">${en}</p></div>`).join('');
+if($('#metricas'))$('#metricas').innerHTML=METRICAS.map(([t,si,no,en])=>`<div class="tarjeta metrica"><h3>${t}</h3><p class="si">${si}</p><p class="no">${no}</p><p class="en">${en}</p></div>`).join('');
 
 /* historial: series hechas por músculo en los últimos 7 días */
 function seriesReales(ses){

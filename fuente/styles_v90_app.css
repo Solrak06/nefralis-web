@@ -245,3 +245,8 @@
 .nf-app,.np,.nf-more,.nf-sec,.link-btn,.red-ic,.etq-app,.bloque+.bloque .cabecera h2,.bloque~.bloque .cabecera h2,.marca img,.nc-avatar{border-radius:10px!important}
 .nave-cuenta,.muelle{border-radius:999px!important}
 .trailer-movil{border-radius:50px!important}.trailer-video{border-radius:41px!important}
+
+/* ── Marca y cierre en la dirección de la app ── */
+.manifiesto.v51 h2 em{color:var(--accent,#4AA6C4)!important;font-style:normal!important}
+.manifiesto.v51 .firma{border-top-color:rgba(255,255,255,.12)!important}
+.cierre-cta{margin:22px 0 0;font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--fg-2,#BCC0C6)}

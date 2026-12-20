@@ -1920,7 +1920,7 @@ $('#principios').innerHTML=PRINCIPIOS.map((p,i)=>`<details class="tarjeta princi
   $('#rirR').oninput=e=>pinta(+e.target.value);pinta(2);
 })();
 
-$('#irPlanes').onclick=e=>{e.preventDefault();location.hash='rutinas';setTimeout(()=>irSub('planes'),0)};
+if($('#irPlanes'))$('#irPlanes').onclick=e=>{e.preventDefault();location.hash='rutinas';setTimeout(()=>irSub('planes'),0)};
 
 /* mitos */
 const MITOS=[
@@ -1931,10 +1931,10 @@ const MITOS=[
  ['Archivo clásico','Milo de Crotona demostró la sobrecarga progresiva.','Milo cargando un ternero que crecía es una metáfora poderosa, no un estudio. El principio útil: el estímulo debe evolucionar con carga, repeticiones, técnica, volumen y recuperación.','Guarda la metáfora. Aplica el matiz.'],
  ['Esto no es motivación','Si faltas, no lo quieres suficiente.','Faltaste ayer. Eso ya ocurrió. Hoy tienes otra decisión, no una deuda infinita. La constancia no exige una biografía perfecta; exige encontrar una manera de regresar.','Vuelve a una práctica que puedas mantener. Volver también cuenta.']
 ];
-$('#mitos').innerHTML=MITOS.map(([s,f,b,p])=>`<button class="mito" type="button" aria-pressed="false"><span class="gira">
+if($('#mitos'))$('#mitos').innerHTML=MITOS.map(([s,f,b,p])=>`<button class="mito" type="button" aria-pressed="false"><span class="gira">
   <span class="cara f"><span class="serie-n">${s}</span><span class="h">“${f}”</span><span class="girar">Ver contexto ↻</span></span>
   <span class="cara b" aria-hidden="true"><span class="serie-n">Contexto</span><span class="p">${b}</span><span class="prueba"><b>Qué probar esta semana</b>${p}</span></span></span></button>`).join('');
-$('#mitos').onclick=e=>{const b=e.target.closest('.mito');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.cara.b').setAttribute('aria-hidden',!on);b.querySelector('.cara.f').setAttribute('aria-hidden',on)};
+if($('#mitos'))$('#mitos').onclick=e=>{const b=e.target.closest('.mito');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.cara.b').setAttribute('aria-hidden',!on);b.querySelector('.cara.f').setAttribute('aria-hidden',on)};
 
 /* glosario */
 const GLOSARIO=[
@@ -2218,13 +2218,13 @@ $('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],o
     <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
     <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
     <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p></div>`}).join('');
-$('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musculares','Rutinas','Sesiones','Constancia','Comparar periodos','Peso corporal','Nutrición','Diario y salud','Calculadoras','Exportar a Excel','Ajustes'].map((a,i)=>`<div><b>${ROM[i]}</b><span>${a}</span></div>`).join('');
+if($('#romanos'))$('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musculares','Rutinas','Sesiones','Constancia','Comparar periodos','Peso corporal','Nutrición','Diario y salud','Calculadoras','Exportar a Excel','Ajustes'].map((a,i)=>`<div><b>${ROM[i]}</b><span>${a}</span></div>`).join('');
 
 /* ═════════════ Versiones, privacidad y menú «Más» ═════════════ */
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
- {v:'9.0',f:'20 de diciembre de 2026',t:'Como dentro de la app',p:['La web adopta la estética de la app: la estatua en gris de fondo, tarjetas grafito, títulos en letra recta y espaciada, y el cian de Nefralis.','Las siluetas de la app (el ánfora, el laurel, el reloj de sol, el búho…) marcan cada tarjeta principal, igual que en la app.','La portada enseña la pantalla de Inicio de la app, y las páginas de alimentos y ejercicios llevan el mismo estilo.']},
+ {v:'9.0',f:'20 de diciembre de 2026',t:'Como dentro de la app',p:['Menos ruido: fuera las secciones de métricas y mitos de Aprende, el programa de escritorio y el tráiler repetido de La app.','La web adopta la estética de la app: la estatua en gris de fondo, tarjetas grafito, títulos en letra recta y espaciada, y el cian de Nefralis.','Las siluetas de la app (el ánfora, el laurel, el reloj de sol, el búho…) marcan cada tarjeta principal, igual que en la app.','La portada enseña la pantalla de Inicio de la app, y las páginas de alimentos y ejercicios llevan el mismo estilo.']},
  {v:'8.9',f:'20 de diciembre de 2026',t:'La app, de verdad',p:['La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.','M:Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.']},
  {v:'8.8',f:'20 de diciembre de 2026',t:'Más limpio en el móvil',p:['En Ejercicios, el buscador y la lista van primero; tu nivel y tu perfil, debajo.','M:En esta página, la etiqueta solo aparece en las mejoras y los arreglos: lo nuevo ya no lleva una pastilla en cada línea.']},
  {v:'8.7',f:'20 de diciembre de 2026',t:'Menos trabajo al abrir',p:['Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.','Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.']},
@@ -2603,7 +2603,7 @@ const METRICAS=[
  ['Racha y constancia','Los días o semanas seguidos en los que has entrenado. Una sesión registrada cuenta; una serie suelta, no.','Que descansar es fracasar. Un descanso planificado no rompe nada importante.','El mapa de constancia mira semanas, no días sueltos.'],
  ['Sugerencia de peso','Una propuesta basada en tu última sesión: si completaste el rango, sube; si no, mantén.','Una prescripción. Si un día no estás, quédate en el peso de siempre.','Es la doble progresión del modo Entrenar.']
 ];
-$('#metricas').innerHTML=METRICAS.map(([t,si,no,en])=>`<div class="tarjeta metrica"><h3>${t}</h3><p class="si">${si}</p><p class="no">${no}</p><p class="en">${en}</p></div>`).join('');
+if($('#metricas'))$('#metricas').innerHTML=METRICAS.map(([t,si,no,en])=>`<div class="tarjeta metrica"><h3>${t}</h3><p class="si">${si}</p><p class="no">${no}</p><p class="en">${en}</p></div>`).join('');
 
 /* historial: series hechas por músculo en los últimos 7 días */
 function seriesReales(ses){
