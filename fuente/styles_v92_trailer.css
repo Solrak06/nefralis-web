@@ -232,3 +232,4 @@
 .acceso-arte h2 em{font-style:normal;color:#4DB6DC!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 .acceso-form h1{font-family:var(--f-cond)!important;font-weight:400!important;letter-spacing:.01em!important;font-size:clamp(32px,3vw,42px)!important;line-height:1.05!important;text-transform:uppercase}
 .acceso-arte li::before{background:#4DB6DC!important}
+.intro-atajos{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:8px}
