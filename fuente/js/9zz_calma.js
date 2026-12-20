@@ -15,5 +15,5 @@
   document.querySelectorAll('#subRut [data-ic]').forEach(i=>{i.outerHTML=svg(i.dataset.ic,1.7)});
   (function(){const c=$('#cuentaRut');if(!c)return;const ver=()=>{c.hidden=!(+c.textContent>0)};ver();new MutationObserver(ver).observe(c,{childList:true,characterData:true,subtree:true})})();
   const pon=(k,n)=>{const el=$(`[data-cuenta="${k}"]`);if(el&&n>0)el.textContent=n};
-  try{pon('ejercicios',CAT.length);pon('planes',PLANES.length)}catch(e){}
+  try{pon('ejercicios',(typeof TODOS_EJ!=='undefined'?TODOS_EJ:CAT).length);pon('planes',PLANES.length)}catch(e){}
 })();

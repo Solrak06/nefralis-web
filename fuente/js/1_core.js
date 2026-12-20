@@ -12,8 +12,8 @@ const guardarLS=(k,v)=>{try{localStorage.setItem('nef_'+k,JSON.stringify(v))}cat
 let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
 
 let DATOS={m:[],f:[]},CATD={e:[],fi:{}};
-try{DATOS=JSON.parse($('#datosFrases').textContent)}catch(e){}
-try{CATD=JSON.parse($('#datosCatalogo').textContent)}catch(e){}
+try{DATOS=(window.__NEF_DATOS&&window.__NEF_DATOS.frases)||JSON.parse($('#datosFrases').textContent)}catch(e){}
+try{CATD=(window.__NEF_DATOS&&window.__NEF_DATOS.catalogo)||JSON.parse($('#datosCatalogo').textContent)}catch(e){}
 const CAT=CATD.e.filter(e=>e&&e.id&&e.n);
 const CATID=Object.fromEntries(CAT.map(e=>[e.id,e]));
 

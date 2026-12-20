@@ -78,15 +78,20 @@ partes = [
     cabeza + sello,
     '<style>\n' + '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
     leer(os.path.join(fuente, 'body.html')),
-    '\n<script id="datosFrases" type="application/json">' + leer(os.path.join(datos, 'frases.json')) + '</script>\n',
-    '<script id="datosCatalogo" type="application/json">' + leer(os.path.join(datos, 'catalogo.json')) + '</script>\n',
-    '<script id="datosExtra" type="application/json">' + leer(os.path.join(datos, 'extra.json')) + '</script>\n',
-    '<script>(()=>{const l=document.getElementById("sitioCss");const on=()=>{l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})()</script>\n<script>\n(()=>{"use strict";\n' + js + '\n})();\n</script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
+    '\n<script>(()=>{const l=document.getElementById("sitioCss");const on=()=>{l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})()</script>\n'
+    '<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
 ]
+# v8.5: el código y los datos van en assets/app.js (defer): el HTML pesa ~350 KB menos de lo que hay que analizar antes de
+# pintar, y el navegador guarda el script en caché entre visitas. La huella de su contenido evita versiones viejas.
+APP = ('window.__NEF_DATOS={frases:' + leer(os.path.join(datos, 'frases.json')) + ',catalogo:' + leer(os.path.join(datos, 'catalogo.json'))
+       + ',extra:' + leer(os.path.join(datos, 'extra.json')) + '};\n(()=>{"use strict";\n' + js + '\n})();\n')
 salida = ''.join(partes)
 import re as _re0
 # v8.4: toda imagen sin «loading» se carga al acercarse (las vistas ocultas ya no descargan sus fotos al arrancar); el logo, no
 salida = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', salida)
+APP = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', APP)
+open(os.path.join(web, 'assets', 'app.js'), 'w', encoding='utf8', newline='\n').write(APP)
+salida = salida.replace('%APPV%', '?v=' + hashlib.sha1(APP.encode('utf8')).hexdigest()[:8], 1)
 # v8.4: la CSP no permite código en línea: cada <script> ejecutable se autoriza por su huella SHA-256.
 import re as _re, hashlib as _hl, base64 as _b64
 _huellas = ["'sha256-" + _b64.b64encode(_hl.sha256(m.encode('utf8')).digest()).decode() + "'"

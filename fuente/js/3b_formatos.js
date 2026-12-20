@@ -1,6 +1,6 @@
 /* ═════════════ Boxeo, ejercicios propios, planes y formatos de la app ═════════════ */
 let EXTRA={box:[],pl:[]};
-try{EXTRA=JSON.parse($('#datosExtra').textContent)}catch(e){}
+try{EXTRA=(window.__NEF_DATOS&&window.__NEF_DATOS.extra)||JSON.parse($('#datosExtra').textContent)}catch(e){}
 
 /* Boxeo: se trabaja por asaltos (trabajo / descanso), igual que CatalogoBoxeo.kt */
 const BOX=EXTRA.box||[];
