@@ -8,6 +8,7 @@ para GitHub Pages y para cualquier alojamiento estático.
 import os, glob
 
 web = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
 fuente = os.path.join(web, 'fuente')
 datos = os.path.join(web, 'datos')
 leer = lambda p: open(p, encoding='utf8').read()
@@ -64,10 +65,11 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <script>{umbral}</script>
 <link rel="preload" as="image" href="assets/video/presentacion.jpg">
-<link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" onload="this.media='all'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/manrope-normal-3.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/cinzel-normal-0.woff2" crossorigin>
+<style>{FUENTES}</style>
 '''
 import datetime
 sello = '<!-- construida ' + datetime.datetime.now().strftime('%Y-%m-%d %H:%M') + ' -->\n'

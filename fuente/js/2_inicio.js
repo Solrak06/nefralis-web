@@ -2,7 +2,7 @@
 
 /* lienzo: rayos, polvo en tres profundidades y brasas, como la presentación de la app */
 (function lienzo(){
-  const cv=$('#lienzo');if(!cv)return;const cx=cv.getContext('2d');let W,H,part=[],brasas=[],vivo=true;const t0=performance.now();
+  const cv=$('#lienzo');if(cv)cv.remove();return;   /* v8.3: sin rayos ni brasas: el vídeo es la única imagen */const cx=cv.getContext('2d');let W,H,part=[],brasas=[],vivo=true;const t0=performance.now();
   function tam(){const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     part=[];const n=Math.round(W*H/9000);for(let i=0;i<n;i++)part.push({x:Math.random()*W,y:Math.random()*H,z:[.35,.65,1][i%3],r:Math.random()*1.4+.3,f:Math.random()*6.28})}
   function frame(t){

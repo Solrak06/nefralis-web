@@ -70,8 +70,8 @@ const svg=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 
 /* ───────── Apariencia ───────── */
 const COLORES=[["Predeterminado","#4AA6C4"],["Rojo","#CB6A6A"],["Granate","#A8546B"],["Naranja","#CB8243"],["Mostaza","#CFA84D"],["Verde","#59A565"],["Teal","#4DB6AC"],["Cian","#3FA6BB"],["Azul","#5398D4"],["Morado","#BA68C8"],["Marrón","#A1887F"],["Grafito","#90A4AE"]];
-const FONDOS=[["wallpaper2","La espalda","assets/wallpaper2.webp"],["estatua","Estatua","assets/fondos/estatua.webp"],["partenon","Partenón","assets/fondos/partenon.webp"],["olimpia","Olimpia","assets/fondos/olimpia.webp"],["amanecer_espartano","Amanecer espartano","assets/fondos/amanecer_espartano.webp"],["angel_caido","Ángel caído","assets/fondos/angel_caido.webp"],["biblioteca_estoica","Biblioteca estoica","assets/fondos/biblioteca_estoica.webp"],["estoico_cosmos","Cosmos estoico","assets/fondos/estoico_cosmos.webp"],["mar_egeo","Mar Egeo","assets/fondos/mar_egeo.webp"],["ronin","Ronin","assets/fondos/ronin.webp"]];
-const ap={color:leerLS('color','#4AA6C4'),fondo:leerLS('fondo','partenon'),velo:leerLS('velo',.5),estilo:leerLS('estilo','clasico')};
+const FONDOS=[["liso","Sin imagen",""],["wallpaper2","La espalda","assets/wallpaper2.webp"],["estatua","Estatua","assets/fondos/estatua.webp"],["partenon","Partenón","assets/fondos/partenon.webp"],["olimpia","Olimpia","assets/fondos/olimpia.webp"],["amanecer_espartano","Amanecer espartano","assets/fondos/amanecer_espartano.webp"],["angel_caido","Ángel caído","assets/fondos/angel_caido.webp"],["biblioteca_estoica","Biblioteca estoica","assets/fondos/biblioteca_estoica.webp"],["estoico_cosmos","Cosmos estoico","assets/fondos/estoico_cosmos.webp"],["mar_egeo","Mar Egeo","assets/fondos/mar_egeo.webp"],["ronin","Ronin","assets/fondos/ronin.webp"]];
+const ap={color:leerLS('color','#4AA6C4'),fondo:leerLS('fondo','liso'),velo:leerLS('velo',.5),estilo:leerLS('estilo','clasico')};
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
 function aplicarColor(h){
   const [r,g,b]=hexRgb(h),R=document.documentElement.style;
@@ -80,16 +80,16 @@ function aplicarColor(h){
   const nm=COLORES.find(c=>c[1]===h);if(nm)$('#nombreColor').textContent='Acento: '+nm[0];
 }
 function aplicarFondo(id){
-  const f=FONDOS.find(x=>x[0]===id)||FONDOS[2];
-  $('#fondoPagina').style.backgroundImage=`url("${f[2]}")`;
-  const p=$('#pantalla');if(p)p.style.backgroundImage=`url("${f[2]}")`;
+  const f=FONDOS.find(x=>x[0]===id)||FONDOS[0];const img=f[2]?`url("${f[2]}")`:'none';
+  $('#fondoPagina').style.backgroundImage=img;
+  const p=$('#pantalla');if(p)p.style.backgroundImage=f[2]?img:`url("assets/fondos/partenon.webp")`;
   $$('.fondo-op').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f[0]));
 }
 function aplicarVelo(v){document.documentElement.style.setProperty('--veil',v);$('#velo').value=v}
 function marcarEstilo(){$$('#estilo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ap.estilo))}
 const intensidad=()=>reducido||ap.quieto?0:({sobrio:.35,clasico:1,expresivo:1.9})[ap.estilo]||1;
 $('#colores').innerHTML=COLORES.map(([n,h])=>`<button class="color" type="button" data-c="${h}" style="background:${h}" aria-label="${n}" title="${n}"></button>`).join('');
-$('#fondos').innerHTML=FONDOS.map(([id,n,src])=>`<button class="fondo-op" type="button" data-f="${id}" style="background-image:url('${src}')" aria-label="Fondo ${n}"><span>${n}</span></button>`).join('');
+$('#fondos').innerHTML=FONDOS.map(([id,n,src])=>`<button class="fondo-op" type="button" data-f="${id}" style="background-image:${src?`url('${src}')`:'none'}" aria-label="Fondo ${n}"><span>${n}</span></button>`).join('');
 $('#colores').addEventListener('click',e=>{const b=e.target.closest('.color');if(!b)return;ap.color=b.dataset.c;guardarLS('color',ap.color);aplicarColor(ap.color)});
 $('#fondos').addEventListener('click',e=>{const b=e.target.closest('.fondo-op');if(!b)return;ap.fondo=b.dataset.f;guardarLS('fondo',ap.fondo);aplicarFondo(ap.fondo)});
 $('#velo').addEventListener('input',e=>{ap.velo=+e.target.value;guardarLS('velo',ap.velo);aplicarVelo(ap.velo)});

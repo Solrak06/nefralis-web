@@ -9,6 +9,7 @@ import os, json, re, html, shutil, unicodedata, datetime
 
 BASE = 'https://solrak06.github.io/nefralis-web/'
 web = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
 cargar = lambda n: json.load(open(os.path.join(web, 'datos', n), encoding='utf8'))
 HOY = datetime.date.today().isoformat()
 e = html.escape
@@ -176,9 +177,9 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="{r}assets/logo64.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Manrope:wght@400;500;700;800&display=swap">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="preload" as="font" type="font/woff2" href="{r}assets/fuentes/manrope-normal-3.woff2" crossorigin>
+<style>{FUENTES.replace('url(assets/', 'url(' + r + 'assets/')}</style>
 <link rel="stylesheet" href="{r}assets/sitio.css">
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '</script>' for x in lds)}
 </head>
@@ -222,7 +223,7 @@ def fila_al(a, r='{R}'):
 def tabla_al(lista, extra=None, pos=False):
     cab = ('<th class="pos">#</th>' if pos else '') + '<th>Alimento</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th>' + (f'<th>{extra[0]}</th>' if extra else '')
     filas = ''.join('<tr>' + (f'<td class="pos">{i + 1}</td>' if pos else '') + f'<td><a href="{{R}}calorias/{a["s"]}/">{e(may(a["n"]))}</a></td><td>{n0(a["k"])}</td><td>{num(a["p"])} g</td><td>{num(a["h"])} g</td><td>{num(a["g"])} g</td>' + (f'<td>{extra[1](a)}</td>' if extra else '') + '</tr>' for i, a in enumerate(lista))
-    return f'<div class="s-tabla-caja"><table class="s-tabla"><thead><tr>{cab}</tr></thead><tbody>{filas}</tbody></table></div>'
+    return f'<div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"><thead><tr>{cab}</tr></thead><tbody>{filas}</tbody></table></div>'
 
 RANKINGS = [
  ('alimentos-con-mas-proteina', 'Alimentos con más proteína', 'Los alimentos con más proteína por cada 100 g', lambda a: -a['p'], lambda a: a['p'] > 0, None,
@@ -304,7 +305,7 @@ for a in AL:
         fm = ''.join(f'<tr><td>{t}</td><td>{num(mi[c], d)} {un}</td>{vr(c, mi[c])}' + (f'<td>{num(mi[c] * u / 100, d)} {un}</td>' if u else '') + '</tr>' for c, t, un, d in FM if c in mi)
         if 'na' in mi: fm += f'<tr><td>Sal (equivalente)</td><td>{num(mi["na"] * 2.5 / 1000, 2)} g</td>{vr("sal", mi["na"] * 2.5 / 1000)}' + (f'<td>{num(mi["na"] * 2.5 / 1000 * u / 100, 2)} g</td>' if u else '') + '</tr>'
         if mi.get('alc'): fm += f'<tr><td>Alcohol</td><td>{num(mi["alc"])} g</td><td></td>' + ('<td></td>' if u else '') + '</tr>'
-        mas = (f'<h2 style="margin-top:38px">Fibra, azúcares, sal y minerales de {e(a["n"])}</h2><div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Nutriente</th><th>Por 100 g</th><th><abbr title="Porcentaje de la ingesta de referencia de un adulto">% VR</abbr></th>{"<th>Por unidad</th>" if u else ""}</tr></thead><tbody>{fm}</tbody></table></div>'
+        mas = (f'<h2 style="margin-top:38px">Fibra, azúcares, sal y minerales de {e(a["n"])}</h2><div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"><thead><tr><th>Nutriente</th><th>Por 100 g</th><th><abbr title="Porcentaje de la ingesta de referencia de un adulto">% VR</abbr></th>{"<th>Por unidad</th>" if u else ""}</tr></thead><tbody>{fm}</tbody></table></div>'
                '<p class="s-nota">% VR: parte de la ingesta diaria de referencia de un adulto que cubren 100 g (Reglamento UE 1169/2011; fibra, 25 g al día según la EFSA). En azúcares, grasas saturadas y sal es un máximo orientativo, no un objetivo.</p>')
     kr = k * racion / 100
     rtxt = f'1 unidad de {a["n"]}' if u else f'100 g de {a["n"]}'
@@ -340,7 +341,7 @@ for a in AL:
   <div class="s-prosa"><p><b>{e(N)}</b> es {densidad(k)} y {prot_txt}: <b>{num(pk)} g de proteína por cada 100 kcal</b>. La mayor parte de su energía viene de {"la" if domina != "hidratos" else "los"} {domina} ({n0(pct[domina])} %).</p>
   <p>Dentro de <a href="{{R}}calorias/#{slug(a["gr"])}">{e(a["gr"].lower())}</a> ocupa el puesto {pos} de {len(grupo)} de menos a más calorías.</p></div></div></div>
   <h2 style="margin-top:38px">Calorías de {e(a["n"])} según la cantidad</h2>
-  <div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Cantidad</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th></tr></thead><tbody>{filas}</tbody></table></div>
+  <div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"><thead><tr><th>Cantidad</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th></tr></thead><tbody>{filas}</tbody></table></div>
   {quemar}
   {mas}
   <p class="s-nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f'Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> (SR Legacy, dominio público).'}</p>
@@ -415,7 +416,7 @@ for x in EJ:
     if t == 0:
         NIV = [1, 3, 5, 6, 7]
         def tb(sexo, pesos):
-            return f'<div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>{"Hombre" if sexo == "h" else "Mujer"} · peso corporal</th>{"".join(f"<th>{ESC[i]}</th>" for i in NIV)}</tr></thead><tbody>' + ''.join(f'<tr><td><b>{pc} kg</b></td>{"".join(f"<td>{num(umbral(x, sexo, i, pc))} kg</td>" for i in NIV)}</tr>' for pc in pesos) + '</tbody></table></div>'
+            return f'<div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"><thead><tr><th>{"Hombre" if sexo == "h" else "Mujer"} · peso corporal</th>{"".join(f"<th>{ESC[i]}</th>" for i in NIV)}</tr></thead><tbody>' + ''.join(f'<tr><td><b>{pc} kg</b></td>{"".join(f"<td>{num(umbral(x, sexo, i, pc))} kg</td>" for i in NIV)}</tr>' for pc in pesos) + '</tbody></table></div>'
         porpeso = f'''<section class="s-sec"><div class="s-wrap"><h2>{e(N)}: kilos por peso corporal</h2><p>1RM con el que se entra en cada escalón según lo que pesas. Hoplita es el nivel medio (top 50 %); Gladiador, el 10 % mejor.</p>{tb("h", (60, 70, 80, 90, 100, 110))}{tb("m", (50, 60, 70, 80, 90))}<p class="s-nota">Redondeado a medio kilo. Para repeticiones distintas de 1, usa la calculadora de arriba: estima tu 1RM.</p></div></section>'''
     que = '1RM en kg' if t == 0 else 'segundos' if t == 2 else 'repeticiones seguidas'
     medio = f'{num(umbral(x, "h", 3, 80))} {uni(x)}'; medio_m = f'{num(umbral(x, "m", 3, 65))} {uni(x)}'
@@ -462,7 +463,7 @@ for x in EJ:
 <section class="s-sec"><div class="s-wrap"><h2>¿Cuánto {e(n)} es mucho? Niveles por {que}</h2>
   <p>Los 12 escalones de Nefralis, de Iniciado a Titán. «Top» es el porcentaje de quienes entrenan que alcanza ese escalón.{" Los kilos son de 1RM y cambian con tu peso corporal." if t == 0 else ""}</p>
   {escalera}
-  <div class="s-tabla-caja"><table class="s-tabla" data-tabla-escalones{" data-ratio=1" if t == 0 else ""}><thead><tr><th>Escalón</th><th>Top</th><th>Hombre{" · 80 kg" if t == 0 else ""}</th><th>Mujer{" · 65 kg" if t == 0 else ""}</th><th>Tú</th></tr></thead><tbody>{filas}</tbody></table></div>
+  <div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla" data-tabla-escalones{" data-ratio=1" if t == 0 else ""}><thead><tr><th>Escalón</th><th>Top</th><th>Hombre{" · 80 kg" if t == 0 else ""}</th><th>Mujer{" · 65 kg" if t == 0 else ""}</th><th>Tú</th></tr></thead><tbody>{filas}</tbody></table></div>
   <p class="s-nota"><span data-tabla-pie>{"La columna «Tú» usa los datos de la calculadora." if t == 0 else ""}</span> Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.</p>
 </div></section>
 {porpeso}
@@ -513,7 +514,7 @@ for p in PL:
         else:
             cab = '<th>Ejercicio</th><th>Grupo</th><th>Series</th>'
             fil = ''.join(f'<tr><td>{enlace_ej(x["n"])}</td><td>{e(x.get("cat", ""))}</td><td>{x.get("s", "")}</td></tr>' for x in d['ejs'])
-        dias += f'<div style="margin-top:30px"><h3>{e(d["n"])} <span style="color:var(--fg-3);font-weight:600">· {len(d["ejs"])} ejercicios</span></h3><div class="s-tabla-caja"><table class="s-tabla"><thead><tr>{cab}</tr></thead><tbody>{fil}</tbody></table></div></div>'
+        dias += f'<div style="margin-top:30px"><h3>{e(d["n"])} <span style="color:var(--fg-3);font-weight:600">· {len(d["ejs"])} ejercicios</span></h3><div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"><thead><tr>{cab}</tr></thead><tbody>{fil}</tbody></table></div></div>'
     boxeo = any(d.get('t') for d in p['r'])
     # v6.5 · Dosier §13: autor, material y revisión, y que la copia es tuya. Sin fecha de revisión inventada.
     #   El material sale del nombre («con banda», «con barra»…) o de una coincidencia exacta con el catálogo; si de algún
@@ -567,7 +568,7 @@ for m in sorted(CON_PAGINA):
     def fila(x):
         t = x['t0']; un = uni(x)
         return f'<tr><td><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a></td><td>{EQ[x["eq"]]}</td><td>{num(umbral(x, "h", 3, 80))} {un}</td><td>{num(umbral(x, "m", 3, 65))} {un}</td><td>{num(umbral(x, "h", 6, 80))} {un}</td></tr>'
-    tablas = ''.join(f'<h3 style="margin-top:30px">Con {eq.lower()} <span style="color:var(--fg-3);font-weight:600">· {len(xs)}</span></h3><div class="s-tabla-caja"><table class="s-tabla"><thead><tr><th>Ejercicio</th><th>Material</th><th>Nivel medio · hombre 80 kg</th><th>Nivel medio · mujer 65 kg</th><th>Nivel alto · hombre 80 kg</th></tr></thead><tbody>{"".join(fila(x) for x in xs)}</tbody></table></div>' for eq, xs in sorted(porEq.items(), key=lambda kv: -len(kv[1])))
+    tablas = ''.join(f'<h3 style="margin-top:30px">Con {eq.lower()} <span style="color:var(--fg-3);font-weight:600">· {len(xs)}</span></h3><div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"><thead><tr><th>Ejercicio</th><th>Material</th><th>Nivel medio · hombre 80 kg</th><th>Nivel medio · mujer 65 kg</th><th>Nivel alto · hombre 80 kg</th></tr></thead><tbody>{"".join(fila(x) for x in xs)}</tbody></table></div>' for eq, xs in sorted(porEq.items(), key=lambda kv: -len(kv[1])))
     img = MUSC_IMG(m); ml = m.lower()
     fq, fld = faq([
         (f'¿Cuántos ejercicios de {ml} hay que hacer?', f'Para la mayoría basta con 2 o 3 ejercicios de {ml} por sesión y entre 10 y 20 series a la semana, repartidas en dos días. Aquí tienes {len(lista)} para elegir según tu material.'),

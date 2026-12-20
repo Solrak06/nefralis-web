@@ -2,6 +2,7 @@
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'8.3',f:'20 de diciembre de 2026',t:'Más rápida y más limpia',p:['Fuera las partículas y los rayos animados: la portada se queda con el vídeo.','Letras servidas desde la propia web (antes, desde Google) y política de seguridad de contenido.','Titular sin degradados, sin antetítulo y las herramientas como un índice limpio.','Fondo sin imagen por defecto en las herramientas; la foto se puede elegir en Apariencia.']},
  {v:'8.2',f:'19 de diciembre de 2026',t:'Más datos, mejor orden',p:['562 alimentos (antes 311) y 489 ejercicios con su nivel de fuerza (antes 216).','Tráiler de la app en la portada y en «La app», en lugar del carrusel de pantallas.','Barra: «La app» junto al logo; Entrenadores y Gimnasios a la derecha. «Más» es un menú agrupado.','Rutinas: pestañas con icono y dos grupos (planificar y entrenar). Ejercicios usa todo el ancho.']},
  {v:'8.1',f:'19 de diciembre de 2026',t:'Menos todavía',p:[
   'M:Portada en una pantalla: el lema y las tres herramientas. Las capturas pasan a «La app» y los escalones a «La marca».',

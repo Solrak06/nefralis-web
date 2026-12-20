@@ -52,14 +52,14 @@ VISTAS.push('cuenta');
   document.addEventListener('visibilitychange',ajusta);document.addEventListener('nefralis:umbral',ajusta);
   {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
   ajusta();
-  $('#introBaja').onclick=e=>{e.preventDefault();$('.escaparate').scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
+  $('#introBaja').onclick=e=>{e.preventDefault();($('.trailer-sec')||document.body).scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
 })();
 
 /* ───────── polvo de mármol en toda la web ─────────
    Motas doradas y marfil a tres profundidades que suben despacio, se apartan del cursor
    y aceleran con el scroll. Se para si la pestaña no se ve. */
 (function(){
-  const cv=$('#polvo');if(!cv||reducido)return;const cx=cv.getContext('2d');
+  const cv=$('#polvo');if(cv)cv.remove();return;   /* v8.3: sin partículas (ruido y CPU) */const cx=cv.getContext('2d');
   let W=0,H=0,P=[],mx=-9999,my=-9999,vs=0,ys=scrollY,t0=performance.now(),vivo=true;
   function tam(){const dpr=Math.min(devicePixelRatio||1,1.75);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     const n=Math.min(130,Math.round(W*H/16000));P=[];
