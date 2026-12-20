@@ -3,3 +3,4 @@ SIL Open Font License 1.1 — https://openfontlicense.org
 Descargadas de Google Fonts (subconjunto latino, woff2) y servidas desde esta web.
 
 Roboto (Christian Robertson, Google): SIL Open Font License 1.1. Es la letra de la app Android; se sirve desde esta web.
+Anton (Vernon Adams): SIL Open Font License 1.1. La letra de los titulares del tráiler; solo en titulares grandes.

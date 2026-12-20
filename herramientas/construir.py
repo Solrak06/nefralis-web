@@ -69,6 +69,7 @@ cabeza = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" id="sitioCss">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/roboto-normal-4.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/anton-normal-5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/cinzel-normal-0.woff2" crossorigin>
 <style>{FUENTES}</style>
 '''
