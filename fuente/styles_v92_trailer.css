@@ -212,3 +212,9 @@
 .alt-filas .chip-par>.chip:hover{background:#23272C!important}
 .alt-filas .chip-par>.cmp-mini:hover{background:#0E3A47!important;color:#BEE7F1!important}
 .alt-filas .chip-par>.cmp-mini{display:flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important}
+#ejNivel>summary em{color:#E0A75E!important}
+@media (max-width:560px){
+  .al-cab,.al-f{grid-template-columns:minmax(0,1fr) 36px 38px 34px 34px 40px!important;column-gap:4px!important;padding:0 6px 0 12px!important}
+  .al-f .al-add{margin-left:4px}
+  .al-f .al-v{font-size:14px}
+}
