@@ -12,7 +12,7 @@
 }
 
 /* ── fondo como en la app ── */
-.fondo-pagina{background-position:center 22%;filter:grayscale(1) contrast(1.05)}
+.fondo-pagina{background-position:center 22%}   /* las fotos de la app ya vienen en gris: sin filtro (repintaba toda la pantalla) */
 .fondo-pagina::after{background:linear-gradient(180deg,rgba(14,15,17,calc(var(--veil) + .1)) 0%,rgba(14,15,17,calc(var(--veil) + .02)) 35%,rgba(14,15,17,calc(var(--veil) + .25)) 100%)!important}
 @media (min-width:981px){.fondo-pagina::after{background:linear-gradient(90deg,rgba(14,15,17,calc(var(--veil) + .38)) 18%,rgba(14,15,17,calc(var(--veil) + .02)) 60%,rgba(14,15,17,calc(var(--veil) - .12))),linear-gradient(0deg,rgba(14,15,17,.9) 0%,transparent 45%)!important}}
 
