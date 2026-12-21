@@ -1,0 +1,228 @@
+/* Nefralis · multilenguaje de la web (v9.3). Los mismos 6 idiomas que la app: es, en, pt, fr, it, de.
+ *
+ * Funciona como TraduccionDatos de la app: el texto se escribe en español y se traduce AL ENSEÑARLO.
+ * Un diccionario por idioma (assets/i18n/<idioma>.json) y tres formas de encontrar cada texto:
+ *   1. Tal cual.
+ *   2. Como plantilla con números: "21 series" → "{n} series" → "{n} sets".
+ *   3. Por trozos: "Pecho · Barra" → "Chest · Barbell".
+ *   4. Como plantilla con un nombre: "Comparar con {x}" → "Compare with {x}" (el nombre se traduce aparte).
+ * Un párrafo con negritas o enlaces dentro se traduce entero: sus etiquetas van con letras (<A>…</A>) y se reaprovechan los
+ * mismos elementos, así no se pierden sus clases ni sus eventos. Lo que no está en el diccionario se queda en español
+ * (lo que escribe el usuario, nombres propios…). Un MutationObserver traduce lo que la web pinta después.
+ * El idioma lo decide la cabecera (window.__NEF_LANG): ?lang=xx, lo elegido antes o el idioma del navegador.
+ * Con ?i18n-recoger en la URL apunta en window.__I18N_FALTA lo que no encuentra (lo usa herramientas/i18n_recoger.py).
+ */
+(() => {
+  'use strict';
+  const IDIOMAS = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', it: 'Italiano', de: 'Deutsch' };
+  const CLAVE = 'nef_idioma';
+  const raiz = document.documentElement;
+  const recoger = /[?&]i18n-recoger\b/.test(location.search);
+  const lang = recoger ? 'xx' : (IDIOMAS[window.__NEF_LANG] ? window.__NEF_LANG : 'es');
+  const base = (document.currentScript && document.currentScript.src || '').replace(/i18n\.js.*$/, '');
+  let D = null, PLANT = [];
+  const FALTA = window.__I18N_FALTA = recoger ? new Map() : null;
+
+  /* ── números: en inglés el punto y la coma se cambian (1.019 → 1,019 · 94,5 → 94.5) ── */
+  const NUM = /\d+(?:[.,]\d+)*/g;
+  const fmt = n => lang === 'en' ? n.replace(/[.,]/g, c => (c === '.' ? ',' : '.')) : n;
+  const LETRA = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]/;
+
+  function buscar(s) {
+    let t = D[s];
+    if (t !== undefined) return t;
+    if (/\d/.test(s)) {
+      const nums = s.match(NUM);
+      t = D[s.replace(NUM, '{n}')];
+      if (t !== undefined) { let i = 0; return t.replace(/\{n\}/g, () => fmt(nums[i++] || '')); }
+    }
+    if (s.includes(' · ')) {
+      const p = s.split(' · ');
+      let alguno = false;
+      const r = p.map(x => { const y = tr(x); if (y !== x) alguno = true; return y; });
+      if (alguno) return r.join(' · ');
+    }
+    // plantillas con un nombre dentro: «Comparar con {x}» → «Compare with {x}», traduciendo también el nombre
+    for (const [pre, suf, dest] of PLANT) {
+      if (s.length > pre.length + suf.length && s.startsWith(pre) && s.endsWith(suf)) {
+        const x = s.slice(pre.length, s.length - suf.length), y = tr(x);
+        if (y !== x) return dest.replace('{x}', y);
+      }
+    }
+    // «Texto:» y «Texto…»: la puntuación final no forma parte de la clave
+    const m = s.match(/^(.*?)([:…]|\.\.\.)$/);
+    if (m && m[1] && D[m[1]] !== undefined) return D[m[1]] + m[2];
+    return undefined;
+  }
+  /** Traduce un texto (o lo devuelve tal cual). Conserva los espacios de los bordes. */
+  function tr(s) {
+    if (!D || !s) return s;
+    // cifras sueltas en inglés: 94,5 → 94.5 · 1.019 → 1,019 (solo números con formato español claro)
+    if (!LETRA.test(s)) return lang === 'en' && /^\s*\d{1,3}(?:\.\d{3})*(?:,\d+)?\s*$/.test(s) && /[.,]/.test(s) ? s.replace(/[.,]/g, c => (c === '.' ? ',' : '.')) : s;
+    const a = s.match(/^\s*/)[0], z = s.match(/\s*$/)[0];
+    const n = s.trim().replace(/\s+/g, ' ');
+    if (!n) return s;
+    const t = buscar(n);
+    if (t === undefined) { if (FALTA && n.length < 600) FALTA.set(n.replace(NUM, '{n}'), (FALTA.get(n.replace(NUM, '{n}')) || 0) + 1); return s; }
+    return a + t + z;
+  }
+
+  /* ── el DOM ── */
+  const SALTA = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'NOSCRIPT', 'SVG', 'svg', 'CODE', 'PRE', 'TEMPLATE', 'IFRAME']);
+  const EN_LINEA = new Set(['B', 'I', 'EM', 'STRONG', 'A', 'SPAN', 'SMALL', 'BR', 'KBD', 'SUP', 'SUB', 'MARK', 'U', 'S', 'ABBR', 'TIME', 'DATA']);
+  const ATRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tip'];
+  const hecho = new WeakMap();   // nodo → el texto que le pusimos (para no traducirlo dos veces)
+
+  function salta(el) {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      if (SALTA.has(e.tagName) || e.isContentEditable || e.getAttribute('translate') === 'no' || e.classList.contains('notranslate')) return true;
+    }
+    return false;
+  }
+  /** ¿Es un párrafo mezclado («Calorías de <b>562</b> alimentos»)? Hijos solo en línea y sin nietos. */
+  function mezclado(el) {
+    if (!el.firstChild || SALTA.has(el.tagName) || !el.childElementCount) return false;
+    let texto = false;
+    for (const c of el.childNodes) {
+      if (c.nodeType === 3) { if (c.data.trim()) texto = true; }
+      else if (c.nodeType === 1) {
+        if (!EN_LINEA.has(c.tagName)) return false;
+        for (const g of c.children) if (g.tagName !== 'BR') return false;
+        if (c.tagName !== 'BR' && !c.textContent.trim() && !c.getAttribute('aria-hidden')) return false;
+      } else if (c.nodeType !== 8) return false;
+    }
+    return texto && LETRA.test(el.textContent);
+  }
+  function claveMezcla(el) {
+    let k = 0, s = '';
+    for (const c of el.childNodes) {
+      if (c.nodeType === 3) s += c.data;
+      else if (c.nodeType === 1) { k++; const L = String.fromCharCode(64 + k); s += c.tagName === 'BR' ? `<${L}/>` : `<${L}>${c.textContent}</${L}>`; }
+    }
+    return s;
+  }
+  function traduceMezcla(el) {
+    const clave = claveMezcla(el);
+    if (hecho.get(el) === clave) return true;
+    const t = tr(clave);
+    if (t === clave) return false;
+    const hijos = [...el.childNodes].filter(c => c.nodeType === 1);
+    const frag = document.createDocumentFragment();
+    const rx = /<([A-Z])\/>|<([A-Z])>([\s\S]*?)<\/\2>/g;
+    let i = 0, m;
+    while ((m = rx.exec(t))) {
+      if (m.index > i) frag.appendChild(document.createTextNode(t.slice(i, m.index)));
+      const h = hijos[(m[1] || m[2]).charCodeAt(0) - 65];
+      if (h) { if (!m[1] && h.textContent !== m[3]) h.textContent = m[3]; frag.appendChild(h); }
+      i = rx.lastIndex;
+    }
+    if (i < t.length) frag.appendChild(document.createTextNode(t.slice(i)));
+    el.replaceChildren(frag);
+    hecho.set(el, claveMezcla(el));
+    return true;
+  }
+  function traduceTexto(n) {
+    const v = n.data;
+    if (hecho.get(n) === v) return;
+    const t = tr(v);
+    if (t !== v) n.data = t;
+    hecho.set(n, n.data);
+  }
+  function traduceAtributos(el) {
+    for (const a of ATRS) {
+      const v = el.getAttribute(a);
+      if (v && LETRA.test(v)) { const t = tr(v); if (t !== v) el.setAttribute(a, t); }
+    }
+    if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value) { const t = tr(el.value); if (t !== el.value) el.value = t; }
+  }
+  function recorre(r) {
+    if (!r) return;
+    if (r.nodeType === 3) { const p = r.parentElement; if (p && !salta(p)) { if (mezclado(p)) traduceMezcla(p); else traduceTexto(r); } return; }
+    if (r.nodeType !== 1 || salta(r)) return;
+    const w = document.createTreeWalker(r, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (n.nodeType === 1) {
+          if (SALTA.has(n.tagName) || n.getAttribute('translate') === 'no' || n.classList.contains('notranslate') || n.isContentEditable) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+        return n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    const mezclas = new Set();
+    let n = r;
+    do {
+      if (n.nodeType === 1) {
+        traduceAtributos(n);
+        if (mezclado(n)) { mezclas.add(n); }
+      } else if (!mezclas.has(n.parentElement)) traduceTexto(n);
+    } while ((n = w.nextNode()));
+    for (const el of mezclas) if (!traduceMezcla(el) && !recoger) for (const c of el.childNodes) { if (c.nodeType === 3 && c.data.trim()) traduceTexto(c); else if (c.nodeType === 1) for (const g of c.childNodes) if (g.nodeType === 3) traduceTexto(g); }
+  }
+
+  function observa() {
+    new MutationObserver(ms => {
+      for (const m of ms) {
+        if (m.type === 'childList') for (const a of m.addedNodes) recorre(a);
+        else if (m.type === 'characterData') recorre(m.target);
+        else if (m.type === 'attributes' && m.target.nodeType === 1 && !salta(m.target)) traduceAtributos(m.target);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATRS });
+    // los mensajes nativos y el título de la pestaña
+    for (const f of ['alert', 'confirm', 'prompt']) { const o = window[f]; window[f] = (msg, ...r) => o.call(window, typeof msg === 'string' ? tr(msg) : msg, ...r); }
+    const tit = Object.getOwnPropertyDescriptor(Document.prototype, 'title');
+    if (tit && tit.set) Object.defineProperty(document, 'title', { configurable: true, get() { return tit.get.call(this); }, set(v) { tit.set.call(this, tr(String(v))); } });
+    document.title = document.title;
+  }
+
+  /* ── el selector de idioma: un botón con el código y un menú (popover) con los 6 ── */
+  function selector() {
+    const sitio = document.querySelector('.acciones #btnBuscar, .s-acc');
+    if (!sitio || document.getElementById('nefIdioma')) return;
+    const actual = recoger ? 'es' : lang;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'icon-btn idioma-btn notranslate'; b.id = 'nefIdioma';
+    b.setAttribute('popovertarget', 'nefIdiomas');
+    b.setAttribute('aria-label', 'Idioma: ' + IDIOMAS[actual]);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.600 12 3Z"/></svg><span>' + actual.toUpperCase() + '</span>';
+    const menu = document.createElement('div');
+    menu.id = 'nefIdiomas'; menu.className = 'idioma-menu notranslate'; menu.setAttribute('popover', '');
+    menu.setAttribute('role', 'menu');
+    menu.innerHTML = Object.entries(IDIOMAS).map(([c, n]) =>
+      `<button type="button" role="menuitemradio" lang="${c}" data-lang="${c}" aria-checked="${c === actual}"><b>${c.toUpperCase()}</b>${n}</button>`).join('');
+    menu.addEventListener('click', e => {
+      const x = e.target.closest('[data-lang]'); if (!x) return;
+      try { localStorage.setItem(CLAVE, x.dataset.lang); } catch (_) { }
+      const u = new URL(location.href); u.searchParams.delete('lang');
+      location.replace(u.href);
+    });
+    menu.addEventListener('toggle', e => {
+      if (e.newState !== 'open') return;
+      const r = b.getBoundingClientRect();
+      menu.style.top = Math.round(r.bottom + 8) + 'px';
+      menu.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px';
+      (menu.querySelector('[aria-checked="true"]') || menu.firstChild).focus();
+    });
+    if (sitio.id === 'btnBuscar') sitio.before(b); else sitio.prepend(b);
+    document.body.appendChild(menu);
+  }
+
+  function listo() { raiz.classList.remove('i18n-espera'); }
+  function arranca() {
+    selector();
+    if (lang === 'es') return listo();
+    const fin = () => { recorre(document.body); observa(); listo(); };
+    if (recoger) { D = {}; return fin(); }
+    const espera = setTimeout(listo, 2500);   // sin diccionario en 2,5 s, se enseña en español antes que dejarla en blanco
+    fetch(base + 'i18n/' + lang + '.json' + (window.__NEF_I18NV || ''))
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(j => {
+        D = j;
+        PLANT = Object.keys(j).filter(k => k.includes('{x}')).map(k => { const i = k.indexOf('{x}'); return [k.slice(0, i), k.slice(i + 3), j[k]]; })
+          .sort((a, b) => (b[0].length + b[1].length) - (a[0].length + a[1].length));
+        clearTimeout(espera); fin();
+      })
+      .catch(() => { clearTimeout(espera); listo(); });
+  }
+  window.__nefTr = s => tr(s);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
+})();

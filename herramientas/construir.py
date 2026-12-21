@@ -23,7 +23,17 @@ BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_pa
 import hashlib, re
 huella = hashlib.sha1(b''.join(open(os.path.join(web, 'assets', 'intro', n), 'rb').read() for n in ('intro.js', 'contornos.webp', 'volumen.webp'))).hexdigest()[:8]
 # sitio.css y sitio.js cambian con la web: llevan la huella de su contenido para que nadie se quede con los antiguos en caché
-vs = {n: '?v=' + hashlib.sha1(open(os.path.join(web, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('sitio.css', 'sitio.js')}
+vs = {n: '?v=' + hashlib.sha1(open(os.path.join(web, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('sitio.css', 'sitio.js', 'i18n.js')}
+# v9.3: multilenguaje (assets/i18n.js). La cabecera decide el idioma antes de pintar: ?lang=xx, el elegido antes o el del
+# navegador. Fuera del español, la página espera oculta (máx. 2,5 s) a su diccionario para no enseñar un parpadeo en español.
+def _huella_dic():
+    d = os.path.join(web, 'assets', 'i18n')
+    fs = sorted(glob.glob(os.path.join(d, '*.json'))) if os.path.isdir(d) else []
+    return '?v=' + hashlib.sha1(b''.join(open(f, 'rb').read() for f in fs)).hexdigest()[:8]
+IDIOMA_JS = ('(()=>{const L=["es","en","pt","fr","it","de"],h=document.documentElement;let l=new URLSearchParams(location.search).get("lang");'
+             'try{if(L.includes(l))localStorage.setItem("nef_idioma",l);else l=localStorage.getItem("nef_idioma")}catch(e){}'
+             'if(!L.includes(l)){l="es";for(const x of navigator.languages||[navigator.language]){const c=(x||"").slice(0,2).toLowerCase();if(L.includes(c)){l=c;break}}}'
+             'window.__NEF_LANG=l;window.__NEF_I18NV="' + _huella_dic() + '";h.lang=l;if(l!=="es")h.classList.add("i18n-espera")})()')
 umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)
 UMBRAL = ('<div id="umbral"><div class="umbral-brasa" aria-hidden="true"><i></i><i></i></div><div class="umbral-obra" aria-hidden="true"></div>'
           '<button type="button" class="umbral-salta">Saltar</button></div>\n')
@@ -63,6 +73,8 @@ cabeza = f'''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 {ld_html}<link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
+<script>{IDIOMA_JS}</script>
+<style>html.i18n-espera body{{visibility:hidden}}</style>
 <script>{umbral}</script>
 <link rel="preload" as="image" href="assets/fondos/estatua.webp" fetchpriority="high">
 <link rel="preload" href="assets/sitio.css{vs['sitio.css']}" as="style">
@@ -80,7 +92,7 @@ partes = [
     '<style>\n' + '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
     leer(os.path.join(fuente, 'body.html')),
     '\n<script>(()=>{const l=document.getElementById("sitioCss");const on=()=>{l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})()</script>\n'
-    '<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
+    '<script src="assets/i18n.js' + vs['i18n.js'] + '" defer></script>\n<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
 ]
 # v8.5: el código y los datos van en assets/app.js (defer): el HTML pesa ~350 KB menos de lo que hay que analizar antes de
 # pintar, y el navegador guarda el script en caché entre visitas. La huella de su contenido evita versiones viejas.
@@ -89,7 +101,7 @@ partes = [
 def _n(v): return int(v) if float(v).is_integer() else round(v, 2)
 U12 = json.dumps({i: [[_n(x) for x in v['h']], [_n(x) for x in v['m']]] for i, v in json.load(open(os.path.join(datos, 'umbrales.json'), encoding='utf8'))['u'].items()}, separators=(',', ':'), ensure_ascii=False)
 APP = ('window.__NEF_DATOS={frases:' + leer(os.path.join(datos, 'frases.json')) + ',catalogo:' + leer(os.path.join(datos, 'catalogo.json'))
-       + ',extra:' + leer(os.path.join(datos, 'extra.json')) + ',u12:' + U12 + '};\n(()=>{"use strict";\n' + js + '\n})();\n')
+       + ',extra:' + leer(os.path.join(datos, 'extra.json')) + ',atletas:' + leer(os.path.join(datos, 'atletas.json')) + ',u12:' + U12 + '};\n(()=>{"use strict";\n' + js + '\n})();\n')
 salida = ''.join(partes)
 import re as _re0
 # v8.4: toda imagen sin «loading» se carga al acercarse (las vistas ocultas ya no descargan sus fotos al arrancar); el logo, no

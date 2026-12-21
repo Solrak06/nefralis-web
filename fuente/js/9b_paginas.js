@@ -301,7 +301,7 @@ const MAS_GRUPOS=[
   ['Nefralis',[['#marca','medalla','La marca','Manifiesto, origen y mentores'],['#precios','check','Precios','Qué incluye cada plan de la app'],['#versiones','resumen','Versiones','Qué ha cambiado en la web'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']]],
   ['Tú',[['perfil','nivel','Tus medidas','Sexo, peso y altura para tus niveles'],['apariencia','ajustes','Apariencia','Color y tamaño de letra']]]];
 function htmlMas(movil){
-  const extra=movil?[['Web',[['asistente','ia','Asistente','Pregunta por la app, rutinas o calorías'],['#app','pesa','La app','Qué hace y cómo conseguirla'],['#entrenadores','medalla','Entrenadores','El modo entrenador personal'],['#gimnasios','inicio','Gimnasios','Nefralis para tu centro']]]]:[];
+  const extra=movil?[['Web',[['#atletas','rutina','Nefralis for Athletes','Planes de gimnasio para tu deporte'],['asistente','ia','Asistente','Pregunta por la app, rutinas o calorías'],['#app','pesa','La app','Qué hace y cómo conseguirla'],['#entrenadores','medalla','Entrenadores','El modo entrenador personal'],['#gimnasios','inicio','Gimnasios','Nefralis para tu centro']]]]:[];
   return [...extra,...MAS_GRUPOS].map(([g,l])=>`<div class="mas-grupo"><span class="mas-g">${g}</span>${l.map(([h,k,t,d])=>{
     const dentro=`<span class="ic">${svg(k)}</span><span class="mas-t"><b>${t}</b><small>${d}</small></span>`;
     return h.startsWith('#')?`<a href="${h}" role="menuitem">${dentro}</a>`:`<button type="button" role="menuitem" data-mas="${h}">${dentro}</button>`}).join('')}</div>`).join('');

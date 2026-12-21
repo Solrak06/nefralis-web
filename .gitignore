@@ -7,6 +7,15 @@ herramientas/*
 !herramientas/extraer_aprende.js
 !herramientas/extraer_catalogo.py
 !herramientas/alimentos_mas.py
+# v9.3: idiomas (scripts y traducciones propias; lo intermedio no)
+!herramientas/i18n_recoger.py
+!herramientas/i18n_construir.py
+!herramientas/i18n_juntar.py
+!herramientas/i18n/
+herramientas/i18n/lotes/
+herramientas/i18n/traducciones/partes/
+herramientas/i18n/pendiente_*.json
+herramientas/i18n/glosario_*.json
 _perfil/
 test.html
 *.log

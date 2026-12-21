@@ -32,7 +32,8 @@ const conRaton=matchMedia('(hover:hover) and (pointer:fine)').matches;
 (function(){const tb=$('.topbar');const f=()=>tb.classList.toggle('bajado',scrollY>12);addEventListener('scroll',f,{passive:true});f()})();
 
 /* títulos que entran palabra a palabra (los fijos de la página) */
-(function(){$$('.cabecera h1,.cabecera h2,.cierre h2').forEach(h=>{if(h.children.length||!h.textContent.trim())return;
+(function(){if(window.__NEF_LANG&&window.__NEF_LANG!=='es')return;   /* v9.3: en otro idioma el título va entero, para traducirlo como frase */
+$$('.cabecera h1,.cabecera h2,.cierre h2').forEach(h=>{if(h.children.length||!h.textContent.trim())return;
   let w=0;h.innerHTML=h.textContent.trim().split(/(\s+)/).map(p=>/^\s+$/.test(p)?p:`<span class="palabra" style="--w:${w++}">${esc(p)}</span>`).join('');h.classList.add('titulo-vivo')})})();
 
 /* entradas al bajar: al llegar a cada sección, sus piezas suben en cascada.

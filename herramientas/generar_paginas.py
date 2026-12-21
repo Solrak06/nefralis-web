@@ -15,6 +15,10 @@ def _huella(rel):
     with open(os.path.join(web, rel), 'rb') as f:
         return hashlib.md5(f.read()).hexdigest()[:8]
 V_CSS, V_JS = _huella('assets/sitio.css'), _huella('assets/sitio.js')
+# v9.3: multilenguaje, el mismo traductor que la portada (assets/i18n.js) y su diccionario con huella
+V_ID, V_I18N = _huella('assets/idioma.js'), _huella('assets/i18n.js')
+import glob as _glob
+V_DIC = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(_glob.glob(os.path.join(web, 'assets', 'i18n', '*.json'))))).hexdigest()[:8]
 FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
 cargar = lambda n: json.load(open(os.path.join(web, 'datos', n), encoding='utf8'))
 HOY = datetime.date.today().isoformat()
@@ -109,16 +113,18 @@ json.dump({'esc': ESC, 'top': TOP,
 # ─────────── plantilla común ───────────
 IC = {'calorias': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.500 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.200 2-4 .2 1.600 1 2.500 2 3 0-3.500-.5-6 1-9Z"/></svg>',
       'ejercicios': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3.500 9v6M20.500 9v6M6.500 12h11"/></svg>',
+      'atletas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="m8 3 3 7M16 3l-3 7M12 13v4"/></svg>',
       'rutinas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.500" width="16" height="16" rx="3"/><path d="M8 3v3M16 3v3M8 11h8M8 15h5"/></svg>'}
-NAV = [('calorias', 'Calorías'), ('ejercicios', 'Ejercicios'), ('rutinas', 'Rutinas')]
+NAV = [('calorias', 'Calorías'), ('ejercicios', 'Ejercicios'), ('rutinas', 'Rutinas'), ('atletas', 'Athletes')]
 FONDO = {'calorias': 'olimpia', 'ejercicios': 'estatua', 'rutinas': 'partenon', 'aprende': 'biblioteca_estoica',
-         'entrenadores': 'amanecer_espartano', 'gimnasios': 'mar_egeo', 'planes': 'estoico_cosmos'}
+         'entrenadores': 'amanecer_espartano', 'gimnasios': 'mar_egeo', 'planes': 'estoico_cosmos', 'atletas': 'estatua'}
 APP = {'calorias': ('Deja de calcular a mano', 'En la app de Nefralis haces una foto a tu plato y la IA estima calorías, proteína, hidratos y grasa. Tu día, tus comidas y tu peso, en el mismo sitio que tus entrenos.'),
        'ejercicios': ('Tu progreso, medido de verdad', 'La app de Nefralis apunta cada serie, calcula tu 1RM, guarda tus récords y te dice en qué escalón, de Iniciado a Titán, está cada músculo.'),
        'aprende': ('De la teoría a la barra', 'La app de Nefralis aplica estas reglas por ti: te propone el peso de hoy, cuenta tus series efectivas por músculo y te avisa cuando bates un récord.'),
        'entrenadores': ('Tus alumnos, en tu bolsillo', 'Con el Modo Entrenador Personal de la app ves las sesiones de tus alumnos serie a serie, las comentas y les mandas rutinas y su plan de nutrición.'),
        'gimnasios': ('Tu máquina, tus ajustes', 'En la app de Nefralis apuntas cada serie con su peso y sus repeticiones. En la versión que estamos probando, además guardas cada máquina con su alias, tus ajustes y su propio historial.'),
        'planes': ('Empieza hoy con la app', 'Registra tus series, tus récords, tus comidas y tu semana con la app de Nefralis. Todo lo que hace hoy no tiene ningún pago.'),
+       'atletas': ('Tu deporte y tu gimnasio, juntos', 'Pasa tu plan a la app de Nefralis: apunta cada serie, mira cómo sube tu fuerza y lleva tu semana de entreno en el móvil.'),
        'rutinas': ('Llévala en el móvil', 'Importa esta rutina en la app de Nefralis y entrena con ella: series, descansos, última sesión, récords y tu semana de un vistazo.')}
 SITEMAP = []
 
@@ -185,6 +191,8 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="{r}assets/logo64.png">
+<script src="{r}assets/idioma.js?v={V_ID}" data-v="?v={V_DIC}"></script>
+<style>html.i18n-espera body{{visibility:hidden}}</style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="{r}assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <style>{FUENTES.replace('url(assets/', 'url(' + r + 'assets/')}</style>
@@ -207,6 +215,7 @@ def pagina(ruta, sec, titulo, desc, cuerpo, migas, ld=None, fondo=True):
   <p>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
 <nav class="s-bajo" aria-label="Secciones">{''.join(f'<a href="{r}{k}/"{" aria-current=page" if k == sec else ""}>{IC[k]}{n}</a>' for k, n in NAV)}<a href="{r}#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></svg>La app</a></nav>
+<script src="{r}assets/i18n.js?v={V_I18N}" defer></script>
 <script src="{r}assets/sitio.js?v={V_JS}" defer></script>
 </body>
 </html>
@@ -790,6 +799,59 @@ pagina('planes/', 'planes', 'Planes y precios: Nefralis y Nefralis Pro | Nefrali
        '<h2 style="margin-top:44px">Lo que no cambia con ningún plan</h2><div class="s-tarjetas">' + ''.join(f'<div class="s-tarjeta"><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in PRINCIPIOS_S) + '</div>'
        '<h2 style="margin-top:44px">Preguntas frecuentes</h2>' + h_pla + '</div></section>',
        [('Planes', 'planes/')], ld=[ld_pla])
+
+# ─────────── v9.3 · Nefralis for Athletes: una página por deporte ───────────
+# El mismo cálculo que fuente/js/9zf_atletas.js (planAtleta) con las opciones por defecto: pretemporada, 3 días, intermedio.
+ATL = cargar('atletas.json')
+EJID = {x['id']: x for x in EJ}
+BLQ = {'pot': 'Potencia', 'inf': 'Fuerza', 'sup': 'Tren superior', 'uni': 'Una pierna', 'prev': 'Prevención', 'core': 'Core'}
+def plan_atl(dep, temp='pre', dias=3):
+    T = ATL['temporadas'][temp]; out = []
+    for dd in ATL['dias'][str(dias)]:
+        usados, ejs = set(), []
+        for slot in dd['s']:
+            blq = slot.rstrip('0123456789'); i = int(slot[len(blq):])
+            iden = dep[blq][i % len(dep[blq])]
+            if iden in usados or iden not in EJID: continue
+            usados.add(iden); x = EJID[iden]
+            se, r1, r2 = T[blq]
+            if x['t0'] == 'ISOMETRICO': r1, r2 = 20, 40
+            ejs.append((blq, x, se, r1, r2))
+        out.append((dd['n'], ejs))
+    return out
+for dep in ATL['deportes']:
+    plan = plan_atl(dep)
+    dias_html = ''
+    for n_d, ejs in plan:
+        fil = ''.join(f'<tr><td>{BLQ[b]}</td><td><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a></td><td>{se} × {r1 if r1 == r2 else f"{r1}–{r2}"}{" s" if x["t0"] == "ISOMETRICO" else ""}</td></tr>' for b, x, se, r1, r2 in ejs)
+        dias_html += (f'<div style="margin-top:30px"><h3>{e(n_d)} <span style="color:var(--fg-3);font-weight:600">· {len(ejs)} ejercicios</span></h3>'
+                      f'<div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"><thead><tr><th>Bloque</th><th>Ejercicio</th><th>Series × reps</th></tr></thead><tbody>{fil}</tbody></table></div></div>')
+    nl = dep['n'].lower()
+    fq, fld = faq([
+        (f'¿Cuántos días de gimnasio necesito para {nl}?', 'Fuera de temporada y en pretemporada, entre 2 y 4. En temporada basta con 2 sesiones cortas para mantener la fuerza sin llegar cansado a los partidos.'),
+        ('¿Qué lesiones previene este plan?', f'Las más típicas de este deporte: {", ".join(l.lower() for l in dep["lesiones"])}. Los ejercicios de prevención las trabajan cada semana.'),
+        ('¿Puedo cambiar la temporada, los días o el nivel?', 'Sí. En la web de Nefralis eliges temporada (fuera de temporada, pretemporada o en temporada), de 1 a 4 días y tu nivel, y el plan se ajusta. Lo guardas en tus rutinas o lo pasas a la app.')])
+    cuerpo = (f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">Nefralis for Athletes</span><h1>Gimnasio para <em>{e(nl)}</em></h1>'
+              f'<p class="s-lead">{e(dep["club"])} Este es el plan de pretemporada, 3 días, nivel intermedio.</p>'
+              f'<div class="s-chips"><a class="s-btn" href="{{R}}#atletas={dep["id"]}">Ajustar mi plan</a><a class="s-btn sec" href="{{R}}atletas/">Otros deportes</a></div></div></section>'
+              f'<section class="s-sec"><div class="s-wrap"><h2>Lo que pide tu deporte</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in dep["pide"])}</ul>'
+              f'<h3 style="margin-top:24px">Lesiones que prevenimos</h3><div class="s-chips">{"".join(f"<span class=s-chip>{e(x)}</span>" for x in dep["lesiones"])}</div>'
+              f'<h3 style="margin-top:24px">Cómo encaja en tu semana</h3><p>{e(dep["semana"])}</p></div></section>'
+              f'<section class="s-sec"><div class="s-wrap"><h2>El plan, día a día</h2><p>{e(ATL["temporadas"]["pre"]["d"])} Termina cada serie con 2 repeticiones en reserva y haz la potencia al principio, fresco.</p>{dias_html}'
+              f'<p class="s-nota">Indicaciones generales. Si tienes una lesión o dolor, consulta antes con un profesional.</p></div></section>{ANUNCIO}'
+              f'<section class="s-sec"><div class="s-wrap"><h2>Preguntas frecuentes</h2>{fq}</div></section>')
+    pagina(f'atletas/{dep["id"]}/', 'atletas', f'Rutina de gimnasio para {nl}: fuerza, potencia y prevención | Nefralis',
+           f'Plan de gimnasio para {nl}: lo que pide tu deporte, las lesiones típicas que prevenimos y 3 días de ejercicios con sus series. Ajústalo a tu temporada y nivel.'[:158],
+           cuerpo, [('Athletes', 'atletas/'), (dep['n'], f'atletas/{dep["id"]}/')], [fld])
+pagina('atletas/', 'atletas', 'Nefralis for Athletes: rutinas de gimnasio para tu deporte | Nefralis',
+       f'Planes de gimnasio para {len(ATL["deportes"])} deportes: boxeo, running, fútbol, baloncesto, natación, escalada y más. Fuerza, potencia y prevención de lesiones según tu temporada.',
+       f'<section class="s-hero"{{FONDO}}><div class="s-wrap">{{MIGAS}}<span class="s-ante">Nefralis for Athletes</span><h1>Entrena para <em>tu deporte</em></h1>'
+       f'<p class="s-lead">Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p>'
+       f'<div class="s-chips"><a class="s-btn" href="{{R}}#atletas">Crear mi plan</a></div></div></section>'
+       f'<section class="s-sec"><div class="s-wrap"><h2>Elige tu deporte</h2><div class="s-tarjetas">'
+       + ''.join(f'<a class="s-tarjeta" href="{{R}}atletas/{d["id"]}/"><b>{e(d["n"])}</b><p>{e(" · ".join(d["pide"][:2]))}</p><i>Ver el plan →</i></a>' for d in ATL['deportes'])
+       + '</div></div></section>',
+       [('Athletes', 'atletas/')])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────
 _n = len(SITEMAP)

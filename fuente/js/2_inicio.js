@@ -41,9 +41,11 @@ function mostrarFrase(nueva){
   $('#fraseAutor').innerHTML=`<b>${esc(NOMBRE[a]||a)}</b>${o?' · '+esc(o):''}`;
   const el=$('#fraseTexto');clearInterval(tecleo);
   if(reducido){el.textContent=t;return}
-  el.textContent='';let i=0;
-  tecleo=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tecleo)},34);
-  const completar=()=>{clearInterval(tecleo);el.textContent=t};
+  // v9.3: en otro idioma se teclea ya traducida; mientras se teclea, el traductor no mira los trozos (translate=no)
+  const t2=window.__nefTr?window.__nefTr(t):t;
+  el.textContent='';let i=0;el.setAttribute('translate','no');
+  tecleo=setInterval(()=>{i++;if(i>=t2.length){clearInterval(tecleo);el.removeAttribute('translate');el.textContent=t2}else el.textContent=t2.slice(0,i)},34);
+  const completar=()=>{clearInterval(tecleo);el.removeAttribute('translate');el.textContent=t2};
   $('#fraseCaja').onclick=e=>{if(!e.target.closest('#btnOtra'))completar()};
   $('#fraseCaja').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();completar()}};
 }

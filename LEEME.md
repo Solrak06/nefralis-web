@@ -188,3 +188,34 @@ Dura 6,75 s. Es una composición de **Remotion** que se reproduce en vivo en la 
 - `fuente/styles_v92_trailer.css`: portada (titular Anton, haces cian, rejilla en perspectiva, tarjetas `.dato-flota` con datos de las capturas), sección `.esc12` (los 12 escalones teñidos de oro con máscara CSS sobre `assets/escalones/*.webp`) y La app por capítulos (`.vitrina-app.v92`).
 - Anton (OFL) en `assets/fuentes/anton-normal-5.woff2`, solo para titulares grandes; el resto sigue en Roboto.
 - `generar_paginas.py`: las secciones de las páginas sueltas quedan abiertas (solo «Preguntas frecuentes» se pliega). `assets/sitio.css`: cabecera igual que la de la web principal.
+
+## v9.3 · Seis idiomas y Nefralis for Athletes (21/12/2026)
+**Multilenguaje (es, en, pt, fr, it, de: los mismos que la app).** Igual que `TraduccionDatos` de la app, la web se escribe en
+español y se traduce al enseñarla:
+- `assets/i18n.js` traduce el DOM con `assets/i18n/<idioma>.json` (tal cual, plantilla con `{n}` para números, plantilla con
+  `{x}` para un nombre dentro y por trozos con ` · `). Los párrafos con negritas o enlaces se traducen enteros, con las etiquetas
+  marcadas con letras (`<A>…</A>`). Un MutationObserver traduce lo que se pinta después; también `alert`, `confirm` y el título.
+- El idioma lo decide la cabecera antes de pintar (`?lang=xx`, lo elegido en `nef_idioma` o el del navegador). En la portada va
+  en línea (`IDIOMA_JS` de `construir.py`) y en las páginas sueltas en `assets/idioma.js`, porque su CSP no admite código en línea.
+- El selector (botón con el globo y el código) lo pone `i18n.js` en la cabecera; elegir idioma recarga la página.
+- **Cómo se actualizan los diccionarios:** `python herramientas/i18n_recoger.py` (monta la web con el traductor en modo recoger,
+  recorre el test de flujo, todas las vistas y Athletes, y apunta cada texto) → `python herramientas/i18n_construir.py` (cruza con
+  las traducciones propias `herramientas/i18n/traducciones/<idioma>.json` y con el diccionario de la app,
+  `AndroidStudioProjects/Nefralis/.../assets/i18n/datos_<idioma>.tsv`, solo lectura) → lo que falta queda en
+  `herramientas/i18n/pendiente_<idioma>.json`. Después, `construir.py` y `generar_paginas.py` (la huella de los diccionarios va en
+  la URL).
+- Lo que no está en el diccionario se queda en español. Las páginas sueltas se traducen en el navegador; sus URL y su SEO siguen
+  en español.
+
+**Nefralis for Athletes** (`#atletas`, `fuente/js/9zf_atletas.js`, `datos/atletas.json`, `fuente/styles_v93_atletas.css`):
+- 12 deportes. Cada uno con lo que pide, las lesiones típicas que se previenen, cómo encajar el gimnasio en la semana y sus
+  ejercicios por bloques (potencia, fuerza, tren superior, una pierna, prevención y core), todos del catálogo.
+- Preguntas: temporada (fuera, pretemporada, en temporada), días (1–4) y nivel. Las series y repeticiones salen de la temporada;
+  en «Empezando» se cambian los ejercicios técnicos por otros más fáciles (`facil`).
+- El plan tiene la forma de los planes de la web: «Guardar en mis rutinas» usa `cargarPlan`, «Pasar a la app» usa `pasarAApp` y
+  «Ver la semana y los músculos» abre `verPlan`.
+- Portada: sección «Entrena para tu deporte» con la tira de deportes (`#atletas=<deporte>` abre ese plan). Páginas sueltas:
+  `atletas/` y `atletas/<deporte>/` (plan de pretemporada, 3 días, intermedio).
+- Las siluetas van en `assets/atletas/<deporte>.webp` (blancas sobre transparente, se tiñen con máscara CSS). Si falta una, no se
+  ve nada en su sitio.
+- Pruebas: `test_flujo.js` genera las 432 combinaciones y guarda una. La batería pasa a **135 líneas**.
