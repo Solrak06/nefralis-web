@@ -39,7 +39,7 @@ function pintarAtletas(){
   {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1]))fAtl.dep=h[1];history.replaceState(null,'','#atletas')}}
   guardarLS('fAtl',fAtl);
   const dep=ATL.deportes.find(d=>d.id===fAtl.dep);
-  const chips=(g,ops,act)=>`<div class="chips atl-chips" role="radiogroup" aria-label="${g}">${ops.map(([v,n])=>`<button type="button" class="chip" role="radio" data-g="${g}" data-v="${v}" aria-checked="${String(v)===String(act)}">${n}</button>`).join('')}</div>`;
+  const chips=(g,ops,act)=>`<div class="chips atl-chips" role="group" aria-label="${g}">${ops.map(([v,n])=>`<button type="button" class="chip" data-g="${g}" data-v="${v}" aria-pressed="${String(v)===String(act)}">${n}</button>`).join('')}</div>`;
   raiz.innerHTML=`
   <section class="atl-hero"><div class="wrap">
     <span class="intro-ante">Nefralis for Athletes</span>
@@ -48,7 +48,7 @@ function pintarAtletas(){
   </div></section>
   <section class="bloque compacto"><div class="wrap">
     <h2 class="atl-paso"><b>1</b>Tu deporte</h2>
-    <div class="atl-deportes" role="radiogroup" aria-label="Tu deporte">${ATL.deportes.map(d=>`<button type="button" class="atl-dep" role="radio" data-dep="${d.id}" aria-checked="${d.id===fAtl.dep}">${figAtl(d)}<span class="atl-dep-n">${d.n}</span></button>`).join('')}</div>
+    <div class="atl-deportes" role="group" aria-label="Tu deporte">${ATL.deportes.map(d=>`<button type="button" class="atl-dep" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<span class="atl-dep-n">${d.n}</span></button>`).join('')}</div>
   </div></section>
   <section class="bloque compacto atl-ajustes" ${dep?'':'hidden'}><div class="wrap">
     <h2 class="atl-paso"><b>2</b>Tu momento</h2>

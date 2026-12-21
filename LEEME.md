@@ -206,6 +206,14 @@ español y se traduce al enseñarla:
   la URL).
 - Lo que no está en el diccionario se queda en español. Las páginas sueltas se traducen en el navegador; sus URL y su SEO siguen
   en español.
+- **Páginas sueltas:** `python herramientas/i18n_recoger_paginas.py` (con la web servida en local) recoge una muestra de cada tipo
+  de página. `i18n_construir.py` convierte en plantilla toda frase con nombres dentro (ejercicios, alimentos, grupos, músculos,
+  material, deportes y escalones, también en minúscula), así que basta una muestra. El traductor entiende plantillas con varios
+  `{x}` y `{n}`, listas («a (barra), b (polea)») y duraciones («3 h 26 min» cuenta como una cifra).
+- **Comprobar:** `python herramientas/i18n_comprobar.py <idioma> <n.º de páginas>` abre páginas al azar con `?i18n-falta` y lista
+  lo que sigue en español (las unidades y la marca no cuentan).
+- Las frases de las fichas de alimentos que combinan partes (densidad × proteína × macro) se generan todas como claves
+  (`EXTRA_CLAVES` de `i18n_construir.py`).
 
 **Nefralis for Athletes** (`#atletas`, `fuente/js/9zf_atletas.js`, `datos/atletas.json`, `fuente/styles_v93_atletas.css`):
 - 12 deportes. Cada uno con lo que pide, las lesiones típicas que se previenen, cómo encajar el gimnasio en la semana y sus

@@ -11,6 +11,8 @@ herramientas/*
 !herramientas/i18n_recoger.py
 !herramientas/i18n_construir.py
 !herramientas/i18n_juntar.py
+!herramientas/i18n_recoger_paginas.py
+!herramientas/i18n_comprobar.py
 !herramientas/i18n/
 herramientas/i18n/lotes/
 herramientas/i18n/traducciones/partes/

@@ -26,6 +26,9 @@ def pon(s, peso=1):
     if not s or not LETRA.search(s) or len(s) > 3000 or s.startswith(('http', 'assets/', '#')): return
     claves[s] = claves.get(s, 0) + peso
 for k, n in json.load(open(os.path.join(d, 'i18n', 'textos_spa.json'), encoding='utf8')): pon(k, n)
+_tp = os.path.join(d, 'i18n', 'textos_paginas.json')   # las páginas sueltas (i18n_recoger_paginas.py)
+if os.path.exists(_tp):
+    for k, n in json.load(open(_tp, encoding='utf8')): pon(k, n)
 
 # datos: todos los textos de los campos que se enseñan (no ids, ni rutas, ni claves internas en mayúsculas)
 NO = {'id', 'fdc', 'usda', 'f', 'b', 'eq', 't', 'u', 'w', 'img', 'slug', 'icono', 'svg', 'url', 'ref', 'tipo'}
@@ -50,14 +53,26 @@ for a in al + ax.get('nuevos', []):
 for f in glob.glob(os.path.join(web, 'datos', 'i18n_extra_*.json')):
     for k in json.load(open(f, encoding='utf8')): pon(k)
 
+EXTRA_CLAVES = []
 # nombres que aparecen dentro de frases: ejercicios, músculos, material, alimentos y deportes
 cat = json.load(open(os.path.join(web, 'datos', 'catalogo.json'), encoding='utf8'))
 ENTIDADES = set()
 for e in cat['e']:
     ENTIDADES.update(x for x in (e.get('n'), e.get('m')) if x)
 for a in al + ax.get('nuevos', []): ENTIDADES.update((a['n'], a['n'][:1].upper() + a['n'][1:]))
+for a in al + ax.get('nuevos', []):
+    if a.get('gr'): ENTIDADES.update((a['gr'], a['gr'][:1].upper() + a['gr'][1:], a['gr'].lower()))   # grupos («Dentro de huevos…»)
 ENTIDADES.update(['Barra', 'Mancuernas', 'Máquina', 'Polea', 'Kettlebell', 'Peso corporal', 'Multipower', 'Banda elástica', 'Disco', 'Otro'])
 for dd in json.load(open(os.path.join(web, 'datos', 'atletas.json'), encoding='utf8'))['deportes']: ENTIDADES.add(dd['n'])
+# frases de las fichas de alimentos que combinan partes (generar_paginas.py): todas las combinaciones, aunque la muestra no las vea
+for _d in ('muy bajo en calorías', 'bajo en calorías', 'de densidad calórica media', 'muy denso en calorías'):
+    for _m in ('la proteína', 'los hidratos', 'la grasa'):
+        EXTRA_CLAVES.append(f'Ningún alimento engorda por sí solo: depende de las calorías totales del día. {{x}} es {_d} ({{n}} kcal por {{n}} g) y el {{n}} % de sus calorías viene de {_m}.')
+        for _p in ('es una fuente de proteína muy densa', 'es una buena fuente de proteína', 'aporta poca proteína para sus calorías'):
+            EXTRA_CLAVES.append(f'<A>{{x}}</A> es {_d} y {_p}: <B>{{n}} g de proteína por cada {{n}} kcal</B>. La mayor parte de su energía viene de {_m} ({{n}} %).')
+ENTIDADES.update('Iniciado Aprendiz Discípulo Hoplita Legionario Centurión Gladiador Espartano Pretoriano Héroe Semidiós Titán'.split())
+
+for _k in EXTRA_CLAVES: claves.setdefault(_k, 1)
 
 def tsv(lang):
     t = {}
@@ -89,28 +104,32 @@ for lang in IDIOMAS:
             falta[k] = USDA.get(k, '') if lang == 'en' else ''
             continue
         if v != k: out[k] = v
+        elif k in ENTIDADES: out[k] = v   # nombres que no cambian (kettlebell, brownie): se guardan para las plantillas
     # nombres (ejercicios, alimentos, músculos, material…) ya traducidos: las frases que los llevan dentro se vuelven plantillas
-    ENT = sorted({k for k in ENTIDADES if k in out}, key=len, reverse=True)
+    ENT = {k for k in ENTIDADES if k in out}
+    ENT |= {k[:1].lower() + k[1:] for k in ENT}   # en las páginas los nombres van en minúscula («el peso de press banca»)
+    ENT = sorted((k for k in ENT if len(k) >= 4), key=len, reverse=True)
+    L = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ'
+    RE_ENT = re.compile('(?<![' + L + '])(?:' + '|'.join(map(re.escape, ENT)) + ')(?![' + L + '])')
     def traducible(t):
         t = t.strip(' ·:,.()')
         return (not t) or (not LETRA.search(t)) or t in out or all((p.strip() in out or not LETRA.search(p)) for p in t.split(' · '))
     plant = {}
     for k in list(falta):
-        if len(k) <= 2 or k in ('NEFRALIS', 'Nefralis'): falta.pop(k); continue
+        if len(k) <= 2 and k not in ENTIDADES or k in ('NEFRALIS', 'Nefralis') or re.fullmatch(r'[a-z0-9_]+|[a-z]+[0-9]', k) and ' ' not in k and '_' in k or re.fullmatch(r'(pot|inf|sup|uni|prev|core)\d', k): falta.pop(k); continue
         if '<A' in k:   # párrafo con etiquetas: si cada trozo se traduce solo, no hace falta la frase entera
             trozos = re.split(r'</?[A-Z]/?>', k)
             if all(traducible(t) for t in trozos): falta.pop(k); continue
         if traducible(k): falta.pop(k); continue
-        for e in ENT:
-            if len(e) >= 4 and (k.endswith(e) or k.startswith(e)) and k != e:
-                t = k.replace(e, '{x}', 1)
-                plant.setdefault(t, []).append(k)
-                break
-    for t, ks in plant.items():
-        if len(ks) >= 2:
-            for k in ks: falta.pop(k, None)
-            if t in propia: out[t] = propia[t]
-            else: falta[t] = ''
+        if '{x}' in k: continue
+        t = RE_ENT.sub('{x}', k)
+        if t != k and t.strip() != '{x}' and LETRA.search(t.replace('{x}', '')):
+            plant.setdefault(t, []).append(k)
+    for t, ks in plant.items():   # basta con una: solo se recoge una muestra de las fichas y la plantilla vale para las demás
+        for k in ks: falta.pop(k, None)
+        if t in propia: out[t] = propia[t]
+        elif re.fullmatch(r'\{x\}(?: · \{x\})*', t): pass   # «{x} · {x}»: ya se traduce por trozos
+        else: falta[t] = ''
     # las traducciones propias que no salieron en el recorrido también van (textos de estados raros)
     for k, v in propia.items():
         if k not in out and v != k: out[k] = v

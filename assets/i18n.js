@@ -21,18 +21,43 @@
   const lang = recoger ? 'xx' : (IDIOMAS[window.__NEF_LANG] ? window.__NEF_LANG : 'es');
   const base = (document.currentScript && document.currentScript.src || '').replace(/i18n\.js.*$/, '');
   let D = null, PLANT = [];
-  const FALTA = window.__I18N_FALTA = recoger ? new Map() : null;
+  const BAJA = new Map();
+  const comprobar = /[?&]i18n-falta\b/.test(location.search);   // con el diccionario puesto, apunta lo que se queda sin traducir
+  const FALTA = window.__I18N_FALTA = recoger || comprobar ? new Map() : null;
 
   /* ── números: en inglés el punto y la coma se cambian (1.019 → 1,019 · 94,5 → 94.5) ── */
-  const NUM = /\d+(?:[.,]\d+)*/g;
+  const NUM = /\d+ h \d\d(?= min)|\d+(?:[.,]\d+)*/g;   // «3 h 26 min» cuenta como una cifra: así «{n} min» vale para todas las duraciones
   const fmt = n => lang === 'en' ? n.replace(/[.,]/g, c => (c === '.' ? ',' : '.')) : n;
   const LETRA = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]/;
 
+  /** Un nombre dentro de una plantilla: tal cual, o en minúscula como en las páginas («press banca» sale de «Press banca»). */
+  function nombre(x, lista = true) {
+    const t0 = nombre1(x);
+    if (t0 !== undefined || !lista) return t0;
+    // listas: «remo con barra (barra), remo pendlay (barra)» → cada nombre por separado, y lo que va entre paréntesis también
+    const ys = x.split(', ').map(y => {
+      const t = nombre1(y); if (t !== undefined) return t;
+      const m = y.match(/^(.+) \(([^()]+)\)$/);
+      if (!m) return undefined;
+      const a = nombre1(m[1]), b = nombre1(m[2]);
+      return a === undefined || b === undefined ? undefined : a + ' (' + b + ')';
+    });
+    return ys.includes(undefined) ? undefined : ys.join(', ');
+  }
+  function nombre1(x) {
+    let t = buscar(x);
+    if (t !== undefined) return t;
+    const c = x.charAt(0), C = c.toUpperCase();
+    if (c !== C && (t = buscar(C + x.slice(1))) !== undefined) return lang === 'de' ? t : t.charAt(0).toLowerCase() + t.slice(1);
+    const k = BAJA.get(x.toLowerCase());   // «remo con barra t» sale de «Remo con barra T»
+    if (k && (t = D[k]) !== undefined) return lang === 'de' || c === C ? t : t.charAt(0).toLowerCase() + t.slice(1);
+    return undefined;
+  }
   function buscar(s) {
     let t = D[s];
     if (t !== undefined) return t;
-    if (/\d/.test(s)) {
-      const nums = s.match(NUM);
+    const nums = /\d/.test(s) ? s.match(NUM) : null;
+    if (nums) {
       t = D[s.replace(NUM, '{n}')];
       if (t !== undefined) { let i = 0; return t.replace(/\{n\}/g, () => fmt(nums[i++] || '')); }
     }
@@ -42,12 +67,20 @@
       const r = p.map(x => { const y = tr(x); if (y !== x) alguno = true; return y; });
       if (alguno) return r.join(' · ');
     }
-    // plantillas con un nombre dentro: «Comparar con {x}» → «Compare with {x}», traduciendo también el nombre
-    for (const [pre, suf, dest] of PLANT) {
-      if (s.length > pre.length + suf.length && s.startsWith(pre) && s.endsWith(suf)) {
-        const x = s.slice(pre.length, s.length - suf.length), y = tr(x);
-        if (y !== x) return dest.replace('{x}', y);
+    // plantillas con nombres dentro: «Alternativas a {x}», «Con otro material…: {x} ({x}), {x} ({x})» → cada nombre se traduce también
+    for (const [pre, re, tipos, dest] of PLANT) {
+      if (!s.startsWith(pre)) continue;
+      const m = re.exec(s);
+      if (!m) continue;
+      const xs = [], ns = [];
+      let ok = true;
+      for (let i = 1; i < m.length && ok; i++) {
+        if (tipos[i - 1] === 'n') ns.push(m[i]);
+        else { const y = nombre(m[i]); if (y === undefined) ok = false; else xs.push(y); }
       }
+      if (!ok) continue;
+      let i = 0, j = 0;
+      return dest.replace(/\{x\}/g, () => xs[i++]).replace(/\{n\}/g, () => fmt(ns[j++] || ''));
     }
     // «Texto:» y «Texto…»: la puntuación final no forma parte de la clave
     const m = s.match(/^(.*?)([:…]|\.\.\.)$/);
@@ -154,7 +187,7 @@
       if (n.nodeType === 1) {
         traduceAtributos(n);
         if (mezclado(n)) { mezclas.add(n); }
-      } else if (!mezclas.has(n.parentElement)) traduceTexto(n);
+      } else if (!mezclas.has(n.parentElement) && !mezclas.has(n.parentElement.parentElement)) traduceTexto(n);   // lo de dentro de un párrafo mixto va con el párrafo
     } while ((n = w.nextNode()));
     for (const el of mezclas) if (!traduceMezcla(el) && !recoger) for (const c of el.childNodes) { if (c.nodeType === 3 && c.data.trim()) traduceTexto(c); else if (c.nodeType === 1) for (const g of c.childNodes) if (g.nodeType === 3) traduceTexto(g); }
   }
@@ -211,15 +244,25 @@
     selector();
     if (lang === 'es') return listo();
     const fin = () => { recorre(document.body); observa(); listo(); };
-    if (recoger) { D = {}; return fin(); }
+    const vuelca = () => setTimeout(() => { const p = document.createElement('pre'); p.id = 'I18N_FALTA'; p.hidden = true; p.textContent = JSON.stringify([...FALTA.entries()]); document.body.appendChild(p); }, 2500);
+    if (recoger) {   // modo recoger: deja la lista de lo que falta en la página para herramientas/i18n_recoger*.py
+      D = {}; fin();
+      return vuelca();
+    }
     const espera = setTimeout(listo, 2500);   // sin diccionario en 2,5 s, se enseña en español antes que dejarla en blanco
     fetch(base + 'i18n/' + lang + '.json' + (window.__NEF_I18NV || ''))
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(j => {
         D = j;
-        PLANT = Object.keys(j).filter(k => k.includes('{x}')).map(k => { const i = k.indexOf('{x}'); return [k.slice(0, i), k.slice(i + 3), j[k]]; })
-          .sort((a, b) => (b[0].length + b[1].length) - (a[0].length + a[1].length));
-        clearTimeout(espera); fin();
+        const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const NUMS = NUM.source;
+        PLANT = Object.keys(j).filter(k => k.includes('{x}')).sort((a, b) => b.length - a.length).map(k => {
+          const tipos = [], partes = k.split(/(\{x\}|\{n\})/);
+          const re = partes.map(q => q === '{x}' ? (tipos.push('x'), '(.+?)') : q === '{n}' ? (tipos.push('n'), '(' + NUMS + ')') : esc(q)).join('');
+          return [k.slice(0, k.search(/\{[xn]\}/)), new RegExp('^' + re + '$'), tipos, j[k]];
+        });
+        for (const k of Object.keys(j)) if (!/[{<]/.test(k) && k.length < 70) BAJA.set(k.toLowerCase(), k);
+        clearTimeout(espera); fin(); if (comprobar) vuelca();
       })
       .catch(() => { clearTimeout(espera); listo(); });
   }

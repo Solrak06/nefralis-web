@@ -481,7 +481,7 @@ for x in EJ:
   <p>Los 12 escalones de Nefralis, de Iniciado a Titán. «Top» es el porcentaje de quienes entrenan que alcanza ese escalón.{" Los kilos son de 1RM y cambian con tu peso corporal." if t == 0 else ""}</p>
   {escalera}
   <div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla" data-tabla-escalones{" data-ratio=1" if t == 0 else ""}><thead><tr><th>Escalón</th><th>Top</th><th>Hombre{" · 80 kg" if t == 0 else ""}</th><th>Mujer{" · 65 kg" if t == 0 else ""}</th><th>Tú</th></tr></thead><tbody>{filas}</tbody></table></div>
-  <p class="s-nota"><span data-tabla-pie>{"La columna «Tú» usa los datos de la calculadora." if t == 0 else ""}</span> Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.</p>
+  <p class="s-nota"><span data-tabla-pie>{"La columna «Tú» usa los datos de la calculadora." if t == 0 else ""}</span> <span>Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.</span></p>
 </div></section>
 {porpeso}
 {ANUNCIO}
