@@ -19,7 +19,7 @@ La web está tallada en la misma piedra que la app, a oscuras, y **la luz señal
 | Texto | `--fg` | `#E7E8EA` |
 | Texto secundario | `--fg-2` | `#BCC0C6` |
 | Texto auxiliar | `--fg-3` | `#969CA4` |
-| Acento: acción, selección, tu dato | `--accent` | `#4DB6DC` (cambia con el color que elija la persona) |
+| Acento: acción, selección, tu dato | `--accent` | `#4AA6C4` (cambia con el color que elija la persona) |
 | Bronce: escalones y récords | `--bronce` | `#D9A062` |
 | Raya | `--line` | texto al 11 % |
 

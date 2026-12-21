@@ -2,6 +2,7 @@
 herramientas/*
 !herramientas/construir.py
 !herramientas/capas.py
+!herramientas/podar.py
 !herramientas/servir.mjs
 !herramientas/revisar.mjs
 !herramientas/pulsar.mjs

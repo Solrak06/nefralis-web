@@ -96,7 +96,7 @@ sello = '<!-- construida ' + datetime.datetime.now().strftime('%Y-%m-%d %H:%M') 
 partes = [
     cabeza + sello,
     # v10: lo anterior va en capas y la hoja nueva, sin capa, manda (ver herramientas/capas.py)
-    '<style>\n' + capas.en_capas('\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))), 'viejo') + leer(os.path.join(fuente, 'nefralis.css')) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
+    '<style>\n' + capas.en_capas(leer(os.path.join(fuente, 'anterior.css')), 'viejo') + leer(os.path.join(fuente, 'nefralis.css')) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
     leer(os.path.join(fuente, 'body.html')),
     '\n<script>(()=>{const l=document.getElementById("sitioCss");const on=()=>{l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})()</script>\n'
     '<script src="assets/i18n.js' + vs['i18n.js'] + '" defer></script>\n<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',

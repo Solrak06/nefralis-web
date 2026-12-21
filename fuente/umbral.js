@@ -1,16 +1,9 @@
 /* El umbral: decide, antes de pintar nada, si esta visita ve la intro. Va en la cabecera (lo mete construir.py).
    Se ve una vez por sesión y solo al entrar por la portada. ?intro la fuerza y ?sinintro la quita. */
 (function(){
-  var d=document,h=d.documentElement,q=location.search,fuerza=/[?&]intro\b/.test(q),c=navigator.connection||{},
-    lee=function(k){try{return sessionStorage.getItem(k)}catch(e){return '1'}};
+  var d=document,h=d.documentElement,fuerza=/[?&]intro\b/.test(location.search);
   /* v10: la portada ya se enciende sola con el busto; la intro en 3D solo se ve si se pide con ?intro */
-  if(!fuerza)return;
-  if(/[?&]sinintro\b/.test(q)||!('WebGL2RenderingContext' in window)||!window.createImageBitmap||!window.Promise)return;
-  if(!fuerza){
-    var quieto=false;try{quieto=localStorage.getItem('nef_quieto')==='true'}catch(e){}
-    if((location.hash&&location.hash!=='#inicio')||lee('nef_umbral')||quieto||navigator.webdriver||c.saveData||/2g|3g/.test(c.effectiveType||'')||(navigator.deviceMemory||8)<3
-      ||matchMedia('(prefers-reduced-motion: reduce)').matches||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent))return;
-  }
+  if(!fuerza||!('WebGL2RenderingContext' in window)||!window.createImageBitmap||!window.Promise)return;
   try{sessionStorage.setItem('nef_umbral','1')}catch(e){}
   h.classList.add('con-umbral','umbral','umbral-tapa');
   var B='assets/intro/',V='%VERSION%',U=window.__umbral={viva:false,abierta:false,img:{}},vigila=0;
