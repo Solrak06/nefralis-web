@@ -673,3 +673,6 @@ html.sitio{--f-sans:"Roboto",system-ui,"Segoe UI",sans-serif}
 @media (max-width:560px){.idioma-btn{height:36px;padding:0 9px}.idioma-btn span{display:none}}
 /* v9.3 · en móvil, «La app» ya está en la barra de abajo: la cabecera deja sitio a idioma y acceso en cualquier idioma */
 @media (max-width:520px){.s-acc .s-btn.sec{display:none}.s-acc .s-btn{white-space:nowrap}}
+/* v9.3 · índice de Athletes: la silueta del deporte en su tarjeta */
+.s-atl{position:relative;padding-right:92px}
+.s-atl-fig{position:absolute;right:20px;top:50%;width:64px;height:64px;margin-top:-32px;opacity:.85;filter:drop-shadow(0 0 0 transparent)}

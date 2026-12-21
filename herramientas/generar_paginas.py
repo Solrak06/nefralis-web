@@ -849,7 +849,7 @@ pagina('atletas/', 'atletas', 'Nefralis for Athletes: rutinas de gimnasio para t
        f'<p class="s-lead">Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p>'
        f'<div class="s-chips"><a class="s-btn" href="{{R}}#atletas">Crear mi plan</a></div></div></section>'
        f'<section class="s-sec"><div class="s-wrap"><h2>Elige tu deporte</h2><div class="s-tarjetas">'
-       + ''.join(f'<a class="s-tarjeta" href="{{R}}atletas/{d["id"]}/"><b>{e(d["n"])}</b><p>{e(" · ".join(d["pide"][:2]))}</p><i>Ver el plan →</i></a>' for d in ATL['deportes'])
+       + ''.join(f'<a class="s-tarjeta s-atl" href="{{R}}atletas/{d["id"]}/"><img class="s-atl-fig" src="{{R}}assets/atletas/{d["f"]}.webp" alt="" width="64" height="64" loading="lazy"><b>{e(d["n"])}</b><p>{e(" · ".join(d["pide"][:2]))}</p><i>Ver el plan →</i></a>' for d in ATL['deportes'])
        + '</div></div></section>',
        [('Athletes', 'atletas/')])
 
