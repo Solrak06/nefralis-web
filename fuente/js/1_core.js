@@ -195,9 +195,9 @@ function copiarTexto(t,msg){
 
 /* ───────── Navegación entre vistas ───────── */
 const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad','marca'];
-const NAVB=[['inicio','Inicio','inicio'],['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina']];
-$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('')+`<a href="#mas" data-v="mas" id="navMas">${svg('ajustes')}Más</a>`;
-$('#navBajo').addEventListener('click',e=>{if(e.target.closest('#navMas')){e.preventDefault();abrirMas()}});
+/* v10: las mismas cinco que en la cabecera y en las páginas sueltas; lo demás está en el pie */
+const NAVB=[['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['atletas','Athletes','medalla'],['app','La app','movil']];
+$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('');
 const alEntrar={};
 let vistaActual=null;
 function irA(v,{scroll=true}={}){

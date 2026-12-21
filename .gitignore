@@ -1,6 +1,11 @@
 # herramientas de trabajo locales (rutas del equipo, parches antiguos, pruebas)
 herramientas/*
 !herramientas/construir.py
+!herramientas/capas.py
+!herramientas/servir.mjs
+!herramientas/revisar.mjs
+!herramientas/pulsar.mjs
+!herramientas/peso.mjs
 !herramientas/generar_paginas.py
 !herramientas/extraer_nutricion.py
 !herramientas/ampliar_alimentos.py

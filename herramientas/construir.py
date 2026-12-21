@@ -5,7 +5,9 @@ Uso:  python herramientas/construir.py
 Desde la v5.0 genera un documento HTML completo (doctype, head y body): sirve tal cual
 para GitHub Pages y para cualquier alojamiento estático.
 """
-import os, glob
+import os, glob, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import capas
 
 web = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
@@ -13,8 +15,8 @@ fuente = os.path.join(web, 'fuente')
 datos = os.path.join(web, 'datos')
 leer = lambda p: open(p, encoding='utf8').read()
 
-DESCRIPCION = ("Calorías y macros de los alimentos, niveles de fuerza por ejercicio y generador de rutinas, "
-               "gratis y sin cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, "
+DESCRIPCION = ("Calorías y macros de los alimentos, niveles de fuerza por ejercicio y rutinas a tu medida, "
+               "sin crear una cuenta. Nefralis es la app de gimnasio para Android: registra tus sesiones, "
                "tu comida y tu progreso.")
 BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_paginas.py
 
@@ -22,6 +24,10 @@ BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_pa
 # no esperar por ellas. Su paquete sale de intro/ (ver LEEME) y lleva la huella de los archivos para no quedarse en caché.
 import hashlib, re
 huella = hashlib.sha1(b''.join(open(os.path.join(web, 'assets', 'intro', n), 'rb').read() for n in ('intro.js', 'contornos.webp', 'volumen.webp'))).hexdigest()[:8]
+# v10: la hoja nueva y la de las páginas sueltas salen de fuente/. La antigua va en la misma capa que el resto del CSS anterior.
+escribe = lambda n, t: open(os.path.join(web, 'assets', n), 'w', encoding='utf8', newline='\n').write(t)
+escribe('nefralis.css', leer(os.path.join(fuente, 'nefralis.css')))
+escribe('sitio.css', '/* generada desde fuente/sitio.css por construir.py */\n' + capas.en_capas(leer(os.path.join(fuente, 'sitio.css')), 'viejo'))
 # sitio.css y sitio.js cambian con la web: llevan la huella de su contenido para que nadie se quede con los antiguos en caché
 vs = {n: '?v=' + hashlib.sha1(open(os.path.join(web, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('sitio.css', 'sitio.js', 'i18n.js')}
 # v9.3: multilenguaje (assets/i18n.js). La cabecera decide el idioma antes de pintar: ?lang=xx, el elegido antes o el del
@@ -76,20 +82,21 @@ cabeza = f'''<!DOCTYPE html>
 <script>{IDIOMA_JS}</script>
 <style>html.i18n-espera body{{visibility:hidden}}</style>
 <script>{umbral}</script>
-<link rel="preload" as="image" href="assets/fondos/estatua.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/luz/busto.webp" media="(min-width:801px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/luz/busto-m.webp" media="(max-width:800px)" fetchpriority="high">
 <link rel="preload" href="assets/sitio.css{vs['sitio.css']}" as="style">
 <link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" id="sitioCss">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/roboto-normal-4.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/anton-normal-5.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/cinzel-normal-0.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/jost-normal-6.woff2" crossorigin>
 <style>{FUENTES}</style>
 '''
 import datetime
 sello = '<!-- construida ' + datetime.datetime.now().strftime('%Y-%m-%d %H:%M') + ' -->\n'
 partes = [
     cabeza + sello,
-    '<style>\n' + '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
+    # v10: lo anterior va en capas y la hoja nueva, sin capa, manda (ver herramientas/capas.py)
+    '<style>\n' + capas.en_capas('\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'styles*.css')))), 'viejo') + leer(os.path.join(fuente, 'nefralis.css')) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
     leer(os.path.join(fuente, 'body.html')),
     '\n<script>(()=>{const l=document.getElementById("sitioCss");const on=()=>{l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})()</script>\n'
     '<script src="assets/i18n.js' + vs['i18n.js'] + '" defer></script>\n<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',

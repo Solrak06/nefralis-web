@@ -4,3 +4,4 @@ Descargadas de Google Fonts (subconjunto latino, woff2) y servidas desde esta we
 
 Roboto (Christian Robertson, Google): SIL Open Font License 1.1. Es la letra de la app Android; se sirve desde esta web.
 Anton (Vernon Adams): SIL Open Font License 1.1. La letra de los titulares del tráiler; solo en titulares grandes.
+Jost (Owen Earl, indestructible type*): SIL Open Font License 1.1. Titulares y cifras grandes desde la v10.

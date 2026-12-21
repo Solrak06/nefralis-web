@@ -3,6 +3,8 @@
 (function(){
   var d=document,h=d.documentElement,q=location.search,fuerza=/[?&]intro\b/.test(q),c=navigator.connection||{},
     lee=function(k){try{return sessionStorage.getItem(k)}catch(e){return '1'}};
+  /* v10: la portada ya se enciende sola con el busto; la intro en 3D solo se ve si se pide con ?intro */
+  if(!fuerza)return;
   if(/[?&]sinintro\b/.test(q)||!('WebGL2RenderingContext' in window)||!window.createImageBitmap||!window.Promise)return;
   if(!fuerza){
     var quieto=false;try{quieto=localStorage.getItem('nef_quieto')==='true'}catch(e){}
