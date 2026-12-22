@@ -10,8 +10,8 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 
 const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML='<option value="">Todo el cuerpo</option>'+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<option value="${m}">${m}</option>`).join('')+(BOX.length?'<option value="Boxeo">Boxeo</option>':'')+'<option value="Favoritos">Favoritos</option><option value="Extra">Extra web</option>';
-$('#filtroEq').innerHTML='<option value="">Todo el material</option><option value="mat:manc">En casa: mancuernas y banco</option><option value="mat:bw">En casa: solo mi cuerpo</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#muscFiltro').innerHTML='<option value="">Músculo</option>'+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<option value="${m}">${m}</option>`).join('')+(BOX.length?'<option value="Boxeo">Boxeo</option>':'')+'<option value="Favoritos">Favoritos</option><option value="Extra">Extra web</option>';
+$('#filtroEq').innerHTML='<option value="">Material</option><option value="mat:manc">En casa: mancuernas y banco</option><option value="mat:bw">En casa: solo mi cuerpo</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#muscFiltro').onchange=e=>{fEj.m=e.target.value;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
 $('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
 $('#filtroEq').onchange=e=>{const v=e.target.value,m=v.startsWith('mat:');fEj.eq=m?'':v;fEj.mat=m?v.slice(4):'';guardarLS('fEjMat',fEj.mat);fEj.max=24;pintarBiblioteca()};

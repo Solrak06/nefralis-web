@@ -37,7 +37,7 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
 .s-tabla-caja{overflow-x:auto;scrollbar-width:thin}.s-tabla-caja+h3{margin-top:44px}.s-par h3+.s-tabla-caja,.s-par p+.s-tabla-caja{margin-top:16px}
 .s-tabla{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .s-tabla :is(th,td){padding:14px 0 14px 20px;border-top:1px solid var(--line);color:var(--fg-2);text-align:right;white-space:nowrap}
-.s-tabla :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal}.s-tabla thead th{padding-top:0;border:0;color:var(--fg-3);font-weight:400;font-size:var(--t14)}
+.s-tabla :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal}.s-tabla thead th{padding-top:0;border:0;color:var(--fg-3);font-weight:400;font-size:var(--t14);white-space:normal;vertical-align:bottom}
 .s-tabla td:first-child,.s-tabla td b{color:var(--fg);font-weight:500}.s-tabla small{color:var(--fg-3);font-weight:400;font-size:var(--t14)}
 .s-tabla a{display:block;margin:-14px 0;padding:14px 0;color:var(--fg);text-decoration:none;transition:color var(--rapido)}.s-tabla a:hover{color:var(--accent)}
 .s-par h3+.s-tabla-caja .s-tabla{table-layout:fixed}.s-par h3+.s-tabla-caja th:first-child{width:46%}
@@ -91,5 +91,5 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
   .s-tabla :is(th,td){padding:12px 0 12px 8px;font-size:var(--t14)}.s-tabla thead th{font-size:var(--t14);white-space:normal;vertical-align:bottom}.s-tabla a{margin:-12px 0;padding:12px 0}.s-tabla .pos{width:30px}.s-vr{width:36px;margin-right:8px}
   .s-tabla :is(th,td):first-child{min-width:96px}.s-tabla .pos:first-child{min-width:0}.s-tabla[data-por-peso] :is(th,td):first-child{min-width:64px}.s-tabla[data-por-peso] :is(th,td):nth-child(6){display:none}.s-esc{gap:10px}.s-esc .tallado{width:26px;height:30px}
   .s-filas a{grid-template-columns:minmax(0,1fr);padding:20px 0}.s-filas small{text-align:left}.s-par .s-filas a{grid-template-columns:minmax(0,1fr)}.s-par .s-filas small{grid-column:1;grid-row:auto}
-  .s-dir{margin-top:24px}.s-musculo{width:168px;height:168px;margin-top:16px}.s-con-lado>.s-musculo{margin:-12px 0 0}
+  .s-dir{margin-top:24px}.s-musculo{width:168px;height:168px;margin-top:16px}.s-con-lado>.s-musculo{justify-self:start;margin:-20px 0 -28px -8px}
 }

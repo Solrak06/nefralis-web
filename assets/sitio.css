@@ -388,7 +388,7 @@ html:not([lang="es"]) .s-alias{display:none}
 .s-tabla{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .s-tabla :is(th,td){padding:14px 0 14px 20px;border-top:1px solid var(--line);color:var(--fg-2);text-align:right;white-space:nowrap}
 .s-tabla :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal}
-.s-tabla thead th{padding-top:0;border:0;color:var(--fg-3);font-weight:400;font-size:var(--t14)}
+.s-tabla thead th{padding-top:0;border:0;color:var(--fg-3);font-weight:400;font-size:var(--t14);white-space:normal;vertical-align:bottom}
 .s-tabla td:first-child,.s-tabla td b{color:var(--fg);font-weight:500}
 .s-tabla small{color:var(--fg-3);font-weight:400;font-size:var(--t14)}
 .s-tabla a{display:block;margin:-14px 0;padding:14px 0;color:var(--fg);text-decoration:none;transition:color var(--rapido)}
@@ -509,4 +509,4 @@ html:not([lang="es"]) .s-alias{display:none}
 .s-par .s-filas small{grid-column:1;grid-row:auto}
 .s-dir{margin-top:24px}
 .s-musculo{width:168px;height:168px;margin-top:16px}
-.s-con-lado>.s-musculo{margin:-12px 0 0}}
+.s-con-lado>.s-musculo{justify-self:start;margin:-20px 0 -28px -8px}}

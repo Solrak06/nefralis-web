@@ -1012,7 +1012,7 @@ function vistaPrevia(c){
   const r=generarRutina(cfgDe(c)),a=analizar(r);
   return `<div class="tarjeta previa"><span class="previa-etq">Vista previa</span>
     <h3 aria-level="2">${esc(r.nombre)}</h3>
-    <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
+    <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"${dd?` title="${esc(dd.nombre)}"`:''}><span>${d}</span><i></i></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
     ${htmlRecortePrevia(r,c)}
 </div>`;   /* v8.1: sin muñecos ni lista: los días y dos cifras bastan */
@@ -1791,8 +1791,8 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 
 const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML='<option value="">Todo el cuerpo</option>'+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<option value="${m}">${m}</option>`).join('')+(BOX.length?'<option value="Boxeo">Boxeo</option>':'')+'<option value="Favoritos">Favoritos</option><option value="Extra">Extra web</option>';
-$('#filtroEq').innerHTML='<option value="">Todo el material</option><option value="mat:manc">En casa: mancuernas y banco</option><option value="mat:bw">En casa: solo mi cuerpo</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#muscFiltro').innerHTML='<option value="">Músculo</option>'+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<option value="${m}">${m}</option>`).join('')+(BOX.length?'<option value="Boxeo">Boxeo</option>':'')+'<option value="Favoritos">Favoritos</option><option value="Extra">Extra web</option>';
+$('#filtroEq').innerHTML='<option value="">Material</option><option value="mat:manc">En casa: mancuernas y banco</option><option value="mat:bw">En casa: solo mi cuerpo</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#muscFiltro').onchange=e=>{fEj.m=e.target.value;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
 $('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
 $('#filtroEq').onchange=e=>{const v=e.target.value,m=v.startsWith('mat:');fEj.eq=m?'':v;fEj.mat=m?v.slice(4):'';guardarLS('fEjMat',fEj.mat);fEj.max=24;pintarBiblioteca()};
@@ -4543,7 +4543,7 @@ function montarExpl(){
   caja.innerHTML=`<h2 id="h-expl" class="s-salto">Tabla de alimentos</h2>
     <div class="filtros"><label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un alimento</span><input id="exQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Pollo, arroz, tortilla…"></label>
       <label class="al-orden"><span class="s-salto">Ordenar por</span><select id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label>
-      <label class="al-orden"><span class="s-salto">Grupo</span><select id="exGr"><option value="">Todos los grupos</option>${EXPL_GRUPOS.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label></div>
+      <label class="al-orden"><span class="s-salto">Grupo</span><select id="exGr"><option value="">Grupo</option>${EXPL_GRUPOS.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label></div>
     <div class="al-tabla" id="exTabla" data-orden="p">
       <div class="al-cab" aria-hidden="true"><span>Por 100 g</span><span data-c="k">kcal</span><span data-c="p">Prot.</span><span data-c="h">Hidr.</span><span data-c="g">Grasa</span><span></span></div>
       <ol class="al-lista" id="exL"><li class="al-carga"><div class="esqueleto" style="height:420px"></div></li></ol>
@@ -4582,11 +4582,11 @@ pintarMis=function(){
   const av=$('.tarjeta.vacio h3',RC());if(av)av.setAttribute('aria-level','2');
   const l=EMPIEZA_PLANES.map(([id,por])=>[PLANES.find(p=>p.id===id),por]).filter(x=>x[0]);if(!l.length)return;
   const caja=document.createElement('section');caja.className='empieza';caja.setAttribute('aria-labelledby','h-empieza');
-  caja.innerHTML=`<h3 id="h-empieza" aria-level="2">O empieza ya con uno de estos planes</h3><div class="empieza-l">${l.map(([p,por])=>{const x=datosPlan(p),dias=[...(DIAS_DEF[x.dias]||[])];
-    return `<article class="empieza-p" data-p="${p.id}"><span class="empieza-por">${por}</span><h4 aria-level="3">${esc(p.n)}</h4><p>${esc(p.d)}</p>
-      <div class="empieza-sem" aria-label="${x.dias} días por semana">${DIAS_SEM.map((d,i)=>{const k=dias.indexOf(i);return `<i class="${k>=0?'on':''}" title="${k>=0&&x.r.dias[k]?esc(x.r.dias[k].nombre):'Descanso'}"><b>${d}</b></i>`}).join('')}</div>
-      <div class="empieza-cifras"><span><b>${x.dias}</b> días</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div>
-      <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" data-e="cargar">Usar este plan</button><button class="btn btn-sec btn-peq" type="button" data-e="ver">Ver los ejercicios</button></div></article>`}).join('')}</div>`;
+  caja.innerHTML=`<h3 id="h-empieza" aria-level="2">O empieza ya con uno de estos planes</h3><div class="planes">${l.map(([p,por])=>{const x=datosPlan(p);
+    return `<article class="plan" data-p="${p.id}">
+      <div><h3 aria-level="3"><button type="button" data-e="ver">${esc(p.n)}</button></h3><p>${esc(p.d)}</p></div>
+      <div><div class="plan-cifras"><span><b>${x.dias}</b> días</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div><div class="plan-cab">${por}</div></div>
+      <button class="btn btn-sec" type="button" data-e="cargar">Usar este plan</button></article>`}).join('')}</div>`;
   RC().appendChild(caja);
   caja.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;e.stopPropagation();
     const pl=PLANES.find(p=>p.id===b.closest('[data-p]').dataset.p);if(!pl)return;if(b.dataset.e==='ver')verPlan(pl);else cargarPlan(pl)});

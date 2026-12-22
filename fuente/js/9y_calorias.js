@@ -57,7 +57,7 @@ function montarExpl(){
   caja.innerHTML=`<h2 id="h-expl" class="s-salto">Tabla de alimentos</h2>
     <div class="filtros"><label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un alimento</span><input id="exQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Pollo, arroz, tortilla…"></label>
       <label class="al-orden"><span class="s-salto">Ordenar por</span><select id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label>
-      <label class="al-orden"><span class="s-salto">Grupo</span><select id="exGr"><option value="">Todos los grupos</option>${EXPL_GRUPOS.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label></div>
+      <label class="al-orden"><span class="s-salto">Grupo</span><select id="exGr"><option value="">Grupo</option>${EXPL_GRUPOS.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label></div>
     <div class="al-tabla" id="exTabla" data-orden="p">
       <div class="al-cab" aria-hidden="true"><span>Por 100 g</span><span data-c="k">kcal</span><span data-c="p">Prot.</span><span data-c="h">Hidr.</span><span data-c="g">Grasa</span><span></span></div>
       <ol class="al-lista" id="exL"><li class="al-carga"><div class="esqueleto" style="height:420px"></div></li></ol>
