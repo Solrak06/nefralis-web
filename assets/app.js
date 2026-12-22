@@ -625,14 +625,14 @@ function textoRecorte(rec){
   if(!rec)return'';
   const nombres=[...new Set(rec.dias.flatMap(d=>d.quitados))].map(id=>CATID[id]?.n).filter(Boolean);
   const partes=[];
-  if(nombres.length>3)partes.push(`quitamos ${nombres.length} ejercicios (${nombres.slice(0,2).join(', ')}, entre otros)`);
-  else if(nombres.length)partes.push(`quitamos ${nombres.join(', ').replace(/, ([^,]*)$/,' y $1')}`);
-  if(rec.dias.some(d=>d.desc))partes.push('acortamos los descansos');
-  const ser=rec.dias.reduce((a,d)=>a+d.series,0);if(ser)partes.push(`bajamos ${ser} ${ser===1?'serie':'series'}`);
-  const noCabe=rec.dias.filter(d=>!d.cabe);
-  const mins=noCabe.map(d=>d.despues),lo=Math.min(...mins),hi=Math.max(...mins);
-  const aun=!noCabe.length?'':noCabe.length>1?` Aun así, ${noCabe.length} sesiones se quedan en unos ${lo===hi?lo:lo+'–'+hi} min: con menos tiempo habría que quitar trabajo importante.`:` Aun así, ${noCabe[0].nombre} se queda en unos ${hi} min.`;
-  return`Para que quepa en ${rec.minutos} minutos, ${partes.join('; ').replace(/; ([^;]*)$/,' y $1')||'ajustamos el volumen'}.${aun}`;
+  if(nombres.length>3)partes.push(`Quitados ${nombres.length} ejercicios.`);
+  else if(nombres.length)partes.push(`Quitados: ${nombres.join(', ')}.`);
+  if(rec.dias.some(d=>d.desc))partes.push('Descansos más cortos.');
+  const ser=rec.dias.reduce((a,d)=>a+d.series,0);if(ser)partes.push(`${ser} ${ser===1?'serie':'series'} menos.`);
+  const noCabe=rec.dias.filter(d=>!d.cabe),mins=noCabe.map(d=>d.despues),lo=Math.min(...mins),hi=Math.max(...mins);
+  if(noCabe.length>1)partes.push(`Aun así, ${noCabe.length} sesiones se quedan en unos ${lo===hi?lo:lo+'–'+hi} min: con menos tiempo habría que quitar trabajo importante.`);
+  else if(noCabe.length)partes.push(`Aun así, «${noCabe[0].nombre}» se queda en unos ${hi} min.`);
+  return`Recortado para que quepa en ${rec.minutos} minutos. ${partes.join(' ')}`.trim();
 }
 
 /* ───────── análisis de una rutina ───────── */
@@ -651,7 +651,7 @@ function consejos(r,a){
   const out=[],cfg=r.cfg||{};
   const bajos=GRUPOS.filter(g=>a.vol[g]<rangoGrupo(cfg,g)[0]),altos=GRUPOS.filter(g=>a.vol[g]>rangoGrupo(cfg,g)[1]);
   if(!r.dias.length)return[['aviso-c','Añade al menos un día para empezar.']];
-  if(r.recorte)out.push(['info-c',`Al crearla: ${textoRecorte(r.recorte).replace(/^P/,'p')} Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).`]);
+  if(r.recorte)out.push(['info-c',`${textoRecorte(r.recorte)} Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).`]);
   if(bajos.length)out.push(['aviso-c',`Por debajo del rango orientativo: ${bajos.join(', ')}. Suma una serie aquí y allá o añade un ejercicio.`]);
   if(altos.length)out.push(['aviso-c',`Por encima del rango: ${altos.join(', ')}. Puede funcionar, pero vigila si recuperas entre sesiones.`]);
   if(a.empuje&&a.tiron&&(a.empuje/a.tiron>1.4||a.tiron/a.empuje>1.4))out.push(['aviso-c',`Empuje y tirón descompensados (${fmt(a.empuje,0)} frente a ${fmt(a.tiron,0)} series). Acércalos para cuidar los hombros.`]);
@@ -659,10 +659,10 @@ function consejos(r,a){
   if(largos.length)out.push(['aviso-c',`${largos.map(d=>d.nombre).join(', ')} pasa de tu tiempo (${cfg.minutos||75} min). Quita un accesorio o una serie.`]);
   // Fuera del gimnasio, avisar de lo que pide algo más que mancuernas y banco (barra fija, paralelas, un anclaje).
   if(cfg.material&&cfg.material!=='gym'){
-    const PIDE={dominadas:'una barra fija',dominadas_neutro:'una barra fija',dominadas_lastradas:'una barra fija',chin_ups_supino:'una barra fija',muscle_ups:'una barra fija',elevacion_piernas_colgado:'una barra fija',fondos_paralelas:'unas paralelas',fondos_pecho_inclinado:'unas paralelas',nordic_curl:'algo firme donde anclar los talones'};
+    const PIDE={dominadas:'barra fija',dominadas_neutro:'barra fija',dominadas_lastradas:'barra fija',chin_ups_supino:'barra fija',muscle_ups:'barra fija',elevacion_piernas_colgado:'barra fija',fondos_paralelas:'paralelas',fondos_pecho_inclinado:'paralelas',nordic_curl:'algo firme donde anclar los talones'};
     const usa=[...new Set(r.dias.flatMap(d=>d.ejs.map(x=>x.id)).filter(id=>PIDE[id]))];
     if(usa.length){const que=[...new Set(usa.map(id=>PIDE[id]))];
-      out.push(['info-c',`${usa.map(id=>CATID[id]?.n||id).join(', ').replace(/, ([^,]*)$/,' y $1')} ${usa.length===1?'pide':'piden'} ${que.join(' o ').replace(/ o ([^o]*) o /,', $1 o ')}. Si no tienes, ${usa.length===1?'sustitúyelo con el botón «Cambiar» de ese ejercicio':'sustitúyelos con el botón «Cambiar» de cada uno'}.`]);}
+      out.push(['info-c',`Material aparte para ${usa.map(id=>CATID[id]?.n||id).join(', ')}: ${que.join(', ')}. ${usa.length===1?'Si no lo tienes, cámbialo.':'Si no lo tienes, cámbialos.'}`]);}
   }
   const sinBisagra=!r.dias.some(d=>d.ejs.some(x=>['peso_muerto','hip_thrust_familia'].includes(CATID[x.id]?.f)||x.id==='hiperextensiones'||x.id==='nordic_curl'));
   if(sinBisagra&&r.dias.some(d=>d.tipo!=='EMPUJE'))out.push(['info-c','No hay ningún ejercicio de bisagra de cadera (peso muerto, hip thrust). La cadena posterior lo agradecerá.']);
@@ -1040,7 +1040,7 @@ function pintarAsistente(){
   if(c.paso===1)cuerpo=`
     <div class="pregunta"><h3 aria-level="2">¿Qué días puedes entrenar?</h3>
       <div class="dias-sel semana-sel">${DIAS_LARGO.map((n,i)=>`<button type="button" data-g="dia" data-v="${i}" aria-pressed="${c.diasSel.includes(i)}" aria-label="${n}"><b>${DIAS_SEM[i]}</b><small>${n.slice(0,3)}</small></button>`).join('')}</div>
-      <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana${c.diasSel.length===7?'. Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return '. Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
+      <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana.${c.diasSel.length===7?' Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return ' Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
     <div class="pregunta"><h3 aria-level="2">¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
   if(c.paso===2)cuerpo=`<div class="pregunta"><h3 aria-level="2">¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
     ${c.material==='gym'?`<div class="pregunta"><h3 aria-level="2">¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
@@ -1135,7 +1135,7 @@ function pintarEditor({r,nueva}){
   RC().innerHTML=`
    <div class="editor-cab"><div style="flex:1 1 320px;min-width:0"><label class="sr" for="nomRut">Nombre de la rutina</label><input class="titulo-rutina" id="nomRut" value="${esc(r.nombre)}" maxlength="60"></div>
     <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Empezar de nuevo</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('copiar',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
-   ${cfg.objetivo?`<div class="fila-btns ed-cfg"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
+   ${cfg.objetivo&&!r.origen?`<div class="fila-btns ed-cfg"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
    <div class="editor">
     <div class="dias-editor">
      ${r.dias.length>1?`<div class="dias-tabs" role="tablist" aria-label="Día">${r.dias.map((d,di)=>`<button type="button" role="tab" data-dia="${di}" aria-selected="${di===diaEd}">${esc(d.nombre)}</button>`).join('')}</div>`:''}
@@ -1277,7 +1277,7 @@ function pintarMis(){
      ${avisoPlantilla(r)}${origenEnlace(r)}
      <div class="rut-cuerpo"><div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)}<small>${d.dia!=null?DIAS_LARGO[d.dia]+', ':''}${d.ejs.length} ejercicios</small></span><em>Entrenar</em></button>`).join('')}</div>
       <aside class="rut-lado"><div class="mapa-mini" aria-hidden="true">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div>
-       <ul>${r.cfg?.objetivo?`<li>${OBJETIVOS[r.cfg.objetivo].n}</li>`:''}<li><b>${a.series}</b> series por semana</li><li><b>≈ ${a.media}</b> min por sesión</li><li>${ss.length?`<b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}`:'Sin estrenar todavía'}</li>${u?`<li>Última: ${new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</li>`:''}${r.meso?.inicio&&semanaMeso(r)<5?`<li>Bloque: semana ${semanaMeso(r)+1}</li>`:''}</ul></aside></div>
+       <ul>${r.cfg?.objetivo&&!r.origen?`<li>${OBJETIVOS[r.cfg.objetivo].n}</li>`:''}<li><b>${a.series}</b> series por semana</li><li><b>≈ ${a.media}</b> min por sesión</li><li>${ss.length?`<b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}`:'Sin estrenar todavía'}</li>${u?`<li>Última: ${new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</li>`:''}${r.meso?.inicio&&semanaMeso(r)<5?`<li>Bloque: semana ${semanaMeso(r)+1}</li>`:''}</ul></aside></div>
      <div class="rut-acc"><button class="btn btn-pri" type="button" data-a="app">Pasar a la app</button><button class="btn btn-sec" type="button" data-a="editar">Editar</button>${[['enlace','Enlace'],['imagen','Imagen'],['exportar','Exportar'],['copiarRut','Copiar'],['duplicar','Duplicar'],['borrar','Eliminar']].map(([k,n])=>`<button class="discreto" type="button" data-a="${k}">${n}</button>`).join('')}</div>
     </article>`}).join('')}</div>`;
   pintarEstadoGuardado();
@@ -1584,7 +1584,7 @@ function pintarEntrenar(){
   const hechas=S.ejs.reduce((a,x)=>a+x.series.filter(z=>z.hecha).length,0),total=S.ejs.reduce((a,x)=>a+x.series.length,0);
   const foco=!!leerLS('modoFoco',matchMedia('(max-width:700px)').matches);const conRir=!!leerLS('rirSerie',false);S.focoI=Math.min(S.focoI||0,Math.max(0,S.ejs.length-1));
   RC().innerHTML=`<div class="entreno-cab"><div><h2>${esc(S.diaNombre)}</h2><p class="tenue">${esc(S.rutinaNombre)}</p></div>
-     <div class="fila-btns"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">Modo foco</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">RIR por serie</button>${S.meso!=null&&S.meso<5?`<span class="pill opc">Semana ${S.meso+1} · ${MESO[S.meso].n}</span>`:''}<span class="pill num" id="relojSes">0:00</span><span class="pill num">${hechas}/${total} series</span></div></div>
+     <div class="fila-btns"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">Modo foco</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">RIR por serie</button>${S.meso!=null&&S.meso<5?`<span class="pill opc">Semana ${S.meso+1} · ${MESO[S.meso].n}</span>`:''}<span class="pill num" id="relojSes">0:00</span><span class="pill num series-hechas">${hechas}/${total} series</span></div></div>
    ${S.notaDia?`<p class="aviso" style="margin-bottom:12px">${esc(S.notaDia)}</p>`:''}<div class="entreno"><div>
     ${foco&&S.ejs.length>1?`<div class="foco-nav"><button class="icon-btn" type="button" data-a="focoAnt" aria-label="Ejercicio anterior" ${S.focoI===0?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button><div class="foco-puntos">${S.ejs.map((x,i)=>`<button type="button" data-foco="${i}" class="${i===S.focoI?'on':''} ${x.series.every(z=>z.hecha)?'hecho':''}" aria-label="Ejercicio ${i+1}"></button>`).join('')}</div><button class="icon-btn" type="button" data-a="focoSig" aria-label="Ejercicio siguiente" ${S.focoI>=S.ejs.length-1?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>`:''}
     ${S.ejs.map((x,i)=>{if(foco&&i!==S.focoI)return '';const e=CATID[x.id]||{n:x.id,m:'Pecho'},sug=sugerencia(x),u=ultimaVez(x.id);
@@ -2242,7 +2242,7 @@ function pintarHerr(id){
     let sx=p.sexo;
     const calc=()=>{const ed=+$('#kEdad').value,pe=+$('#kPeso').value,al=+$('#kAlt').value,act=+$('#kAct').value,ob=+$('#kObj').value,com=+$('#kCom').value;
       if(ed<18){$('#kRes').innerHTML='<p class="aviso" style="margin-top:20px">Por debajo de 18 años la app no calcula un plan. Consulta con un profesional.</p>';return}
-      if(!(pe>30&&al>120)){$('#kRes').innerHTML='';return}
+      if(!(ed<=90&&pe>=30&&pe<=250&&al>=120&&al<=230)){$('#kRes').innerHTML='<p class="aviso" style="margin-top:20px">Este cálculo cubre de 18 a 90 años, de 120 a 230 cm y de 30 a 250 kg. Fuera de ese rango no damos una cifra: sería inventada.</p>';return}
       const bmr=10*pe+6.25*al-5*ed+(sx==='m'?5:-161),k=bmr*act*(1+ob),lo=Math.round(k*.95/10)*10,hi=Math.round(k*1.05/10)*10;
       const prot=Math.round(pe*(ob<0?2:1.8)),gr=Math.round(k*.27/9),hc=Math.max(0,Math.round((k-prot*4-gr*9)/4));
       const tot=prot*4+gr*9+hc*4||1;
@@ -2585,15 +2585,19 @@ const PRIVACIDAD=[
  ['4. Análisis de comidas con IA','Si analizas una foto de comida, la imagen se envía a un servidor propio en Cloudflare que la pasa a un modelo de IA para estimar alimentos y macros. La imagen no se guarda ni se escribe en ningún registro; solo se conserva el resultado durante 24 horas para no cobrarte dos veces el mismo análisis, y un contador diario de usos. Las fotos de comidas de días anteriores se borran del móvil salvo que elijas conservarlas.'],
  ['5. Para qué se usan','Los datos sociales sirven para enseñar tus publicaciones y sesiones a las personas que elijas y para mantener tus contactos. No se venden, alquilan ni ceden a terceros, ni se usan con fines publicitarios.'],
  ['6. Tus derechos','Puedes exportar todos tus datos en un archivo, restaurarlos, borrar tus publicaciones, bloquear a cualquier persona sin que se le avise, cerrar sesión y eliminar tu cuenta desde la propia app. Al eliminarla, la app te dice por separado qué se borra de la nube y qué de este móvil.'],
- ['7. Esta web','La web no usa cookies de seguimiento ni analítica, y sus letras se sirven desde la propia web (no desde Google). La aloja GitHub Pages (GitHub, en EE. UU.), que como cualquier servidor anota la dirección IP de cada visita en sus registros técnicos. Tus rutinas, sesiones, perfil y preferencias se guardan en este navegador, y también tu meta diaria de kcal y de macros, las necesidades que te calcula la calculadora de calorías, el idioma que eliges, el deporte y las opciones de Nefralis for Athletes y, solo mientras dura la visita, si ya has visto el telón de entrada. Solo si abres esta misma página dentro de claude.ai se guardan además en un espacio privado de esa página que solo puedes leer tú, y la opinión de la IA sobre una rutina envía a Claude el texto de esa rutina y tu perfil (sexo, edad y peso). Para borrar lo guardado en el navegador, borra los datos del sitio. Si entras con tu cuenta de Nefralis, el acceso lo gestiona Firebase Authentication (la web nunca ve ni guarda tu contraseña) y la página lee de tu cuenta tu perfil y tus sesiones para enseñártelos y no los envía a ningún otro sitio. No modifica ni borra tus datos; la única excepción es el modo entrenador: si tú lo pulsas, guarda en la cuenta de tu alumno el comentario o el plan de nutrición que le propones. La tabla de calorías y las calculadoras funcionan en tu navegador: lo que apuntas no se envía a ningún servidor. La sesión queda guardada en este navegador hasta que pulses Cerrar sesión. El asistente funciona dentro de la página: tus preguntas no salen de tu navegador.'],
+ ['7. Esta web',['La web no usa cookies de seguimiento ni analítica, y sus letras se sirven desde la propia web (no desde Google). La aloja GitHub Pages (GitHub, en EE. UU.), que como cualquier servidor anota la dirección IP de cada visita en sus registros técnicos.',
+  'En este navegador se guardan tus rutinas, sesiones, perfil y preferencias, el idioma, tus metas y cálculos de calorías, las opciones de Nefralis for Athletes y, mientras dura la visita, la conversación con el asistente. Las calculadoras y el asistente funcionan dentro de la página: lo que escribes no se envía a ningún servidor. Para borrarlo todo, borra los datos del sitio.',
+  'Si entras con tu cuenta de Nefralis, el acceso lo gestiona Firebase Authentication y la web no guarda tu contraseña. La página lee tu perfil, tus sesiones y lo que tus amigos o alumnos comparten contigo para enseñártelo, y no lo envía a ningún otro sitio. La sesión queda abierta en este navegador hasta que pulses Cerrar sesión.',
+  'La web no modifica ni borra tus datos, con una excepción: si eres entrenador, guarda en la cuenta de tu alumno el comentario, la rutina, la revisión o el plan de nutrición que tú le envías.',
+  'Si abres esta misma página dentro de claude.ai, tus datos se guardan además en un espacio privado de esa página que solo puedes leer tú, y la opinión de la IA sobre una rutina envía a Claude el texto de esa rutina y tu perfil (sexo, edad y peso).']],
  ['8. Base legal, servidores y conservación','La cuenta y el módulo Social se tratan para prestarte el servicio que pides al crearla; el análisis de comidas, solo cuando tú lo lanzas. Los servidores son de Firebase (Google, EE. UU.) y Cloudflare (EE. UU.), acogidos al Marco de Privacidad de Datos UE-EE. UU. Los datos de la nube se conservan mientras tengas la cuenta y se borran al eliminarla; el resultado de un análisis de comida, 24 horas.'],
  ['9. Si algo no te parece bien','Puedes pedir acceso, corrección, borrado, oposición o portabilidad de tus datos por la vía de Contacto. Si no te atendemos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).'],
  ['10. Cambios','Esta política se actualiza cuando cambia la app, la web o la ley. La fecha de abajo indica la última revisión, y los cambios relevantes se anotan en Versiones.'],
  ['11. Contacto','Para cualquier duda sobre privacidad o para pedir que se borre tu cuenta: '+(CONTACTO||'escribe desde la app (Ajustes → Información → Feedback) o por nuestras redes.')]
 ];
 (function(){
-  $('#privacidadTxt').innerHTML=PRIVACIDAD.map(([t,p],i)=>`<section class="ley" style="--i:${i}"><h2 class="sub">${esc(t)}</h2><p>${!CONTACTO?esc(p):esc(p).replace(esc(CONTACTO),`<span class="correo">${esc(CONTACTO)}</span> <button class="link-btn" type="button" data-copiar-correo>Copiar</button>`)}</p></section>`).join('')+
-   '<p class="nota">Última actualización: 16 de octubre de 2026. Texto pendiente de revisión legal.</p>';
+  $('#privacidadTxt').innerHTML=PRIVACIDAD.map(([t,p],i)=>`<section class="ley" style="--i:${i}"><h2 class="sub">${esc(t)}</h2>${[].concat(p).map(p=>`<p>${!CONTACTO?esc(p):esc(p).replace(esc(CONTACTO),`<span class="correo">${esc(CONTACTO)}</span> <button class="link-btn" type="button" data-copiar-correo>Copiar</button>`)}</p>`).join('')}</section>`).join('')+
+   '<p class="nota">Última actualización: 22 de diciembre de 2026. Texto pendiente de revisión legal.</p>';
   $('#privacidadTxt').onclick=e=>{if(e.target.closest('[data-copiar-correo]'))copiarTexto(CONTACTO,'Correo copiado')};
 })();
 
@@ -2718,63 +2722,56 @@ function enlazarMapa(raiz,alPulsar){
    Como el resumen de la app: fondo ilustrado oscurecido, mes o rutina en grande,
    cifras claras y una firma discreta NEFRALIS en una esquina. */
 const cargarImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
-async function lienzoBase(){
+/* el lienzo no pasa por el traductor de la página: aquí se traduce texto a texto */
+const enIdioma=s=>window.__nefTr?window.__nefTr(String(s)):String(s);
+const LET={t:'Jost, sans-serif',c:'Roboto, sans-serif'},TINTA='#E7E8EA',TENUE='#A6ABB2',FILETE='#2A2D32',BRONCE='#D9A062';
+function recorta(c,s,w){if(c.measureText(s).width<=w)return s;while(s.length>3&&c.measureText(s+'…').width>w)s=s.slice(0,-1).trimEnd();return s+'…'}
+function escribe(c,s,x,y,{f=LET.c,p=400,t=26,k=TINTA,w=0,der=false}={}){c.font=`${p} ${t}px ${f}`;c.fillStyle=k;c.textAlign=der?'right':'left';c.fillText(w?recorta(c,s,w):s,x,y);const a=c.measureText(s).width;c.textAlign='left';return a}
+function filete(c,x,y,w){c.fillStyle=FILETE;c.fillRect(x,y,w,2)}
+/* base común: el busto con la luz de la portada (o el fondo que haya elegido la persona), un dato pequeño, el título y las cifras.
+   Devuelve la altura a partir de la que se puede dibujar. */
+async function lienzoBase(arriba,titulo,cifras=[],{alto=560,tam=84}={}){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  try{await document.fonts.load('500 60px Jost, sans-serif');await document.fonts.load('500 40px Roboto, sans-serif')}catch(e){}
+  try{await Promise.all(['500 60px '+LET.t,'400 30px '+LET.c,'500 30px '+LET.c].map(x=>document.fonts.load(x)))}catch(e){}
   c.fillStyle='#0E0F11';c.fillRect(0,0,W,H);
-  try{const f=FONDOS.find(x=>x[0]===ap.fondo&&x[2])||FONDOS.find(x=>x[0]==='partenon');const img=await cargarImg(f[2]);const esc=Math.max(W/img.width,H/img.height);c.globalAlpha=.55;c.drawImage(img,(W-img.width*esc)/2,(H-img.height*esc)/2,img.width*esc,img.height*esc);c.globalAlpha=1}catch(e){}
-  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,15,17,.55)');g.addColorStop(.45,'rgba(14,15,17,.82)');g.addColorStop(1,'rgba(14,15,17,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);
-  return{cv,c,W,H};
-}
-function textoAjustado(c,t,x,y,maxW,lh,maxL){const pal=String(t).split(' ');let l='',n=0;for(const p of pal){const prueba=l?l+' '+p:p;if(c.measureText(prueba).width>maxW&&l){c.fillText(l,x,y+n*lh);n++;l=p;if(maxL&&n>=maxL)return n}else l=prueba}if(l){c.fillText(l,x,y+n*lh);n++}return n}
-function firma(c,W,H){
-  const [r,g,b]=hexRgb(ap.color);
-  c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(72,H-118,46,4);
-  c.font='500 30px Jost, sans-serif';c.fillStyle='#E7E8EA';c.textAlign='left';c.fillText('NEFRALIS',72,H-72);
-  c.font='400 30px Jost, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';c.fillText('Don’t Be Afraid.',W-72,H-72);c.textAlign='left';
+  const mio=ap.fondo!=='liso'&&FONDOS.find(x=>x[0]===ap.fondo&&x[2]),h=alto+90;let x0=0;
+  try{const i=await cargarImg(mio?mio[2]:'assets/luz/busto.webp'),z=mio?Math.max(W/i.width,h/i.height):h*1.12/i.height,w=i.width*z;x0=mio?0:Math.max(0,W-w+40);
+    c.globalAlpha=mio?.6:1;c.drawImage(i,mio?(W-w)/2:W-w+40,mio?(h-i.height*z)/2:0,w,i.height*z);c.globalAlpha=1}catch(e){}
+  let g=c.createLinearGradient(0,h*.35,0,h);g.addColorStop(0,'rgba(14,15,17,0)');g.addColorStop(1,'#0E0F11');c.fillStyle=g;c.fillRect(0,h*.35,W,H);
+  g=c.createLinearGradient(x0,0,Math.max(W*.7,x0+260),0);g.addColorStop(0,x0?'#0E0F11':'rgba(14,15,17,.92)');g.addColorStop(1,'rgba(14,15,17,0)');c.fillStyle=g;c.fillRect(0,0,W,h);
+  c.font=`500 ${tam}px ${LET.t}`;const pal=titulo.split(' '),lin=[''];pal.forEach(p=>{const q=lin[lin.length-1]?lin[lin.length-1]+' '+p:p;if(c.measureText(q).width>W-144&&lin[lin.length-1]&&lin.length<2)lin.push(p);else lin[lin.length-1]=q});
+  let y=alto-(lin.length-1)*tam;escribe(c,arriba,72,y-tam-6,{t:30,k:TENUE,w:W-144});
+  lin.forEach((l,n)=>escribe(c,l,72,y+n*tam,{f:LET.t,p:500,t:tam,w:W-144}));y=alto+84;
+  if(cifras.length){const a=(W-144)/cifras.length;cifras.forEach(([n,q,k],m)=>{escribe(c,n,72+m*a,y,{f:LET.t,p:500,t:52,k:k||TINTA,w:a-16});escribe(c,q,72+m*a,y+40,{t:26,k:TENUE,w:a-16})});y+=96}
+  /* firma */
+  filete(c,72,H-124,W-144);escribe(c,'NEFRALIS',72,H-68,{p:500,t:28});escribe(c,'Don’t be afraid.',W-72,H-68,{f:LET.t,t:28,k:TENUE,der:true});
+  return{c,cv,W,H,y,fin:H-150};
 }
 async function tarjetaRutina(r){
-  const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='500 24px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI RUTINA',72,110);
-  c.font='500 68px Jost, sans-serif';c.fillStyle='#E7E8EA';const nl=textoAjustado(c,r.nombre.toUpperCase(),72,190,W-144,78,2);
-  let y=190+nl*78+10;const a=analizar(r);
-  c.font='500 28px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.fillText(`${r.dias.length} días · ${a.series} series por semana · ≈ ${a.media} min`,72,y);y+=56;
-  const cols=r.dias.length>3?2:1,colW=(W-144-(cols-1)*28)/cols;let col=0,yCol=[y,y];
-  r.dias.forEach(d=>{const x=72+col*(colW+28);let yy=yCol[col];
-    c.fillStyle='rgba(28,30,34,.88)';const alto=58+Math.min(d.ejs.length,7)*38+16;c.beginPath();c.roundRect?c.roundRect(x,yy,colW,alto,18):c.rect(x,yy,colW,alto);c.fill();
-    c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillRect(x,yy,6,alto);
-    c.font='500 26px Roboto, sans-serif';c.fillStyle='#E7E8EA';c.fillText(d.nombre.toUpperCase().slice(0,26),x+26,yy+42);
-    c.font='400 24px Roboto, sans-serif';d.ejs.slice(0,7).forEach((x2,i)=>{const e=CATID[x2.id]||{n:''};c.fillStyle='#BCC0C6';
-      const t=`${e.n}`;let s=t;while(c.measureText(s).width>colW-150&&s.length>4)s=s.slice(0,-2);if(s!==t)s+='…';c.fillText(s,x+26,yy+84+i*38);
-      c.fillStyle='#E7E8EA';c.textAlign='right';c.fillText(d.tiempos?`${x2.series}×${tDesc(x2.trab||60)}`:`${x2.series}×${x2.reps[0]}–${x2.reps[1]}`,x+colW-22,yy+84+i*38);c.textAlign='left'});
-    if(d.ejs.length>7){c.fillStyle='#8D939B';c.fillText(`+${d.ejs.length-7} más`,x+26,yy+84+7*38)}
-    yCol[col]=yy+alto+(d.ejs.length>7?38:0)+22;if(cols===2)col=1-col});
-  firma(c,W,H);return cv;
+  const a=analizar(r),{c,cv,W,y,fin}=await lienzoBase(enIdioma('Mi rutina'),enIdioma(r.nombre),[[String(r.dias.length),enIdioma(r.dias.length===1?'día':'días')],[String(a.series),enIdioma('series por semana')],['≈ '+a.media,enIdioma('min por sesión')]],{alto:340,tam:72});
+  const cols=r.dias.length>2?2:1,cw=(W-144-(cols-1)*48)/cols,filas=Math.ceil(r.dias.length/cols),paso=(fin-y)/filas,mas=Math.max(...r.dias.map(d=>d.ejs.length)),ren=Math.max(33,Math.min(40,(paso-100)/mas)),caben=Math.max(1,Math.floor((paso-96)/ren));
+  r.dias.forEach((d,n)=>{const x=72+(n%cols)*(cw+48);let v=y+Math.floor(n/cols)*paso;const m=d.ejs.length>caben?caben-1:d.ejs.length;
+    escribe(c,enIdioma(d.nombre),x,v+30,{f:LET.t,p:500,t:32,w:cw});filete(c,x,v+46,cw);v+=84;
+    d.ejs.slice(0,m).forEach((q,i)=>{const s=d.tiempos?`${q.series}×${tDesc(q.trab||60)}`:`${q.series}×${q.reps[0]}–${q.reps[1]}`;c.font='500 24px '+LET.c;const o=c.measureText(s).width;
+      escribe(c,enIdioma((CATID[q.id]||{n:''}).n),x,v+i*ren,{t:24,k:'#C9CDD2',w:cw-o-20});escribe(c,s,x+cw,v+i*ren,{p:500,t:24,der:true})});
+    if(m<d.ejs.length)escribe(c,enIdioma(`+${d.ejs.length-m} más`),x,v+m*ren,{t:24,k:TENUE})});
+  return cv;
 }
 async function tarjetaSesion(s){
-  const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='500 24px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText(new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).toUpperCase(),72,110);
-  c.font='500 76px Jost, sans-serif';c.fillStyle='#E7E8EA';const nl=textoAjustado(c,s.diaNombre.toUpperCase(),72,196,W-144,84,2);
-  let y=196+nl*84+30;
-  const dur=Math.max(1,Math.round((s.fin-s.inicio)/60000)),ser=s.ejs.reduce((a,x)=>a+x.series.length,0);
-  const cifras=[[dur+' min','duración'],[String(ser),'series'],[Math.round(s.volumen||0).toLocaleString('es-ES')+' kg','volumen'],[String(s.prs?.length||0),'récords']];
-  const cw=(W-144-3*20)/4;cifras.forEach(([n,t],i)=>{const x=72+i*(cw+20);c.fillStyle='rgba(28,30,34,.88)';c.beginPath();c.roundRect?c.roundRect(x,y,cw,130,18):c.rect(x,y,cw,130);c.fill();
-    c.font='500 38px Roboto, sans-serif';c.fillStyle='#E7E8EA';let tn=n;while(c.measureText(tn).width>cw-30&&tn.length>3)tn=tn.slice(0,-1);c.fillText(tn,x+20,y+64);c.font='500 22px Roboto, sans-serif';c.fillStyle='#8D939B';c.fillText(t,x+20,y+104)});
-  y+=170;
-  c.font='500 24px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('EJERCICIOS',72,y);y+=20;
-  s.ejs.slice(0,9).forEach((x,i)=>{const e=CATID[x.id]||{n:x.id};const pr=(s.prs||[]).includes(x.id);const yy=y+i*72;
-    c.fillStyle='rgba(28,30,34,.82)';c.beginPath();c.roundRect?c.roundRect(72,yy+12,W-144,60,14):c.rect(72,yy+12,W-144,60);c.fill();
-    c.font='500 26px Roboto, sans-serif';c.fillStyle='#E7E8EA';let n=e.n;while(c.measureText(n).width>560&&n.length>4)n=n.slice(0,-2);c.fillText(n,96,yy+51);
-    c.font='400 24px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';const best=x.series.reduce((a,z)=>(rm(z.kg,z.reps)||0)>(rm(a.kg,a.reps)||0)?z:a,x.series[0]);
-    c.fillText((best.kg?fmtKg(best.kg)+' kg × ':'')+best.reps+(pr?'   PR':''),W-96,yy+51);c.textAlign='left';
-    if(pr){c.fillStyle='#C9A96E';c.fillRect(72,yy+12,6,60)}});
-  if(s.nota){c.font='400 34px Jost, sans-serif';c.fillStyle='#E7E8EA';textoAjustado(c,`“${s.nota}”`,72,H-190,W-144,40,2)}
-  firma(c,W,H);return cv;
+  const dur=Math.max(1,Math.round((s.fin-s.inicio)/60000)),ser=s.ejs.reduce((a,x)=>a+x.series.length,0),pr=s.prs?.length||0,dia=new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  const {c,cv,W,y,fin}=await lienzoBase(enIdioma(dia[0].toUpperCase()+dia.slice(1)),enIdioma(s.diaNombre),
+    [[dur+' min',enIdioma('duración')],[String(ser),enIdioma('series')],[enIdioma(Math.round(s.volumen||0).toLocaleString('es-ES')+' kg'),enIdioma('peso movido')],...(pr?[[String(pr),enIdioma(pr===1?'récord':'récords'),BRONCE]]:[])]);
+  const alto=fin-y-(s.nota?70:0),n=Math.min(s.ejs.length,8),paso=Math.min(76,alto/n);
+  s.ejs.slice(0,n).forEach((x,i)=>{const v=y+i*paso,rec=(s.prs||[]).includes(x.id),b=x.series.reduce((a,z)=>(rm(z.kg,z.reps)||0)>(rm(a.kg,a.reps)||0)?z:a,x.series[0]);
+    filete(c,72,v,W-144);const t=enIdioma((b.kg?fmtKg(b.kg)+' kg × ':'')+b.reps);escribe(c,t,W-72,v+paso*.62,{p:500,t:30,k:rec?BRONCE:TINTA,der:true});
+    escribe(c,enIdioma((CATID[x.id]||{n:x.id}).n),72,v+paso*.62,{t:30,w:W-430})});
+  if(s.nota)escribe(c,`«${s.nota}»`,72,fin,{f:LET.t,t:32,k:'#C9CDD2',w:W-144});
+  return cv;
 }
 async function compartirImagen(cv,nombre){
   const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));
   const url=URL.createObjectURL(blob);
-  const caja=abrirDialogo({titulo:'Tarjeta para compartir',ancho:'560px',cuerpo:`<img loading="lazy" src="${url}" alt="Tarjeta de Nefralis para compartir" style="width:100%;border-radius:14px;border:1px solid var(--line)"><p class="nota">${descargas?'Descárgala y compártela donde quieras.':'Mantén pulsada la imagen (o clic derecho) para guardarla.'}</p>`,
+  const caja=abrirDialogo({titulo:'Tarjeta para compartir',ancho:'560px',cuerpo:`<img loading="lazy" src="${url}" alt="Tarjeta de Nefralis para compartir" style="width:100%;border-radius:var(--r)"><p class="nota">${descargas?'Descárgala y compártela donde quieras.':'Mantén pulsada la imagen (o clic derecho) para guardarla.'}</p>`,
     pie:descargas?`<button class="btn btn-pri btn-peq" type="button" id="dlImg">${svg('descargar',2)}Descargar PNG</button>`:''});
   const b=$('#dlImg',caja);if(b)b.onclick=async()=>{try{await descargas.save({filename:nombre,data:blob});toast('Imagen lista')}catch(e){if(e&&e.code!=='declined')toast('No se ha podido descargar aquí')}};
   dlg.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true});
@@ -3180,15 +3177,10 @@ function histAnio(ses){
      ${A.saltos.map(([id,a,b],i)=>fila(i?'':'Tus mayores saltos',esc(CATID[id]?.n||id),`de ${fmt(a)} a ${fmt(b)} kg, +${fmt((b/a-1)*100,0)} %`)).join('')}</dl></div>`;
 }
 async function tarjetaAnio(A){
-  const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='500 26px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI AÑO EN NEFRALIS',72,120);
-  c.font='500 200px Jost, sans-serif';c.fillStyle='#E7E8EA';c.fillText(String(A.anio),60,320);
-  const filas=[[`${A.dias}`,'días entrenando'],[`${fmt(A.ton,1)} t`,equivalencia(A.ton)],[`${A.racha}`,'días seguidos, mi mejor racha'],[A.ej?CATID[A.ej.id]?.n||'':'—','mi ejercicio'],[A.grupo||'—','el músculo que más trabajé']];
-  filas.forEach(([n,t],i)=>{const y=430+i*150;c.fillStyle='rgba(28,30,34,.85)';c.beginPath();c.roundRect?c.roundRect(72,y,W-144,124,20):c.rect(72,y,W-144,124);c.fill();
-    c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillRect(72,y,6,124);
-    c.font='500 52px Roboto, sans-serif';c.fillStyle='#E7E8EA';let s=n;while(c.measureText(s).width>W-220&&s.length>4)s=s.slice(0,-2);c.fillText(s,104,y+66);
-    c.font='400 26px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.fillText(t,104,y+104)});
-  firma(c,W,H);return cv;
+  const {c,cv,W,y,fin}=await lienzoBase(enIdioma('Mi año en Nefralis'),String(A.anio),[],{alto:600,tam:190});
+  const filas=[[String(A.dias),A.dias===1?'día entrenando':'días entrenando'],[`${fmt(A.ton,1)} t`,equivalencia(A.ton)],...(A.racha>1?[[String(A.racha),'días seguidos, mi mejor racha']]:[]),[A.ej?CATID[A.ej.id]?.n||'':'—','mi ejercicio'],[A.grupo||'—','el músculo que más trabajé']],paso=(fin-y+40)/filas.length;
+  filas.forEach(([n,t],i)=>{const v=y-40+i*paso;filete(c,72,v,W-144);const a=escribe(c,enIdioma(t),W-72,v+paso*.62,{t:28,k:TENUE,der:true});escribe(c,enIdioma(n),72,v+paso*.64,{f:LET.t,p:500,t:46,w:W-144-a-32})});
+  return cv;
 }
 
 /* apariencia: tamaño de texto y movimiento */
@@ -4134,7 +4126,10 @@ async function verPersona(uid,rol){
   const c=abrirDialogo({titulo:esc(p.nombre||'Perfil'),ancho:'860px',cuerpo:`<div class="esqueleto" style="height:260px"></div>`});
   const cuerpo=$('.dlg-cuerpo',c)||c;let d;
   try{
-    if(p.demo){const base=datosDemo();d=prepararDatos(base.filter((_,i)=>i%3!==(p.nombre==='Mateo'?0:1)).map(s=>Object.assign({},s,{ejercicios:s.ejercicios.map(e=>Object.assign({},e,{series:e.series.map(x=>Object.assign({},x,{peso:Math.round(x.peso*(p.nombre==='Mateo'?1.12:.72)/2.5)*2.5}))}))})))}
+    if(p.demo){const base=datosDemo().filter((_,i)=>i%3!==(p.nombre==='Mateo'?0:1));
+      // la última sesión cuadra con lo que dice su aviso (Alejandro, 12 días sin registrar; Nuria, en pausa…)
+      const corre=({Alejandro:12,David:9,Nuria:16,'Lucía':2,Marta:1}[p.nombre]||0)*864e5,ult=Math.max(...base.map(s=>+s.fecha)),mueve=corre?Math.max(0,corre-(Date.now()-ult)):0;
+      d=prepararDatos(base.map(s=>Object.assign({},s,{fecha:+s.fecha-mueve,ejercicios:s.ejercicios.map(e=>Object.assign({},e,{series:e.series.map(x=>Object.assign({},x,{peso:Math.round(x.peso*(p.nombre==='Mateo'?1.12:.72)/2.5)*2.5}))}))})))}
     else{const {fs,db}=fb;
       // Dosier §12, «Cambio de permiso»: las reglas dejan al entrenador leer sus sesiones, pero si el alumno ha dejado
       //   de compartir sus entrenamientos no se enseñan (igual que la app, I102). Sin poder comprobarlo, tampoco.
@@ -4143,7 +4138,7 @@ async function verPersona(uid,rol){
         catch(e){cuerpo.innerHTML='<p class="acceso-error">No se ha podido comprobar qué comparte contigo. Mientras tanto no se enseña nada suyo.</p>';return}
         const pm=m.exists()?m.data().permisos:null;
         if(!m.exists()){cuerpo.innerHTML='<p class="acceso-error">Ya no eres su entrenador en la app, así que no se enseña nada suyo.</p>';return}
-        if(pm&&pm.entrenamientos===false){cuerpo.innerHTML=`<p class="acceso-error">${esc(p.nombre||'Tu alumno')} no comparte sus entrenamientos contigo. Lo desactivó desde su móvil y solo se puede volver a activar desde allí.</p>`;return}}
+        if(pm&&pm.entrenamientos===false){cuerpo.innerHTML=`<p class="acceso-error">No comparte sus entrenamientos contigo. Lo desactivó desde su móvil y solo se puede volver a activar desde allí.</p>`;return}}
       const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(120)));d=prepararDatos(q.docs.map(x=>x.data()))}
   }catch(e){cuerpo.innerHTML=`<p class="acceso-error">${e&&e.code==='permission-denied'?'Esta persona no comparte sus sesiones contigo.':'No se han podido cargar sus sesiones.'}</p>`;return}
   // Cuenta de prueba: Marta es la del ejemplo de «Cambios que se repiten» (remo en máquina → con mancuerna, jalón ocupado)

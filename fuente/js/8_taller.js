@@ -194,7 +194,7 @@ function pintarHerr(id){
     let sx=p.sexo;
     const calc=()=>{const ed=+$('#kEdad').value,pe=+$('#kPeso').value,al=+$('#kAlt').value,act=+$('#kAct').value,ob=+$('#kObj').value,com=+$('#kCom').value;
       if(ed<18){$('#kRes').innerHTML='<p class="aviso" style="margin-top:20px">Por debajo de 18 años la app no calcula un plan. Consulta con un profesional.</p>';return}
-      if(!(pe>30&&al>120)){$('#kRes').innerHTML='';return}
+      if(!(ed<=90&&pe>=30&&pe<=250&&al>=120&&al<=230)){$('#kRes').innerHTML='<p class="aviso" style="margin-top:20px">Este cálculo cubre de 18 a 90 años, de 120 a 230 cm y de 30 a 250 kg. Fuera de ese rango no damos una cifra: sería inventada.</p>';return}
       const bmr=10*pe+6.25*al-5*ed+(sx==='m'?5:-161),k=bmr*act*(1+ob),lo=Math.round(k*.95/10)*10,hi=Math.round(k*1.05/10)*10;
       const prot=Math.round(pe*(ob<0?2:1.8)),gr=Math.round(k*.27/9),hc=Math.max(0,Math.round((k-prot*4-gr*9)/4));
       const tot=prot*4+gr*9+hc*4||1;

@@ -5,7 +5,7 @@
  *   1. Tal cual.
  *   2. Como plantilla con números: "21 series" → "{n} series" → "{n} sets".
  *   3. Por trozos: "Pecho · Barra" → "Chest · Barbell".
- *   4. Como plantilla con un nombre: "Comparar con {x}" → "Compare with {x}" (el nombre se traduce aparte).
+ *   4. Como plantilla con un nombre: "Comparar con {x}" → "Compare with {x}" (el nombre se traduce aparte; {y} admite además un nombre puesto por la persona).
  * Un párrafo con negritas o enlaces dentro se traduce entero: sus etiquetas van con letras (<A>…</A>) y se reaprovechan los
  * mismos elementos, así no se pierden sus clases ni sus eventos. Lo que no está en el diccionario se queda en español
  * (lo que escribe el usuario, nombres propios…). Un MutationObserver traduce lo que la web pinta después.
@@ -58,7 +58,9 @@
   const COMILLAS = { fr: ['« ', ' »'], de: ['„', '“'], it: ['«', '»'] };
 
   /** Un nombre dentro de una plantilla: tal cual, o en minúscula como en las páginas («press banca» sale de «Press banca»). */
-  function nombre(x, lista = true) {
+  let enNombre = 0;   // dentro de un nombre no se parte por frases: «{x}.» no debe comerse la frase siguiente
+  function nombre(x, lista = true) { enNombre++; try { return nombre2(x, lista); } finally { enNombre--; } }
+  function nombre2(x, lista) {
     const t0 = nombre1(x);
     if (t0 !== undefined || !lista) return t0;
     // listas: «remo con barra (barra), remo pendlay (barra)» → cada nombre por separado, y lo que va entre paréntesis también
@@ -80,6 +82,8 @@
     if (k && (t = D[k]) !== undefined) return lang === 'de' || c === C ? t : t.charAt(0).toLowerCase() + t.slice(1);
     return undefined;
   }
+  /** Un trozo con etiquetas que no está entero en el diccionario: «Tu escalón: <A>Hoplita</A>» → cada texto por su lado. */
+  const trozos = x => { const t = buscar(x); return t !== undefined ? t : x.split(/(<\/?[A-Z]\/?>)/).map(q => (/^<\/?[A-Z]\/?>$/.test(q) || !q.trim() ? q : tr(q))).join(''); };
   function buscar(s) {
     let t = D[s];
     if (t !== undefined) return t;
@@ -87,15 +91,21 @@
     if (nums) {
       t = D[s.replace(NUM, '{n}')];
       if (t !== undefined) { let i = 0; return t.replace(/\{n\}/g, () => fmt(nums[i++] || '')); }
+      // listas de cifras de largo variable: «última vez: 8, 8, 7» · «lado: 25+5+1,25» → {l}
+      const ls = [], s2 = s.replace(/\d+(?:[.,]\d+)*(?: s)?(?:(?:, |\+| \+ )\d+(?:[.,]\d+)*(?: s)?)+/g, m => (ls.push(m), '{l}'));
+      if (ls.length && (t = D[s2.replace(NUM, '{n}')]) !== undefined) { const ns = s2.match(NUM) || []; let i = 0, j = 0; return t.replace(/\{n\}/g, () => fmt(ns[i++] || '')).replace(/\{l\}/g, () => fmt(ls[j++] || '')); }
     }
+    // días con letra: «Torso B» sale de «Torso»
+    const letra = s.match(/^(.+) ([A-F])$/);
+    if (letra && (t = D[letra[1]]) !== undefined) return t + ' ' + letra[2];
     if (s.startsWith('· ')) return (t = buscar(s.slice(2))) === undefined ? undefined : '· ' + t;
     const f = fecha(s);
     if (f !== undefined) return f;
     if (/^“[^“”]+”$/.test(s) && (t = buscar(s.slice(1, -1))) !== undefined) { const [a, z] = COMILLAS[lang] || ['“', '”']; return a + t + z; }
     if (s.includes(' · ')) {
-      const p = s.split(' · ');
+      const p = s.split(/ · (?![^“]*”)/);
       let alguno = false;
-      const r = p.map(x => { const y = tr(x); if (y !== x) alguno = true; return y; });
+      const r = p.map(x => { const y = /<[A-Z]>/.test(x) ? trozos(x) : tr(x); if (y !== x) alguno = true; return y; });
       if (alguno) return r.join(' · ');
     }
     // plantillas con nombres dentro: «Alternativas a {x}», «Con otro material…: {x} ({x}), {x} ({x})» → cada nombre se traduce también
@@ -107,13 +117,16 @@
       let ok = true;
       for (let i = 1; i < m.length && ok; i++) {
         if (tipos[i - 1] === 'n') ns.push(m[i]);
-        else { const y = nombre(m[i]); if (y !== undefined) xs.push(y); else if (/[«“„]\{x\}/.test(dest)) xs.push(m[i]); else ok = false; }   // entre comillas puede ir un nombre puesto por la persona
+        else { const y = nombre(m[i]); if (y !== undefined) xs.push(y); else if (tipos[i - 1] === 'y' || /[«“„]\{x\}/.test(dest)) xs.push(m[i]); else ok = false; }   // entre comillas puede ir un nombre puesto por la persona
       }
       if (!ok) continue;
       let i = 0, j = 0;
-      return dest.replace(/\{x\}/g, () => xs[i++]).replace(/\{n\}/g, () => fmt(ns[j++] || ''));
+      return dest.replace(/\{[xy]\}/g, () => xs[i++]).replace(/\{n\}/g, () => fmt(ns[j++] || ''));
     }
     // «Texto:» y «Texto…»: la puntuación final no forma parte de la clave
+    // varias frases seguidas: cada una por su lado
+    const fr = s.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«“\d])/);
+    if (!enNombre && fr.length > 1 && s.length > 24) { let ok = 0; const r = fr.map(x => { let y = buscar(x); if (y === undefined && x.length < 60 && x.endsWith('.')) { y = nombre(x.slice(0, -1)); if (y !== undefined) y += '.'; } if (y !== undefined) ok++; else if (FALTA) FALTA.set(x.replace(NUM, '{n}'), 1); return y === undefined ? x : y; }); if (ok) return r.join(' '); }
     const m = s.match(/^(.*?)([:…]|\.\.\.)$/);
     if (m && m[1] && D[m[1]] !== undefined) return D[m[1]] + m[2];
     return undefined;
@@ -127,7 +140,7 @@
     const n = s.trim().replace(/\s+/g, ' ');
     if (!n) return s;
     const t = buscar(n);
-    if (t === undefined) { if (FALTA && n.length < 600) FALTA.set(n.replace(NUM, '{n}'), (FALTA.get(n.replace(NUM, '{n}')) || 0) + 1); return s; }
+    if (t === undefined) { if (FALTA && n.length < 4000) FALTA.set(n.replace(NUM, '{n}'), (FALTA.get(n.replace(NUM, '{n}')) || 0) + 1); return s; }
     return a + t + z;
   }
 
@@ -287,10 +300,10 @@
         D = j;
         const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const NUMS = NUM.source;
-        PLANT = Object.keys(j).filter(k => k.includes('{x}')).sort((a, b) => b.length - a.length).map(k => {
-          const tipos = [], partes = k.split(/(\{x\}|\{n\})/);
-          const re = partes.map(q => q === '{x}' ? (tipos.push('x'), '(.+?)') : q === '{n}' ? (tipos.push('n'), '(' + NUMS + ')') : esc(q)).join('');
-          return [k.slice(0, k.search(/\{[xn]\}/)), new RegExp('^' + re + '$'), tipos, j[k]];
+        PLANT = Object.keys(j).filter(k => /\{[xy]\}/.test(k)).sort((a, b) => b.length - a.length).map(k => {
+          const tipos = [], partes = k.split(/(\{[xyn]\})/);
+          const re = partes.map(q => q === '{x}' || q === '{y}' ? (tipos.push(q[1]), '(.+?)') : q === '{n}' ? (tipos.push('n'), '(' + NUMS + ')') : esc(q)).join('');
+          return [k.slice(0, k.search(/\{[xyn]\}/)), new RegExp('^' + re + '$'), tipos, j[k]];
         });
         for (const k of Object.keys(j)) if (!/[{<]/.test(k) && k.length < 70) BAJA.set(k.toLowerCase(), k);
         clearTimeout(espera); fin(); if (comprobar) vuelca();

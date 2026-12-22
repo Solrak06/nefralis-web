@@ -34,15 +34,10 @@ function histAnio(ses){
      ${A.saltos.map(([id,a,b],i)=>fila(i?'':'Tus mayores saltos',esc(CATID[id]?.n||id),`de ${fmt(a)} a ${fmt(b)} kg, +${fmt((b/a-1)*100,0)} %`)).join('')}</dl></div>`;
 }
 async function tarjetaAnio(A){
-  const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='500 26px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI AÑO EN NEFRALIS',72,120);
-  c.font='500 200px Jost, sans-serif';c.fillStyle='#E7E8EA';c.fillText(String(A.anio),60,320);
-  const filas=[[`${A.dias}`,'días entrenando'],[`${fmt(A.ton,1)} t`,equivalencia(A.ton)],[`${A.racha}`,'días seguidos, mi mejor racha'],[A.ej?CATID[A.ej.id]?.n||'':'—','mi ejercicio'],[A.grupo||'—','el músculo que más trabajé']];
-  filas.forEach(([n,t],i)=>{const y=430+i*150;c.fillStyle='rgba(28,30,34,.85)';c.beginPath();c.roundRect?c.roundRect(72,y,W-144,124,20):c.rect(72,y,W-144,124);c.fill();
-    c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillRect(72,y,6,124);
-    c.font='500 52px Roboto, sans-serif';c.fillStyle='#E7E8EA';let s=n;while(c.measureText(s).width>W-220&&s.length>4)s=s.slice(0,-2);c.fillText(s,104,y+66);
-    c.font='400 26px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.fillText(t,104,y+104)});
-  firma(c,W,H);return cv;
+  const {c,cv,W,y,fin}=await lienzoBase(enIdioma('Mi año en Nefralis'),String(A.anio),[],{alto:600,tam:190});
+  const filas=[[String(A.dias),A.dias===1?'día entrenando':'días entrenando'],[`${fmt(A.ton,1)} t`,equivalencia(A.ton)],...(A.racha>1?[[String(A.racha),'días seguidos, mi mejor racha']]:[]),[A.ej?CATID[A.ej.id]?.n||'':'—','mi ejercicio'],[A.grupo||'—','el músculo que más trabajé']],paso=(fin-y+40)/filas.length;
+  filas.forEach(([n,t],i)=>{const v=y-40+i*paso;filete(c,72,v,W-144);const a=escribe(c,enIdioma(t),W-72,v+paso*.62,{t:28,k:TENUE,der:true});escribe(c,enIdioma(n),72,v+paso*.64,{f:LET.t,p:500,t:46,w:W-144-a-32})});
+  return cv;
 }
 
 /* apariencia: tamaño de texto y movimiento */

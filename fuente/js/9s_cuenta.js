@@ -459,7 +459,10 @@ async function verPersona(uid,rol){
   const c=abrirDialogo({titulo:esc(p.nombre||'Perfil'),ancho:'860px',cuerpo:`<div class="esqueleto" style="height:260px"></div>`});
   const cuerpo=$('.dlg-cuerpo',c)||c;let d;
   try{
-    if(p.demo){const base=datosDemo();d=prepararDatos(base.filter((_,i)=>i%3!==(p.nombre==='Mateo'?0:1)).map(s=>Object.assign({},s,{ejercicios:s.ejercicios.map(e=>Object.assign({},e,{series:e.series.map(x=>Object.assign({},x,{peso:Math.round(x.peso*(p.nombre==='Mateo'?1.12:.72)/2.5)*2.5}))}))})))}
+    if(p.demo){const base=datosDemo().filter((_,i)=>i%3!==(p.nombre==='Mateo'?0:1));
+      // la última sesión cuadra con lo que dice su aviso (Alejandro, 12 días sin registrar; Nuria, en pausa…)
+      const corre=({Alejandro:12,David:9,Nuria:16,'Lucía':2,Marta:1}[p.nombre]||0)*864e5,ult=Math.max(...base.map(s=>+s.fecha)),mueve=corre?Math.max(0,corre-(Date.now()-ult)):0;
+      d=prepararDatos(base.map(s=>Object.assign({},s,{fecha:+s.fecha-mueve,ejercicios:s.ejercicios.map(e=>Object.assign({},e,{series:e.series.map(x=>Object.assign({},x,{peso:Math.round(x.peso*(p.nombre==='Mateo'?1.12:.72)/2.5)*2.5}))}))})))}
     else{const {fs,db}=fb;
       // Dosier §12, «Cambio de permiso»: las reglas dejan al entrenador leer sus sesiones, pero si el alumno ha dejado
       //   de compartir sus entrenamientos no se enseñan (igual que la app, I102). Sin poder comprobarlo, tampoco.
@@ -468,7 +471,7 @@ async function verPersona(uid,rol){
         catch(e){cuerpo.innerHTML='<p class="acceso-error">No se ha podido comprobar qué comparte contigo. Mientras tanto no se enseña nada suyo.</p>';return}
         const pm=m.exists()?m.data().permisos:null;
         if(!m.exists()){cuerpo.innerHTML='<p class="acceso-error">Ya no eres su entrenador en la app, así que no se enseña nada suyo.</p>';return}
-        if(pm&&pm.entrenamientos===false){cuerpo.innerHTML=`<p class="acceso-error">${esc(p.nombre||'Tu alumno')} no comparte sus entrenamientos contigo. Lo desactivó desde su móvil y solo se puede volver a activar desde allí.</p>`;return}}
+        if(pm&&pm.entrenamientos===false){cuerpo.innerHTML=`<p class="acceso-error">No comparte sus entrenamientos contigo. Lo desactivó desde su móvil y solo se puede volver a activar desde allí.</p>`;return}}
       const q=await fs.getDocs(fs.query(fs.collection(db,'users',uid,'sesiones'),fs.orderBy('fecha','desc'),fs.limit(120)));d=prepararDatos(q.docs.map(x=>x.data()))}
   }catch(e){cuerpo.innerHTML=`<p class="acceso-error">${e&&e.code==='permission-denied'?'Esta persona no comparte sus sesiones contigo.':'No se han podido cargar sus sesiones.'}</p>`;return}
   // Cuenta de prueba: Marta es la del ejemplo de «Cambios que se repiten» (remo en máquina → con mancuerna, jalón ocupado)

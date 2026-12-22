@@ -191,14 +191,14 @@ function textoRecorte(rec){
   if(!rec)return'';
   const nombres=[...new Set(rec.dias.flatMap(d=>d.quitados))].map(id=>CATID[id]?.n).filter(Boolean);
   const partes=[];
-  if(nombres.length>3)partes.push(`quitamos ${nombres.length} ejercicios (${nombres.slice(0,2).join(', ')}, entre otros)`);
-  else if(nombres.length)partes.push(`quitamos ${nombres.join(', ').replace(/, ([^,]*)$/,' y $1')}`);
-  if(rec.dias.some(d=>d.desc))partes.push('acortamos los descansos');
-  const ser=rec.dias.reduce((a,d)=>a+d.series,0);if(ser)partes.push(`bajamos ${ser} ${ser===1?'serie':'series'}`);
-  const noCabe=rec.dias.filter(d=>!d.cabe);
-  const mins=noCabe.map(d=>d.despues),lo=Math.min(...mins),hi=Math.max(...mins);
-  const aun=!noCabe.length?'':noCabe.length>1?` Aun así, ${noCabe.length} sesiones se quedan en unos ${lo===hi?lo:lo+'–'+hi} min: con menos tiempo habría que quitar trabajo importante.`:` Aun así, ${noCabe[0].nombre} se queda en unos ${hi} min.`;
-  return`Para que quepa en ${rec.minutos} minutos, ${partes.join('; ').replace(/; ([^;]*)$/,' y $1')||'ajustamos el volumen'}.${aun}`;
+  if(nombres.length>3)partes.push(`Quitados ${nombres.length} ejercicios.`);
+  else if(nombres.length)partes.push(`Quitados: ${nombres.join(', ')}.`);
+  if(rec.dias.some(d=>d.desc))partes.push('Descansos más cortos.');
+  const ser=rec.dias.reduce((a,d)=>a+d.series,0);if(ser)partes.push(`${ser} ${ser===1?'serie':'series'} menos.`);
+  const noCabe=rec.dias.filter(d=>!d.cabe),mins=noCabe.map(d=>d.despues),lo=Math.min(...mins),hi=Math.max(...mins);
+  if(noCabe.length>1)partes.push(`Aun así, ${noCabe.length} sesiones se quedan en unos ${lo===hi?lo:lo+'–'+hi} min: con menos tiempo habría que quitar trabajo importante.`);
+  else if(noCabe.length)partes.push(`Aun así, «${noCabe[0].nombre}» se queda en unos ${hi} min.`);
+  return`Recortado para que quepa en ${rec.minutos} minutos. ${partes.join(' ')}`.trim();
 }
 
 /* ───────── análisis de una rutina ───────── */
@@ -217,7 +217,7 @@ function consejos(r,a){
   const out=[],cfg=r.cfg||{};
   const bajos=GRUPOS.filter(g=>a.vol[g]<rangoGrupo(cfg,g)[0]),altos=GRUPOS.filter(g=>a.vol[g]>rangoGrupo(cfg,g)[1]);
   if(!r.dias.length)return[['aviso-c','Añade al menos un día para empezar.']];
-  if(r.recorte)out.push(['info-c',`Al crearla: ${textoRecorte(r.recorte).replace(/^P/,'p')} Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).`]);
+  if(r.recorte)out.push(['info-c',`${textoRecorte(r.recorte)} Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).`]);
   if(bajos.length)out.push(['aviso-c',`Por debajo del rango orientativo: ${bajos.join(', ')}. Suma una serie aquí y allá o añade un ejercicio.`]);
   if(altos.length)out.push(['aviso-c',`Por encima del rango: ${altos.join(', ')}. Puede funcionar, pero vigila si recuperas entre sesiones.`]);
   if(a.empuje&&a.tiron&&(a.empuje/a.tiron>1.4||a.tiron/a.empuje>1.4))out.push(['aviso-c',`Empuje y tirón descompensados (${fmt(a.empuje,0)} frente a ${fmt(a.tiron,0)} series). Acércalos para cuidar los hombros.`]);
@@ -225,10 +225,10 @@ function consejos(r,a){
   if(largos.length)out.push(['aviso-c',`${largos.map(d=>d.nombre).join(', ')} pasa de tu tiempo (${cfg.minutos||75} min). Quita un accesorio o una serie.`]);
   // Fuera del gimnasio, avisar de lo que pide algo más que mancuernas y banco (barra fija, paralelas, un anclaje).
   if(cfg.material&&cfg.material!=='gym'){
-    const PIDE={dominadas:'una barra fija',dominadas_neutro:'una barra fija',dominadas_lastradas:'una barra fija',chin_ups_supino:'una barra fija',muscle_ups:'una barra fija',elevacion_piernas_colgado:'una barra fija',fondos_paralelas:'unas paralelas',fondos_pecho_inclinado:'unas paralelas',nordic_curl:'algo firme donde anclar los talones'};
+    const PIDE={dominadas:'barra fija',dominadas_neutro:'barra fija',dominadas_lastradas:'barra fija',chin_ups_supino:'barra fija',muscle_ups:'barra fija',elevacion_piernas_colgado:'barra fija',fondos_paralelas:'paralelas',fondos_pecho_inclinado:'paralelas',nordic_curl:'algo firme donde anclar los talones'};
     const usa=[...new Set(r.dias.flatMap(d=>d.ejs.map(x=>x.id)).filter(id=>PIDE[id]))];
     if(usa.length){const que=[...new Set(usa.map(id=>PIDE[id]))];
-      out.push(['info-c',`${usa.map(id=>CATID[id]?.n||id).join(', ').replace(/, ([^,]*)$/,' y $1')} ${usa.length===1?'pide':'piden'} ${que.join(' o ').replace(/ o ([^o]*) o /,', $1 o ')}. Si no tienes, ${usa.length===1?'sustitúyelo con el botón «Cambiar» de ese ejercicio':'sustitúyelos con el botón «Cambiar» de cada uno'}.`]);}
+      out.push(['info-c',`Material aparte para ${usa.map(id=>CATID[id]?.n||id).join(', ')}: ${que.join(', ')}. ${usa.length===1?'Si no lo tienes, cámbialo.':'Si no lo tienes, cámbialos.'}`]);}
   }
   const sinBisagra=!r.dias.some(d=>d.ejs.some(x=>['peso_muerto','hip_thrust_familia'].includes(CATID[x.id]?.f)||x.id==='hiperextensiones'||x.id==='nordic_curl'));
   if(sinBisagra&&r.dias.some(d=>d.tipo!=='EMPUJE'))out.push(['info-c','No hay ningún ejercicio de bisagra de cadera (peso muerto, hip thrust). La cadena posterior lo agradecerá.']);

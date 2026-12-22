@@ -41,6 +41,9 @@ def recorre(x, campo=''):
         pon(x)
 for f in ('catalogo', 'aprende', 'extra', 'frases', 'atletas'):
     recorre(json.load(open(os.path.join(web, 'datos', f + '.json'), encoding='utf8')))
+# las citas de los mentores salen al azar (y su campo se llama «f», que en el catálogo es la familia): todas, sueltas y con su autor
+_fr = json.load(open(os.path.join(web, 'datos', 'frases.json'), encoding='utf8'))
+for _c in _fr['f']: pon(_c[0]); pon(_c[2] if len(_c) > 2 else None)
 # alimentos: nombre y grupo, tal cual y con mayúscula (la web los enseña de las dos formas)
 al = json.load(open(os.path.join(web, 'datos', 'alimentos.json'), encoding='utf8'))
 ax = json.load(open(os.path.join(web, 'datos', 'alimentos_extra.json'), encoding='utf8'))
@@ -70,6 +73,7 @@ for _d in ('muy bajo en calorías', 'bajo en calorías', 'de densidad calórica 
         EXTRA_CLAVES.append(f'Ningún alimento engorda por sí solo: depende de las calorías totales del día. {{x}} es {_d} ({{n}} kcal por {{n}} g) y el {{n}} % de sus calorías viene de {_m}.')
         for _p in ('es una fuente de proteína muy densa', 'es una buena fuente de proteína', 'aporta poca proteína para sus calorías'):
             EXTRA_CLAVES.append(f'<A>{{x}}</A> es {_d} y {_p}: <B>{{n}} g de proteína por cada {{n}} kcal</B>. La mayor parte de su energía viene de {_m} ({{n}} %).')
+ENTIDADES.update(m['n'] for m in _fr['m'])   # mentores: «Mentor: Nietzsche. …» también cuando el nombre no cambia
 ENTIDADES.update('Iniciado Aprendiz Discípulo Hoplita Legionario Centurión Gladiador Espartano Pretoriano Héroe Semidiós Titán'.split())
 
 for _k in EXTRA_CLAVES: claves.setdefault(_k, 1)
@@ -93,6 +97,25 @@ def sin_fecha(t):
     return re.sub(rf',? ?(?:(?:{RD},? )?\{{n\}} (?:de )?{RM}\.?(?:,? (?:de )?\{{n\}})?|(?<=, ){RL})$', '', t, flags=re.I)
 
 os.makedirs(os.path.join(web, 'assets', 'i18n'), exist_ok=True)
+# el diccionario de la app está en portugués europeo y la web habla en el de Brasil: palabras sueltas y su artículo
+MASC = {'a': 'o', 'à': 'ao', 'da': 'do', 'na': 'no', 'pela': 'pelo', 'desta': 'deste', 'nesta': 'neste', 'uma': 'um', 'numa': 'num', 'sua': 'seu', 'própria': 'próprio', 'as': 'os', 'das': 'dos', 'nas': 'nos', 'às': 'aos'}
+FEM = {v: k for k, v in MASC.items()}
+def cambia(v, de, a, gen):
+    def r(m):
+        art, sp = m.group(1), m.group(2)
+        if art:
+            n = gen.get(art.lower(), art.lower()); art = n[:1].upper() + n[1:] if art[0].isupper() else n
+        w = a[:1].upper() + a[1:] if m.group(3)[0].isupper() else a
+        return (art or '') + (sp or '') + w
+    arts = '|'.join(sorted(gen, key=len, reverse=True))
+    return re.sub(r'\b(?:(' + (arts or '(?!)') + r')( ))?(' + de + r')\b', r, v, flags=re.I)
+def americano(v):   # y el inglés, el de Estados Unidos (como las fechas)
+    for de, a in (('favourites', 'favorites'), ('favourite', 'favorite'), ('favourable', 'favorable'), ('colours', 'colors'), ('colour', 'color'), ('analyse', 'analyze'), ('analysed', 'analyzed'), ('analysing', 'analyzing'), ('programmes', 'programs'), ('programme', 'program'), ('centre', 'center'), ('practising', 'practicing'), ('prioritise', 'prioritize'), ('prioritises', 'prioritizes'), ('specialisation', 'specialization')): v = cambia(v, de, a, {})
+    return v
+def brasil(v):
+    for de, a, g in (('app', 'app', MASC), ('ecrã', 'tela', FEM), ('anca', 'quadril', MASC), ('ancas', 'quadris', MASC), ('ginásio', 'academia', FEM), ('ginásios', 'academias', FEM)): v = cambia(v, de, a, g)
+    for de, a in (('telemóvel', 'celular'), ('ficheiro', 'arquivo'), ('utilizador', 'usuário'), ('controlo', 'controle'), ('registo', 'registro'), ('registos', 'registros'), ('definições', 'configurações'), ('planeamento', 'planejamento'), ('equipa', 'equipe'), ('descarregar', 'baixar')): v = cambia(v, de, a, {})
+    return v.replace('quadril elevada', 'quadril elevado').replace('como se te fosses sentar', 'como se fosse sentar')
 os.makedirs(os.path.join(d, 'i18n', 'traducciones'), exist_ok=True)
 for lang in IDIOMAS:
     app = tsv(lang)
@@ -112,7 +135,7 @@ for lang in IDIOMAS:
         if v is None:
             falta[k] = USDA.get(k, '') if lang == 'en' else ''
             continue
-        if v != k or '{x}' in k: out[k] = v
+        if v != k or '{x}' in k or '{y}' in k: out[k] = v
         elif k in ENTIDADES: out[k] = v   # nombres que no cambian (kettlebell, brownie): se guardan para las plantillas
     # nombres (ejercicios, alimentos, músculos, material…) ya traducidos: las frases que los llevan dentro se vuelven plantillas
     ENT = {k for k in ENTIDADES if k in out}
@@ -148,7 +171,9 @@ for lang in IDIOMAS:
         else: falta[t] = ''
     # las traducciones propias que no salieron en el recorrido también van (textos de estados raros)
     for k, v in propia.items():
-        if k not in out and (v != k or '{x}' in k): out[k] = v
+        if k not in out and (v != k or '{x}' in k or '{y}' in k): out[k] = v
+    if lang == 'pt': out = {k: brasil(v) for k, v in out.items()}
+    if lang == 'en': out = {k: americano(v) for k, v in out.items()}
     json.dump(out, open(os.path.join(web, 'assets', 'i18n', lang + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(falta, open(os.path.join(d, 'i18n', 'pendiente_' + lang + '.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
     tam = os.path.getsize(os.path.join(web, 'assets', 'i18n', lang + '.json')) // 1024

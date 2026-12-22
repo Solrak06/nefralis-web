@@ -1,91 +1,87 @@
 [
 [
 "{n}–{n} reps",
-6356
+5936
 ],
 [
 "RIR",
-925
+865
 ],
 [
 "Superserie con el siguiente",
-912
+852
 ],
 [
 "Descanso",
-554
+520
 ],
 [
 "{n} s",
-517
+487
 ],
 [
 "Copiar",
-512
+479
 ],
 [
 "Repeticiones",
-473
+443
 ],
 [
 "Cambiar",
-472
+442
 ],
 [
 "Subir",
-466
+436
 ],
 [
 "Bajar",
-466
+436
 ],
 [
 "Cambiar ejercicio",
-466
+436
 ],
 [
 "Copiar ejercicio",
-466
+436
 ],
 [
 "Quitar",
-466
+436
 ],
 [
 "Quitar ejercicio",
-466
+436
 ],
 [
 "series",
-462
+433
 ],
 [
 "Series",
-459
+429
 ],
 [
 "Quitar una serie",
-456
+426
 ],
 [
 "Añadir una serie",
-456
+426
 ],
 [
 "desc.",
-456
+426
 ],
 [
 "Indicación",
-456
+426
 ],
 [
 "Añadir nota: agarre, tempo, pausa…",
-456
-],
-[
-"Peso corporal",
-376
+426
 ],
 [
 "Elegir",
@@ -93,15 +89,11 @@
 ],
 [
 "Boxeo",
-308
+319
 ],
 [
-"Pecho",
-234
-],
-[
-"Accesorio",
-212
+"Peso corporal",
+292
 ],
 [
 "Repeticiones, serie {n}",
@@ -112,15 +104,27 @@
 211
 ],
 [
+"Pecho",
+210
+],
+[
+"Barra",
+206
+],
+[
 "{n} kg",
-197
+201
+],
+[
+"Accesorio",
+198
 ],
 [
 "Kilos, serie {n}",
 195
 ],
 [
-"Barra",
+"Ganar músculo",
 189
 ],
 [
@@ -129,30 +133,38 @@
 ],
 [
 "Nota del día",
-162
-],
-[
-"Ganar músculo",
-155
-],
-[
-"Abdominales",
 152
 ],
 [
-"Secundario",
-150
+"Cuádriceps",
+144
 ],
 [
 "Femoral",
 143
 ],
 [
-"v{n}",
+"Pierna",
+142
+],
+[
+"Torso",
+140
+],
+[
+"Secundario",
+140
+],
+[
+"Bíceps",
 134
 ],
 [
-"Entrenar",
+"Tirón",
+134
+],
+[
+"Mancuernas",
 133
 ],
 [
@@ -160,52 +172,36 @@
 132
 ],
 [
-"Bíceps",
-128
+"Pierna + Empuje",
+126
 ],
 [
-"Mancuernas",
+"Entrenar",
+124
+],
+[
+"Abdominales",
 124
 ],
 [
 "RIR {n}–{n}",
-124
-],
-[
-"Cuádriceps",
-119
+123
 ],
 [
 "Mapa muscular",
-109
-],
-[
-"Pierna",
-103
+105
 ],
 [
 "VS",
 102
 ],
 [
-"Torso",
-101
+"v{n}",
+97
 ],
 [
-"Tirón",
-95
-],
-[
-"Abdominales · Peso corporal",
-95
-],
-[
-"Principal",
-94
-],
-[
-"≈ {n} min",
-91
+"Máquina",
+92
 ],
 [
 "Torso A",
@@ -213,23 +209,19 @@
 ],
 [
 "Reps",
-90
-],
-[
-"Máquina",
 89
 ],
 [
-"{n} de diciembre de {n}",
-89
+"Principal",
+88
 ],
 [
 "Ver ficha",
 88
 ],
 [
-"Pierna + Empuje",
-87
+"≈ {n} min",
+86
 ],
 [
 "descanso {n}:{n}",
@@ -252,175 +244,147 @@
 86
 ],
 [
-"Lunes",
-85
-],
-[
-"Jueves",
-85
-],
-[
-"S{n}",
-85
-],
-[
 "− Serie",
 85
+],
+[
+"Usar este plan",
+84
 ],
 [
 "Hombros",
 83
 ],
 [
-"Martes",
-83
-],
-[
-"Miércoles",
-83
-],
-[
-"Viernes",
-83
-],
-[
-"Sábado",
-83
-],
-[
-"Domingo",
-83
-],
-[
-"Añadir ejercicio",
+"{n} días",
 82
 ],
 [
-"Nombre del día",
-81
-],
-[
-"Día de la semana",
-81
-],
-[
-"Sin día",
-81
-],
-[
-"{n} series",
-81
-],
-[
-"Subir el día",
-81
-],
-[
-"Bajar el día",
-81
-],
-[
-"Copiar día",
-81
-],
-[
-"Duplicar día",
-81
-],
-[
-"Quitar día",
-81
+"S{n}",
+80
 ],
 [
 "Calentar",
 80
 ],
 [
-"Tríceps",
+"<A>{n}</A> días",
+80
+],
+[
+"<A>≈ {n}</A> min",
+80
+],
+[
+"<A>{n}</A> series/sem",
+80
+],
+[
+"Empezar",
+79
+],
+[
+"Añadir ejercicio",
+77
+],
+[
+"Saco",
+77
+],
+[
+"Nombre del día",
 76
 ],
 [
-"Cambia cada ejercicio por otro del mismo patrón",
-75
+"Día de la semana",
+76
 ],
 [
-"Variar ejercicios",
-75
+"Sin día",
+76
+],
+[
+"{n} series",
+76
+],
+[
+"Subir el día",
+76
+],
+[
+"Bajar el día",
+76
+],
+[
+"Copiar día",
+76
+],
+[
+"Duplicar día",
+76
+],
+[
+"Quitar día",
+76
+],
+[
+"Polea",
+74
 ],
 [
 "Primera vez: elige un peso con el que llegues al rango dejando el RIR previsto.",
 74
 ],
 [
-"{n} días",
-74
+"Tríceps",
+72
 ],
 [
-"Usar este plan",
-74
+"Cambia cada ejercicio por otro del mismo patrón",
+70
+],
+[
+"Variar ejercicios",
+70
 ],
 [
 "Glúteos",
-70
-],
-[
-"Pecho · Barra",
-70
-],
-[
-"<A>{n}</A> días",
-70
-],
-[
-"<A>≈ {n}</A> min",
-70
-],
-[
-"<A>{n}</A> series/sem",
-70
-],
-[
-"Polea",
 69
 ],
 [
-"Empezar",
-69
+"Intermedio",
+67
 ],
 [
-"Saco",
-63
+"Abdominales · Peso corporal",
+66
 ],
 [
 "Tren superior",
 63
 ],
 [
-"Intermedio",
-62
+"Cuádriceps · Barra",
+61
 ],
 [
 "Gemelos",
-59
+57
 ],
 [
 "Comba",
-57
-],
-[
-"Pasar a la app",
-57
+54
 ],
 [
 "Press de pecho en máquina",
-56
+54
 ],
 [
-"Imagen",
-56
+"Pecho · Barra",
+54
 ],
 [
-"martes, {n} de diciembre",
+"Pasar a la app",
 54
 ],
 [
@@ -432,51 +396,39 @@
 54
 ],
 [
-"Descartar",
-50
+"Imagen",
+52
 ],
 [
 "Boxeo · Saco",
-50
+52
 ],
 [
-"Dorsales",
+"Descartar",
 49
-],
-[
-"Pecho · Peso corporal",
-48
 ],
 [
 "≈ {n} reps",
 48
 ],
 [
-"Espalda",
-47
-],
-[
-"{n} de octubre de {n}",
-47
+"Fuerza",
+48
 ],
 [
 "Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
-46
-],
-[
-"Dorsales · Peso corporal",
-46
-],
-[
-"Fuerza",
-46
+47
 ],
 [
 "Técnica en el saco",
-46
+47
 ],
 [
 "Boxeo · Técnica en el saco",
+47
+],
+[
+"Espalda",
 46
 ],
 [
@@ -492,59 +444,27 @@
 45
 ],
 [
+"Femoral · Máquina",
+44
+],
+[
 "Dominadas",
 42
-],
-[
-"Femoral · Máquina",
-42
-],
-[
-"Editar",
-42
-],
-[
-"Enlace",
-42
-],
-[
-"Exportar",
-42
-],
-[
-"Duplicar",
-42
-],
-[
-"Eliminar",
-42
-],
-[
-"<A>{n}</A> series por semana",
-42
-],
-[
-"<A>≈ {n}</A> min por sesión",
-42
-],
-[
-"{n}/{n} series",
-42
-],
-[
-"Cuello",
-41
 ],
 [
 "D",
 40
 ],
 [
-"Saco de boxeo",
+"Cuello",
 40
 ],
 [
 "Cerrar",
+40
+],
+[
+"{n}/{n} series",
 40
 ],
 [
@@ -556,11 +476,43 @@
 39
 ],
 [
-"Boxeo · Saco de boxeo",
+"Editar",
 39
 ],
 [
+"Enlace",
+39
+],
+[
+"Exportar",
+39
+],
+[
+"Duplicar",
+39
+],
+[
+"Eliminar",
+39
+],
+[
+"<A>{n}</A> series por semana",
+39
+],
+[
+"<A>≈ {n}</A> min por sesión",
+39
+],
+[
+"Dorsales",
+38
+],
+[
 "Elevaciones laterales",
+38
+],
+[
+"Pecho · Peso corporal",
 38
 ],
 [
@@ -568,11 +520,11 @@
 38
 ],
 [
-"Antebrazos",
-37
+"Gimnasio",
+38
 ],
 [
-"RIR {n}",
+"Antebrazos",
 37
 ],
 [
@@ -596,35 +548,39 @@
 37
 ],
 [
-"Guardado en este navegador",
+"Hasta {n} min",
 36
 ],
 [
-"Gimnasio",
-36
-],
-[
-"Sentadilla búlgara",
+"Bíceps · Mancuernas",
 35
 ],
 [
-"RIR =",
-34
+"Dorsales · Peso corporal",
+35
 ],
 [
 "Sombra",
+35
+],
+[
+"Sentadilla búlgara",
 34
 ],
 [
-"Jalón al pecho en polea",
-33
-],
-[
-"Press militar con barra",
-33
-],
-[
 "Sin material",
+33
+],
+[
+"Guardado en este navegador",
+33
+],
+[
+"RIR {n}",
+32
+],
+[
+"Jalón al pecho en polea",
 32
 ],
 [
@@ -632,7 +588,11 @@
 32
 ],
 [
-"Bíceps · Mancuernas",
+"Press militar con barra",
+32
+],
+[
+"RIR =",
 32
 ],
 [
@@ -644,23 +604,19 @@
 31
 ],
 [
+"Curl femoral sentado",
+30
+],
+[
 "Empuje B",
-31
+30
 ],
 [
 "Tirón B",
-31
+30
 ],
 [
 "Pierna B",
-31
-],
-[
-"Cuádriceps · Barra",
-31
-],
-[
-"Curl femoral sentado",
 30
 ],
 [
@@ -668,12 +624,12 @@
 30
 ],
 [
-"Una pierna",
+"Sesión libre",
 30
 ],
 [
-"Press banca con barra",
-29
+"Una pierna",
+30
 ],
 [
 "Nefralis para Android",
@@ -688,11 +644,7 @@
 29
 ],
 [
-"Descarga",
-28
-],
-[
-"series / semana",
+"Press banca con barra",
 28
 ],
 [
@@ -700,11 +652,11 @@
 28
 ],
 [
-"Última: mar, {n} dic",
+"Bíceps · Barra",
 28
 ],
 [
-"Hasta {n} min",
+"Bíceps · Polea",
 28
 ],
 [
@@ -712,19 +664,19 @@
 27
 ],
 [
+"Saco de boxeo",
+27
+],
+[
+"Descarga",
+27
+],
+[
 "Curl de bíceps en polea",
 27
 ],
 [
-"kg de volumen",
-27
-],
-[
-"récords",
-27
-],
-[
-"Sesión libre",
+"series / semana",
 27
 ],
 [
@@ -732,23 +684,23 @@
 26
 ],
 [
+"Press banca con mancuernas",
+26
+],
+[
 "Extensión de cuádriceps",
 26
 ],
 [
-"Bíceps · Barra",
+"kg de volumen",
 26
 ],
 [
-"Bíceps · Polea",
+"récords",
 26
 ],
 [
-"Terminar sesión",
-26
-],
-[
-"Marcar activa",
+"Última: mar, {n} dic",
 26
 ],
 [
@@ -760,11 +712,19 @@
 26
 ],
 [
-"Press banca con mancuernas",
-25
+"Boxeo · Saco de boxeo",
+26
 ],
 [
 "Sentadilla hack",
+25
+],
+[
+"M",
+25
+],
+[
+"Terminar sesión",
 25
 ],
 [
@@ -788,7 +748,23 @@
 25
 ],
 [
-"M",
+"Balanceo con kettlebell",
+24
+],
+[
+"Empezando",
+24
+],
+[
+"J",
+24
+],
+[
+"{n} día",
+24
+],
+[
+"Marcar activa",
 24
 ],
 [
@@ -804,23 +780,19 @@
 23
 ],
 [
-"Lumbar",
-23
-],
-[
-"Balanceo con kettlebell",
-23
-],
-[
-"J",
-23
-],
-[
-"Cuádriceps · Peso corporal",
-23
-],
-[
 "Constancia",
+23
+],
+[
+"Sentadilla con barra",
+23
+],
+[
+"Hombros · Mancuernas",
+23
+],
+[
+"L",
 22
 ],
 [
@@ -828,7 +800,15 @@
 22
 ],
 [
-"Empezando",
+"X",
+22
+],
+[
+"V",
+22
+],
+[
+"Pecho · Mancuernas",
 22
 ],
 [
@@ -844,10 +824,6 @@
 22
 ],
 [
-"{n} día",
-22
-],
-[
 "Trabajo",
 22
 ],
@@ -856,87 +832,11 @@
 21
 ],
 [
-"L",
-21
-],
-[
-"Cardio",
-21
-],
-[
 "Press de hombro con mancuernas",
 21
 ],
 [
-"Sentadilla con barra",
-21
-],
-[
-"X",
-21
-],
-[
-"V",
-21
-],
-[
 "días",
-21
-],
-[
-"ejercicios",
-21
-],
-[
-"Pecho · Mancuernas",
-21
-],
-[
-"Hombros · Mancuernas",
-21
-],
-[
-"Un ejercicio cada vez",
-21
-],
-[
-"Modo foco",
-21
-],
-[
-"Apuntar las repeticiones en reserva de cada serie",
-21
-],
-[
-"RIR por serie",
-21
-],
-[
-"Añadir ejercicio a la sesión",
-21
-],
-[
-"¿Cómo ha ido? (opcional)",
-21
-],
-[
-"Progreso de la sesión",
-21
-],
-[
-"Descanso, toca para sumar {n} segundos",
-21
-],
-[
-"Terminar",
-21
-],
-[
-"Esta sesión",
-21
-],
-[
-"Al marcar una serie arranca el descanso. Si dejas un campo vacío, se usa el valor sugerido.",
 21
 ],
 [
@@ -952,23 +852,63 @@
 20
 ],
 [
+"Cardio",
+20
+],
+[
 "Flexiones",
 20
 ],
 [
-"Gemelos de pie en máquina",
+"ejercicios",
 20
 ],
 [
-"Gemelos sentado",
+"Pecho · Polea",
 20
 ],
 [
-"Series por músculo",
+"Un ejercicio cada vez",
 20
 ],
 [
-"Cuello · Peso corporal",
+"Modo foco",
+20
+],
+[
+"Apuntar las repeticiones en reserva de cada serie",
+20
+],
+[
+"RIR por serie",
+20
+],
+[
+"Añadir ejercicio a la sesión",
+20
+],
+[
+"¿Cómo ha ido? (opcional)",
+20
+],
+[
+"Progreso de la sesión",
+20
+],
+[
+"Descanso, toca para sumar {n} segundos",
+20
+],
+[
+"Terminar",
+20
+],
+[
+"Esta sesión",
+20
+],
+[
+"Al marcar una serie arranca el descanso. Si dejas un campo vacío, se usa el valor sugerido.",
 20
 ],
 [
@@ -1016,47 +956,27 @@
 19
 ],
 [
-"Pera de doble elástico",
-19
-],
-[
 "Cuerpo completo",
 19
 ],
 [
-"Pájaros en máquina",
+"Gemelos de pie en máquina",
 19
 ],
 [
-"Press cerrado con barra",
+"Gemelos sentado",
 19
 ],
 [
-"Zancadas con mancuernas",
+"Series por músculo",
 19
 ],
 [
-"Saltos al cajón",
+"{n} aciertos",
 19
 ],
 [
-"Nombre de la rutina",
-19
-],
-[
-"Pecho · Polea",
-19
-],
-[
-"Lumbar · Peso corporal",
-19
-],
-[
-"Femoral · Peso corporal",
-19
-],
-[
-"Elevación de tibial",
+"Casa",
 19
 ],
 [
@@ -1064,23 +984,51 @@
 19
 ],
 [
-"App",
-19
-],
-[
-"Tu semana",
-18
-],
-[
 "Peso muerto con barra hexagonal",
 18
 ],
 [
-"Elevaciones laterales en polea",
+"Pájaros en máquina",
+18
+],
+[
+"Press cerrado con barra",
+18
+],
+[
+"Zancadas con mancuernas",
+18
+],
+[
+"Saltos al cajón",
+18
+],
+[
+"Nombre de la rutina",
+18
+],
+[
+"Femoral · Peso corporal",
+18
+],
+[
+"Elevación de tibial",
 18
 ],
 [
 "Para <A>{n} repeticiones dejando {n}</A> en reserva: <B>{n} kg</B>",
+18
+],
+[
+"Salud",
+18
+],
+[
+"Días",
+18
+],
+[
+"Duración",
 18
 ],
 [
@@ -1092,131 +1040,19 @@
 18
 ],
 [
-"Boxeo · Pera de doble elástico",
-18
-],
-[
 "Pierna y potencia",
 18
 ],
 [
-"Importar",
+"Tu semana",
+17
+],
+[
+"Legionario",
 17
 ],
 [
 "Press inclinado con barra",
-17
-],
-[
-"Pec deck",
-17
-],
-[
-"Curl predicador con barra",
-17
-],
-[
-"Deshacer (Ctrl+Z)",
-17
-],
-[
-"Deshacer",
-17
-],
-[
-"Gimnasio completo",
-17
-],
-[
-"{n} min/sesión",
-17
-],
-[
-"Día",
-17
-],
-[
-"Añadir día",
-17
-],
-[
-"Añadir día por tiempos",
-17
-],
-[
-"Arrastra para reordenar, también entre días. El eslabón une dos ejercicios en superserie.",
-17
-],
-[
-"Análisis de la rutina",
-17
-],
-[
-"Progresión de {n} semanas",
-17
-],
-[
-"Adaptación",
-17
-],
-[
-"RIR +{n}",
-17
-],
-[
-"Carga",
-17
-],
-[
-"Carga +",
-17
-],
-[
-"Semana fuerte",
-17
-],
-[
-"RIR −{n}",
-17
-],
-[
-"rango",
-17
-],
-[
-"bajo",
-17
-],
-[
-"en rango",
-17
-],
-[
-"alto",
-17
-],
-[
-"Equilibrio",
-17
-],
-[
-"Empuje {n}",
-17
-],
-[
-"Tirón {n}",
-17
-],
-[
-"Tren superior {n}",
-17
-],
-[
-"Pierna {n}",
-17
-],
-[
-"Progresa así: cuando completes todas las series en lo alto del rango con el RIR previsto, sube el peso la próxima vez.",
 17
 ],
 [
@@ -1228,19 +1064,15 @@
 17
 ],
 [
+"Cuello · Peso corporal",
+17
+],
+[
 "Sesiones",
 17
 ],
 [
 "Fecha",
-17
-],
-[
-"Casa",
-17
-],
-[
-"Plancha lateral",
 17
 ],
 [
@@ -1256,7 +1088,19 @@
 17
 ],
 [
-"Legionario",
+"Hoplita",
+16
+],
+[
+"Importar",
+16
+],
+[
+"Lumbar",
+16
+],
+[
+"Pec deck",
 16
 ],
 [
@@ -1264,11 +1108,7 @@
 16
 ],
 [
-"Remo alto en máquina",
-16
-],
-[
-"Empuje de cadera en máquina",
+"Curl predicador con barra",
 16
 ],
 [
@@ -1276,43 +1116,123 @@
 16
 ],
 [
+"Deshacer (Ctrl+Z)",
+16
+],
+[
+"Deshacer",
+16
+],
+[
+"Día",
+16
+],
+[
+"Añadir día",
+16
+],
+[
+"Añadir día por tiempos",
+16
+],
+[
+"Arrastra para reordenar, también entre días. El eslabón une dos ejercicios en superserie.",
+16
+],
+[
+"Análisis de la rutina",
+16
+],
+[
+"Progresión de {n} semanas",
+16
+],
+[
+"Adaptación",
+16
+],
+[
+"RIR +{n}",
+16
+],
+[
+"Carga",
+16
+],
+[
+"Carga +",
+16
+],
+[
+"Semana fuerte",
+16
+],
+[
+"RIR −{n}",
+16
+],
+[
+"rango",
+16
+],
+[
+"bajo",
+16
+],
+[
+"en rango",
+16
+],
+[
+"alto",
+16
+],
+[
+"Equilibrio",
+16
+],
+[
+"Empuje {n}",
+16
+],
+[
+"Tirón {n}",
+16
+],
+[
+"Tren superior {n}",
+16
+],
+[
+"Pierna {n}",
+16
+],
+[
+"Progresa así: cuando completes todas las series en lo alto del rango con el RIR previsto, sube el peso la próxima vez.",
+16
+],
+[
 "mismo movimiento",
 16
 ],
 [
-"Nueva rutina",
+"Cuádriceps · Peso corporal",
 16
 ],
 [
-"Activa",
+"Peso (kg)",
 16
 ],
 [
-"Torso A<A>Lunes, {n} ejercicios</A>",
+"Boxeo · Intermedio",
 16
 ],
 [
-"Pierna A<A>Martes, {n} ejercicios</A>",
+"Plancha lateral",
 16
 ],
 [
-"Empuje B<A>Miércoles, {n} ejercicios</A>",
-16
-],
-[
-"Tirón B<A>Jueves, {n} ejercicios</A>",
-16
-],
-[
-"Pierna B<A>Viernes, {n} ejercicios</A>",
-16
-],
-[
-"Salud",
-16
-],
-[
-"Hoplita",
+"{n} g",
 15
 ],
 [
@@ -1324,79 +1244,19 @@
 15
 ],
 [
-"Remo con mancuerna a una mano",
+"Aperturas con mancuernas",
 15
 ],
 [
-"Subir «Torso A»",
+"Remo alto en máquina",
 15
 ],
 [
-"Bajar «Torso A»",
+"Elevaciones laterales en polea",
 15
 ],
 [
-"Subir «Pierna A»",
-15
-],
-[
-"Bajar «Pierna A»",
-15
-],
-[
-"Subir «Empuje B»",
-15
-],
-[
-"Bajar «Empuje B»",
-15
-],
-[
-"Subir «Tirón B»",
-15
-],
-[
-"Bajar «Tirón B»",
-15
-],
-[
-"Subir «Pierna B»",
-15
-],
-[
-"Bajar «Pierna B»",
-15
-],
-[
-"Al crearla: para que quepa en {n} minutos, quitamos {n} ejercicios (Extensión de tríceps en polea, Curl en banco inclinado, entre otros). Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).",
-15
-],
-[
-"Tienes tres días seguidos. Si la tercera sesión llega cansada, mueve un día.",
-15
-],
-[
-"L<A>Torso</A>",
-15
-],
-[
-"M<A>Pierna</A>",
-15
-],
-[
-"X<A>Empuje</A>",
-15
-],
-[
-"J<A>Tirón</A>",
-15
-],
-[
-"V<A>Pierna</A>",
-15
-],
-[
-"Bicho muerto",
+"Empuje de cadera en máquina",
 15
 ],
 [
@@ -1404,19 +1264,39 @@
 15
 ],
 [
-"Tríceps · Peso corporal",
+"Empuje de trineo",
 15
 ],
 [
-"{n} dic",
+"Nueva rutina",
 15
 ],
 [
-"Peso (kg)",
+"Activa",
 15
 ],
 [
-"{n} aciertos",
+"Torso A<A>Lunes, {n} ejercicios</A>",
+15
+],
+[
+"Pierna A<A>Martes, {n} ejercicios</A>",
+15
+],
+[
+"Empuje B<A>Miércoles, {n} ejercicios</A>",
+15
+],
+[
+"Tirón B<A>Jueves, {n} ejercicios</A>",
+15
+],
+[
+"Pierna B<A>Viernes, {n} ejercicios</A>",
+15
+],
+[
+"{n} t",
 15
 ],
 [
@@ -1500,15 +1380,75 @@
 14
 ],
 [
-"Aductores",
+"Kettlebell",
 14
 ],
 [
-"Aperturas con mancuernas",
+"Aperturas en polea",
+14
+],
+[
+"Curl martillo",
+14
+],
+[
+"Empuje de cadera con barra",
+14
+],
+[
+"Crunch abdominal en polea",
 14
 ],
 [
 "{n} min",
+14
+],
+[
+"Gimnasio completo",
+14
+],
+[
+"{n} min/sesión",
+14
+],
+[
+"Subir «Torso A»",
+14
+],
+[
+"Bajar «Torso A»",
+14
+],
+[
+"Subir «Pierna A»",
+14
+],
+[
+"Bajar «Pierna A»",
+14
+],
+[
+"Subir «Empuje B»",
+14
+],
+[
+"Bajar «Empuje B»",
+14
+],
+[
+"Subir «Tirón B»",
+14
+],
+[
+"Bajar «Tirón B»",
+14
+],
+[
+"Subir «Pierna B»",
+14
+],
+[
+"Bajar «Pierna B»",
 14
 ],
 [
@@ -1520,15 +1460,39 @@
 14
 ],
 [
-"Por debajo del rango orientativo: Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
+"Al crearla: para que quepa en {n} minutos, quitamos {n} ejercicios (Extensión de tríceps en polea, Curl en banco inclinado, entre otros). Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).",
 14
 ],
 [
-"Empuje de trineo",
+"Tienes tres días seguidos. Si la tercera sesión llega cansada, mueve un día.",
 14
 ],
 [
-"Sin estrenar todavía",
+"L<A>Torso</A>",
+14
+],
+[
+"M<A>Pierna</A>",
+14
+],
+[
+"X<A>Empuje</A>",
+14
+],
+[
+"J<A>Tirón</A>",
+14
+],
+[
+"V<A>Pierna</A>",
+14
+],
+[
+"Bicho muerto",
+14
+],
+[
+"Tríceps · Mancuernas",
 14
 ],
 [
@@ -1537,10 +1501,6 @@
 ],
 [
 "este mes",
-14
-],
-[
-"{n} t",
 14
 ],
 [
@@ -1588,43 +1548,11 @@
 14
 ],
 [
-"<A>{n}</A> sesión hecha",
-14
-],
-[
 "<A>Press de pecho en máquina</A>: {n}×{n}",
 14
 ],
 [
-"Días",
-14
-],
-[
-"Duración",
-14
-],
-[
-"<A>{n}</A> sesiones hechas",
-14
-],
-[
-"Técnica en el saco<A>Lunes, {n} ejercicios</A>",
-14
-],
-[
-"Boxeo · Técnica en el saco<A>Lunes, {n} ejercicios</A>",
-14
-],
-[
-"Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
-14
-],
-[
-"Boxeo · Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
-14
-],
-[
-"Glúteos · Peso corporal",
+"App",
 14
 ],
 [
@@ -1640,11 +1568,19 @@
 13
 ],
 [
-"Kettlebell",
+"Máquina de cardio",
 13
 ],
 [
-"Aperturas en polea",
+"Disco",
+13
+],
+[
+"Pera de doble elástico",
+13
+],
+[
+"Remo con mancuerna a una mano",
 13
 ],
 [
@@ -1652,15 +1588,27 @@
 13
 ],
 [
-"Curl martillo",
+"Curl con barra",
 13
 ],
 [
-"Empuje de cadera con barra",
+"Curl con mancuernas",
 13
 ],
 [
-"Crunch abdominal en polea",
+"Curl concentrado",
+13
+],
+[
+"Curl martillo en polea",
+13
+],
+[
+"Extensión de tríceps en polea",
+13
+],
+[
+"Sentadilla trasera con barra",
 13
 ],
 [
@@ -1668,15 +1616,39 @@
 13
 ],
 [
-"Antebrazos · Peso corporal",
+"Por debajo del rango orientativo: Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
 13
 ],
 [
-"Tríceps · Mancuernas",
+"Sin estrenar todavía",
+13
+],
+[
+"<A>{n}</A> sesión hecha",
 13
 ],
 [
 "{n} kg <A>{n} PR</A>",
+13
+],
+[
+"<A>{n}</A> sesiones hechas",
+13
+],
+[
+"Técnica en el saco<A>Lunes, {n} ejercicios</A>",
+13
+],
+[
+"Boxeo · Técnica en el saco<A>Lunes, {n} ejercicios</A>",
+13
+],
+[
+"Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
+13
+],
+[
+"Boxeo · Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
 13
 ],
 [
@@ -1688,11 +1660,19 @@
 13
 ],
 [
+"Hoy, martes",
+13
+],
+[
 "Iniciado",
 12
 ],
 [
-"{n} g",
+"Trapecio",
+12
+],
+[
+"Aductores",
 12
 ],
 [
@@ -1700,23 +1680,15 @@
 12
 ],
 [
-"Curl con barra",
+"Encogimientos con mancuernas",
 12
 ],
 [
-"Curl con mancuernas",
+"Extensión tríceps overhead",
 12
 ],
 [
-"Curl concentrado",
-12
-],
-[
-"Curl martillo en polea",
-12
-],
-[
-"Extensión de tríceps en polea",
+"Sentadilla frontal",
 12
 ],
 [
@@ -1728,7 +1700,23 @@
 12
 ],
 [
+"Lumbar · Peso corporal",
+12
+],
+[
+"Antebrazos · Peso corporal",
+12
+],
+[
 "{n}<A>kg</A>",
+12
+],
+[
+"Calistenia",
+12
+],
+[
+"Primeros pasos",
 12
 ],
 [
@@ -1768,11 +1756,11 @@
 12
 ],
 [
-"Pierna<A>{n} ejercicios</A>",
+"Boxeo · Pera de doble elástico",
 12
 ],
 [
-"Torso<A>{n} ejercicios</A>",
+"Glúteos · Peso corporal",
 12
 ],
 [
@@ -1784,27 +1772,7 @@
 12
 ],
 [
-"Trapecio",
-11
-],
-[
-"Máquina de cardio",
-11
-],
-[
-"Disco",
-11
-],
-[
-"Encogimientos con mancuernas",
-11
-],
-[
-"Extensión tríceps overhead",
-11
-],
-[
-"Sentadilla trasera con barra",
+"Hombre",
 11
 ],
 [
@@ -1812,7 +1780,11 @@
 11
 ],
 [
-"Primeros pasos",
+"Pierna<A>{n} ejercicios</A>",
+11
+],
+[
+"Torso<A>{n} ejercicios</A>",
 11
 ],
 [
@@ -1820,19 +1792,15 @@
 11
 ],
 [
-"Plancha Copenhague",
-11
-],
-[
-"Hoy, martes",
-11
-],
-[
 "Aprendiz",
 10
 ],
 [
-"Hombre",
+"Orden",
+10
+],
+[
+"De la A a la Z",
 10
 ],
 [
@@ -1844,31 +1812,7 @@
 10
 ],
 [
-"Press banca agarre ancho",
-10
-],
-[
-"Press banca Spoto",
-10
-],
-[
-"Press banca con pausa",
-10
-],
-[
-"Press banca desde pines",
-10
-],
-[
-"Press banca agarre supino",
-10
-],
-[
 "Remo apoyado con mancuernas",
-10
-],
-[
-"Sentadilla frontal",
 10
 ],
 [
@@ -1884,19 +1828,11 @@
 10
 ],
 [
-"Usar mi mejor marca",
-10
-],
-[
-"Press de pecho en máquina · {n}×{n}",
+"Tríceps · Peso corporal",
 10
 ],
 [
 "Pregunta {n} de {n}",
-10
-],
-[
-"Calistenia",
 10
 ],
 [
@@ -1924,11 +1860,7 @@
 10
 ],
 [
-"Gemelos · Peso corporal",
-10
-],
-[
-"Aductores · Peso corporal",
+"Plancha Copenhague",
 10
 ],
 [
@@ -1980,6 +1912,10 @@
 9
 ],
 [
+"Proteína",
+9
+],
+[
 "Multipower",
 9
 ],
@@ -2004,11 +1940,11 @@
 9
 ],
 [
-"Press banca con déficit",
+"Abdominales · Mancuernas",
 9
 ],
 [
-"Press banca con tempo lento",
+"Bicicleta estática",
 9
 ],
 [
@@ -2016,15 +1952,15 @@
 9
 ],
 [
-"Boxeo · Comba",
-9
-],
-[
-"Cuello lateral isométrico",
-9
-],
-[
 "Antebrazos · Barra",
+9
+],
+[
+"Extensión de cuello con disco",
+9
+],
+[
+"Flexión de cuello con disco",
 9
 ],
 [
@@ -2036,11 +1972,59 @@
 9
 ],
 [
+"Usar mi mejor marca",
+9
+],
+[
+"Press de pecho en máquina · {n}×{n}",
+9
+],
+[
 "{n} × {n} kg",
 9
 ],
 [
 "Por lado: {n} + {n}",
+9
+],
+[
+"Buscar un plan",
+9
+],
+[
+"Glúteo, fuerza, casa…",
+9
+],
+[
+"Tipo de plan",
+9
+],
+[
+"Todos los tipos",
+9
+],
+[
+"Planes de la web",
+9
+],
+[
+"Plantillas de la app",
+9
+],
+[
+"{n} días o más",
+9
+],
+[
+"Recomendados",
+9
+],
+[
+"Menos días",
+9
+],
+[
+"Más cortos",
 9
 ],
 [
@@ -2088,15 +2072,23 @@
 8
 ],
 [
-"Orden",
-8
-],
-[
-"De la A a la Z",
-8
-],
-[
 "Volver tras un parón",
+8
+],
+[
+"Press banca agarre ancho",
+8
+],
+[
+"Press banca Spoto",
+8
+],
+[
+"Press banca con pausa",
+8
+],
+[
+"Press banca desde pines",
 8
 ],
 [
@@ -2104,7 +2096,7 @@
 8
 ],
 [
-"Dominadas agarre neutro",
+"Press banca agarre supino",
 8
 ],
 [
@@ -2113,14 +2105,6 @@
 ],
 [
 "Subidas al cajón con mancuernas",
-8
-],
-[
-"Crunch abdominal",
-8
-],
-[
-"Burpees",
 8
 ],
 [
@@ -2140,31 +2124,31 @@
 8
 ],
 [
-"Abdominales · Mancuernas",
+"Glúteos · Kettlebell",
 8
 ],
 [
-"Bicicleta estática",
+"Abdominales · Polea",
 8
 ],
 [
-"Bird dog",
+"Cuello lateral isométrico",
 8
 ],
 [
-"Colgado de la barra",
+"Glúteos · Barra",
 8
 ],
 [
-"Extensión de cuello con disco",
+"Trapecio · Mancuernas",
 8
 ],
 [
-"Flexión de cuello con disco",
+"Cuádriceps · Máquina",
 8
 ],
 [
-"Boxeo · Intermedio",
+"Tríceps · Polea",
 8
 ],
 [
@@ -2172,15 +2156,15 @@
 8
 ],
 [
-"A la app",
-8
-],
-[
 "Prepárate",
 8
 ],
 [
-"Hollow hold",
+"Gemelos · Peso corporal",
+8
+],
+[
+"Aductores · Peso corporal",
 8
 ],
 [
@@ -2192,15 +2176,7 @@
 8
 ],
 [
-"{n} de septiembre de {n}",
-8
-],
-[
 "Calienta {n} min de bici",
-8
-],
-[
-"No exactamente.",
 8
 ],
 [
@@ -2212,7 +2188,7 @@
 7
 ],
 [
-"Proteína",
+"Sexo",
 7
 ],
 [
@@ -2220,11 +2196,7 @@
 7
 ],
 [
-"Pera rápida",
-7
-],
-[
-"Manoplas",
+"Banda elástica",
 7
 ],
 [
@@ -2237,6 +2209,14 @@
 ],
 [
 "{n}RM y carga de hoy",
+7
+],
+[
+"Dominadas agarre neutro",
+7
+],
+[
+"Remo invertido",
 7
 ],
 [
@@ -2264,6 +2244,10 @@
 7
 ],
 [
+"Flexiones en pica",
+7
+],
+[
 "Encogimientos con barra",
 7
 ],
@@ -2277,6 +2261,14 @@
 ],
 [
 "Aducciones de cadera en máquina",
+7
+],
+[
+"Crunch abdominal",
+7
+],
+[
+"Burpees",
 7
 ],
 [
@@ -2312,43 +2304,23 @@
 7
 ],
 [
-"Fondos de pecho lastrados",
+"Press banca con déficit",
 7
 ],
 [
-"Glúteos · Kettlebell",
+"Press banca con tempo lento",
 7
 ],
 [
-"Bandera del dragón",
+"Bird dog",
 7
 ],
 [
-"Abdominales · Polea",
+"Colgado de la barra",
 7
 ],
 [
-"Glúteos · Barra",
-7
-],
-[
-"Trapecio · Mancuernas",
-7
-],
-[
-"Cuádriceps · Máquina",
-7
-],
-[
-"Tríceps · Polea",
-7
-],
-[
-"Flexión de cuello tumbado",
-7
-],
-[
-"Hombros · Peso corporal",
+"Boxeo · Comba",
 7
 ],
 [
@@ -2364,47 +2336,15 @@
 7
 ],
 [
-"Buscar un plan",
-7
-],
-[
-"Glúteo, fuerza, casa…",
-7
-],
-[
-"Tipo de plan",
-7
-],
-[
-"Todos los tipos",
-7
-],
-[
-"Planes de la web",
-7
-],
-[
-"Plantillas de la app",
-7
-],
-[
-"{n} días o más",
-7
-],
-[
-"Recomendados",
-7
-],
-[
-"Menos días",
-7
-],
-[
-"Más cortos",
-7
-],
-[
 "Por tiempos",
+7
+],
+[
+"A la app",
+7
+],
+[
+"Hollow hold",
 7
 ],
 [
@@ -2421,6 +2361,58 @@
 ],
 [
 "Duración total: {n}:{n}",
+7
+],
+[
+"{n} ejercicios, ≈ {n} min",
+7
+],
+[
+"Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.",
+7
+],
+[
+"Técnica en el saco<A>Lunes, última vez el {n} dic</A>",
+7
+],
+[
+"Boxeo · Técnica en el saco<A>Lunes, última vez el {n} dic</A>",
+7
+],
+[
+"Intervalos en el saco<A>Jueves, sin registrar todavía</A>",
+7
+],
+[
+"Boxeo · Intervalos en el saco<A>Jueves, sin registrar todavía</A>",
+7
+],
+[
+"Torso A<A>Lunes, última vez el {n} dic</A>",
+7
+],
+[
+"Pierna A<A>Martes, sin registrar todavía</A>",
+7
+],
+[
+"Empuje B<A>Miércoles, sin registrar todavía</A>",
+7
+],
+[
+"Tirón B<A>Jueves, sin registrar todavía</A>",
+7
+],
+[
+"Pierna B<A>Viernes, sin registrar todavía</A>",
+7
+],
+[
+"Pierna<A>sin registrar todavía</A>",
+7
+],
+[
+"Torso<A>sin registrar todavía</A>",
 7
 ],
 [
@@ -2444,11 +2436,19 @@
 6
 ],
 [
-"Sexo",
+"Tu máximo ronda los",
 6
 ],
 [
-"Banda elástica",
+"empieza en",
+6
+],
+[
+"Mujer",
+6
+],
+[
+"kcal",
 6
 ],
 [
@@ -2468,27 +2468,7 @@
 6
 ],
 [
-"Remo invertido",
-6
-],
-[
 "Elevación glúteo-isquio",
-6
-],
-[
-"Press Arnold",
-6
-],
-[
-"Flexiones en pica",
-6
-],
-[
-"Fondos en banco",
-6
-],
-[
-"Fondos en paralelas",
 6
 ],
 [
@@ -2496,15 +2476,11 @@
 6
 ],
 [
-"Gemelos peso corporal",
-6
-],
-[
-"Plancha",
-6
-],
-[
 "Curl muñeca inverso mancuernas",
+6
+],
+[
+"Fondos de pecho lastrados",
 6
 ],
 [
@@ -2512,7 +2488,19 @@
 6
 ],
 [
+"Bandera del dragón",
+6
+],
+[
+"Caminar en cinta inclinada",
+6
+],
+[
 "Espalda · Barra",
+6
+],
+[
+"Cuerdas de batalla",
 6
 ],
 [
@@ -2520,11 +2508,11 @@
 6
 ],
 [
-"Esquivas y bloqueos",
+"Elevación en Y",
 6
 ],
 [
-"Boxeo · Peso corporal",
+"Cuádriceps · Sin material",
 6
 ],
 [
@@ -2536,7 +2524,7 @@
 6
 ],
 [
-"Por encima del rango: Espalda, Hombros, Bíceps. Puede funcionar, pero vigila si recuperas entre sesiones.",
+"Flexión de cuello tumbado",
 6
 ],
 [
@@ -2612,6 +2600,10 @@
 6
 ],
 [
+"Una sesión de saco con asaltos de {n} minutos y {n} de descanso, como en el boxeo profesional. Corre sola y un narrador te va guiando.",
+6
+],
+[
 "Intervalos en el saco",
 6
 ],
@@ -2624,14 +2616,6 @@
 6
 ],
 [
-"Saco: ráfagas",
-6
-],
-[
-"Saco: golpes al cuerpo",
-6
-],
-[
 "Preparado",
 6
 ],
@@ -2640,143 +2624,79 @@
 6
 ],
 [
-"Luz rasante",
+"Cuello · Disco",
 6
 ],
 [
-"La web entera, rediseñada: figuras talladas en piedra, una luz que las recorre y los colores de la app.",
+"Hecho por hoy",
 6
 ],
 [
-"Una pantalla por herramienta. Pestañas e índices en lugar de secciones plegadas.",
+"Ya has entrenado hoy. Descansar también cuenta.",
 6
 ],
 [
-"Nefralis for Trainers y Nefralis for Gyms tienen su página, presentadas como lo que son: propuestas.",
+"Mis rutinas",
 6
 ],
 [
-"Las páginas de alimentos, ejercicios y rutinas comparten diseño con el resto y son mucho más cortas en el móvil.",
+"{n} semana seguida",
 6
 ],
 [
-"Seis idiomas y Nefralis for Athletes",
+"con al menos una sesión. Descansar unos días no la rompe.",
 6
 ],
 [
-"La web habla los mismos idiomas que la app: español, inglés, portugués, francés, italiano y alemán. Se elige con el globo de la cabecera.",
+"Última sesión",
 6
 ],
 [
-"Nefralis for Athletes: elige tu deporte, tu temporada, tus días y tu nivel, y te da el trabajo de gimnasio que le falta, con prevención de lesiones.",
+"martes {n} · {n} kg",
 6
 ],
 [
-"Doce deportes, del boxeo al voleibol, cada uno con su página y su plan para pasar a la app.",
+"{n} de {n}",
 6
 ],
 [
-"Con el lenguaje del tráiler",
+"Primeros pasos · {n} de {n}",
 6
 ],
 [
-"La portada dice en una frase lo que ofrece la web, con el buscador de alimentos y ejercicios en el primer pantallazo.",
+"Ocultar",
 6
 ],
 [
-"Titulares como los del tráiler: dos líneas, la segunda en cian, o en oro para récords y escalones.",
+"Configura tu perfil",
 6
 ],
 [
-"Los {n} escalones, de Iniciado a Titán, ahora también en la portada.",
+"Sexo y peso para los niveles de fuerza.",
 6
 ],
 [
-"La app se cuenta por capítulos, del {n}",
+"Crea tu rutina",
 6
 ],
 [
-"Sesión al {n}",
+"Cinco preguntas o un plan.",
 6
 ],
 [
-"Músculos, cada uno con su captura y un dato real.",
+"Entrena una sesión",
 6
 ],
 [
-"La app se cuenta por capítulos, del {n} · Sesión al {n} · Músculos, cada uno con su captura y un dato real.",
+"Apunta tus series y mira la sugerencia.",
 6
 ],
 [
-"Las páginas de alimentos y ejercicios tienen la misma cabecera que la web y ya no esconden secciones plegadas.",
+"Pásala a la app",
 6
 ],
 [
-"Fichas e ítems como en la app",
-6
-],
-[
-"Los ejercicios, las tarjetas de la portada y las opciones del generador son ahora filas como las de la app: icono en su casilla, nombre, dato y flecha.",
-6
-],
-[
-"La ficha de cada ejercicio se rehace: panel con el mapa muscular, la técnica en tarjetas y los {n} escalones de la app, de Iniciado a Titán, con su figura.",
-6
-],
-[
-"La web usa Roboto, la misma letra que la app.",
-6
-],
-[
-"Como dentro de la app",
-6
-],
-[
-"Menos ruido: fuera las secciones de métricas y mitos de Aprende, el programa de escritorio y el tráiler repetido de La app.",
-6
-],
-[
-"La web adopta la estética de la app: la estatua en gris de fondo, tarjetas grafito, títulos en letra recta y espaciada, y el cian de Nefralis.",
-6
-],
-[
-"Las siluetas de la app (el ánfora, el laurel, el reloj de sol, el búho…) marcan cada tarjeta principal, igual que en la app.",
-6
-],
-[
-"La portada enseña la pantalla de Inicio de la app, y las páginas de alimentos y ejercicios llevan el mismo estilo.",
-6
-],
-[
-"La app, de verdad",
-6
-],
-[
-"La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.",
-6
-],
-[
-"Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.",
-6
-],
-[
-"Giro ruso",
-6
-],
-[
-"Puente de glúteo",
-6
-],
-[
-"favorito",
-6
-],
-[
-"Banda elástica<A>★</A>",
-6
-],
-[
-"Abductores · Banda elástica<A>★</A>",
+"Copia el código y pégalo en Nefralis.",
 6
 ],
 [
@@ -2796,55 +2716,7 @@
 6
 ],
 [
-"{n} ejercicios, ≈ {n} min",
-6
-],
-[
-"Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.",
-6
-],
-[
-"Técnica en el saco<A>Lunes, última vez el {n} dic</A>",
-6
-],
-[
-"Boxeo · Técnica en el saco<A>Lunes, última vez el {n} dic</A>",
-6
-],
-[
-"Intervalos en el saco<A>Jueves, sin registrar todavía</A>",
-6
-],
-[
-"Boxeo · Intervalos en el saco<A>Jueves, sin registrar todavía</A>",
-6
-],
-[
-"Torso A<A>Lunes, última vez el {n} dic</A>",
-6
-],
-[
-"Pierna A<A>Martes, sin registrar todavía</A>",
-6
-],
-[
-"Empuje B<A>Miércoles, sin registrar todavía</A>",
-6
-],
-[
-"Tirón B<A>Jueves, sin registrar todavía</A>",
-6
-],
-[
-"Pierna B<A>Viernes, sin registrar todavía</A>",
-6
-],
-[
-"Pierna<A>sin registrar todavía</A>",
-6
-],
-[
-"Torso<A>sin registrar todavía</A>",
+"No exactamente.",
 6
 ],
 [
@@ -2860,14 +2732,6 @@
 5
 ],
 [
-"Tu máximo ronda los",
-5
-],
-[
-"empieza en",
-5
-],
-[
 "Nefralis for Gyms",
 5
 ],
@@ -2876,15 +2740,39 @@
 5
 ],
 [
-"Mujer",
+"Edad",
 5
 ],
 [
-"kcal",
+"Actividad",
+5
+],
+[
+"Objetivo",
+5
+],
+[
+"Mantener",
+5
+],
+[
+"Hidratos",
+5
+],
+[
+"Comidas al día",
 5
 ],
 [
 "Todos",
+5
+],
+[
+"Pera rápida",
+5
+],
+[
+"Manoplas",
 5
 ],
 [
@@ -2900,15 +2788,15 @@
 5
 ],
 [
-"Cargas por RIR",
-5
-],
-[
 "Discos por lado",
 5
 ],
 [
 "Intervalos",
+5
+],
+[
+"Calorías y proteína",
 5
 ],
 [
@@ -2972,10 +2860,6 @@
 5
 ],
 [
-"Fondos para pecho",
-5
-],
-[
 "Jalón brazos rectos",
 5
 ],
@@ -2988,15 +2872,55 @@
 5
 ],
 [
+"Fondos en banco",
+5
+],
+[
+"Fondos en paralelas",
+5
+],
+[
+"Sentadilla con barra de seguridad",
+5
+],
+[
+"Sentadilla búlgara con barra",
+5
+],
+[
+"Sentadilla en tijera",
+5
+],
+[
+"Sentadilla al cajón",
+5
+],
+[
+"Sentadilla con pausa",
+5
+],
+[
+"Sentadilla overhead",
+5
+],
+[
+"Sentadilla Zercher",
+5
+],
+[
+"Sentadilla con barra anclada",
+5
+],
+[
 "Prensa de piernas",
 5
 ],
 [
-"Sentadilla a una pierna",
+"Gemelos peso corporal",
 5
 ],
 [
-"Sentadilla sissy",
+"Plancha",
 5
 ],
 [
@@ -3008,23 +2932,19 @@
 5
 ],
 [
-"Caminar en cinta inclinada",
+"Esquivas y bloqueos",
 5
 ],
 [
-"Cuerdas de batalla",
+"Boxeo · Peso corporal",
 5
 ],
 [
-"Elevación en Y",
+"Hombros · Peso corporal",
 5
 ],
 [
-"Cuádriceps · Sin material",
-5
-],
-[
-"Curl nórdico asistido",
+"Por encima del rango: Espalda, Hombros, Bíceps. Puede funcionar, pero vigila si recuperas entre sesiones.",
 5
 ],
 [
@@ -3136,15 +3056,163 @@
 5
 ],
 [
+"{n} planes ·",
+5
+],
+[
+"Quitar filtros",
+5
+],
+[
+"Saco: ráfagas",
+5
+],
+[
+"Saco: golpes al cuerpo",
+5
+],
+[
 "“Saltos cortos, sobre la punta de los pies, y las muñecas haciendo el giro.”",
 5
 ],
 [
-"Guanteo técnico",
+"Luz rasante",
 5
 ],
 [
-"Boxeo · Sin material",
+"La web entera, rediseñada: figuras talladas en piedra, una luz que las recorre y los colores de la app.",
+5
+],
+[
+"Una pantalla por herramienta. Pestañas e índices en lugar de secciones plegadas.",
+5
+],
+[
+"Nefralis for Trainers y Nefralis for Gyms tienen su página, presentadas como lo que son: propuestas.",
+5
+],
+[
+"Las páginas de alimentos, ejercicios y rutinas comparten diseño con el resto y son mucho más cortas en el móvil.",
+5
+],
+[
+"Seis idiomas y Nefralis for Athletes",
+5
+],
+[
+"La web habla los mismos idiomas que la app: español, inglés, portugués, francés, italiano y alemán. Se elige con el globo de la cabecera.",
+5
+],
+[
+"Nefralis for Athletes: elige tu deporte, tu temporada, tus días y tu nivel, y te da el trabajo de gimnasio que le falta, con prevención de lesiones.",
+5
+],
+[
+"Doce deportes, del boxeo al voleibol, cada uno con su página y su plan para pasar a la app.",
+5
+],
+[
+"Con el lenguaje del tráiler",
+5
+],
+[
+"La portada dice en una frase lo que ofrece la web, con el buscador de alimentos y ejercicios en el primer pantallazo.",
+5
+],
+[
+"Titulares como los del tráiler: dos líneas, la segunda en cian, o en oro para récords y escalones.",
+5
+],
+[
+"Los {n} escalones, de Iniciado a Titán, ahora también en la portada.",
+5
+],
+[
+"La app se cuenta por capítulos, del {n}",
+5
+],
+[
+"Sesión al {n}",
+5
+],
+[
+"Músculos, cada uno con su captura y un dato real.",
+5
+],
+[
+"La app se cuenta por capítulos, del {n} · Sesión al {n} · Músculos, cada uno con su captura y un dato real.",
+5
+],
+[
+"Las páginas de alimentos y ejercicios tienen la misma cabecera que la web y ya no esconden secciones plegadas.",
+5
+],
+[
+"Fichas e ítems como en la app",
+5
+],
+[
+"Los ejercicios, las tarjetas de la portada y las opciones del generador son ahora filas como las de la app: icono en su casilla, nombre, dato y flecha.",
+5
+],
+[
+"La ficha de cada ejercicio se rehace: panel con el mapa muscular, la técnica en tarjetas y los {n} escalones de la app, de Iniciado a Titán, con su figura.",
+5
+],
+[
+"La web usa Roboto, la misma letra que la app.",
+5
+],
+[
+"Como dentro de la app",
+5
+],
+[
+"Menos ruido: fuera las secciones de métricas y mitos de Aprende, el programa de escritorio y el tráiler repetido de La app.",
+5
+],
+[
+"La web adopta la estética de la app: la estatua en gris de fondo, tarjetas grafito, títulos en letra recta y espaciada, y el cian de Nefralis.",
+5
+],
+[
+"Las siluetas de la app (el ánfora, el laurel, el reloj de sol, el búho…) marcan cada tarjeta principal, igual que en la app.",
+5
+],
+[
+"La portada enseña la pantalla de Inicio de la app, y las páginas de alimentos y ejercicios llevan el mismo estilo.",
+5
+],
+[
+"La app, de verdad",
+5
+],
+[
+"La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.",
+5
+],
+[
+"Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.",
+5
+],
+[
+"Giro ruso",
+5
+],
+[
+"Puente de glúteo",
+5
+],
+[
+"favorito",
+5
+],
+[
+"Banda elástica<A>★</A>",
+5
+],
+[
+"Abductores · Banda elástica<A>★</A>",
 5
 ],
 [
@@ -3152,79 +3220,7 @@
 5
 ],
 [
-"Hecho por hoy",
-5
-],
-[
-"Ya has entrenado hoy. Descansar también cuenta.",
-5
-],
-[
-"Mis rutinas",
-5
-],
-[
-"{n} semana seguida",
-5
-],
-[
-"con al menos una sesión. Descansar unos días no la rompe.",
-5
-],
-[
-"Última sesión",
-5
-],
-[
-"martes {n}",
-5
-],
-[
-"martes {n} · {n} kg",
-5
-],
-[
-"{n} de {n}",
-5
-],
-[
-"Primeros pasos · {n} de {n}",
-5
-],
-[
-"Ocultar",
-5
-],
-[
-"Configura tu perfil",
-5
-],
-[
-"Sexo y peso para los niveles de fuerza.",
-5
-],
-[
-"Crea tu rutina",
-5
-],
-[
-"Cinco preguntas o un plan.",
-5
-],
-[
-"Entrena una sesión",
-5
-],
-[
-"Apunta tus series y mira la sugerencia.",
-5
-],
-[
-"Pásala a la app",
-5
-],
-[
-"Copia el código y pégalo en Nefralis.",
+"+{n} más",
 5
 ],
 [
@@ -3292,14 +3288,6 @@
 5
 ],
 [
-"Sentadilla cosaca",
-5
-],
-[
-"{n} acierto",
-5
-],
-[
 "Press landmine a una mano",
 5
 ],
@@ -3320,30 +3308,6 @@
 4
 ],
 [
-"Edad",
-4
-],
-[
-"Actividad",
-4
-],
-[
-"Objetivo",
-4
-],
-[
-"Mantener",
-4
-],
-[
-"Hidratos",
-4
-],
-[
-"Comidas al día",
-4
-],
-[
 "{n} kcal",
 4
 ],
@@ -3356,6 +3320,10 @@
 4
 ],
 [
+"Cargas por RIR",
+4
+],
+[
 "Nivel de fuerza",
 4
 ],
@@ -3364,19 +3332,7 @@
 4
 ],
 [
-"Calorías y proteína",
-4
-],
-[
-"Flexiones diamante",
-4
-],
-[
-"Flexiones declinadas",
-4
-],
-[
-"Flexiones inclinadas",
+"Fondos para pecho",
 4
 ],
 [
@@ -3436,6 +3392,10 @@
 4
 ],
 [
+"Press Arnold",
+4
+],
+[
 "Pájaros con mancuernas",
 4
 ],
@@ -3468,6 +3428,14 @@
 4
 ],
 [
+"Sentadilla a una pierna",
+4
+],
+[
+"Sentadilla sissy",
+4
+],
+[
 "Patada de glúteo en polea",
 4
 ],
@@ -3477,10 +3445,6 @@
 ],
 [
 "Gemelos con mancuernas",
-4
-],
-[
-"Hiperextensiones",
 4
 ],
 [
@@ -3524,6 +3488,10 @@
 4
 ],
 [
+"Curl nórdico asistido",
+4
+],
+[
 "Mantén {n} kg e intenta una repetición más en alguna serie (última vez: {n}).",
 4
 ],
@@ -3561,6 +3529,66 @@
 ],
 [
 "Peso de trabajo (kg)",
+4
+],
+[
+"Estimación con la fórmula de Mifflin-St Jeor y un rango de ±{n} %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.",
+4
+],
+[
+"Altura (cm)",
+4
+],
+[
+"Entreno {n}–{n} días, resto sentado",
+4
+],
+[
+"Entreno {n}–{n} días, algo de movimiento",
+4
+],
+[
+"Entreno {n} días o trabajo activo",
+4
+],
+[
+"Perder grasa",
+4
+],
+[
+"Calorías al día",
+4
+],
+[
+"{n}–{n} g",
+4
+],
+[
+"{n}–{n} g por kilo",
+4
+],
+[
+"Gasto en reposo",
+4
+],
+[
+"kcal (Mifflin-St Jeor)",
+4
+],
+[
+"Un reparto posible",
+4
+],
+[
+"Grasas",
+4
+],
+[
+"Por comida, con {n}: unas {n} kcal y {n} g de proteína. Los mismos colores que la pestaña Nutrición de la app.",
+4
+],
+[
+"No sustituye a un dietista-nutricionista. Por debajo de {n} años no se calcula, igual que en la app.",
 4
 ],
 [
@@ -3636,7 +3664,55 @@
 4
 ],
 [
-"Una sesión de saco con asaltos de {n} minutos y {n} de descanso, como en el boxeo profesional. Corre sola y un narrador te va guiando.",
+"Iniciación",
+4
+],
+[
+"Boxeo · Iniciación",
+4
+],
+[
+"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
+4
+],
+[
+"Boxeo · Empezando",
+4
+],
+[
+"Pera y doble elástico",
+4
+],
+[
+"Boxeo · Pera y doble elástico",
+4
+],
+[
+"Precisión, ritmo y reflejos: la pera rápida y la de doble elástico, de lo más sencillo (solo jab) a golpear y esquivar.",
+4
+],
+[
+"Acondicionamiento",
+4
+],
+[
+"Boxeo · Acondicionamiento",
+4
+],
+[
+"Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
+4
+],
+[
+"Con compañero",
+4
+],
+[
+"Boxeo · Con compañero",
+4
+],
+[
+"Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
 4
 ],
 [
@@ -3696,10 +3772,6 @@
 4
 ],
 [
-"Cuello · Disco",
-4
-],
-[
 "Frog pump",
 4
 ],
@@ -3720,23 +3792,7 @@
 4
 ],
 [
-"Hecho",
-4
-],
-[
 "Cuerpo",
-4
-],
-[
-"Con tu {n}RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a {n} kg.",
-4
-],
-[
-"Tu {n}RM (kg)",
-4
-],
-[
-"Basado en la misma fórmula que el {n}RM estimado. Las celdas vacías superan {n} repeticiones efectivas, donde la estimación deja de ser fiable.",
 4
 ],
 [
@@ -3772,15 +3828,43 @@
 4
 ],
 [
-"Puente de glúteo a una pierna",
+"Sin registros todavía",
 4
 ],
 [
-"Puente de cuello",
+"objetivo {n} kg",
 4
 ],
 [
-"Y-T-W en el suelo",
+"Sin registros todavía · objetivo {n} kg",
+4
+],
+[
+"Quitar objetivo",
+4
+],
+[
+"Sentadilla búlgara con barra y pausa",
+4
+],
+[
+"Sentadilla con talones elevados",
+4
+],
+[
+"Sentadilla con tempo lento",
+4
+],
+[
+"Sentadilla frontal con pausa",
+4
+],
+[
+"Sentadilla cosaca",
+4
+],
+[
+"Correcto.",
 4
 ],
 [
@@ -3888,11 +3972,15 @@
 3
 ],
 [
-"Dominadas lastradas",
+"Flexiones diamante",
 3
 ],
 [
-"Dominadas supinas",
+"Flexiones declinadas",
+3
+],
+[
+"Flexiones inclinadas",
 3
 ],
 [
@@ -3900,47 +3988,15 @@
 3
 ],
 [
+"Elevaciones laterales en máquina",
+3
+],
+[
 "Curl en banco inclinado",
 3
 ],
 [
-"Sentadilla con barra de seguridad",
-3
-],
-[
-"Sentadilla búlgara con barra",
-3
-],
-[
-"Sentadilla en tijera",
-3
-],
-[
-"Sentadilla al cajón",
-3
-],
-[
-"Sentadilla con pausa",
-3
-],
-[
-"Sentadilla overhead",
-3
-],
-[
-"Sentadilla Zercher",
-3
-],
-[
-"Sentadilla con barra anclada",
-3
-],
-[
-"Sit-ups",
-3
-],
-[
-"Mountain climbers",
+"Hiperextensiones",
 3
 ],
 [
@@ -4053,26 +4109,6 @@
 ],
 [
 "Ganar músculo · Torso · Pierna ×{n}",
-3
-],
-[
-"Flexiones a una mano asistidas",
-3
-],
-[
-"Flexiones arquero",
-3
-],
-[
-"Flexiones con palmada",
-3
-],
-[
-"Flexiones con pies elevados",
-3
-],
-[
-"Flexiones lastradas",
 3
 ],
 [
@@ -4276,135 +4312,43 @@
 3
 ],
 [
-"Estimación con la fórmula de Mifflin-St Jeor y un rango de ±{n} %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.",
+"Guanteo técnico",
 3
 ],
 [
-"Altura (cm)",
+"Boxeo · Sin material",
 3
 ],
 [
-"Entreno {n}–{n} días, resto sentado",
+"{n} ejercicios extra de la web",
 3
 ],
 [
-"Entreno {n}–{n} días, algo de movimiento",
+"Abductores · Banda elástica",
 3
 ],
 [
-"Entreno {n} días o trabajo activo",
+"Cuádriceps · Máquina de cardio",
 3
 ],
 [
-"Perder grasa",
+"Gemelos · Máquina de cardio",
 3
 ],
 [
-"Calorías al día",
+"Hombros · Sin material",
 3
 ],
 [
-"{n}–{n} g",
+"Paseo con maleta",
 3
 ],
 [
-"{n}–{n} g por kilo",
+"Rodillo de muñeca",
 3
 ],
 [
-"Gasto en reposo",
-3
-],
-[
-"kcal (Mifflin-St Jeor)",
-3
-],
-[
-"Un reparto posible",
-3
-],
-[
-"Grasas",
-3
-],
-[
-"Por comida, con {n}: unas {n} kcal y {n} g de proteína. Los mismos colores que la pestaña Nutrición de la app.",
-3
-],
-[
-"No sustituye a un dietista-nutricionista. Por debajo de {n} años no se calcula, igual que en la app.",
-3
-],
-[
-"{n} planes ·",
-3
-],
-[
-"Quitar filtros",
-3
-],
-[
-"{n} ejercicios de boxeo",
-3
-],
-[
-"Boxeo · Manoplas",
-3
-],
-[
-"Pera de doble elástico: {n}-{n}",
-3
-],
-[
-"Pera de doble elástico: ganchos",
-3
-],
-[
-"Pera de doble elástico: golpear y esquivar",
-3
-],
-[
-"Pera de doble elástico: jab",
-3
-],
-[
-"Pera de doble elástico: ritmo continuo",
-3
-],
-[
-"Boxeo · Pera rápida",
-3
-],
-[
-"Saco de doble elástico",
-3
-],
-[
-"Saco: ángulos y pivotes",
-3
-],
-[
-"Saco: asalto libre",
-3
-],
-[
-"Saco: esquiva y contraataque",
-3
-],
-[
-"Saco: ganchos ascendentes",
-3
-],
-[
-"Saco: golpes de potencia",
-3
-],
-[
-"Saco: jab",
-3
-],
-[
-"Saco: trabajo en corto",
+"Antebrazos · Sin material",
 3
 ],
 [
@@ -4448,11 +4392,23 @@
 3
 ],
 [
-"Quitar el bloque",
+"Hecho",
 3
 ],
 [
 "Codo",
+3
+],
+[
+"Con tu {n}RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a {n} kg.",
+3
+],
+[
+"Tu {n}RM (kg)",
+3
+],
+[
+"Basado en la misma fórmula que el {n}RM estimado. Las celdas vacías superan {n} repeticiones efectivas, donde la estimación deja de ser fiable.",
 3
 ],
 [
@@ -4664,6 +4620,10 @@
 3
 ],
 [
+"Repetir «Torso A»",
+3
+],
+[
 "Descartar sesión",
 3
 ],
@@ -4672,23 +4632,15 @@
 3
 ],
 [
-"Sin registros todavía",
+"Puente de glúteo a una pierna",
 3
 ],
 [
-"objetivo {n} kg",
+"Puente de cuello",
 3
 ],
 [
-"Sin registros todavía · objetivo {n} kg",
-3
-],
-[
-"Quitar objetivo",
-3
-],
-[
-"Elevación de rodillas colgado",
+"Y-T-W en el suelo",
 3
 ],
 [
@@ -4940,6 +4892,14 @@
 2
 ],
 [
+"Dominadas lastradas",
+2
+],
+[
+"Dominadas supinas",
+2
+],
+[
 "Curl con barra EZ",
 2
 ],
@@ -4980,6 +4940,14 @@
 2
 ],
 [
+"Sit-ups",
+2
+],
+[
+"Mountain climbers",
+2
+],
+[
 "Curl de muñeca mancuernas",
 2
 ],
@@ -5013,10 +4981,6 @@
 ],
 [
 "Lun",
-2
-],
-[
-"Mar",
 2
 ],
 [
@@ -5068,11 +5032,27 @@
 2
 ],
 [
-"Rutina guardada",
+"Flexiones a una mano asistidas",
 2
 ],
 [
-"“No te perturban las cosas, sino la opinión que tienes de ellas.”<A>Epicteto</A>",
+"Flexiones arquero",
+2
+],
+[
+"Flexiones con palmada",
+2
+],
+[
+"Flexiones con pies elevados",
+2
+],
+[
+"Flexiones lastradas",
+2
+],
+[
+"Rutina guardada",
 2
 ],
 [
@@ -5180,58 +5160,6 @@
 2
 ],
 [
-"Iniciación",
-2
-],
-[
-"Boxeo · Iniciación",
-2
-],
-[
-"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
-2
-],
-[
-"Boxeo · Empezando",
-2
-],
-[
-"Pera y doble elástico",
-2
-],
-[
-"Boxeo · Pera y doble elástico",
-2
-],
-[
-"Precisión, ritmo y reflejos: la pera rápida y la de doble elástico, de lo más sencillo (solo jab) a golpear y esquivar.",
-2
-],
-[
-"Acondicionamiento",
-2
-],
-[
-"Boxeo · Acondicionamiento",
-2
-],
-[
-"Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
-2
-],
-[
-"Con compañero",
-2
-],
-[
-"Boxeo · Con compañero",
-2
-],
-[
-"Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
-2
-],
-[
 "{n} × {n} s trabajo",
 2
 ],
@@ -5332,35 +5260,67 @@
 2
 ],
 [
-"{n} ejercicios extra de la web",
+"{n} ejercicios de boxeo",
 2
 ],
 [
-"Abductores · Banda elástica",
+"Boxeo · Manoplas",
 2
 ],
 [
-"Cuádriceps · Máquina de cardio",
+"Pera de doble elástico: {n}-{n}",
 2
 ],
 [
-"Gemelos · Máquina de cardio",
+"Pera de doble elástico: ganchos",
 2
 ],
 [
-"Hombros · Sin material",
+"Pera de doble elástico: golpear y esquivar",
 2
 ],
 [
-"Paseo con maleta",
+"Pera de doble elástico: jab",
 2
 ],
 [
-"Rodillo de muñeca",
+"Pera de doble elástico: ritmo continuo",
 2
 ],
 [
-"Antebrazos · Sin material",
+"Boxeo · Pera rápida",
+2
+],
+[
+"Saco de doble elástico",
+2
+],
+[
+"Saco: ángulos y pivotes",
+2
+],
+[
+"Saco: asalto libre",
+2
+],
+[
+"Saco: esquiva y contraataque",
+2
+],
+[
+"Saco: ganchos ascendentes",
+2
+],
+[
+"Saco: golpes de potencia",
+2
+],
+[
+"Saco: jab",
+2
+],
+[
+"Saco: trabajo en corto",
 2
 ],
 [
@@ -5460,6 +5420,10 @@
 2
 ],
 [
+"Quitar el bloque",
+2
+],
+[
 "¿Alguna zona que te moleste?",
 2
 ],
@@ -5528,1206 +5492,6 @@
 2
 ],
 [
-"Más limpio en el móvil",
-2
-],
-[
-"En Ejercicios, el buscador y la lista van primero; tu nivel y tu perfil, debajo.",
-2
-],
-[
-"En esta página, la etiqueta solo aparece en las mejoras y los arreglos: lo nuevo ya no lleva una pastilla en cada línea.",
-2
-],
-[
-"Menos trabajo al abrir",
-2
-],
-[
-"Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.",
-2
-],
-[
-"Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.",
-2
-],
-[
-"La portada, al instante",
-2
-],
-[
-"La portada (o la sección del enlace) se ve sin esperar a que cargue el código, y sin fundido la primera vez.",
-2
-],
-[
-"Abre antes",
-2
-],
-[
-"El código y los datos de la web van en un archivo aparte que el navegador guarda: la página pesa un {n} % menos al abrirla.",
-2
-],
-[
-"La portada cuenta los mismos ejercicios que ves al entrar en Ejercicios ({n}, con los de boxeo).",
-2
-],
-[
-"Segunda revisión a fondo",
-2
-],
-[
-"Seguridad: la política de contenido ya no permite código en línea y las cifras de las publicaciones de amigos se tratan siempre como números.",
-2
-],
-[
-"Privacidad: base legal, servidores, conservación y cómo reclamar ante la AEPD; el apartado de la web describe la versión publicada.",
-2
-],
-[
-"En el móvil el asistente está en «Más»: la burbuja ya no tapa botones.",
-2
-],
-[
-"Aprende en una sola columna, Versiones sin cifras de relleno y sin antetítulos en Entrenadores, Gimnasios y Marca.",
-2
-],
-[
-"Arranque más ligero: los fondos, las figuras de los escalones y otras vistas ocultas se cargan al abrirlas.",
-2
-],
-[
-"Más rápida y más limpia",
-2
-],
-[
-"Fuera las partículas y los rayos animados: la portada se queda con el vídeo.",
-2
-],
-[
-"Letras servidas desde la propia web (antes, desde Google) y política de seguridad de contenido.",
-2
-],
-[
-"Titular sin degradados, sin antetítulo y las herramientas como un índice limpio.",
-2
-],
-[
-"Fondo sin imagen por defecto en las herramientas; la foto se puede elegir en Apariencia.",
-2
-],
-[
-"Más datos, mejor orden",
-2
-],
-[
-"{n} alimentos (antes {n}) y {n} ejercicios con su nivel de fuerza (antes {n}).",
-2
-],
-[
-"Tráiler de la app en la portada y en «La app», en lugar del carrusel de pantallas.",
-2
-],
-[
-"Barra: «La app» junto al logo; Entrenadores y Gimnasios a la derecha. «Más» es un menú agrupado.",
-2
-],
-[
-"Rutinas: pestañas con icono y dos grupos (planificar y entrenar). Ejercicios usa todo el ancho.",
-2
-],
-[
-"Menos todavía",
-2
-],
-[
-"Portada en una pantalla: el lema y las tres herramientas. Las capturas pasan a «La app» y los escalones a «La marca».",
-2
-],
-[
-"Barra con solo Calorías, Ejercicios y Rutinas; Entrenadores y Gimnasios van a «Más». El pie, en una línea.",
-2
-],
-[
-"Páginas de alimentos, ejercicios y rutinas: se ve la herramienta y lo demás se despliega al tocar su título.",
-2
-],
-[
-"Ejercicios: filtros de músculo sin iconos y el nivel de fuerza plegado. Rutinas: vista previa sin muñecos.",
-2
-],
-[
-"Calma",
-2
-],
-[
-"Toda la web más pequeña y con menos adornos: sin brillos, sin partículas, sin textos de relleno.",
-2
-],
-[
-"Calorías: un solo buscador y una tabla con kcal, proteína, hidratos y grasa; tu plato y tu objetivo al lado.",
-2
-],
-[
-"Ejercicios: buscador arriba, músculos en una fila y tu nivel de fuerza al lado. La ficha, más corta.",
-2
-],
-[
-"Rutinas: el asistente y el editor caben en una pantalla; el mapa de la semana se pliega.",
-2
-],
-[
-"Portada: las tres herramientas a la vista. La historia de la marca pasa a «Más → La marca».",
-2
-],
-[
-"Intro: mármol con vetas y sombra propia en el busto, y una nave con muros, puerta y cornisa con greca.",
-2
-],
-[
-"Nadie nace esculpido",
-2
-],
-[
-"Al entrar, una brasa parte un bloque de mármol a golpes, aparece el busto y la oscuridad se rompe para dejar ver la portada.",
-2
-],
-[
-"Se ve una vez por visita y se salta con un clic, una tecla o la rueda.",
-2
-],
-[
-"Con «menos movimiento», ahorro de datos o entrando por un enlace directo, la web se abre sin ella.",
-2
-],
-[
-"Barra de arriba más clara",
-2
-],
-[
-"Logo del busto de perfil, el de la app.",
-2
-],
-[
-"Entrenadores y Gimnasios pasan a la barra de arriba, con «La app» a la vista.",
-2
-],
-[
-"El menú «Más» es una lista corta: solo lo que no está ya en la barra.",
-2
-],
-[
-"Una portada más limpia",
-2
-],
-[
-"La portada ya no lleva el buscador de alimentos y ejercicios: se entra directo a Calorías, Ejercicios o Rutinas. El buscador general (lupa o Ctrl+K) sigue igual.",
-2
-],
-[
-"Fuera el botón flotante de volver arriba.",
-2
-],
-[
-"Las tres herramientas, más claras cuando algo no encaja",
-2
-],
-[
-"Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en {n} minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.",
-2
-],
-[
-"Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.",
-2
-],
-[
-"Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.",
-2
-],
-[
-"Importar texto entiende las repeticiones y el descanso («Sentadilla {n} x {n}–{n}, {n} s», «{n}:{n}», «{n} min»), «por lado», «AMRAP», el peso («@ {n} kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.",
-2
-],
-[
-"Compartir por enlace: cada rutina tiene «Enlace». Quien lo abre ve una ficha con autor, fecha, material y días, y decide si la copia. Si ya copió una versión anterior, ve qué ha cambiado. El enlace solo lleva la rutina: nada de tu historial ni de tu cuenta.",
-2
-],
-[
-"Para entrenadores: si tu alumno te avisa desde la app de una pausa planificada, no te sale como «sin registrar nada» mientras dura; lo ves en «En pausa planificada» y, al terminar, los días cuentan desde el final de la pausa.",
-2
-],
-[
-"Plantillas: si usas una plantilla y después cambia, Mis rutinas te lo dice y te enseña qué ha cambiado en ella. Decides tú: una copia nueva con la versión actual o seguir con la tuya, que nunca se toca.",
-2
-],
-[
-"Nuevas páginas para entrenadores personales y gimnasios: qué puedes hacer ya y qué estamos probando o diseñando, función por función.",
-2
-],
-[
-"Para entrenadores: desde la ficha del alumno puedes pedirle una revisión de la semana, con tres preguntas que puedes cambiar y una escala opcional.",
-2
-],
-[
-"«Proponerle una rutina»: si ya le mandaste una con ese nombre, ves en qué quedó y qué cambia frente a esa versión antes de enviarla.",
-2
-],
-[
-"Entrenadores y gimnasios: cada función dice en qué punto está (ya en la web, la estamos probando o en diseño), en lugar de ponerlo todo como «en diseño».",
-2
-],
-[
-"Para entrenadores: en la ficha de cada alumno, «Proponerle una rutina» le manda uno de tus días guardados. Le llega a la app como propuesta y aquí ves si la añadió, te pidió cambios o no le encaja.",
-2
-],
-[
-"Si un alumno deja de compartir sus entrenamientos desde la app, la web deja de enseñarle sus sesiones a su entrenador (antes solo lo respetaba la app). Si no se puede comprobar, tampoco se enseñan.",
-2
-],
-[
-"Para entrenadores: la ficha del alumno enseña las revisiones que le mandaste desde la app, con sus respuestas, el resumen de su semana que él ha podido corregir y si la omitió (omitir no se penaliza).",
-2
-],
-[
-"Cada plantilla dice quién la ha hecho, qué material nombran sus ejercicios (sin adivinar el resto), que sus indicaciones están pendientes de revisión profesional y que «Usar este plan» crea tu copia sin tocar la plantilla ni publicar tu historial.",
-2
-],
-[
-"«Abrir en el generador», en las páginas de cada rutina, abre esa plantilla y no la sección de rutinas en general.",
-2
-],
-[
-"Para entrenadores: la ficha de cada alumno empieza con «Últimos {n} días»: sesiones y series registradas, la semana anterior, ejercicios que cambió y máquinas ocupadas, cada dato con sus fechas (al tocarlas se abre esa sesión). Solo hechos: si no hay registros, dice eso y no que no haya entrenado. Si un cambio se repite, copia la pregunta para hacérsela.",
-2
-],
-[
-"Fichas de ejercicio: «Alternativas» separa el mismo movimiento con otro material, las variantes con el mismo material y, para el mismo músculo, otros movimientos, avisando de que cambian el patrón y su peso no se compara. Las páginas de cada ejercicio enseñan también las rutinas que lo usan y responden «¿Qué puedo hacer en lugar de…?».",
-2
-],
-[
-"Las páginas de rutinas enlazan ahora casi todos sus ejercicios a su ficha: «Press banca» o «Sentadilla» no se reconocían porque el catálogo los llama «Press banca con barra» y «Sentadilla con barra».",
-2
-],
-[
-"Para entrenadores: «Invita a tus alumnos» enseña tu código y copia una invitación lista para enviar. Tu alumno lo escribe en la app (Social → «¿Tienes entrenador?»), ve qué vas a ver de él y te manda la solicitud, aunque no seáis amigos. Llega con la próxima versión de la app.",
-2
-],
-[
-"Para entrenadores: «Cambios que se repiten» avisa cuando un alumno cambia el mismo ejercicio, o lo encuentra ocupado, en dos o más de sus últimas sesiones, y en la ficha de cada sesión se ve qué cambió ese día. «Escribirle la pregunta» deja escrita una pregunta para que la revises antes de guardarla. Hace falta la próxima versión de la app en el móvil del alumno.",
-2
-],
-[
-"Importar texto: «Zancadas {n}x{n} por lado» o «Plancha {n}x{n} s» ya no crean un ejercicio propio con «por lado» o «s» en el nombre, y la fila de cabecera de una hoja no se toma como ejercicio.",
-2
-],
-[
-"En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda. Antes te sacaba de la sección y dejaba el diálogo abierto encima.",
-2
-],
-[
-"Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.",
-2
-],
-[
-"Entrenadores: debajo de «Necesitan un vistazo», las respuestas de tus alumnos a tus indicaciones de las tres últimas semanas, la más reciente primero, con la indicación a la que responden. «Marcar como leída» se guarda solo en este navegador.",
-2
-],
-[
-"Calculadora de calorías: admite coma decimal en el peso ({n}) y, fuera de lo que cubre la fórmula (de {n} a {n} años, de {n} a {n} kg), lo explica en lugar de dar una cifra inventada.",
-2
-],
-[
-"Fuera del gimnasio, el generador avisa de los ejercicios que piden algo más que mancuernas y banco, como una barra de dominadas.",
-2
-],
-[
-"Mis máquinas pasa a «Lo estamos probando»: el historial por máquina ya funciona en la versión de la app que estamos probando.",
-2
-],
-[
-"La revisión del entrenador, también aquí",
-2
-],
-[
-"Si eres entrenador, tu cuenta y la página de entrenadores te dicen qué alumnos necesitan un vistazo, con las mismas tres razones y las mismas frases que la app.",
-2
-],
-[
-"Puedes aplazar una revisión con su motivo (pausa planificada, entrena menos días a propósito o ya lo has hablado). Si al terminar el motivo sigue, el aviso vuelve y te dice por qué.",
-2
-],
-[
-"En los comentarios de cada sesión ves cuándo lo vio tu alumno al empezar a entrenar.",
-2
-],
-[
-"La cuenta de ejemplo enseña también la parte del entrenador.",
-2
-],
-[
-"Los avisos ya no dicen «no ha entrenado»: dicen «no ha registrado ninguna sesión», que es lo que se ve.",
-2
-],
-[
-"Entrenadores, gimnasios y planes",
-2
-],
-[
-"Precios: lo que la app hace hoy, Nefralis Pro con un precio previsto de {n} € al mes y los planes para entrenadores y gimnasios, en diseño.",
-2
-],
-[
-"Gimnasios y comunidad: tus máquinas con sus ajustes y su propio historial, el piloto de sala con códigos QR y la comunidad por etapas, de dos gymbros a retos entre gimnasios.",
-2
-],
-[
-"Entrenadores: lo que ya hace el modo entrenador y lo que viene, con una maqueta de la revisión en el ordenador que usa los mismos avisos que la app.",
-2
-],
-[
-"La portada presenta las tres partes de Nefralis: para ti, para tu entrenador y para tu gimnasio.",
-2
-],
-[
-"El asistente responde sobre precios y gimnasios, y entiende «¿cómo se hace la sentadilla?» como la sentadilla con barra.",
-2
-],
-[
-"Calorías: explora los {n} alimentos, ordénalos por proteína, calorías o proteína por caloría y añádelos al plato con un toque.",
-2
-],
-[
-"Tu plato enseña sus macros en un anillo, cuántas calorías te quedan del día y cuánta proteína llevas.",
-2
-],
-[
-"Tus calorías diarias, repartidas en {n}, {n} o {n} comidas, con la proteína de cada una.",
-2
-],
-[
-"Ejercicios: guarda tus marcas en tu perfil de fuerza y mira tu escalón en cada ejercicio y tu escalón medio.",
-2
-],
-[
-"Rutinas: si aún no tienes ninguna, tres planes para empezar en un toque.",
-2
-],
-[
-"La calculadora de nivel dibuja la escalera de los {n} escalones y marca dónde estás.",
-2
-],
-[
-"En el plato, cada alimento se ajusta con − y + (por unidades cuando las tiene) y lo repetido se suma a su línea.",
-2
-],
-[
-"En el ordenador, los accesos de redes y el asistente van en columna y ya no tapan los botones de la derecha.",
-2
-],
-[
-"Portada: busca un alimento o un ejercicio desde el primer momento y abre su ficha.",
-2
-],
-[
-"Cada alimento enseña su reparto de macros en un anillo, cuánto cubre de lo que se recomienda al día en fibra, minerales y vitamina C, y cuánto ejercicio hace falta para gastar una ración.",
-2
-],
-[
-"Cada ejercicio dibuja la escalera de los {n} escalones con tus kilos en cada peldaño; al escribir tu marca se ilumina el tuyo.",
-2
-],
-[
-"Mi cuenta: tus escalones. Cada marca dice en qué escalón está y cuántos kilos faltan para el siguiente, en Resumen, en Marcas y en la ficha de cada marca.",
-2
-],
-[
-"Entrar: recuperar la contraseña tiene su propio paso, puedes elegir si la sesión se queda abierta en ese navegador, avisa de Bloq Mayús y los errores dicen qué ha pasado.",
-2
-],
-[
-"Si en esta web aún no se puede entrar con Google, se dice antes de pulsar el botón y se ofrece crear una contraseña para la misma cuenta.",
-2
-],
-[
-"El buscador (Ctrl+K) también encuentra alimentos.",
-2
-],
-[
-"Tres grandes pantallas: calorías, ejercicios y rutinas",
-2
-],
-[
-"Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. {n} alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.",
-2
-],
-[
-"Ejercicios: escribe tu marca y mira en qué escalón estás, de Iniciado a Titán, y a cuánta gente que entrena superas.",
-2
-],
-[
-"Cada alimento, cada ejercicio y cada plantilla de rutina tiene ahora su propia página (más de {n} en total), con su calculadora, sus tablas y sus preguntas frecuentes.",
-2
-],
-[
-"Cada alimento trae también fibra, azúcares, sal y minerales. Clasificaciones: más proteína, más proteína por caloría, bajos en calorías, más fibra, ricos en hierro, calcio, potasio y magnesio.",
-2
-],
-[
-"Páginas por músculo (ejercicios de pecho, de espalda…) con el peso que marca un nivel medio y uno alto, y calculadoras de {n}RM y de calorías diarias.",
-2
-],
-[
-"Entrenadores: desde la ficha de un alumno puedes proponerle un plan de nutrición (calorías, macros, agua y nota) y comentar sus últimas sesiones. Le llega a la app y él decide.",
-2
-],
-[
-"La barra superior se centra en las tres pantallas; el resto queda en segundo plano.",
-2
-],
-[
-"Aprende también tiene páginas propias: los {n} principios, {n} guías paso a paso, el glosario y los mitos.",
-2
-],
-[
-"Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.",
-2
-],
-[
-"Diálogos: entran en {n} ms y ahora también salen animados, más rápido de lo que entran. En el móvil son una hoja que sube desde abajo y se cierra arrastrando la cabecera.",
-2
-],
-[
-"La vista previa de redes y el asistente nacen del botón que los abre y se recogen hacia él.",
-2
-],
-[
-"Pestañas de Mi cuenta: el indicador azul viaja de una pestaña a otra, y las cifras de la cabecera cuentan la primera vez que entras.",
-2
-],
-[
-"Tarjetas: sombras en capas, un filo dorado que sigue al cursor por el borde y respuesta al pulsar en todo lo que se puede tocar.",
-2
-],
-[
-"Las listas entran más rápido y con retardos desiguales; lo que cambia mientras escribes ya no se anima.",
-2
-],
-[
-"Ficha de ejercicio con la técnica en tres tarjetas (preparación, ejecución y errores), panel de apariencia que entra como un cajón y buscador que se abre al instante.",
-2
-],
-[
-"En pantallas táctiles los efectos de pasar el ratón ya no se quedan pegados tras tocar. Con «reducir movimiento» se mantiene el fundido y desaparece el desplazamiento.",
-2
-],
-[
-"Tu vida social de Nefralis, en la web",
-2
-],
-[
-"Amigos en directo: al entrar ves quién está entrenando ahora mismo y con qué rutina, tu gymbro destacado y las solicitudes de amistad pendientes.",
-2
-],
-[
-"Muro: tus publicaciones y las últimas de tus amigos (sesiones, series, resúmenes del mes, encuestas y fotos), en orden.",
-2
-],
-[
-"Ranking entre amigos por ejercicio, rutinas que te han enviado (con «Copiar como rutina») y próximos eventos.",
-2
-],
-[
-"Pestaña Perfil: datos de tu cuenta, código de amigo, cambio de contraseña por correo y descarga de todo en JSON.",
-2
-],
-[
-"Diálogos nuevos: entran con suavidad, fondo desenfocado, filo dorado y, en el móvil, suben como una hoja desde abajo.",
-2
-],
-[
-"Más pulido: brillo al pasar por los botones principales, pulsación con respuesta, entrada de cada sección y de cada pestaña, y foco de teclado dorado.",
-2
-],
-[
-"Estatuas de mármol, entrenadores y una cuenta con pestañas",
-2
-],
-[
-"Entrenadores: sección nueva para entrenadores personales, con lo que permite el Modo Entrenador de la app y, con tu cuenta, tus alumnos y sus sesiones en pantalla grande.",
-2
-],
-[
-"Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador). Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.",
-2
-],
-[
-"Barra de accesos fija abajo a la derecha: YouTube, TikTok y la app abren una vista previa dentro de la web antes de salir, y al lado queda el asistente.",
-2
-],
-[
-"El mapa muscular es ahora una estatua de mármol con laurel y pedestal: los músculos trabajados se iluminan sobre la piedra.",
-2
-],
-[
-"Inicio rediseñado: cifras en la portada, siete puertas con imagen para entrar a cada parte de la web, manifiesto a pantalla completa y un cierre nuevo. Menos bloques repetidos.",
-2
-],
-[
-"«Mi cuenta» sale de la barra superior (ya tiene su botón a la derecha) y entra «Entrenadores».",
-2
-],
-[
-"Se retira el botón de pausa de la portada.",
-2
-],
-[
-"Tu cuenta de la app, un asistente y una portada de cine",
-2
-],
-[
-"Mi cuenta: entra con la misma cuenta de la app (correo y contraseña, o Google) y mira tus sesiones serie a serie, el volumen por semana, tus mejores marcas con su progresión, la constancia de seis meses y los músculos trabajados. La web solo lee: no cambia nada de tu cuenta.",
-2
-],
-[
-"Asistente: un botón siempre a mano al que preguntar por la técnica de un ejercicio, un término, una rutina, una cuenta rápida («{n}RM {n}x{n}») o cualquier cosa de la app. Contesta al momento con lo que sabe esta web, sin enviar nada a ningún servidor, y si has entrado responde con tus datos.",
-2
-],
-[
-"Portada con el vídeo de presentación de Nefralis de fondo, la marca en grande y acceso directo a tu cuenta y a las redes.",
-2
-],
-[
-"Barra superior nueva: flota sobre la página, se vuelve de cristal al bajar, marca cuánto llevas leído y muestra tu cuenta.",
-2
-],
-[
-"La app, por dentro: carrusel con las ocho pantallas reales de la app; toca una para verla en grande.",
-2
-],
-[
-"De Iniciado a Titán: los doce escalones de la app con sus figuras.",
-2
-],
-[
-"Redes: YouTube y TikTok con los últimos vídeos, en la portada y en el pie.",
-2
-],
-[
-"Polvo dorado en movimiento por toda la web, que reacciona al cursor y al desplazamiento (se apaga con «Sin animaciones»).",
-2
-],
-[
-"La web ya es una página completa y se publica en su propia dirección, además de dentro de Claude.",
-2
-],
-[
-"Descargar una rutina como archivo funciona directamente desde el navegador.",
-2
-],
-[
-"Copiar y pegar rutinas, y una web con más vida",
-2
-],
-[
-"Pestaña Pegar en Rutinas: pega notas del móvil, códigos de la app o de esta web y mira la rutina montarse en vivo, con cada ejercicio buscado en el catálogo.",
-2
-],
-[
-"Portapapeles de Nefralis: copia un ejercicio, un día o una rutina entera y pégalos en cualquier día («Pegar aquí»), como día nuevo o en Mis rutinas.",
-2
-],
-[
-"Al copiar se lleva también un código NEFRALIS_WEB_V{n} que se pega en otro navegador o se manda por mensaje.",
-2
-],
-[
-"Ctrl+V en cualquier sitio de Rutinas lleva lo pegado a la pestaña Pegar.",
-2
-],
-[
-"Bloques rápidos para pegar: calentamiento de hombro, core en {n} minutos, remate de brazos, pierna exprés, espalda y agarre.",
-2
-],
-[
-"Inicio: cinta con el lema y una demo que escribe una nota y la convierte en rutina.",
-2
-],
-[
-"Las figuras estoicas de la app en Inicio, en la pestaña Pegar y en los bloques.",
-2
-],
-[
-"Aurora del color de acento, luz que sigue al cursor, tarjetas que se encienden, títulos que entran palabra a palabra, confeti al guardar y botón de volver arriba con el progreso.",
-2
-],
-[
-"Indicador que se desliza bajo las pestañas de Rutinas y transiciones más suaves entre secciones.",
-2
-],
-[
-"Test de diez preguntas en Aprende, con la explicación de cada respuesta y tu mejor marca guardada.",
-2
-],
-[
-"RIR por serie en la sesión (opcional): apunta cuántas te quedaban en cada serie.",
-2
-],
-[
-"La sugerencia de peso usa ese RIR: si llegaste arriba del rango dejando {n} o más en reserva, propone un salto mayor.",
-2
-],
-[
-"Modo foco, discos en la sesión y mapa en cada ficha",
-2
-],
-[
-"Modo foco en la sesión: un ejercicio cada vez, deslizando o con las flechas, como en la app. Al completar las series pasa solo al siguiente. Activado de serie en el móvil.",
-2
-],
-[
-"Discos por lado bajo el peso de cada serie en los ejercicios con barra.",
-2
-],
-[
-"Mapa muscular en la ficha de cada ejercicio: principal resaltado y los que ayudan, más suaves.",
-2
-],
-[
-"Una frase de tu mentor al terminar cada sesión.",
-2
-],
-[
-"En el móvil, el descanso va en la barra inferior de la sesión y la cabecera se oculta para dejar sitio al ejercicio.",
-2
-],
-[
-"Indicaciones en la rutina y biblioteca por movimientos",
-2
-],
-[
-"Indicación por ejercicio en el editor (agarre, tempo, pausa…), que aparece durante la sesión y en el texto exportado.",
-2
-],
-[
-"Nota por día en el editor, visible al empezar la sesión de ese día.",
-2
-],
-[
-"Biblioteca: filtro «Puedo hacerlo con» (mancuernas y banco o solo peso corporal) y opción de agrupar por patrón de movimiento.",
-2
-],
-[
-"«Tu año» con plurales correctos y saltos de récord a tamaño de lectura.",
-2
-],
-[
-"Tu año, lectura cómoda y atajos",
-2
-],
-[
-"Historial → Tu año: días entrenados, toneladas con su equivalencia, horas, mejor racha, tu ejercicio, músculo, mes y franja horaria, y tus mayores saltos de récord. Con imagen para compartir.",
-2
-],
-[
-"Apariencia: tamaño del texto (pequeño, normal, grande, muy grande) y «Reducir movimiento», como en los ajustes de la app.",
-2
-],
-[
-"Atajos de teclado: pulsa ? para verlos; Alt + {n}…{n} salta entre secciones.",
-2
-],
-[
-"La pantalla se mantiene encendida durante la sesión si el navegador lo permite.",
-2
-],
-[
-"«Ver técnica en vídeo» en cada ficha de ejercicio.",
-2
-],
-[
-"Comparar dos ejercicios lado a lado: músculos que trabajan, material, tipo, umbrales de nivel con tu peso y tu mejor marca. Desde la ficha o desde la lista de similares.",
-2
-],
-[
-"Barra fija durante la sesión con el progreso de series y el botón Terminar siempre a mano.",
-2
-],
-[
-"Insignias calculadas con tus sesiones (Primer paso, Semana de hierro, Madrugador, Búho, Cazador de récords, Trimestre de acero, Atlas y Espartano), con el progreso de cada una.",
-2
-],
-[
-"Objetivos de fuerza: fíjalos desde la ficha de un ejercicio y mira cuánto te falta y, con tu ritmo de las últimas ocho semanas, una estimación del plazo.",
-2
-],
-[
-"Constancia por semanas seguidas en «Tu semana»: descansar unos días no la rompe.",
-2
-],
-[
-"Los objetivos aparecen en Inicio y en Historial → Récords.",
-2
-],
-[
-"Sesión libre: entrena sin rutina y añade ejercicios sobre la marcha.",
-2
-],
-[
-"Añadir ejercicios a mitad de cualquier sesión.",
-2
-],
-[
-"Repetir tu última sesión con un toque.",
-2
-],
-[
-"Aprende: seis guías paso a paso (primer día, calentamiento general, elegir el primer peso, volver tras un parón, entrenar con poco tiempo y cuándo descargar).",
-2
-],
-[
-"Mis rutinas: mapa muscular, sesiones hechas, última vez y semana del bloque en cada tarjeta.",
-2
-],
-[
-"Tu progreso, a fondo",
-2
-],
-[
-"Historial por pestañas: Resumen, Calendario, Récords, Comparar y Peso corporal.",
-2
-],
-[
-"Calendario mensual de sesiones: toca un día para ver lo que hiciste, con los récords marcados.",
-2
-],
-[
-"Récords: salón de la fama con tus nueve mejores {n}RM estimados, récords por mes y los últimos que has batido.",
-2
-],
-[
-"Comparar periodos: semana, {n} semanas, trimestre o año frente al anterior, métrica a métrica y músculo a músculo.",
-2
-],
-[
-"Peso corporal: apunta tus pesajes, mira la media de {n} días y tu ritmo semanal. Tu perfil usa el último peso.",
-2
-],
-[
-"Copia de seguridad de todos tus datos de la web, restaurar sin duplicar y borrar todo, desde tu perfil.",
-2
-],
-[
-"Primeros pasos en Inicio: perfil, rutina, primera sesión y pasar a la app.",
-2
-],
-[
-"Constructor, planes, taller y versiones, a fondo",
-2
-],
-[
-"Asistente con los días exactos de la semana, preferencia entre peso libre y máquinas, y zonas que te molestan (hombro, rodilla, lumbar, codo, muñeca) para evitar los ejercicios que suelen dar guerra.",
-2
-],
-[
-"Vista previa en vivo mientras respondes: días, series por semana, minutos y mapa muscular de la rutina que va a salir.",
-2
-],
-[
-"Editor con deshacer (también Ctrl+Z), superseries con el eslabón, «Variar ejercicios» por día, días por tiempos y arrastrar y soltar entre días.",
-2
-],
-[
-"Planes con filtros por días, duración, origen y búsqueda, nivel orientativo y cifras en cada tarjeta.",
-2
-],
-[
-"Ficha de cada plan con semana sugerida, mapa muscular, minutos por día y enlace a la ficha de cada ejercicio.",
-2
-],
-[
-"Taller: temporizador de intervalos (EMOM, Tabata, AMRAP y a tu medida), tabla de cargas por RIR y total con puntuación DOTS.",
-2
-],
-[
-"Taller: carga para hoy según repeticiones y RIR, usar tus mejores marcas, discos en kg o libras con los que tengas y cierres, calentamiento con discos por lado y reparto de macros por comida.",
-2
-],
-[
-"Historial de versiones con etiquetas, filtros, buscador y vista conjunta con las novedades de la app.",
-2
-],
-[
-"Transiciones suaves entre secciones y detalles de estética más cercanos a la app.",
-2
-],
-[
-"Bloques de {n} semanas, calentamiento y tu semana",
-2
-],
-[
-"Progresión por bloques: adaptación, carga, carga +, semana fuerte y descarga. El modo Entrenar ajusta series y RIR según la semana.",
-2
-],
-[
-"Calentamiento en la sesión: series de aproximación hasta tu peso de trabajo, con los discos de cada lado.",
-2
-],
-[
-"Notas por ejercicio en la sesión; la próxima vez aparecen junto a la sugerencia de peso.",
-2
-],
-[
-"La ficha de cada ejercicio enseña tu historial: evolución del {n}RM estimado y tus últimas series.",
-2
-],
-[
-"Inicio: «Tu semana», con lo que toca hoy, días hechos frente a planificados y tu última sesión.",
-2
-],
-[
-"Mapa muscular, tarjetas para compartir y buscador",
-2
-],
-[
-"Mapa muscular de frente y de espalda en la biblioteca, el constructor y el historial.",
-2
-],
-[
-"Tarjetas para compartir tu rutina o una sesión en imagen {n} × {n}, como el resumen de la app.",
-2
-],
-[
-"Buscador global con la lupa, Ctrl+K o la tecla /.",
-2
-],
-[
-"Más ejercicios, más fichas y más planes",
-2
-],
-[
-"{n} ejercicios extra que no están en la app: core, cuello, agarre, prehab y cardio por tiempos.",
-2
-],
-[
-"{n} fichas técnicas nuevas con preparación, ejecución y errores frecuentes.",
-2
-],
-[
-"Favoritos en la biblioteca y primero al añadir ejercicios.",
-2
-],
-[
-"Nueve planes nuevos con ejercicios concretos (PHUL, cuatro básicos, glúteo, brazos, core, acondicionamiento, cuello y agarre, calistenia y {n} × {n} min).",
-2
-],
-[
-"Inicio: cómo pasar tu rutina a la app en tres pasos y planes destacados.",
-2
-],
-[
-"Aprende: «Cómo leer tus métricas».",
-2
-],
-[
-"Historial: series hechas por músculo en los últimos {n} días.",
-2
-],
-[
-"En el móvil, las pestañas de Rutinas caben en una fila que se desliza.",
-2
-],
-[
-"Planes, boxeo y paso directo a la app",
-2
-],
-[
-"Pestaña Planes con los de la web y las {n} plantillas de la app.",
-2
-],
-[
-"Pasar a Nefralis: código NEFRALIS_RUTINA_V{n} por día para Rutinas → Importar / Exportar, y texto simple para Importar rutina.",
-2
-],
-[
-"Importar texto: códigos exportados por la app o notas sueltas.",
-2
-],
-[
-"Boxeo en la biblioteca y temporizador de asaltos.",
-2
-],
-[
-"Ejercicios propios, versiones y política de privacidad.",
-2
-],
-[
-"La web se convierte en una herramienta",
-2
-],
-[
-"Constructor de rutinas con panel de análisis en vivo.",
-2
-],
-[
-"Mis rutinas, modo Entrenar con doble progresión, récords y descanso automático.",
-2
-],
-[
-"Historial con volumen semanal, constancia y {n}RM por ejercicio.",
-2
-],
-[
-"Biblioteca con los {n} ejercicios del catálogo de la app.",
-2
-],
-[
-"Aprende y Taller ampliados. Guardado en tu cuenta cuando es posible.",
-2
-],
-[
-"Primera web",
-2
-],
-[
-"Presentación, origen del nombre, manifiesto y ritual.",
-2
-],
-[
-"Móvil interactivo con la app, mentores, insignias y FAQ.",
-2
-],
-[
-"Doce colores de acento y fondos clásicos.",
-2
-],
-[
-"Análisis de comidas con escáner",
-2
-],
-[
-"Al analizar una comida con IA verás un escáner sobre tu foto mientras identifica alimentos, raciones y macros. Puedes cancelarlo y, si vuelves a analizar la misma foto, no gastas otro análisis.",
-2
-],
-[
-"Al revisar el resultado, la IA te da hasta {n} sugerencias sobre ese plato según tu objetivo y te dice cómo de segura está de la estimación.",
-2
-],
-[
-"Hasta {n} análisis de IA al día con tu cuenta.",
-2
-],
-[
-"Las pantallas de añadir, revisar, ver y editar comidas ya no quedan tapadas por los botones de Android.",
-2
-],
-[
-"Insignias renovadas: cada una es ahora una medalla de bronce, plata, oro o platino, y las bloqueadas muestran cuánto te falta. Toca cualquiera para ver cómo se consigue y destácala en tu perfil.",
-2
-],
-[
-"{n} insignias nuevas: Espartano, Atlas, Cazador de récords, Semana de hierro, Trimestre de acero, Madrugador, Búho, Mesa en orden y más. Si ya las cumplías, aparecen solas.",
-2
-],
-[
-"La galería de {n} hitos desaparece: ahora destacas una sola insignia, que sale junto a tu nombre.",
-2
-],
-[
-"Elegir historia, renovado, con {n} nuevas leyendas: Leónidas, Hércules, Aquiles, Atalanta, Milón de Crotona, Ulises, Musashi, el Cid, Viriato, Juana de Arco, Marco Aurelio y más. Las que termines lucen una corona de laurel.",
-2
-],
-[
-"Resumen mensual rehecho: el mes en grande, tus cuatro cifras con ▲/▼ frente al mes anterior, el calendario de constancia a todo lo ancho y tus récords con el antes y el ahora. Descargar, WhatsApp y Otras quedan siempre abajo.",
-2
-],
-[
-"En «Qué sale en la imagen» ya no se cambia el orden: cada parte tiene su sitio y solo la enciendes o la apagas; lo demás se recoloca solo. La imagen Templo luce el nombre del mes en grande.",
-2
-],
-[
-"Añadir comida es más directo: Hacer foto, Galería o Código de barras abren al momento la cámara, la galería o el escáner. Si cancelas, sigues en Nutrición.",
-2
-],
-[
-"«Repetir una comida» te enseña tus últimas comidas y la añade a hoy con un toque.",
-2
-],
-[
-"Gamificación tiene su propio botón (la medalla) en la barra de arriba; Apariencia y tu perfil físico (Datos físicos) están en Ajustes.",
-2
-],
-[
-"Recordatorios y alarmas más limpios: las explicaciones están tras la (i) o la fila «Cómo funcionan…».",
-2
-],
-[
-"Fotos de comidas: si quitas la foto puedes hacer otra o elegirla de la galería (y analizarla con IA), y con el botón de descarga la guardas en tu galería, en Nefralis (a calidad completa si la acabas de hacer con la cámara).",
-2
-],
-[
-"Presentación al abrir: el lema es ahora «Cada día, tres victorias: cuerpo, mente y espíritu.» y CONTINUAR aparece cuando termina la frase.",
-2
-],
-[
-"La racha se enciende al abrirla: la llama prende con un halo cálido y unas brasas, la cifra sube desde cero y tus días entran uno tras otro. Si es tu mejor racha o un hito ({n}, {n}, {n} días…), un anillo dorado lo marca. Con el estilo Sobrio se mueve poco y con el movimiento reducido no se mueve nada.",
-2
-],
-[
-"Alarmas con misiones y Nutrición más clara",
-2
-],
-[
-"Alarmas con misiones: para apagarlas tendrás que resolver cuentas, agitar el móvil o escribir una frase. También hay una de memoria.",
-2
-],
-[
-"Elige cuántas rondas y la dificultad. Mientras la resuelves, la alarma sigue sonando.",
-2
-],
-[
-"Posponer a tu medida: {n}, {n} o {n} minutos y cuántas veces se puede.",
-2
-],
-[
-"Elige el tono de cada alarma, con subida gradual del volumen y vibración opcional.",
-2
-],
-[
-"Ponle una etiqueta (\"Pierna a las {n}\") y saldrá en grande al sonar.",
-2
-],
-[
-"Nutrición enseña solo hoy, con un gráfico de calorías frente a tu rango y tus registros por hora. Los días anteriores, en el Inicio, debajo del peso.",
-2
-],
-[
-"Nutrición más sencilla: sin la fecha arriba, primero el gráfico de calorías, debajo los macros y tu objetivo, y luego tus registros: el agua en vasos que se llenan (o en ml, a mano) y cada comida con su hora, su foto y sus macros.",
-2
-],
-[
-"\"Ajustar\" y \"Mi plan\" ahora son un solo botón, \"Mi plan\": enseña tu plan y desde ahí lo ajustas a mano o guiado, cada uno en su pantalla.",
-2
-],
-[
-"El botón para apuntar tu peso del día está ahora en la barra de abajo de Nutrición.",
-2
-],
-[
-"Tu plan de nutrición, guiado o personalizado, ahora es un rango de calorías (mínimo y máximo) con macros aproximados.",
-2
-],
-[
-"Tu entrenador puede proponerte un plan de nutrición desde tu ficha: te aparece en Nutrición y tú decides si lo aceptas.",
-2
-],
-[
-"Para ahorrar espacio, solo se guardan las fotos de las comidas de hoy (puedes conservarlas todas en Ajustes → Nutrición).",
-2
-],
-[
-"La frase del día se escribe sola, letra a letra, con un aura que respira detrás. Tócala para verla entera.",
-2
-],
-[
-"La frase del día ocupa ahora toda la pantalla, y la cabecera dice siempre el autor de la frase que ves. Todos los mentores tienen ya sus propias frases.",
-2
-],
-[
-"Nueva presentación al abrir la app: el busto de Nefralis, el nombre con su aura y, debajo, la frase del día escribiéndose. Cuando termina se enciende CONTINUAR (toca la pantalla para verla entera). Si quitas la presentación en Ajustes → Apariencia, la frase sale sola como antes.",
-2
-],
-[
-"Tareas sin interruptores: abre Tareas y añade las del día directamente. Un día sin tareas cuenta como día sin tareas apuntadas.",
-2
-],
-[
-"Barra superior renovada: botones redondos más finos y un poco más abajo. A la izquierda, Mi progreso y Recordatorios; a la derecha, Apariencia y Ajustes. Las Novedades están ahora en Ajustes → Información de la app.",
-2
-],
-[
-"Ajustes más limpio: sin lo que ya abres desde la barra de arriba, y con la barra de redes de Nefralis abajo.",
-2
-],
-[
-"Nutrición y una app más ordenada",
-2
-],
-[
-"Nueva pestaña Nutrición: haz una foto a tu comida y la IA calcula calorías y macros. También con código de barras o a mano.",
-2
-],
-[
-"Tu plan de calorías y macros se calcula con lo que Nefralis ya sabe de ti.",
-2
-],
-[
-"Barra superior nueva: Mi progreso y Recordatorios a la izquierda; Novedades y Ajustes a la derecha.",
-2
-],
-[
-"El Inicio es más limpio: cada cosa del día en una fila del mismo tamaño y el detalle al tocarla.",
-2
-],
-[
-"Recordatorios y Alarmas, cada uno en su pantalla.",
-2
-],
-[
-"Ayuda con buscador y envío de diagnóstico.",
-2
-],
-[
-"Misiones semanales que eliges tú.",
-2
-],
-[
-"Fija tus {n} insignias favoritas en el perfil y mira cómo lo ven los demás.",
-2
-],
-[
-"Fondos nuevos de la colección Naturaleza.",
-2
-],
-[
-"La app carga bastante más rápido.",
-2
-],
-[
-"Alarmas de verdad",
-2
-],
-[
-"Los recordatorios pueden sonar como un despertador, con pantalla completa, aunque el móvil esté en silencio.",
-2
-],
-[
-"Si pospones mucho un recordatorio, la app te propone cambiarlo de hora.",
-2
-],
-[
-"Comprobación de permisos para que suenen con la app cerrada.",
-2
-],
-[
-"Tus datos, a salvo",
-2
-],
-[
-"Restaurar una copia de seguridad e importar tu historial desde Strong o Hevy.",
-2
-],
-[
-"Widgets del calendario: hoy, semana y mes.",
-2
-],
-[
-"Bloquear a personas desde su perfil.",
-2
-],
-[
-"Diciembre de {n}",
-2
-],
-[
 "{n} sesiones",
 2
 ],
@@ -6757,10 +5521,6 @@
 ],
 [
 "Press de pecho en máquina {n}×{n}",
-2
-],
-[
-"Repetir «Torso A»",
 2
 ],
 [
@@ -6968,22 +5728,6 @@
 2
 ],
 [
-"Sentadilla búlgara con barra y pausa",
-2
-],
-[
-"Sentadilla con talones elevados",
-2
-],
-[
-"Sentadilla con tempo lento",
-2
-],
-[
-"Sentadilla frontal con pausa",
-2
-],
-[
 "Trabaja",
 2
 ],
@@ -7048,243 +5792,7 @@
 2
 ],
 [
-"Pies a la barra con kipping",
-2
-],
-[
-"V-ups",
-2
-],
-[
-"Balanceo hollow",
-2
-],
-[
-"Crunch bicicleta",
-2
-],
-[
-"Crunch en banco declinado",
-2
-],
-[
-"Crunch inverso",
-2
-],
-[
-"Crunch oblicuo lateral",
-2
-],
-[
-"Elevación de piernas en banco",
-2
-],
-[
-"Elevación de piernas tumbado",
-2
-],
-[
-"Pies a la barra",
-2
-],
-[
-"Plancha con toque de hombro",
-2
-],
-[
-"V-ups alternos",
-2
-],
-[
-"Abdominal <A>{n}</A>",
-2
-],
-[
-"Plancha a una pierna",
-2
-],
-[
-"Plancha con brazos estirados",
-2
-],
-[
-"Plancha con disco en la espalda",
-2
-],
-[
-"Plancha con manos elevadas",
-2
-],
-[
-"Plancha con pies elevados",
-2
-],
-[
-"Plancha lateral con pierna elevada",
-2
-],
-[
-"Isométrico de core <A>{n}</A>",
-2
-],
-[
-"Flexiones cerradas",
-2
-],
-[
-"Flexiones <A>{n}</A>",
-2
-],
-[
-"Dominadas agarre ancho",
-2
-],
-[
-"Dominadas con pausa arriba",
-2
-],
-[
-"Dominadas negativas",
-2
-],
-[
-"Dominadas supinas lastradas",
-2
-],
-[
-"Tracción vertical <A>{n}</A>",
-2
-],
-[
-"Superman",
-2
-],
-[
-"Superman con pausa",
-2
-],
-[
-"Hiperextensión con espalda redondeada",
-2
-],
-[
-"Hiperextensión en banco a {n} grados",
-2
-],
-[
-"Hiperextensiones a una pierna",
-2
-],
-[
-"Lumbar <A>{n}</A>",
-2
-],
-[
-"Fondos en banco con pies elevados",
-2
-],
-[
-"Fondos en paralelas lastrados",
-2
-],
-[
-"Fondos <A>{n}</A>",
-2
-],
-[
-"Empuje de cadera <A>{n}</A>",
-2
-],
-[
-"Remo con toalla en la puerta",
-2
-],
-[
-"Remo invertido agarre supino",
-2
-],
-[
-"Remo invertido con pies elevados",
-2
-],
-[
-"Tracción horizontal <A>{n}</A>",
-2
-],
-[
-"Sentadilla pistol asistida",
-2
-],
-[
-"Sentadilla sin peso",
-2
-],
-[
-"Sentadilla <A>{n}</A>",
-2
-],
-[
-"Gemelos en burro",
-2
-],
-[
-"Gemelos <A>{n}</A>",
-2
-],
-[
-"Cadera <A>{n}</A>",
-2
-],
-[
-"Flexión de rodilla <A>{n}</A>",
-2
-],
-[
-"Zancadas sin peso",
-2
-],
-[
-"Zancada <A>{n}</A>",
-2
-],
-[
-"Press declinado <A>{n}</A>",
-2
-],
-[
-"Acondicionamiento <A>{n}</A>",
-2
-],
-[
-"Empuje vertical <A>{n}</A>",
-2
-],
-[
-"Pliometría <A>{n}</A>",
-2
-],
-[
-"Deltoides posterior <A>{n}</A>",
-2
-],
-[
-"Saltos de tijera",
-2
-],
-[
-"Cardio · Peso corporal",
-2
-],
-[
-"Otros <A>{n}</A>",
-2
-],
-[
-"Boxeo <A>{n}</A>",
-2
-],
-[
-"Semana {n}: Mitad de series y RIR {n}–{n}. Recuperas para empezar el siguiente bloque más fuerte.",
+"Elevación de rodillas colgado",
 2
 ],
 [
@@ -7293,10 +5801,6 @@
 ],
 [
 "Ejercicio siguiente",
-2
-],
-[
-"Correcto.",
 2
 ],
 [
@@ -8348,6 +6852,26 @@
 1
 ],
 [
+"La web no usa cookies de seguimiento ni analítica, y sus letras se sirven desde la propia web (no desde Google). La aloja GitHub Pages (GitHub, en EE. UU.), que como cualquier servidor anota la dirección IP de cada visita en sus registros técnicos.",
+1
+],
+[
+"En este navegador se guardan tus rutinas, sesiones, perfil y preferencias, el idioma, tus metas y cálculos de calorías, las opciones de Nefralis for Athletes y, mientras dura la visita, la conversación con el asistente. Las calculadoras y el asistente funcionan dentro de la página: lo que escribes no se envía a ningún servidor. Para borrarlo todo, borra los datos del sitio.",
+1
+],
+[
+"Si entras con tu cuenta de Nefralis, el acceso lo gestiona Firebase Authentication y la web no guarda tu contraseña. La página lee tu perfil, tus sesiones y lo que tus amigos o alumnos comparten contigo para enseñártelo, y no lo envía a ningún otro sitio. La sesión queda abierta en este navegador hasta que pulses Cerrar sesión.",
+1
+],
+[
+"La web no modifica ni borra tus datos, con una excepción: si eres entrenador, guarda en la cuenta de tu alumno el comentario, la rutina, la revisión o el plan de nutrición que tú le envías.",
+1
+],
+[
+"Si abres esta misma página dentro de claude.ai, tus datos se guardan además en un espacio privado de esa página que solo puedes leer tú, y la opinión de la IA sobre una rutina envía a Claude el texto de esa rutina y tu perfil (sexo, edad y peso).",
+1
+],
+[
 "{n}. Base legal, servidores y conservación",
 1
 ],
@@ -8380,7 +6904,7 @@
 1
 ],
 [
-"Última actualización: {n} de octubre de {n}. Texto pendiente de revisión legal.",
+"Última actualización: {n} de diciembre de {n}. Texto pendiente de revisión legal.",
 1
 ],
 [
@@ -8860,7 +7384,7 @@
 1
 ],
 [
-"<A>{n}</A> ejercicios con su técnica, por músculo y material.",
+"<A>{n}</A> ejercicios por músculo y material, <B>{n}</B> con la técnica paso a paso.",
 1
 ],
 [
@@ -9013,10 +7537,6 @@
 ],
 [
 "Press con barra anclada",
-1
-],
-[
-"Elevaciones laterales en máquina",
 1
 ],
 [
@@ -9336,6 +7856,10 @@
 1
 ],
 [
+"“Llega a ser el que eres.”<A>Nietzsche</A>",
+1
+],
+[
 "Nuevo récord: {n} kg de {n}RM estimado",
 1
 ],
@@ -9344,7 +7868,7 @@
 1
 ],
 [
-"“Primero decide qué serías. Después haz lo que tengas que hacer.”<A>Epicteto</A>",
+"“No hables de tus principios: encárnalos.”<A>Epicteto</A>",
 1
 ],
 [
@@ -9508,23 +8032,23 @@
 1
 ],
 [
-"¿Qué significa terminar una serie con RIR {n}?",
+"¿Cómo calcula Nefralis el {n}RM estimado?",
 1
 ],
 [
-"Que has llegado al fallo dos veces",
+"Con la media de Epley y Brzycki, solo con series de {n} a {n} repeticiones",
 1
 ],
 [
-"Que has hecho dos series",
+"Con el peso corporal",
 1
 ],
 [
-"Que te quedaban unas dos repeticiones con buena técnica",
+"Con una prueba máxima obligatoria",
 1
 ],
 [
-"Que has descansado dos minutos",
+"Con la serie más larga",
 1
 ],
 [
@@ -9613,6 +8137,10 @@
 ],
 [
 "Comba: {n} kg × {n}<A/>Comba: {n} kg × {n}<B/>Sombra: {n} kg × {n}<C/>Sombra: {n} kg × {n}<D/>Saco: jab y directo ({n}-{n}): {n} kg × {n}<E/>Saco: jab y directo ({n}-{n}): {n} kg × {n}<F/>Saco: ganchos: {n} kg × {n}<G/>Saco: ganchos: {n} kg × {n}<H/>Saco: entrar y salir: {n} kg × {n}<I/>Saco: entrar y salir: {n} kg × {n}<J/>Saco: combinaciones: {n} kg × {n}<K/>Saco: combinaciones: {n} kg × {n}<L/>Si es un dedo de más, se quedará en tus récords y gráficas. Vuelve y corrígelo, o guarda si es real.",
+1
+],
+[
+"“Un buen carácter no puede ser dañado por injuria alguna.”<A>Marco Aurelio</A>",
 1
 ],
 [
@@ -9972,6 +8500,22 @@
 1
 ],
 [
+"Mi rutina",
+1
+],
+[
+"series por semana",
+1
+],
+[
+"duración",
+1
+],
+[
+"peso movido",
+1
+],
+[
 "Descartar cambios",
 1
 ],
@@ -9996,7 +8540,7 @@
 1
 ],
 [
-"“El destino gobierna el mundo; todo se rige por una ley fija.”<A>Marco Manilio</A>",
+"“Hay cosas que dependen de nosotros y cosas que no dependen de nosotros.”<A>Epicteto</A>",
 1
 ],
 [
@@ -10128,19 +8672,1207 @@
 1
 ],
 [
+"Más limpio en el móvil",
+1
+],
+[
+"En Ejercicios, el buscador y la lista van primero; tu nivel y tu perfil, debajo.",
+1
+],
+[
+"En esta página, la etiqueta solo aparece en las mejoras y los arreglos: lo nuevo ya no lleva una pastilla en cada línea.",
+1
+],
+[
+"Menos trabajo al abrir",
+1
+],
+[
+"Fuera dos barras de progreso ocultas y las cifras que «contaban» al aparecer: el móvil hace menos cálculos al abrir la web.",
+1
+],
+[
+"Las cifras de calorías y macros se formatean con un único formateador: las páginas de alimentos y ejercicios cargan antes.",
+1
+],
+[
+"La portada, al instante",
+1
+],
+[
+"La portada (o la sección del enlace) se ve sin esperar a que cargue el código, y sin fundido la primera vez.",
+1
+],
+[
+"Abre antes",
+1
+],
+[
+"El código y los datos de la web van en un archivo aparte que el navegador guarda: la página pesa un {n} % menos al abrirla.",
+1
+],
+[
+"La portada cuenta los mismos ejercicios que ves al entrar en Ejercicios ({n}, con los de boxeo).",
+1
+],
+[
+"Segunda revisión a fondo",
+1
+],
+[
+"Seguridad: la política de contenido ya no permite código en línea y las cifras de las publicaciones de amigos se tratan siempre como números.",
+1
+],
+[
+"Privacidad: base legal, servidores, conservación y cómo reclamar ante la AEPD; el apartado de la web describe la versión publicada.",
+1
+],
+[
+"En el móvil el asistente está en «Más»: la burbuja ya no tapa botones.",
+1
+],
+[
+"Aprende en una sola columna, Versiones sin cifras de relleno y sin antetítulos en Entrenadores, Gimnasios y Marca.",
+1
+],
+[
+"Arranque más ligero: los fondos, las figuras de los escalones y otras vistas ocultas se cargan al abrirlas.",
+1
+],
+[
+"Más rápida y más limpia",
+1
+],
+[
+"Fuera las partículas y los rayos animados: la portada se queda con el vídeo.",
+1
+],
+[
+"Letras servidas desde la propia web (antes, desde Google) y política de seguridad de contenido.",
+1
+],
+[
+"Titular sin degradados, sin antetítulo y las herramientas como un índice limpio.",
+1
+],
+[
+"Fondo sin imagen por defecto en las herramientas; la foto se puede elegir en Apariencia.",
+1
+],
+[
+"Más datos, mejor orden",
+1
+],
+[
+"{n} alimentos (antes {n}) y {n} ejercicios con su nivel de fuerza (antes {n}).",
+1
+],
+[
+"Tráiler de la app en la portada y en «La app», en lugar del carrusel de pantallas.",
+1
+],
+[
+"Barra: «La app» junto al logo; Entrenadores y Gimnasios a la derecha. «Más» es un menú agrupado.",
+1
+],
+[
+"Rutinas: pestañas con icono y dos grupos (planificar y entrenar). Ejercicios usa todo el ancho.",
+1
+],
+[
+"Menos todavía",
+1
+],
+[
+"Portada en una pantalla: el lema y las tres herramientas. Las capturas pasan a «La app» y los escalones a «La marca».",
+1
+],
+[
+"Barra con solo Calorías, Ejercicios y Rutinas; Entrenadores y Gimnasios van a «Más». El pie, en una línea.",
+1
+],
+[
+"Páginas de alimentos, ejercicios y rutinas: se ve la herramienta y lo demás se despliega al tocar su título.",
+1
+],
+[
+"Ejercicios: filtros de músculo sin iconos y el nivel de fuerza plegado. Rutinas: vista previa sin muñecos.",
+1
+],
+[
+"Calma",
+1
+],
+[
+"Toda la web más pequeña y con menos adornos: sin brillos, sin partículas, sin textos de relleno.",
+1
+],
+[
+"Calorías: un solo buscador y una tabla con kcal, proteína, hidratos y grasa; tu plato y tu objetivo al lado.",
+1
+],
+[
+"Ejercicios: buscador arriba, músculos en una fila y tu nivel de fuerza al lado. La ficha, más corta.",
+1
+],
+[
+"Rutinas: el asistente y el editor caben en una pantalla; el mapa de la semana se pliega.",
+1
+],
+[
+"Portada: las tres herramientas a la vista. La historia de la marca pasa a «Más → La marca».",
+1
+],
+[
+"Intro: mármol con vetas y sombra propia en el busto, y una nave con muros, puerta y cornisa con greca.",
+1
+],
+[
+"Nadie nace esculpido",
+1
+],
+[
+"Al entrar, una brasa parte un bloque de mármol a golpes, aparece el busto y la oscuridad se rompe para dejar ver la portada.",
+1
+],
+[
+"Se ve una vez por visita y se salta con un clic, una tecla o la rueda.",
+1
+],
+[
+"Con «menos movimiento», ahorro de datos o entrando por un enlace directo, la web se abre sin ella.",
+1
+],
+[
+"Barra de arriba más clara",
+1
+],
+[
+"Logo del busto de perfil, el de la app.",
+1
+],
+[
+"Entrenadores y Gimnasios pasan a la barra de arriba, con «La app» a la vista.",
+1
+],
+[
+"El menú «Más» es una lista corta: solo lo que no está ya en la barra.",
+1
+],
+[
+"Una portada más limpia",
+1
+],
+[
+"La portada ya no lleva el buscador de alimentos y ejercicios: se entra directo a Calorías, Ejercicios o Rutinas. El buscador general (lupa o Ctrl+K) sigue igual.",
+1
+],
+[
+"Fuera el botón flotante de volver arriba.",
+1
+],
+[
+"Las tres herramientas, más claras cuando algo no encaja",
+1
+],
+[
+"Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en {n} minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.",
+1
+],
+[
+"Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa». «Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.",
+1
+],
+[
+"Si ningún ejercicio cumple todos los filtros, te dice cuál lo limita y cuántos aparecerían al quitarlo, con un botón para quitarlo.",
+1
+],
+[
+"Importar texto entiende las repeticiones y el descanso («Sentadilla {n} x {n}–{n}, {n} s», «{n}:{n}», «{n} min»), «por lado», «AMRAP», el peso («@ {n} kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.",
+1
+],
+[
+"Compartir por enlace: cada rutina tiene «Enlace». Quien lo abre ve una ficha con autor, fecha, material y días, y decide si la copia. Si ya copió una versión anterior, ve qué ha cambiado. El enlace solo lleva la rutina: nada de tu historial ni de tu cuenta.",
+1
+],
+[
+"Para entrenadores: si tu alumno te avisa desde la app de una pausa planificada, no te sale como «sin registrar nada» mientras dura; lo ves en «En pausa planificada» y, al terminar, los días cuentan desde el final de la pausa.",
+1
+],
+[
+"Plantillas: si usas una plantilla y después cambia, Mis rutinas te lo dice y te enseña qué ha cambiado en ella. Decides tú: una copia nueva con la versión actual o seguir con la tuya, que nunca se toca.",
+1
+],
+[
+"Nuevas páginas para entrenadores personales y gimnasios: qué puedes hacer ya y qué estamos probando o diseñando, función por función.",
+1
+],
+[
+"Para entrenadores: desde la ficha del alumno puedes pedirle una revisión de la semana, con tres preguntas que puedes cambiar y una escala opcional.",
+1
+],
+[
+"«Proponerle una rutina»: si ya le mandaste una con ese nombre, ves en qué quedó y qué cambia frente a esa versión antes de enviarla.",
+1
+],
+[
+"Entrenadores y gimnasios: cada función dice en qué punto está (ya en la web, la estamos probando o en diseño), en lugar de ponerlo todo como «en diseño».",
+1
+],
+[
+"Para entrenadores: en la ficha de cada alumno, «Proponerle una rutina» le manda uno de tus días guardados. Le llega a la app como propuesta y aquí ves si la añadió, te pidió cambios o no le encaja.",
+1
+],
+[
+"Si un alumno deja de compartir sus entrenamientos desde la app, la web deja de enseñarle sus sesiones a su entrenador (antes solo lo respetaba la app). Si no se puede comprobar, tampoco se enseñan.",
+1
+],
+[
+"Para entrenadores: la ficha del alumno enseña las revisiones que le mandaste desde la app, con sus respuestas, el resumen de su semana que él ha podido corregir y si la omitió (omitir no se penaliza).",
+1
+],
+[
+"Cada plantilla dice quién la ha hecho, qué material nombran sus ejercicios (sin adivinar el resto), que sus indicaciones están pendientes de revisión profesional y que «Usar este plan» crea tu copia sin tocar la plantilla ni publicar tu historial.",
+1
+],
+[
+"«Abrir en el generador», en las páginas de cada rutina, abre esa plantilla y no la sección de rutinas en general.",
+1
+],
+[
+"Para entrenadores: la ficha de cada alumno empieza con «Últimos {n} días»: sesiones y series registradas, la semana anterior, ejercicios que cambió y máquinas ocupadas, cada dato con sus fechas (al tocarlas se abre esa sesión). Solo hechos: si no hay registros, dice eso y no que no haya entrenado. Si un cambio se repite, copia la pregunta para hacérsela.",
+1
+],
+[
+"Fichas de ejercicio: «Alternativas» separa el mismo movimiento con otro material, las variantes con el mismo material y, para el mismo músculo, otros movimientos, avisando de que cambian el patrón y su peso no se compara. Las páginas de cada ejercicio enseñan también las rutinas que lo usan y responden «¿Qué puedo hacer en lugar de…?».",
+1
+],
+[
+"Las páginas de rutinas enlazan ahora casi todos sus ejercicios a su ficha: «Press banca» o «Sentadilla» no se reconocían porque el catálogo los llama «Press banca con barra» y «Sentadilla con barra».",
+1
+],
+[
+"Para entrenadores: «Invita a tus alumnos» enseña tu código y copia una invitación lista para enviar. Tu alumno lo escribe en la app (Social → «¿Tienes entrenador?»), ve qué vas a ver de él y te manda la solicitud, aunque no seáis amigos. Llega con la próxima versión de la app.",
+1
+],
+[
+"Para entrenadores: «Cambios que se repiten» avisa cuando un alumno cambia el mismo ejercicio, o lo encuentra ocupado, en dos o más de sus últimas sesiones, y en la ficha de cada sesión se ve qué cambió ese día. «Escribirle la pregunta» deja escrita una pregunta para que la revises antes de guardarla. Hace falta la próxima versión de la app en el móvil del alumno.",
+1
+],
+[
+"Importar texto: «Zancadas {n}x{n} por lado» o «Plancha {n}x{n} s» ya no crean un ejercicio propio con «por lado» o «s» en el nombre, y la fila de cabecera de una hoja no se toma como ejercicio.",
+1
+],
+[
+"En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda. Antes te sacaba de la sección y dejaba el diálogo abierto encima.",
+1
+],
+[
+"Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.",
+1
+],
+[
+"Entrenadores: debajo de «Necesitan un vistazo», las respuestas de tus alumnos a tus indicaciones de las tres últimas semanas, la más reciente primero, con la indicación a la que responden. «Marcar como leída» se guarda solo en este navegador.",
+1
+],
+[
+"Calculadora de calorías: admite coma decimal en el peso ({n}) y, fuera de lo que cubre la fórmula (de {n} a {n} años, de {n} a {n} kg), lo explica en lugar de dar una cifra inventada.",
+1
+],
+[
+"Fuera del gimnasio, el generador avisa de los ejercicios que piden algo más que mancuernas y banco, como una barra de dominadas.",
+1
+],
+[
+"Mis máquinas pasa a «Lo estamos probando»: el historial por máquina ya funciona en la versión de la app que estamos probando.",
+1
+],
+[
+"La revisión del entrenador, también aquí",
+1
+],
+[
+"Si eres entrenador, tu cuenta y la página de entrenadores te dicen qué alumnos necesitan un vistazo, con las mismas tres razones y las mismas frases que la app.",
+1
+],
+[
+"Puedes aplazar una revisión con su motivo (pausa planificada, entrena menos días a propósito o ya lo has hablado). Si al terminar el motivo sigue, el aviso vuelve y te dice por qué.",
+1
+],
+[
+"En los comentarios de cada sesión ves cuándo lo vio tu alumno al empezar a entrenar.",
+1
+],
+[
+"La cuenta de ejemplo enseña también la parte del entrenador.",
+1
+],
+[
+"Los avisos ya no dicen «no ha entrenado»: dicen «no ha registrado ninguna sesión», que es lo que se ve.",
+1
+],
+[
+"Entrenadores, gimnasios y planes",
+1
+],
+[
+"Precios: lo que la app hace hoy, Nefralis Pro con un precio previsto de {n} € al mes y los planes para entrenadores y gimnasios, en diseño.",
+1
+],
+[
+"Gimnasios y comunidad: tus máquinas con sus ajustes y su propio historial, el piloto de sala con códigos QR y la comunidad por etapas, de dos gymbros a retos entre gimnasios.",
+1
+],
+[
+"Entrenadores: lo que ya hace el modo entrenador y lo que viene, con una maqueta de la revisión en el ordenador que usa los mismos avisos que la app.",
+1
+],
+[
+"La portada presenta las tres partes de Nefralis: para ti, para tu entrenador y para tu gimnasio.",
+1
+],
+[
+"El asistente responde sobre precios y gimnasios, y entiende «¿cómo se hace la sentadilla?» como la sentadilla con barra.",
+1
+],
+[
+"Calorías: explora los {n} alimentos, ordénalos por proteína, calorías o proteína por caloría y añádelos al plato con un toque.",
+1
+],
+[
+"Tu plato enseña sus macros en un anillo, cuántas calorías te quedan del día y cuánta proteína llevas.",
+1
+],
+[
+"Tus calorías diarias, repartidas en {n}, {n} o {n} comidas, con la proteína de cada una.",
+1
+],
+[
+"Ejercicios: guarda tus marcas en tu perfil de fuerza y mira tu escalón en cada ejercicio y tu escalón medio.",
+1
+],
+[
+"Rutinas: si aún no tienes ninguna, tres planes para empezar en un toque.",
+1
+],
+[
+"La calculadora de nivel dibuja la escalera de los {n} escalones y marca dónde estás.",
+1
+],
+[
+"En el plato, cada alimento se ajusta con − y + (por unidades cuando las tiene) y lo repetido se suma a su línea.",
+1
+],
+[
+"En el ordenador, los accesos de redes y el asistente van en columna y ya no tapan los botones de la derecha.",
+1
+],
+[
+"Portada: busca un alimento o un ejercicio desde el primer momento y abre su ficha.",
+1
+],
+[
+"Cada alimento enseña su reparto de macros en un anillo, cuánto cubre de lo que se recomienda al día en fibra, minerales y vitamina C, y cuánto ejercicio hace falta para gastar una ración.",
+1
+],
+[
+"Cada ejercicio dibuja la escalera de los {n} escalones con tus kilos en cada peldaño; al escribir tu marca se ilumina el tuyo.",
+1
+],
+[
+"Mi cuenta: tus escalones. Cada marca dice en qué escalón está y cuántos kilos faltan para el siguiente, en Resumen, en Marcas y en la ficha de cada marca.",
+1
+],
+[
+"Entrar: recuperar la contraseña tiene su propio paso, puedes elegir si la sesión se queda abierta en ese navegador, avisa de Bloq Mayús y los errores dicen qué ha pasado.",
+1
+],
+[
+"Si en esta web aún no se puede entrar con Google, se dice antes de pulsar el botón y se ofrece crear una contraseña para la misma cuenta.",
+1
+],
+[
+"El buscador (Ctrl+K) también encuentra alimentos.",
+1
+],
+[
+"Tres grandes pantallas: calorías, ejercicios y rutinas",
+1
+],
+[
+"Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. {n} alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.",
+1
+],
+[
+"Ejercicios: escribe tu marca y mira en qué escalón estás, de Iniciado a Titán, y a cuánta gente que entrena superas.",
+1
+],
+[
+"Cada alimento, cada ejercicio y cada plantilla de rutina tiene ahora su propia página (más de {n} en total), con su calculadora, sus tablas y sus preguntas frecuentes.",
+1
+],
+[
+"Cada alimento trae también fibra, azúcares, sal y minerales. Clasificaciones: más proteína, más proteína por caloría, bajos en calorías, más fibra, ricos en hierro, calcio, potasio y magnesio.",
+1
+],
+[
+"Páginas por músculo (ejercicios de pecho, de espalda…) con el peso que marca un nivel medio y uno alto, y calculadoras de {n}RM y de calorías diarias.",
+1
+],
+[
+"Entrenadores: desde la ficha de un alumno puedes proponerle un plan de nutrición (calorías, macros, agua y nota) y comentar sus últimas sesiones. Le llega a la app y él decide.",
+1
+],
+[
+"La barra superior se centra en las tres pantallas; el resto queda en segundo plano.",
+1
+],
+[
+"Aprende también tiene páginas propias: los {n} principios, {n} guías paso a paso, el glosario y los mitos.",
+1
+],
+[
+"Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.",
+1
+],
+[
+"Diálogos: entran en {n} ms y ahora también salen animados, más rápido de lo que entran. En el móvil son una hoja que sube desde abajo y se cierra arrastrando la cabecera.",
+1
+],
+[
+"La vista previa de redes y el asistente nacen del botón que los abre y se recogen hacia él.",
+1
+],
+[
+"Pestañas de Mi cuenta: el indicador azul viaja de una pestaña a otra, y las cifras de la cabecera cuentan la primera vez que entras.",
+1
+],
+[
+"Tarjetas: sombras en capas, un filo dorado que sigue al cursor por el borde y respuesta al pulsar en todo lo que se puede tocar.",
+1
+],
+[
+"Las listas entran más rápido y con retardos desiguales; lo que cambia mientras escribes ya no se anima.",
+1
+],
+[
+"Ficha de ejercicio con la técnica en tres tarjetas (preparación, ejecución y errores), panel de apariencia que entra como un cajón y buscador que se abre al instante.",
+1
+],
+[
+"En pantallas táctiles los efectos de pasar el ratón ya no se quedan pegados tras tocar. Con «reducir movimiento» se mantiene el fundido y desaparece el desplazamiento.",
+1
+],
+[
+"Tu vida social de Nefralis, en la web",
+1
+],
+[
+"Amigos en directo: al entrar ves quién está entrenando ahora mismo y con qué rutina, tu gymbro destacado y las solicitudes de amistad pendientes.",
+1
+],
+[
+"Muro: tus publicaciones y las últimas de tus amigos (sesiones, series, resúmenes del mes, encuestas y fotos), en orden.",
+1
+],
+[
+"Ranking entre amigos por ejercicio, rutinas que te han enviado (con «Copiar como rutina») y próximos eventos.",
+1
+],
+[
+"Pestaña Perfil: datos de tu cuenta, código de amigo, cambio de contraseña por correo y descarga de todo en JSON.",
+1
+],
+[
+"Diálogos nuevos: entran con suavidad, fondo desenfocado, filo dorado y, en el móvil, suben como una hoja desde abajo.",
+1
+],
+[
+"Más pulido: brillo al pasar por los botones principales, pulsación con respuesta, entrada de cada sección y de cada pestaña, y foco de teclado dorado.",
+1
+],
+[
+"Estatuas de mármol, entrenadores y una cuenta con pestañas",
+1
+],
+[
+"Entrenadores: sección nueva para entrenadores personales, con lo que permite el Modo Entrenador de la app y, con tu cuenta, tus alumnos y sus sesiones en pantalla grande.",
+1
+],
+[
+"Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador). Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.",
+1
+],
+[
+"Barra de accesos fija abajo a la derecha: YouTube, TikTok y la app abren una vista previa dentro de la web antes de salir, y al lado queda el asistente.",
+1
+],
+[
+"El mapa muscular es ahora una estatua de mármol con laurel y pedestal: los músculos trabajados se iluminan sobre la piedra.",
+1
+],
+[
+"Inicio rediseñado: cifras en la portada, siete puertas con imagen para entrar a cada parte de la web, manifiesto a pantalla completa y un cierre nuevo. Menos bloques repetidos.",
+1
+],
+[
+"«Mi cuenta» sale de la barra superior (ya tiene su botón a la derecha) y entra «Entrenadores».",
+1
+],
+[
+"Se retira el botón de pausa de la portada.",
+1
+],
+[
+"Tu cuenta de la app, un asistente y una portada de cine",
+1
+],
+[
+"Mi cuenta: entra con la misma cuenta de la app (correo y contraseña, o Google) y mira tus sesiones serie a serie, el volumen por semana, tus mejores marcas con su progresión, la constancia de seis meses y los músculos trabajados. La web solo lee: no cambia nada de tu cuenta.",
+1
+],
+[
+"Asistente: un botón siempre a mano al que preguntar por la técnica de un ejercicio, un término, una rutina, una cuenta rápida («{n}RM {n}x{n}») o cualquier cosa de la app. Contesta al momento con lo que sabe esta web, sin enviar nada a ningún servidor, y si has entrado responde con tus datos.",
+1
+],
+[
+"Portada con el vídeo de presentación de Nefralis de fondo, la marca en grande y acceso directo a tu cuenta y a las redes.",
+1
+],
+[
+"Barra superior nueva: flota sobre la página, se vuelve de cristal al bajar, marca cuánto llevas leído y muestra tu cuenta.",
+1
+],
+[
+"La app, por dentro: carrusel con las ocho pantallas reales de la app; toca una para verla en grande.",
+1
+],
+[
+"De Iniciado a Titán: los doce escalones de la app con sus figuras.",
+1
+],
+[
+"Redes: YouTube y TikTok con los últimos vídeos, en la portada y en el pie.",
+1
+],
+[
+"Polvo dorado en movimiento por toda la web, que reacciona al cursor y al desplazamiento (se apaga con «Sin animaciones»).",
+1
+],
+[
+"La web ya es una página completa y se publica en su propia dirección, además de dentro de Claude.",
+1
+],
+[
+"Descargar una rutina como archivo funciona directamente desde el navegador.",
+1
+],
+[
+"Copiar y pegar rutinas, y una web con más vida",
+1
+],
+[
+"Pestaña Pegar en Rutinas: pega notas del móvil, códigos de la app o de esta web y mira la rutina montarse en vivo, con cada ejercicio buscado en el catálogo.",
+1
+],
+[
+"Portapapeles de Nefralis: copia un ejercicio, un día o una rutina entera y pégalos en cualquier día («Pegar aquí»), como día nuevo o en Mis rutinas.",
+1
+],
+[
+"Al copiar se lleva también un código NEFRALIS_WEB_V{n} que se pega en otro navegador o se manda por mensaje.",
+1
+],
+[
+"Ctrl+V en cualquier sitio de Rutinas lleva lo pegado a la pestaña Pegar.",
+1
+],
+[
+"Bloques rápidos para pegar: calentamiento de hombro, core en {n} minutos, remate de brazos, pierna exprés, espalda y agarre.",
+1
+],
+[
+"Inicio: cinta con el lema y una demo que escribe una nota y la convierte en rutina.",
+1
+],
+[
+"Las figuras estoicas de la app en Inicio, en la pestaña Pegar y en los bloques.",
+1
+],
+[
+"Aurora del color de acento, luz que sigue al cursor, tarjetas que se encienden, títulos que entran palabra a palabra, confeti al guardar y botón de volver arriba con el progreso.",
+1
+],
+[
+"Indicador que se desliza bajo las pestañas de Rutinas y transiciones más suaves entre secciones.",
+1
+],
+[
+"Test de diez preguntas en Aprende, con la explicación de cada respuesta y tu mejor marca guardada.",
+1
+],
+[
+"RIR por serie en la sesión (opcional): apunta cuántas te quedaban en cada serie.",
+1
+],
+[
+"La sugerencia de peso usa ese RIR: si llegaste arriba del rango dejando {n} o más en reserva, propone un salto mayor.",
+1
+],
+[
+"Modo foco, discos en la sesión y mapa en cada ficha",
+1
+],
+[
+"Modo foco en la sesión: un ejercicio cada vez, deslizando o con las flechas, como en la app. Al completar las series pasa solo al siguiente. Activado de serie en el móvil.",
+1
+],
+[
+"Discos por lado bajo el peso de cada serie en los ejercicios con barra.",
+1
+],
+[
+"Mapa muscular en la ficha de cada ejercicio: principal resaltado y los que ayudan, más suaves.",
+1
+],
+[
+"Una frase de tu mentor al terminar cada sesión.",
+1
+],
+[
+"En el móvil, el descanso va en la barra inferior de la sesión y la cabecera se oculta para dejar sitio al ejercicio.",
+1
+],
+[
+"Indicaciones en la rutina y biblioteca por movimientos",
+1
+],
+[
+"Indicación por ejercicio en el editor (agarre, tempo, pausa…), que aparece durante la sesión y en el texto exportado.",
+1
+],
+[
+"Nota por día en el editor, visible al empezar la sesión de ese día.",
+1
+],
+[
+"Biblioteca: filtro «Puedo hacerlo con» (mancuernas y banco o solo peso corporal) y opción de agrupar por patrón de movimiento.",
+1
+],
+[
+"«Tu año» con plurales correctos y saltos de récord a tamaño de lectura.",
+1
+],
+[
+"Tu año, lectura cómoda y atajos",
+1
+],
+[
+"Historial → Tu año: días entrenados, toneladas con su equivalencia, horas, mejor racha, tu ejercicio, músculo, mes y franja horaria, y tus mayores saltos de récord. Con imagen para compartir.",
+1
+],
+[
+"Apariencia: tamaño del texto (pequeño, normal, grande, muy grande) y «Reducir movimiento», como en los ajustes de la app.",
+1
+],
+[
+"Atajos de teclado: pulsa ? para verlos; Alt + {n}…{n} salta entre secciones.",
+1
+],
+[
+"La pantalla se mantiene encendida durante la sesión si el navegador lo permite.",
+1
+],
+[
+"«Ver técnica en vídeo» en cada ficha de ejercicio.",
+1
+],
+[
+"Comparar dos ejercicios lado a lado: músculos que trabajan, material, tipo, umbrales de nivel con tu peso y tu mejor marca. Desde la ficha o desde la lista de similares.",
+1
+],
+[
+"Barra fija durante la sesión con el progreso de series y el botón Terminar siempre a mano.",
+1
+],
+[
+"Insignias calculadas con tus sesiones (Primer paso, Semana de hierro, Madrugador, Búho, Cazador de récords, Trimestre de acero, Atlas y Espartano), con el progreso de cada una.",
+1
+],
+[
+"Objetivos de fuerza: fíjalos desde la ficha de un ejercicio y mira cuánto te falta y, con tu ritmo de las últimas ocho semanas, una estimación del plazo.",
+1
+],
+[
+"Constancia por semanas seguidas en «Tu semana»: descansar unos días no la rompe.",
+1
+],
+[
+"Los objetivos aparecen en Inicio y en Historial → Récords.",
+1
+],
+[
+"Sesión libre: entrena sin rutina y añade ejercicios sobre la marcha.",
+1
+],
+[
+"Añadir ejercicios a mitad de cualquier sesión.",
+1
+],
+[
+"Repetir tu última sesión con un toque.",
+1
+],
+[
+"Aprende: seis guías paso a paso (primer día, calentamiento general, elegir el primer peso, volver tras un parón, entrenar con poco tiempo y cuándo descargar).",
+1
+],
+[
+"Mis rutinas: mapa muscular, sesiones hechas, última vez y semana del bloque en cada tarjeta.",
+1
+],
+[
+"Tu progreso, a fondo",
+1
+],
+[
+"Historial por pestañas: Resumen, Calendario, Récords, Comparar y Peso corporal.",
+1
+],
+[
+"Calendario mensual de sesiones: toca un día para ver lo que hiciste, con los récords marcados.",
+1
+],
+[
+"Récords: salón de la fama con tus nueve mejores {n}RM estimados, récords por mes y los últimos que has batido.",
+1
+],
+[
+"Comparar periodos: semana, {n} semanas, trimestre o año frente al anterior, métrica a métrica y músculo a músculo.",
+1
+],
+[
+"Peso corporal: apunta tus pesajes, mira la media de {n} días y tu ritmo semanal. Tu perfil usa el último peso.",
+1
+],
+[
+"Copia de seguridad de todos tus datos de la web, restaurar sin duplicar y borrar todo, desde tu perfil.",
+1
+],
+[
+"Primeros pasos en Inicio: perfil, rutina, primera sesión y pasar a la app.",
+1
+],
+[
+"Constructor, planes, taller y versiones, a fondo",
+1
+],
+[
+"Asistente con los días exactos de la semana, preferencia entre peso libre y máquinas, y zonas que te molestan (hombro, rodilla, lumbar, codo, muñeca) para evitar los ejercicios que suelen dar guerra.",
+1
+],
+[
+"Vista previa en vivo mientras respondes: días, series por semana, minutos y mapa muscular de la rutina que va a salir.",
+1
+],
+[
+"Editor con deshacer (también Ctrl+Z), superseries con el eslabón, «Variar ejercicios» por día, días por tiempos y arrastrar y soltar entre días.",
+1
+],
+[
+"Planes con filtros por días, duración, origen y búsqueda, nivel orientativo y cifras en cada tarjeta.",
+1
+],
+[
+"Ficha de cada plan con semana sugerida, mapa muscular, minutos por día y enlace a la ficha de cada ejercicio.",
+1
+],
+[
+"Taller: temporizador de intervalos (EMOM, Tabata, AMRAP y a tu medida), tabla de cargas por RIR y total con puntuación DOTS.",
+1
+],
+[
+"Taller: carga para hoy según repeticiones y RIR, usar tus mejores marcas, discos en kg o libras con los que tengas y cierres, calentamiento con discos por lado y reparto de macros por comida.",
+1
+],
+[
+"Historial de versiones con etiquetas, filtros, buscador y vista conjunta con las novedades de la app.",
+1
+],
+[
+"Transiciones suaves entre secciones y detalles de estética más cercanos a la app.",
+1
+],
+[
+"Bloques de {n} semanas, calentamiento y tu semana",
+1
+],
+[
+"Progresión por bloques: adaptación, carga, carga +, semana fuerte y descarga. El modo Entrenar ajusta series y RIR según la semana.",
+1
+],
+[
+"Calentamiento en la sesión: series de aproximación hasta tu peso de trabajo, con los discos de cada lado.",
+1
+],
+[
+"Notas por ejercicio en la sesión; la próxima vez aparecen junto a la sugerencia de peso.",
+1
+],
+[
+"La ficha de cada ejercicio enseña tu historial: evolución del {n}RM estimado y tus últimas series.",
+1
+],
+[
+"Inicio: «Tu semana», con lo que toca hoy, días hechos frente a planificados y tu última sesión.",
+1
+],
+[
+"Mapa muscular, tarjetas para compartir y buscador",
+1
+],
+[
+"Mapa muscular de frente y de espalda en la biblioteca, el constructor y el historial.",
+1
+],
+[
+"Tarjetas para compartir tu rutina o una sesión en imagen {n} × {n}, como el resumen de la app.",
+1
+],
+[
+"Buscador global con la lupa, Ctrl+K o la tecla /.",
+1
+],
+[
+"Más ejercicios, más fichas y más planes",
+1
+],
+[
+"{n} ejercicios extra que no están en la app: core, cuello, agarre, prehab y cardio por tiempos.",
+1
+],
+[
+"{n} fichas técnicas nuevas con preparación, ejecución y errores frecuentes.",
+1
+],
+[
+"Favoritos en la biblioteca y primero al añadir ejercicios.",
+1
+],
+[
+"Nueve planes nuevos con ejercicios concretos (PHUL, cuatro básicos, glúteo, brazos, core, acondicionamiento, cuello y agarre, calistenia y {n} × {n} min).",
+1
+],
+[
+"Inicio: cómo pasar tu rutina a la app en tres pasos y planes destacados.",
+1
+],
+[
+"Aprende: «Cómo leer tus métricas».",
+1
+],
+[
+"Historial: series hechas por músculo en los últimos {n} días.",
+1
+],
+[
+"En el móvil, las pestañas de Rutinas caben en una fila que se desliza.",
+1
+],
+[
+"Planes, boxeo y paso directo a la app",
+1
+],
+[
+"Pestaña Planes con los de la web y las {n} plantillas de la app.",
+1
+],
+[
+"Pasar a Nefralis: código NEFRALIS_RUTINA_V{n} por día para Rutinas → Importar / Exportar, y texto simple para Importar rutina.",
+1
+],
+[
+"Importar texto: códigos exportados por la app o notas sueltas.",
+1
+],
+[
+"Boxeo en la biblioteca y temporizador de asaltos.",
+1
+],
+[
+"Ejercicios propios, versiones y política de privacidad.",
+1
+],
+[
+"La web se convierte en una herramienta",
+1
+],
+[
+"Constructor de rutinas con panel de análisis en vivo.",
+1
+],
+[
+"Mis rutinas, modo Entrenar con doble progresión, récords y descanso automático.",
+1
+],
+[
+"Historial con volumen semanal, constancia y {n}RM por ejercicio.",
+1
+],
+[
+"Biblioteca con los {n} ejercicios del catálogo de la app.",
+1
+],
+[
+"Aprende y Taller ampliados. Guardado en tu cuenta cuando es posible.",
+1
+],
+[
+"Primera web",
+1
+],
+[
+"Presentación, origen del nombre, manifiesto y ritual.",
+1
+],
+[
+"Móvil interactivo con la app, mentores, insignias y FAQ.",
+1
+],
+[
+"Doce colores de acento y fondos clásicos.",
+1
+],
+[
+"Análisis de comidas con escáner",
+1
+],
+[
+"Al analizar una comida con IA verás un escáner sobre tu foto mientras identifica alimentos, raciones y macros. Puedes cancelarlo y, si vuelves a analizar la misma foto, no gastas otro análisis.",
+1
+],
+[
+"Al revisar el resultado, la IA te da hasta {n} sugerencias sobre ese plato según tu objetivo y te dice cómo de segura está de la estimación.",
+1
+],
+[
+"Hasta {n} análisis de IA al día con tu cuenta.",
+1
+],
+[
+"Las pantallas de añadir, revisar, ver y editar comidas ya no quedan tapadas por los botones de Android.",
+1
+],
+[
+"Insignias renovadas: cada una es ahora una medalla de bronce, plata, oro o platino, y las bloqueadas muestran cuánto te falta. Toca cualquiera para ver cómo se consigue y destácala en tu perfil.",
+1
+],
+[
+"{n} insignias nuevas: Espartano, Atlas, Cazador de récords, Semana de hierro, Trimestre de acero, Madrugador, Búho, Mesa en orden y más. Si ya las cumplías, aparecen solas.",
+1
+],
+[
+"La galería de {n} hitos desaparece: ahora destacas una sola insignia, que sale junto a tu nombre.",
+1
+],
+[
+"Elegir historia, renovado, con {n} nuevas leyendas: Leónidas, Hércules, Aquiles, Atalanta, Milón de Crotona, Ulises, Musashi, el Cid, Viriato, Juana de Arco, Marco Aurelio y más. Las que termines lucen una corona de laurel.",
+1
+],
+[
+"Resumen mensual rehecho: el mes en grande, tus cuatro cifras con ▲/▼ frente al mes anterior, el calendario de constancia a todo lo ancho y tus récords con el antes y el ahora. Descargar, WhatsApp y Otras quedan siempre abajo.",
+1
+],
+[
+"En «Qué sale en la imagen» ya no se cambia el orden: cada parte tiene su sitio y solo la enciendes o la apagas; lo demás se recoloca solo. La imagen Templo luce el nombre del mes en grande.",
+1
+],
+[
+"Añadir comida es más directo: Hacer foto, Galería o Código de barras abren al momento la cámara, la galería o el escáner. Si cancelas, sigues en Nutrición.",
+1
+],
+[
+"«Repetir una comida» te enseña tus últimas comidas y la añade a hoy con un toque.",
+1
+],
+[
+"Gamificación tiene su propio botón (la medalla) en la barra de arriba; Apariencia y tu perfil físico (Datos físicos) están en Ajustes.",
+1
+],
+[
+"Recordatorios y alarmas más limpios: las explicaciones están tras la (i) o la fila «Cómo funcionan…».",
+1
+],
+[
+"Fotos de comidas: si quitas la foto puedes hacer otra o elegirla de la galería (y analizarla con IA), y con el botón de descarga la guardas en tu galería, en Nefralis (a calidad completa si la acabas de hacer con la cámara).",
+1
+],
+[
+"Presentación al abrir: el lema es ahora «Cada día, tres victorias: cuerpo, mente y espíritu.» y CONTINUAR aparece cuando termina la frase.",
+1
+],
+[
+"La racha se enciende al abrirla: la llama prende con un halo cálido y unas brasas, la cifra sube desde cero y tus días entran uno tras otro. Si es tu mejor racha o un hito ({n}, {n}, {n} días…), un anillo dorado lo marca. Con el estilo Sobrio se mueve poco y con el movimiento reducido no se mueve nada.",
+1
+],
+[
+"Alarmas con misiones y Nutrición más clara",
+1
+],
+[
+"Alarmas con misiones: para apagarlas tendrás que resolver cuentas, agitar el móvil o escribir una frase. También hay una de memoria.",
+1
+],
+[
+"Elige cuántas rondas y la dificultad. Mientras la resuelves, la alarma sigue sonando.",
+1
+],
+[
+"Posponer a tu medida: {n}, {n} o {n} minutos y cuántas veces se puede.",
+1
+],
+[
+"Elige el tono de cada alarma, con subida gradual del volumen y vibración opcional.",
+1
+],
+[
+"Ponle una etiqueta (\"Pierna a las {n}\") y saldrá en grande al sonar.",
+1
+],
+[
+"Nutrición enseña solo hoy, con un gráfico de calorías frente a tu rango y tus registros por hora. Los días anteriores, en el Inicio, debajo del peso.",
+1
+],
+[
+"Nutrición más sencilla: sin la fecha arriba, primero el gráfico de calorías, debajo los macros y tu objetivo, y luego tus registros: el agua en vasos que se llenan (o en ml, a mano) y cada comida con su hora, su foto y sus macros.",
+1
+],
+[
+"\"Ajustar\" y \"Mi plan\" ahora son un solo botón, \"Mi plan\": enseña tu plan y desde ahí lo ajustas a mano o guiado, cada uno en su pantalla.",
+1
+],
+[
+"El botón para apuntar tu peso del día está ahora en la barra de abajo de Nutrición.",
+1
+],
+[
+"Tu plan de nutrición, guiado o personalizado, ahora es un rango de calorías (mínimo y máximo) con macros aproximados.",
+1
+],
+[
+"Tu entrenador puede proponerte un plan de nutrición desde tu ficha: te aparece en Nutrición y tú decides si lo aceptas.",
+1
+],
+[
+"Para ahorrar espacio, solo se guardan las fotos de las comidas de hoy (puedes conservarlas todas en Ajustes → Nutrición).",
+1
+],
+[
+"La frase del día se escribe sola, letra a letra, con un aura que respira detrás. Tócala para verla entera.",
+1
+],
+[
+"La frase del día ocupa ahora toda la pantalla, y la cabecera dice siempre el autor de la frase que ves. Todos los mentores tienen ya sus propias frases.",
+1
+],
+[
+"Nueva presentación al abrir la app: el busto de Nefralis, el nombre con su aura y, debajo, la frase del día escribiéndose. Cuando termina se enciende CONTINUAR (toca la pantalla para verla entera). Si quitas la presentación en Ajustes → Apariencia, la frase sale sola como antes.",
+1
+],
+[
+"Tareas sin interruptores: abre Tareas y añade las del día directamente. Un día sin tareas cuenta como día sin tareas apuntadas.",
+1
+],
+[
+"Barra superior renovada: botones redondos más finos y un poco más abajo. A la izquierda, Mi progreso y Recordatorios; a la derecha, Apariencia y Ajustes. Las Novedades están ahora en Ajustes → Información de la app.",
+1
+],
+[
+"Ajustes más limpio: sin lo que ya abres desde la barra de arriba, y con la barra de redes de Nefralis abajo.",
+1
+],
+[
+"Nutrición y una app más ordenada",
+1
+],
+[
+"Nueva pestaña Nutrición: haz una foto a tu comida y la IA calcula calorías y macros. También con código de barras o a mano.",
+1
+],
+[
+"Tu plan de calorías y macros se calcula con lo que Nefralis ya sabe de ti.",
+1
+],
+[
+"Barra superior nueva: Mi progreso y Recordatorios a la izquierda; Novedades y Ajustes a la derecha.",
+1
+],
+[
+"El Inicio es más limpio: cada cosa del día en una fila del mismo tamaño y el detalle al tocarla.",
+1
+],
+[
+"Recordatorios y Alarmas, cada uno en su pantalla.",
+1
+],
+[
+"Ayuda con buscador y envío de diagnóstico.",
+1
+],
+[
+"Misiones semanales que eliges tú.",
+1
+],
+[
+"Fija tus {n} insignias favoritas en el perfil y mira cómo lo ven los demás.",
+1
+],
+[
+"Fondos nuevos de la colección Naturaleza.",
+1
+],
+[
+"La app carga bastante más rápido.",
+1
+],
+[
+"Alarmas de verdad",
+1
+],
+[
+"Los recordatorios pueden sonar como un despertador, con pantalla completa, aunque el móvil esté en silencio.",
+1
+],
+[
+"Si pospones mucho un recordatorio, la app te propone cambiarlo de hora.",
+1
+],
+[
+"Comprobación de permisos para que suenen con la app cerrada.",
+1
+],
+[
+"Tus datos, a salvo",
+1
+],
+[
+"Restaurar una copia de seguridad e importar tu historial desde Strong o Hevy.",
+1
+],
+[
+"Widgets del calendario: hoy, semana y mes.",
+1
+],
+[
+"Bloquear a personas desde su perfil.",
+1
+],
+[
 "Fija objetivos de fuerza desde la ficha de cualquier ejercicio.",
 1
 ],
 [
-"{n} kg × {n}, {n} dic",
-1
-],
-[
 "Récords por mes",
-1
-],
-[
-"dic",
 1
 ],
 [
@@ -10153,10 +9885,6 @@
 ],
 [
 "Peso apuntado. Tu perfil usa ya este peso",
-1
-],
-[
-"mar, {n} dic",
 1
 ],
 [
@@ -10256,7 +9984,7 @@
 1
 ],
 [
-"“Llega a ser el que eres.”<A>Nietzsche</A>",
+"“No importa lo despacio que vayas, siempre que no te detengas.”<A>Confucio</A>",
 1
 ],
 [
@@ -10556,6 +10284,26 @@
 1
 ],
 [
+"Mi año en Nefralis",
+1
+],
+[
+"día entrenando",
+1
+],
+[
+"lo que pesan {n} coches",
+1
+],
+[
+"mi ejercicio",
+1
+],
+[
+"el músculo que más trabajé",
+1
+],
+[
 "Atajos de teclado",
 1
 ],
@@ -10596,59 +10344,255 @@
 1
 ],
 [
+"Pies a la barra con kipping",
+1
+],
+[
+"V-ups",
+1
+],
+[
+"Balanceo hollow",
+1
+],
+[
+"Crunch bicicleta",
+1
+],
+[
+"Crunch en banco declinado",
+1
+],
+[
+"Crunch inverso",
+1
+],
+[
+"Crunch oblicuo lateral",
+1
+],
+[
+"Elevación de piernas en banco",
+1
+],
+[
+"Elevación de piernas tumbado",
+1
+],
+[
+"Pies a la barra",
+1
+],
+[
+"Plancha con toque de hombro",
+1
+],
+[
+"V-ups alternos",
+1
+],
+[
+"Abdominal <A>{n}</A>",
+1
+],
+[
+"Plancha a una pierna",
+1
+],
+[
+"Plancha con brazos estirados",
+1
+],
+[
+"Plancha con disco en la espalda",
+1
+],
+[
+"Plancha con manos elevadas",
+1
+],
+[
+"Plancha con pies elevados",
+1
+],
+[
+"Plancha lateral con pierna elevada",
+1
+],
+[
+"Isométrico de core <A>{n}</A>",
+1
+],
+[
+"Flexiones cerradas",
+1
+],
+[
+"Flexiones <A>{n}</A>",
+1
+],
+[
+"Dominadas agarre ancho",
+1
+],
+[
+"Dominadas con pausa arriba",
+1
+],
+[
+"Dominadas negativas",
+1
+],
+[
+"Dominadas supinas lastradas",
+1
+],
+[
+"Tracción vertical <A>{n}</A>",
+1
+],
+[
+"Superman",
+1
+],
+[
+"Superman con pausa",
+1
+],
+[
+"Hiperextensión con espalda redondeada",
+1
+],
+[
+"Hiperextensión en banco a {n} grados",
+1
+],
+[
+"Hiperextensiones a una pierna",
+1
+],
+[
+"Lumbar <A>{n}</A>",
+1
+],
+[
+"Fondos en banco con pies elevados",
+1
+],
+[
+"Fondos en paralelas lastrados",
+1
+],
+[
+"Fondos <A>{n}</A>",
+1
+],
+[
+"Empuje de cadera <A>{n}</A>",
+1
+],
+[
+"Remo con toalla en la puerta",
+1
+],
+[
+"Remo invertido agarre supino",
+1
+],
+[
+"Remo invertido con pies elevados",
+1
+],
+[
+"Tracción horizontal <A>{n}</A>",
+1
+],
+[
+"Sentadilla pistol asistida",
+1
+],
+[
+"Sentadilla sin peso",
+1
+],
+[
+"Sentadilla <A>{n}</A>",
+1
+],
+[
+"Gemelos en burro",
+1
+],
+[
+"Gemelos <A>{n}</A>",
+1
+],
+[
+"Cadera <A>{n}</A>",
+1
+],
+[
+"Flexión de rodilla <A>{n}</A>",
+1
+],
+[
+"Zancadas sin peso",
+1
+],
+[
+"Zancada <A>{n}</A>",
+1
+],
+[
+"Press declinado <A>{n}</A>",
+1
+],
+[
+"Acondicionamiento <A>{n}</A>",
+1
+],
+[
+"Empuje vertical <A>{n}</A>",
+1
+],
+[
+"Pliometría <A>{n}</A>",
+1
+],
+[
+"Deltoides posterior <A>{n}</A>",
+1
+],
+[
+"Saltos de tijera",
+1
+],
+[
+"Cardio · Peso corporal",
+1
+],
+[
+"Otros <A>{n}</A>",
+1
+],
+[
+"Boxeo <A>{n}</A>",
+1
+],
+[
+"Semana {n}: Mitad de series y RIR {n}–{n}. Recuperas para empezar el siguiente bloque más fuerte.",
+1
+],
+[
 "lado: {n}+{n}",
 1
 ],
 [
-"<A>No exactamente.</A> RIR son las repeticiones en reserva: las que podrías haber hecho con buena técnica al terminar la serie.",
+"{n} acierto",
 1
 ],
 [
-"¿Qué frecuencia por músculo es un buen punto de partida?",
-1
-],
-[
-"Todos los días",
-1
-],
-[
-"Una vez al mes",
-1
-],
-[
-"Una vez cada dos semanas",
-1
-],
-[
-"Dos veces por semana",
-1
-],
-[
-"<A>No exactamente.</A> Con el mismo volumen, repartirlo en dos o más sesiones ayuda a que cada sesión sea de calidad.",
-1
-],
-[
-"¿Cómo calcula Nefralis el {n}RM estimado?",
-1
-],
-[
-"Con una prueba máxima obligatoria",
-1
-],
-[
-"Con la media de Epley y Brzycki, solo con series de {n} a {n} repeticiones",
-1
-],
-[
-"Con el peso corporal",
-1
-],
-[
-"Con la serie más larga",
-1
-],
-[
-"<A>No exactamente.</A> Por eso una serie de {n} kg × {n} puede ser récord aunque tengas {n} kg × {n}.",
+"<A>Correcto.</A> Por eso una serie de {n} kg × {n} puede ser récord aunque tengas {n} kg × {n}.",
 1
 ],
 [
@@ -10660,11 +10604,11 @@
 1
 ],
 [
-"No hace falta descansar",
+"{n} minutos",
 1
 ],
 [
-"{n} minutos",
+"No hace falta descansar",
 1
 ],
 [
@@ -10676,19 +10620,27 @@
 1
 ],
 [
-"¿A partir de qué cantidad de proteína al día suele estabilizarse el beneficio para ganar músculo?",
+"¿Qué frecuencia por músculo es un buen punto de partida?",
 1
 ],
 [
-"No importa la proteína",
+"Una vez al mes",
 1
 ],
 [
-"Alrededor de {n} g por kilo, con margen hasta unos {n}",
+"Dos veces por semana",
 1
 ],
 [
-"<A>No exactamente.</A> Repartida en tres o cuatro comidas. No sustituye el consejo de un dietista-nutricionista.",
+"Todos los días",
+1
+],
+[
+"Una vez cada dos semanas",
+1
+],
+[
+"<A>No exactamente.</A> Con el mismo volumen, repartirlo en dos o más sesiones ayuda a que cada sesión sea de calidad.",
 1
 ],
 [
@@ -10700,11 +10652,11 @@
 1
 ],
 [
-"Solo en pierna",
+"No: pueden aparecer con un estímulo nuevo y su ausencia no significa que no haya servido",
 1
 ],
 [
-"No: pueden aparecer con un estímulo nuevo y su ausencia no significa que no haya servido",
+"Solo en pierna",
 1
 ],
 [
@@ -10716,35 +10668,7 @@
 1
 ],
 [
-"¿En qué consiste una semana de descarga?",
-1
-],
-[
-"No entrenar nada",
-1
-],
-[
-"El doble de series",
-1
-],
-[
-"Mitad de series y RIR {n}–{n}, con los mismos ejercicios",
-1
-],
-[
-"Cambiar todos los ejercicios",
-1
-],
-[
-"<A>No exactamente.</A> Bajas para volver a subir: muchas veces la semana siguiente trae marcas nuevas.",
-1
-],
-[
 "Para ganar músculo, ¿cuántas series semanales por músculo usan con buenos resultados muchas personas?",
-1
-],
-[
-"Da igual el número",
 1
 ],
 [
@@ -10752,31 +10676,11 @@
 1
 ],
 [
-"<A>No exactamente.</A> Más series tienden a dar más hipertrofia, con rendimientos decrecientes. Los principiantes progresan con bastante menos.",
+"Da igual el número",
 1
 ],
 [
-"¿Qué ha encontrado una revisión sobre entrenar al fallo frente a quedarse cerca?",
-1
-],
-[
-"Que no hay diferencias globales significativas, y el fallo cuesta más recuperarse",
-1
-],
-[
-"Que el fallo es peligroso siempre",
-1
-],
-[
-"Que el fallo da el doble de músculo",
-1
-],
-[
-"Que quedarse lejos del fallo es mejor",
-1
-],
-[
-"<A>Correcto.</A> Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso entre estímulo y recuperación.",
+"<A>Correcto.</A> Más series tienden a dar más hipertrofia, con rendimientos decrecientes. Los principiantes progresan con bastante menos.",
 1
 ],
 [
@@ -10792,11 +10696,99 @@
 1
 ],
 [
+"Cada sesión, pase lo que pase",
+1
+],
+[
 "Cuando tienes agujetas",
 1
 ],
 [
-"Cada sesión, pase lo que pase",
+"<A>No exactamente.</A> Primero subes repeticiones dentro del rango; al llegar arriba en todas las series, subes el peso y vuelves abajo.",
+1
+],
+[
+"¿A partir de qué cantidad de proteína al día suele estabilizarse el beneficio para ganar músculo?",
+1
+],
+[
+"Alrededor de {n} g por kilo, con margen hasta unos {n}",
+1
+],
+[
+"No importa la proteína",
+1
+],
+[
+"<A>Correcto.</A> Repartida en tres o cuatro comidas. No sustituye el consejo de un dietista-nutricionista.",
+1
+],
+[
+"¿Qué ha encontrado una revisión sobre entrenar al fallo frente a quedarse cerca?",
+1
+],
+[
+"Que el fallo es peligroso siempre",
+1
+],
+[
+"Que quedarse lejos del fallo es mejor",
+1
+],
+[
+"Que el fallo da el doble de músculo",
+1
+],
+[
+"Que no hay diferencias globales significativas, y el fallo cuesta más recuperarse",
+1
+],
+[
+"<A>No exactamente.</A> Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso entre estímulo y recuperación.",
+1
+],
+[
+"¿Qué significa terminar una serie con RIR {n}?",
+1
+],
+[
+"Que has descansado dos minutos",
+1
+],
+[
+"Que has hecho dos series",
+1
+],
+[
+"Que has llegado al fallo dos veces",
+1
+],
+[
+"Que te quedaban unas dos repeticiones con buena técnica",
+1
+],
+[
+"<A>No exactamente.</A> RIR son las repeticiones en reserva: las que podrías haber hecho con buena técnica al terminar la serie.",
+1
+],
+[
+"¿En qué consiste una semana de descarga?",
+1
+],
+[
+"Cambiar todos los ejercicios",
+1
+],
+[
+"No entrenar nada",
+1
+],
+[
+"El doble de series",
+1
+],
+[
+"Mitad de series y RIR {n}–{n}, con los mismos ejercicios",
 1
 ],
 [
@@ -10804,7 +10796,7 @@
 1
 ],
 [
-"<A>No exactamente.</A> Primero subes repeticiones dentro del rango; al llegar arriba en todas las series, subes el peso y vuelves abajo.",
+"<A>No exactamente.</A> Bajas para volver a subir: muchas veces la semana siguiente trae marcas nuevas.",
 1
 ],
 [
@@ -10824,7 +10816,7 @@
 1
 ],
 [
-"“Lo que no me mata me hace más fuerte.”<A>Nietzsche</A>",
+"“Aprender sin reflexionar es malgastar el esfuerzo.”<A>Confucio</A>",
 1
 ],
 [

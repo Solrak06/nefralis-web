@@ -142,7 +142,7 @@ function wNecesidades(el){
        fórmula de adultos: con un niño de 8 años o 300 kg daba un número que nadie debería seguir. */
     const fuera=RANGO_NEC.filter(([k,a,b])=>!(v[k]>=a&&v[k]<=b));
     $$('.w-in[data-k]',el).forEach(i=>{if(fuera.some(f=>f[0]===i.dataset.k))i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')});
-    if(fuera.length){res.innerHTML=`<p class="w-ayuda w-fuera">Este cálculo cubre ${RANGO_NEC.map(([,a,b,u])=>`de ${a} a ${b} ${u}`).join(', ').replace(/, ([^,]*)$/,' y $1')}. Con ${fuera.map(f=>f[4]).join(' y ')} fuera de ese rango no te damos una cifra: sería inventada.${fuera.some(f=>f[0]==='edad')?' Para menores de 14 años, consulta con su pediatra.':''}</p>`;LS.guardar('necesidades',v);return}
+    if(fuera.length){res.innerHTML=`<p class="w-ayuda w-fuera">Este cálculo cubre ${RANGO_NEC.map(([,a,b,u])=>`de ${a} a ${b} ${u}`).join(', ').replace(/, ([^,]*)$/,' y $1')}. Fuera de ese rango no damos una cifra: sería inventada.${fuera.some(f=>f[0]==='edad')?' Para menores de 14 años, consulta con su pediatra.':''}</p>`;LS.guardar('necesidades',v);return}
     if(!(basal>0)||!(v.peso>0)){res.innerHTML='<p class="w-ayuda">Revisa los datos.</p>';return}
     const lista=COMIDAS[v.comidas],max=Math.max(...lista.map(x=>x[1])),pp=p/lista.length;
     res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Gasto diario <b>${n0(gasto)} kcal</b>${v.obj==='perder'?' · déficit del 15 %':v.obj==='ganar'?' · superávit del 10 %':''}. Estimación con Mifflin-St Jeor: ajústala si tu peso no cambia como esperas en 2-3 semanas.</p>
