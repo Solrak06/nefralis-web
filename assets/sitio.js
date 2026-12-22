@@ -36,13 +36,8 @@ function wGramos(el){
   pinta();
 }
 
-/* ───────── anillo de macros (el mismo dibujo que la ficha de cada alimento) ───────── */
+/* ───────── reparto de las calorías entre proteína, hidratos y grasa, en % ───────── */
 const pcts=(p,h,g)=>{const v=[p*4,h*4,g*9],t=v[0]+v[1]+v[2]||1;return v.map(x=>Math.round(x/t*100))};
-const anillo=(p,h,g,k)=>{
-  const v=[p*4,h*4,g*9],t=v[0]+v[1]+v[2],C=2*Math.PI*52,pc=pcts(p,h,g);let off=0;
-  const arcos=t>0?v.map((x,i)=>{const l=x/t*C,s=`<circle class="${'phg'[i]}" r="52" cx="70" cy="70" stroke-dasharray="${l.toFixed(2)} ${(C-l+.01).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;off+=l;return s}).join(''):'';
-  return `<svg class="w-anillo" viewBox="0 0 140 140" role="img" aria-label="${n0(k)} kcal: ${pc[0]} % proteína, ${pc[1]} % hidratos, ${pc[2]} % grasa"><g transform="rotate(-90 70 70)"><circle class="t" r="52" cx="70" cy="70"/>${arcos}</g><text class="n" x="70" y="76" text-anchor="middle">${n0(k)}</text><text class="u" x="70" y="96" text-anchor="middle">kcal</text></svg>`;
-};
 const barraObj=(n,v,obj,u)=>`<div class="w-ob"><div class="w-ob-t"><span>${n}</span><span><b>${u==='kcal'?n0(v):n1(v)}</b> de ${n0(obj)} ${u}</span></div><div class="w-barra"><i class="${v>obj*1.03?'pasado':''}" style="width:${Math.min(100,obj>0?v/obj*100:0)}%"></i></div></div>`;
 
 /* ───────── plato: buscador de alimentos y suma ───────── */
@@ -52,11 +47,11 @@ async function wPlato(el){
   el.innerHTML=`<div class="w-tit"><b>Tu plato</b></div>
     <div class="w-busca"><label class="s-salto" for="wpB">Busca un alimento</label><input class="s-campo" id="wpB" style="width:100%" type="search" autocomplete="off" placeholder="Busca un alimento" role="combobox" aria-expanded="false" aria-controls="wpS"><div class="w-sug" id="wpS" role="listbox" hidden></div></div>
     <div class="w-rapidos" id="wpQ"></div>
-    <div class="w-plato" id="wpL"></div><div class="w-res" id="wpR" aria-live="polite"></div>`;
+    <div class="w-res" id="wpR" aria-live="polite"></div><div class="w-plato" id="wpL"></div><div class="w-pastillas" id="wpA" hidden><button type="button" data-ac="copiar">Copiar</button><button type="button" data-ac="vaciar">Vaciar</button></div>`;
   let D;try{D=await cargar()}catch(e){el.innerHTML='<p class="w-hueco">No se han podido cargar los alimentos. Recarga la página.</p>';return}
   const porId=Object.fromEntries(D.al.map(a=>[a.id,a]));
   let plato=LS.leer('plato',[]).filter(x=>porId[x.id]);
-  const b=$('#wpB',el),s=$('#wpS',el),Q=$('#wpQ',el),L=$('#wpL',el),R=$('#wpR',el);let act=-1,ops=[];
+  const b=$('#wpB',el),s=$('#wpS',el),Q=$('#wpQ',el),L=$('#wpL',el),R=$('#wpR',el),A=$('#wpA',el);let act=-1,ops=[];
   const objetivo=()=>{const M=LS.leer('metaMacros',null);if(M&&M.k>0)return M;const k=LS.leer('metaKcal',0);return k>0?{k}:null};
   const total=()=>plato.reduce((t,x)=>{const a=porId[x.id],f=x.g/100;t.k+=a.k*f;t.p+=a.p*f;t.h+=a.h*f;t.g+=a.g*f;return t},{k:0,p:0,h:0,g:0});
   const pintaRapidos=()=>{
@@ -65,12 +60,10 @@ async function wPlato(el){
   };
   const pintaTotal=()=>{
     const t=total();dispatchEvent(new CustomEvent('nef-plato-total',{detail:{n:plato.length,k:t.k}}));
-    if(!plato.length){R.innerHTML='';R.hidden=true;return}
-    R.hidden=false;
+    A.hidden=R.hidden=!plato.length;if(!plato.length){R.innerHTML='';return}
     const pc=pcts(t.p,t.h,t.g),M=objetivo();
-    R.innerHTML=`<div class="w-total">${anillo(t.p,t.h,t.g,t.k)}<div class="w-macros">${[['p','Proteína',t.p,pc[0]],['h','Hidratos',t.h,pc[1]],['g','Grasa',t.g,pc[2]]].map(([c,n,gr,p])=>`<div class="w-mac ${c}"><span>${n}</span><b>${n1(gr)} g</b><em>${p} %</em></div>`).join('')}</div></div>`+
-      (M?`<div class="w-obj">${barraObj('Calorías',t.k,M.k,'kcal')}${M.p?barraObj('Proteína',t.p,M.p,'g'):''}<p class="w-meta">${t.k<=M.k?`Te quedan <b>${n0(M.k-t.k)} kcal</b> de tus ${n0(M.k)} diarias.`:`Te pasas <b>${n0(t.k-M.k)} kcal</b> de tus ${n0(M.k)} diarias.`}</p></div>`:'')+
-      `<div class="w-pastillas"><button type="button" data-ac="copiar">Copiar</button><button type="button" data-ac="vaciar">Vaciar</button></div>`;
+    R.innerHTML=`<div class="w-total"><p class="w-kc"><b>${n0(t.k)}</b> kcal</p><div class="macros" role="img" aria-label="${pc[0]} % proteína, ${pc[1]} % hidratos, ${pc[2]} % grasa">${pc.map((p,i)=>p?`<i class="${'phg'[i]}" style="flex-grow:${p}"></i>`:'').join('')}</div><div class="w-macros">${[['p','Proteína',t.p],['h','Hidratos',t.h],['g','Grasa',t.g]].map(([c,n,gr])=>`<div class="w-mac ${c}"><b>${n1(gr)} g</b><span>${n}</span></div>`).join('')}</div></div>`+
+      (M?`<div class="w-obj">${barraObj('Calorías',t.k,M.k,'kcal')}${M.p?barraObj('Proteína',t.p,M.p,'g'):''}<p class="w-meta">${t.k<=M.k?`Te quedan <b>${n0(M.k-t.k)} kcal</b> de tus ${n0(M.k)} diarias.`:`Te pasas <b>${n0(t.k-M.k)} kcal</b> de tus ${n0(M.k)} diarias.`}</p></div>`:'');
   };
   const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n);return `<div class="w-linea" data-i="${i}"><div class="w-n"><a href="${RAIZ}calorias/${a.s}/">${esc(mayus(a.n))}</a><small>${n1(a.p*x.g/100)} g prot.</small></div>
       <div class="w-cant"><button type="button" class="w-paso" data-d="-1" aria-label="Menos ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" min="0" step="5" value="${x.g}" aria-label="Gramos de ${nom}"><span class="w-g" aria-hidden="true">g</span><button type="button" class="w-paso" data-d="1" aria-label="Más ${nom}">+</button></div>
@@ -108,7 +101,7 @@ async function wPlato(el){
     const p=e.target.closest('.w-paso');
     if(p){const l=p.closest('.w-linea'),x=plato[+l.dataset.i],a=porId[x.id],paso=a.u||(x.g>=100?25:10),g=Math.max(0,x.g+(+p.dataset.d)*paso);$('input',l).value=Math.round(g*10)/10;ponGramos(l,g);return}
     const q=e.target.closest('.w-x');if(!q)return;plato.splice(+q.closest('.w-linea').dataset.i,1);guarda();pinta()});
-  R.addEventListener('click',e=>{const a=e.target.closest('[data-ac]');if(!a)return;
+  A.addEventListener('click',e=>{const a=e.target.closest('[data-ac]');if(!a)return;
     if(a.dataset.ac==='vaciar'){plato=[];guarda();pinta()}
     else{const t=total();const txt=plato.map(x=>`${mayus(porId[x.id].n)} · ${n0(x.g)} g · ${n0(porId[x.id].k*x.g/100)} kcal`).join('\n')+`\nTotal: ${n0(t.k)} kcal · P ${n1(t.p)} g · H ${n1(t.h)} g · G ${n1(t.g)} g\n(nefralis)`;
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{a.textContent='Copiado'},()=>{a.textContent='No se ha podido copiar'});setTimeout(()=>{a.textContent='Copiar'},1600)}});
@@ -232,7 +225,7 @@ async function wPerfil(el){
     el.innerHTML=`<div class="w-tit"><b>Tu perfil de fuerza</b><span>${filas.length} ${filas.length===1?'ejercicio':'ejercicios'}</span></div>
       <div class="w-perfil-cab">${img(gi,84)}<div><em>${filas.length>1?'Escalón medio':'Tu escalón'}</em><b>${esc(D.esc[gi])}</b><p>${filas.length>1?`Tu punto fuerte: <strong>${esc(top.e.n)}</strong>${floja&&floja.r.i<top.r.i?` · por subir: ${esc(floja.e.n)}`:''}`:'Guarda más ejercicios para ver tu escalón medio.'}</p></div></div>
       <ul class="w-perfil-lista">${filas.map(f=>`<li>${img(f.r.i,40)}<button type="button" class="w-perfil-n" data-elige="${f.id}"><b>${esc(f.e.n)}</b><small>${esc(D.esc[f.r.i])} · top ${fTop(f.r.top)} % · ${f.peso?`${n1(f.m.kg)} kg × ${n0(f.m.reps)}`:`${n0(f.m.reps)} ${f.e.t===2?'s':'reps'}`}</small></button><span class="w-perfil-esc" aria-hidden="true">${f.r.i+1}</span><button type="button" class="w-x" data-quita="${f.id}" aria-label="Quitar ${esc(f.e.n)} del perfil">×</button></li>`).join('')}</ul>${chips}
-      `;dispatchEvent(new CustomEvent('nef-perfil-total',{detail:{n:filas.length,esc:D.esc[gi]}}));
+      `;dispatchEvent(new CustomEvent('nef-perfil-total',{detail:{n:filas.length,esc:D.esc[gi],l:filas.map(f=>[f.id,f.r.i])}}));
   };
   el.addEventListener('click',e=>{const q=e.target.closest('[data-quita]');if(q){const M=guardadas();delete M[q.dataset.quita];LS.guardar('marcas',M);pinta();dispatchEvent(new Event('nef-marcas'));return}
     const c=e.target.closest('[data-elige]');if(c)dispatchEvent(new CustomEvent('nef-elige',{detail:{id:c.dataset.elige}}))});

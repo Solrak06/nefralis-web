@@ -4845,5 +4845,14 @@
 "Copiado: {y}. Pégalo donde quieras": "Copié : {y}. Colle-le où tu veux",
 "Copiado: {y}. Pégalo en la app": "Copié : {y}. Colle-le dans l'appli",
 "Quitado: {y}. Puedes deshacerlo": "Retiré : {y}. Tu peux annuler",
-"reps": "rép."
+"reps": "rép.",
+"{n} % <A>de las calorías</A>": "{n} % <A>des calories</A>",
+"Frente": "Face",
+"Vaciar": "Vider",
+"Reparto de las calorías de {x}: {n} % proteína, {n} % hidratos y {n} % grasa": "Répartition des calories de {x} : {n} % protéines, {n} % glucides et {n} % lipides",
+"Cada sección tiene su propia pieza de mármol y la herramienta trabaja sobre ella.": "Chaque section a sa propre pièce de marbre, et l'outil travaille dessus.",
+"En Ejercicios, la luz cae en el músculo que eliges. En «Tu fuerza», cuanto más fuerte eres, más se enciende.": "Dans Exercices, la lumière tombe sur le muscle que tu choisis. Dans « Ta force », plus tu es fort, plus il s'allume.",
+"Cada alimento enseña su reparto de proteína, hidratos y grasa en una barra.": "Chaque aliment montre sa répartition de protéines, glucides et lipides dans une barre.",
+"Recortado para que quepa en {n} minutos. Quitados {n} ejercicios.": "Raccourci pour tenir en {n} minutes. {n} exercices retirés.",
+"Recortado para que quepa en {n} minutos. Quitados {n} ejercicios. Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).": "Raccourci pour tenir en {n} minutes. {n} exercices retirés. Si tu préfères une autre coupe, change-la dans l'assistant (« Tout ne rentre pas… Que préfères-tu réduire ? »)."
 }

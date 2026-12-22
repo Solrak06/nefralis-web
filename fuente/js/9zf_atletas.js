@@ -33,17 +33,18 @@ function planAtleta(dep,o=fAtl){
 }
 
 const FASE_ATL={fuera:'fuera de temporada',pre:'en pretemporada',en:'en temporada'};
-const figAtl=dep=>`<span class="tallado" style="--f:url(assets/atletas/${dep.f}.webp)" aria-hidden="true"></span>`;
+/* cada deporte es una metopa del friso: apagada hasta que la señalas (m- pequeña, g- grande) */
+const figAtl=(dep,t='m')=>`<img src="assets/luz/${t}-${dep.f}.webp" alt="" width="${t==='m'?480:960}" height="${t==='m'?480:960}">`;
 
 function pintarAtletas(){
   const raiz=$('#atlRaiz');if(!raiz)return;
   {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1]))fAtl.dep=h[1];history.replaceState(null,'','#atletas')}}
   guardarLS('fAtl',fAtl);
   const dep=ATL.deportes.find(d=>d.id===fAtl.dep);
-  raiz.innerHTML=`<section class="pagina"><div class="wrap cab-dos"><h1>Nefralis for Athletes</h1><p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p></div>
-   <ul class="friso ${dep?'tira':'deportes'}" aria-label="Tu deporte">${ATL.deportes.map(d=>`<li${d.id===fAtl.dep?' class="tuyo"':''}><button type="button" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<b>${d.n}</b></button></li>`).join('')}</ul></section>
-   ${dep?`<section class="wrap atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:''}`;
-  {const s=$('.friso.tira .tuyo',raiz),f=s?.parentNode;if(f&&f.scrollWidth>f.clientWidth)f.scrollLeft=s.offsetLeft-(f.clientWidth-s.offsetWidth)/2}
+  raiz.innerHTML=`<section class="sala-atl${dep?' con-dep':''}"><div class="wrap"><h1>Nefralis for Athletes</h1>${dep?'':'<p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p>'}</div>
+   <ul class="metopas${dep?' tira':''}" aria-label="Tu deporte">${ATL.deportes.map(d=>`<li${d.id===fAtl.dep?' class="tuyo"':''}><button type="button" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<b>${d.n}</b></button></li>`).join('')}</ul></section>
+   ${dep?`<section class="atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:''}`;
+  {const s=$('.metopas.tira .tuyo',raiz),f=s?.parentNode;if(f&&f.scrollWidth>f.clientWidth)f.scrollLeft=s.offsetLeft-(f.clientWidth-s.offsetWidth)/2}
   raiz.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{fAtl.dep=b.dataset.dep;pintarAtletas();$(`#atlRaiz [data-dep="${fAtl.dep}"]`)?.focus({preventScroll:true});$('#atlPlan').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
   raiz.querySelectorAll('select[data-g]').forEach(s=>s.onchange=()=>{const g=s.dataset.g;fAtl[g]=g==='dias'?+s.value:s.value;const y=scrollY;pintarAtletas();scrollTo({top:y,behavior:'auto'});$(`#atlRaiz [data-g="${g}"]`)?.focus({preventScroll:true})});
   const pl=dep&&planAtleta(dep);
@@ -57,17 +58,17 @@ function pintarAtletas(){
 function htmlPlanAtleta(dep){
   const pl=planAtleta(dep),rir=pl.src.r[0]?.ejs[0]?.rir;
   const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(fAtl[g])?' selected':''}>${n}</option>`).join('')}</select>`;
-  return `<aside class="atl-perfil"><div class="tuyo">${figAtl(dep)}</div>
-      <h3 aria-level="2">Lo que pide</h3><ul>${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3 aria-level="2">Lesiones que prevenimos</h3><ul>${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3 aria-level="2">En tu semana</h3><p>${dep.semana}</p><p>${dep.club}</p></aside>
-    <div class="atl-dias"><h2>${dep.n}</h2>
-      <p class="frase"><span>Estoy</span> ${sel('temp',Object.keys(ATL.temporadas).map(k=>[k,FASE_ATL[k]]),'Temporada')}<span>, voy al gimnasio</span> ${sel('dias',[1,2,3,4].map(n=>[n,n===1?'1 día':n+' días']),'Días de gimnasio por semana')} <span>por semana y mi nivel es</span> ${sel('nivel',Object.entries(ATL_NIV).map(([k,n])=>[k,n.toLowerCase()]),'Tu nivel en el gimnasio')}</p>
+  return `<header class="sala sala-dep">${figAtl(dep,'g').replace('<img ','<img class="pieza" ')}<div class="wrap"><h2>${dep.n}</h2>
+      <p class="frase"><span>Estoy</span> ${sel('temp',Object.keys(ATL.temporadas).map(k=>[k,FASE_ATL[k]]),'Temporada')}<span>, voy al gimnasio</span> ${sel('dias',[1,2,3,4].map(n=>[n,n===1?'1 día':n+' días']),'Días de gimnasio por semana')} <span>por semana y mi nivel es</span> ${sel('nivel',Object.entries(ATL_NIV).map(([k,n])=>[k,n.toLowerCase()]),'Tu nivel en el gimnasio')}</p></div></header>
+    <div class="wrap atl-cuerpo"><div class="atl-dias">
       ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
-      ${pl.src.r.map(d=>`<article class="atl-dia"><h3 aria-level="2">${d.n}</h3><ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${BLOQUE_ETQ[x.blq]}</span><b>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</b></li>`}).join('')}</ol></article>`).join('')}
+      ${pl.src.r.map(d=>`<article class="atl-dia"><h3>${d.n}</h3><ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${BLOQUE_ETQ[x.blq]}</span><b>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</b></li>`}).join('')}</ol></article>`).join('')}
       <div class="fila-btns atl-acciones"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">Pasar a la app</button><button type="button" class="btn btn-ter" id="atlVer">Ver la semana y los músculos</button></div>
       <p class="nota">Termina cada serie con ${rir} repeticiones en reserva. Calienta 10 minutos y haz la potencia al principio. Si tienes una lesión o dolor, consulta antes con un profesional.</p>
-    </div>`;
+    </div>
+    <aside class="lado atl-perfil"><h3>Lo que pide</h3><ul>${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3>Lesiones que prevenimos</h3><ul>${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3>En tu semana</h3><p>${dep.semana}</p><p>${dep.club}</p></aside></div>`;
 }
 alEntrar.atletas=pintarAtletas;
 

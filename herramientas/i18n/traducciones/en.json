@@ -5006,5 +5006,14 @@
 "Copiado: {y}. Pégalo donde quieras": "Copied: {y}. Paste it anywhere",
 "Copiado: {y}. Pégalo en la app": "Copied: {y}. Paste it in the app",
 "Quitado: {y}. Puedes deshacerlo": "Removed: {y}. You can undo it",
-"reps": "reps"
+"reps": "reps",
+"{n} % <A>de las calorías</A>": "{n}% <A>of the calories</A>",
+"Frente": "Front",
+"Vaciar": "Clear",
+"Reparto de las calorías de {x}: {n} % proteína, {n} % hidratos y {n} % grasa": "Calorie split of {x}: {n}% protein, {n}% carbs and {n}% fat",
+"Cada sección tiene su propia pieza de mármol y la herramienta trabaja sobre ella.": "Every section has its own marble piece, and the tool works on top of it.",
+"En Ejercicios, la luz cae en el músculo que eliges. En «Tu fuerza», cuanto más fuerte eres, más se enciende.": "In Exercises, the light falls on the muscle you pick. In “Your strength”, the stronger you are, the brighter it gets.",
+"Cada alimento enseña su reparto de proteína, hidratos y grasa en una barra.": "Every food shows its split of protein, carbs and fat in one bar.",
+"Recortado para que quepa en {n} minutos. Quitados {n} ejercicios.": "Trimmed to fit in {n} minutes. {n} exercises removed.",
+"Recortado para que quepa en {n} minutos. Quitados {n} ejercicios. Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).": "Trimmed to fit in {n} minutes. {n} exercises removed. If you prefer a different trim, change it in the assistant (“It doesn't all fit… What would you rather cut?”)."
 }

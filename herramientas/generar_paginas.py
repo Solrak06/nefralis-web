@@ -129,9 +129,28 @@ SOLO = os.environ.get('SOLO', '').split()
 def enlaces(pares, actual=''):
     """lista de enlaces en línea: [(dirección, texto)]"""
     return '<ul class="s-enlaces">' + ''.join(f'<li><a href="{h if h.startswith("#") else "{R}" + h}">{e(t)}</a></li>' for h, t in pares if h != actual) + '</ul>'
-def cab(h1, lead='', lado='', mas='', cl=''):
-    txt = f'{{MIGAS}}<h1{f" class={cl}" if cl else ""}>{h1}</h1>' + (f'<p class="s-lead">{lead}</p>' if lead else '') + mas
-    return '<section class="s-cab"><div class="wrap' + (f' s-con-lado"><div>{txt}</div>{lado}</div></section>' if lado else f'">{txt}</div></section>')
+def pieza(f, w=1248, h=832):
+    """la pieza tallada de cada sección (assets/luz), a la derecha de la cabecera"""
+    dos = f' srcset="{{R}}assets/luz/{f}-m.webp 800w,{{R}}assets/luz/{f}.webp 1248w" sizes="(max-width:800px) 260px,1248px"' if w == 1248 else ''   # copia de 800 px para el móvil
+    return f'<img class="pieza" src="{{R}}assets/luz/{f}.webp"{dos} alt="" width="{w}" height="{h}" fetchpriority="high">'
+CUERPO = json.loads(open(os.path.join(web, 'fuente', 'js', '5c_cuerpo.js'), encoding='utf8').read().split('const CUERPO=', 1)[1].strip().rstrip(';'))
+def estatua(m=''):
+    """la estatua, encuadrada en el músculo y con la luz sobre él; sin músculo, el torso apagado"""
+    cara = 'espalda' if m == 'Trapecio' else next((c for c in ('frente', 'espalda') if m in CUERPO[c]), '' if m else 'frente')
+    if not cara: return pieza('g-boxeo', 960, 960) if m == 'Boxeo' else pieza('entrenar')
+    luz = CUERPO[cara][m][1] if m else []
+    lado, y0 = 860, 40
+    if luz:
+        arr, aba = min(i[2] for i in luz), max(i[2] + i[4] for i in luz)
+        lado = max(820, min(1024, round((aba - arr) * 1.5))); y0 = max(0, min(1536 - lado, round((arr + aba) / 2 - lado * .48)))
+    im = lambda a, x, y, w, h: f'<image href="{{R}}assets/cuerpo/g/{a}.webp" x="{x}" y="{y}" width="{w}" height="{h}"/>'
+    return (f'<svg class="pieza s-est" viewBox="{512 - lado // 2} {y0} {lado} {lado}" aria-hidden="true"><g{" opacity=.5" if luz else ""}>{im(cara, 0, 0, 1024, 1536)}</g>'
+            + ''.join(im(*i) for i in luz) + '</svg>')
+def cab(h1, lead='', lado='', mas='', cl='', pz='', junto=''):
+    """cabecera con su pieza (pz). Si hay herramienta (lado), va en un panel a la derecha y lo primero que se lee (junto), a su izquierda"""
+    txt = f'<h1{f" class={cl}" if cl else ""}>{h1}</h1>' + (f'<p class="s-lead">{lead}</p>' if lead else '') + mas
+    return (f'<section class="s-cab sala">{pz}<div class="wrap">{{MIGAS}}<div class="s-tit">{txt}</div></div></section>\n'
+            + (f'<div class="wrap s-dos"><aside class="lado">{lado}</aside><div class="s-iz">{junto}</div></div>\n' if lado else ''))
 def sec(h2, cuerpo, intro='', ident=''):
     return (f'<section class="s-sec"{f" id={ident}" if ident else ""}><div class="wrap"><div class="s-par"><header><h2>{h2}</h2>{f"<p>{intro}</p>" if intro else ""}</header>'
             f'<div>{cuerpo}</div></div></div></section>\n')
@@ -148,6 +167,7 @@ def directorio(ident, grupos, vacio, buscar):
             f'<div class="con-indice s-dir" id="{ident}"><div class="indice-t" role="tablist">' + ''.join(f'<button type="button" role="tab" aria-selected="{str(not i).lower()}" data-grupo="{g[0]}">{e(g[1])}</button>' for i, g in enumerate(grupos)) + '</div><div>'
             + ''.join(f'<section class="s-grupo" id="{i}"><h3>{e(t)} <span>{n}</span>{x}</h3><div class="s-rejilla">{h}</div></section>' for i, t, n, x, h in grupos) + f'<p class="al-vacio" hidden>{vacio}</p></div></div>')
 # ruta completa y no relativa: un url() dentro de una variable se resuelve desde la hoja de estilos (assets/), no desde la página
+macros = lambda p, h, g, nombre: (lambda t, v: f'<div class="macros" role="img" aria-label="Reparto de las calorías de {e(nombre)}: {v[0]} % proteína, {v[1]} % hidratos y {v[2]} % grasa">' + ''.join(f'<i class="{c}" style="flex-grow:{x}"></i>' for c, x in zip('phg', v) if x) + '</div>')(0, [round(x / ((p * 4 + h * 4 + g * 9) or 1) * 100) for x in (p * 4, h * 4, g * 9)])
 tallado = lambda ruta: f'<span class="tallado" style="--f:url({RAIZ}{ruta})" aria-hidden="true"></span>'
 
 def nombrar_tablas(h):
@@ -295,22 +315,6 @@ ACT = [('andando', 'a 4,8 km/h', 3.5, '<circle cx="12.6" cy="4.2" r="1.9"/><path
 def mins(kcal, met, kg=70):
     m = max(1, round(kcal / (met * 3.5 * kg / 200)))
     return f'{m} min' if m < 60 else f'{m // 60} h {m % 60:02d} min'
-def anillo(p, h, g, k, nombre):
-    """Anillo de macros: tres arcos proporcionales a las calorías de cada macro y las kcal en el centro."""
-    R = 52; C = 2 * 3.141592653589793 * R
-    tot = p * 4 + h * 4 + g * 9
-    arcos = ''; ini = 0.0
-    if tot > 0:
-        for cl, v in (('p', p * 4), ('h', h * 4), ('g', g * 9)):
-            lon = v / tot * C
-            if lon > 0.5:
-                vis = max(0.5, lon - (2.2 if lon > 6 else 0))
-                arcos += f'<circle class="{cl}" cx="70" cy="70" r="{R}" stroke-dasharray="{vis:.2f} {C:.2f}" stroke-dashoffset="{-ini:.2f}" transform="rotate(-90 70 70)"/>'
-            ini += lon
-    pct = [round(x / tot * 100) if tot else 0 for x in (p * 4, h * 4, g * 9)]
-    return (f'<svg viewBox="0 0 140 140" role="img" aria-label="Reparto de las calorías de {e(nombre)}: {pct[0]} % proteína, {pct[1]} % hidratos y {pct[2]} % grasa">'
-            f'<circle class="t" cx="70" cy="70" r="{R}"/>{arcos}<text class="n" x="70" y="73" text-anchor="middle">{n0(k)}</text><text class="u" x="70" y="92" text-anchor="middle">kcal</text></svg>')
-
 CLASIF = [(f'calorias/{x[0]}/', x[1]) for x in RANKINGS]
 def densidad(k): return 'muy bajo en calorías' if k < 60 else 'bajo en calorías' if k < 150 else 'de densidad calórica media' if k < 300 else 'muy denso en calorías'
 for a in AL:
@@ -357,14 +361,13 @@ for a in AL:
     ini = max(0, min(pos - 6, len(grupo) - 11)); cerca = grupo[ini:ini + 11]
     cuerpo = (cab(f'{e(N)}: <em class="s-kcal">{n0(k)} kcal</em>',
                   f'Calorías y macros de <b>{e(a["n"])}</b> por 100 g: <b>{num(p)} g</b> de proteína, <b>{num(h)} g</b> de hidratos y <b>{num(g)} g</b> de grasa.',
-                  f'<div data-w="gramos" data-n="{e(a["n"])}" data-k="{k}" data-p="{p}" data-h="{h}" data-g="{g}" data-u="{u}"></div>',
-                  ('<p class="s-alias"><span>También:</span> ' + ', '.join(f'<span>{e(x)}</span>' for x in a["es"][:5]) + '</p>') if a["es"] else '', 's-al')
-      + sec('Valor nutricional por 100 g',
-            f'<div class="s-nutri"><figure class="s-anillo">{anillo(p, h, g, k, a["n"])}</figure><div>'
-            f'<div class="s-leyenda"><span class="p">Proteína <b>{n0(pct["proteína"])} %</b></span><span class="h">Hidratos <b>{n0(pct["hidratos"])} %</b></span><span class="g">Grasa <b>{n0(pct["grasa"])} %</b></span><small>de las calorías</small></div></div>'
-            f'<div class="s-prosa" style="grid-column:1/-1"><p><b>{e(N)}</b> es {densidad(k)} y {prot_txt}: <b>{num(pk)} g de proteína por cada 100 kcal</b>. La mayor parte de su energía viene de {"la" if domina != "hidratos" else "los"} {domina} ({n0(pct[domina])} %).</p></div></div>')
+                  f'<div data-w="gramos" data-n="{e(a["n"])}" data-k="{k}" data-p="{p}" data-h="{h}" data-g="{g}" data-u="{u}"></div>', pz=pieza('bodegon'), cl='s-al', mas=
+                  ('<p class="s-alias"><span>También:</span> ' + ', '.join(f'<span>{e(x)}</span>' for x in a["es"][:5]) + '</p>') if a["es"] else '', junto=
+        sec('Valor nutricional por 100 g',
+            f'<div class="s-nutri">{macros(p, h, g, a["n"])}<div class="s-mac">' + ''.join(f'<div class="{c}"><b>{num(v)} g</b><span>{t}</span><small>{n0(pct[q])} % <span>de las calorías</span></small></div>' for c, v, t, q in (('p', p, 'Proteína', 'proteína'), ('h', h, 'Hidratos', 'hidratos'), ('g', g, 'Grasa', 'grasa'))) + '</div>'
+            f'<div class="s-prosa"><p><b>{e(N)}</b> es {densidad(k)} y {prot_txt}: <b>{num(pk)} g de proteína por cada 100 kcal</b>. La mayor parte de su energía viene de {"la" if domina != "hidratos" else "los"} {domina} ({n0(pct[domina])} %).</p></div></div>')
       + sec(f'Calorías de {e(a["n"])} según la cantidad', tabla('<th>Cantidad</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th>', cant_filas)
-            + f'<p class="nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f"""Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> (SR Legacy, dominio público)."""}</p>')
+            + f'<p class="nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f"""Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> (SR Legacy, dominio público)."""}</p>'))
       + mas + quemar + ANUNCIO
       + sec(f'{e(a["gr"])}: comparativa', tabla_al(cerca, yo=a) + enlaces([(f'calorias/#{slug(a["gr"])}', f'{a["gr"]} ({len(grupo)})')]),
             f'Por 100 g, de menos a más calorías. Ocupa el puesto {pos} de {len(grupo)}.')
@@ -376,7 +379,7 @@ for a in AL:
 
 for s, corto, titulo, clave, filtro, extra, intro in RANKINGS:
     lista = sorted([a for a in AL if filtro(a)], key=clave)[:50]
-    cuerpo = (cab(e(titulo), e(intro)) + f'<section class="s-sec"><div class="wrap">{tabla_al(lista, extra, True)}<p class="nota">{FUENTE}</p></div></section>\n' + ANUNCIO
+    cuerpo = (cab(e(titulo), e(intro), pz=pieza('bodegon')) + f'<section class="s-sec"><div class="wrap">{tabla_al(lista, extra, True)}<p class="nota">{FUENTE}</p></div></section>\n' + ANUNCIO
               + sec('Clasificaciones', enlaces(CLASIF, f'calorias/{s}/')))
     pagina(f'calorias/{s}/', 'calorias', f'{titulo} (tabla) | Nefralis', f'{titulo}: tabla de {len(lista)} alimentos con sus calorías, proteína, hidratos y grasa. {intro}'[:158],
            cuerpo, [('Calorías', 'calorias/'), (corto, f'calorias/{s}/')])
@@ -389,18 +392,14 @@ fq, fld = faq([
 pagina('calorias/', 'calorias', 'Calorías y macros de los alimentos: tabla y calculadora | Nefralis',
        f'Tabla de calorías de {len(AL)} alimentos y platos españoles con proteína, hidratos y grasa. Suma tu comida, calcula tus calorías diarias y tus macros. Sin cuenta.',
        cab('Calorías y macros de <em>lo que comes</em>', f'Busca un alimento, suma tu plato y compáralo con lo que necesitas. <b>{len(AL)} alimentos y platos</b>.', '<div data-w="plato"></div>',
-           enlaces([('calorias/calculadora-calorias-diarias/', 'Calculadora de calorías diarias y macros')]))
+           enlaces([('calorias/calculadora-calorias-diarias/', 'Calculadora de calorías diarias y macros')]), pz=pieza('bodegon'), junto=
+         ancha('Tabla de calorías por alimento', '<div style="margin-top:32px">' + directorio('dirAl', [(slug(g), g, sum(1 for a in AL if a['gr'] == g), '', ''.join(fila_al(a) for a in sorted((a for a in AL if a['gr'] == g), key=lambda a: slug(a['n'])))) for g in ORDEN_G],
+               'Ningún alimento coincide.', ('Filtrar alimentos', 'Filtrar la tabla: queso, arroz, lentejas…')) + f'</div><p class="nota">{FUENTE}</p>', 'Kilocalorías por 100 g.'))
        + ANUNCIO
-       + ancha('Tabla de calorías por alimento', '<div style="margin-top:32px">' + directorio('dirAl', [(slug(g), g, sum(1 for a in AL if a['gr'] == g), '', ''.join(fila_al(a) for a in sorted((a for a in AL if a['gr'] == g), key=lambda a: slug(a['n'])))) for g in ORDEN_G],
-               'Ningún alimento coincide.', ('Filtrar alimentos', 'Filtrar la tabla: queso, arroz, lentejas…')) + f'</div><p class="nota">{FUENTE}</p>', 'Kilocalorías por 100 g.')
        + sec('Clasificaciones', '<div class="s-rejilla">' + ''.join(f'<a class="s-item" href="{{R}}{h}"><b>{e(t)}</b></a>' for h, t in CLASIF) + '</div>')
        + fq, [('Calorías', 'calorias/')], [fld])
 
 # ─────────── EJERCICIOS ───────────
-def musculo(m):
-    """el dibujo del músculo, el mismo que usa la app"""
-    f = f'assets/musculos/{slug(m)}.webp'
-    return f'<img class="s-musculo" src="{{R}}{f}" alt="" width="224" height="224">' if os.path.exists(os.path.join(web, f)) else ''
 uni = lambda x: ('kg', 'reps', 's')[x['t0']]
 def umbral(x, sexo, i, pc):
     b = (x['uh'] if sexo == 'h' else x['um'])[i]
@@ -460,13 +459,13 @@ for x in EJ:
     rutinas_con = sec(f'Rutinas con {e(n)}', filas([(f'rutinas/{q["s"]}/', q['n'], q['d'], f'{len(q["r"])} {"sesión" if len(q["r"]) == 1 else "sesiones"}') for q in en_pl[:6]])) if en_pl else ''
     con_musc = sum(1 for y in EJ if y['m'] == x['m']) >= 3
     datos_ = (f'<ul class="s-datos"><li><a href="{{R}}ejercicios/{"ejercicios-de-" + slug(x["m"]) + "/" if con_musc else "#" + slug(x["m"])}">{e(x["m"])}</a></li><li>{EQ[x["eq"]]}</li><li>{"Peso y repeticiones" if t == 0 else "Repeticiones" if t == 1 else "Tiempo"}</li>'
-              + (f'<li><a href="{{R}}ejercicios/{base["s"]}/">Variante de {e(base["n"].lower())}</a></li>' if base else '') + '</ul>' + musculo(x['m']))
-    cuerpo = (cab(e(N), e(x['d']), f'<div data-w="fuerza" data-id="{x["id"]}"></div>', datos_)
-      + tecnica
+              + (f'<li><a href="{{R}}ejercicios/{base["s"]}/">Variante de {e(base["n"].lower())}</a></li>' if base else '') + '</ul>')
+    cuerpo = (cab(e(N), e(x['d']), f'<div data-w="fuerza" data-id="{x["id"]}"></div>', datos_, pz=estatua(x['m']), junto=
+        tecnica
       + sec(f'¿Cuánto {e(n)} es mucho? Niveles por {que}',
             tabla(f'<th>Escalón</th><th>Top</th><th>Hombre{" · 80 kg" if t == 0 else ""}</th><th>Mujer{" · 65 kg" if t == 0 else ""}</th><th>Tú</th>', fs, ' data-tabla-escalones' + (' data-ratio=1' if t == 0 else ''))
             + f'<p class="nota"><span data-tabla-pie>{"La columna «Tú» usa los datos de la calculadora." if t == 0 else ""}</span> <span>Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.</span></p>',
-            f'Los 12 escalones de Nefralis, de Iniciado a Titán. «Top» es el porcentaje de quienes entrenan que alcanza ese escalón.{" Los kilos son de 1RM y cambian con tu peso corporal." if t == 0 else ""}')
+            f'Los 12 escalones de Nefralis, de Iniciado a Titán. «Top» es el porcentaje de quienes entrenan que alcanza ese escalón.{" Los kilos son de 1RM y cambian con tu peso corporal." if t == 0 else ""}'))
       + porpeso + ANUNCIO + variantes + rutinas_con + fq)
     pagina(f'ejercicios/{x["s"]}/', 'ejercicios', f'{N}: técnica y niveles de fuerza | Nefralis',
            (f'{N}: cuánto deberías levantar según tu peso (nivel medio: {medio} con 80 kg), ' if t == 0 else f'{N}: cuántas {"repeticiones" if t == 1 else "segundos"} son un buen nivel (medio: {medio}), ') + f'{"técnica paso a paso, " if f else ""}músculo trabajado ({x["m"].lower()}) y variantes.',
@@ -485,8 +484,8 @@ def _grupo_m(m):
 pagina('ejercicios/', 'ejercicios', 'Ejercicios de gimnasio: técnica y niveles de fuerza por peso | Nefralis',
        f'{len(EJ)} ejercicios con sus variantes y sus niveles de fuerza. Calcula tu 1RM, descubre en qué escalón estás y a qué porcentaje de quienes entrenan superas.',
        cab('¿Cuánto <em>deberías levantar</em>?', f'Elige un ejercicio, escribe tu marca y mira en qué escalón estás y a cuánta gente superas. <b>{len(EJ)} ejercicios.</b>', '<div data-w="fuerza"></div>',
-           enlaces([('ejercicios/calculadora-1rm/', 'Calculadora de 1RM')]))
-       + sec('Tus marcas, escalón a escalón', '<div data-w="perfil"></div>', 'Guarda tu marca en varios ejercicios y verás tu escalón en cada uno, tu punto fuerte y tu escalón medio. Se queda en este navegador: no hace falta cuenta.')
+           enlaces([('ejercicios/calculadora-1rm/', 'Calculadora de 1RM')]), pz=estatua(), junto=
+         sec('Tus marcas, escalón a escalón', '<div data-w="perfil"></div>', 'Guarda tu marca en varios ejercicios y verás tu escalón en cada uno, tu punto fuerte y tu escalón medio. Se queda en este navegador: no hace falta cuenta.'))
        + ancha('Todos los ejercicios, por músculo', '<div style="margin-top:32px">' + directorio('dirEj', [_grupo_m(m) for m in MUSCULOS], 'Ningún ejercicio coincide.', ('Filtrar ejercicios', 'Filtrar: press, sentadilla, mancuernas, bíceps…')) + '</div>')
        + ANUNCIO + fq, [('Ejercicios', 'ejercicios/')], [fld])
 
@@ -525,7 +524,8 @@ for p in PL:
         (f'¿Cuántos días tiene la rutina {p["n"]}?', f'{len(p["r"])} {"sesión distinta" if len(p["r"]) == 1 else "sesiones distintas"}, con {total_ej} ejercicios en total. {p["d"]}'),
         ('¿Cuántas repeticiones hago?', 'La plantilla fija los ejercicios y las series. Como referencia general: 5-8 repeticiones para fuerza, 8-12 para ganar músculo y 12-20 en ejercicios de aislamiento, dejando 1-3 repeticiones en reserva.' if not boxeo else 'En las sesiones por tiempos no se cuentan repeticiones: se trabaja durante el asalto y se descansa el tiempo indicado.'),
         ('¿Puedo cambiar ejercicios?', 'Sí. Ábrela en el generador de rutinas de la web para cambiar ejercicios, días y series, y pásala a la app para entrenar con ella.')])
-    cuerpo = (cab(e(p['n']), e(p['d']), mas=f'<div class="fila-btns"><a class="btn btn-pri" href="{{R}}#plan=a_{p["id"]}">Abrir en el generador</a><a class="btn btn-sec" href="{{R}}rutinas/">Más rutinas</a></div>{ficha_pl}')
+    cuerpo = (cab(e(p['n']), e(p['d']), mas=f'<div class="fila-btns"><a class="btn btn-pri" href="{{R}}#plan=a_{p["id"]}">Abrir en el generador</a><a class="btn btn-sec" href="{{R}}rutinas/">Más rutinas</a></div>', pz=pieza('g-boxeo', 960, 960) if boxeo else pieza('rutinas'))
+              + f'<div class="wrap">{ficha_pl}</div>'
               + sec('La rutina, día a día', dias, 'Entra en cada ejercicio para ver qué peso corresponde a tu nivel.' if not boxeo else 'Sesiones por asaltos: trabajo y descanso en minutos.')
               + ANUNCIO + fq)
     pagina(f'rutinas/{p["s"]}/', 'rutinas', f'Rutina {p["n"]}: ejercicios y series día a día | Nefralis',
@@ -539,7 +539,7 @@ fq, fld = faq([
 pagina('rutinas/', 'rutinas', 'Rutinas de gimnasio: plantillas y generador | Nefralis',
        f'{len(PL)} rutinas listas (push pull legs, torso-pierna, full body, 5x5, calistenia, en casa, boxeo) con ejercicios y series, y un generador según tus días y tu objetivo.',
        cab('Tu rutina, <em>hecha en un minuto</em>', f'Dinos cuántos días entrenas, tu objetivo y el material que tienes: el generador monta la semana y puedes cambiar cada ejercicio. O empieza por una de las <b>{len(PL)} plantillas</b>.',
-           mas='<div class="fila-btns"><a class="btn btn-pri" href="{R}#rutinas">Generar mi rutina</a></div>')
+           mas='<div class="fila-btns"><a class="btn btn-pri" href="{R}#rutinas">Generar mi rutina</a></div>', pz=pieza('rutinas'))
        + ancha('Plantillas listas para entrenar', filas([(f'rutinas/{p["s"]}/', p['n'], p['d'], f'{len(p["r"])} {"sesión" if len(p["r"]) == 1 else "sesiones"} · {sum(len(d["ejs"]) for d in p["r"])} ejercicios') for p in PL]))
        + ANUNCIO + fq, [('Rutinas', 'rutinas/')], [fld])
 
@@ -560,7 +560,7 @@ for m in sorted(CON_PAGINA):
         ('¿Qué significa «nivel medio»?', 'Es el escalón Hoplita de Nefralis: la marca que alcanza la mitad de quienes entrenan. En ejercicios con peso es el 1RM; en los de peso corporal, repeticiones seguidas. «Nivel alto» es Gladiador, el 10 % mejor.')])
     pagina(f'ejercicios/ejercicios-de-{slug(m)}/', 'ejercicios', f'Ejercicios de {ml}: {len(lista)} ejercicios con sus niveles de fuerza | Nefralis',
            f'{len(lista)} ejercicios de {ml} con barra, mancuernas, máquina, polea y peso corporal. Cada uno con el peso que marca un nivel medio y un nivel alto.',
-           cab(f'Ejercicios de <em>{e(ml)}</em>', f'Todos los ejercicios de {e(ml)} del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.', musculo(m))
+           cab(f'Ejercicios de <em>{e(ml)}</em>', f'Todos los ejercicios de {e(ml)} del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.', pz=estatua(m))
            + sec(f'Los {len(lista)} ejercicios de {e(ml)}', tablas, 'Nivel medio = escalón Hoplita (top 50 %); nivel alto = Gladiador (top 10 %). Baremo propio de la app Nefralis, orientativo.') + ANUNCIO + fq
            + sec('Todos los ejercicios, por músculo', enlaces([(f'ejercicios/ejercicios-de-{slug(o)}/', o) for o in MUSCULOS if o in CON_PAGINA and o != m])),
            [('Ejercicios', 'ejercicios/'), (f'Ejercicios de {ml}', f'ejercicios/ejercicios-de-{slug(m)}/')], [fld])
@@ -574,8 +574,8 @@ fq, fld = faq([
 pagina('ejercicios/calculadora-1rm/', 'ejercicios', 'Calculadora de 1RM: repetición máxima y porcentajes | Nefralis',
        'Calcula tu 1RM (repetición máxima) a partir del peso y las repeticiones con las fórmulas de Epley y Brzycki, y la tabla de porcentajes para programar tus series.',
        cab('Calculadora de <em>1RM</em>', 'Escribe el peso y las repeticiones de tu mejor serie y obtén tu repetición máxima estimada y los kilos de cada porcentaje.', '<div data-w="rm"></div>',
-           enlaces([('ejercicios/', '¿En qué nivel estoy?'), ('ejercicios/press-banca-con-barra/', 'Niveles de press banca'), ('ejercicios/sentadilla-con-barra/', 'Niveles de sentadilla')]))
-       + sec('Cómo usar tu 1RM', '<div class="s-prosa"><p><b>Fuerza:</b> series de 1 a 5 repeticiones entre el 85 y el 95 % de tu 1RM, con descansos largos.</p><p><b>Músculo:</b> series de 6 a 12 repeticiones entre el 65 y el 85 %, cerca del fallo.</p><p><b>Resistencia:</b> más de 12 repeticiones por debajo del 65 %.</p><p>Vuelve a calcularlo cada pocas semanas: si con el mismo peso haces más repeticiones, tu 1RM ha subido.</p></div>')
+           enlaces([('ejercicios/', '¿En qué nivel estoy?'), ('ejercicios/press-banca-con-barra/', 'Niveles de press banca'), ('ejercicios/sentadilla-con-barra/', 'Niveles de sentadilla')]), pz=pieza('entrenar'), junto=
+         sec('Cómo usar tu 1RM', '<div class="s-prosa"><p><b>Fuerza:</b> series de 1 a 5 repeticiones entre el 85 y el 95 % de tu 1RM, con descansos largos.</p><p><b>Músculo:</b> series de 6 a 12 repeticiones entre el 65 y el 85 %, cerca del fallo.</p><p><b>Resistencia:</b> más de 12 repeticiones por debajo del 65 %.</p><p>Vuelve a calcularlo cada pocas semanas: si con el mismo peso haces más repeticiones, tu 1RM ha subido.</p></div>'))
        + ANUNCIO + fq,
        [('Ejercicios', 'ejercicios/'), ('Calculadora de 1RM', 'ejercicios/calculadora-1rm/')], [fld])
 fq, fld = faq([
@@ -586,8 +586,8 @@ fq, fld = faq([
 pagina('calorias/calculadora-calorias-diarias/', 'calorias', 'Calculadora de calorías diarias y macros | Nefralis',
        'Calcula cuántas calorías necesitas al día para perder, mantener o ganar peso, y tu reparto de proteína, hidratos y grasa. Fórmula de Mifflin-St Jeor. Sin cuenta.',
        cab('Calorías diarias y <em>macros</em>', 'Tu gasto diario, las calorías de tu objetivo y cuánta proteína, hidratos y grasa te tocan. Después, suma tus comidas en el analizador.', '<div data-w="necesidades"></div>',
-           enlaces([('calorias/', 'Analizar una comida'), ('calorias/alimentos-con-mas-proteina-por-caloria/', 'Más proteína por caloría')]))
-       + sec('Cómo se calcula', '<div class="s-prosa"><p><b>Metabolismo basal (Mifflin-St Jeor):</b> 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad, más 5 en hombres o menos 161 en mujeres.</p><p><b>Gasto diario:</b> el basal multiplicado por tu actividad: 1,2 sedentario, 1,375 ligero, 1,55 moderado, 1,725 alto y 1,9 muy alto.</p><p><b>Objetivo:</b> un 15 % menos para perder y un 10 % más para ganar.</p><p>Es un punto de partida. Pésate varios días por semana y, si en 2-3 semanas el peso no se mueve como esperas, sube o baja 100-200 kcal.</p></div>')
+           enlaces([('calorias/', 'Analizar una comida'), ('calorias/alimentos-con-mas-proteina-por-caloria/', 'Más proteína por caloría')]), pz=pieza('bodegon'), junto=
+         sec('Cómo se calcula', '<div class="s-prosa"><p><b>Metabolismo basal (Mifflin-St Jeor):</b> 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad, más 5 en hombres o menos 161 en mujeres.</p><p><b>Gasto diario:</b> el basal multiplicado por tu actividad: 1,2 sedentario, 1,375 ligero, 1,55 moderado, 1,725 alto y 1,9 muy alto.</p><p><b>Objetivo:</b> un 15 % menos para perder y un 10 % más para ganar.</p><p>Es un punto de partida. Pésate varios días por semana y, si en 2-3 semanas el peso no se mueve como esperas, sube o baja 100-200 kcal.</p></div>'))
        + ANUNCIO + fq,
        [('Calorías', 'calorias/'), ('Calculadora de calorías diarias', 'calorias/calculadora-calorias-diarias/')], [fld])
 
@@ -599,7 +599,7 @@ _TODO_AP = [(f'aprende/{x["s"]}/', x['t']) for x in AP['PRINCIPIOS'] + AP['GUIAS
 otros_ap = lambda actual: sec('Principios y guías', enlaces(_TODO_AP, f'aprende/{actual}/'))
 for i, x in enumerate(AP['PRINCIPIOS']):
     pagina(f'aprende/{x["s"]}/', 'aprende', f'{x["t"]}: qué es y cómo aplicarlo al entrenar | Nefralis', f'{x["t"]}. {x["r"]} {x["ev"]}'[:157].rsplit(' ', 1)[0] + '…',
-           cab(e(x['t']), e(x['r']))
+           cab(e(x['t']), e(x['r']), pz=pieza('aprende'))
            + sec('Qué dice la evidencia', f'<div class="s-prosa"><p>{e(x["ev"])}</p></div>')
            + sec('Cómo aplicarlo', '<ul class="s-lista">' + ''.join(f'<li>{e(a)}</li>' for a in x['ap']) + '</ul>')
            + (sec('En la app de Nefralis', f'<div class="s-prosa"><p>{e(x["app"])}</p></div>') if x.get('app') else '')
@@ -609,24 +609,24 @@ for x in AP['GUIAS']:
     ld = {'@context': 'https://schema.org', '@type': 'HowTo', 'name': x['t'], 'description': x['r'], 'step': [{'@type': 'HowToStep', 'name': a, 'text': b} for a, b in x['pasos']]}
     pasos = ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in x['pasos'])
     pagina(f'aprende/{x["s"]}/', 'aprende', f'{x["t"]}: guía paso a paso | Nefralis', (f'{x["t"]}. {x["r"]} ' + ' '.join(a + '.' for a, _ in x['pasos']))[:157].rsplit(' ', 1)[0] + '…',
-           cab(e(x['t']), e(x['r'])) + sec('Paso a paso', f'<ol class="guia-pasos">{pasos}</ol>') + ANUNCIO + otros_ap(x['s']),
+           cab(e(x['t']), e(x['r']), pz=pieza('aprende')) + sec('Paso a paso', f'<ol class="guia-pasos">{pasos}</ol>') + ANUNCIO + otros_ap(x['s']),
            [('Aprende', 'aprende/'), (x['t'], f'aprende/{x["s"]}/')], [ld])
 ld = {'@context': 'https://schema.org', '@type': 'DefinedTermSet', 'name': 'Glosario de entrenamiento de fuerza', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in AP['GLOSARIO']]}
 terminos = ''.join(f'<div class="termino" id="{slug(a)}"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in AP['GLOSARIO'])
 pagina('aprende/glosario/', 'aprende', 'Glosario de gimnasio: 1RM, RIR, RPE, volumen y más | Nefralis',
        f'Glosario de entrenamiento de fuerza: {len(AP["GLOSARIO"])} términos explicados en una frase. Qué es el 1RM, el RIR, el RPE, una serie efectiva, la doble progresión, una descarga…',
-       cab('Glosario de <em>gimnasio</em>', 'Las palabras que oyes en la sala, explicadas en una frase.')
+       cab('Glosario de <em>gimnasio</em>', 'Las palabras que oyes en la sala, explicadas en una frase.', pz=pieza('aprende'))
        + f'<section class="s-sec"><div class="wrap"><dl class="glosario">{terminos}</dl></div></section>' + ANUNCIO + otros_ap('glosario'),
        [('Aprende', 'aprende/'), ('Glosario', 'aprende/glosario/')], [ld])
 mitos = ''.join(f'<div><dt>«{e(m)}»</dt><dd><p>{e(ex)}</p><p><b>Pruébalo:</b> {e(ac)}</p></dd></div>' for c, m, ex, ac in AP['MITOS'])
 pagina('aprende/mitos/', 'aprende', 'Mitos del gimnasio: lo que dice la evidencia | Nefralis',
        'Mitos frecuentes del gimnasio y lo que dice la evidencia: entrenar al fallo, las agujetas y más. Cada uno, con algo concreto que puedes probar.',
-       cab('Mitos del <em>gimnasio</em>', 'Frases que se repiten en la sala y lo que se sabe de verdad.')
+       cab('Mitos del <em>gimnasio</em>', 'Frases que se repiten en la sala y lo que se sabe de verdad.', pz=pieza('aprende'))
        + f'<section class="s-sec"><div class="wrap"><dl class="preguntas s-mitos">{mitos}</dl></div></section>' + ANUNCIO + otros_ap('mitos'),
        [('Aprende', 'aprende/'), ('Mitos', 'aprende/mitos/')])
 pagina('aprende/', 'aprende', 'Aprende a entrenar: principios, guías y glosario | Nefralis',
        f'Los {len(AP["PRINCIPIOS"])} principios del entrenamiento de fuerza, {len(AP["GUIAS"])} guías paso a paso para empezar, un glosario y los mitos más repetidos. Claro y sin ruido.',
-       cab('Ciencia <em>sin ruido</em>', 'Lo que de verdad mueve el progreso, explicado corto y con algo que puedes aplicar hoy.')
+       cab('Ciencia <em>sin ruido</em>', 'Lo que de verdad mueve el progreso, explicado corto y con algo que puedes aplicar hoy.', pz=pieza('aprende'))
        + sec(f'Los {len(AP["PRINCIPIOS"])} principios', filas([(f'aprende/{x["s"]}/', x['t'], x['r'], '') for x in AP['PRINCIPIOS']]))
        + sec('Guías paso a paso', filas([(f'aprende/{x["s"]}/', x['t'], x['r'], f'{len(x["pasos"])} pasos') for x in AP['GUIAS']]))
        + sec('Para consultar', filas([('aprende/glosario/', 'Glosario', f'{len(AP["GLOSARIO"])} términos: 1RM, RIR, RPE, serie efectiva, descarga…', ''), ('aprende/mitos/', 'Mitos', 'Lo que se repite en la sala y lo que dice la evidencia.', ''),
@@ -681,7 +681,7 @@ h_pla, ld_pla = faq([
     ('¿Cuánto cuesta el plan para entrenadores o para gimnasios?', 'Aún no tienen precio. Los publicaremos antes de que salgan.')])
 pagina('planes/', 'planes', 'Planes y precios: Nefralis y Nefralis Pro | Nefralis',
        'Lo que la app de Nefralis hace hoy no tiene ningún pago. Nefralis Pro, en diseño, tendrá un precio previsto de 4,99 € al mes. Y planes para entrenadores y gimnasios.',
-       cab('Planes', 'Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.')
+       cab('Planes', 'Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.', pz=pieza('historial'))
        + '<section class="wrap"><div class="pre-planes">' + ''.join(f'<article><div><h2>{n}</h2><span>{es_}</span></div><p>{d}</p><div class="pre-precio"><b>{p}</b>{f"<span>{per}</span>" if per else ""}</div>' + (f'<a class="enlace" href="{{R}}{u}">{t}</a>' if t else '<span></span>') + '</article>' for n, es_, d, p, per, u, t in PLANES_S)
        + '</div></section>' + h_pla, [('Planes', 'planes/')], ld=[ld_pla])
 
@@ -714,28 +714,27 @@ for dep in ATL['deportes']:
         ('¿Qué lesiones previene este plan?', f'Las más típicas de este deporte: {", ".join(l.lower() for l in dep["lesiones"])}. Los ejercicios de prevención las trabajan cada semana.'),
         ('¿Puedo cambiar la temporada, los días o el nivel?', 'Sí. En la web de Nefralis eliges temporada (fuera de temporada, pretemporada o en temporada), de 1 a 4 días y tu nivel, y el plan se ajusta. Lo guardas en tus rutinas o lo pasas a la app.')])
     li = lambda l: '<ul>' + ''.join(f'<li>{e(z)}</li>' for z in l) + '</ul>'
-    cuerpo = (f'<section class="s-atl s-cab"><div class="wrap">{{MIGAS}}<div class="atl-plan" style="padding-top:0"><aside class="atl-perfil"><div class="tuyo">{tallado(f"""assets/atletas/{dep["f"]}.webp""")}</div>'
-              f'<h2>Lo que pide tu deporte</h2>{li(dep["pide"])}<h2>Lesiones que prevenimos</h2>{li(dep["lesiones"])}<h2>Cómo encaja en tu semana</h2><p>{e(dep["semana"])}</p></aside>'
-              f'<div class="atl-dias"><h1>Gimnasio para <em>{e(nl)}</em></h1><p class="s-lead">{e(dep["club"])} Este es el plan de pretemporada, 3 días, nivel intermedio.</p>'
-              f'<div class="fila-btns"><a class="btn btn-pri" href="{{R}}#atletas={dep["id"]}">Ajustar mi plan</a><a class="btn btn-sec" href="{{R}}atletas/">Otros deportes</a></div>{dias_html}'
-              f'<p class="nota">Termina cada serie con 2 repeticiones en reserva y haz la potencia al principio, fresco. Indicaciones generales: si tienes una lesión o dolor, consulta antes con un profesional.</p></div></div></div></section>\n' + ANUNCIO + fq)
+    cuerpo = (f'<section class="s-cab sala sala-dep">{pieza("g-" + dep["f"], 960, 960)}<div class="wrap">{{MIGAS}}<div class="s-tit"><h1>Gimnasio para <em>{e(nl)}</em></h1><p class="s-lead">{e(dep["club"])} Este es el plan de pretemporada, 3 días, nivel intermedio.</p>'
+              f'<div class="fila-btns"><a class="btn btn-pri" href="{{R}}#atletas={dep["id"]}">Ajustar mi plan</a><a class="btn btn-sec" href="{{R}}atletas/">Otros deportes</a></div></div></div></section>\n'
+              f'<div class="wrap atl-cuerpo"><div class="atl-dias">{dias_html}<p class="nota">Termina cada serie con 2 repeticiones en reserva y haz la potencia al principio, fresco. Indicaciones generales: si tienes una lesión o dolor, consulta antes con un profesional.</p></div>'
+              f'<aside class="lado atl-perfil"><h2>Lo que pide tu deporte</h2>{li(dep["pide"])}<h2>Lesiones que prevenimos</h2>{li(dep["lesiones"])}<h2>Cómo encaja en tu semana</h2><p>{e(dep["semana"])}</p></aside></div>\n' + ANUNCIO + fq)
     pagina(f'atletas/{dep["id"]}/', 'atletas', f'Rutina de gimnasio para {nl}: fuerza, potencia y prevención | Nefralis',
            f'Plan de gimnasio para {nl}: lo que pide tu deporte, las lesiones típicas que prevenimos y 3 días de ejercicios con sus series. Ajústalo a tu temporada y nivel.'[:158],
            cuerpo, [('Athletes', 'atletas/'), (dep['n'], f'atletas/{dep["id"]}/')], [fld])
 pagina('atletas/', 'atletas', 'Nefralis for Athletes: rutinas de gimnasio para tu deporte | Nefralis',
        f'Planes de gimnasio para {len(ATL["deportes"])} deportes: boxeo, running, fútbol, baloncesto, natación, escalada y más. Fuerza, potencia y prevención de lesiones según tu temporada.',
-       cab('Entrena para <em>tu deporte</em>', 'Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.')
-       + '<ul class="friso deportes">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/">{tallado(f"""assets/atletas/{d["f"]}.webp""")}<b>{e(d["n"])}</b></a></li>' for d in ATL['deportes']) + '</ul>',
+       '<section class="sala-atl"><div class="wrap">{MIGAS}<h1>Entrena para <em>tu deporte</em></h1><p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p></div>'
+       + '<ul class="metopas">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/"><img src="{{R}}assets/luz/m-{d["f"]}.webp" alt="" width="480" height="480"{" loading=lazy" if i > 5 else ""}><b>{e(d["n"])}</b></a></li>' for i, d in enumerate(ATL['deportes'])) + '</ul></section>',
        [('Athletes', 'atletas/')])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────
 if SOLO: print('hechas', SITEMAP); raise SystemExit
 _n = len(SITEMAP)
 pagina('404/', 'nada', 'Página no encontrada | Nefralis', 'Esta página no existe. Busca un alimento, un ejercicio o una rutina.',
-       cab('Aquí no hay nada', 'La dirección no existe o ha cambiado. Prueba por aquí:', mas='<div class="fila-btns"><a class="btn btn-pri" href="{R}">Inicio</a><a class="btn btn-sec" href="{R}calorias/">Calorías</a><a class="btn btn-sec" href="{R}ejercicios/">Ejercicios</a><a class="btn btn-sec" href="{R}rutinas/">Rutinas</a></div>'),
+       cab('Aquí no hay nada', 'La dirección no existe o ha cambiado. Prueba por aquí:', mas='<div class="fila-btns"><a class="btn btn-pri" href="{R}">Inicio</a><a class="btn btn-sec" href="{R}calorias/">Calorías</a><a class="btn btn-sec" href="{R}ejercicios/">Ejercicios</a><a class="btn btn-sec" href="{R}rutinas/">Rutinas</a></div>', pz=pieza('historial')),
        [('No encontrada', '404/')])
 del SITEMAP[_n:]
-_d = open(os.path.join(web, '404', 'index.html'), encoding='utf8').read().replace('"../', '"' + RAIZ).replace('url(../', 'url(' + RAIZ)
+_d = open(os.path.join(web, '404', 'index.html'), encoding='utf8').read().replace('"../', '"' + RAIZ).replace('url(../', 'url(' + RAIZ).replace(',../', ',' + RAIZ)
 _d = _d.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
 open(os.path.join(web, '404.html'), 'w', encoding='utf8', newline='\n').write(_d)
 shutil.rmtree(os.path.join(web, '404'))

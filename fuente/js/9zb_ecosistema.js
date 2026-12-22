@@ -25,7 +25,7 @@ const PLANES_NEF=[
   ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','Por anunciar','#gimnasios','Ver la propuesta']
 ];
 alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
-  r.innerHTML=`<section class="pagina wrap"><div class="cab-dos"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.</p></div>
+  r.innerHTML=`<header class="sala"><img class="pieza" src="assets/luz/historial.webp" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.</p></div></header><section class="wrap">
    <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div><p>${d}</p><div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="enlace" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
    <p class="nota">Tu historial es tuyo: si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.</p></section>`};
 

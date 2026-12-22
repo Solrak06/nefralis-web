@@ -1,9 +1,5 @@
 [
 [
-"{n}–{n} reps",
-5936
-],
-[
 "RIR",
 865
 ],
@@ -21,11 +17,11 @@
 ],
 [
 "Copiar",
-479
+485
 ],
 [
 "Repeticiones",
-443
+442
 ],
 [
 "Cambiar",
@@ -84,16 +80,20 @@
 426
 ],
 [
+"reps",
+424
+],
+[
+"Peso corporal",
+375
+],
+[
 "Elegir",
 348
 ],
 [
 "Boxeo",
-319
-],
-[
-"Peso corporal",
-292
+260
 ],
 [
 "Repeticiones, serie {n}",
@@ -105,15 +105,11 @@
 ],
 [
 "Pecho",
-210
-],
-[
-"Barra",
-206
+209
 ],
 [
 "{n} kg",
-201
+202
 ],
 [
 "Accesorio",
@@ -124,28 +120,32 @@
 195
 ],
 [
+"Barra",
+191
+],
+[
 "Ganar músculo",
 189
 ],
 [
 "kg",
-182
+183
 ],
 [
 "Nota del día",
 152
 ],
 [
-"Cuádriceps",
-144
+"Abdominales",
+149
 ],
 [
-"Femoral",
-143
-],
-[
-"Pierna",
+"Entrenar",
 142
+],
+[
+"Tirón",
+141
 ],
 [
 "Torso",
@@ -156,31 +156,23 @@
 140
 ],
 [
-"Bíceps",
-134
-],
-[
-"Tirón",
-134
-],
-[
-"Mancuernas",
-133
-],
-[
-"Comparar",
-132
+"Pierna",
+138
 ],
 [
 "Pierna + Empuje",
-126
+136
 ],
 [
-"Entrenar",
-124
+"Comparar",
+131
 ],
 [
-"Abdominales",
+"Bíceps",
+125
+],
+[
+"Mancuernas",
 124
 ],
 [
@@ -188,24 +180,64 @@
 123
 ],
 [
-"Mapa muscular",
-105
+"D",
+122
+],
+[
+"S",
+121
+],
+[
+"Cuádriceps",
+116
+],
+[
+"Torso A",
+108
+],
+[
+"M",
+107
+],
+[
+"J",
+106
+],
+[
+"L",
+104
+],
+[
+"X",
+104
+],
+[
+"V",
+104
 ],
 [
 "VS",
 102
 ],
 [
+"Abdominales · Peso corporal",
+95
+],
+[
 "v{n}",
-97
+95
+],
+[
+"Femoral",
+94
 ],
 [
 "Máquina",
-92
+89
 ],
 [
-"Torso A",
-90
+"{n} series",
+89
 ],
 [
 "Reps",
@@ -244,19 +276,27 @@
 86
 ],
 [
+"Usar este plan",
+86
+],
+[
 "− Serie",
 85
 ],
 [
-"Usar este plan",
+"Mapa muscular",
 84
 ],
 [
-"Hombros",
-83
+"<A>{n}</A> días",
+82
 ],
 [
-"{n} días",
+"<A>≈ {n}</A> min",
+82
+],
+[
+"<A>{n}</A> series/sem",
 82
 ],
 [
@@ -264,19 +304,11 @@
 80
 ],
 [
+"Hombros",
+80
+],
+[
 "Calentar",
-80
-],
-[
-"<A>{n}</A> días",
-80
-],
-[
-"<A>≈ {n}</A> min",
-80
-],
-[
-"<A>{n}</A> series/sem",
 80
 ],
 [
@@ -284,11 +316,11 @@
 79
 ],
 [
-"Añadir ejercicio",
-77
+"{n} días",
+78
 ],
 [
-"Saco",
+"Añadir ejercicio",
 77
 ],
 [
@@ -301,10 +333,6 @@
 ],
 [
 "Sin día",
-76
-],
-[
-"{n} series",
 76
 ],
 [
@@ -328,8 +356,8 @@
 76
 ],
 [
-"Polea",
-74
+"Saco",
+76
 ],
 [
 "Primera vez: elige un peso con el que llegues al rango dejando el RIR previsto.",
@@ -337,7 +365,7 @@
 ],
 [
 "Tríceps",
-72
+73
 ],
 [
 "Cambia cada ejercicio por otro del mismo patrón",
@@ -348,88 +376,136 @@
 70
 ],
 [
-"Glúteos",
+"Técnica en el saco",
+70
+],
+[
+"Polea",
 69
 ],
 [
-"Intermedio",
+"Glúteos",
 67
 ],
 [
-"Abdominales · Peso corporal",
+"Intermedio",
 66
 ],
 [
 "Tren superior",
+64
+],
+[
+"Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
 63
 ],
 [
-"Cuádriceps · Barra",
-61
-],
-[
-"Gemelos",
-57
-],
-[
-"Comba",
-54
-],
-[
-"Press de pecho en máquina",
-54
-],
-[
 "Pecho · Barra",
-54
+62
 ],
 [
 "Pasar a la app",
-54
+60
 ],
 [
-"Imagen para compartir",
-54
+"Comba",
+58
 ],
 [
-"Eliminar sesión",
-54
+"Pierna A",
+58
 ],
 [
 "Imagen",
-52
+58
+],
+[
+"Gemelos",
+56
 ],
 [
 "Boxeo · Saco",
+53
+],
+[
+"Press de pecho en máquina",
 52
+],
+[
+"Pierna B",
+51
+],
+[
+"Imagen para compartir",
+50
+],
+[
+"Eliminar sesión",
+50
 ],
 [
 "Descartar",
 49
 ],
 [
-"≈ {n} reps",
-48
-],
-[
 "Fuerza",
+49
+],
+[
+"Empuje B",
 48
 ],
 [
-"Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
-47
+"Tirón B",
+48
 ],
 [
-"Técnica en el saco",
-47
+"Dorsales",
+48
 ],
 [
 "Boxeo · Técnica en el saco",
-47
+48
+],
+[
+"Dorsales · Peso corporal",
+46
 ],
 [
 "Espalda",
-46
+45
+],
+[
+"Pecho · Peso corporal",
+45
+],
+[
+"Editar",
+45
+],
+[
+"Enlace",
+45
+],
+[
+"Exportar",
+45
+],
+[
+"Duplicar",
+45
+],
+[
+"Eliminar",
+45
+],
+[
+"<A>{n}</A> series por semana",
+45
+],
+[
+"<A>≈ {n}</A> min por sesión",
+45
 ],
 [
 "Potencia",
@@ -444,19 +520,15 @@
 45
 ],
 [
-"Femoral · Máquina",
-44
+"Gimnasio",
+43
 ],
 [
-"Dominadas",
-42
+"Saco: combinaciones",
+41
 ],
 [
-"D",
-40
-],
-[
-"Cuello",
+"Saco de boxeo",
 40
 ],
 [
@@ -464,99 +536,51 @@
 40
 ],
 [
+"Dominadas",
+40
+],
+[
 "{n}/{n} series",
 40
 ],
 [
-"Saco: combinaciones",
+"≈ {n} reps",
 40
 ],
 [
-"S",
+"Cuello",
 39
 ],
 [
-"Editar",
-39
-],
-[
-"Enlace",
-39
-],
-[
-"Exportar",
-39
-],
-[
-"Duplicar",
-39
-],
-[
-"Eliminar",
-39
-],
-[
-"<A>{n}</A> series por semana",
-39
-],
-[
-"<A>≈ {n}</A> min por sesión",
-39
-],
-[
-"Dorsales",
+"Saco: jab y directo ({n}-{n})",
 38
 ],
 [
-"Elevaciones laterales",
+"Saco: ganchos",
 38
 ],
 [
-"Pecho · Peso corporal",
+"Saco: entrar y salir",
 38
-],
-[
-"martes, {n} de diciembre · Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
-38
-],
-[
-"Gimnasio",
-38
-],
-[
-"Antebrazos",
-37
 ],
 [
 "Peso muerto rumano",
 37
 ],
 [
-"Pierna A",
+"Elevaciones laterales",
 37
 ],
 [
-"Saco: jab y directo ({n}-{n})",
-37
-],
-[
-"Saco: ganchos",
-37
-],
-[
-"Saco: entrar y salir",
-37
-],
-[
-"Hasta {n} min",
+"Antebrazos",
 36
 ],
 [
-"Bíceps · Mancuernas",
-35
+"Guardado en este navegador",
+36
 ],
 [
-"Dorsales · Peso corporal",
+"martes, {n} de diciembre · Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
 35
 ],
 [
@@ -569,11 +593,7 @@
 ],
 [
 "Sin material",
-33
-],
-[
-"Guardado en este navegador",
-33
+32
 ],
 [
 "RIR {n}",
@@ -596,31 +616,35 @@
 32
 ],
 [
-"Curl femoral tumbado",
+"Bíceps · Mancuernas",
+32
+],
+[
+"Hasta {n} min",
+32
+],
+[
+"Cuádriceps · Barra",
 31
+],
+[
+"Press banca con barra",
+30
+],
+[
+"Curl femoral tumbado",
+30
 ],
 [
 "Curl {n}",
-31
-],
-[
-"Curl femoral sentado",
-30
-],
-[
-"Empuje B",
-30
-],
-[
-"Tirón B",
-30
-],
-[
-"Pierna B",
 30
 ],
 [
 "extra web",
+30
+],
+[
+"Última: mar, {n} dic",
 30
 ],
 [
@@ -632,6 +656,10 @@
 30
 ],
 [
+"Curl femoral sentado",
+29
+],
+[
 "Nefralis para Android",
 29
 ],
@@ -640,39 +668,27 @@
 29
 ],
 [
-"{n} × {n}–{n} s",
+"Intervalos en el saco",
 29
 ],
 [
-"Press banca con barra",
-28
+"{n} × {n}–{n} s",
+29
 ],
 [
 "min por sesión",
 28
 ],
 [
-"Bíceps · Barra",
+"{n} ejercicios",
 28
 ],
 [
-"Bíceps · Polea",
+"Marcar activa",
 28
-],
-[
-"Ejercicio",
-27
-],
-[
-"Saco de boxeo",
-27
 ],
 [
 "Descarga",
-27
-],
-[
-"Curl de bíceps en polea",
 27
 ],
 [
@@ -680,15 +696,19 @@
 27
 ],
 [
-"Récords",
+"Ejercicio",
 26
 ],
 [
-"Press banca con mancuernas",
+"Curl de bíceps en polea",
 26
 ],
 [
-"Extensión de cuádriceps",
+"Bíceps · Barra",
+26
+],
+[
+"Bíceps · Polea",
 26
 ],
 [
@@ -700,7 +720,91 @@
 26
 ],
 [
-"Última: mar, {n} dic",
+"Todos<A>{n}</A>",
+26
+],
+[
+"Cuello<A>{n}</A>",
+26
+],
+[
+"Trapecio<A>{n}</A>",
+26
+],
+[
+"Hombros<A>{n}</A>",
+26
+],
+[
+"Pecho<A>{n}</A>",
+26
+],
+[
+"Bíceps<A>{n}</A>",
+26
+],
+[
+"Antebrazos<A>{n}</A>",
+26
+],
+[
+"Abdominales<A>{n}</A>",
+26
+],
+[
+"Abductores<A>{n}</A>",
+26
+],
+[
+"Aductores<A>{n}</A>",
+26
+],
+[
+"Cuádriceps<A>{n}</A>",
+26
+],
+[
+"Espalda<A>{n}</A>",
+26
+],
+[
+"Dorsales<A>{n}</A>",
+26
+],
+[
+"Tríceps<A>{n}</A>",
+26
+],
+[
+"Lumbar<A>{n}</A>",
+26
+],
+[
+"Glúteos<A>{n}</A>",
+26
+],
+[
+"Femoral<A>{n}</A>",
+26
+],
+[
+"Gemelos<A>{n}</A>",
+26
+],
+[
+"Cardio<A>{n}</A>",
+26
+],
+[
+"Boxeo<A>{n}</A>",
+26
+],
+[
+"Favoritos<A>{n}</A>",
+26
+],
+[
+"Extra web<A>{n}</A>",
 26
 ],
 [
@@ -712,19 +816,27 @@
 26
 ],
 [
-"Boxeo · Saco de boxeo",
-26
+"Récords",
+25
 ],
 [
 "Sentadilla hack",
 25
 ],
 [
-"M",
+"Extensión de cuádriceps",
+25
+],
+[
+"Empezando",
 25
 ],
 [
 "Terminar sesión",
+25
+],
+[
+"{n} reps",
 25
 ],
 [
@@ -752,19 +864,7 @@
 24
 ],
 [
-"Empezando",
-24
-],
-[
-"J",
-24
-],
-[
-"{n} día",
-24
-],
-[
-"Marcar activa",
+"Femoral · Máquina",
 24
 ],
 [
@@ -776,51 +876,47 @@
 24
 ],
 [
-"Historial",
+"Fútbol",
 23
 ],
 [
-"Constancia",
+"Press banca con mancuernas",
 23
 ],
 [
-"Sentadilla con barra",
+"Flexiones",
 23
-],
-[
-"Hombros · Mancuernas",
-23
-],
-[
-"L",
-22
 ],
 [
 "Curl nórdico",
+23
+],
+[
+"Press de hombro con mancuernas",
+23
+],
+[
+"Cuádriceps · Peso corporal",
+23
+],
+[
+"{n} día",
+23
+],
+[
+"Historial",
 22
 ],
 [
-"X",
+"Constancia",
 22
 ],
 [
-"V",
+"Lumbar",
 22
 ],
 [
-"Pecho · Mancuernas",
-22
-],
-[
-"Resumen",
-22
-],
-[
-"Tu año",
-22
-],
-[
-"Calendario",
+"Gimnasio · Intermedio",
 22
 ],
 [
@@ -828,11 +924,11 @@
 22
 ],
 [
-"Fútbol",
-21
+"Rutina importada",
+22
 ],
 [
-"Press de hombro con mancuernas",
+"Sentadilla con barra",
 21
 ],
 [
@@ -840,7 +936,19 @@
 21
 ],
 [
-"{n} reps",
+"Hombros · Mancuernas",
+21
+],
+[
+"Resumen",
+21
+],
+[
+"Tu año",
+21
+],
+[
+"Calendario",
 21
 ],
 [
@@ -852,11 +960,7 @@
 20
 ],
 [
-"Cardio",
-20
-],
-[
-"Flexiones",
+"Cuerpo completo",
 20
 ],
 [
@@ -864,7 +968,11 @@
 20
 ],
 [
-"Pecho · Polea",
+"Cardio",
+20
+],
+[
+"Cuello · Peso corporal",
 20
 ],
 [
@@ -912,7 +1020,7 @@
 20
 ],
 [
-"{n} ejercicios",
+"Casa",
 20
 ],
 [
@@ -956,7 +1064,11 @@
 19
 ],
 [
-"Cuerpo completo",
+"Pera de doble elástico",
+19
+],
+[
+"Saltos al cajón",
 19
 ],
 [
@@ -972,16 +1084,24 @@
 19
 ],
 [
-"{n} aciertos",
+"Lumbar · Peso corporal",
 19
 ],
 [
-"Casa",
+"Elevación de tibial",
 19
 ],
 [
-"Rutina importada",
+"Salud",
 19
+],
+[
+"Pierna y potencia",
+19
+],
+[
+"Importar",
+18
 ],
 [
 "Peso muerto con barra hexagonal",
@@ -1000,47 +1120,15 @@
 18
 ],
 [
-"Saltos al cajón",
-18
-],
-[
 "Nombre de la rutina",
 18
 ],
 [
-"Femoral · Peso corporal",
-18
-],
-[
-"Elevación de tibial",
-18
-],
-[
-"Para <A>{n} repeticiones dejando {n}</A> en reserva: <B>{n} kg</B>",
-18
-],
-[
-"Salud",
-18
-],
-[
-"Días",
-18
-],
-[
-"Duración",
-18
-],
-[
-"Gimnasio · Intermedio",
+"{n} aciertos",
 18
 ],
 [
 "{n} × {n}:{n} trabajo",
-18
-],
-[
-"Pierna y potencia",
 18
 ],
 [
@@ -1052,7 +1140,19 @@
 17
 ],
 [
+"Todos los ejercicios",
+17
+],
+[
+"{n}RM",
+17
+],
+[
 "Press inclinado con barra",
+17
+],
+[
+"Pecho · Polea",
 17
 ],
 [
@@ -1060,27 +1160,39 @@
 17
 ],
 [
-"Femoral · Barra",
+"Nueva rutina",
 17
 ],
 [
-"Cuello · Peso corporal",
+"Activa",
 17
 ],
 [
-"Sesiones",
+"Torso A<A>Lunes, {n} ejercicios</A>",
 17
 ],
 [
-"Fecha",
+"Pierna A<A>Martes, {n} ejercicios</A>",
+17
+],
+[
+"Empuje B<A>Miércoles, {n} ejercicios</A>",
+17
+],
+[
+"Tirón B<A>Jueves, {n} ejercicios</A>",
+17
+],
+[
+"Pierna B<A>Viernes, {n} ejercicios</A>",
+17
+],
+[
+"Plancha lateral",
 17
 ],
 [
 "Nefralis for Athletes",
-17
-],
-[
-"Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.",
 17
 ],
 [
@@ -1089,14 +1201,6 @@
 ],
 [
 "Hoplita",
-16
-],
-[
-"Importar",
-16
-],
-[
-"Lumbar",
 16
 ],
 [
@@ -1216,35 +1320,31 @@
 16
 ],
 [
-"Cuádriceps · Peso corporal",
+"Bicho muerto",
 16
 ],
 [
-"Peso (kg)",
+"Sesiones",
 16
 ],
 [
-"Boxeo · Intermedio",
+"Fecha",
 16
 ],
 [
-"Plancha lateral",
+"Días",
 16
 ],
 [
-"{n} g",
-15
+"Duración",
+16
 ],
 [
-"{n}RM",
+"Titán",
 15
 ],
 [
 "Empezar de nuevo",
-15
-],
-[
-"Aperturas con mancuernas",
 15
 ],
 [
@@ -1264,51 +1364,55 @@
 15
 ],
 [
+"Femoral · Peso corporal",
+15
+],
+[
 "Empuje de trineo",
 15
 ],
 [
-"Nueva rutina",
+"Tríceps · Peso corporal",
 15
 ],
 [
-"Activa",
+"Sin estrenar todavía",
 15
 ],
 [
-"Torso A<A>Lunes, {n} ejercicios</A>",
+"<A>{n}</A> sesión hecha",
 15
 ],
 [
-"Pierna A<A>Martes, {n} ejercicios</A>",
+"Para <A>{n} repeticiones dejando {n}</A> en reserva: <B>{n} kg</B>",
 15
 ],
 [
-"Empuje B<A>Miércoles, {n} ejercicios</A>",
+"{n} × {n} kg",
 15
 ],
 [
-"Tirón B<A>Jueves, {n} ejercicios</A>",
+"<A>{n}</A> sesiones hechas",
 15
 ],
 [
-"Pierna B<A>Viernes, {n} ejercicios</A>",
+"Lunes, {n} ejercicios",
 15
 ],
 [
-"{n} t",
+"Boxeo · Técnica en el saco<A>Lunes, {n} ejercicios</A>",
 15
 ],
 [
-"Lo que pide",
+"Jueves, {n} ejercicios",
 15
 ],
 [
-"Lesiones que prevenimos",
+"Boxeo · Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
 15
 ],
 [
-"En tu semana",
+"{n}–{n} s",
 15
 ],
 [
@@ -1372,6 +1476,18 @@
 15
 ],
 [
+"Lo que pide",
+15
+],
+[
+"Lesiones que prevenimos",
+15
+],
+[
+"En tu semana",
+15
+],
+[
 "{n} × {n}–{n} · RIR {n}",
 15
 ],
@@ -1380,23 +1496,11 @@
 14
 ],
 [
-"Kettlebell",
+"Aperturas con mancuernas",
 14
 ],
 [
-"Aperturas en polea",
-14
-],
-[
-"Curl martillo",
-14
-],
-[
-"Empuje de cadera con barra",
-14
-],
-[
-"Crunch abdominal en polea",
+"Avanzado",
 14
 ],
 [
@@ -1460,7 +1564,7 @@
 14
 ],
 [
-"Al crearla: para que quepa en {n} minutos, quitamos {n} ejercicios (Extensión de tríceps en polea, Curl en banco inclinado, entre otros). Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).",
+"Recortado para que quepa en {n} minutos. Quitados {n} ejercicios. Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).",
 14
 ],
 [
@@ -1488,67 +1592,15 @@
 14
 ],
 [
-"Bicho muerto",
+"Pecho · Mancuernas",
 14
 ],
 [
-"Tríceps · Mancuernas",
+"{n} t",
 14
 ],
 [
-"sesiones",
-14
-],
-[
-"este mes",
-14
-],
-[
-"de volumen total",
-14
-],
-[
-"récords batidos",
-14
-],
-[
-"Volumen por semana",
-14
-],
-[
-"Descargar CSV",
-14
-],
-[
-"Series esta semana",
-14
-],
-[
-"Series registradas en los últimos {n} días, contadas igual que en el constructor.",
-14
-],
-[
-"Últimas {n} semanas, de lunes a domingo. Descansar no rompe nada.",
-14
-],
-[
-"Mejor {n}RM estimado",
-14
-],
-[
-"Tendencia",
-14
-],
-[
-"<A>Press de pecho en máquina</A>: {n}×{n}, {n}",
-14
-],
-[
-"<A>{n}</A> kg",
-14
-],
-[
-"<A>Press de pecho en máquina</A>: {n}×{n}",
+"Peso (kg)",
 14
 ],
 [
@@ -1556,27 +1608,19 @@
 14
 ],
 [
+"Glúteos · Peso corporal",
+14
+],
+[
 "Press Pallof",
 14
 ],
 [
-"Titán",
+"Kettlebell",
 13
 ],
 [
-"Abductores",
-13
-],
-[
-"Máquina de cardio",
-13
-],
-[
-"Disco",
-13
-],
-[
-"Pera de doble elástico",
+"Aperturas en polea",
 13
 ],
 [
@@ -1584,31 +1628,15 @@
 13
 ],
 [
-"Jalón a la cara en polea",
+"Curl martillo",
 13
 ],
 [
-"Curl con barra",
+"Empuje de cadera con barra",
 13
 ],
 [
-"Curl con mancuernas",
-13
-],
-[
-"Curl concentrado",
-13
-],
-[
-"Curl martillo en polea",
-13
-],
-[
-"Extensión de tríceps en polea",
-13
-],
-[
-"Sentadilla trasera con barra",
+"Crunch abdominal en polea",
 13
 ],
 [
@@ -1620,43 +1648,87 @@
 13
 ],
 [
-"Sin estrenar todavía",
+"Aductores",
 13
 ],
 [
-"<A>{n}</A> sesión hecha",
+"Antebrazos · Peso corporal",
 13
 ],
 [
-"{n} kg <A>{n} PR</A>",
+"Tríceps · Mancuernas",
 13
 ],
 [
-"<A>{n}</A> sesiones hechas",
+"sesiones",
 13
 ],
 [
-"Técnica en el saco<A>Lunes, {n} ejercicios</A>",
+"este mes",
 13
 ],
 [
-"Boxeo · Técnica en el saco<A>Lunes, {n} ejercicios</A>",
+"de volumen total",
 13
 ],
 [
-"Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
+"récords batidos",
 13
 ],
 [
-"Boxeo · Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
+"Volumen por semana",
 13
 ],
 [
-"<A>{n} series</A>",
+"Descargar CSV",
 13
 ],
 [
-"<C>{n}:{n} desc.</C>",
+"Series esta semana",
+13
+],
+[
+"Series registradas en los últimos {n} días, contadas igual que en el constructor.",
+13
+],
+[
+"Últimas {n} semanas, de lunes a domingo. Descansar no rompe nada.",
+13
+],
+[
+"Mejor {n}RM estimado",
+13
+],
+[
+"Tendencia",
+13
+],
+[
+"<A>Press de pecho en máquina</A>: {n}×{n}, {n}",
+13
+],
+[
+"<A>{n}</A> kg",
+13
+],
+[
+"<A>Press de pecho en máquina</A>: {n}×{n}",
+13
+],
+[
+"Primeros pasos",
+13
+],
+[
+"{n}:{n} desc.",
+13
+],
+[
+"Pierna<A>{n} ejercicios</A>",
+13
+],
+[
+"Torso<A>{n} ejercicios</A>",
 13
 ],
 [
@@ -1668,11 +1740,11 @@
 12
 ],
 [
-"Trapecio",
+"{n} g",
 12
 ],
 [
-"Aductores",
+"Banda elástica",
 12
 ],
 [
@@ -1680,15 +1752,31 @@
 12
 ],
 [
-"Encogimientos con mancuernas",
+"Jalón a la cara en polea",
 12
 ],
 [
-"Extensión tríceps overhead",
+"Curl con barra",
 12
 ],
 [
-"Sentadilla frontal",
+"Curl con mancuernas",
+12
+],
+[
+"Curl concentrado",
+12
+],
+[
+"Curl martillo en polea",
+12
+],
+[
+"Extensión de tríceps en polea",
+12
+],
+[
+"Sentadilla trasera con barra",
 12
 ],
 [
@@ -1696,27 +1784,11 @@
 12
 ],
 [
-"Avanzado",
+"Abductores",
 12
 ],
 [
-"Lumbar · Peso corporal",
-12
-],
-[
-"Antebrazos · Peso corporal",
-12
-],
-[
-"{n}<A>kg</A>",
-12
-],
-[
-"Calistenia",
-12
-],
-[
-"Primeros pasos",
+"{n} kg <A>{n} PR</A>",
 12
 ],
 [
@@ -1728,39 +1800,7 @@
 12
 ],
 [
-"martes, {n} de diciembre · Boxeo · Saco",
-12
-],
-[
-"<A>Comba</A>: {n}, {n}",
-12
-],
-[
-"<A>Sombra</A>: {n}, {n}",
-12
-],
-[
-"<A>Saco: jab y directo ({n}-{n})</A>: {n}, {n}",
-12
-],
-[
-"<A>Saco: ganchos</A>: {n}, {n}",
-12
-],
-[
-"<A>Saco: entrar y salir</A>: {n}, {n}",
-12
-],
-[
-"<A>Saco: combinaciones</A>: {n}, {n}",
-12
-],
-[
-"Boxeo · Pera de doble elástico",
-12
-],
-[
-"Glúteos · Peso corporal",
+"Plancha Copenhague",
 12
 ],
 [
@@ -1772,7 +1812,23 @@
 12
 ],
 [
-"Hombre",
+"<A>{n}</A> kcal",
+12
+],
+[
+"Máquina de cardio",
+11
+],
+[
+"Disco",
+11
+],
+[
+"Encogimientos con mancuernas",
+11
+],
+[
+"Extensión tríceps overhead",
 11
 ],
 [
@@ -1780,11 +1836,35 @@
 11
 ],
 [
-"Pierna<A>{n} ejercicios</A>",
+"Calistenia",
 11
 ],
 [
-"Torso<A>{n} ejercicios</A>",
+"martes, {n} de diciembre · Boxeo · Saco",
+11
+],
+[
+"<A>Comba</A>: {n}, {n}",
+11
+],
+[
+"<A>Sombra</A>: {n}, {n}",
+11
+],
+[
+"<A>Saco: jab y directo ({n}-{n})</A>: {n}, {n}",
+11
+],
+[
+"<A>Saco: ganchos</A>: {n}, {n}",
+11
+],
+[
+"<A>Saco: entrar y salir</A>: {n}, {n}",
+11
+],
+[
+"<A>Saco: combinaciones</A>: {n}, {n}",
 11
 ],
 [
@@ -1796,11 +1876,7 @@
 10
 ],
 [
-"Orden",
-10
-],
-[
-"De la A a la Z",
+"Hombre",
 10
 ],
 [
@@ -1809,6 +1885,26 @@
 ],
 [
 "En Nefralis",
+10
+],
+[
+"Press banca agarre ancho",
+10
+],
+[
+"Press banca Spoto",
+10
+],
+[
+"Press banca con pausa",
+10
+],
+[
+"Press banca desde pines",
+10
+],
+[
+"Press banca agarre supino",
 10
 ],
 [
@@ -1824,11 +1920,15 @@
 10
 ],
 [
-"Pecho · Máquina",
+"Trapecio",
 10
 ],
 [
-"Tríceps · Peso corporal",
+"{n}<A>kg</A>",
+10
+],
+[
+"Olímpica {n} kg",
 10
 ],
 [
@@ -1860,11 +1960,11 @@
 10
 ],
 [
-"Plancha Copenhague",
+"Gemelos · Peso corporal",
 10
 ],
 [
-"Femoral · Mancuernas",
+"Aductores · Peso corporal",
 10
 ],
 [
@@ -1876,11 +1976,7 @@
 10
 ],
 [
-"<A>Press de pecho en máquina</A>: {n}×{n} <B>· Hombro algo cargado</B>",
-10
-],
-[
-"Hombro",
+"Gemelos a una pierna",
 10
 ],
 [
@@ -1912,11 +2008,19 @@
 9
 ],
 [
-"Proteína",
+"Multipower",
 9
 ],
 [
-"Multipower",
+"Orden",
+9
+],
+[
+"De la A a la Z",
+9
+],
+[
+"Volver tras un parón",
 9
 ],
 [
@@ -1936,15 +2040,19 @@
 9
 ],
 [
+"Sentadilla frontal",
+9
+],
+[
 "Por encima del rango: Espalda, Hombros. Puede funcionar, pero vigila si recuperas entre sesiones.",
 9
 ],
 [
-"Abdominales · Mancuernas",
+"Press banca con déficit",
 9
 ],
 [
-"Bicicleta estática",
+"Press banca con tempo lento",
 9
 ],
 [
@@ -1956,14 +2064,6 @@
 9
 ],
 [
-"Extensión de cuello con disco",
-9
-],
-[
-"Flexión de cuello con disco",
-9
-],
-[
 "Registra cada serie",
 9
 ],
@@ -1972,59 +2072,7 @@
 9
 ],
 [
-"Usar mi mejor marca",
-9
-],
-[
-"Press de pecho en máquina · {n}×{n}",
-9
-],
-[
-"{n} × {n} kg",
-9
-],
-[
 "Por lado: {n} + {n}",
-9
-],
-[
-"Buscar un plan",
-9
-],
-[
-"Glúteo, fuerza, casa…",
-9
-],
-[
-"Tipo de plan",
-9
-],
-[
-"Todos los tipos",
-9
-],
-[
-"Planes de la web",
-9
-],
-[
-"Plantillas de la app",
-9
-],
-[
-"{n} días o más",
-9
-],
-[
-"Recomendados",
-9
-],
-[
-"Menos días",
-9
-],
-[
-"Más cortos",
 9
 ],
 [
@@ -2064,7 +2112,15 @@
 9
 ],
 [
-"Gemelos a una pierna",
+"Bloque: semana {n}",
+9
+],
+[
+"<A>Press de pecho en máquina</A>: {n}×{n} <B>· Hombro algo cargado</B>",
+9
+],
+[
+"Hombro",
 9
 ],
 [
@@ -2072,23 +2128,11 @@
 8
 ],
 [
-"Volver tras un parón",
+"Material",
 8
 ],
 [
-"Press banca agarre ancho",
-8
-],
-[
-"Press banca Spoto",
-8
-],
-[
-"Press banca con pausa",
-8
-],
-[
-"Press banca desde pines",
+"Ver más",
 8
 ],
 [
@@ -2096,7 +2140,11 @@
 8
 ],
 [
-"Press banca agarre supino",
+"Dominadas agarre neutro",
+8
+],
+[
+"Remo invertido",
 8
 ],
 [
@@ -2108,6 +2156,14 @@
 8
 ],
 [
+"Crunch abdominal",
+8
+],
+[
+"Burpees",
+8
+],
+[
 "Curl de muñeca",
 8
 ],
@@ -2116,7 +2172,7 @@
 8
 ],
 [
-"Empuje",
+"Pierna ×{n}",
 8
 ],
 [
@@ -2124,11 +2180,23 @@
 8
 ],
 [
-"Glúteos · Kettlebell",
+"Pecho · Máquina",
 8
 ],
 [
-"Abdominales · Polea",
+"Abdominales · Mancuernas",
+8
+],
+[
+"Bicicleta estática",
+8
+],
+[
+"Bird dog",
+8
+],
+[
+"Colgado de la barra",
 8
 ],
 [
@@ -2136,19 +2204,63 @@
 8
 ],
 [
-"Glúteos · Barra",
+"Extensión de cuello con disco",
 8
 ],
 [
-"Trapecio · Mancuernas",
+"Flexión de cuello con disco",
 8
 ],
 [
-"Cuádriceps · Máquina",
+"Usar mi mejor marca",
 8
 ],
 [
-"Tríceps · Polea",
+"Press de pecho en máquina · {n}×{n}",
+8
+],
+[
+"Buscar un plan",
+8
+],
+[
+"Glúteo, fuerza, casa…",
+8
+],
+[
+"Tipo de plan",
+8
+],
+[
+"Todos los tipos",
+8
+],
+[
+"Planes de la web",
+8
+],
+[
+"Plantillas de la app",
+8
+],
+[
+"{n} días o más",
+8
+],
+[
+"Recomendados",
+8
+],
+[
+"Menos días",
+8
+],
+[
+"Más cortos",
+8
+],
+[
+"Boxeo · Intermedio",
 8
 ],
 [
@@ -2160,15 +2272,7 @@
 8
 ],
 [
-"Gemelos · Peso corporal",
-8
-],
-[
-"Aductores · Peso corporal",
-8
-],
-[
-"Bloque: semana {n}",
+"Hollow hold",
 8
 ],
 [
@@ -2180,7 +2284,7 @@
 8
 ],
 [
-"{n}–{n} s",
+"No exactamente.",
 8
 ],
 [
@@ -2188,19 +2292,15 @@
 7
 ],
 [
-"Sexo",
+"Proteína",
 7
 ],
 [
-"Material",
+"Pera rápida",
 7
 ],
 [
-"Banda elástica",
-7
-],
-[
-"Ver más",
+"Manoplas",
 7
 ],
 [
@@ -2208,15 +2308,7 @@
 7
 ],
 [
-"{n}RM y carga de hoy",
-7
-],
-[
-"Dominadas agarre neutro",
-7
-],
-[
-"Remo invertido",
+"Discos por lado",
 7
 ],
 [
@@ -2244,10 +2336,6 @@
 7
 ],
 [
-"Flexiones en pica",
-7
-],
-[
 "Encogimientos con barra",
 7
 ],
@@ -2261,14 +2349,6 @@
 ],
 [
 "Aducciones de cadera en máquina",
-7
-],
-[
-"Crunch abdominal",
-7
-],
-[
-"Burpees",
 7
 ],
 [
@@ -2300,27 +2380,47 @@
 7
 ],
 [
-"Pierna ×{n}",
+"Fondos de pecho lastrados",
 7
 ],
 [
-"Press banca con déficit",
+"Glúteos · Kettlebell",
 7
 ],
 [
-"Press banca con tempo lento",
+"Bandera del dragón",
 7
 ],
 [
-"Bird dog",
+"Femoral · Barra",
 7
 ],
 [
-"Colgado de la barra",
+"Abdominales · Polea",
 7
 ],
 [
-"Boxeo · Comba",
+"Glúteos · Barra",
+7
+],
+[
+"Trapecio · Mancuernas",
+7
+],
+[
+"Cuádriceps · Máquina",
+7
+],
+[
+"Tríceps · Polea",
+7
+],
+[
+"Flexión de cuello tumbado",
+7
+],
+[
+"Hombros · Peso corporal",
 7
 ],
 [
@@ -2336,19 +2436,23 @@
 7
 ],
 [
+"Tres días de cuerpo completo con máquinas y básicos para aprender los movimientos sin prisas.",
+7
+],
+[
+"Gimnasio · Empezando",
+7
+],
+[
 "Por tiempos",
 7
 ],
 [
+"Boxeo · Intervalos en el saco",
+7
+],
+[
 "A la app",
-7
-],
-[
-"Hollow hold",
-7
-],
-[
-"<B>{n}–{n} s</B>",
 7
 ],
 [
@@ -2372,7 +2476,7 @@
 7
 ],
 [
-"Técnica en el saco<A>Lunes, última vez el {n} dic</A>",
+"Lunes, última vez el {n} dic",
 7
 ],
 [
@@ -2380,7 +2484,7 @@
 7
 ],
 [
-"Intervalos en el saco<A>Jueves, sin registrar todavía</A>",
+"Jueves, sin registrar todavía",
 7
 ],
 [
@@ -2428,11 +2532,19 @@
 7
 ],
 [
+"Los entrenamientos con el equipo siguen igual. Esto va aparte, en el gimnasio.",
+7
+],
+[
 "Rutinas",
 6
 ],
 [
 "La app",
+6
+],
+[
+"Sexo",
 6
 ],
 [
@@ -2444,19 +2556,23 @@
 6
 ],
 [
-"Mujer",
-6
-],
-[
-"kcal",
-6
-],
-[
 "{n} pasos",
 6
 ],
 [
+"Torso / Pierna",
+6
+],
+[
 "Calentamiento",
+6
+],
+[
+"{n}RM y carga de hoy",
+6
+],
+[
+"Intervalos",
 6
 ],
 [
@@ -2468,7 +2584,23 @@
 6
 ],
 [
+"Pull-over con mancuerna",
+6
+],
+[
 "Elevación glúteo-isquio",
+6
+],
+[
+"Flexiones en pica",
+6
+],
+[
+"Fondos en banco",
+6
+],
+[
+"Fondos en paralelas",
 6
 ],
 [
@@ -2476,11 +2608,15 @@
 6
 ],
 [
-"Curl muñeca inverso mancuernas",
+"Gemelos peso corporal",
 6
 ],
 [
-"Fondos de pecho lastrados",
+"Plancha",
+6
+],
+[
+"Grupo",
 6
 ],
 [
@@ -2488,19 +2624,11 @@
 6
 ],
 [
-"Bandera del dragón",
-6
-],
-[
-"Caminar en cinta inclinada",
-6
-],
-[
 "Espalda · Barra",
 6
 ],
 [
-"Cuerdas de batalla",
+"Boxeo · Comba",
 6
 ],
 [
@@ -2508,11 +2636,7 @@
 6
 ],
 [
-"Elevación en Y",
-6
-],
-[
-"Cuádriceps · Sin material",
+"Esquivas y bloqueos",
 6
 ],
 [
@@ -2521,10 +2645,6 @@
 ],
 [
 "Cuello · Disco · extra web",
-6
-],
-[
-"Flexión de cuello tumbado",
 6
 ],
 [
@@ -2560,31 +2680,35 @@
 6
 ],
 [
-"Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre {n} y {n} repeticiones.",
+"Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.",
 6
 ],
 [
-"Con {n} kg × {n}. Es una estimación: no equivale a una prueba máxima real.",
+"Unidad",
 6
 ],
 [
-"Carga para hoy",
+"lb",
 6
 ],
 [
-"Repeticiones objetivo",
+"Peso total",
 6
 ],
 [
-"Dejando en reserva (RIR)",
+"Cierres (cada uno)",
 6
 ],
 [
-"{n} repeticiones dejando {n}",
+"Sin cierres",
 6
 ],
 [
-"Olímpica {n} kg",
+"{n} kg (competición)",
+6
+],
+[
+"Discos disponibles",
 6
 ],
 [
@@ -2592,27 +2716,63 @@
 6
 ],
 [
-"Tres días de cuerpo completo con máquinas y básicos para aprender los movimientos sin prisas.",
+"Gimnasio · Avanzado",
 6
 ],
 [
-"Gimnasio · Empezando",
+"Fuerza en tres días",
 6
 ],
 [
-"Una sesión de saco con asaltos de {n} minutos y {n} de descanso, como en el boxeo profesional. Corre sola y un narrador te va guiando.",
+"Básicos pesados con descansos largos y accesorios justos.",
 6
 ],
 [
-"Intervalos en el saco",
+"Fuerza · Intermedio",
 6
 ],
 [
-"Boxeo · Intervalos en el saco",
+"Salud en {n} minutos",
+6
+],
+[
+"Tres sesiones cortas y completas, con margen. Para estar en forma sin vivir en el gimnasio.",
+6
+],
+[
+"Salud · Empezando",
+6
+],
+[
+"Casa · Intermedio",
+6
+],
+[
+"Mancuernas: tres días",
+6
+],
+[
+"Cuerpo completo con mancuernas, ideal para casa.",
+6
+],
+[
+"Casa · Empezando",
+6
+],
+[
+"Ver {n} más",
 6
 ],
 [
 "{n} × {n}:{n} trabajo · {n} s descanso",
+6
+],
+[
+"Saco: ráfagas",
+6
+],
+[
+"Saco: golpes al cuerpo",
 6
 ],
 [
@@ -2624,7 +2784,19 @@
 6
 ],
 [
-"Cuello · Disco",
+"Giro ruso",
+6
+],
+[
+"Puente de glúteo",
+6
+],
+[
+"favorito",
+6
+],
+[
+"Abductores · Banda elástica<A>★</A>",
 6
 ],
 [
@@ -2716,18 +2888,6 @@
 6
 ],
 [
-"No exactamente.",
-6
-],
-[
-"Los entrenamientos con el equipo siguen igual. Esto va aparte, en el gimnasio.",
-6
-],
-[
-"Leñador en polea",
-6
-],
-[
 "Ejercicios",
 5
 ],
@@ -2740,39 +2900,15 @@
 5
 ],
 [
-"Edad",
+"Mujer",
 5
 ],
 [
-"Actividad",
-5
-],
-[
-"Objetivo",
-5
-],
-[
-"Mantener",
-5
-],
-[
-"Hidratos",
-5
-],
-[
-"Comidas al día",
+"kcal",
 5
 ],
 [
 "Todos",
-5
-],
-[
-"Pera rápida",
-5
-],
-[
-"Manoplas",
 5
 ],
 [
@@ -2781,22 +2917,6 @@
 ],
 [
 "Descanso entre series",
-5
-],
-[
-"Torso / Pierna",
-5
-],
-[
-"Discos por lado",
-5
-],
-[
-"Intervalos",
-5
-],
-[
-"Calorías y proteína",
 5
 ],
 [
@@ -2860,6 +2980,10 @@
 5
 ],
 [
+"Fondos para pecho",
+5
+],
+[
 "Jalón brazos rectos",
 5
 ],
@@ -2872,59 +2996,19 @@
 5
 ],
 [
-"Fondos en banco",
-5
-],
-[
-"Fondos en paralelas",
-5
-],
-[
-"Sentadilla con barra de seguridad",
-5
-],
-[
-"Sentadilla búlgara con barra",
-5
-],
-[
-"Sentadilla en tijera",
-5
-],
-[
-"Sentadilla al cajón",
-5
-],
-[
-"Sentadilla con pausa",
-5
-],
-[
-"Sentadilla overhead",
-5
-],
-[
-"Sentadilla Zercher",
-5
-],
-[
-"Sentadilla con barra anclada",
-5
-],
-[
 "Prensa de piernas",
 5
 ],
 [
-"Gemelos peso corporal",
+"Sentadilla a una pierna",
 5
 ],
 [
-"Plancha",
+"Sentadilla sissy",
 5
 ],
 [
-"Grupo",
+"Curl muñeca inverso mancuernas",
 5
 ],
 [
@@ -2932,15 +3016,23 @@
 5
 ],
 [
-"Esquivas y bloqueos",
+"Caminar en cinta inclinada",
 5
 ],
 [
-"Boxeo · Peso corporal",
+"Cuerdas de batalla",
 5
 ],
 [
-"Hombros · Peso corporal",
+"Elevación en Y",
+5
+],
+[
+"Cuádriceps · Sin material",
+5
+],
+[
+"Curl nórdico asistido",
 5
 ],
 [
@@ -3004,75 +3096,119 @@
 5
 ],
 [
+"Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre {n} y {n} repeticiones.",
+5
+],
+[
+"Con {n} kg × {n}. Es una estimación: no equivale a una prueba máxima real.",
+5
+],
+[
+"Carga para hoy",
+5
+],
+[
+"Repeticiones objetivo",
+5
+],
+[
+"Dejando en reserva (RIR)",
+5
+],
+[
+"{n} repeticiones dejando {n}",
+5
+],
+[
+"Técnica {n} kg",
+5
+],
+[
+"Por lado: {n} kg. Equivale a {n} lb.",
+5
+],
+[
 "Serie de trabajo",
 5
 ],
 [
-"Gimnasio · Avanzado",
+"{n} planes",
 5
 ],
 [
-"Fuerza en tres días",
+"Cuatro días, todo dos veces por semana. El reparto más equilibrado para ganar músculo.",
 5
 ],
 [
-"Básicos pesados con descansos largos y accesorios justos.",
+"Empuje",
 5
 ],
 [
-"Fuerza · Intermedio",
+"Empuje · Tirón · Pierna ×{n}",
 5
 ],
 [
-"Salud en {n} minutos",
+"Seis días con volumen alto. Para quien recupera bien y tiene tiempo.",
 5
 ],
 [
-"Tres sesiones cortas y completas, con margen. Para estar en forma sin vivir en el gimnasio.",
+"Híbrido de cinco días",
 5
 ],
 [
-"Salud · Empezando",
+"Torso y pierna al principio de la semana, empuje, tirón y pierna al final.",
 5
 ],
 [
-"Casa · Intermedio",
+"Torso con brazos prioritarios",
 5
 ],
 [
-"Mancuernas: tres días",
+"Cuatro días de torso y pierna con un ejercicio extra de bíceps y tríceps.",
 5
 ],
 [
-"Cuerpo completo con mancuernas, ideal para casa.",
+"Pierna y glúteo prioritarios",
 5
 ],
 [
-"Casa · Empezando",
+"Cuatro días con más trabajo de glúteo y femoral.",
 5
 ],
 [
-"Ver {n} más",
+"Fuerza en cuatro días",
 5
 ],
 [
-"{n} planes ·",
+"Torso y pierna pesados, dos veces por semana.",
 5
 ],
 [
-"Quitar filtros",
+"Fuerza · Avanzado",
 5
 ],
 [
-"Saco: ráfagas",
+"Dos días cortos con margen de sobra para reconstruir la costumbre.",
 5
 ],
 [
-"Saco: golpes al cuerpo",
+"Salud · Intermedio",
+5
+],
+[
+"Mancuernas: torso / pierna",
+5
+],
+[
+"Cuatro días con mancuernas y banco.",
 5
 ],
 [
 "“Saltos cortos, sobre la punta de los pies, y las muñecas haciendo el giro.”",
+5
+],
+[
+"Guanteo técnico",
 5
 ],
 [
@@ -3081,6 +3217,18 @@
 ],
 [
 "La web entera, rediseñada: figuras talladas en piedra, una luz que las recorre y los colores de la app.",
+5
+],
+[
+"Cada sección tiene su propia pieza de mármol y la herramienta trabaja sobre ella.",
+5
+],
+[
+"En Ejercicios, la luz cae en el músculo que eliges. En «Tu fuerza», cuanto más fuerte eres, más se enciende.",
+5
+],
+[
+"Cada alimento enseña su reparto de proteína, hidratos y grasa en una barra.",
 5
 ],
 [
@@ -3196,30 +3344,6 @@
 5
 ],
 [
-"Giro ruso",
-5
-],
-[
-"Puente de glúteo",
-5
-],
-[
-"favorito",
-5
-],
-[
-"Banda elástica<A>★</A>",
-5
-],
-[
-"Abductores · Banda elástica<A>★</A>",
-5
-],
-[
-"Femoral · Kettlebell",
-5
-],
-[
 "+{n} más",
 5
 ],
@@ -3288,7 +3412,15 @@
 5
 ],
 [
-"Press landmine a una mano",
+"Sentadilla cosaca",
+5
+],
+[
+"Isquiotibiales",
+5
+],
+[
+"Leñador en polea",
 5
 ],
 [
@@ -3305,6 +3437,30 @@
 ],
 [
 "A",
+4
+],
+[
+"Edad",
+4
+],
+[
+"Actividad",
+4
+],
+[
+"Objetivo",
+4
+],
+[
+"Mantener",
+4
+],
+[
+"Hidratos",
+4
+],
+[
+"Comidas al día",
 4
 ],
 [
@@ -3332,11 +3488,19 @@
 4
 ],
 [
-"Fondos para pecho",
+"Calorías y proteína",
 4
 ],
 [
-"Pull-over con mancuerna",
+"Flexiones diamante",
+4
+],
+[
+"Flexiones declinadas",
+4
+],
+[
+"Flexiones inclinadas",
 4
 ],
 [
@@ -3428,14 +3592,6 @@
 4
 ],
 [
-"Sentadilla a una pierna",
-4
-],
-[
-"Sentadilla sissy",
-4
-],
-[
 "Patada de glúteo en polea",
 4
 ],
@@ -3445,6 +3601,10 @@
 ],
 [
 "Gemelos con mancuernas",
+4
+],
+[
+"Hiperextensiones",
 4
 ],
 [
@@ -3472,7 +3632,7 @@
 4
 ],
 [
-"Para que quepa en {n} minutos, quitamos {n} ejercicios (Extensión de tríceps en polea, Curl en banco inclinado, entre otros).",
+"Recortado para que quepa en {n} minutos. Quitados {n} ejercicios.",
 4
 ],
 [
@@ -3488,43 +3648,7 @@
 4
 ],
 [
-"Curl nórdico asistido",
-4
-],
-[
 "Mantén {n} kg e intenta una repetición más en alguna serie (última vez: {n}).",
-4
-],
-[
-"Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.",
-4
-],
-[
-"Unidad",
-4
-],
-[
-"lb",
-4
-],
-[
-"Peso total",
-4
-],
-[
-"Cierres (cada uno)",
-4
-],
-[
-"Sin cierres",
-4
-],
-[
-"{n} kg (competición)",
-4
-],
-[
-"Discos disponibles",
 4
 ],
 [
@@ -3532,187 +3656,11 @@
 4
 ],
 [
-"Estimación con la fórmula de Mifflin-St Jeor y un rango de ±{n} %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.",
-4
-],
-[
-"Altura (cm)",
-4
-],
-[
-"Entreno {n}–{n} días, resto sentado",
-4
-],
-[
-"Entreno {n}–{n} días, algo de movimiento",
-4
-],
-[
-"Entreno {n} días o trabajo activo",
-4
-],
-[
-"Perder grasa",
-4
-],
-[
-"Calorías al día",
-4
-],
-[
-"{n}–{n} g",
-4
-],
-[
-"{n}–{n} g por kilo",
-4
-],
-[
-"Gasto en reposo",
-4
-],
-[
-"kcal (Mifflin-St Jeor)",
-4
-],
-[
-"Un reparto posible",
-4
-],
-[
-"Grasas",
-4
-],
-[
-"Por comida, con {n}: unas {n} kcal y {n} g de proteína. Los mismos colores que la pestaña Nutrición de la app.",
-4
-],
-[
-"No sustituye a un dietista-nutricionista. Por debajo de {n} años no se calcula, igual que en la app.",
-4
-],
-[
 "Calculadas con tus sesiones de esta web. En la app, además, cuentan las de nutrición y alguna más.",
 4
 ],
 [
-"{n} planes",
-4
-],
-[
-"Cuatro días, todo dos veces por semana. El reparto más equilibrado para ganar músculo.",
-4
-],
-[
-"Empuje · Tirón · Pierna ×{n}",
-4
-],
-[
-"Seis días con volumen alto. Para quien recupera bien y tiene tiempo.",
-4
-],
-[
-"Híbrido de cinco días",
-4
-],
-[
-"Torso y pierna al principio de la semana, empuje, tirón y pierna al final.",
-4
-],
-[
-"Torso con brazos prioritarios",
-4
-],
-[
-"Cuatro días de torso y pierna con un ejercicio extra de bíceps y tríceps.",
-4
-],
-[
-"Pierna y glúteo prioritarios",
-4
-],
-[
-"Cuatro días con más trabajo de glúteo y femoral.",
-4
-],
-[
-"Fuerza en cuatro días",
-4
-],
-[
-"Torso y pierna pesados, dos veces por semana.",
-4
-],
-[
-"Fuerza · Avanzado",
-4
-],
-[
-"Dos días cortos con margen de sobra para reconstruir la costumbre.",
-4
-],
-[
-"Salud · Intermedio",
-4
-],
-[
-"Mancuernas: torso / pierna",
-4
-],
-[
-"Cuatro días con mancuernas y banco.",
-4
-],
-[
-"Iniciación",
-4
-],
-[
-"Boxeo · Iniciación",
-4
-],
-[
-"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
-4
-],
-[
-"Boxeo · Empezando",
-4
-],
-[
-"Pera y doble elástico",
-4
-],
-[
-"Boxeo · Pera y doble elástico",
-4
-],
-[
-"Precisión, ritmo y reflejos: la pera rápida y la de doble elástico, de lo más sencillo (solo jab) a golpear y esquivar.",
-4
-],
-[
-"Acondicionamiento",
-4
-],
-[
-"Boxeo · Acondicionamiento",
-4
-],
-[
-"Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
-4
-],
-[
-"Con compañero",
-4
-],
-[
-"Boxeo · Con compañero",
-4
-],
-[
-"Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
+"Una sesión de saco con asaltos de {n} minutos y {n} de descanso, como en el boxeo profesional. Corre sola y un narrador te va guiando.",
 4
 ],
 [
@@ -3768,7 +3716,7 @@
 4
 ],
 [
-"<B>{n} reps</B>",
+"Cuello · Disco",
 4
 ],
 [
@@ -3844,31 +3792,43 @@
 4
 ],
 [
-"Sentadilla búlgara con barra y pausa",
+"Puente de glúteo a una pierna",
 4
 ],
 [
-"Sentadilla con talones elevados",
+"Puente de cuello",
 4
 ],
 [
-"Sentadilla con tempo lento",
+"Y-T-W en el suelo",
 4
 ],
 [
-"Sentadilla frontal con pausa",
+"Aceleración y cambios de dirección",
 4
 ],
 [
-"Sentadilla cosaca",
+"Isquios fuertes para el sprint",
 4
 ],
 [
-"Correcto.",
+"Aductores y tobillos que aguantan los giros",
 4
 ],
 [
-"Isquiotibiales",
+"Pubis y aductores",
+4
+],
+[
+"Tobillo y rodilla",
+4
+],
+[
+"Fuerza al menos dos días antes del partido; el día siguiente al partido, solo recuperación.",
+4
+],
+[
+"Press landmine a una mano",
 4
 ],
 [
@@ -3972,15 +3932,11 @@
 3
 ],
 [
-"Flexiones diamante",
+"Dominadas lastradas",
 3
 ],
 [
-"Flexiones declinadas",
-3
-],
-[
-"Flexiones inclinadas",
+"Dominadas supinas",
 3
 ],
 [
@@ -3996,7 +3952,43 @@
 3
 ],
 [
-"Hiperextensiones",
+"Sentadilla con barra de seguridad",
+3
+],
+[
+"Sentadilla búlgara con barra",
+3
+],
+[
+"Sentadilla en tijera",
+3
+],
+[
+"Sentadilla al cajón",
+3
+],
+[
+"Sentadilla con pausa",
+3
+],
+[
+"Sentadilla overhead",
+3
+],
+[
+"Sentadilla Zercher",
+3
+],
+[
+"Sentadilla con barra anclada",
+3
+],
+[
+"Sit-ups",
+3
+],
+[
+"Mountain climbers",
 3
 ],
 [
@@ -4048,11 +4040,11 @@
 3
 ],
 [
-"Superas al <A>{n} %</A> de quienes entrenan",
+"Superas al",
 3
 ],
 [
-"{n}RM <B>{n} kg</B>",
+"de quienes entrenan",
 3
 ],
 [
@@ -4112,7 +4104,27 @@
 3
 ],
 [
-"Pecho · Multipower",
+"Torso B",
+3
+],
+[
+"Flexiones a una mano asistidas",
+3
+],
+[
+"Flexiones arquero",
+3
+],
+[
+"Flexiones con palmada",
+3
+],
+[
+"Flexiones con pies elevados",
+3
+],
+[
+"Flexiones lastradas",
 3
 ],
 [
@@ -4188,6 +4200,10 @@
 3
 ],
 [
+"Boxeo · Peso corporal",
+3
+],
+[
 "Extensión lumbar en máquina",
 3
 ],
@@ -4224,10 +4240,6 @@
 3
 ],
 [
-"Femoral · Polea",
-3
-],
-[
 "Curl femoral sentado a una pierna",
 3
 ],
@@ -4257,14 +4269,6 @@
 ],
 [
 "Flexiones<A>Peso corporal</A>",
-3
-],
-[
-"Técnica {n} kg",
-3
-],
-[
-"Por lado: {n} kg. Equivale a {n} lb.",
 3
 ],
 [
@@ -4312,43 +4316,127 @@
 3
 ],
 [
-"Guanteo técnico",
+"Estimación con la fórmula de Mifflin-St Jeor y un rango de ±{n} %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.",
 3
 ],
 [
-"Boxeo · Sin material",
+"Altura (cm)",
 3
 ],
 [
-"{n} ejercicios extra de la web",
+"Entreno {n}–{n} días, resto sentado",
 3
 ],
 [
-"Abductores · Banda elástica",
+"Entreno {n}–{n} días, algo de movimiento",
 3
 ],
 [
-"Cuádriceps · Máquina de cardio",
+"Entreno {n} días o trabajo activo",
 3
 ],
 [
-"Gemelos · Máquina de cardio",
+"Perder grasa",
 3
 ],
 [
-"Hombros · Sin material",
+"Calorías al día",
 3
 ],
 [
-"Paseo con maleta",
+"{n}–{n} g",
 3
 ],
 [
-"Rodillo de muñeca",
+"{n}–{n} g por kilo",
 3
 ],
 [
-"Antebrazos · Sin material",
+"Gasto en reposo",
+3
+],
+[
+"kcal (Mifflin-St Jeor)",
+3
+],
+[
+"Un reparto posible",
+3
+],
+[
+"Grasas",
+3
+],
+[
+"Por comida, con {n}: unas {n} kcal y {n} g de proteína. Los mismos colores que la pestaña Nutrición de la app.",
+3
+],
+[
+"No sustituye a un dietista-nutricionista. Por debajo de {n} años no se calcula, igual que en la app.",
+3
+],
+[
+"{n} planes ·",
+3
+],
+[
+"Quitar filtros",
+3
+],
+[
+"Pera de doble elástico: {n}-{n}",
+3
+],
+[
+"Pera de doble elástico: ganchos",
+3
+],
+[
+"Pera de doble elástico: golpear y esquivar",
+3
+],
+[
+"Pera de doble elástico: jab",
+3
+],
+[
+"Pera de doble elástico: ritmo continuo",
+3
+],
+[
+"Saco de doble elástico",
+3
+],
+[
+"Saco: ángulos y pivotes",
+3
+],
+[
+"Saco: asalto libre",
+3
+],
+[
+"Saco: esquiva y contraataque",
+3
+],
+[
+"Saco: ganchos ascendentes",
+3
+],
+[
+"Saco: golpes de potencia",
+3
+],
+[
+"Saco: jab",
+3
+],
+[
+"Saco: trabajo en corto",
+3
+],
+[
+"Extra de la web",
 3
 ],
 [
@@ -4365,10 +4453,6 @@
 ],
 [
 "Peso muerto rumano en multipower",
-3
-],
-[
-"Femoral · Multipower",
 3
 ],
 [
@@ -4504,22 +4588,6 @@
 3
 ],
 [
-"Sesión libre y guías paso a paso",
-3
-],
-[
-"Primeros pasos no se actualizaba al volver a Inicio; el mes del calendario salía con «De» en mayúscula.",
-3
-],
-[
-"Guía de paso a la app y métricas explicadas",
-3
-],
-[
-"El aviso flotante vacío asomaba sobre la barra inferior y algunas etiquetas verdes se deformaban.",
-3
-],
-[
 "Semana",
 3
 ],
@@ -4632,43 +4700,7 @@
 3
 ],
 [
-"Puente de glúteo a una pierna",
-3
-],
-[
-"Puente de cuello",
-3
-],
-[
-"Y-T-W en el suelo",
-3
-],
-[
-"Aceleración y cambios de dirección",
-3
-],
-[
-"Isquios fuertes para el sprint",
-3
-],
-[
-"Aductores y tobillos que aguantan los giros",
-3
-],
-[
-"Pubis y aductores",
-3
-],
-[
-"Tobillo y rodilla",
-3
-],
-[
-"Fuerza al menos dos días antes del partido; el día siguiente al partido, solo recuperación.",
-3
-],
-[
-"Rueda abdominal de rodillas",
+"Elevación de rodillas colgado",
 3
 ],
 [
@@ -4728,10 +4760,6 @@
 2
 ],
 [
-"Busca un alimento",
-2
-],
-[
 "Tu objetivo diario",
 2
 ],
@@ -4741,6 +4769,10 @@
 ],
 [
 "Grasa",
+2
+],
+[
+"Busca un alimento",
 2
 ],
 [
@@ -4892,14 +4924,6 @@
 2
 ],
 [
-"Dominadas lastradas",
-2
-],
-[
-"Dominadas supinas",
-2
-],
-[
 "Curl con barra EZ",
 2
 ],
@@ -4937,14 +4961,6 @@
 ],
 [
 "Sentadilla en Smith",
-2
-],
-[
-"Sit-ups",
-2
-],
-[
-"Mountain climbers",
 2
 ],
 [
@@ -5028,27 +5044,7 @@
 2
 ],
 [
-"Pecho · Sin material",
-2
-],
-[
-"Flexiones a una mano asistidas",
-2
-],
-[
-"Flexiones arquero",
-2
-],
-[
-"Flexiones con palmada",
-2
-],
-[
-"Flexiones con pies elevados",
-2
-],
-[
-"Flexiones lastradas",
+"Pecho · Multipower",
 2
 ],
 [
@@ -5060,7 +5056,7 @@
 2
 ],
 [
-"Tu escalón: <A>Titán</A>",
+"Tu escalón:",
 2
 ],
 [
@@ -5160,6 +5156,58 @@
 2
 ],
 [
+"Iniciación",
+2
+],
+[
+"Boxeo · Iniciación",
+2
+],
+[
+"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
+2
+],
+[
+"Boxeo · Empezando",
+2
+],
+[
+"Pera y doble elástico",
+2
+],
+[
+"Boxeo · Pera y doble elástico",
+2
+],
+[
+"Precisión, ritmo y reflejos: la pera rápida y la de doble elástico, de lo más sencillo (solo jab) a golpear y esquivar.",
+2
+],
+[
+"Acondicionamiento",
+2
+],
+[
+"Boxeo · Acondicionamiento",
+2
+],
+[
+"Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
+2
+],
+[
+"Con compañero",
+2
+],
+[
+"Boxeo · Con compañero",
+2
+],
+[
+"Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
+2
+],
+[
 "{n} × {n} s trabajo",
 2
 ],
@@ -5252,7 +5300,7 @@
 2
 ],
 [
-"<B>{n}–{n} reps</B>",
+"{n}–{n} reps",
 2
 ],
 [
@@ -5260,71 +5308,31 @@
 2
 ],
 [
-"{n} ejercicios de boxeo",
+"Abductores · Banda elástica",
 2
 ],
 [
-"Boxeo · Manoplas",
+"Cuádriceps · Máquina de cardio",
 2
 ],
 [
-"Pera de doble elástico: {n}-{n}",
+"Gemelos · Máquina de cardio",
 2
 ],
 [
-"Pera de doble elástico: ganchos",
+"Hombros · Sin material",
 2
 ],
 [
-"Pera de doble elástico: golpear y esquivar",
+"Paseo con maleta",
 2
 ],
 [
-"Pera de doble elástico: jab",
+"Rodillo de muñeca",
 2
 ],
 [
-"Pera de doble elástico: ritmo continuo",
-2
-],
-[
-"Boxeo · Pera rápida",
-2
-],
-[
-"Saco de doble elástico",
-2
-],
-[
-"Saco: ángulos y pivotes",
-2
-],
-[
-"Saco: asalto libre",
-2
-],
-[
-"Saco: esquiva y contraataque",
-2
-],
-[
-"Saco: ganchos ascendentes",
-2
-],
-[
-"Saco: golpes de potencia",
-2
-],
-[
-"Saco: jab",
-2
-],
-[
-"Saco: trabajo en corto",
-2
-],
-[
-"{n} ejercicios de femoral",
+"Antebrazos · Sin material",
 2
 ],
 [
@@ -5416,6 +5424,10 @@
 2
 ],
 [
+"Femoral · Mancuernas",
+2
+],
+[
 "Glúteos (ayuda)",
 2
 ],
@@ -5489,6 +5501,22 @@
 ],
 [
 "Parar",
+2
+],
+[
+"Sesión libre y guías paso a paso",
+2
+],
+[
+"Primeros pasos no se actualizaba al volver a Inicio; el mes del calendario salía con «De» en mayúscula.",
+2
+],
+[
+"Guía de paso a la app y métricas explicadas",
+2
+],
+[
+"El aviso flotante vacío asomaba sobre la barra inferior y algunas etiquetas verdes se deformaban.",
 2
 ],
 [
@@ -5728,6 +5756,22 @@
 2
 ],
 [
+"Sentadilla búlgara con barra y pausa",
+2
+],
+[
+"Sentadilla con talones elevados",
+2
+],
+[
+"Sentadilla con tempo lento",
+2
+],
+[
+"Sentadilla frontal con pausa",
+2
+],
+[
 "Trabaja",
 2
 ],
@@ -5784,7 +5828,7 @@
 2
 ],
 [
-"por la mañana temprano<A>la franja en la que más sesiones has hecho</A>",
+"por la mañana<A>la franja en la que más sesiones has hecho</A>",
 2
 ],
 [
@@ -5792,7 +5836,243 @@
 2
 ],
 [
-"Elevación de rodillas colgado",
+"Pies a la barra con kipping",
+2
+],
+[
+"V-ups",
+2
+],
+[
+"Balanceo hollow",
+2
+],
+[
+"Crunch bicicleta",
+2
+],
+[
+"Crunch en banco declinado",
+2
+],
+[
+"Crunch inverso",
+2
+],
+[
+"Crunch oblicuo lateral",
+2
+],
+[
+"Elevación de piernas en banco",
+2
+],
+[
+"Elevación de piernas tumbado",
+2
+],
+[
+"Pies a la barra",
+2
+],
+[
+"Plancha con toque de hombro",
+2
+],
+[
+"V-ups alternos",
+2
+],
+[
+"Abdominal <A>{n}</A>",
+2
+],
+[
+"Plancha a una pierna",
+2
+],
+[
+"Plancha con brazos estirados",
+2
+],
+[
+"Plancha con disco en la espalda",
+2
+],
+[
+"Plancha con manos elevadas",
+2
+],
+[
+"Plancha con pies elevados",
+2
+],
+[
+"Plancha lateral con pierna elevada",
+2
+],
+[
+"Isométrico de core <A>{n}</A>",
+2
+],
+[
+"Flexiones cerradas",
+2
+],
+[
+"Flexiones <A>{n}</A>",
+2
+],
+[
+"Dominadas agarre ancho",
+2
+],
+[
+"Dominadas con pausa arriba",
+2
+],
+[
+"Dominadas negativas",
+2
+],
+[
+"Dominadas supinas lastradas",
+2
+],
+[
+"Tracción vertical <A>{n}</A>",
+2
+],
+[
+"Superman",
+2
+],
+[
+"Superman con pausa",
+2
+],
+[
+"Hiperextensión con espalda redondeada",
+2
+],
+[
+"Hiperextensión en banco a {n} grados",
+2
+],
+[
+"Hiperextensiones a una pierna",
+2
+],
+[
+"Lumbar <A>{n}</A>",
+2
+],
+[
+"Fondos en banco con pies elevados",
+2
+],
+[
+"Fondos en paralelas lastrados",
+2
+],
+[
+"Fondos <A>{n}</A>",
+2
+],
+[
+"Empuje de cadera <A>{n}</A>",
+2
+],
+[
+"Remo con toalla en la puerta",
+2
+],
+[
+"Remo invertido agarre supino",
+2
+],
+[
+"Remo invertido con pies elevados",
+2
+],
+[
+"Tracción horizontal <A>{n}</A>",
+2
+],
+[
+"Sentadilla pistol asistida",
+2
+],
+[
+"Sentadilla sin peso",
+2
+],
+[
+"Sentadilla <A>{n}</A>",
+2
+],
+[
+"Gemelos en burro",
+2
+],
+[
+"Gemelos <A>{n}</A>",
+2
+],
+[
+"Cadera <A>{n}</A>",
+2
+],
+[
+"Flexión de rodilla <A>{n}</A>",
+2
+],
+[
+"Zancadas sin peso",
+2
+],
+[
+"Zancada <A>{n}</A>",
+2
+],
+[
+"Press declinado <A>{n}</A>",
+2
+],
+[
+"Acondicionamiento <A>{n}</A>",
+2
+],
+[
+"Empuje vertical <A>{n}</A>",
+2
+],
+[
+"Pliometría <A>{n}</A>",
+2
+],
+[
+"Deltoides posterior <A>{n}</A>",
+2
+],
+[
+"Saltos de tijera",
+2
+],
+[
+"Cardio · Peso corporal",
+2
+],
+[
+"Otros <A>{n}</A>",
+2
+],
+[
+"Boxeo · Sin material",
+2
+],
+[
+"Boxeo <A>{n}</A>",
 2
 ],
 [
@@ -5804,7 +6084,23 @@
 2
 ],
 [
+"{n} acierto",
+2
+],
+[
+"Correcto.",
+2
+],
+[
 "{n} g por kilo",
+2
+],
+[
+"Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.",
+2
+],
+[
+"Pretemporada",
 2
 ],
 [
@@ -5832,27 +6128,7 @@
 2
 ],
 [
-"Potencia de cadera que llega al puño",
-2
-],
-[
-"Hombros que aguantan todos los asaltos",
-2
-],
-[
-"Un tronco que gira y encaja golpes",
-2
-],
-[
-"Muñeca y mano",
-2
-],
-[
-"La fuerza, lejos de los días de guanteo y nunca el día antes de un combate.",
-2
-],
-[
-"El saco, la comba y los asaltos siguen en tu club. Aquí va lo que te hace pegar más fuerte y aguantar más.",
+"Rueda abdominal de rodillas",
 2
 ],
 [
@@ -5901,6 +6177,14 @@
 ],
 [
 "no progresas.",
+1
+],
+[
+"Apunta lo que levantas y lo que comes.",
+1
+],
+[
+"Nefralis te dice cuánto has subido.",
 1
 ],
 [
@@ -6048,11 +6332,55 @@
 1
 ],
 [
+"En la primera repetición.",
+1
+],
+[
+"En el regreso después de parar.",
+1
+],
+[
+"En una idea guardada durante meses.",
+1
+],
+[
 "En la primera repetición. En el regreso después de parar. En una idea guardada durante meses.",
 1
 ],
 [
+"No creemos en gritar más fuerte.",
+1
+],
+[
+"Creemos en comprender mejor.",
+1
+],
+[
+"En registrar lo que importa.",
+1
+],
+[
+"En ajustar.",
+1
+],
+[
+"En volver.",
+1
+],
+[
 "No creemos en gritar más fuerte. Creemos en comprender mejor. En registrar lo que importa. En ajustar. En volver.",
+1
+],
+[
+"La disciplina no es castigo.",
+1
+],
+[
+"No es perfección.",
+1
+],
+[
+"Es una dirección elegida más de una vez.",
 1
 ],
 [
@@ -6089,6 +6417,18 @@
 ],
 [
 "Ver la evolución",
+1
+],
+[
+"Nefralis empezó como la app de gimnasio que su creador quería usar y no encontraba.",
+1
+],
+[
+"Meses de pantallas rotas, versiones y entrenamientos.",
+1
+],
+[
+"Construirla fue el primer acto de la marca.",
 1
 ],
 [
@@ -6140,7 +6480,19 @@
 1
 ],
 [
+"Ver en YouTube: {n} entrenos.",
+1
+],
+[
+"Una sola leyenda",
+1
+],
+[
 "Ver en YouTube: {n} entrenos. Una sola leyenda",
+1
+],
+[
+"{n} entrenos.",
 1
 ],
 [
@@ -6169,6 +6521,14 @@
 ],
 [
 "¿En qué escalón estás tú?",
+1
+],
+[
+"Buscar un alimento",
+1
+],
+[
+"Pollo, arroz, tortilla…",
 1
 ],
 [
@@ -6248,6 +6608,14 @@
 1
 ],
 [
+"Valores por {n} g.",
+1
+],
+[
+"Fuente: USDA FoodData Central, la misma tabla que usa la app.",
+1
+],
+[
 "Valores por {n} g. Fuente: USDA FoodData Central, la misma tabla que usa la app.",
 1
 ],
@@ -6272,19 +6640,11 @@
 1
 ],
 [
-"Todo el cuerpo",
+"Elegir en el mapa muscular",
 1
 ],
 [
-"Favoritos",
-1
-],
-[
-"Extra web",
-1
-],
-[
-"Todo el material",
+"Frente",
 1
 ],
 [
@@ -6308,15 +6668,23 @@
 1
 ],
 [
-"Elegir en el mapa muscular",
-1
-],
-[
 "¿Qué nivel tienes?",
 1
 ],
 [
 "El estímulo tiene que crecer contigo.",
+1
+],
+[
+"El cuerpo se adapta a lo que le pides de forma repetida.",
+1
+],
+[
+"Si la carga, las repeticiones o el volumen no cambian nunca, la adaptación se frena.",
+1
+],
+[
+"La progresión puede venir por más peso, más repeticiones con el mismo peso, mejor técnica o más series.",
 1
 ],
 [
@@ -6344,6 +6712,14 @@
 1
 ],
 [
+"Los análisis que comparan distintos volúmenes sugieren que más series semanales tienden a dar más hipertrofia, con rendimientos decrecientes.",
+1
+],
+[
+"Muchas personas progresan bien con unas {n}–{n} series semanales por músculo; los principiantes, con bastante menos.",
+1
+],
+[
 "Los análisis que comparan distintos volúmenes sugieren que más series semanales tienden a dar más hipertrofia, con rendimientos decrecientes. Muchas personas progresan bien con unas {n}–{n} series semanales por músculo; los principiantes, con bastante menos.",
 1
 ],
@@ -6368,6 +6744,18 @@
 1
 ],
 [
+"Para ganar músculo, las series tienen que ser exigentes.",
+1
+],
+[
+"Una revisión no encontró diferencias globales entre entrenar al fallo o quedarse cerca, y el fallo cuesta más recuperarse.",
+1
+],
+[
+"Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso.",
+1
+],
+[
 "Para ganar músculo, las series tienen que ser exigentes. Una revisión no encontró diferencias globales entre entrenar al fallo o quedarse cerca, y el fallo cuesta más recuperarse. Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso.",
 1
 ],
@@ -6384,11 +6772,27 @@
 1
 ],
 [
+"Cada ejercicio de tu rutina lleva un RIR objetivo según su papel.",
+1
+],
+[
+"Puedes cambiarlo en el editor.",
+1
+],
+[
 "Cada ejercicio de tu rutina lleva un RIR objetivo según su papel. Puedes cambiarlo en el editor.",
 1
 ],
 [
 "Cuántas veces por semana trabajas cada músculo.",
+1
+],
+[
+"Con el mismo volumen semanal, la frecuencia importa menos de lo que se pensaba.",
+1
+],
+[
+"Repartir el volumen en dos o más sesiones ayuda sobre todo a que cada sesión sea de calidad y a practicar más los movimientos.",
 1
 ],
 [
@@ -6416,6 +6820,14 @@
 1
 ],
 [
+"Para hipertrofia, rangos amplios (aproximadamente de {n} a {n} repeticiones) funcionan si las series se llevan cerca del fallo.",
+1
+],
+[
+"Para fuerza máxima conviene practicar con cargas altas, de {n} a {n} repeticiones.",
+1
+],
+[
 "Para hipertrofia, rangos amplios (aproximadamente de {n} a {n} repeticiones) funcionan si las series se llevan cerca del fallo. Para fuerza máxima conviene practicar con cargas altas, de {n} a {n} repeticiones.",
 1
 ],
@@ -6437,6 +6849,14 @@
 ],
 [
 "Descansar también es entrenamiento.",
+1
+],
+[
+"Hay ganancias con descansos cortos y largos, con cierta ventaja para los largos (más de {n} minutos) en ejercicios compuestos en algunas condiciones.",
+1
+],
+[
+"Descansar poco reduce las repeticiones que salen en la serie siguiente.",
 1
 ],
 [
@@ -6464,6 +6884,14 @@
 1
 ],
 [
+"No hay un ejercicio imprescindible.",
+1
+],
+[
+"Lo que importa es cubrir los patrones (empuje horizontal y vertical, tracción, sentadilla, bisagra de cadera) y elegir variantes que puedas cargar con buena técnica y sin molestias.",
+1
+],
+[
 "No hay un ejercicio imprescindible. Lo que importa es cubrir los patrones (empuje horizontal y vertical, tracción, sentadilla, bisagra de cadera) y elegir variantes que puedas cargar con buena técnica y sin molestias.",
 1
 ],
@@ -6480,11 +6908,27 @@
 1
 ],
 [
+"Al cambiar un ejercicio, el editor te ofrece primero variantes del mismo movimiento.",
+1
+],
+[
+"La biblioteca agrupa los similares.",
+1
+],
+[
 "Al cambiar un ejercicio, el editor te ofrece primero variantes del mismo movimiento. La biblioteca agrupa los similares.",
 1
 ],
 [
 "Repeticiones que cuentan.",
+1
+],
+[
+"Recorridos completos o con énfasis en la posición estirada tienden a dar resultados iguales o mejores que los parciales.",
+1
+],
+[
+"Controlar la bajada mejora la calidad y reduce el riesgo de perder la posición.",
 1
 ],
 [
@@ -6512,6 +6956,14 @@
 1
 ],
 [
+"Dormir lo suficiente (en general, {n}–{n} horas en adultos) y comer proteína suficiente son la base.",
+1
+],
+[
+"Los estudios sugieren que el beneficio de la proteína se estabiliza alrededor de {n} g por kilo de peso corporal al día, con margen hasta unos {n} g en algunos casos.",
+1
+],
+[
 "Dormir lo suficiente (en general, {n}–{n} horas en adultos) y comer proteína suficiente son la base. Los estudios sugieren que el beneficio de la proteína se estabiliza alrededor de {n} g por kilo de peso corporal al día, con margen hasta unos {n} g en algunos casos.",
 1
 ],
@@ -6536,6 +6988,14 @@
 1
 ],
 [
+"La adherencia pesa más que casi cualquier variable de programación.",
+1
+],
+[
+"Un plan razonable sostenido durante meses gana a uno perfecto abandonado en tres semanas.",
+1
+],
+[
 "La adherencia pesa más que casi cualquier variable de programación. Un plan razonable sostenido durante meses gana a uno perfecto abandonado en tres semanas.",
 1
 ],
@@ -6544,11 +7004,27 @@
 1
 ],
 [
+"Si faltas, retoma donde lo dejaste.",
+1
+],
+[
+"No hay deuda que pagar.",
+1
+],
+[
 "Si faltas, retoma donde lo dejaste. No hay deuda que pagar.",
 1
 ],
 [
 "Mide la constancia por semanas, no por días.",
+1
+],
+[
+"Las rachas en Nefralis celebran la continuidad sin castigar el descanso.",
+1
+],
+[
+"Al volver tras un parón, una línea de bienvenida y nada más.",
 1
 ],
 [
@@ -6600,6 +7076,14 @@
 1
 ],
 [
+"Quedaban dos.",
+1
+],
+[
+"Exigente pero controlado.",
+1
+],
+[
 "Quedaban dos. Exigente pero controlado.",
 1
 ],
@@ -6624,6 +7108,14 @@
 1
 ],
 [
+"El peso máximo que podrías levantar una sola vez.",
+1
+],
+[
+"Nefralis lo estima con la media de Epley y Brzycki a partir de series de {n} a {n} repeticiones.",
+1
+],
+[
 "El peso máximo que podrías levantar una sola vez. Nefralis lo estima con la media de Epley y Brzycki a partir de series de {n} a {n} repeticiones.",
 1
 ],
@@ -6636,6 +7128,14 @@
 1
 ],
 [
+"Esfuerzo percibido del {n} al {n}.",
+1
+],
+[
+"Un RPE {n} equivale aproximadamente a RIR {n}.",
+1
+],
+[
 "Esfuerzo percibido del {n} al {n}. Un RPE {n} equivale aproximadamente a RIR {n}.",
 1
 ],
@@ -6644,7 +7144,23 @@
 1
 ],
 [
+"Una serie de trabajo terminada cerca del fallo (por ejemplo, RIR {n}–{n}).",
+1
+],
+[
+"Las de calentamiento no cuentan.",
+1
+],
+[
 "Una serie de trabajo terminada cerca del fallo (por ejemplo, RIR {n}–{n}). Las de calentamiento no cuentan.",
+1
+],
+[
+"Series efectivas por músculo y semana.",
+1
+],
+[
+"También se usa para el tonelaje: peso × repeticiones.",
 1
 ],
 [
@@ -6653,6 +7169,14 @@
 ],
 [
 "Tonelaje",
+1
+],
+[
+"Suma de kilos por repeticiones en una sesión o semana.",
+1
+],
+[
+"Útil para ver tendencias, no para comparar ejercicios distintos.",
 1
 ],
 [
@@ -6684,7 +7208,23 @@
 1
 ],
 [
+"Sesiones que trabajan todo el cuerpo.",
+1
+],
+[
+"Encaja con {n} o {n} días por semana.",
+1
+],
+[
 "Sesiones que trabajan todo el cuerpo. Encaja con {n} o {n} días por semana.",
+1
+],
+[
+"Reparto en días de tren superior y de tren inferior.",
+1
+],
+[
+"Habitual con {n} días.",
 1
 ],
 [
@@ -6693,6 +7233,14 @@
 ],
 [
 "Empuje / Tirón / Pierna",
+1
+],
+[
+"Pecho, hombro y tríceps; espalda y bíceps; piernas.",
+1
+],
+[
+"Habitual con {n} o {n} días.",
 1
 ],
 [
@@ -6728,7 +7276,23 @@
 1
 ],
 [
+"Dos ejercicios seguidos sin descanso entre ellos.",
+1
+],
+[
+"Ahorra tiempo; mejor con músculos que no compiten.",
+1
+],
+[
 "Dos ejercicios seguidos sin descanso entre ellos. Ahorra tiempo; mejor con músculos que no compiten.",
+1
+],
+[
+"Series de aproximación con cargas crecientes antes de las de trabajo.",
+1
+],
+[
+"No cuentan como volumen.",
 1
 ],
 [
@@ -6740,11 +7304,27 @@
 1
 ],
 [
+"El recorrido de la repetición.",
+1
+],
+[
+"Completo o con énfasis en el estiramiento suele rendir más que el parcial.",
+1
+],
+[
 "El recorrido de la repetición. Completo o con énfasis en el estiramiento suele rendir más que el parcial.",
 1
 ],
 [
 "Excéntrica",
+1
+],
+[
+"La fase de bajada o de alargamiento del músculo.",
+1
+],
+[
+"Conviene controlarla.",
 1
 ],
 [
@@ -6760,11 +7340,27 @@
 1
 ],
 [
+"Récord personal.",
+1
+],
+[
+"En Nefralis, una serie es PR si su {n}RM estimado supera tu mejor marca anterior.",
+1
+],
+[
 "Récord personal. En Nefralis, una serie es PR si su {n}RM estimado supera tu mejor marca anterior.",
 1
 ],
 [
 "Racha",
+1
+],
+[
+"Días o semanas seguidas entrenando.",
+1
+],
+[
+"En Nefralis celebra la continuidad sin castigar el descanso.",
 1
 ],
 [
@@ -6780,6 +7376,14 @@
 1
 ],
 [
+"Las mismas cuentas que hace Nefralis por dentro.",
+1
+],
+[
+"Son estimaciones, no diagnósticos.",
+1
+],
+[
 "Las mismas cuentas que hace Nefralis por dentro. Son estimaciones, no diagnósticos.",
 1
 ],
@@ -6789,6 +7393,14 @@
 ],
 [
 "Lo que ha ido cambiando",
+1
+],
+[
+"Nefralis la hace una sola persona.",
+1
+],
+[
+"Si algo falla o echas algo en falta, cuéntalo en la app: Ajustes → Información → Feedback.",
 1
 ],
 [
@@ -6804,7 +7416,27 @@
 1
 ],
 [
+"Nefralis es una aplicación Android de entrenamiento y esta es su web.",
+1
+],
+[
+"Las hace una sola persona como proyecto personal.",
+1
+],
+[
+"Esta política explica qué datos se recogen, para qué y dónde se guardan.",
+1
+],
+[
 "Nefralis es una aplicación Android de entrenamiento y esta es su web. Las hace una sola persona como proyecto personal. Esta política explica qué datos se recogen, para qué y dónde se guardan.",
+1
+],
+[
+"{n}.",
+1
+],
+[
+"Datos en tu dispositivo",
 1
 ],
 [
@@ -6812,7 +7444,19 @@
 1
 ],
 [
+"Entrenamientos, rutinas, ejercicios, tareas, peso corporal, fotos de progreso y diario se guardan en la base de datos local de tu teléfono.",
+1
+],
+[
+"El diario nunca se sube a ningún servidor.",
+1
+],
+[
 "Entrenamientos, rutinas, ejercicios, tareas, peso corporal, fotos de progreso y diario se guardan en la base de datos local de tu teléfono. El diario nunca se sube a ningún servidor.",
+1
+],
+[
+"Datos en la nube (opcional)",
 1
 ],
 [
@@ -6820,11 +7464,39 @@
 1
 ],
 [
+"Si creas una cuenta para el módulo Social, se guardan en Firebase: tu correo y contraseña (gestionados por Firebase Authentication), un alias y un código de amigo, tus publicaciones, comentarios y reacciones, una foto de perfil opcional, tu lista de amigos y solicitudes, y tus sesiones de entrenamiento, que pueden ver tus amigos, tu gymbro y tu entrenador.",
+1
+],
+[
+"Las notas de cada ejercicio no se suben salvo que lo actives en Social → Privacidad.",
+1
+],
+[
+"Tu correo y tu fecha de nacimiento van en un documento privado que solo lees tú.",
+1
+],
+[
 "Si creas una cuenta para el módulo Social, se guardan en Firebase: tu correo y contraseña (gestionados por Firebase Authentication), un alias y un código de amigo, tus publicaciones, comentarios y reacciones, una foto de perfil opcional, tu lista de amigos y solicitudes, y tus sesiones de entrenamiento, que pueden ver tus amigos, tu gymbro y tu entrenador. Las notas de cada ejercicio no se suben salvo que lo actives en Social → Privacidad. Tu correo y tu fecha de nacimiento van en un documento privado que solo lees tú.",
 1
 ],
 [
+"Análisis de comidas con IA",
+1
+],
+[
 "{n}. Análisis de comidas con IA",
+1
+],
+[
+"Si analizas una foto de comida, la imagen se envía a un servidor propio en Cloudflare que la pasa a un modelo de IA para estimar alimentos y macros.",
+1
+],
+[
+"La imagen no se guarda ni se escribe en ningún registro; solo se conserva el resultado durante {n} horas para no cobrarte dos veces el mismo análisis, y un contador diario de usos.",
+1
+],
+[
+"Las fotos de comidas de días anteriores se borran del móvil salvo que elijas conservarlas.",
 1
 ],
 [
@@ -6836,11 +7508,27 @@
 1
 ],
 [
+"Los datos sociales sirven para enseñar tus publicaciones y sesiones a las personas que elijas y para mantener tus contactos.",
+1
+],
+[
+"No se venden, alquilan ni ceden a terceros, ni se usan con fines publicitarios.",
+1
+],
+[
 "Los datos sociales sirven para enseñar tus publicaciones y sesiones a las personas que elijas y para mantener tus contactos. No se venden, alquilan ni ceden a terceros, ni se usan con fines publicitarios.",
 1
 ],
 [
 "{n}. Tus derechos",
+1
+],
+[
+"Puedes exportar todos tus datos en un archivo, restaurarlos, borrar tus publicaciones, bloquear a cualquier persona sin que se le avise, cerrar sesión y eliminar tu cuenta desde la propia app.",
+1
+],
+[
+"Al eliminarla, la app te dice por separado qué se borra de la nube y qué de este móvil.",
 1
 ],
 [
@@ -6852,11 +7540,47 @@
 1
 ],
 [
+"La web no usa cookies de seguimiento ni analítica, y sus letras se sirven desde la propia web (no desde Google).",
+1
+],
+[
+"La aloja GitHub Pages (GitHub, en EE.",
+1
+],
+[
+"UU.), que como cualquier servidor anota la dirección IP de cada visita en sus registros técnicos.",
+1
+],
+[
 "La web no usa cookies de seguimiento ni analítica, y sus letras se sirven desde la propia web (no desde Google). La aloja GitHub Pages (GitHub, en EE. UU.), que como cualquier servidor anota la dirección IP de cada visita en sus registros técnicos.",
 1
 ],
 [
+"En este navegador se guardan tus rutinas, sesiones, perfil y preferencias, el idioma, tus metas y cálculos de calorías, las opciones de Nefralis for Athletes y, mientras dura la visita, la conversación con el asistente.",
+1
+],
+[
+"Las calculadoras y el asistente funcionan dentro de la página: lo que escribes no se envía a ningún servidor.",
+1
+],
+[
+"Para borrarlo todo, borra los datos del sitio.",
+1
+],
+[
 "En este navegador se guardan tus rutinas, sesiones, perfil y preferencias, el idioma, tus metas y cálculos de calorías, las opciones de Nefralis for Athletes y, mientras dura la visita, la conversación con el asistente. Las calculadoras y el asistente funcionan dentro de la página: lo que escribes no se envía a ningún servidor. Para borrarlo todo, borra los datos del sitio.",
+1
+],
+[
+"Si entras con tu cuenta de Nefralis, el acceso lo gestiona Firebase Authentication y la web no guarda tu contraseña.",
+1
+],
+[
+"La página lee tu perfil, tus sesiones y lo que tus amigos o alumnos comparten contigo para enseñártelo, y no lo envía a ningún otro sitio.",
+1
+],
+[
+"La sesión queda abierta en este navegador hasta que pulses Cerrar sesión.",
 1
 ],
 [
@@ -6872,7 +7596,35 @@
 1
 ],
 [
+"Base legal, servidores y conservación",
+1
+],
+[
 "{n}. Base legal, servidores y conservación",
+1
+],
+[
+"La cuenta y el módulo Social se tratan para prestarte el servicio que pides al crearla; el análisis de comidas, solo cuando tú lo lanzas.",
+1
+],
+[
+"Los servidores son de Firebase (Google, EE.",
+1
+],
+[
+"UU.) y Cloudflare (EE.",
+1
+],
+[
+"UU.), acogidos al Marco de Privacidad de Datos UE-EE.",
+1
+],
+[
+"UU.",
+1
+],
+[
+"Los datos de la nube se conservan mientras tengas la cuenta y se borran al eliminarla; el resultado de un análisis de comida, {n} horas.",
 1
 ],
 [
@@ -6880,7 +7632,19 @@
 1
 ],
 [
+"Si algo no te parece bien",
+1
+],
+[
 "{n}. Si algo no te parece bien",
+1
+],
+[
+"Puedes pedir acceso, corrección, borrado, oposición o portabilidad de tus datos por la vía de Contacto.",
+1
+],
+[
+"Si no te atendemos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
 1
 ],
 [
@@ -6889,6 +7653,14 @@
 ],
 [
 "{n}. Cambios",
+1
+],
+[
+"Esta política se actualiza cuando cambia la app, la web o la ley.",
+1
+],
+[
+"La fecha de abajo indica la última revisión, y los cambios relevantes se anotan en Versiones.",
 1
 ],
 [
@@ -6901,6 +7673,14 @@
 ],
 [
 "Para cualquier duda sobre privacidad o para pedir que se borre tu cuenta: escribe desde la app (Ajustes → Información → Feedback) o por nuestras redes.",
+1
+],
+[
+"Última actualización: {n} de diciembre de {n}.",
+1
+],
+[
+"Texto pendiente de revisión legal.",
 1
 ],
 [
@@ -7016,6 +7796,14 @@
 1
 ],
 [
+"Nadie más.",
+1
+],
+[
+"Nunca se ha subido.",
+1
+],
+[
 "Nadie más. Nunca se ha subido.",
 1
 ],
@@ -7048,6 +7836,14 @@
 1
 ],
 [
+"Solo tú.",
+1
+],
+[
+"Las de días anteriores se borran salvo que elijas conservarlas.",
+1
+],
+[
 "Solo tú. Las de días anteriores se borran salvo que elijas conservarlas.",
 1
 ],
@@ -7057,6 +7853,10 @@
 ],
 [
 "Documento privado",
+1
+],
+[
+"Separado del perfil público.",
 1
 ],
 [
@@ -7072,6 +7872,14 @@
 1
 ],
 [
+"En Android.",
+1
+],
+[
+"Siempre en modo oscuro, con {n} colores de acento y fondos a elegir.",
+1
+],
+[
 "En Android. Siempre en modo oscuro, con {n} colores de acento y fondos a elegir.",
 1
 ],
@@ -7084,11 +7892,31 @@
 1
 ],
 [
+"Propone alimentos, gramos y macros, y tú los revisas.",
+1
+],
+[
+"Tienes {n} análisis al día.",
+1
+],
+[
+"También puedes usar el código de barras o apuntar a mano.",
+1
+],
+[
 "Propone alimentos, gramos y macros, y tú los revisas. Tienes {n} análisis al día. También puedes usar el código de barras o apuntar a mano.",
 1
 ],
 [
 "¿Las rutinas de esta web pasan a la app?",
+1
+],
+[
+"Sí.",
+1
+],
+[
+"Pulsa «Pasar a la app» en tu rutina, copia el código y pégalo en Rutinas → Importar / Exportar.",
 1
 ],
 [
@@ -7108,11 +7936,23 @@
 1
 ],
 [
+"No.",
+1
+],
+[
+"Hay horas tranquilas y, si ya entrenaste hoy, el recordatorio no suena.",
+1
+],
+[
 "No. Hay horas tranquilas y, si ya entrenaste hoy, el recordatorio no suena.",
 1
 ],
 [
 "¿Sustituye a un profesional?",
+1
+],
+[
+"Las estimaciones y los niveles son orientaciones.",
 1
 ],
 [
@@ -7372,11 +8212,27 @@
 1
 ],
 [
+"Orientativo.",
+1
+],
+[
+"No sustituye a un profesional.",
+1
+],
+[
 "Orientativo. No sustituye a un profesional.",
 1
 ],
 [
 "La app de Nefralis",
+1
+],
+[
+"<A>{n}</A> alimentos.",
+1
+],
+[
+"Suma tu plato y mira tus macros.",
 1
 ],
 [
@@ -7392,11 +8248,27 @@
 1
 ],
 [
+"Gasto diario <A>{n} kcal</A>.",
+1
+],
+[
+"Estimación con Mifflin-St Jeor: ajústala si tu peso no cambia como esperas en {n}-{n} semanas.",
+1
+],
+[
 "Gasto diario <A>{n} kcal</A>. Estimación con Mifflin-St Jeor: ajústala si tu peso no cambia como esperas en {n}-{n} semanas.",
 1
 ],
 [
 "Mis rutinas <A>{n}</A>",
+1
+],
+[
+"Hoy la app no tiene ningún pago.",
+1
+],
+[
+"Nefralis Pro está en diseño, con un precio previsto de {n} € al mes. <A>Ver los planes</A>",
 1
 ],
 [
@@ -7676,11 +8548,75 @@
 1
 ],
 [
-"{n} días por semana",
+"Entrenar bien, sin agotarte.",
+1
+],
+[
+"Sostenible.",
+1
+],
+[
+"{n} días por semana.",
+1
+],
+[
+"Recortado para que quepa en {n} minutos.",
+1
+],
+[
+"Quitados {n} ejercicios.",
+1
+],
+[
+"Tienes tres días seguidos: si puedes, separa uno.",
 1
 ],
 [
 "{n} días por semana. Tienes tres días seguidos: si puedes, separa uno.",
+1
+],
+[
+"Arrastra para reordenar, también entre días.",
+1
+],
+[
+"El eslabón une dos ejercicios en superserie.",
+1
+],
+[
+"Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).",
+1
+],
+[
+"Por debajo del rango orientativo: Abdominales.",
+1
+],
+[
+"Suma una serie aquí y allá o añade un ejercicio.",
+1
+],
+[
+"Por encima del rango: Espalda, Hombros.",
+1
+],
+[
+"Puede funcionar, pero vigila si recuperas entre sesiones.",
+1
+],
+[
+"Tienes tres días seguidos.",
+1
+],
+[
+"Si la tercera sesión llega cansada, mueve un día.",
+1
+],
+[
+"Rutina creada.",
+1
+],
+[
+"Ajústala a tu gusto",
 1
 ],
 [
@@ -7701,6 +8637,10 @@
 ],
 [
 "Press de pecho unilateral en máquina",
+1
+],
+[
+"Pecho · Sin material",
 1
 ],
 [
@@ -7820,6 +8760,10 @@
 1
 ],
 [
+"Femoral · Polea",
+1
+],
+[
 "Curl inclinado a dos poleas",
 1
 ],
@@ -7852,11 +8796,31 @@
 1
 ],
 [
+"Por encima del rango: Espalda, Hombros, Bíceps.",
+1
+],
+[
 "Añadido: Curl {n}",
 1
 ],
 [
-"“Llega a ser el que eres.”<A>Nietzsche</A>",
+"Al marcar una serie arranca el descanso.",
+1
+],
+[
+"Si dejas un campo vacío, se usa el valor sugerido.",
+1
+],
+[
+"“Es mejor conocer algunas preguntas que todas las respuestas.”<A>Séneca</A>",
+1
+],
+[
+"Últimas {n} semanas, de lunes a domingo.",
+1
+],
+[
+"Descansar no rompe nada.",
 1
 ],
 [
@@ -7868,7 +8832,15 @@
 1
 ],
 [
-"“No hables de tus principios: encárnalos.”<A>Epicteto</A>",
+"“El universo es cambio.",
+1
+],
+[
+"La vida es lo que nuestros pensamientos hacen de ella.”<A>Marco Aurelio</A>",
+1
+],
+[
+"“El universo es cambio. La vida es lo que nuestros pensamientos hacen de ella.”<A>Marco Aurelio</A>",
 1
 ],
 [
@@ -7888,7 +8860,11 @@
 1
 ],
 [
-"{n} ejercicios de pecho",
+"Tumbado, brazos semiflexionados.",
+1
+],
+[
+"Abre en arco.",
 1
 ],
 [
@@ -7925,6 +8901,22 @@
 ],
 [
 "Chocar las mancuernas arriba.",
+1
+],
+[
+"Los {n} escalones de Nefralis.",
+1
+],
+[
+"{n}RM necesario para cada uno con tu peso corporal.",
+1
+],
+[
+"Por si no tienes mancuernas o no está libre.",
+1
+],
+[
+"El gesto es el mismo; el peso cambia según el material.",
 1
 ],
 [
@@ -8032,23 +9024,219 @@
 1
 ],
 [
-"¿Cómo calcula Nefralis el {n}RM estimado?",
+"Entrena.",
 1
 ],
 [
-"Con la media de Epley y Brzycki, solo con series de {n} a {n} repeticiones",
+"Comparte.",
 1
 ],
 [
-"Con el peso corporal",
+"Progresa.",
 1
 ],
 [
-"Con una prueba máxima obligatoria",
+"Media de Epley y Brzycki, la fórmula de la app.",
 1
 ],
 [
-"Con la serie más larga",
+"Solo es fiable entre {n} y {n} repeticiones.",
+1
+],
+[
+"Con {n} kg × {n}.",
+1
+],
+[
+"Es una estimación: no equivale a una prueba máxima real.",
+1
+],
+[
+"Escribe el peso total y te dibujo la barra cargada.",
+1
+],
+[
+"Marca solo los discos que hay en tu gimnasio.",
+1
+],
+[
+"Por lado: {n} kg.",
+1
+],
+[
+"Equivale a {n} lb.",
+1
+],
+[
+"Los {n} escalones de la app, calculados con tu sexo y tu peso corporal.",
+1
+],
+[
+"Una referencia para ti, no una comparación entre cuerpos distintos.",
+1
+],
+[
+"{n}RM estimado {n} kg ({n} × tu peso).",
+1
+],
+[
+"Para Centurión: {n} kg.",
+1
+],
+[
+"Umbrales del catálogo de Nefralis, calibrados con Strength Level cuando hay datos.",
+1
+],
+[
+"Son los {n} escalones de la app, de Iniciado a Titán.",
+1
+],
+[
+"Series de aproximación hasta tu peso de trabajo, redondeadas a {n} kg, con los discos de cada lado.",
+1
+],
+[
+"No hay un cronómetro mágico: busca poder repetir la siguiente serie con la calidad prevista.",
+1
+],
+[
+"En el modo Entrenar el descanso arranca solo al marcar una serie.",
+1
+],
+[
+"Estimación con la fórmula de Mifflin-St Jeor y un rango de ±{n} %, como el plan guiado de la app.",
+1
+],
+[
+"Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.",
+1
+],
+[
+"Por comida, con {n}: unas {n} kcal y {n} g de proteína.",
+1
+],
+[
+"Los mismos colores que la pestaña Nutrición de la app.",
+1
+],
+[
+"No sustituye a un dietista-nutricionista.",
+1
+],
+[
+"Por debajo de {n} años no se calcula, igual que en la app.",
+1
+],
+[
+"¿Qué ha encontrado una revisión sobre entrenar al fallo frente a quedarse cerca?",
+1
+],
+[
+"Que no hay diferencias globales significativas, y el fallo cuesta más recuperarse",
+1
+],
+[
+"Que el fallo da el doble de músculo",
+1
+],
+[
+"Que quedarse lejos del fallo es mejor",
+1
+],
+[
+"Que el fallo es peligroso siempre",
+1
+],
+[
+"Calculadas con tus sesiones de esta web.",
+1
+],
+[
+"En la app, además, cuentan las de nutrición y alguna más.",
+1
+],
+[
+"Cada entreno, marcado en el calendario.",
+1
+],
+[
+"Y tu racha.",
+1
+],
+[
+"Cuatro días, todo dos veces por semana.",
+1
+],
+[
+"El reparto más equilibrado para ganar músculo.",
+1
+],
+[
+"Seis días con volumen alto.",
+1
+],
+[
+"Para quien recupera bien y tiene tiempo.",
+1
+],
+[
+"Tres sesiones cortas y completas, con margen.",
+1
+],
+[
+"Para estar en forma sin vivir en el gimnasio.",
+1
+],
+[
+"Una sesión de saco con asaltos de {n} minutos y {n} de descanso, como en el boxeo profesional.",
+1
+],
+[
+"Corre sola y un narrador te va guiando.",
+1
+],
+[
+"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa.",
+1
+],
+[
+"Asaltos cortos para aprender la técnica antes que la fuerza.",
+1
+],
+[
+"Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco.",
+1
+],
+[
+"Exigente; mejor con la técnica ya aprendida.",
+1
+],
+[
+"Manoplas y guanteo ligero, siempre con protección.",
+1
+],
+[
+"Lo más parecido a un combate sin recibir golpes de verdad.",
+1
+],
+[
+"«Usar este plan» crea tu copia: lo que cambies es tuyo y no toca la plantilla.",
+1
+],
+[
+"Si la plantilla cambia después, te lo diremos en Mis rutinas y decidirás si quieres la versión nueva.",
+1
+],
+[
+"Compartir una rutina nunca publica tu historial.",
+1
+],
+[
+"Esta plantilla ya existe dentro de la app (Rutinas → Plantillas).",
+1
+],
+[
+"Aquí puedes ajustarla antes de pasarla.",
 1
 ],
 [
@@ -8068,6 +9256,14 @@
 1
 ],
 [
+"Repite con cada día: en Nefralis cada día es una rutina.",
+1
+],
+[
+"Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.",
+1
+],
+[
 "Repite con cada día: en Nefralis cada día es una rutina. Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.",
 1
 ],
@@ -8081,6 +9277,14 @@
 ],
 [
 "En la app: <A>Rutinas → Importar rutina</A>, pégalo y ponle el nombre del día.",
+1
+],
+[
+"Revisa las filas antes de importar.",
+1
+],
+[
+"Este formato solo lleva nombre y series.",
 1
 ],
 [
@@ -8104,7 +9308,19 @@
 1
 ],
 [
+"Por debajo del rango orientativo: Pecho, Espalda, Hombros, Bíceps, Tríceps, Cuádriceps, Femoral, Glúteos, Gemelos, Abdominales.",
+1
+],
+[
 "Por debajo del rango orientativo: Pecho, Espalda, Hombros, Bíceps, Tríceps, Cuádriceps, Femoral, Glúteos, Gemelos, Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
+1
+],
+[
+"No hay ningún ejercicio de bisagra de cadera (peso muerto, hip thrust).",
+1
+],
+[
+"La cadena posterior lo agradecerá.",
 1
 ],
 [
@@ -8120,11 +9336,59 @@
 1
 ],
 [
+"Plan cargado.",
+1
+],
+[
+"Ajústalo y guárdalo",
+1
+],
+[
+"Manos arriba, barbilla abajo.",
+1
+],
+[
+"Muévete y no dejes de lanzar.",
+1
+],
+[
+"“Manos arriba, barbilla abajo.",
+1
+],
+[
+"Muévete y no dejes de lanzar.”",
+1
+],
+[
+"Combina y vuelve a la guardia.",
+1
+],
+[
+"Cada golpe sale de la posición del anterior.",
+1
+],
+[
+"“Combina y vuelve a la guardia.",
+1
+],
+[
+"Cada golpe sale de la posición del anterior.”",
+1
+],
+[
 "Sesión completa",
 1
 ],
 [
 "Buen trabajo",
+1
+],
+[
+"Has completado todos los asaltos.",
+1
+],
+[
+"Guarda la sesión para que cuente en tu historial.",
 1
 ],
 [
@@ -8136,11 +9400,27 @@
 1
 ],
 [
+"Comba: {n} kg × {n}<A/>Comba: {n} kg × {n}<B/>Sombra: {n} kg × {n}<C/>Sombra: {n} kg × {n}<D/>Saco: jab y directo ({n}-{n}): {n} kg × {n}<E/>Saco: jab y directo ({n}-{n}): {n} kg × {n}<F/>Saco: ganchos: {n} kg × {n}<G/>Saco: ganchos: {n} kg × {n}<H/>Saco: entrar y salir: {n} kg × {n}<I/>Saco: entrar y salir: {n} kg × {n}<J/>Saco: combinaciones: {n} kg × {n}<K/>Saco: combinaciones: {n} kg × {n}<L/>Si es un dedo de más, se quedará en tus récords y gráficas.",
+1
+],
+[
+"Vuelve y corrígelo, o guarda si es real.",
+1
+],
+[
 "Comba: {n} kg × {n}<A/>Comba: {n} kg × {n}<B/>Sombra: {n} kg × {n}<C/>Sombra: {n} kg × {n}<D/>Saco: jab y directo ({n}-{n}): {n} kg × {n}<E/>Saco: jab y directo ({n}-{n}): {n} kg × {n}<F/>Saco: ganchos: {n} kg × {n}<G/>Saco: ganchos: {n} kg × {n}<H/>Saco: entrar y salir: {n} kg × {n}<I/>Saco: entrar y salir: {n} kg × {n}<J/>Saco: combinaciones: {n} kg × {n}<K/>Saco: combinaciones: {n} kg × {n}<L/>Si es un dedo de más, se quedará en tus récords y gráficas. Vuelve y corrígelo, o guarda si es real.",
 1
 ],
 [
-"“Un buen carácter no puede ser dañado por injuria alguna.”<A>Marco Aurelio</A>",
+"“El obstáculo en el camino se convierte en el camino.”<A>Marco Aurelio</A>",
+1
+],
+[
+"Pega el código que genera <A>Exportar</A> en la app, tus notas tal cual («Sentadilla {n} x {n}–{n}, {n} s», «Zancadas {n}x{n} por lado», «- Dominadas») o las columnas de una hoja de cálculo (ejercicio, series, reps, descanso).",
+1
+],
+[
+"Las líneas que terminan en dos puntos son el nombre del día.",
 1
 ],
 [
@@ -8149,6 +9429,14 @@
 ],
 [
 "{n} ejercicios en {n} días · {n} reconocidos en el catálogo.",
+1
+],
+[
+"Lo que va en gris no venía en el texto y lleva un valor por defecto.",
+1
+],
+[
+"Lo puedes cambiar en el editor después de crearla.",
 1
 ],
 [
@@ -8184,6 +9472,14 @@
 1
 ],
 [
+"El calentamiento clásico del boxeador: ritmo, piernas ligeras y resistencia.",
+1
+],
+[
+"Alterna saltos con los dos pies, paso de carrera y dobles si te salen.",
+1
+],
+[
 "El calentamiento clásico del boxeador: ritmo, piernas ligeras y resistencia. Alterna saltos con los dos pies, paso de carrera y dobles si te salen.",
 1
 ],
@@ -8200,6 +9496,14 @@
 1
 ],
 [
+"Se entrena por tiempo, sin peso ni repeticiones.",
+1
+],
+[
+"En la app va en rutinas por tiempos, que corren solas.",
+1
+],
+[
 "Se entrena por tiempo, sin peso ni repeticiones. En la app va en rutinas por tiempos, que corren solas.",
 1
 ],
@@ -8212,11 +9516,31 @@
 1
 ],
 [
-"Con una banda sobre las rodillas, ábrelas contra la resistencia, de pie, sentado o tumbado.",
+"En Ejercicios, la luz cae en el músculo que eliges.",
 1
 ],
 [
-"Extra de la web",
+"En «Tu fuerza», cuanto más fuerte eres, más se enciende.",
+1
+],
+[
+"Una pantalla por herramienta.",
+1
+],
+[
+"Pestañas e índices en lugar de secciones plegadas.",
+1
+],
+[
+"La web habla los mismos idiomas que la app: español, inglés, portugués, francés, italiano y alemán.",
+1
+],
+[
+"Se elige con el globo de la cabecera.",
+1
+],
+[
+"Con una banda sobre las rodillas, ábrelas contra la resistencia, de pie, sentado o tumbado.",
 1
 ],
 [
@@ -8233,6 +9557,10 @@
 ],
 [
 "Solo repeticiones",
+1
+],
+[
+"Por si no tienes banda elástica o no está libre.",
 1
 ],
 [
@@ -8312,11 +9640,23 @@
 1
 ],
 [
+"Favoritos",
+1
+],
+[
 "{n} favorito",
 1
 ],
 [
 "Alimento, ejercicio, plan, término…",
+1
+],
+[
+"Femoral · Multipower",
+1
+],
+[
+"Femoral · Kettlebell",
 1
 ],
 [
@@ -8357,6 +9697,10 @@
 ],
 [
 "Bajar más de lo que permite una espalda neutra.",
+1
+],
+[
+"Por si no tienes barra o no está libre.",
 1
 ],
 [
@@ -8520,6 +9864,14 @@
 1
 ],
 [
+"Semana {n}: Deja una repetición más en reserva de lo que marca cada ejercicio.",
+1
+],
+[
+"Asienta pesos y técnica.",
+1
+],
+[
 "Semana {n}: Deja una repetición más en reserva de lo que marca cada ejercicio. Asienta pesos y técnica.",
 1
 ],
@@ -8532,6 +9884,14 @@
 1
 ],
 [
+"Las series de aproximación no cuentan como volumen.",
+1
+],
+[
+"Descansa lo justo entre ellas.",
+1
+],
+[
 "Las series de aproximación no cuentan como volumen. Descansa lo justo entre ellas.",
 1
 ],
@@ -8540,11 +9900,55 @@
 1
 ],
 [
-"“Hay cosas que dependen de nosotros y cosas que no dependen de nosotros.”<A>Epicteto</A>",
+"“El presente es lo único de lo que un hombre puede ser privado, porque es lo único que tiene.”<A>Marco Aurelio</A>",
+1
+],
+[
+"Ya has entrenado hoy.",
+1
+],
+[
+"Descansar también cuenta.",
+1
+],
+[
+"con al menos una sesión.",
+1
+],
+[
+"Descansar unos días no la rompe.",
+1
+],
+[
+"Se evitan los ejercicios que suelen molestar ahí.",
+1
+],
+[
+"Si duele, consulta a un fisioterapeuta.",
+1
+],
+[
+"Hasta dos.",
+1
+],
+[
+"Suma un ejercicio de ese grupo dos días por semana.",
+1
+],
+[
+"Por debajo del rango orientativo: Tríceps, Abdominales.",
 1
 ],
 [
 "Por debajo del rango orientativo: Tríceps, Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
+1
+],
+[
+"Quitado: Press banca con barra.",
+1
+],
+[
+"Puedes deshacerlo",
 1
 ],
 [
@@ -8565,6 +9969,14 @@
 ],
 [
 "Bajar «Intervalos»",
+1
+],
+[
+"Sin ejercicios.",
+1
+],
+[
+"Añade el primero.",
 1
 ],
 [
@@ -8628,11 +10040,27 @@
 1
 ],
 [
+"División clásica en empuje, tirón y pierna.",
+1
+],
+[
+"{n}-{n} días por semana.",
+1
+],
+[
 "División clásica en empuje, tirón y pierna. {n}-{n} días por semana.",
 1
 ],
 [
 "Calistenia — Iniciación",
+1
+],
+[
+"Sin material.",
+1
+],
+[
+"Ideal para empezar usando peso corporal.",
 1
 ],
 [
@@ -8644,11 +10072,27 @@
 1
 ],
 [
+"Variaciones más exigentes con peso corporal.",
+1
+],
+[
+"Requiere base previa.",
+1
+],
+[
 "Variaciones más exigentes con peso corporal. Requiere base previa.",
 1
 ],
 [
 "Mancuernas en casa — Full Body",
+1
+],
+[
+"Rutina completa con un par de mancuernas.",
+1
+],
+[
+"{n} días/semana.",
 1
 ],
 [
@@ -8669,6 +10113,78 @@
 ],
 [
 "Barra, Polea, Mancuernas, Máquina",
+1
+],
+[
+"Con tu {n}RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva.",
+1
+],
+[
+"Redondeado a {n} kg.",
+1
+],
+[
+"Basado en la misma fórmula que el {n}RM estimado.",
+1
+],
+[
+"Las celdas vacías superan {n} repeticiones efectivas, donde la estimación deja de ser fiable.",
+1
+],
+[
+"Suma tus mejores marcas en sentadilla, press banca y peso muerto.",
+1
+],
+[
+"La puntuación DOTS ajusta el total al peso corporal para poder comparar entre categorías, como en powerlifting.",
+1
+],
+[
+"Usa marcas de {n} repetición o tu {n}RM estimado.",
+1
+],
+[
+"Hombre ·",
+1
+],
+[
+"DOTS usa un polinomio de cuarto grado sobre el peso corporal, distinto para hombres y mujeres.",
+1
+],
+[
+"Es una forma de comparar, no un nivel de salud ni de valía.",
+1
+],
+[
+"Temporizador para circuitos, cardio o acondicionamiento.",
+1
+],
+[
+"Pitidos en los cambios y cuenta atrás de tres segundos.",
+1
+],
+[
+"Tantas rondas como puedas en el tiempo.",
+1
+],
+[
+"Apunta cada una.",
+1
+],
+[
+"Por lado: {n} lb.",
+1
+],
+[
+"Equivale a {n} kg.",
+1
+],
+[
+"Una curva de animación que nunca llegó a definirse dejaba sin efecto {n} animaciones de las últimas versiones (diálogos, puertas del Inicio, pestañas de la cuenta).",
+1
+],
+[
+"Ya funcionan.",
 1
 ],
 [
@@ -8772,7 +10288,23 @@
 1
 ],
 [
+"Barra: «La app» junto al logo; Entrenadores y Gimnasios a la derecha.",
+1
+],
+[
+"«Más» es un menú agrupado.",
+1
+],
+[
 "Barra: «La app» junto al logo; Entrenadores y Gimnasios a la derecha. «Más» es un menú agrupado.",
+1
+],
+[
+"Rutinas: pestañas con icono y dos grupos (planificar y entrenar).",
+1
+],
+[
+"Ejercicios usa todo el ancho.",
 1
 ],
 [
@@ -8784,7 +10316,23 @@
 1
 ],
 [
+"Portada en una pantalla: el lema y las tres herramientas.",
+1
+],
+[
+"Las capturas pasan a «La app» y los escalones a «La marca».",
+1
+],
+[
 "Portada en una pantalla: el lema y las tres herramientas. Las capturas pasan a «La app» y los escalones a «La marca».",
+1
+],
+[
+"Barra con solo Calorías, Ejercicios y Rutinas; Entrenadores y Gimnasios van a «Más».",
+1
+],
+[
+"El pie, en una línea.",
 1
 ],
 [
@@ -8793,6 +10341,14 @@
 ],
 [
 "Páginas de alimentos, ejercicios y rutinas: se ve la herramienta y lo demás se despliega al tocar su título.",
+1
+],
+[
+"Ejercicios: filtros de músculo sin iconos y el nivel de fuerza plegado.",
+1
+],
+[
+"Rutinas: vista previa sin muñecos.",
 1
 ],
 [
@@ -8812,11 +10368,27 @@
 1
 ],
 [
+"Ejercicios: buscador arriba, músculos en una fila y tu nivel de fuerza al lado.",
+1
+],
+[
+"La ficha, más corta.",
+1
+],
+[
 "Ejercicios: buscador arriba, músculos en una fila y tu nivel de fuerza al lado. La ficha, más corta.",
 1
 ],
 [
 "Rutinas: el asistente y el editor caben en una pantalla; el mapa de la semana se pliega.",
+1
+],
+[
+"Portada: las tres herramientas a la vista.",
+1
+],
+[
+"La historia de la marca pasa a «Más → La marca».",
 1
 ],
 [
@@ -8864,6 +10436,14 @@
 1
 ],
 [
+"La portada ya no lleva el buscador de alimentos y ejercicios: se entra directo a Calorías, Ejercicios o Rutinas.",
+1
+],
+[
+"El buscador general (lupa o Ctrl+K) sigue igual.",
+1
+],
+[
 "La portada ya no lleva el buscador de alimentos y ejercicios: se entra directo a Calorías, Ejercicios o Rutinas. El buscador general (lupa o Ctrl+K) sigue igual.",
 1
 ],
@@ -8876,7 +10456,23 @@
 1
 ],
 [
+"Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en {n} minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos.",
+1
+],
+[
+"Al crearla, la rutina recuerda qué se recortó.",
+1
+],
+[
 "Generador de rutinas: si lo que pides no cabe en tu tiempo, te lo dice («No cabe todo en {n} minutos») y eliges qué reducir: menos ejercicios, menos series o descansos más cortos. Al crearla, la rutina recuerda qué se recortó.",
+1
+],
+[
+"Biblioteca de ejercicios: busca por palabras sueltas, como «espalda mancuernas casa».",
+1
+],
+[
+"«Espalda» abarca dorsales, trapecio y lumbar, y «casa» deja lo que se hace sin gimnasio.",
 1
 ],
 [
@@ -8888,7 +10484,31 @@
 1
 ],
 [
+"Importar texto entiende las repeticiones y el descanso («Sentadilla {n} x {n}–{n}, {n} s», «{n}:{n}», «{n} min»), «por lado», «AMRAP», el peso («@ {n} kg») y las columnas pegadas de una hoja de cálculo.",
+1
+],
+[
+"La vista previa marca en gris lo que no venía en el texto.",
+1
+],
+[
 "Importar texto entiende las repeticiones y el descanso («Sentadilla {n} x {n}–{n}, {n} s», «{n}:{n}», «{n} min»), «por lado», «AMRAP», el peso («@ {n} kg») y las columnas pegadas de una hoja de cálculo. La vista previa marca en gris lo que no venía en el texto.",
+1
+],
+[
+"Compartir por enlace: cada rutina tiene «Enlace».",
+1
+],
+[
+"Quien lo abre ve una ficha con autor, fecha, material y días, y decide si la copia.",
+1
+],
+[
+"Si ya copió una versión anterior, ve qué ha cambiado.",
+1
+],
+[
+"El enlace solo lleva la rutina: nada de tu historial ni de tu cuenta.",
 1
 ],
 [
@@ -8897,6 +10517,14 @@
 ],
 [
 "Para entrenadores: si tu alumno te avisa desde la app de una pausa planificada, no te sale como «sin registrar nada» mientras dura; lo ves en «En pausa planificada» y, al terminar, los días cuentan desde el final de la pausa.",
+1
+],
+[
+"Plantillas: si usas una plantilla y después cambia, Mis rutinas te lo dice y te enseña qué ha cambiado en ella.",
+1
+],
+[
+"Decides tú: una copia nueva con la versión actual o seguir con la tuya, que nunca se toca.",
 1
 ],
 [
@@ -8920,7 +10548,23 @@
 1
 ],
 [
+"Para entrenadores: en la ficha de cada alumno, «Proponerle una rutina» le manda uno de tus días guardados.",
+1
+],
+[
+"Le llega a la app como propuesta y aquí ves si la añadió, te pidió cambios o no le encaja.",
+1
+],
+[
 "Para entrenadores: en la ficha de cada alumno, «Proponerle una rutina» le manda uno de tus días guardados. Le llega a la app como propuesta y aquí ves si la añadió, te pidió cambios o no le encaja.",
+1
+],
+[
+"Si un alumno deja de compartir sus entrenamientos desde la app, la web deja de enseñarle sus sesiones a su entrenador (antes solo lo respetaba la app).",
+1
+],
+[
+"Si no se puede comprobar, tampoco se enseñan.",
 1
 ],
 [
@@ -8940,7 +10584,27 @@
 1
 ],
 [
+"Para entrenadores: la ficha de cada alumno empieza con «Últimos {n} días»: sesiones y series registradas, la semana anterior, ejercicios que cambió y máquinas ocupadas, cada dato con sus fechas (al tocarlas se abre esa sesión).",
+1
+],
+[
+"Solo hechos: si no hay registros, dice eso y no que no haya entrenado.",
+1
+],
+[
+"Si un cambio se repite, copia la pregunta para hacérsela.",
+1
+],
+[
 "Para entrenadores: la ficha de cada alumno empieza con «Últimos {n} días»: sesiones y series registradas, la semana anterior, ejercicios que cambió y máquinas ocupadas, cada dato con sus fechas (al tocarlas se abre esa sesión). Solo hechos: si no hay registros, dice eso y no que no haya entrenado. Si un cambio se repite, copia la pregunta para hacérsela.",
+1
+],
+[
+"Fichas de ejercicio: «Alternativas» separa el mismo movimiento con otro material, las variantes con el mismo material y, para el mismo músculo, otros movimientos, avisando de que cambian el patrón y su peso no se compara.",
+1
+],
+[
+"Las páginas de cada ejercicio enseñan también las rutinas que lo usan y responden «¿Qué puedo hacer en lugar de…?».",
 1
 ],
 [
@@ -8952,7 +10616,31 @@
 1
 ],
 [
+"Para entrenadores: «Invita a tus alumnos» enseña tu código y copia una invitación lista para enviar.",
+1
+],
+[
+"Tu alumno lo escribe en la app (Social → «¿Tienes entrenador?»), ve qué vas a ver de él y te manda la solicitud, aunque no seáis amigos.",
+1
+],
+[
+"Llega con la próxima versión de la app.",
+1
+],
+[
 "Para entrenadores: «Invita a tus alumnos» enseña tu código y copia una invitación lista para enviar. Tu alumno lo escribe en la app (Social → «¿Tienes entrenador?»), ve qué vas a ver de él y te manda la solicitud, aunque no seáis amigos. Llega con la próxima versión de la app.",
+1
+],
+[
+"Para entrenadores: «Cambios que se repiten» avisa cuando un alumno cambia el mismo ejercicio, o lo encuentra ocupado, en dos o más de sus últimas sesiones, y en la ficha de cada sesión se ve qué cambió ese día.",
+1
+],
+[
+"«Escribirle la pregunta» deja escrita una pregunta para que la revises antes de guardarla.",
+1
+],
+[
+"Hace falta la próxima versión de la app en el móvil del alumno.",
 1
 ],
 [
@@ -8964,11 +10652,35 @@
 1
 ],
 [
+"En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda.",
+1
+],
+[
+"Antes te sacaba de la sección y dejaba el diálogo abierto encima.",
+1
+],
+[
 "En el móvil, el gesto o el botón de atrás cierra la ficha o el diálogo abierto y te deja donde estabas, con tu búsqueda. Antes te sacaba de la sección y dejaba el diálogo abierto encima.",
 1
 ],
 [
+"Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día).",
+1
+],
+[
+"Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.",
+1
+],
+[
 "Editor de rutinas: si eliges para un día un día de la semana que ya tenía otro, se intercambian (antes el otro se quedaba sin día). Los días se pueden subir y bajar, y al editar una rutina guardada puedes descartar todos los cambios de golpe.",
+1
+],
+[
+"Entrenadores: debajo de «Necesitan un vistazo», las respuestas de tus alumnos a tus indicaciones de las tres últimas semanas, la más reciente primero, con la indicación a la que responden.",
+1
+],
+[
+"«Marcar como leída» se guarda solo en este navegador.",
 1
 ],
 [
@@ -8993,6 +10705,14 @@
 ],
 [
 "Si eres entrenador, tu cuenta y la página de entrenadores te dicen qué alumnos necesitan un vistazo, con las mismas tres razones y las mismas frases que la app.",
+1
+],
+[
+"Puedes aplazar una revisión con su motivo (pausa planificada, entrena menos días a propósito o ya lo has hablado).",
+1
+],
+[
+"Si al terminar el motivo sigue, el aviso vuelve y te dice por qué.",
 1
 ],
 [
@@ -9080,6 +10800,14 @@
 1
 ],
 [
+"Mi cuenta: tus escalones.",
+1
+],
+[
+"Cada marca dice en qué escalón está y cuántos kilos faltan para el siguiente, en Resumen, en Marcas y en la ficha de cada marca.",
+1
+],
+[
 "Mi cuenta: tus escalones. Cada marca dice en qué escalón está y cuántos kilos faltan para el siguiente, en Resumen, en Marcas y en la ficha de cada marca.",
 1
 ],
@@ -9100,6 +10828,18 @@
 1
 ],
 [
+"Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios.",
+1
+],
+[
+"{n} alimentos y platos españoles (datos del USDA, los mismos de la app).",
+1
+],
+[
+"Sin cuenta.",
+1
+],
+[
 "Calorías: busca un alimento, suma tu plato y compáralo con tus calorías y macros diarios. {n} alimentos y platos españoles (datos del USDA, los mismos de la app). Sin cuenta.",
 1
 ],
@@ -9112,11 +10852,27 @@
 1
 ],
 [
+"Cada alimento trae también fibra, azúcares, sal y minerales.",
+1
+],
+[
+"Clasificaciones: más proteína, más proteína por caloría, bajos en calorías, más fibra, ricos en hierro, calcio, potasio y magnesio.",
+1
+],
+[
 "Cada alimento trae también fibra, azúcares, sal y minerales. Clasificaciones: más proteína, más proteína por caloría, bajos en calorías, más fibra, ricos en hierro, calcio, potasio y magnesio.",
 1
 ],
 [
 "Páginas por músculo (ejercicios de pecho, de espalda…) con el peso que marca un nivel medio y uno alto, y calculadoras de {n}RM y de calorías diarias.",
+1
+],
+[
+"Entrenadores: desde la ficha de un alumno puedes proponerle un plan de nutrición (calorías, macros, agua y nota) y comentar sus últimas sesiones.",
+1
+],
+[
+"Le llega a la app y él decide.",
 1
 ],
 [
@@ -9133,6 +10889,14 @@
 ],
 [
 "Al deslizar en cualquier pantalla aparece abajo una barra para ver la app.",
+1
+],
+[
+"Diálogos: entran en {n} ms y ahora también salen animados, más rápido de lo que entran.",
+1
+],
+[
+"En el móvil son una hoja que sube desde abajo y se cierra arrastrando la cabecera.",
 1
 ],
 [
@@ -9157,6 +10921,14 @@
 ],
 [
 "Ficha de ejercicio con la técnica en tres tarjetas (preparación, ejecución y errores), panel de apariencia que entra como un cajón y buscador que se abre al instante.",
+1
+],
+[
+"En pantallas táctiles los efectos de pasar el ratón ya no se quedan pegados tras tocar.",
+1
+],
+[
+"Con «reducir movimiento» se mantiene el fundido y desaparece el desplazamiento.",
 1
 ],
 [
@@ -9200,6 +10972,14 @@
 1
 ],
 [
+"Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador).",
+1
+],
+[
+"Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.",
+1
+],
+[
 "Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador). Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.",
 1
 ],
@@ -9209,6 +10989,14 @@
 ],
 [
 "El mapa muscular es ahora una estatua de mármol con laurel y pedestal: los músculos trabajados se iluminan sobre la piedra.",
+1
+],
+[
+"Inicio rediseñado: cifras en la portada, siete puertas con imagen para entrar a cada parte de la web, manifiesto a pantalla completa y un cierre nuevo.",
+1
+],
+[
+"Menos bloques repetidos.",
 1
 ],
 [
@@ -9228,7 +11016,23 @@
 1
 ],
 [
+"Mi cuenta: entra con la misma cuenta de la app (correo y contraseña, o Google) y mira tus sesiones serie a serie, el volumen por semana, tus mejores marcas con su progresión, la constancia de seis meses y los músculos trabajados.",
+1
+],
+[
+"La web solo lee: no cambia nada de tu cuenta.",
+1
+],
+[
 "Mi cuenta: entra con la misma cuenta de la app (correo y contraseña, o Google) y mira tus sesiones serie a serie, el volumen por semana, tus mejores marcas con su progresión, la constancia de seis meses y los músculos trabajados. La web solo lee: no cambia nada de tu cuenta.",
+1
+],
+[
+"Asistente: un botón siempre a mano al que preguntar por la técnica de un ejercicio, un término, una rutina, una cuenta rápida («{n}RM {n}x{n}») o cualquier cosa de la app.",
+1
+],
+[
+"Contesta al momento con lo que sabe esta web, sin enviar nada a ningún servidor, y si has entrado responde con tus datos.",
 1
 ],
 [
@@ -9324,6 +11128,18 @@
 1
 ],
 [
+"Modo foco en la sesión: un ejercicio cada vez, deslizando o con las flechas, como en la app.",
+1
+],
+[
+"Al completar las series pasa solo al siguiente.",
+1
+],
+[
+"Activado de serie en el móvil.",
+1
+],
+[
 "Modo foco en la sesión: un ejercicio cada vez, deslizando o con las flechas, como en la app. Al completar las series pasa solo al siguiente. Activado de serie en el móvil.",
 1
 ],
@@ -9368,6 +11184,14 @@
 1
 ],
 [
+"Historial → Tu año: días entrenados, toneladas con su equivalencia, horas, mejor racha, tu ejercicio, músculo, mes y franja horaria, y tus mayores saltos de récord.",
+1
+],
+[
+"Con imagen para compartir.",
+1
+],
+[
 "Historial → Tu año: días entrenados, toneladas con su equivalencia, horas, mejor racha, tu ejercicio, músculo, mes y franja horaria, y tus mayores saltos de récord. Con imagen para compartir.",
 1
 ],
@@ -9385,6 +11209,14 @@
 ],
 [
 "«Ver técnica en vídeo» en cada ficha de ejercicio.",
+1
+],
+[
+"Comparar dos ejercicios lado a lado: músculos que trabajan, material, tipo, umbrales de nivel con tu peso y tu mejor marca.",
+1
+],
+[
+"Desde la ficha o desde la lista de similares.",
 1
 ],
 [
@@ -9452,6 +11284,14 @@
 1
 ],
 [
+"Peso corporal: apunta tus pesajes, mira la media de {n} días y tu ritmo semanal.",
+1
+],
+[
+"Tu perfil usa el último peso.",
+1
+],
+[
 "Peso corporal: apunta tus pesajes, mira la media de {n} días y tu ritmo semanal. Tu perfil usa el último peso.",
 1
 ],
@@ -9505,6 +11345,14 @@
 ],
 [
 "Bloques de {n} semanas, calentamiento y tu semana",
+1
+],
+[
+"Progresión por bloques: adaptación, carga, carga +, semana fuerte y descarga.",
+1
+],
+[
+"El modo Entrenar ajusta series y RIR según la semana.",
 1
 ],
 [
@@ -9624,6 +11472,14 @@
 1
 ],
 [
+"Aprende y Taller ampliados.",
+1
+],
+[
+"Guardado en tu cuenta cuando es posible.",
+1
+],
+[
 "Aprende y Taller ampliados. Guardado en tu cuenta cuando es posible.",
 1
 ],
@@ -9648,6 +11504,14 @@
 1
 ],
 [
+"Al analizar una comida con IA verás un escáner sobre tu foto mientras identifica alimentos, raciones y macros.",
+1
+],
+[
+"Puedes cancelarlo y, si vuelves a analizar la misma foto, no gastas otro análisis.",
+1
+],
+[
 "Al analizar una comida con IA verás un escáner sobre tu foto mientras identifica alimentos, raciones y macros. Puedes cancelarlo y, si vuelves a analizar la misma foto, no gastas otro análisis.",
 1
 ],
@@ -9664,7 +11528,23 @@
 1
 ],
 [
+"Insignias renovadas: cada una es ahora una medalla de bronce, plata, oro o platino, y las bloqueadas muestran cuánto te falta.",
+1
+],
+[
+"Toca cualquiera para ver cómo se consigue y destácala en tu perfil.",
+1
+],
+[
 "Insignias renovadas: cada una es ahora una medalla de bronce, plata, oro o platino, y las bloqueadas muestran cuánto te falta. Toca cualquiera para ver cómo se consigue y destácala en tu perfil.",
+1
+],
+[
+"{n} insignias nuevas: Espartano, Atlas, Cazador de récords, Semana de hierro, Trimestre de acero, Madrugador, Búho, Mesa en orden y más.",
+1
+],
+[
+"Si ya las cumplías, aparecen solas.",
 1
 ],
 [
@@ -9676,7 +11556,23 @@
 1
 ],
 [
+"Elegir historia, renovado, con {n} nuevas leyendas: Leónidas, Hércules, Aquiles, Atalanta, Milón de Crotona, Ulises, Musashi, el Cid, Viriato, Juana de Arco, Marco Aurelio y más.",
+1
+],
+[
+"Las que termines lucen una corona de laurel.",
+1
+],
+[
 "Elegir historia, renovado, con {n} nuevas leyendas: Leónidas, Hércules, Aquiles, Atalanta, Milón de Crotona, Ulises, Musashi, el Cid, Viriato, Juana de Arco, Marco Aurelio y más. Las que termines lucen una corona de laurel.",
+1
+],
+[
+"Resumen mensual rehecho: el mes en grande, tus cuatro cifras con ▲/▼ frente al mes anterior, el calendario de constancia a todo lo ancho y tus récords con el antes y el ahora.",
+1
+],
+[
+"Descargar, WhatsApp y Otras quedan siempre abajo.",
 1
 ],
 [
@@ -9684,7 +11580,23 @@
 1
 ],
 [
+"En «Qué sale en la imagen» ya no se cambia el orden: cada parte tiene su sitio y solo la enciendes o la apagas; lo demás se recoloca solo.",
+1
+],
+[
+"La imagen Templo luce el nombre del mes en grande.",
+1
+],
+[
 "En «Qué sale en la imagen» ya no se cambia el orden: cada parte tiene su sitio y solo la enciendes o la apagas; lo demás se recoloca solo. La imagen Templo luce el nombre del mes en grande.",
+1
+],
+[
+"Añadir comida es más directo: Hacer foto, Galería o Código de barras abren al momento la cámara, la galería o el escáner.",
+1
+],
+[
+"Si cancelas, sigues en Nutrición.",
 1
 ],
 [
@@ -9712,6 +11624,18 @@
 1
 ],
 [
+"La racha se enciende al abrirla: la llama prende con un halo cálido y unas brasas, la cifra sube desde cero y tus días entran uno tras otro.",
+1
+],
+[
+"Si es tu mejor racha o un hito ({n}, {n}, {n} días…), un anillo dorado lo marca.",
+1
+],
+[
+"Con el estilo Sobrio se mueve poco y con el movimiento reducido no se mueve nada.",
+1
+],
+[
 "La racha se enciende al abrirla: la llama prende con un halo cálido y unas brasas, la cifra sube desde cero y tus días entran uno tras otro. Si es tu mejor racha o un hito ({n}, {n}, {n} días…), un anillo dorado lo marca. Con el estilo Sobrio se mueve poco y con el movimiento reducido no se mueve nada.",
 1
 ],
@@ -9720,7 +11644,23 @@
 1
 ],
 [
+"Alarmas con misiones: para apagarlas tendrás que resolver cuentas, agitar el móvil o escribir una frase.",
+1
+],
+[
+"También hay una de memoria.",
+1
+],
+[
 "Alarmas con misiones: para apagarlas tendrás que resolver cuentas, agitar el móvil o escribir una frase. También hay una de memoria.",
+1
+],
+[
+"Elige cuántas rondas y la dificultad.",
+1
+],
+[
+"Mientras la resuelves, la alarma sigue sonando.",
 1
 ],
 [
@@ -9737,6 +11677,14 @@
 ],
 [
 "Ponle una etiqueta (\"Pierna a las {n}\") y saldrá en grande al sonar.",
+1
+],
+[
+"Nutrición enseña solo hoy, con un gráfico de calorías frente a tu rango y tus registros por hora.",
+1
+],
+[
+"Los días anteriores, en el Inicio, debajo del peso.",
 1
 ],
 [
@@ -9768,7 +11716,23 @@
 1
 ],
 [
+"La frase del día se escribe sola, letra a letra, con un aura que respira detrás.",
+1
+],
+[
+"Tócala para verla entera.",
+1
+],
+[
 "La frase del día se escribe sola, letra a letra, con un aura que respira detrás. Tócala para verla entera.",
+1
+],
+[
+"La frase del día ocupa ahora toda la pantalla, y la cabecera dice siempre el autor de la frase que ves.",
+1
+],
+[
+"Todos los mentores tienen ya sus propias frases.",
 1
 ],
 [
@@ -9776,11 +11740,43 @@
 1
 ],
 [
+"Nueva presentación al abrir la app: el busto de Nefralis, el nombre con su aura y, debajo, la frase del día escribiéndose.",
+1
+],
+[
+"Cuando termina se enciende CONTINUAR (toca la pantalla para verla entera).",
+1
+],
+[
+"Si quitas la presentación en Ajustes → Apariencia, la frase sale sola como antes.",
+1
+],
+[
 "Nueva presentación al abrir la app: el busto de Nefralis, el nombre con su aura y, debajo, la frase del día escribiéndose. Cuando termina se enciende CONTINUAR (toca la pantalla para verla entera). Si quitas la presentación en Ajustes → Apariencia, la frase sale sola como antes.",
 1
 ],
 [
+"Tareas sin interruptores: abre Tareas y añade las del día directamente.",
+1
+],
+[
+"Un día sin tareas cuenta como día sin tareas apuntadas.",
+1
+],
+[
 "Tareas sin interruptores: abre Tareas y añade las del día directamente. Un día sin tareas cuenta como día sin tareas apuntadas.",
+1
+],
+[
+"Barra superior renovada: botones redondos más finos y un poco más abajo.",
+1
+],
+[
+"A la izquierda, Mi progreso y Recordatorios; a la derecha, Apariencia y Ajustes.",
+1
+],
+[
+"Las Novedades están ahora en Ajustes → Información de la app.",
 1
 ],
 [
@@ -9793,6 +11789,14 @@
 ],
 [
 "Nutrición y una app más ordenada",
+1
+],
+[
+"Nueva pestaña Nutrición: haz una foto a tu comida y la IA calcula calorías y macros.",
+1
+],
+[
+"También con código de barras o a mano.",
 1
 ],
 [
@@ -9884,6 +11888,22 @@
 1
 ],
 [
+"Pésate en condiciones parecidas: al levantarte, antes de comer.",
+1
+],
+[
+"Lo que cuenta es la media de {n} días, no el dato de un día.",
+1
+],
+[
+"Peso apuntado.",
+1
+],
+[
+"Tu perfil usa ya este peso",
+1
+],
+[
 "Peso apuntado. Tu perfil usa ya este peso",
 1
 ],
@@ -9936,11 +11956,27 @@
 1
 ],
 [
+"Cuatro o cinco ejercicios de cuerpo completo bastan.",
+1
+],
+[
+"El plan «Primeros pasos» o «Cuerpo completo en {n} × {n} min» sirven.",
+1
+],
+[
 "Cuatro o cinco ejercicios de cuerpo completo bastan. El plan «Primeros pasos» o «Cuerpo completo en {n} × {n} min» sirven.",
 1
 ],
 [
 "Empieza por las máquinas que conoces",
+1
+],
+[
+"Prensa, jalón, press de pecho en máquina y remo en polea son guiados y fáciles de ajustar.",
+1
+],
+[
+"Pregunta cómo se regulan si dudas.",
 1
 ],
 [
@@ -9960,6 +11996,14 @@
 1
 ],
 [
+"Peso y repeticiones.",
+1
+],
+[
+"La próxima vez la web te propone si subir o mantener.",
+1
+],
+[
 "Peso y repeticiones. La próxima vez la web te propone si subir o mantener.",
 1
 ],
@@ -9972,7 +12016,23 @@
 1
 ],
 [
+"Orientaciones generales.",
+1
+],
+[
+"Si tienes una lesión o una condición médica, consulta antes con un profesional.",
+1
+],
+[
 "Orientaciones generales. Si tienes una lesión o una condición médica, consulta antes con un profesional.",
+1
+],
+[
+"Ya registraste una sesión hoy.",
+1
+],
+[
+"Si vuelves, que sea porque quieres.",
 1
 ],
 [
@@ -9984,11 +12044,19 @@
 1
 ],
 [
-"“No importa lo despacio que vayas, siempre que no te detengas.”<A>Confucio</A>",
+"“Es preferible saber alguna cosa perfectamente que saber muchas superficialmente.”<A>Séneca</A>",
 1
 ],
 [
 "Repetición",
+1
+],
+[
+"La última vez: {n} repeticiones.",
+1
+],
+[
+"Busca una más en alguna serie.",
 1
 ],
 [
@@ -10004,7 +12072,23 @@
 1
 ],
 [
+"Un objetivo realista suele estar entre un {n} y un {n} % por encima de tu marca para los próximos dos o tres meses.",
+1
+],
+[
+"La estimación de plazo usa tu ritmo de las últimas ocho semanas.",
+1
+],
+[
 "Un objetivo realista suele estar entre un {n} y un {n} % por encima de tu marca para los próximos dos o tres meses. La estimación de plazo usa tu ritmo de las últimas ocho semanas.",
+1
+],
+[
+"Press banca con barra.",
+1
+],
+[
+"Tu mejor {n}RM estimado: <A>sin registros todavía</A>.",
 1
 ],
 [
@@ -10013,6 +12097,14 @@
 ],
 [
 "Objetivo fijado",
+1
+],
+[
+"Barra en trapecio.",
+1
+],
+[
+"Baja hasta cadera bajo rodilla.",
 1
 ],
 [
@@ -10344,239 +12436,11 @@
 1
 ],
 [
-"Pies a la barra con kipping",
+"Semana {n}: Mitad de series y RIR {n}–{n}.",
 1
 ],
 [
-"V-ups",
-1
-],
-[
-"Balanceo hollow",
-1
-],
-[
-"Crunch bicicleta",
-1
-],
-[
-"Crunch en banco declinado",
-1
-],
-[
-"Crunch inverso",
-1
-],
-[
-"Crunch oblicuo lateral",
-1
-],
-[
-"Elevación de piernas en banco",
-1
-],
-[
-"Elevación de piernas tumbado",
-1
-],
-[
-"Pies a la barra",
-1
-],
-[
-"Plancha con toque de hombro",
-1
-],
-[
-"V-ups alternos",
-1
-],
-[
-"Abdominal <A>{n}</A>",
-1
-],
-[
-"Plancha a una pierna",
-1
-],
-[
-"Plancha con brazos estirados",
-1
-],
-[
-"Plancha con disco en la espalda",
-1
-],
-[
-"Plancha con manos elevadas",
-1
-],
-[
-"Plancha con pies elevados",
-1
-],
-[
-"Plancha lateral con pierna elevada",
-1
-],
-[
-"Isométrico de core <A>{n}</A>",
-1
-],
-[
-"Flexiones cerradas",
-1
-],
-[
-"Flexiones <A>{n}</A>",
-1
-],
-[
-"Dominadas agarre ancho",
-1
-],
-[
-"Dominadas con pausa arriba",
-1
-],
-[
-"Dominadas negativas",
-1
-],
-[
-"Dominadas supinas lastradas",
-1
-],
-[
-"Tracción vertical <A>{n}</A>",
-1
-],
-[
-"Superman",
-1
-],
-[
-"Superman con pausa",
-1
-],
-[
-"Hiperextensión con espalda redondeada",
-1
-],
-[
-"Hiperextensión en banco a {n} grados",
-1
-],
-[
-"Hiperextensiones a una pierna",
-1
-],
-[
-"Lumbar <A>{n}</A>",
-1
-],
-[
-"Fondos en banco con pies elevados",
-1
-],
-[
-"Fondos en paralelas lastrados",
-1
-],
-[
-"Fondos <A>{n}</A>",
-1
-],
-[
-"Empuje de cadera <A>{n}</A>",
-1
-],
-[
-"Remo con toalla en la puerta",
-1
-],
-[
-"Remo invertido agarre supino",
-1
-],
-[
-"Remo invertido con pies elevados",
-1
-],
-[
-"Tracción horizontal <A>{n}</A>",
-1
-],
-[
-"Sentadilla pistol asistida",
-1
-],
-[
-"Sentadilla sin peso",
-1
-],
-[
-"Sentadilla <A>{n}</A>",
-1
-],
-[
-"Gemelos en burro",
-1
-],
-[
-"Gemelos <A>{n}</A>",
-1
-],
-[
-"Cadera <A>{n}</A>",
-1
-],
-[
-"Flexión de rodilla <A>{n}</A>",
-1
-],
-[
-"Zancadas sin peso",
-1
-],
-[
-"Zancada <A>{n}</A>",
-1
-],
-[
-"Press declinado <A>{n}</A>",
-1
-],
-[
-"Acondicionamiento <A>{n}</A>",
-1
-],
-[
-"Empuje vertical <A>{n}</A>",
-1
-],
-[
-"Pliometría <A>{n}</A>",
-1
-],
-[
-"Deltoides posterior <A>{n}</A>",
-1
-],
-[
-"Saltos de tijera",
-1
-],
-[
-"Cardio · Peso corporal",
-1
-],
-[
-"Otros <A>{n}</A>",
-1
-],
-[
-"Boxeo <A>{n}</A>",
+"Recuperas para empezar el siguiente bloque más fuerte.",
 1
 ],
 [
@@ -10588,11 +12452,31 @@
 1
 ],
 [
-"{n} acierto",
+"<A>Correcto.</A> Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso entre estímulo y recuperación.",
 1
 ],
 [
-"<A>Correcto.</A> Por eso una serie de {n} kg × {n} puede ser récord aunque tengas {n} kg × {n}.",
+"¿En qué consiste una semana de descarga?",
+1
+],
+[
+"No entrenar nada",
+1
+],
+[
+"Mitad de series y RIR {n}–{n}, con los mismos ejercicios",
+1
+],
+[
+"El doble de series",
+1
+],
+[
+"Cambiar todos los ejercicios",
+1
+],
+[
+"<A>No exactamente.</A> Bajas para volver a subir: muchas veces la semana siguiente trae marcas nuevas.",
 1
 ],
 [
@@ -10608,11 +12492,19 @@
 1
 ],
 [
+"{n} segundos",
+1
+],
+[
 "No hace falta descansar",
 1
 ],
 [
-"{n} segundos",
+"<A>Correcto.</A> Descansar poco reduce las repeticiones de la siguiente serie.",
+1
+],
+[
+"En básicos pesados, {n}–{n} minutos es lo habitual.",
 1
 ],
 [
@@ -10624,14 +12516,6 @@
 1
 ],
 [
-"Una vez al mes",
-1
-],
-[
-"Dos veces por semana",
-1
-],
-[
 "Todos los días",
 1
 ],
@@ -10640,7 +12524,111 @@
 1
 ],
 [
+"Dos veces por semana",
+1
+],
+[
+"Una vez al mes",
+1
+],
+[
 "<A>No exactamente.</A> Con el mismo volumen, repartirlo en dos o más sesiones ayuda a que cada sesión sea de calidad.",
+1
+],
+[
+"¿Qué significa terminar una serie con RIR {n}?",
+1
+],
+[
+"Que has llegado al fallo dos veces",
+1
+],
+[
+"Que has descansado dos minutos",
+1
+],
+[
+"Que te quedaban unas dos repeticiones con buena técnica",
+1
+],
+[
+"Que has hecho dos series",
+1
+],
+[
+"<A>No exactamente.</A> RIR son las repeticiones en reserva: las que podrías haber hecho con buena técnica al terminar la serie.",
+1
+],
+[
+"¿A partir de qué cantidad de proteína al día suele estabilizarse el beneficio para ganar músculo?",
+1
+],
+[
+"No importa la proteína",
+1
+],
+[
+"Alrededor de {n} g por kilo, con margen hasta unos {n}",
+1
+],
+[
+"<A>No exactamente.</A> Repartida en tres o cuatro comidas.",
+1
+],
+[
+"No sustituye el consejo de un dietista-nutricionista.",
+1
+],
+[
+"<A>No exactamente.</A> Repartida en tres o cuatro comidas. No sustituye el consejo de un dietista-nutricionista.",
+1
+],
+[
+"Con la doble progresión, ¿cuándo subes el peso?",
+1
+],
+[
+"Cada sesión, pase lo que pase",
+1
+],
+[
+"Cuando cambias de rutina",
+1
+],
+[
+"Cuando tienes agujetas",
+1
+],
+[
+"Cuando completas todas las series en lo alto del rango",
+1
+],
+[
+"<A>No exactamente.</A> Primero subes repeticiones dentro del rango; al llegar arriba en todas las series, subes el peso y vuelves abajo.",
+1
+],
+[
+"¿Cómo calcula Nefralis el {n}RM estimado?",
+1
+],
+[
+"Con una prueba máxima obligatoria",
+1
+],
+[
+"Con la media de Epley y Brzycki, solo con series de {n} a {n} repeticiones",
+1
+],
+[
+"Con la serie más larga",
+1
+],
+[
+"Con el peso corporal",
+1
+],
+[
+"<A>No exactamente.</A> Por eso una serie de {n} kg × {n} puede ser récord aunque tengas {n} kg × {n}.",
 1
 ],
 [
@@ -10656,11 +12644,11 @@
 1
 ],
 [
-"Solo en pierna",
+"Solo si duran tres días",
 1
 ],
 [
-"Solo si duran tres días",
+"Solo en pierna",
 1
 ],
 [
@@ -10672,123 +12660,11 @@
 1
 ],
 [
-"Unas {n}–{n}, con menos al empezar",
-1
-],
-[
 "Da igual el número",
 1
 ],
 [
-"<A>Correcto.</A> Más series tienden a dar más hipertrofia, con rendimientos decrecientes. Los principiantes progresan con bastante menos.",
-1
-],
-[
-"Con la doble progresión, ¿cuándo subes el peso?",
-1
-],
-[
-"Cuando cambias de rutina",
-1
-],
-[
-"Cuando completas todas las series en lo alto del rango",
-1
-],
-[
-"Cada sesión, pase lo que pase",
-1
-],
-[
-"Cuando tienes agujetas",
-1
-],
-[
-"<A>No exactamente.</A> Primero subes repeticiones dentro del rango; al llegar arriba en todas las series, subes el peso y vuelves abajo.",
-1
-],
-[
-"¿A partir de qué cantidad de proteína al día suele estabilizarse el beneficio para ganar músculo?",
-1
-],
-[
-"Alrededor de {n} g por kilo, con margen hasta unos {n}",
-1
-],
-[
-"No importa la proteína",
-1
-],
-[
-"<A>Correcto.</A> Repartida en tres o cuatro comidas. No sustituye el consejo de un dietista-nutricionista.",
-1
-],
-[
-"¿Qué ha encontrado una revisión sobre entrenar al fallo frente a quedarse cerca?",
-1
-],
-[
-"Que el fallo es peligroso siempre",
-1
-],
-[
-"Que quedarse lejos del fallo es mejor",
-1
-],
-[
-"Que el fallo da el doble de músculo",
-1
-],
-[
-"Que no hay diferencias globales significativas, y el fallo cuesta más recuperarse",
-1
-],
-[
-"<A>No exactamente.</A> Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso entre estímulo y recuperación.",
-1
-],
-[
-"¿Qué significa terminar una serie con RIR {n}?",
-1
-],
-[
-"Que has descansado dos minutos",
-1
-],
-[
-"Que has hecho dos series",
-1
-],
-[
-"Que has llegado al fallo dos veces",
-1
-],
-[
-"Que te quedaban unas dos repeticiones con buena técnica",
-1
-],
-[
-"<A>No exactamente.</A> RIR son las repeticiones en reserva: las que podrías haber hecho con buena técnica al terminar la serie.",
-1
-],
-[
-"¿En qué consiste una semana de descarga?",
-1
-],
-[
-"Cambiar todos los ejercicios",
-1
-],
-[
-"No entrenar nada",
-1
-],
-[
-"El doble de series",
-1
-],
-[
-"Mitad de series y RIR {n}–{n}, con los mismos ejercicios",
+"Unas {n}–{n}, con menos al empezar",
 1
 ],
 [
@@ -10796,7 +12672,15 @@
 1
 ],
 [
-"<A>No exactamente.</A> Bajas para volver a subir: muchas veces la semana siguiente trae marcas nuevas.",
+"<A>No exactamente.</A> Más series tienden a dar más hipertrofia, con rendimientos decrecientes.",
+1
+],
+[
+"Los principiantes progresan con bastante menos.",
+1
+],
+[
+"<A>No exactamente.</A> Más series tienden a dar más hipertrofia, con rendimientos decrecientes. Los principiantes progresan con bastante menos.",
 1
 ],
 [
@@ -10816,11 +12700,39 @@
 1
 ],
 [
-"“Aprender sin reflexionar es malgastar el esfuerzo.”<A>Confucio</A>",
+"“Al nacer empezamos a morir, y el final depende del principio.”<A>Marco Manilio</A>",
+1
+],
+[
+"Termina cada serie con {n} repeticiones en reserva.",
+1
+],
+[
+"Calienta {n} minutos y haz la potencia al principio.",
+1
+],
+[
+"Si tienes una lesión o dolor, consulta antes con un profesional.",
+1
+],
+[
+"Los entrenamientos con el equipo siguen igual.",
+1
+],
+[
+"Esto va aparte, en el gimnasio.",
 1
 ],
 [
 "Sustituir el borrador",
+1
+],
+[
+"Tienes una rutina sin guardar en el constructor.",
+1
+],
+[
+"Si cargas este plan, se sustituye.",
 1
 ],
 [
@@ -10960,14 +12872,6 @@
 1
 ],
 [
-"Buscar un alimento",
-1
-],
-[
-"Pollo, arroz, tortilla…",
-1
-],
-[
 "Ordenar por",
 1
 ],
@@ -10997,10 +12901,6 @@
 ],
 [
 "Alfabético",
-1
-],
-[
-"Todos los grupos",
 1
 ],
 [
@@ -11160,6 +13060,10 @@
 1
 ],
 [
+"Fútbol · Pretemporada",
+1
+],
+[
 "Subir «Pierna y potencia»",
 1
 ],
@@ -11184,11 +13088,27 @@
 1
 ],
 [
+"Por debajo del rango orientativo: Pecho, Espalda, Hombros, Bíceps, Tríceps, Femoral, Gemelos.",
+1
+],
+[
 "Por debajo del rango orientativo: Pecho, Espalda, Hombros, Bíceps, Tríceps, Femoral, Gemelos. Suma una serie aquí y allá o añade un ejercicio.",
 1
 ],
 [
+"Por encima del rango: Cuádriceps.",
+1
+],
+[
 "Por encima del rango: Cuádriceps. Puede funcionar, pero vigila si recuperas entre sesiones.",
+1
+],
+[
+"Empuje y tirón descompensados ({n} frente a {n} series).",
+1
+],
+[
+"Acércalos para cuidar los hombros.",
 1
 ],
 [
@@ -11244,6 +13164,14 @@
 1
 ],
 [
+"En la app: Ajustes → Social → Modo Entrenador Personal.",
+1
+],
+[
+"Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).",
+1
+],
+[
 "En la app: Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).",
 1
 ],
@@ -11252,11 +13180,27 @@
 1
 ],
 [
+"Desde tu perfil en la app pulsa para vincularte como su entrenador.",
+1
+],
+[
+"Solo puede pedírselo a quien tiene el modo activado.",
+1
+],
+[
 "Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.",
 1
 ],
 [
 "Aceptas y empiezas",
+1
+],
+[
+"Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan.",
+1
+],
+[
+"Él puede desvincularte cuando quiera.",
 1
 ],
 [
@@ -11297,6 +13241,14 @@
 ],
 [
 "Un panel con la constancia del gimnasio, sin datos personales de nadie.",
+1
+],
+[
+"Ningún plan de pago está a la venta todavía.",
+1
+],
+[
+"Los precios se publicarán aquí antes de que salgan.",
 1
 ],
 [
@@ -11396,11 +13348,35 @@
 1
 ],
 [
+"¿Aún no tienes cuenta?",
+1
+],
+[
+"Se crea en la app, en Social. <A>Ver la app</A>.",
+1
+],
+[
+"Tu contraseña no pasa por esta web: el acceso lo gestiona Firebase, igual que en el móvil.",
+1
+],
+[
 "¿Aún no tienes cuenta? Se crea en la app, en Social. <A>Ver la app</A>. Tu contraseña no pasa por esta web: el acceso lo gestiona Firebase, igual que en el móvil.",
 1
 ],
 [
 "Con Google, todavía no desde esta web",
+1
+],
+[
+"¿En la app entras con Google?",
+1
+],
+[
+"Ponle una contraseña a tu cuenta y entra aquí con tu correo.",
+1
+],
+[
+"En la app nada cambia.",
 1
 ],
 [
@@ -11412,7 +13388,43 @@
 1
 ],
 [
+"Para Legionario: {n} kg.",
+1
+],
+[
 "{n}RM estimado {n} kg ({n} × tu peso). Para Legionario: {n} kg.",
+1
+],
+[
+"Potencia de cadera que llega al puño",
+1
+],
+[
+"Hombros que aguantan todos los asaltos",
+1
+],
+[
+"Un tronco que gira y encaja golpes",
+1
+],
+[
+"Muñeca y mano",
+1
+],
+[
+"La fuerza, lejos de los días de guanteo y nunca el día antes de un combate.",
+1
+],
+[
+"El saco, la comba y los asaltos siguen en tu club.",
+1
+],
+[
+"Aquí va lo que te hace pegar más fuerte y aguantar más.",
+1
+],
+[
+"El saco, la comba y los asaltos siguen en tu club. Aquí va lo que te hace pegar más fuerte y aguantar más.",
 1
 ],
 [
@@ -11432,7 +13444,19 @@
 1
 ],
 [
+"La técnica, el sparring y el grappling siguen en tu club.",
+1
+],
+[
+"Aquí va la fuerza que los sostiene.",
+1
+],
+[
 "La técnica, el sparring y el grappling siguen en tu club. Aquí va la fuerza que los sostiene.",
+1
+],
+[
+"Swing con kettlebell a una mano",
 1
 ],
 [
@@ -11456,11 +13480,15 @@
 1
 ],
 [
-"Tus rodajes, series y tirada larga siguen igual. Esto va en los días de gimnasio.",
+"Tus rodajes, series y tirada larga siguen igual.",
 1
 ],
 [
-"Swing con kettlebell a una mano",
+"Esto va en los días de gimnasio.",
+1
+],
+[
+"Tus rodajes, series y tirada larga siguen igual. Esto va en los días de gimnasio.",
 1
 ],
 [
@@ -11481,6 +13509,14 @@
 ],
 [
 "Fuerza el día después de la salida suave; deja libre el día antes de las salidas largas o de calidad.",
+1
+],
+[
+"Tus salidas siguen igual.",
+1
+],
+[
+"Aquí va la fuerza que la bici no te da.",
 1
 ],
 [
@@ -11508,6 +13544,14 @@
 1
 ],
 [
+"Tus metros en el agua siguen igual.",
+1
+],
+[
+"Aquí va lo que te hace tirar más y proteger el hombro.",
+1
+],
+[
 "Tus metros en el agua siguen igual. Aquí va lo que te hace tirar más y proteger el hombro.",
 1
 ],
@@ -11525,6 +13569,10 @@
 ],
 [
 "Fuerza al menos dos días antes del partido y lejos de los entrenamientos más duros de salto.",
+1
+],
+[
+"Giro ruso con mancuerna",
 1
 ],
 [
@@ -11548,11 +13596,15 @@
 1
 ],
 [
-"Tus horas de pista siguen igual. Aquí va la fuerza que protege el brazo y da potencia al golpe.",
+"Tus horas de pista siguen igual.",
 1
 ],
 [
-"Giro ruso con mancuerna",
+"Aquí va la fuerza que protege el brazo y da potencia al golpe.",
+1
+],
+[
+"Tus horas de pista siguen igual. Aquí va la fuerza que protege el brazo y da potencia al golpe.",
 1
 ],
 [
@@ -11592,6 +13644,14 @@
 1
 ],
 [
+"Tus sesiones de pared siguen igual.",
+1
+],
+[
+"Aquí va el empuje y la estabilidad que la pared no entrena.",
+1
+],
+[
 "Tus sesiones de pared siguen igual. Aquí va el empuje y la estabilidad que la pared no entrena.",
 1
 ],
@@ -11612,6 +13672,14 @@
 1
 ],
 [
+"Tus sesiones de pista siguen igual.",
+1
+],
+[
+"Esto va en el gimnasio.",
+1
+],
+[
 "Tus sesiones de pista siguen igual. Esto va en el gimnasio.",
 1
 ],
@@ -11629,10 +13697,6 @@
 ],
 [
 "Fuerza al menos dos días antes del partido y lejos de los entrenamientos con más saltos.",
-1
-],
-[
-"Pretemporada",
 1
 ],
 [

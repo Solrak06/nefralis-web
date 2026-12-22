@@ -10,14 +10,36 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 
 const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML='<option value="">Músculo</option>'+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<option value="${m}">${m}</option>`).join('')+(BOX.length?'<option value="Boxeo">Boxeo</option>':'')+'<option value="Favoritos">Favoritos</option><option value="Extra">Extra web</option>';
+/* v11 · la lista de músculos: a la izquierda los que se ven de frente, a la derecha los de espaldas; luego lo que no está en el cuerpo */
+const MUSC_LISTA=[['','Todos'],...Object.keys(CUERPO.frente),...Object.keys(CUERPO.espalda).filter(m=>!CUERPO.frente[m]),'Cardio',...(BOX.length?['Boxeo']:[]),'Favoritos',['Extra','Extra web']].map(m=>Array.isArray(m)?m:[m,m]);
+const cuantosMusc=m=>m==='Favoritos'?TODOS_EJ.filter(e=>esFav(e.id)).length:m==='Boxeo'?TODOS_EJ.filter(e=>e.box).length:m==='Extra'?CAT.filter(e=>e.web).length:(m?CAT.filter(e=>e.m===m):TODOS_EJ).length;
+let caraMapa='';
+/* la estatua de la sala: enciende el músculo elegido y se da la vuelta si está detrás */
+function pintarEstatua(cara,m=fEj.m){
+  const caja=$('#mapaFiltroSvg');cara=cara||CARA_DE(m)||caraMapa||'frente';
+  if(!caja.querySelector('svg'))caja.innerHTML=estatua('frente',{t:'g'});   // hasta aquí se ve la misma imagen, puesta en el HTML
+  if(cara==='espalda'&&!caja.querySelector('[data-cara="espalda"]'))caja.insertAdjacentHTML('beforeend',estatua('espalda',{t:'g'}));
+  if(m)caja.querySelectorAll(`[data-musculo="${m}"]`).forEach(encenderMapa);
+  requestAnimationFrame(()=>{
+    caja.querySelectorAll('.estatua').forEach(s=>s.classList.toggle('ve',s.dataset.cara===cara));
+    caja.querySelectorAll('.mu').forEach(g=>{const on=g.dataset.musculo===m;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)})});
+  caraMapa=cara;$$('#giraMapa button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cara===cara));
+}
 $('#filtroEq').innerHTML='<option value="">Material</option><option value="mat:manc">En casa: mancuernas y banco</option><option value="mat:bw">En casa: solo mi cuerpo</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('#muscFiltro').onchange=e=>{fEj.m=e.target.value;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
+$('#listaMusc').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;filtrarMusculo(b.dataset.m);$(`#listaMusc [data-m="${b.dataset.m}"]`).focus({preventScroll:true})};
+/* pasar por un nombre adelanta la luz sobre la estatua */
+{const caja=$('#mapaFiltroSvg'),antes=m=>caja.querySelectorAll('.mu').forEach(g=>g.classList.toggle('antes',!!m&&g.dataset.musculo===m));
+  const listo=()=>encenderMapa(caja);caja.addEventListener('pointerenter',listo);caja.addEventListener('focusin',listo);$('#listaMusc').addEventListener('pointerenter',listo);
+  $('#listaMusc').addEventListener('pointerover',e=>antes(e.target.closest('[data-m]')?.dataset.m));$('#listaMusc').addEventListener('pointerleave',()=>antes(''))}
+$('#giraMapa').onclick=e=>{const b=e.target.closest('[data-cara]');if(b){caraMapa=b.dataset.cara;pintarEstatua(b.dataset.cara)}};
 $('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
 $('#filtroEq').onchange=e=>{const v=e.target.value,m=v.startsWith('mat:');fEj.eq=m?'':v;fEj.mat=m?v.slice(4):'';guardarLS('fEjMat',fEj.mat);fEj.max=24;pintarBiblioteca()};
 $('#filtroOrden').onchange=e=>{const v=e.target.value;fEj.agrupar=v==='mov';fEj.orden=fEj.agrupar?'base':v;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
 /* las tres listas enseñan siempre lo que está filtrado */
-function ponerFiltrosEj(){$('#muscFiltro').value=fEj.m;$('#filtroEq').value=fEj.mat?'mat:'+fEj.mat:fEj.eq;$('#filtroOrden').value=fEj.agrupar?'mov':fEj.orden}
+function ponerFiltrosEj(){
+  $('#listaMusc').innerHTML=MUSC_LISTA.map(([m,t])=>`<li><button type="button" data-m="${m}" aria-pressed="${fEj.m===m}">${t}<small>${cuantosMusc(m)}</small></button></li>`).join('');
+  {const l=$('#listaMusc'),b=l.querySelector('[aria-pressed="true"]');if(b&&l.scrollWidth>l.clientWidth)l.scrollLeft=b.offsetLeft-(l.clientWidth-b.offsetWidth)/2}
+  $('#ejTit').textContent=fEj.m==='Extra'?'Extra de la web':fEj.m||'Todos los ejercicios';$('#filtroEq').value=fEj.mat?'mat:'+fEj.mat:fEj.eq;$('#filtroOrden').value=fEj.agrupar?'mov':fEj.orden}
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
 function filtrarMusculo(m){fEj.m=m;fEj.max=24;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();irPestana('pestEj','tabla')}
@@ -81,13 +103,13 @@ function quitarFiltroEj(k){
 }
 function pintarBiblioteca(){
   ponerFiltrosEj();
-  $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:{},sel:fEj.m});
+  pintarEstatua();
   const busq=leerBusqueda(fEj.q);
   let l=filtrarEj(fEj);
   l.sort(fEj.orden==='az'?(a,b)=>a.n.localeCompare(b.n,'es'):(a,b)=>(!!a.box-!!b.box)||((!b.b)-(!a.b))||(conFicha.has(b.id)-conFicha.has(a.id))||a.n.localeCompare(b.n,'es'));
   const lect=lecturaBusqueda(busq);
-  $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}${lect?' · '+lect:''}`;
-  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="56" height="56" loading="lazy"><span><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${esFav(e.id)?'<span class="tec fav" aria-label="favorito">★</span>':''}</small></span></button>`;
+  $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${lect?' · '+lect:''}`;
+  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><span><b>${esc(e.n)}</b><small>${fEj.m===e.m?'':esc(e.m)+' · '}${MATERIAL[e.eq]||''}${esFav(e.id)?'<span class="tec fav" aria-label="favorito">★</span>':''}</small></span></button>`;
   if(fEj.agrupar&&l.length){const grupos={};l.forEach(e=>{const k=e.box?'Boxeo':FAMILIA_TXT[e.f]||'Otros';(grupos[k]=grupos[k]||[]).push(e)});
     $('#rejillaEj').innerHTML=Object.entries(grupos).sort((a,b)=>(['Boxeo','Otros'].includes(a[0])-['Boxeo','Otros'].includes(b[0]))||b[1].length-a[1].length).map(([k,v])=>`<div class="grupo-mov"><h3 class="sub">${esc(k)} <span class="muy-tenue">${v.length}</span></h3><div class="rejilla-ej">${v.map(tarj).join('')}</div></div>`).join('');$('#btnMasEj').hidden=true;$('#rejillaEj').classList.add('agrupada');return}
   $('#rejillaEj').classList.remove('agrupada');
@@ -95,6 +117,17 @@ function pintarBiblioteca(){
   $('#btnMasEj').hidden=l.length<=fEj.max;
 }
 alEntrar.ejercicios=pintarBiblioteca;
+/* «Tu fuerza» y «Tu perfil»: cuanto más alto es tu escalón en un ejercicio, más luz recibe su músculo */
+const luzFuerza={uno:{},todos:{}};
+function luzEstatua(p){
+  const caja=$('#mapaFiltroSvg'),v=(p==='fuerza'?luzFuerza.uno:p==='perfil'?luzFuerza.todos:null),alto=v&&Object.keys(v).sort((a,b)=>v[b]-v[a])[0];
+  pintarEstatua(v?CARA_DE(alto):'',v?'':fEj.m);
+  if(v&&Object.keys(v).some(m=>CARA_DE(m)==='espalda')&&!caja.querySelector('[data-cara="espalda"]'))caja.insertAdjacentHTML('beforeend',estatua('espalda',{t:'g'}));
+  caja.querySelectorAll('.mu').forEach(g=>{const x=(v||{})[g.dataset.musculo]||0;if(x)encenderMapa(g);g.style.setProperty('--v',x?(.3+.7*x).toFixed(2):0)});
+}
+document.addEventListener('nef-fuerza',e=>{const x=CATID[e.detail.id];luzFuerza.uno=x?{[x.m]:(e.detail.i+1)/12}:{};if($('#pestEj').dataset.ve==='fuerza')luzEstatua('fuerza')});
+addEventListener('nef-perfil-total',e=>{const v={};(e.detail.l||[]).forEach(([id,i])=>{const x=CATID[id];if(x)v[x.m]=Math.max(v[x.m]||0,(i+1)/12)});luzFuerza.todos=v;if($('#pestEj').dataset.ve==='perfil')luzEstatua('perfil')});
+$('[data-tabs="pestEj"]').addEventListener('click',()=>luzEstatua($('#pestEj').dataset.ve));
 
 /* nivel en 10 escalones con el peso corporal del perfil */
 function nivelDe(e,valor){

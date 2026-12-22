@@ -1,13 +1,15 @@
-# Nefralis web · sistema de diseño (v10 «Luz rasante», 21/12/2026)
+# Nefralis web · sistema de diseño (v10 «Luz rasante», 21/12/2026; «La sala», 22/12/2026)
 
-Elegida por el usuario entre tres maquetas, con una condición: que se vea como la app. Este archivo manda sobre el código.
+Elegida por el usuario entre tres maquetas, con una condición: que se vea como la app. «La sala» la eligió después, también entre
+tres, porque las pantallas interiores se quedaban «demasiado simples» al lado de la portada. Este archivo manda sobre el código.
 
 ## La idea en una frase
 La web está tallada en la misma piedra que la app, a oscuras, y **la luz señala lo que importa**.
 
 - **Mundo:** una sala de esculturas de noche. Losa de mármol gris, relieve, un foco que se mueve.
 - **Carácter:** sobrio, firme, preciso.
-- **Referencias:** Teenage Engineering (relieves en una losa), Lusion (un objeto que responde), Cereal (aire y poco texto). Y la
+- **Referencias:** Teenage Engineering (relieves en una losa), Lusion (un objeto que responde), Le Labo (el objeto, a oscuras y
+  grande, al lado del texto), Cereal (aire y poco texto). Y la
   app: `Theme.kt` y sus capturas.
 
 ## Color (los de la app, `ui/theme/Theme.kt`)
@@ -42,9 +44,34 @@ es una imagen, no un `gradient`.
 ## Gesto propio: lo tallado
 - El busto de la portada es un relieve que se ilumina según el cursor (`fuente/js/9zz1_luz.js`, WebGL). Sin WebGL, o con «reducir
   movimiento», queda la misma imagen fija (`assets/luz/`).
-- Los 12 escalones, los deportes y los músculos son figuras talladas en la losa (`.tallado`): apagadas en reposo, encendidas al
-  pasar, al enfocar o cuando son las tuyas.
+- Los 12 escalones son figuras talladas en la losa (`.tallado`): apagadas en reposo, encendidas al pasar, al enfocar o cuando son
+  las tuyas.
 - El gesto no se usa en textos, botones ni fondos.
+
+## La sala: cada sección, su pieza
+Cada pantalla interior se abre con **una** pieza de mármol a sangre por la derecha, el título abajo a la izquierda y la herramienta
+encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()` de `generar_paginas.py`).
+
+| Pantalla | Pieza (`assets/luz/`) |
+|---|---|
+| Calorías, alimentos, rankings | `bodegon`: ánfora, pan, pescado, uvas |
+| Ejercicios, fichas, músculos | la estatua (`assets/cuerpo/`): el músculo elegido se enciende y, si está detrás, se da la vuelta |
+| Rutinas | `rutinas` al crear, `entrenar` al entrenar, `historial` en Historial |
+| Athletes | doce metopas (`m-<deporte>`); al elegir una, su relieve grande (`g-<deporte>`) |
+| La app | `hornacina`: un nicho de piedra con las capturas reales en el móvil |
+| Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` · `historial` · `entrenar` |
+
+- **La luz es un dato.** En la estatua, más luz es más series o más fuerza; en las metopas, la encendida es la tuya. Nunca se
+  enciende algo por adorno.
+- Una pieza por pantalla. La pieza nunca queda debajo de un texto largo ni de un campo; por debajo de 1.100 px se aparta y en el
+  móvil va en su propia franja, bajo el título.
+- Se funde con `--bg` con máscaras, nunca con un velo encima. Misma piedra, misma luz (arriba a la izquierda) y mismo filete frío.
+- Peso: hasta 65 KB cada pieza (con copia `-m` de 800 px para el móvil), 25 KB cada metopa. La cabecera precarga solo la pieza de la
+  sección por la que se entra (`PRECARGA` en `construir.py`), y su hueco existe en el HTML antes de que llegue el código. `alt=""`: es decorado, el nombre ya está en el título.
+- Privacidad y Versiones no llevan pieza: son para leer.
+
+Datos con forma: los macros son **una barra** de tres colores (`.macros`), la semana son **siete piedras** (`.semana7`) y la cifra
+que importa va grande en Jost.
 
 ## Movimiento
 - Una curva (`--ease: cubic-bezier(.2,.7,.2,1)`) y dos tiempos: 160 ms (respuesta) y 420 ms (cambio).
@@ -53,9 +80,9 @@ es una imagen, no un `gradient`.
 
 ## Marco
 - Cabecera: logo, 5 secciones (Calorías, Ejercicios, Rutinas, Athletes, La app), idioma, buscar y Entrar. Lo demás, en el pie.
-- La misma cabecera, la misma barra inferior y el mismo pie en la web y en las 1.133 páginas sueltas.
+- La misma cabecera, la misma barra inferior y el mismo pie en la web y en las 1.138 páginas sueltas.
 - Nada flota encima del contenido.
 
 ## No se hace
-Antetítulos, rejillas de tarjetas iguales, etiquetas flotantes sobre el móvil, haces, partículas, brillos, cristal, desplegables para
+Antetítulos, rejillas de tarjetas iguales, etiquetas flotantes sobre el móvil, haces, partículas, brillos, cristal, dos piezas en la misma pantalla, desplegables para
 esconder ruido, cifras de ejemplo presentadas como tuyas, «gratis» o «en Google Play» sin confirmar.

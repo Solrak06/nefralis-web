@@ -36,10 +36,13 @@ function listaExpl(){
   else l=o[2]?l.sort((x,y)=>o[2](x)-o[2](y)||x.n.length-y.n.length):l.sort((x,y)=>x.n.localeCompare(y.n,'es'));
   return {l,o};
 }
+/* las calorías repartidas entre proteína, hidratos y grasa: una barra de tres piedras */
+const barraMacros=(p,h,g)=>{const v=[p*4,h*4,g*9],t=v[0]+v[1]+v[2]||1;return `<span class="macros" aria-hidden="true">${v.map((x,i)=>x/t>.004?`<i class="${'phg'[i]}" style="flex-grow:${(x/t*100).toFixed(1)}"></i>`:'').join('')}</span>`};
 function filaExpl(a){
   const nom=esc(mayus1(a.n));
   return `<li class="al-f"><a class="al-n" href="calorias/${a.s}/">${nom}</a>
-    <span class="al-v" data-c="k">${f0(a.k)}</span><span class="al-v" data-c="p">${fx1(a.p)}</span><span class="al-v" data-c="h">${fx1(a.h)}</span><span class="al-v" data-c="g">${fx1(a.g)}</span>
+    <div class="al-m">${barraMacros(a.p,a.h,a.g)}<span class="al-v" data-c="p">${fx1(a.p)}</span><span class="al-v" data-c="h">${fx1(a.h)}</span><span class="al-v" data-c="g">${fx1(a.g)}</span></div>
+    <span class="al-k" data-c="k"><b>${f0(a.k)}</b> kcal</span>
     <button type="button" class="al-add" data-add="${a.id}" aria-label="Añadir ${esc(a.n)} al plato" title="Añadir al plato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></li>`;
 }
 function pintarExpl(){
@@ -55,17 +58,17 @@ function pintarExpl(){
 function montarExpl(){
   const caja=$('#explAl');if(!caja||EXPL.montado||!window.NefralisSitio)return;EXPL.montado=true;
   caja.innerHTML=`<h2 id="h-expl" class="s-salto">Tabla de alimentos</h2>
-    <div class="filtros"><label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un alimento</span><input id="exQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Pollo, arroz, tortilla…"></label>
+    <div class="filtros">
       <label class="al-orden"><span class="s-salto">Ordenar por</span><select id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label>
       <label class="al-orden"><span class="s-salto">Grupo</span><select id="exGr"><option value="">Grupo</option>${EXPL_GRUPOS.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label></div>
     <div class="al-tabla" id="exTabla" data-orden="p">
-      <div class="al-cab" aria-hidden="true"><span>Por 100 g</span><span data-c="k">kcal</span><span data-c="p">Prot.</span><span data-c="h">Hidr.</span><span data-c="g">Grasa</span><span></span></div>
+      <div class="al-cab" aria-hidden="true"><span>Por 100 g</span><div class="al-m"><span class="p" data-c="p">Prot.</span><span class="h" data-c="h">Hidr.</span><span class="g" data-c="g">Grasa</span></div><span class="al-k">kcal</span></div>
       <ol class="al-lista" id="exL"><li class="al-carga"><div class="esqueleto" style="height:420px"></div></li></ol>
     </div>
     <div class="al-pie"><span id="exN" aria-live="polite"></span><button type="button" class="btn btn-sec" id="exMas" hidden></button></div>`;
   NefralisSitio.datos().then(D=>{EXPL.d=D.al;pintarExpl()})
     .catch(()=>{$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
-  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{EXPL.q=e.target.value;EXPL.ver=12;pintarExpl()},90)});
+  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);if($('#pestCal').dataset.ve!=='tabla')irPestana('pestCal','tabla');t=setTimeout(()=>{EXPL.q=e.target.value;EXPL.ver=12;pintarExpl()},90)});
   $('#exOrden').addEventListener('change',e=>{EXPL.orden=e.target.value;EXPL.ver=12;pintarExpl()});
   $('#exGr').addEventListener('change',e=>{EXPL.gr=e.target.value;EXPL.ver=12;pintarExpl()});
   $('#exMas').addEventListener('click',()=>{EXPL.ver+=24;pintarExpl()});

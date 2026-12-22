@@ -13,6 +13,7 @@ El diseño y sus porqués están en `DESIGN.md`. El historial de cambios, en la 
 | `fuente/js/` | La lógica, un archivo por tema; se juntan en orden alfabético. | Sí |
 | `assets/sitio.js`, `assets/i18n.js`, `assets/idioma.js` | Calculadoras compartidas y traductor. | Sí |
 | `datos/` | Ejercicios, alimentos, umbrales, boxeo, frases, Aprende y Athletes, sacados de la app. | Con sus extractores |
+| `assets/luz/`, `assets/cuerpo/` | Las piezas de mármol de cada sección y la estatua de los músculos (qué va en cada pantalla: `DESIGN.md`). Se hacen con los guiones de `Recursos/gpt_web_v11_2026-12-22/` (`luz_piezas.py`, `tallar.py`, `hornacina.py`) y con `herramientas/cuerpo.py`. | No |
 | `index.html`, `assets/app.js`, `assets/sitio.css` | Los escribe `construir.py`. | No |
 | `calorias/ ejercicios/ rutinas/ atletas/ aprende/ entrenadores/ gimnasios/ planes/ 404.html sitemap.xml` | Las escribe `generar_paginas.py`. | No |
 

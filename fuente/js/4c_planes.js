@@ -5,6 +5,8 @@ const fPlan=Object.assign({dias:0,dur:0,origen:'',q:'',orden:'rec'},leerLS('fPla
 const cachePlan={};
 function vistaPlan(pl){if(!cachePlan[pl.id])cachePlan[pl.id]=rutinaDePlan(pl);return cachePlan[pl.id]}
 function datosPlan(pl){const r=vistaPlan(pl),a=analizar(r);const nivel=pl.cfg?.nivel||(/inici|primeros|volver|fundamentos|salud/i.test(pl.n+pl.d)?'princ':/avanz|powerlifting|531|fuerte|phul/i.test(pl.n+pl.id)?'avanz':'inter');return{r,a,dias:r.dias.length,min:a.media,nivel,ejs:r.dias.reduce((s,d)=>s+d.ejs.length,0)}}
+/* la semana del plan en siete piedras: encendidas, las de entrenar */
+const semanaPlan=r=>`<div class="semana7" aria-hidden="true">${DIAS_SEM.map((d,i)=>`<i class="${r.dias.some(x=>x.dia===i)?'si':''}">${d}</i>`).join('')}</div>`;
 let maxPlan=12;   /* v8.0: doce de entrada; el resto, a un toque */
 function pintarPlanes(){
   guardarLS('fPlan',fPlan);
@@ -24,7 +26,7 @@ function pintarPlanes(){
    <p class="resultados-n" style="margin-top:20px">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
    <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="plan" data-p="${p.id}">
       <div><h3 aria-level="2"><button type="button" data-a="ver">${esc(p.n)}</button></h3><p>${esc(p.d)}</p></div>
-      <div><div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div><div class="plan-cab">${p.cat} · ${NIV[x.nivel]}</div></div>
+      <div>${semanaPlan(x.r)}<div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div><div class="plan-cab">${p.cat} · ${NIV[x.nivel]}</div></div>
       <button class="btn btn-sec" type="button" data-a="cargar">Usar este plan</button>
      </article>`).join('')||'<div class="tarjeta vacio"><h3 aria-level="2">Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
   let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};

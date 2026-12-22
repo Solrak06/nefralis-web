@@ -11,6 +11,8 @@ function pintarRutinas(){
   if(vistaActual!=='rutinas')return;
   asegurarPropios();
   $('#v-rutinas').classList.toggle('en-sesion',subRut==='entrenar'&&!!E.enCurso);
+  /* cada pestaña tiene su pieza: el hierro para crear, las manos para entrenar y el laurel para lo que ya has hecho */
+  $$('#salaRut .pieza').forEach(i=>{const ve=i.dataset.de.split(' ').includes(subRut);if(ve&&i.dataset.src){i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.removeAttribute('data-src')}i.classList.toggle('ve',ve)});
   ({crear:pintarCrear,pegar:pintarPegar,planes:pintarPlanes,mis:pintarMis,entrenar:pintarEntrenar,historial:pintarHistorial}[subRut]||pintarCrear)();
 }
 refrescos.push(pintarRutinas);

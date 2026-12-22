@@ -39,6 +39,14 @@ IDIOMA_JS = ('(()=>{const L=["es","en","pt","fr","it","de"],h=document.documentE
              'try{if(L.includes(l))localStorage.setItem("nef_idioma",l);else l=localStorage.getItem("nef_idioma")}catch(e){}'
              'if(!L.includes(l)){l="es";for(const x of navigator.languages||[navigator.language]){const c=(x||"").slice(0,2).toLowerCase();if(L.includes(c)){l=c;break}}}'
              'window.__NEF_LANG=l;window.__NEF_I18NV="' + _huella_dic() + '";h.lang=l;if(l!=="es")h.classList.add("i18n-espera")})()')
+# La pieza de la sección por la que se entra (y no el busto siempre): se pide ya, antes de que llegue app.js.
+PRECARGA = ('(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px)").matches?"luz/busto-m":"luz/busto",'
+            'm=b.slice(9),p={inicio:b,calorias:"luz/bodegon"+m,ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas"+m,planes:"luz/rutinas"+m,app:"luz/hornacina",aprende:"luz/aprende"+m,'
+            'taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m"}[v];if(p){const l=document.createElement("link");'
+            'l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l)}'
+            # Athletes con un deporte ya elegido tiene otra cabecera: la del HTML no se enseña
+            'let d=/^#atletas=/.test(location.hash);try{d=d||JSON.parse(localStorage.getItem("nef_fAtl")||"{}").dep}catch(e){}'
+            'if(d)document.documentElement.classList.add("con-deporte")})()')
 umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)
 UMBRAL = ('<div id="umbral"><div class="umbral-brasa" aria-hidden="true"><i></i><i></i></div><div class="umbral-obra" aria-hidden="true"></div>'
           '<button type="button" class="umbral-salta">Saltar</button></div>\n')
@@ -81,8 +89,7 @@ cabeza = f'''<!DOCTYPE html>
 <script>{IDIOMA_JS}</script>
 <style>html.i18n-espera body{{visibility:hidden}}</style>
 <script>{umbral}</script>
-<link rel="preload" as="image" href="assets/luz/busto.webp" media="(min-width:801px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/luz/busto-m.webp" media="(max-width:800px)" fetchpriority="high">
+<script>{PRECARGA}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/jost-normal-6.woff2" crossorigin>
@@ -106,6 +113,9 @@ APP = ('window.__NEF_DATOS={frases:' + leer(os.path.join(datos, 'frases.json')) 
        + ',extra:' + leer(os.path.join(datos, 'extra.json')) + ',atletas:' + leer(os.path.join(datos, 'atletas.json')) + ',u12:' + U12 + '};\n(()=>{"use strict";\n' + js + '\n})();\n')
 salida = ''.join(partes)
 import re as _re0
+# las piezas de 1248 px tienen una copia de 800 (-m) para el móvil
+_dos = lambda t: _re0.sub(r'(<img class="pieza[^>]*?) (data-)?src="(assets/luz/(?:rutinas|aprende|historial|entrenar|bodegon))\.webp"', r'\1 \2src="\3.webp" \2srcset="\3-m.webp 800w,\3.webp 1248w" sizes="(max-width:800px) 260px,1248px"', t)
+salida, APP = _dos(salida), _dos(APP)
 # v8.4: toda imagen sin «loading» se carga al acercarse (las vistas ocultas ya no descargan sus fotos al arrancar); el logo, no
 salida = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', salida)
 APP = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', APP)

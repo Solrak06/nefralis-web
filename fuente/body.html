@@ -105,8 +105,11 @@
 
 <!-- ═══════════════════ LA MARCA (v8.0: lo que antes alargaba la portada) ═══════════════════ -->
 <div class="vista" data-vista="marca" id="v-marca">
-  <section class="pagina wrap manif">
-    <h1><span>No nacimos porque el miedo desapareciera.</span> <span>Nacimos porque seguía ahí.</span></h1>
+  <header class="sala sala-marca">
+    <img class="pieza" src="assets/luz/entrenar.webp" alt="" width="1248" height="832">
+    <div class="wrap"><h1><span>No nacimos porque el miedo desapareciera.</span> <span>Nacimos porque seguía ahí.</span></h1></div>
+  </header>
+  <section class="wrap manif">
     <div><p>En la primera repetición. En el regreso después de parar. En una idea guardada durante meses.</p>
     <p>No creemos en gritar más fuerte. Creemos en comprender mejor. En registrar lo que importa. En ajustar. En volver.</p>
     <p>La disciplina no es castigo. No es perfección. Es una dirección elegida más de una vez.</p></div>
@@ -139,24 +142,34 @@
 <!-- ═══════════════════ RUTINAS ═══════════════════ -->
 <!-- ═══════════════════ CALORÍAS (v6.0) ═══════════════════ -->
 <div class="vista" data-vista="calorias" id="v-calorias">
-  <div class="wrap herr">
-    <h1>Calorías</h1>
-    <div class="subtabs" role="tablist" aria-label="Calorías" data-tabs="pestCal">
-      <button role="tab" type="button" data-p="tabla" aria-selected="true">Alimentos</button>
-      <button role="tab" type="button" data-p="plato" aria-selected="false" class="solo-movil">Tu plato <span class="cuenta" id="calPlatoRes" hidden></span></button>
-      <button role="tab" type="button" data-p="meta" aria-selected="false">Tu objetivo</button>
+  <header class="sala sala-cal">
+    <img class="pieza" src="assets/luz/bodegon.webp" alt="" width="1248" height="832">
+    <div class="wrap">
+      <h1>Calorías</h1>
+      <label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un alimento</span><input id="exQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Pollo, arroz, tortilla…"></label>
+      <div class="subtabs" role="tablist" aria-label="Calorías" data-tabs="pestCal">
+        <button role="tab" type="button" data-p="tabla" aria-selected="true">Alimentos</button>
+        <button role="tab" type="button" data-p="plato" aria-selected="false" class="solo-movil">Tu plato <span class="cuenta" id="calPlatoRes" hidden></span></button>
+        <button role="tab" type="button" data-p="meta" aria-selected="false">Tu objetivo</button>
+      </div>
     </div>
+  </header>
+  <div class="wrap">
     <div class="pest con-lado" id="pestCal" data-ve="tabla">
       <section class="al p-tabla" id="explAl" aria-labelledby="h-expl"><h2 id="h-expl" class="s-salto">Tabla de alimentos</h2></section>
-      <aside class="lado p-plato" aria-label="Tu plato"><div data-w="plato"></div></aside>
       <section class="hoja p-meta" aria-label="Tu objetivo diario"><div data-w="necesidades"></div></section>
+      <aside class="lado p-plato" aria-label="Tu plato"><div data-w="plato"></div></aside>
     </div>
     <p class="nota-pie">Valores por 100 g. Fuente: USDA FoodData Central, la misma tabla que usa la app.</p>
   </div>
 </div>
 
 <div class="vista" data-vista="rutinas" id="v-rutinas">
-    <div class="wrap herr">
+    <header class="sala sala-rut" id="salaRut">
+      <img class="pieza ve" data-de="crear pegar planes" src="assets/luz/rutinas.webp" alt="" width="1248" height="832">
+      <img class="pieza" data-de="entrenar" data-src="assets/luz/entrenar.webp" alt="" width="1248" height="832">
+      <img class="pieza" data-de="mis historial" data-src="assets/luz/historial.webp" alt="" width="1248" height="832">
+      <div class="wrap">
       <h1 id="h-rut">Rutinas</h1>
       <div class="subtabs" role="tablist" aria-label="Rutinas" id="subRut">
         <button role="tab" data-s="crear" aria-selected="true">Crear</button>
@@ -166,13 +179,14 @@
         <button role="tab" data-s="entrenar" aria-selected="false">Entrenar</button>
         <button role="tab" data-s="historial" aria-selected="false">Historial</button>
       </div>
-      <div id="rutContenido"></div>
-    </div>
+      </div>
+    </header>
+    <div class="wrap"><div id="rutContenido"></div></div>
 </div>
 
 <!-- ═══════════════════ EJERCICIOS ═══════════════════ -->
 <div class="vista" data-vista="ejercicios" id="v-ejercicios">
-  <div class="wrap herr">
+  <div class="wrap sala-ej">
     <h1>Ejercicios</h1>
     <div class="subtabs" role="tablist" aria-label="Ejercicios" data-tabs="pestEj">
       <button role="tab" type="button" data-p="tabla" aria-selected="true">Todos</button>
@@ -180,21 +194,23 @@
       <button role="tab" type="button" data-p="perfil" aria-selected="false">Tu perfil</button>
     </div>
     <div class="pest" id="pestEj" data-ve="tabla">
-      <div class="ej-col p-tabla">
+      <div class="ej-iz p-tabla">
+        <label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un ejercicio</span><input id="buscaEj" type="search" autocomplete="off" enterkeyhint="search" placeholder="Press banca, espalda en casa…"></label>
+        <ul class="ej-musc" id="listaMusc" aria-label="Músculo"></ul>
+      </div>
+      <div class="ej-est p-fijo" id="mapaFiltro" role="group" aria-label="Elegir en el mapa muscular">
+        <div id="mapaFiltroSvg"><img class="estatua ve" src="assets/cuerpo/g/frente.webp" alt="" width="1024" height="1536"></div>
+        <div class="gira" id="giraMapa"><button type="button" data-cara="frente" aria-pressed="true">Frente</button><button type="button" data-cara="espalda" aria-pressed="false">Espalda</button></div>
+      </div>
+      <div class="ej-de p-tabla">
+        <h2 id="ejTit">Todos los ejercicios</h2>
+        <p class="resultados-n" id="resN" role="status"></p>
         <div class="filtros">
-          <label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un ejercicio</span><input id="buscaEj" type="search" autocomplete="off" enterkeyhint="search" placeholder="Press banca, espalda en casa…"></label>
-          <label class="al-orden"><span class="s-salto">Músculo</span><select id="muscFiltro"></select></label>
           <label class="al-orden"><span class="s-salto">Material</span><select id="filtroEq"></select></label>
           <label class="al-orden"><span class="s-salto">Orden</span><select id="filtroOrden"><option value="base">Básicos primero</option><option value="az">De la A a la Z</option><option value="mov">Por movimiento</option><option value="tec">Con ficha técnica</option></select></label>
         </div>
-        <div class="ej-cuerpo">
-          <aside class="ej-mapa" id="mapaFiltro" aria-label="Elegir en el mapa muscular"><div id="mapaFiltroSvg"></div></aside>
-          <div>
-            <p class="resultados-n" id="resN" role="status"></p>
-            <div class="rejilla-ej" id="rejillaEj"></div>
-            <div class="al-pie"><span></span><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
-          </div>
-        </div>
+        <div class="rejilla-ej" id="rejillaEj"></div>
+        <div class="al-pie"><span></span><button class="btn btn-sec" id="btnMasEj" type="button" hidden>Ver más</button></div>
       </div>
       <section class="hoja p-fuerza" aria-label="Tu nivel de fuerza"><div data-w="fuerza"></div></section>
       <section class="hoja p-perfil" aria-label="Tu perfil"><div data-w="perfil"></div></section>
@@ -204,7 +220,9 @@
 
 <!-- ═══════════════════ APRENDE ═══════════════════ -->
 <div class="vista" data-vista="aprende" id="v-aprende">
-  <div class="wrap herr">
+  <header class="sala">
+    <img class="pieza" src="assets/luz/aprende.webp" alt="" width="1248" height="832">
+    <div class="wrap">
     <h1>Aprende</h1>
     <div class="subtabs" role="tablist" aria-label="Aprende" data-tabs="pestApr">
       <button role="tab" type="button" data-p="principios" aria-selected="true">Principios</button>
@@ -213,6 +231,9 @@
       <button role="tab" type="button" data-p="test" aria-selected="false">Test</button>
       <button role="tab" type="button" data-p="glosario" aria-selected="false">Glosario</button>
     </div>
+    </div>
+  </header>
+  <div class="wrap">
     <div class="pest" id="pestApr" data-ve="principios">
       <section class="p-principios con-indice" aria-label="Principios" id="principios"></section>
       <section class="p-guias guias" aria-label="Guías" id="guias"></section>
@@ -228,8 +249,11 @@
 
 <!-- ═══════════════════ TALLER ═══════════════════ -->
 <div class="vista" data-vista="taller" id="v-taller">
-  <div class="wrap herr">
-    <div class="cab-dos"><h1>Taller</h1><p>Las mismas cuentas que hace Nefralis por dentro. Son estimaciones, no diagnósticos.</p></div>
+  <header class="sala">
+    <img class="pieza" src="assets/luz/entrenar.webp" alt="" width="1248" height="832">
+    <div class="wrap"><h1>Taller</h1><p>Las mismas cuentas que hace Nefralis por dentro. Son estimaciones, no diagnósticos.</p></div>
+  </header>
+  <div class="wrap">
     <div class="con-indice taller">
       <div class="indice-t" role="tablist" aria-label="Herramientas" id="herrTabs"></div>
       <div class="herr-panel" id="herrPanel" role="tabpanel"></div>
@@ -248,7 +272,7 @@
 </div>
 
 <!-- ═══════════════════ MI CUENTA ═══════════════════ -->
-<div class="vista" data-vista="atletas" id="v-atletas"><div id="atlRaiz"></div></div>
+<div class="vista" data-vista="atletas" id="v-atletas"><div id="atlRaiz"><section class="sala-atl espera"><div class="wrap"><h1>Nefralis for Athletes</h1><p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p></div></section></div></div>
 <div class="vista" data-vista="entrenadores" id="v-entrenadores"><div id="entRaiz"></div></div>
 <div class="vista" data-vista="gimnasios" id="v-gimnasios"><div id="gymRaiz"></div></div>
 <div class="vista" data-vista="precios" id="v-precios"><div id="preRaiz"></div></div>
@@ -264,11 +288,11 @@
 
 <!-- ═══════════════════ LA APP ═══════════════════ -->
 <div class="vista" data-vista="app" id="v-app">
-  <section class="pagina wrap">
-    <div class="cab-dos"><h1>La app, por dentro</h1><p>Capturas reales de Nefralis para Android.</p></div>
+  <section class="wrap sala-app">
     <div class="app-vit">
+      <div class="app-cab"><h1>La app, por dentro</h1><p>Capturas reales de Nefralis para Android.</p></div>
       <div class="app-indice" role="tablist" aria-label="Funciones de la app" id="tabsApp"></div>
-      <div class="telefono"><div class="tel-pantalla" id="pantalla" role="tabpanel"></div></div>
+      <div class="hornacina"><img src="assets/luz/hornacina.webp" alt="" width="900" height="1440"><div class="tel-pantalla" id="pantalla" role="tabpanel"></div></div>
       <div class="app-txt" id="appPie"></div>
     </div>
   </section>
