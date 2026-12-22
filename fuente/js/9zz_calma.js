@@ -2,5 +2,5 @@
 (function(){
   (function(){const c=$('#cuentaRut');if(!c)return;const ver=()=>{c.hidden=!(+c.textContent>0)};ver();new MutationObserver(ver).observe(c,{childList:true,characterData:true,subtree:true})})();
   const pon=(k,n)=>{if(n>0)$$(`[data-cuenta="${k}"]`).forEach(el=>el.textContent=n)};
-  try{pon('ejercicios',(typeof TODOS_EJ!=='undefined'?TODOS_EJ:CAT).length);pon('planes',PLANES.length)}catch(e){}
+  try{pon('ejercicios',(typeof TODOS_EJ!=='undefined'?TODOS_EJ:CAT).length);pon('tecnica',conFicha.size);pon('planes',PLANES.length)}catch(e){}
 })();

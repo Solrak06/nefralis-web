@@ -482,7 +482,7 @@ def _grupo_m(m):
     return (slug(m), m, len(l), f'<a href="{{R}}ejercicios/ejercicios-de-{slug(m)}/">Ejercicios de {e(m.lower())}</a>' if len(l) >= 3 else '',
             ''.join(f'<a class="s-item" href="{{R}}ejercicios/{x["s"]}/" data-q="{e(x["n"] + " " + EQ[x["eq"]] + " " + m)}"><b>{e(x["n"])}</b><span>{EQ[x["eq"]]}</span></a>' for x in l))
 pagina('ejercicios/', 'ejercicios', 'Ejercicios de gimnasio: técnica y niveles de fuerza por peso | Nefralis',
-       f'{len(EJ)} ejercicios con su técnica, variantes y niveles de fuerza. Calcula tu 1RM, descubre en qué escalón estás y a qué porcentaje de quienes entrenan superas.',
+       f'{len(EJ)} ejercicios con sus variantes y sus niveles de fuerza. Calcula tu 1RM, descubre en qué escalón estás y a qué porcentaje de quienes entrenan superas.',
        cab('¿Cuánto <em>deberías levantar</em>?', f'Elige un ejercicio, escribe tu marca y mira en qué escalón estás y a cuánta gente superas. <b>{len(EJ)} ejercicios.</b>', '<div data-w="fuerza"></div>',
            enlaces([('ejercicios/calculadora-1rm/', 'Calculadora de 1RM')]))
        + sec('Tus marcas, escalón a escalón', '<div data-w="perfil"></div>', 'Guarda tu marca en varios ejercicios y verás tu escalón en cada uno, tu punto fuerte y tu escalón medio. Se queda en este navegador: no hace falta cuenta.')
@@ -525,7 +525,7 @@ for p in PL:
         ('¿Cuántas repeticiones hago?', 'La plantilla fija los ejercicios y las series. Como referencia general: 5-8 repeticiones para fuerza, 8-12 para ganar músculo y 12-20 en ejercicios de aislamiento, dejando 1-3 repeticiones en reserva.' if not boxeo else 'En las sesiones por tiempos no se cuentan repeticiones: se trabaja durante el asalto y se descansa el tiempo indicado.'),
         ('¿Puedo cambiar ejercicios?', 'Sí. Ábrela en el generador de rutinas de la web para cambiar ejercicios, días y series, y pásala a la app para entrenar con ella.')])
     cuerpo = (cab(e(p['n']), e(p['d']), mas=f'<div class="fila-btns"><a class="btn btn-pri" href="{{R}}#plan=a_{p["id"]}">Abrir en el generador</a><a class="btn btn-sec" href="{{R}}rutinas/">Más rutinas</a></div>{ficha_pl}')
-              + sec('La rutina, día a día', dias, 'Entra en cada ejercicio para ver su técnica y qué peso corresponde a tu nivel.' if not boxeo else 'Sesiones por asaltos: trabajo y descanso en minutos.')
+              + sec('La rutina, día a día', dias, 'Entra en cada ejercicio para ver qué peso corresponde a tu nivel.' if not boxeo else 'Sesiones por asaltos: trabajo y descanso en minutos.')
               + ANUNCIO + fq)
     pagina(f'rutinas/{p["s"]}/', 'rutinas', f'Rutina {p["n"]}: ejercicios y series día a día | Nefralis',
            f'Rutina {p["n"]}: {len(p["r"])} sesiones y {total_ej} ejercicios con sus series. {p["d"]}'[:158],
@@ -558,7 +558,7 @@ for m in sorted(CON_PAGINA):
         (f'¿Cuál es el mejor ejercicio de {ml}?', f'El que puedes hacer con buena técnica, cargar cada vez más y repetir semana tras semana. Empieza por un básico pesado y añade uno o dos de aislamiento.'),
         ('¿Qué significa «nivel medio»?', 'Es el escalón Hoplita de Nefralis: la marca que alcanza la mitad de quienes entrenan. En ejercicios con peso es el 1RM; en los de peso corporal, repeticiones seguidas. «Nivel alto» es Gladiador, el 10 % mejor.')])
     pagina(f'ejercicios/ejercicios-de-{slug(m)}/', 'ejercicios', f'Ejercicios de {ml}: {len(lista)} ejercicios con sus niveles de fuerza | Nefralis',
-           f'{len(lista)} ejercicios de {ml} con barra, mancuernas, máquina, polea y peso corporal. Cada uno con su técnica y con el peso que marca un nivel medio y un nivel alto.',
+           f'{len(lista)} ejercicios de {ml} con barra, mancuernas, máquina, polea y peso corporal. Cada uno con el peso que marca un nivel medio y un nivel alto.',
            cab(f'Ejercicios de <em>{e(ml)}</em>', f'Todos los ejercicios de {e(ml)} del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.', musculo(m))
            + sec(f'Los {len(lista)} ejercicios de {e(ml)}', tablas, 'Nivel medio = escalón Hoplita (top 50 %); nivel alto = Gladiador (top 10 %). Baremo propio de la app Nefralis, orientativo.') + ANUNCIO + fq
            + sec('Todos los ejercicios, por músculo', enlaces([(f'ejercicios/ejercicios-de-{slug(o)}/', o) for o in MUSCULOS if o in CON_PAGINA and o != m])),

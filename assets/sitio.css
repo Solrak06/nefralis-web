@@ -83,8 +83,8 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;letter-spacing:-.012em;
 .nave-barra{height:60px}
 .nav-top{display:none}
 .acciones{margin-left:auto}
-.nave-cuenta{margin-left:4px;padding:0 12px}
-.nc-avatar{display:none}
+.nave-cuenta{position:relative;justify-content:center;width:44px;margin-left:0;padding:0;border-color:transparent}
+.nave-cuenta>:not(.nc-avatar){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .friso{padding:36px var(--m) 0;gap:4px;scroll-snap-type:x proximity}
 .friso li{flex:0 0 104px;scroll-snap-align:center}
 .friso.deportes{grid-template-columns:repeat(3,1fr);gap:28px 8px}
