@@ -28,7 +28,7 @@ function dialogoCalentar(x,kgObjetivo){
     const pas=barra?[[0,10],[.4,8],[.6,5],[.8,3],[.9,1]]:[[.5,10],[.7,5],[.85,2]];
     $('#calL',c).innerHTML=pas.map(([p,r])=>{const kg=p?Math.max(b,Math.round(w*p/2.5)*2.5):b;const dl=barra?discosPorLado(kg,b):null;
       return `<div><b>${kg?fmtKg(kg)+' kg':'—'}</b><span class="tenue">${r} reps${p?'':' · barra vacía'}</span><span class="muy-tenue">${dl&&dl.l.length?'Por lado: '+dl.l.map(fmtKg).join(' + '):dl?'Solo la barra':''}</span></div>`}).join('')+
-      `<div style="border:1px solid rgba(var(--accent-rgb),.6)"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${barra?(()=>{const d=discosPorLado(w,b);return d?'Por lado: '+(d.l.map(fmtKg).join(' + ')||'nada')+(d.sobra?` (sobran ${fmtKg(d.sobra)})`:''):''})():''}</span></div>`};
+      `<div class="final"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${barra?(()=>{const d=discosPorLado(w,b);return d?'Por lado: '+(d.l.map(fmtKg).join(' + ')||'nada')+(d.sobra?` (sobran ${fmtKg(d.sobra)})`:''):''})():''}</span></div>`};
   c.oninput=pinta;pinta();
 }
 

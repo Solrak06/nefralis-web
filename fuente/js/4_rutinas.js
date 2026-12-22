@@ -267,7 +267,7 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
   const FUENTE=[...CAT,...Object.values(CATID).filter(e=>e.box)];
   const c=abrirDialogo({titulo,cuerpo:`
     ${base?`<p class="tenue">Primero las variantes del mismo movimiento; después, otros ejercicios para ${esc(base.m.toLowerCase())}.</p>`:''}
-    <div class="campos"><div class="campo busca" style="flex:2 1 220px"><label for="selQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="selQ" type="search" autocomplete="off" placeholder="Nombre del ejercicio"></div>
+    <div class="campos"><div class="campo busca"><label for="selQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="selQ" type="search" autocomplete="off" placeholder="Nombre del ejercicio"></div>
      <div class="campo"><label for="selG">Grupo</label><select id="selG"><option value="">Todos</option>${[...GRUPOS,'Boxeo'].map(g=>`<option ${g===grupo?'selected':''}>${g}</option>`).join('')}</select></div></div>
     ${cfg?.material&&cfg.material!=='gym'?`<label class="tenue" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="selMat" ${soloMaterial?'checked':''}> Solo con mi material (${MATERIALES[cfg.material].n.toLowerCase()})</label>`:''}
     <div class="lista-sel" id="selLista"></div>`});

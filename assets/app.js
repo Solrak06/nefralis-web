@@ -1248,7 +1248,7 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
   const FUENTE=[...CAT,...Object.values(CATID).filter(e=>e.box)];
   const c=abrirDialogo({titulo,cuerpo:`
     ${base?`<p class="tenue">Primero las variantes del mismo movimiento; después, otros ejercicios para ${esc(base.m.toLowerCase())}.</p>`:''}
-    <div class="campos"><div class="campo busca" style="flex:2 1 220px"><label for="selQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="selQ" type="search" autocomplete="off" placeholder="Nombre del ejercicio"></div>
+    <div class="campos"><div class="campo busca"><label for="selQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="selQ" type="search" autocomplete="off" placeholder="Nombre del ejercicio"></div>
      <div class="campo"><label for="selG">Grupo</label><select id="selG"><option value="">Todos</option>${[...GRUPOS,'Boxeo'].map(g=>`<option ${g===grupo?'selected':''}>${g}</option>`).join('')}</select></div></div>
     ${cfg?.material&&cfg.material!=='gym'?`<label class="tenue" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="selMat" ${soloMaterial?'checked':''}> Solo con mi material (${MATERIALES[cfg.material].n.toLowerCase()})</label>`:''}
     <div class="lista-sel" id="selLista"></div>`});
@@ -2065,6 +2065,7 @@ const factorRM=n=>n<=1?1:((1+n/30)+36/(37-n))/2;
 const redondear=(kg,paso=2.5)=>Math.round(kg/paso)*paso;
 function mejoresMarcas(){const m={};E.sesiones.forEach(s=>s.ejs.forEach(x=>x.series.forEach(z=>{const v=rm(z.kg,z.reps);if(v&&(!m[x.id]||v>m[x.id].rm))m[x.id]={rm:v,kg:z.kg,reps:z.reps}})));return m}
 function pintarHerr(id){
+  alaVista($('#herrTabs'));
   clearInterval(timerT);const H=$('#herrPanel');H.oninput=null;H.onchange=null;H.onclick=null;
   const marcas=mejoresMarcas(),conMarca=Object.keys(marcas).filter(k=>CATID[k]);
   const selMarca=`${conMarca.length?`<div class="campo" style="flex-basis:240px"><label for="hMarca">Usar mi mejor marca</label><select id="hMarca"><option value="">—</option>${conMarca.map(k=>`<option value="${k}">${esc(CATID[k].n)} · ${fmtKg(marcas[k].kg)}×${marcas[k].reps}</option>`).join('')}</select></div>`:''}`;
@@ -2129,7 +2130,7 @@ function pintarHerr(id){
     <div class="campo"><label for="aB">Barra (kg)</label><input id="aB" type="number" inputmode="decimal" value="20"></div></div><div class="aprox" id="aL"></div>`;
     const calc=()=>{const w=+$('#aW').value,b=+$('#aB').value;guardarLS('aW',w);
       $('#aL').innerHTML=[[0,10,'Barra vacía'],[.4,8,''],[.6,5,''],[.8,3,''],[.9,1,'']].map(([p,r,n])=>{const kg=p?Math.max(b,redondear(w*p)):b;const d=discosPorLado(kg,b);return `<div><b>${kg?fmtKg(kg)+' kg':'—'}</b><span class="tenue">${r} reps${n?' · '+n:''}</span><span class="muy-tenue">${d&&d.l.length?'Por lado: '+d.l.map(fmtKg).join(' + '):''}</span></div>`}).join('')+
-      `<div style="border:1px solid rgba(var(--accent-rgb),.6)"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${(()=>{const d=discosPorLado(w,b);return d&&d.l.length?'Por lado: '+d.l.map(fmtKg).join(' + '):''})()}</span></div>`};
+      `<div class="final"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${(()=>{const d=discosPorLado(w,b);return d&&d.l.length?'Por lado: '+d.l.map(fmtKg).join(' + '):''})()}</span></div>`};
     H.oninput=calc;calc();
   }
   if(id==='nivel'){
@@ -2780,7 +2781,7 @@ async function compartirImagen(cv,nombre){
 /* ═════════════ Buscador global (Ctrl+K) ═════════════ */
 function indiceBusqueda(){
   const l=[];
-  [['inicio','Inicio','Portada'],['marca','La marca','Manifiesto, origen del nombre, mentores y redes'],['rutinas','Crear rutina','Constructor de rutinas'],['planes','Planes','Planes listos para usar o pasar a la app'],['ejercicios','Biblioteca de ejercicios','Catálogo completo'],['aprende','Aprende','Principios, métricas, RIR, mitos y glosario'],['taller','Taller','Calculadoras y temporizador'],['app','La app','Recorrido por la app Android'],['versiones','Versiones','Historial de cambios'],['privacidad','Privacidad','Política de privacidad']]
+  [['inicio','Inicio','Portada'],['marca','La marca','Manifiesto, origen del nombre y mentores'],['rutinas','Crear rutina','Constructor de rutinas'],['planes','Planes','Planes listos para usar o pasar a la app'],['ejercicios','Biblioteca de ejercicios','Catálogo completo'],['aprende','Aprende','Principios, guías, RIR y glosario'],['taller','Taller','Calculadoras y temporizador'],['app','La app','Recorrido por la app Android'],['versiones','Versiones','Historial de cambios'],['privacidad','Privacidad','Política de privacidad']]
     .forEach(([h,t,d])=>l.push({tipo:'Sección',t,d,ir:()=>{location.hash=h}}));
   [...CAT,...Object.values(CATID).filter(e=>e.box)].forEach(e=>l.push({tipo:e.box?'Boxeo':e.web?'Ejercicio extra':'Ejercicio',t:e.n,d:`${e.m} · ${MATERIAL[e.eq]||''}`,img:icono(e.m),ir:()=>{location.hash='ejercicios';setTimeout(()=>abrirFicha(e.id),60)}}));
   PLANES.forEach(p=>l.push({tipo:'Plan',t:p.n,d:p.cat+(p.app?' · plantilla de la app':''),ir:()=>{location.hash='rutinas';setTimeout(()=>{irSub('planes');verPlan(p)},60)}}));
@@ -2793,12 +2794,12 @@ function indiceBusqueda(){
 function abrirBuscador(){
   let idx=indiceBusqueda(),sel=0,res=[];
   const c=abrirDialogo({titulo:'Buscar',ancho:'640px',cuerpo:`<div class="campo busca"><label for="gq" class="sr">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="gq" class="input" type="search" placeholder="Alimento, ejercicio, plan, término…" autocomplete="off"></div><div class="res-busca" id="gRes" role="listbox"></div><p class="nota">↑ ↓ para moverte · Intro para abrir · Esc para cerrar</p>`});
+    <input id="gq" class="input" type="search" placeholder="Alimento, ejercicio, plan, término…" autocomplete="off"></div><div class="res-busca" id="gRes" role="listbox"></div>`});
   const pinta=()=>{const q=norm($('#gq',c).value).trim();
     res=q?idx.map(x=>{const n=norm(x.t);const p=n===q?0:n.startsWith(q)?1:n.includes(q)?2:norm(x.d).includes(q)?3:9;return[p,x]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].t.length-b[1].t.length).slice(0,24).map(x=>x[1])
       :idx.filter(x=>x.tipo==='Sección');
     sel=Math.min(sel,Math.max(0,res.length-1));
-    $('#gRes',c).innerHTML=res.map((x,i)=>`<button type="button" role="option" aria-selected="${i===sel}" data-i="${i}">${x.img?`<img loading="lazy" src="${x.img}" alt="">`:`<span class="g-ic">${x.tipo[0]}</span>`}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span><span class="pill">${x.tipo}</span></button>`).join('')||'<p class="tenue">Nada coincide.</p>'};
+    $('#gRes',c).innerHTML=res.map((x,i)=>`<button type="button" role="option" aria-selected="${i===sel}" data-i="${i}">${x.img?`<img loading="lazy" src="${x.img}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${x.tipo==='Sección'?'':`<span class="pill">${x.tipo}</span>`}</button>`).join('')||'<p class="tenue">Nada coincide.</p>'};
   const abrir=i=>{const x=res[i];if(!x)return;cerrarDialogo();x.ir()};
   $('#gq',c).oninput=()=>{sel=0;pinta()};
   $('#gq',c).onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(res.length-1,sel+1);pinta();e.preventDefault()}if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);pinta();e.preventDefault()}if(e.key==='Enter'){e.preventDefault();abrir(sel)}};
@@ -2839,7 +2840,7 @@ function dialogoCalentar(x,kgObjetivo){
     const pas=barra?[[0,10],[.4,8],[.6,5],[.8,3],[.9,1]]:[[.5,10],[.7,5],[.85,2]];
     $('#calL',c).innerHTML=pas.map(([p,r])=>{const kg=p?Math.max(b,Math.round(w*p/2.5)*2.5):b;const dl=barra?discosPorLado(kg,b):null;
       return `<div><b>${kg?fmtKg(kg)+' kg':'—'}</b><span class="tenue">${r} reps${p?'':' · barra vacía'}</span><span class="muy-tenue">${dl&&dl.l.length?'Por lado: '+dl.l.map(fmtKg).join(' + '):dl?'Solo la barra':''}</span></div>`}).join('')+
-      `<div style="border:1px solid rgba(var(--accent-rgb),.6)"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${barra?(()=>{const d=discosPorLado(w,b);return d?'Por lado: '+(d.l.map(fmtKg).join(' + ')||'nada')+(d.sobra?` (sobran ${fmtKg(d.sobra)})`:''):''})():''}</span></div>`};
+      `<div class="final"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${barra?(()=>{const d=discosPorLado(w,b);return d?'Por lado: '+(d.l.map(fmtKg).join(' + ')||'nada')+(d.sobra?` (sobran ${fmtKg(d.sobra)})`:''):''})():''}</span></div>`};
   c.oninput=pinta;pinta();
 }
 
@@ -2884,7 +2885,7 @@ refrescos.push(pintarTuSemana);
 /* ═════════════ Historial ampliado, peso corporal, copia de seguridad y primeros pasos ═════════════ */
 let histTab=leerLS('histTab','resumen');
 const HIST_TABS=[['resumen','Resumen'],['anio','Tu año'],['calendario','Calendario'],['records','Récords'],['comparar','Comparar'],['peso','Peso corporal']];
-function tabsHist(){return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}" aria-pressed="${histTab===k}">${n}</button>`).join('')}</div>`}
+function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}" aria-pressed="${histTab===k}">${n}</button>`).join('')}</div>`}
 function enlazarTabsHist(){RC().querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{histTab=b.dataset.ht;guardarLS('histTab',histTab);pintarHistorial()})}
 
 /* calendario mensual */

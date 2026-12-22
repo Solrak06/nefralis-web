@@ -18,6 +18,7 @@ const factorRM=n=>n<=1?1:((1+n/30)+36/(37-n))/2;
 const redondear=(kg,paso=2.5)=>Math.round(kg/paso)*paso;
 function mejoresMarcas(){const m={};E.sesiones.forEach(s=>s.ejs.forEach(x=>x.series.forEach(z=>{const v=rm(z.kg,z.reps);if(v&&(!m[x.id]||v>m[x.id].rm))m[x.id]={rm:v,kg:z.kg,reps:z.reps}})));return m}
 function pintarHerr(id){
+  alaVista($('#herrTabs'));
   clearInterval(timerT);const H=$('#herrPanel');H.oninput=null;H.onchange=null;H.onclick=null;
   const marcas=mejoresMarcas(),conMarca=Object.keys(marcas).filter(k=>CATID[k]);
   const selMarca=`${conMarca.length?`<div class="campo" style="flex-basis:240px"><label for="hMarca">Usar mi mejor marca</label><select id="hMarca"><option value="">—</option>${conMarca.map(k=>`<option value="${k}">${esc(CATID[k].n)} · ${fmtKg(marcas[k].kg)}×${marcas[k].reps}</option>`).join('')}</select></div>`:''}`;
@@ -82,7 +83,7 @@ function pintarHerr(id){
     <div class="campo"><label for="aB">Barra (kg)</label><input id="aB" type="number" inputmode="decimal" value="20"></div></div><div class="aprox" id="aL"></div>`;
     const calc=()=>{const w=+$('#aW').value,b=+$('#aB').value;guardarLS('aW',w);
       $('#aL').innerHTML=[[0,10,'Barra vacía'],[.4,8,''],[.6,5,''],[.8,3,''],[.9,1,'']].map(([p,r,n])=>{const kg=p?Math.max(b,redondear(w*p)):b;const d=discosPorLado(kg,b);return `<div><b>${kg?fmtKg(kg)+' kg':'—'}</b><span class="tenue">${r} reps${n?' · '+n:''}</span><span class="muy-tenue">${d&&d.l.length?'Por lado: '+d.l.map(fmtKg).join(' + '):''}</span></div>`}).join('')+
-      `<div style="border:1px solid rgba(var(--accent-rgb),.6)"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${(()=>{const d=discosPorLado(w,b);return d&&d.l.length?'Por lado: '+d.l.map(fmtKg).join(' + '):''})()}</span></div>`};
+      `<div class="final"><b>${fmtKg(w)} kg</b><span>Serie de trabajo</span><span class="muy-tenue">${(()=>{const d=discosPorLado(w,b);return d&&d.l.length?'Por lado: '+d.l.map(fmtKg).join(' + '):''})()}</span></div>`};
     H.oninput=calc;calc();
   }
   if(id==='nivel'){
