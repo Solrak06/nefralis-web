@@ -3700,7 +3700,7 @@
 "D": "S",
 "Subir «{x}»": "„{x}“ nach oben",
 "Bajar «{x}»": "„{x}“ nach unten",
-"Principal": "Hauptmenü",
+"Principal": "Hauptübung",
 "En tu semana": "In deiner Woche",
 "Precios": "Preise",
 "En Nefralis": "In Nefralis",
@@ -4843,5 +4843,6 @@
 "{n}RM necesario para cada uno con tu peso corporal.": "Nötiges {n}RM für jede Stufe bei deinem Körpergewicht.",
 "Copiado: {y}. Pégalo donde quieras": "Kopiert: {y}. Füge es ein, wo du willst",
 "Copiado: {y}. Pégalo en la app": "Kopiert: {y}. Füge es in der App ein",
-"Quitado: {y}. Puedes deshacerlo": "Entfernt: {y}. Du kannst es rückgängig machen"
+"Quitado: {y}. Puedes deshacerlo": "Entfernt: {y}. Du kannst es rückgängig machen",
+"reps": "Wdh."
 }

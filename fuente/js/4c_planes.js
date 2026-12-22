@@ -142,7 +142,7 @@ function importarTexto(){
     if(!dias.length){$('#imPrev',c).innerHTML='<p class="tenue">No encuentro ejercicios en el texto.</p>';$('#imOk',c).disabled=true;return}
     rutina={id:uid(),nombre:dias.length===1?dias[0].nombre:'Rutina importada',creada:Date.now(),cfg:Object.assign({},CFG_PLAN,{dias:dias.length}),dias};
     const nCat=dias.reduce((a,d)=>a+d.ejs.filter(x=>!CATID[x.id]?.propio).length,0),nTot=dias.reduce((a,d)=>a+d.ejs.length,0);
-    $('#imPrev',c).innerHTML=`<div class="campo"><label for="imNom">Nombre de la rutina</label><input id="imNom" value="${esc(rutina.nombre)}" maxlength="60"></div>
+    $('#imPrev',c).innerHTML=`<div class="campo"><label for="imNom">Nombre de la rutina</label><input id="imNom" value="${esc(enCampo(rutina.nombre))}" maxlength="60"></div>
       <p class="tenue" style="margin-top:10px">${nTot} ejercicios en ${dias.length} ${dias.length===1?'día':'días'} · ${nCat} reconocidos en el catálogo${nTot>nCat?`, ${nTot-nCat} como ejercicio propio`:''}.</p>
       ${dias.some(d=>d.ejs.some(x=>{const k=IMP_LEIDO.get(x);return k&&(!k.s||!k.r)}))?'<p class="nota imp-nota">Lo que va en gris no venía en el texto y lleva un valor por defecto. Lo puedes cambiar en el editor después de crearla.</p>':''}
       <div class="lista-sel" style="margin-top:8px">${dias.map(d=>`<p class="etq" style="margin-top:6px">${esc(d.nombre)}</p>`+d.ejs.map(x=>{const e=CATID[x.id];return `<div class="fila-imp"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'Propio: no está en el catálogo':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')).join('')}</div>`;
