@@ -1,7 +1,7 @@
 /* ═════════════ Historial ampliado, peso corporal, copia de seguridad y primeros pasos ═════════════ */
 let histTab=leerLS('histTab','resumen');
 const HIST_TABS=[['resumen','Resumen'],['anio','Tu año'],['calendario','Calendario'],['records','Récords'],['comparar','Comparar'],['peso','Peso corporal']];
-function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}" aria-pressed="${histTab===k}">${n}</button>`).join('')}</div>`}
+function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}">${n}</button>`).join('')}</div>`}
 function enlazarTabsHist(){RC().querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{histTab=b.dataset.ht;guardarLS('histTab',histTab);pintarHistorial()})}
 
 /* calendario mensual */
@@ -12,7 +12,7 @@ function histCalendario(ses){
   const porDia={};ses.forEach(s=>{const d=new Date(s.fin);if(d.getFullYear()===y&&d.getMonth()===m)(porDia[d.getDate()]=porDia[d.getDate()]||[]).push(s)});
   const nMes=Object.values(porDia).flat().length,vol=Object.values(porDia).flat().reduce((a,s)=>a+(s.volumen||0),0);
   return `<div class="hist-cal"><div class="cal-cab"><button class="icon-btn peq" type="button" data-cal="-1" aria-label="Mes anterior">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button>
-     <h3>${(t=>t[0].toUpperCase()+t.slice(1))(calMes.toLocaleDateString('es-ES',{month:'long',year:'numeric'}))}</h3><button class="icon-btn peq" type="button" data-cal="1" aria-label="Mes siguiente">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>
+     <h3 aria-level="2">${(t=>t[0].toUpperCase()+t.slice(1))(calMes.toLocaleDateString('es-ES',{month:'long',year:'numeric'}))}</h3><button class="icon-btn peq" type="button" data-cal="1" aria-label="Mes siguiente">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>
     <p class="tenue">${nMes} ${nMes===1?'sesión':'sesiones'} · ${fmt(vol/1000,1)} t de volumen</p>
     <div class="cal-grande">${DIAS_SEM.map(d=>`<b>${d}</b>`).join('')}${'<span class="vacio"></span>'.repeat(d0)}${Array.from({length:dias},(_,i)=>{const l=porDia[i+1]||[];const es=y===hoy.getFullYear()&&m===hoy.getMonth()&&i+1===hoy.getDate();
       return `<button type="button" class="${l.length?'con':''} ${es?'hoy':''}" data-dia="${i+1}" ${l.length?'':'disabled'}><span class="num">${i+1}</span>${l.length?`<small>${esc(l[0].diaNombre.split(' ')[0])}${l.length>1?' +'+(l.length-1):''}</small>${l.some(s=>s.prs?.length)?'<i class="pr-punto" title="Récord"></i>':''}`:''}</button>`}).join('')}${'<span class="vacio"></span>'.repeat((7-(d0+dias)%7)%7)}</div>
@@ -53,9 +53,9 @@ function histPeso(){
   const media7=i=>{const t=l[i].t,v=l.filter(p=>p.t<=t&&p.t>t-7*864e5);return v.reduce((a,p)=>a+p.kg,0)/v.length};
   const medias=l.map((p,i)=>({t:p.t,kg:media7(i)}));
   let ritmo=null;const rec=l.filter(p=>p.t>Date.now()-28*864e5);if(rec.length>=3){const n=rec.length,mx=rec.reduce((a,p)=>a+p.t,0)/n,my=rec.reduce((a,p)=>a+p.kg,0)/n;const num=rec.reduce((a,p)=>a+(p.t-mx)*(p.kg-my),0),den=rec.reduce((a,p)=>a+(p.t-mx)**2,0);if(den)ritmo=num/den*7*864e5}
-  const W=640,H=200;let graf='';
-  if(l.length>1){const vs=l.map(p=>p.kg),mn=Math.min(...vs)-.5,mx=Math.max(...vs)+.5,t0=l[0].t,t1=l[l.length-1].t||t0+1,x=t=>30+(t-t0)/((t1-t0)||1)*(W-50),y=v=>H-25-(v-mn)/(mx-mn)*(H-50);
-    graf=`<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del peso corporal"><text x="4" y="${y(mx-.5)+4}" style="fill:var(--fg-3);font-size:11px">${fmt(mx-.5,1)}</text><text x="4" y="${y(mn+.5)+4}" style="fill:var(--fg-3);font-size:11px">${fmt(mn+.5,1)}</text>
+  const W=anchoGraf(640),H=200;let graf='';
+  if(l.length>1){const vs=l.map(p=>p.kg),mn=Math.min(...vs)-.5,mx=Math.max(...vs)+.5,t0=l[0].t,t1=l[l.length-1].t||t0+1,x=t=>46+(t-t0)/((t1-t0)||1)*(W-56),y=v=>H-25-(v-mn)/(mx-mn)*(H-50);
+    graf=`<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del peso corporal"><text x="0" y="${y(mx-.5)+4}" style="fill:var(--fg-3);font-size:14px">${fmt(mx-.5,1)}</text><text x="0" y="${y(mn+.5)+4}" style="fill:var(--fg-3);font-size:14px">${fmt(mn+.5,1)}</text>
       ${l.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.kg)}" r="3" style="fill:rgba(232,234,236,.35)"><title>${new Date(p.t).toLocaleDateString('es-ES')}: ${fmtKg(p.kg)} kg</title></circle>`).join('')}
       <polyline fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round" points="${medias.map(p=>`${x(p.t)},${y(p.kg)}`).join(' ')}"/></svg>`}
   const ult=l[l.length-1];

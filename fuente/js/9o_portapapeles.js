@@ -109,15 +109,15 @@ function pintarPegar(){
       </div>
       <p class="nota"><button type="button" class="discreto" data-a="pgJson">Abrir un archivo .json</button></p>
     </div>
-    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="pegar-vacio"><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
-      :err?`<div class="tarjeta pegar-vacio"><h3>Todavía no</h3><p class="aviso">${err}</p></div>`
+    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="pegar-vacio"><h3 aria-level="2">Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
+      :err?`<div class="tarjeta pegar-vacio"><h3 aria-level="2">Todavía no</h3><p class="aviso">${err}</p></div>`
       :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
         <div class="campo" style="margin-top:12px"><label for="pgNom">Nombre de la rutina</label><input id="pgNom" maxlength="60" value="${esc(res.nombre||leerLS('pgNom','')||(res.dias.length===1?res.dias[0].nombre:'Rutina pegada'))}"></div>
         <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
         <div class="fila-btns" style="margin-top:14px;justify-content:flex-end">${ed?`<button class="btn btn-sec btn-peq" type="button" data-a="pgAnadir" ${ed.r.dias.length>=7?'disabled':''}>Añadir a “${esc(ed.r.nombre.slice(0,20))}”</button>`:''}<button class="btn btn-sec btn-peq" type="button" data-a="pgCopiar">${svg('copiar',2)}Al portapapeles</button><button class="btn btn-pri" type="button" data-a="pgCrear">${svg('check',2)}Crear rutina</button></div></div>`}
     </div></div>
    <section class="bloques-sec"><h2>Bloques rápidos</h2><p class="tenue">Cópialos y usa «Pegar aquí» en el día que quieras.</p>
-    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="bloque-r"><h3>${b.n}</h3><ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul><button class="link-btn" type="button" data-bloque="${i}">Copiar</button></article>`}).join('')}</div></section>`;
+    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="bloque-r"><h3 aria-level="2">${b.n}</h3><ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul><button class="link-btn" type="button" data-bloque="${i}">Copiar</button></article>`}).join('')}</div></section>`;
   const ta=$('#pgTxt');let tt=null;
   ta.oninput=()=>{textoPegar=ta.value;guardarLS('textoPegar',textoPegar);clearTimeout(tt);tt=setTimeout(()=>{const p=ta.selectionStart;pintarPegar();const n=$('#pgTxt');n.focus();n.setSelectionRange(p,p)},300)};
   const nom=$('#pgNom');if(nom)nom.oninput=()=>guardarLS('pgNom',nom.value);

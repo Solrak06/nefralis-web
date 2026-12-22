@@ -246,7 +246,7 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'icon-btn idioma-btn notranslate'; b.id = 'nefIdioma';
     b.setAttribute('popovertarget', 'nefIdiomas');
-    b.setAttribute('aria-label', 'Idioma: ' + IDIOMAS[actual]);
+    b.setAttribute('aria-label', actual.toUpperCase() + ', ' + ({ en: 'language', fr: 'langue', it: 'lingua', de: 'Sprache' }[actual] || 'idioma') + ': ' + IDIOMAS[actual]);
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.600 12 3Z"/></svg><span>' + actual.toUpperCase() + '</span>';
     const menu = document.createElement('div');
     menu.id = 'nefIdiomas'; menu.className = 'idioma-menu notranslate'; menu.setAttribute('popover', '');

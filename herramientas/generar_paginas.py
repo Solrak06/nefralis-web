@@ -149,9 +149,22 @@ def directorio(ident, grupos, vacio, buscar):
             + ''.join(f'<section class="s-grupo" id="{i}"><h3>{e(t)} <span>{n}</span>{x}</h3><div class="s-rejilla">{h}</div></section>' for i, t, n, x, h in grupos) + f'<p class="al-vacio" hidden>{vacio}</p></div></div>')
 tallado = lambda ruta: f'<span class="tallado" style="--f:url({{R}}{ruta})" aria-hidden="true"></span>'
 
+def nombrar_tablas(h):
+    """cada tabla se llama como el título que la precede, o como su primera columna si ese nombre ya está usado en la página"""
+    limpio = lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t)).strip()
+    usados = set()
+    def pon(m):
+        tit = re.findall(r'<h[123][^>]*>(.*?)</h[123]>', h[:m.start()], re.S)
+        th = re.search(r'<th[^>]*>(.*?)</th>', h[m.start():], re.S)
+        for n in [limpio(re.sub(r'<span>.*?</span>', '', tit[-1])) if tit else 'Tabla', limpio(th.group(1)) if th else 'Tabla']:
+            if n and n not in usados: break
+        usados.add(n)
+        return f'aria-label="{n}"'
+    return re.sub('aria-label="Tabla"', pon, h)
 def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
     """ruta: 'calorias/pollo/' (acaba en /). Escribe ruta/index.html."""
     r = '../' * ruta.count('/')
+    cuerpo = nombrar_tablas(cuerpo)
     url = BASE + ruta
     lds = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate([('Nefralis', '')] + migas)]}] + (ld or [])
@@ -693,7 +706,7 @@ def plan_atl(dep, temp='pre', dias=3):
 for dep in ATL['deportes']:
     plan = plan_atl(dep)
     dias_html = ''
-    dias_html = ''.join(f'<article class="atl-dia"><h3>{e(n_d)}</h3><ol>' + ''.join(f'<li><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a><span>{BLQ[b]}</span><b>{se} × {r1 if r1 == r2 else f"{r1}–{r2}"}{" s" if x["t0"] == "ISOMETRICO" else ""}</b></li>' for b, x, se, r1, r2 in ejs) + '</ol></article>' for n_d, ejs in plan)
+    dias_html = ''.join(f'<article class="atl-dia"><h3 aria-level="2">{e(n_d)}</h3><ol>' + ''.join(f'<li><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a><span>{BLQ[b]}</span><b>{se} × {r1 if r1 == r2 else f"{r1}–{r2}"}{" s" if x["t0"] == "ISOMETRICO" else ""}</b></li>' for b, x, se, r1, r2 in ejs) + '</ol></article>' for n_d, ejs in plan)
     nl = dep['n'].lower()
     fq, fld = faq([
         (f'¿Cuántos días de gimnasio necesito para {nl}?', 'Fuera de temporada y en pretemporada, entre 2 y 4. En temporada basta con 2 sesiones cortas para mantener la fuerza sin llegar cansado a los partidos.'),

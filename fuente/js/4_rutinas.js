@@ -29,7 +29,7 @@ function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);retur
 function vistaPrevia(c){
   const r=generarRutina(cfgDe(c)),a=analizar(r);
   return `<div class="tarjeta previa"><span class="previa-etq">Vista previa</span>
-    <h3>${esc(r.nombre)}</h3>
+    <h3 aria-level="2">${esc(r.nombre)}</h3>
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
     ${htmlRecortePrevia(r,c)}
@@ -53,22 +53,22 @@ function pintarAsistente(){
   const op=(grupo,obj,sel)=>Object.entries(obj).map(([k,v])=>`<button type="button" class="opcion" data-g="${grupo}" data-v="${k}" aria-pressed="${sel===k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
   let cuerpo='';
   if(c.paso===0)cuerpo=`
-    <div class="pregunta"><h3>¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
-    <div class="pregunta"><h3>¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
+    <div class="pregunta"><h3 aria-level="2">¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
+    <div class="pregunta"><h3 aria-level="2">¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
   if(c.paso===1)cuerpo=`
-    <div class="pregunta"><h3>¿Qué días puedes entrenar?</h3>
+    <div class="pregunta"><h3 aria-level="2">¿Qué días puedes entrenar?</h3>
       <div class="dias-sel semana-sel">${DIAS_LARGO.map((n,i)=>`<button type="button" data-g="dia" data-v="${i}" aria-pressed="${c.diasSel.includes(i)}" aria-label="${n}"><b>${DIAS_SEM[i]}</b><small>${n.slice(0,3)}</small></button>`).join('')}</div>
       <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana${c.diasSel.length===7?'. Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return '. Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
-    <div class="pregunta"><h3>¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
-  if(c.paso===2)cuerpo=`<div class="pregunta"><h3>¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
-    ${c.material==='gym'?`<div class="pregunta"><h3>¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
-  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Se evitan los ejercicios que suelen molestar ahí. Si duele, consulta a un fisioterapeuta.</p>
+    <div class="pregunta"><h3 aria-level="2">¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
+  if(c.paso===2)cuerpo=`<div class="pregunta"><h3 aria-level="2">¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
+    ${c.material==='gym'?`<div class="pregunta"><h3 aria-level="2">¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
+  if(c.paso===3)cuerpo=`<div class="pregunta"><h3 aria-level="2">¿Alguna zona que te moleste?</h3><p>Se evitan los ejercicios que suelen molestar ahí. Si duele, consulta a un fisioterapeuta.</p>
       <div class="chips">${Object.entries(MOLESTIAS).map(([k,n])=>`<button type="button" class="chip" data-g="molestias" data-v="${k}" aria-pressed="${c.molestias.includes(k)}">${n}</button>`).join('')}</div></div>
-    <div class="pregunta"><h3>¿Priorizar algún grupo?</h3><p>Hasta dos. Suma un ejercicio de ese grupo dos días por semana.</p>
+    <div class="pregunta"><h3 aria-level="2">¿Priorizar algún grupo?</h3><p>Hasta dos. Suma un ejercicio de ese grupo dos días por semana.</p>
       <div class="chips">${GRUPOS.map(g=>`<button type="button" class="chip" data-g="prioridad" data-v="${g}" aria-pressed="${c.prioridad.includes(g)}"><img src="assets/musculos/${ICONO_GRUPO[g]}.webp" alt="">${g}</button>`).join('')}</div></div>`;
   if(c.paso===4){
     const cf=cfgDe(c),l=SPLITS[cf.dias]||[],rec=splitRecomendado(cf);if(!c.split||!l.some(s=>s.id===c.split))c.split=rec;
-    cuerpo=`<div class="pregunta"><h3>¿Cómo repartimos tus ${cf.dias} ${cf.dias===1?'día':'días'}?</h3>
+    cuerpo=`<div class="pregunta"><h3 aria-level="2">¿Cómo repartimos tus ${cf.dias} ${cf.dias===1?'día':'días'}?</h3>
       <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">Recomendado</span>':''}<h4>${s.n}</h4>
         <span class="dias-mini">${s.d.map((k,i)=>`<i>${cf.diasSel[i]!=null?DIAS_SEM[[...cf.diasSel].sort((a,b)=>a-b)[i]]+' · ':''}${PLANTILLA_DIA[k].n}</i>`).join('')}</span><p>${s.p}</p></button>`).join('')}</div></div>`;
   }
@@ -286,7 +286,7 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
 
 /* ───────── mis rutinas ───────── */
 function pintarMis(){
-  if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Aún no tienes rutinas</h3><p>Crea una en cinco preguntas o parte de una plantilla.</p>
+  if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3 aria-level="2">Aún no tienes rutinas</h3><p>Crea una en cinco preguntas o parte de una plantilla.</p>
     <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="crear">Crear rutina</button><button class="btn btn-sec" type="button" data-a="planes">Ver plantillas</button><button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button></div></div>`;
     RC().onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='crear')irSub('crear');if(a==='importar')$('#fileImport').click();if(a==='importarTxt')importarTexto();if(a==='planes')irSub('planes')};return}
   RC().innerHTML=`<div class="mis-cab"><span class="estado-guardado"></span>${botonPegarRutina()}<button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button><button class="btn btn-pri" type="button" data-a="crear">Nueva rutina</button></div>

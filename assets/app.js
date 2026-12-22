@@ -128,6 +128,8 @@ window.__NEF_DATOS={frases:{"m":[{"id":"MARCO_AURELIO","n":"Marco Aurelio","p":"
 /* ═════════════ Núcleo: utilidades, datos, apariencia, navegación, guardado ═════════════ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ancho de una gráfica: en el móvil se dibuja a su tamaño real y la letra no encoge
+const anchoGraf=max=>Math.min(max,Math.max(280,innerWidth-40));
 const tapada=()=>{const c=document.documentElement.classList;return c.contains('umbral-viva')&&!c.contains('umbral-posa')};   // mientras se ve la intro no se anima nada debajo: la portada arranca cuando la marca llega a su sitio
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number(n).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -404,7 +406,6 @@ function mostrarFrase(nueva){
   tecleo=setInterval(()=>{i++;if(i>=t2.length){clearInterval(tecleo);el.removeAttribute('translate');el.textContent=t2}else el.textContent=t2.slice(0,i)},34);
   const completar=()=>{clearInterval(tecleo);el.removeAttribute('translate');el.textContent=t2};
   $('#fraseCaja').onclick=e=>{if(!e.target.closest('#btnOtra'))completar()};
-  $('#fraseCaja').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();completar()}};
 }
 $('#btnOtra').onclick=e=>{e.stopPropagation();mostrarFrase(true)};
 
@@ -1010,7 +1011,7 @@ function cfgDe(c){const dias=Math.max(1,(c.diasSel||[]).length||c.dias||3);retur
 function vistaPrevia(c){
   const r=generarRutina(cfgDe(c)),a=analizar(r);
   return `<div class="tarjeta previa"><span class="previa-etq">Vista previa</span>
-    <h3>${esc(r.nombre)}</h3>
+    <h3 aria-level="2">${esc(r.nombre)}</h3>
     <div class="ts-semana mini">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="kpis"><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div></div>
     ${htmlRecortePrevia(r,c)}
@@ -1034,22 +1035,22 @@ function pintarAsistente(){
   const op=(grupo,obj,sel)=>Object.entries(obj).map(([k,v])=>`<button type="button" class="opcion" data-g="${grupo}" data-v="${k}" aria-pressed="${sel===k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('');
   let cuerpo='';
   if(c.paso===0)cuerpo=`
-    <div class="pregunta"><h3>¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
-    <div class="pregunta"><h3>¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
+    <div class="pregunta"><h3 aria-level="2">¿Qué buscas ahora mismo?</h3><div class="opciones">${op('objetivo',OBJETIVOS,c.objetivo)}</div></div>
+    <div class="pregunta"><h3 aria-level="2">¿Cuánto llevas entrenando?</h3><div class="opciones">${op('nivel',NIVELES,c.nivel)}</div></div>`;
   if(c.paso===1)cuerpo=`
-    <div class="pregunta"><h3>¿Qué días puedes entrenar?</h3>
+    <div class="pregunta"><h3 aria-level="2">¿Qué días puedes entrenar?</h3>
       <div class="dias-sel semana-sel">${DIAS_LARGO.map((n,i)=>`<button type="button" data-g="dia" data-v="${i}" aria-pressed="${c.diasSel.includes(i)}" aria-label="${n}"><b>${DIAS_SEM[i]}</b><small>${n.slice(0,3)}</small></button>`).join('')}</div>
       <p class="nota">${c.diasSel.length} ${c.diasSel.length===1?'día':'días'} por semana${c.diasSel.length===7?'. Siete días seguidos no dejan descanso: el asistente usará seis.':''}${(()=>{const s=[...c.diasSel].sort((a,b)=>a-b);for(let i=0;i<s.length-2;i++)if(s[i+2]-s[i]===2)return '. Tienes tres días seguidos: si puedes, separa uno.';return ''})()}</p></div>
-    <div class="pregunta"><h3>¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
-  if(c.paso===2)cuerpo=`<div class="pregunta"><h3>¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
-    ${c.material==='gym'?`<div class="pregunta"><h3>¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
-  if(c.paso===3)cuerpo=`<div class="pregunta"><h3>¿Alguna zona que te moleste?</h3><p>Se evitan los ejercicios que suelen molestar ahí. Si duele, consulta a un fisioterapeuta.</p>
+    <div class="pregunta"><h3 aria-level="2">¿Cuánto tiempo por sesión?</h3><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip" data-g="minutos" data-v="${m}" aria-pressed="${c.minutos===m}">${m} min</button>`).join('')}</div></div>`;
+  if(c.paso===2)cuerpo=`<div class="pregunta"><h3 aria-level="2">¿Con qué material cuentas?</h3><div class="opciones">${op('material',MATERIALES,c.material)}</div></div>
+    ${c.material==='gym'?`<div class="pregunta"><h3 aria-level="2">¿Qué prefieres?</h3><div class="opciones">${op('pref',PREF,c.pref)}</div></div>`:''}`;
+  if(c.paso===3)cuerpo=`<div class="pregunta"><h3 aria-level="2">¿Alguna zona que te moleste?</h3><p>Se evitan los ejercicios que suelen molestar ahí. Si duele, consulta a un fisioterapeuta.</p>
       <div class="chips">${Object.entries(MOLESTIAS).map(([k,n])=>`<button type="button" class="chip" data-g="molestias" data-v="${k}" aria-pressed="${c.molestias.includes(k)}">${n}</button>`).join('')}</div></div>
-    <div class="pregunta"><h3>¿Priorizar algún grupo?</h3><p>Hasta dos. Suma un ejercicio de ese grupo dos días por semana.</p>
+    <div class="pregunta"><h3 aria-level="2">¿Priorizar algún grupo?</h3><p>Hasta dos. Suma un ejercicio de ese grupo dos días por semana.</p>
       <div class="chips">${GRUPOS.map(g=>`<button type="button" class="chip" data-g="prioridad" data-v="${g}" aria-pressed="${c.prioridad.includes(g)}"><img loading="lazy" src="assets/musculos/${ICONO_GRUPO[g]}.webp" alt="">${g}</button>`).join('')}</div></div>`;
   if(c.paso===4){
     const cf=cfgDe(c),l=SPLITS[cf.dias]||[],rec=splitRecomendado(cf);if(!c.split||!l.some(s=>s.id===c.split))c.split=rec;
-    cuerpo=`<div class="pregunta"><h3>¿Cómo repartimos tus ${cf.dias} ${cf.dias===1?'día':'días'}?</h3>
+    cuerpo=`<div class="pregunta"><h3 aria-level="2">¿Cómo repartimos tus ${cf.dias} ${cf.dias===1?'día':'días'}?</h3>
       <div class="splits">${l.map(s=>`<button type="button" class="split" data-g="split" data-v="${s.id}" aria-pressed="${c.split===s.id}">${s.id===rec?'<span class="rec">Recomendado</span>':''}<h4>${s.n}</h4>
         <span class="dias-mini">${s.d.map((k,i)=>`<i>${cf.diasSel[i]!=null?DIAS_SEM[[...cf.diasSel].sort((a,b)=>a-b)[i]]+' · ':''}${PLANTILLA_DIA[k].n}</i>`).join('')}</span><p>${s.p}</p></button>`).join('')}</div></div>`;
   }
@@ -1267,7 +1268,7 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
 
 /* ───────── mis rutinas ───────── */
 function pintarMis(){
-  if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Aún no tienes rutinas</h3><p>Crea una en cinco preguntas o parte de una plantilla.</p>
+  if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3 aria-level="2">Aún no tienes rutinas</h3><p>Crea una en cinco preguntas o parte de una plantilla.</p>
     <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="crear">Crear rutina</button><button class="btn btn-sec" type="button" data-a="planes">Ver plantillas</button><button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button></div></div>`;
     RC().onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='crear')irSub('crear');if(a==='importar')$('#fileImport').click();if(a==='importarTxt')importarTexto();if(a==='planes')irSub('planes')};return}
   RC().innerHTML=`<div class="mis-cab"><span class="estado-guardado"></span>${botonPegarRutina()}<button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button><button class="btn btn-pri" type="button" data-a="crear">Nueva rutina</button></div>
@@ -1378,10 +1379,10 @@ function pintarPlanes(){
     </div>
    <p class="resultados-n" style="margin-top:20px">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
    <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="plan" data-p="${p.id}">
-      <div><h3><button type="button" data-a="ver">${esc(p.n)}</button></h3><p>${esc(p.d)}</p></div>
+      <div><h3 aria-level="2"><button type="button" data-a="ver">${esc(p.n)}</button></h3><p>${esc(p.d)}</p></div>
       <div><div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div><div class="plan-cab">${p.cat} · ${NIV[x.nivel]}</div></div>
       <button class="btn btn-sec" type="button" data-a="cargar">Usar este plan</button>
-     </article>`).join('')||'<div class="tarjeta vacio"><h3>Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
+     </article>`).join('')||'<div class="tarjeta vacio"><h3 aria-level="2">Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
   let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
   RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pTipo'){const v=e.target.value;fPlan.origen=v.startsWith('o:')?v.slice(2):'';catPlan=fPlan.origen?'Todos':v;guardarLS('catPlan',catPlan)}if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
   RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}
@@ -1558,7 +1559,7 @@ function pintarEntrenar(){
   clearInterval(relojSes);
   const S=E.enCurso;
   if(!S){
-    if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
+    if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3 aria-level="2">Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
     const hoy=hoySem(),orden=[...E.rutinas].sort((a,b)=>(b.id===E.activa)-(a.id===E.activa));
     const deHoy=[];orden.forEach(r=>r.dias.forEach(d=>{if(d.dia===hoy)deHoy.push([r,d])}));
     const yaHoy=E.sesiones.some(s=>new Date(s.fin).toDateString()===new Date().toDateString());
@@ -1587,7 +1588,7 @@ function pintarEntrenar(){
    ${S.notaDia?`<p class="aviso" style="margin-bottom:12px">${esc(S.notaDia)}</p>`:''}<div class="entreno"><div>
     ${foco&&S.ejs.length>1?`<div class="foco-nav"><button class="icon-btn" type="button" data-a="focoAnt" aria-label="Ejercicio anterior" ${S.focoI===0?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button><div class="foco-puntos">${S.ejs.map((x,i)=>`<button type="button" data-foco="${i}" class="${i===S.focoI?'on':''} ${x.series.every(z=>z.hecha)?'hecho':''}" aria-label="Ejercicio ${i+1}"></button>`).join('')}</div><button class="icon-btn" type="button" data-a="focoSig" aria-label="Ejercicio siguiente" ${S.focoI>=S.ejs.length-1?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>`:''}
     ${S.ejs.map((x,i)=>{if(foco&&i!==S.focoI)return '';const e=CATID[x.id]||{n:x.id,m:'Pecho'},sug=sugerencia(x),u=ultimaVez(x.id);
-      return `<div class="ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img loading="lazy" src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3>${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
+      return `<div class="ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img loading="lazy" src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3 aria-level="2">${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
        <p class="sugerencia">${sug.sube?'▲ ':''}${esc(sug.txt)}${(()=>{const n=u&&u.s.ejs.find(y=>y.id===x.id)?.nota;return n?`<br><span class="muy-tenue">Tu nota de la última vez: “${esc(n)}”</span>`:''})()}</p>
        <div style="overflow-x:auto"><table class="series-t"><thead><tr><th>#</th><th>Anterior</th><th>Kg</th><th>${x.seg?'Seg':'Reps'}</th>${conRir?'<th>RIR</th>':''}<th></th></tr></thead><tbody>
         ${x.series.map((z,j)=>filaSerie(x,j,z,u?.series[j],sug)).join('')}</tbody></table></div>
@@ -1678,7 +1679,7 @@ let verEjemplo=false,verSes=10;
 function pintarHistorial(){
   const real=E.sesiones.length>0,ses=real?E.sesiones:(verEjemplo?datosEjemplo():[]);
   if(histTab!=='resumen'&&(ses.length||histTab==='peso')){RC().innerHTML=tabsHist()+(!real&&histTab!=='peso'?'<p class="aviso" style="margin-bottom:14px">Estás viendo datos de ejemplo.</p>':'')+'<div id="histOtra"></div>';enlazarTabsHist();pintarHistOtra(histTab==='peso'?E.sesiones:ses);return}
-  if(!ses.length){RC().innerHTML=tabsHist()+`<div class="tarjeta vacio"><h3>Tres semanas registradas y ya puedes comparar</h3><p>Aquí verás tu volumen semanal, tu constancia y la evolución del 1RM estimado de cada ejercicio. Empieza con tu primera sesión.</p>
+  if(!ses.length){RC().innerHTML=tabsHist()+`<div class="tarjeta vacio"><h3 aria-level="2">Tres semanas registradas y ya puedes comparar</h3><p>Aquí verás tu volumen semanal, tu constancia y la evolución del 1RM estimado de cada ejercicio. Empieza con tu primera sesión.</p>
     <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="ent">Entrenar</button><button class="btn btn-sec" type="button" data-a="ejemplo">Ver con datos de ejemplo</button></div></div>`;
     enlazarTabsHist();RC().onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='ent')irSub('entrenar');if(a==='ejemplo'){verEjemplo=true;pintarHistorial()}};return}
   const ahora=Date.now(),mes=new Date();mes.setDate(1);mes.setHours(0,0,0,0);
@@ -1687,10 +1688,10 @@ function pintarHistorial(){
   // volumen por semana, 12 semanas
   const sem0=semanaDe(ahora),semanas=Array.from({length:12},(_,i)=>sem0-(11-i)*7*864e5);
   const volSem=semanas.map(w=>ses.filter(s=>semanaDe(s.fin)===w).reduce((a,s)=>a+(s.volumen||0),0));
-  const maxV=Math.max(...volSem,1),W=600,H=200,bw=W/12;
-  const barras=volSem.map((v,i)=>{const h=v/maxV*(H-40);return `<rect x="${i*bw+8}" y="${H-22-h}" width="${bw-16}" height="${Math.max(h,1)}" rx="4" style="fill:${i===11?'var(--accent)':'rgba(var(--accent-rgb),.45)'}"><title>${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}: ${Math.round(v).toLocaleString('es-ES')} kg</title></rect>
-     ${i%2===1||i===11?`<text x="${i*bw+bw/2}" y="${H-6}" text-anchor="middle" style="fill:var(--fg-3);font-size:11px">${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</text>`:''}`}).join('');
-  const maxTxt=`<text x="0" y="12" style="fill:var(--fg-3);font-size:11px">${Math.round(maxV/1000*10)/10} t</text><line x1="0" x2="${W}" y1="${H-22-(H-40)}" y2="${H-22-(H-40)}" style="stroke:var(--line)" stroke-dasharray="3 4"/>`;
+  const maxV=Math.max(...volSem,1),W=anchoGraf(600),H=200,bw=W/12;
+  const barras=volSem.map((v,i)=>{const h=v/maxV*(H-44);return `<rect x="${i*bw+bw*.16}" y="${H-26-h}" width="${bw*.68}" height="${Math.max(h,1)}" rx="4" style="fill:${i===11?'var(--accent)':'rgba(var(--accent-rgb),.45)'}"><title>${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}: ${Math.round(v).toLocaleString('es-ES')} kg</title></rect>
+     ${i%2===1||i===11?`<text x="${i===11?W:i*bw+bw/2}" y="${H-6}" text-anchor="${i===11?'end':'middle'}" style="fill:var(--fg-3);font-size:14px">${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</text>`:''}`}).join('');
+  const maxTxt=`<text x="0" y="12" style="fill:var(--fg-3);font-size:14px">${fmt(maxV/1000,1)} t</text><line x1="0" x2="${W}" y1="${H-26-(H-44)}" y2="${H-26-(H-44)}" style="stroke:var(--line)" stroke-dasharray="3 4"/>`;
   // mapa de constancia: 16 semanas
   const dias=new Set(ses.map(s=>new Date(s.fin).toDateString()));const inicioMapa=sem0-15*7*864e5;
   const celdas=Array.from({length:16*7},(_,k)=>{const t=inicioMapa+k*864e5;const ds=new Date(t).toDateString();const futuro=t>ahora;return `<i class="${dias.has(ds)?'n2':''}" style="${futuro?'opacity:.25':''}" title="${new Date(t).toLocaleDateString('es-ES')}"></i>`}).join('');
@@ -2070,7 +2071,7 @@ function pintarHerr(id){
   const marcas=mejoresMarcas(),conMarca=Object.keys(marcas).filter(k=>CATID[k]);
   const selMarca=`${conMarca.length?`<div class="campo" style="flex-basis:240px"><label for="hMarca">Usar mi mejor marca</label><select id="hMarca"><option value="">—</option>${conMarca.map(k=>`<option value="${k}">${esc(CATID[k].n)} · ${fmtKg(marcas[k].kg)}×${marcas[k].reps}</option>`).join('')}</select></div>`:''}`;
   if(id==='rm'){
-    H.innerHTML=`<h3>1RM y carga de hoy</h3><p class="desc">Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre 1 y 12 repeticiones.</p>
+    H.innerHTML=`<h3 aria-level="2">1RM y carga de hoy</h3><p class="desc">Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre 1 y 12 repeticiones.</p>
     <div class="campos">${selMarca}<div class="campo"><label for="rmP">Peso (kg)</label><input id="rmP" type="number" inputmode="decimal" value="${leerLS('rmP',80)}" min="0" step="0.5"></div>
     <div class="campo"><label for="rmR">Repeticiones</label><input id="rmR" type="number" inputmode="numeric" value="${leerLS('rmR',8)}" min="1" max="30"></div></div>
     <div class="resultado"><div class="gran num" id="rmRes">—</div><p class="res-pie" id="rmPie"></p></div>
@@ -2086,7 +2087,7 @@ function pintarHerr(id){
     H.oninput=calc;H.onchange=e=>{if(e.target.id==='hMarca'&&e.target.value){const m=marcas[e.target.value];$('#rmP').value=m.kg;$('#rmR').value=m.reps}calc()};calc();
   }
   if(id==='rir'){
-    H.innerHTML=`<h3>Cargas por RIR</h3><p class="desc">Con tu 1RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a 2,5 kg.</p>
+    H.innerHTML=`<h3 aria-level="2">Cargas por RIR</h3><p class="desc">Con tu 1RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a 2,5 kg.</p>
     <div class="campos">${selMarca}<div class="campo"><label for="rirRM">Tu 1RM (kg)</label><input id="rirRM" type="number" inputmode="decimal" value="${leerLS('rirRM',100)}"></div></div>
     <div class="scroll-x"><table class="tabla-rir" id="tRir"></table></div>
     <p class="fuente">Basado en la misma fórmula que el 1RM estimado. Las celdas vacías superan 12 repeticiones efectivas, donde la estimación deja de ser fiable.</p>`;
@@ -2098,7 +2099,7 @@ function pintarHerr(id){
     const KG=[[25,'#C8423B',150],[20,'#3B6FC8',140],[15,'#D9B13B',125],[10,'#3E9A57',108],[5,'#E7E8EA',86],[2.5,'#1b1b1b',70],[1.25,'#9AA0A6',58],[0.5,'#c0c4ca',48]];
     const LB=[[45,'#3B6FC8',140],[35,'#D9B13B',125],[25,'#3E9A57',108],[10,'#E7E8EA',86],[5,'#C8423B',72],[2.5,'#9AA0A6',58]];
     let st=Object.assign({u:'kg',tengo:{kg:[25,20,15,10,5,2.5,1.25],lb:[45,35,25,10,5,2.5]},cierre:0},leerLS('discosCfg',{}));
-    H.innerHTML=`<h3>Discos por lado</h3><p class="desc">Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.</p>
+    H.innerHTML=`<h3 aria-level="2">Discos por lado</h3><p class="desc">Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.</p>
     <div class="campos"><div class="campo"><span class="etq">Unidad</span><div class="segmento" id="dU"><button type="button" data-u="kg" aria-pressed="${st.u==='kg'}">kg</button><button type="button" data-u="lb" aria-pressed="${st.u==='lb'}">lb</button></div></div>
      <div class="campo"><label for="dT">Peso total</label><input id="dT" type="number" inputmode="decimal" value="${leerLS('dT',102.5)}" min="0" step="0.5"></div>
      <div class="campo"><label for="dB">Barra</label><select id="dB"></select></div>
@@ -2125,7 +2126,7 @@ function pintarHerr(id){
     pintaCfg();calc();
   }
   if(id==='aprox'){
-    H.innerHTML=`<h3>Calentamiento</h3><p class="desc">Series de aproximación hasta tu peso de trabajo, redondeadas a 2,5 kg, con los discos de cada lado. No cuentan como volumen.</p>
+    H.innerHTML=`<h3 aria-level="2">Calentamiento</h3><p class="desc">Series de aproximación hasta tu peso de trabajo, redondeadas a 2,5 kg, con los discos de cada lado. No cuentan como volumen.</p>
     <div class="campos"><div class="campo"><label for="aW">Peso de trabajo (kg)</label><input id="aW" type="number" inputmode="decimal" value="${leerLS('aW',100)}" step="2.5"></div>
     <div class="campo"><label for="aB">Barra (kg)</label><input id="aB" type="number" inputmode="decimal" value="20"></div></div><div class="aprox" id="aL"></div>`;
     const calc=()=>{const w=+$('#aW').value,b=+$('#aB').value;guardarLS('aW',w);
@@ -2135,7 +2136,7 @@ function pintarHerr(id){
   }
   if(id==='nivel'){
     const ops=CAT.filter(e=>e.h&&e.u==='RATIO_PESO_CORPORAL'&&!e.b).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');
-    H.innerHTML=`<h3>Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
+    H.innerHTML=`<h3 aria-level="2">Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
     <div class="campos"><div class="campo" style="flex-basis:240px"><label for="nE">Ejercicio</label><select id="nE">${ops}</select></div>
     <div class="campo"><label for="nKg">Peso (kg)</label><input id="nKg" type="number" inputmode="decimal" value="${leerLS('nKg',100)}"></div>
     <div class="campo"><label for="nR">Repeticiones</label><input id="nR" type="number" inputmode="numeric" value="${leerLS('nR',1)}" min="1" max="12"></div></div>
@@ -2158,7 +2159,7 @@ function pintarHerr(id){
   }
   if(id==='dots'){
     const pre=k=>marcas[k]?Math.round(marcas[k].rm*2)/2:'';
-    H.innerHTML=`<h3>Total y DOTS</h3><p class="desc">Suma tus mejores marcas en sentadilla, press banca y peso muerto. La puntuación DOTS ajusta el total al peso corporal para poder comparar entre categorías, como en powerlifting.</p>
+    H.innerHTML=`<h3 aria-level="2">Total y DOTS</h3><p class="desc">Suma tus mejores marcas en sentadilla, press banca y peso muerto. La puntuación DOTS ajusta el total al peso corporal para poder comparar entre categorías, como en powerlifting.</p>
     <div class="campos"><div class="campo"><label for="dS">Sentadilla (kg)</label><input id="dS" type="number" inputmode="decimal" value="${leerLS('dS',pre('sentadilla_barra')||140)}"></div>
      <div class="campo"><label for="dBn">Press banca (kg)</label><input id="dBn" type="number" inputmode="decimal" value="${leerLS('dBn',pre('press_banca_barra')||100)}"></div>
      <div class="campo"><label for="dM">Peso muerto (kg)</label><input id="dM" type="number" inputmode="decimal" value="${leerLS('dM',pre('peso_muerto_barra')||170)}"></div>
@@ -2177,7 +2178,7 @@ function pintarHerr(id){
     const MODOS={tabata:{n:'Tabata',d:'8 rondas de 20 s de trabajo y 10 s de descanso.',tr:20,de:10,ro:8},emom:{n:'EMOM',d:'Cada minuto, al empezar, haces tu bloque; descansas lo que sobre.',tr:60,de:0,ro:10},amrap:{n:'AMRAP',d:'Tantas rondas como puedas en el tiempo. Apunta cada una.',tr:600,de:0,ro:1},libre:{n:'A tu medida',d:'Elige trabajo, descanso y rondas.',tr:40,de:20,ro:6}};
     let cfg=Object.assign({modo:'tabata'},leerLS('intCfg',{}));const m0=MODOS[cfg.modo];
     const T={fase:'listo',r:0,fin:0,pausa:0,cuenta:0};
-    H.innerHTML=`<h3>Intervalos</h3><p class="desc">Temporizador para circuitos, cardio o acondicionamiento. Pitidos en los cambios y cuenta atrás de tres segundos.</p>
+    H.innerHTML=`<h3 aria-level="2">Intervalos</h3><p class="desc">Temporizador para circuitos, cardio o acondicionamiento. Pitidos en los cambios y cuenta atrás de tres segundos.</p>
     <div class="opciones" id="iModos" style="margin-top:16px">${Object.entries(MODOS).map(([k,v])=>`<button type="button" class="opcion" data-m="${k}" aria-pressed="${cfg.modo===k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
     <div class="campos" id="iCampos"></div>
     <div class="intervalo" id="iReloj"></div>`;
@@ -2192,7 +2193,7 @@ function pintarHerr(id){
       const qq=T.pausa?Math.ceil(T.pausa/1000):q;
       $('#iReloj').innerHTML=`<div class="asalto fase-${T.fase==='trabajo'?'trabajo':T.fase==='descanso'?'descanso':T.fase==='prep'?'prep':'listo'} "><div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${T.fase==='listo'||T.fase==='fin'?0:(1-qq/durFase())*578}" transform="rotate(-90 100 100)"/></svg>
         <div class="asalto-centro"><span class="fase">${{listo:'Preparado',prep:'Prepárate',trabajo:cfg.modo==='amrap'?'A por rondas':'Trabajo',descanso:'Descanso',fin:'Terminado'}[T.fase]}</span><b class="num">${T.fase==='fin'?'✓':Math.floor(qq/60)+':'+String(qq%60).padStart(2,'0')}</b><span class="num">${cfg.modo==='amrap'?`${T.cuenta} rondas`:`Ronda ${Math.min(T.r+1,val('ro'))} de ${val('ro')}`}</span></div></div>
-        <div class="asalto-info"><span class="etq">${MODOS[cfg.modo].n}</span><h3>${cfg.modo==='amrap'?`${val('tr')/60} minutos`:`${val('ro')} × ${tDesc(val('tr'))}${val('de')?' / '+tDesc(val('de')):''}`}</h3><p class="tenue">Duración total: ${tDesc(cfg.modo==='amrap'?val('tr'):total())}</p>
+        <div class="asalto-info"><span class="etq">${MODOS[cfg.modo].n}</span><h3 aria-level="2">${cfg.modo==='amrap'?`${val('tr')/60} minutos`:`${val('ro')} × ${tDesc(val('tr'))}${val('de')?' / '+tDesc(val('de')):''}`}</h3><p class="tenue">Duración total: ${tDesc(cfg.modo==='amrap'?val('tr'):total())}</p>
          <div class="fila-btns">${T.fase==='listo'||T.fase==='fin'?`<button class="btn btn-pri" type="button" data-i="go">${svg('play',2)}${T.fase==='fin'?'Otra vez':'Empezar'}</button>`:`<button class="btn btn-pri" type="button" data-i="pausa">${T.pausa?'Seguir':'Pausa'}</button>${cfg.modo==='amrap'&&T.fase==='trabajo'?'<button class="btn btn-sec" type="button" data-i="ronda">+1 ronda</button>':'<button class="btn btn-sec" type="button" data-i="saltar">Saltar</button>'}<button class="btn btn-peligro btn-peq" type="button" data-i="parar">Parar</button>`}</div></div></div>`};
     const avanzar=()=>{if(T.fase==='prep'){T.fase='trabajo';tono(880,.5,.25)}
       else if(T.fase==='trabajo'){T.r++;if(T.r>=val('ro')||cfg.modo==='amrap'){T.fase='fin';clearInterval(timerT);tono(660,.3);setTimeout(()=>tono(880,.6),350);reloj();return}if(val('de')>0){T.fase='descanso';tono(440,.6,.22)}else tono(880,.5,.25)}
@@ -2210,7 +2211,7 @@ function pintarHerr(id){
     campos();reloj();
   }
   if(id==='descanso'){
-    H.innerHTML=`<h3>Descanso entre series</h3><p class="desc">Elige un tiempo; suena un aviso suave al acabar.</p>
+    H.innerHTML=`<h3 aria-level="2">Descanso entre series</h3><p class="desc">Elige un tiempo; suena un aviso suave al acabar.</p>
     <div class="timer"><svg viewBox="0 0 200 200" role="img" aria-label="Cuenta atrás"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--inner)" stroke-width="12"/><circle id="tAro" cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="0" transform="rotate(-90 100 100)"/><text id="tTxt" x="100" y="112" text-anchor="middle" style="fill:var(--fg);font:800 40px var(--f-sans)">1:30</text></svg>
     <div style="display:flex;flex-direction:column;gap:14px"><div class="chips" id="tPres">${[45,60,90,120,180,240].map(s=>`<button class="chip num" type="button" data-s="${s}" aria-pressed="${s===90}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</button>`).join('')}</div>
     <div class="fila-btns"><button class="btn btn-pri" type="button" id="tGo">Empezar</button><button class="btn btn-sec" type="button" id="tReset">Reiniciar</button><button class="btn btn-sec btn-peq" type="button" id="tMas">+15 s</button></div></div></div>
@@ -2228,7 +2229,7 @@ function pintarHerr(id){
   }
   if(id==='kcal'){
     const p=E.perfil;
-    H.innerHTML=`<h3>Calorías y proteína</h3><p class="desc">Estimación con la fórmula de Mifflin-St Jeor y un rango de ±5 %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.</p>
+    H.innerHTML=`<h3 aria-level="2">Calorías y proteína</h3><p class="desc">Estimación con la fórmula de Mifflin-St Jeor y un rango de ±5 %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.</p>
     <div class="campos"><div class="campo"><span class="etq">Sexo</span><div class="segmento" id="kS"><button type="button" data-v="m" aria-pressed="${p.sexo==='m'}">Hombre</button><button type="button" data-v="f" aria-pressed="${p.sexo==='f'}">Mujer</button></div></div>
      <div class="campo"><label for="kEdad">Edad</label><input id="kEdad" type="number" inputmode="numeric" value="${p.edad}"></div>
      <div class="campo"><label for="kPeso">Peso (kg)</label><input id="kPeso" type="number" inputmode="decimal" value="${p.peso}"></div>
@@ -2852,13 +2853,13 @@ function dialogoCalentar(x,kgObjetivo){
 function historialEjercicio(id){
   const pts=[];E.sesiones.forEach(s=>s.ejs.forEach(x=>{if(x.id!==id)return;const best=Math.max(0,...x.series.map(z=>rm(z.kg,z.reps)||0));pts.push({t:s.fin,rm:best,series:x.series,nota:x.nota})}));
   if(!pts.length)return '';
-  const conRm=pts.filter(p=>p.rm>0).slice(-14),W=600,H=150;
+  const conRm=pts.filter(p=>p.rm>0).slice(-14),W=anchoGraf(600),H=150;
   let graf='';
   if(conRm.length>1){const mn=Math.min(...conRm.map(p=>p.rm)),mx=Math.max(...conRm.map(p=>p.rm)),y=v=>H-20-(mx>mn?(v-mn)/(mx-mn):.5)*(H-50),x=i=>20+i*(W-40)/(conRm.length-1);
     const pts2=conRm.map((p,i)=>`${x(i)},${y(p.rm)}`).join(' ');
     graf=`<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del 1RM estimado"><polygon points="${x(0)},${H-20} ${pts2} ${x(conRm.length-1)},${H-20}" style="fill:rgba(var(--accent-rgb),.15)"/><polyline points="${pts2}" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round"/>
       ${conRm.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.rm)}" r="${i===conRm.length-1?6:4}" style="fill:${i===conRm.length-1?'var(--ivory)':'var(--accent)'}"><title>${new Date(p.t).toLocaleDateString('es-ES')}: ${fmt(p.rm)} kg</title></circle>`).join('')}
-      <text x="${x(conRm.length-1)}" y="${y(conRm[conRm.length-1].rm)-12}" text-anchor="end" style="fill:var(--fg);font:700 13px var(--f-sans)">${fmt(conRm[conRm.length-1].rm)} kg</text></svg>`}
+      <text x="${x(conRm.length-1)}" y="${y(conRm[conRm.length-1].rm)-12}" text-anchor="end" style="fill:var(--fg);font:500 16px var(--f-sans)">${fmt(conRm[conRm.length-1].rm)} kg</text></svg>`}
   return `<div><span class="sub">Tu historial</span>${graf}
     <div class="hist-ej">${pts.slice(-5).reverse().map(p=>`<div><span class="muy-tenue">${new Date(p.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span><span>${p.series.map(z=>(z.kg?fmtKg(z.kg)+'×':'')+z.reps).join(', ')}</span>${p.rm?`<b>${fmt(p.rm)}</b>`:''}${p.nota?`<small>“${esc(p.nota)}”</small>`:''}</div>`).join('')}</div></div>`;
 }
@@ -2889,7 +2890,7 @@ refrescos.push(pintarTuSemana);
 /* ═════════════ Historial ampliado, peso corporal, copia de seguridad y primeros pasos ═════════════ */
 let histTab=leerLS('histTab','resumen');
 const HIST_TABS=[['resumen','Resumen'],['anio','Tu año'],['calendario','Calendario'],['records','Récords'],['comparar','Comparar'],['peso','Peso corporal']];
-function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}" aria-pressed="${histTab===k}">${n}</button>`).join('')}</div>`}
+function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}">${n}</button>`).join('')}</div>`}
 function enlazarTabsHist(){RC().querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{histTab=b.dataset.ht;guardarLS('histTab',histTab);pintarHistorial()})}
 
 /* calendario mensual */
@@ -2900,7 +2901,7 @@ function histCalendario(ses){
   const porDia={};ses.forEach(s=>{const d=new Date(s.fin);if(d.getFullYear()===y&&d.getMonth()===m)(porDia[d.getDate()]=porDia[d.getDate()]||[]).push(s)});
   const nMes=Object.values(porDia).flat().length,vol=Object.values(porDia).flat().reduce((a,s)=>a+(s.volumen||0),0);
   return `<div class="hist-cal"><div class="cal-cab"><button class="icon-btn peq" type="button" data-cal="-1" aria-label="Mes anterior">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button>
-     <h3>${(t=>t[0].toUpperCase()+t.slice(1))(calMes.toLocaleDateString('es-ES',{month:'long',year:'numeric'}))}</h3><button class="icon-btn peq" type="button" data-cal="1" aria-label="Mes siguiente">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>
+     <h3 aria-level="2">${(t=>t[0].toUpperCase()+t.slice(1))(calMes.toLocaleDateString('es-ES',{month:'long',year:'numeric'}))}</h3><button class="icon-btn peq" type="button" data-cal="1" aria-label="Mes siguiente">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>
     <p class="tenue">${nMes} ${nMes===1?'sesión':'sesiones'} · ${fmt(vol/1000,1)} t de volumen</p>
     <div class="cal-grande">${DIAS_SEM.map(d=>`<b>${d}</b>`).join('')}${'<span class="vacio"></span>'.repeat(d0)}${Array.from({length:dias},(_,i)=>{const l=porDia[i+1]||[];const es=y===hoy.getFullYear()&&m===hoy.getMonth()&&i+1===hoy.getDate();
       return `<button type="button" class="${l.length?'con':''} ${es?'hoy':''}" data-dia="${i+1}" ${l.length?'':'disabled'}><span class="num">${i+1}</span>${l.length?`<small>${esc(l[0].diaNombre.split(' ')[0])}${l.length>1?' +'+(l.length-1):''}</small>${l.some(s=>s.prs?.length)?'<i class="pr-punto" title="Récord"></i>':''}`:''}</button>`}).join('')}${'<span class="vacio"></span>'.repeat((7-(d0+dias)%7)%7)}</div>
@@ -2941,9 +2942,9 @@ function histPeso(){
   const media7=i=>{const t=l[i].t,v=l.filter(p=>p.t<=t&&p.t>t-7*864e5);return v.reduce((a,p)=>a+p.kg,0)/v.length};
   const medias=l.map((p,i)=>({t:p.t,kg:media7(i)}));
   let ritmo=null;const rec=l.filter(p=>p.t>Date.now()-28*864e5);if(rec.length>=3){const n=rec.length,mx=rec.reduce((a,p)=>a+p.t,0)/n,my=rec.reduce((a,p)=>a+p.kg,0)/n;const num=rec.reduce((a,p)=>a+(p.t-mx)*(p.kg-my),0),den=rec.reduce((a,p)=>a+(p.t-mx)**2,0);if(den)ritmo=num/den*7*864e5}
-  const W=640,H=200;let graf='';
-  if(l.length>1){const vs=l.map(p=>p.kg),mn=Math.min(...vs)-.5,mx=Math.max(...vs)+.5,t0=l[0].t,t1=l[l.length-1].t||t0+1,x=t=>30+(t-t0)/((t1-t0)||1)*(W-50),y=v=>H-25-(v-mn)/(mx-mn)*(H-50);
-    graf=`<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del peso corporal"><text x="4" y="${y(mx-.5)+4}" style="fill:var(--fg-3);font-size:11px">${fmt(mx-.5,1)}</text><text x="4" y="${y(mn+.5)+4}" style="fill:var(--fg-3);font-size:11px">${fmt(mn+.5,1)}</text>
+  const W=anchoGraf(640),H=200;let graf='';
+  if(l.length>1){const vs=l.map(p=>p.kg),mn=Math.min(...vs)-.5,mx=Math.max(...vs)+.5,t0=l[0].t,t1=l[l.length-1].t||t0+1,x=t=>46+(t-t0)/((t1-t0)||1)*(W-56),y=v=>H-25-(v-mn)/(mx-mn)*(H-50);
+    graf=`<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del peso corporal"><text x="0" y="${y(mx-.5)+4}" style="fill:var(--fg-3);font-size:14px">${fmt(mx-.5,1)}</text><text x="0" y="${y(mn+.5)+4}" style="fill:var(--fg-3);font-size:14px">${fmt(mn+.5,1)}</text>
       ${l.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.kg)}" r="3" style="fill:rgba(232,234,236,.35)"><title>${new Date(p.t).toLocaleDateString('es-ES')}: ${fmtKg(p.kg)} kg</title></circle>`).join('')}
       <polyline fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round" points="${medias.map(p=>`${x(p.t)},${y(p.kg)}`).join(' ')}"/></svg>`}
   const ult=l[l.length-1];
@@ -3364,15 +3365,15 @@ function pintarPegar(){
       </div>
       <p class="nota"><button type="button" class="discreto" data-a="pgJson">Abrir un archivo .json</button></p>
     </div>
-    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="pegar-vacio"><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
-      :err?`<div class="tarjeta pegar-vacio"><h3>Todavía no</h3><p class="aviso">${err}</p></div>`
+    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="pegar-vacio"><h3 aria-level="2">Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
+      :err?`<div class="tarjeta pegar-vacio"><h3 aria-level="2">Todavía no</h3><p class="aviso">${err}</p></div>`
       :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
         <div class="campo" style="margin-top:12px"><label for="pgNom">Nombre de la rutina</label><input id="pgNom" maxlength="60" value="${esc(res.nombre||leerLS('pgNom','')||(res.dias.length===1?res.dias[0].nombre:'Rutina pegada'))}"></div>
         <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img loading="lazy" src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
         <div class="fila-btns" style="margin-top:14px;justify-content:flex-end">${ed?`<button class="btn btn-sec btn-peq" type="button" data-a="pgAnadir" ${ed.r.dias.length>=7?'disabled':''}>Añadir a “${esc(ed.r.nombre.slice(0,20))}”</button>`:''}<button class="btn btn-sec btn-peq" type="button" data-a="pgCopiar">${svg('copiar',2)}Al portapapeles</button><button class="btn btn-pri" type="button" data-a="pgCrear">${svg('check',2)}Crear rutina</button></div></div>`}
     </div></div>
    <section class="bloques-sec"><h2>Bloques rápidos</h2><p class="tenue">Cópialos y usa «Pegar aquí» en el día que quieras.</p>
-    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="bloque-r"><h3>${b.n}</h3><ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul><button class="link-btn" type="button" data-bloque="${i}">Copiar</button></article>`}).join('')}</div></section>`;
+    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="bloque-r"><h3 aria-level="2">${b.n}</h3><ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul><button class="link-btn" type="button" data-bloque="${i}">Copiar</button></article>`}).join('')}</div></section>`;
   const ta=$('#pgTxt');let tt=null;
   ta.oninput=()=>{textoPegar=ta.value;guardarLS('textoPegar',textoPegar);clearTimeout(tt);tt=setTimeout(()=>{const p=ta.selectionStart;pintarPegar();const n=$('#pgTxt');n.focus();n.setSelectionRange(p,p)},300)};
   const nom=$('#pgNom');if(nom)nom.oninput=()=>guardarLS('pgNom',nom.value);
@@ -4023,7 +4024,7 @@ function pintarPanel(raiz){
     raiz.innerHTML=h;enlazarPanel(raiz);return}
   const sinSes=!r.sesiones;
   h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista${pestCta!==pestPintada?' entra':''}" id="ctaVista">`;pestPintada=pestCta;
-  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
+  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><h3 aria-level="2">Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
   else h+=vistaPest(d,r,demo);
   h+='</div>';
   raiz.innerHTML=h;enlazarPanel(raiz);
@@ -4054,7 +4055,7 @@ function vistaSocial(p){
   if(sol.length)h+=`<div class="cta-aviso"><b>${sol.length} ${sol.length===1?'solicitud de amistad pendiente':'solicitudes de amistad pendientes'}</b><span>${sol.map(s=>esc(s.nombre||'Alguien')).join(', ')}. Acéptalas o recházalas en la app, en Social.</span></div>`;
   if(vivos.length)h+=`<div class="cta-caja vivo-caja"><span class="sub">Entrenando ahora</span><div class="vivos">${vivos.map(a=>`<button type="button" class="ahora" data-persona="${esc(a.uid)}" data-rol="amigo"><span class="vf">${fotoDe(a.fotoPerfilUrl,a.nombre)}<i></i></span><span><b>${esc(a.nombre)}</b><small>${esc(a.vivo.rutinaNombre||'Sesión')} · ${hace(Number(a.vivo.iniciadaEn)||Date.now()).replace('hace ','desde hace ')}</small></span></button>`).join('')}</div></div>`;
   h+=`<div class="cta-caja"><span class="sub">Tus amigos · ${am.length}</span>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
-    :`<div class="cta-vacio"><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
+    :`<div class="cta-vacio"><h3 aria-level="2">Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
   /* ranking */
   const tabla=SOCIAL.ranking;
   if(am.length){
@@ -4073,7 +4074,7 @@ function vistaSocial(p){
 function vistaMuro(){
   if(SOCIAL.muro===null)return `<div class="muro"><div class="esqueleto" style="height:150px"></div><div class="esqueleto" style="height:150px"></div></div>`;
   return SOCIAL.muro.length?`<div class="muro">${SOCIAL.muro.map(postHTML).join('')}</div><p class="nota">Tus publicaciones y las últimas de tus amigos. Para publicar, comentar o reaccionar, usa la app.</p>`
-    :`<div class="cta-caja"><div class="cta-vacio"><h3>El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
+    :`<div class="cta-caja"><div class="cta-vacio"><h3 aria-level="2">El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
 }
 function vistaPerfil(p,demo){
   const u=CUENTA.usuario||{},prov=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'Correo y contraseña':x.providerId).join(' y ')||'—';
@@ -4188,12 +4189,12 @@ function enlazarPanel(raiz){
   $$('[data-copiar-ses]',raiz).forEach(b=>b.onclick=()=>{const s=CUENTA.datos.sesiones.find(x=>String(x.fecha)===b.dataset.copiarSes);if(s)copiarTexto(sesionATexto(s),'Copiada: pégala en Rutinas → Pegar')});
 }
 function verMarca(m){
-  const W=640,H=260,P=38,hist=m.hist;let grafica='<p class="tenue">Solo hay una sesión con este ejercicio: la gráfica aparece a partir de la segunda.</p>';
+  const W=anchoGraf(640),H=260,P=38,hist=m.hist;let grafica='<p class="tenue">Solo hay una sesión con este ejercicio: la gráfica aparece a partir de la segunda.</p>';
   if(hist.length>1){const xs=hist.map(p=>p[0]),ys=hist.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.floor(Math.min(...ys)/5)*5,y1=Math.ceil(Math.max(...ys)/5)*5||y0+5;
     const X=x=>P+(x-x0)/((x1-x0)||1)*(W-P-14),Y=y=>H-26-(y-y0)/((y1-y0)||1)*(H-44);const pts=hist.map(([x,y])=>`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
-    const guias=[0,.5,1].map(k=>{const v=y0+(y1-y0)*k;return `<line x1="${P}" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(232,234,236,.1)"/><text x="${P-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#8D939B">${Math.round(v)}</text>`}).join('');
+    const guias=[0,.5,1].map(k=>{const v=y0+(y1-y0)*k;return `<line x1="${P}" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(232,234,236,.1)"/><text x="${P-8}" y="${Y(v)+4}" text-anchor="end" font-size="14" style="fill:var(--fg-3)">${Math.round(v)}</text>`}).join('');
     grafica=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Progresión del 1RM estimado">${guias}<polygon points="${X(x0)},${H-26} ${pts.join(' ')} ${X(x1)},${H-26}" fill="rgba(var(--accent-rgb),.14)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${hist.map(([x,y])=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3.5" fill="var(--oro)"><title>${fechaCorta(x)}: ${fmt(y)} kg</title></circle>`).join('')}
-      <text x="${P}" y="${H-6}" font-size="11" fill="#8D939B">${fechaCorta(x0)}</text><text x="${W-14}" y="${H-6}" text-anchor="end" font-size="11" fill="#8D939B">${fechaCorta(x1)}</text></svg>`}
+      <text x="${P}" y="${H-6}" font-size="14" style="fill:var(--fg-3)">${fechaCorta(x0)}</text><text x="${W-14}" y="${H-6}" text-anchor="end" font-size="14" style="fill:var(--fg-3)">${fechaCorta(x1)}</text></svg>`}
   const sube=hist.length>1?hist[hist.length-1][1]-hist[0][1]:0;
   const e=ESCAL.editar?null:escalonDe(m,ESCAL.c);
   abrirDialogo({titulo:esc(m.nombre),ancho:'720px',cuerpo:`<div class="cifras" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px"><div class="cifra oro"><small>Mejor marca</small><b>${fmtKg(m.peso)}<i>kg × ${m.reps}</i></b></div><div class="cifra acc"><small>1RM estimado</small><b>${fmt(m.rm)}<i>kg</i></b></div><div class="cifra"><small>Desde la primera</small><b>${sube>=0?'+':''}${fmt(sube)}<i>kg</i></b></div></div>${grafica}${e?`<div class="esc-lista" style="margin-top:14px">${escFila(m,e)}</div>`:''}<p class="nota">Mejor 1RM estimado de cada sesión (${m.n} ${m.n===1?'sesión':'sesiones'}). Es una estimación, no un máximo real.</p>`});
@@ -5200,13 +5201,13 @@ function htmlPlanAtleta(dep){
   const pl=planAtleta(dep),rir=pl.src.r[0]?.ejs[0]?.rir;
   const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(fAtl[g])?' selected':''}>${n}</option>`).join('')}</select>`;
   return `<aside class="atl-perfil"><div class="tuyo">${figAtl(dep)}</div>
-      <h3>Lo que pide</h3><ul>${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3>Lesiones que prevenimos</h3><ul>${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3>En tu semana</h3><p>${dep.semana}</p><p>${dep.club}</p></aside>
+      <h3 aria-level="2">Lo que pide</h3><ul>${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3 aria-level="2">Lesiones que prevenimos</h3><ul>${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3 aria-level="2">En tu semana</h3><p>${dep.semana}</p><p>${dep.club}</p></aside>
     <div class="atl-dias"><h2>${dep.n}</h2>
       <p class="frase"><span>Estoy</span> ${sel('temp',Object.keys(ATL.temporadas).map(k=>[k,FASE_ATL[k]]),'Temporada')}<span>, voy al gimnasio</span> ${sel('dias',[1,2,3,4].map(n=>[n,n===1?'1 día':n+' días']),'Días de gimnasio por semana')} <span>por semana y mi nivel es</span> ${sel('nivel',Object.entries(ATL_NIV).map(([k,n])=>[k,n.toLowerCase()]),'Tu nivel en el gimnasio')}</p>
       ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
-      ${pl.src.r.map(d=>`<article class="atl-dia"><h3>${d.n}</h3><ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${BLOQUE_ETQ[x.blq]}</span><b>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</b></li>`}).join('')}</ol></article>`).join('')}
+      ${pl.src.r.map(d=>`<article class="atl-dia"><h3 aria-level="2">${d.n}</h3><ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${BLOQUE_ETQ[x.blq]}</span><b>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</b></li>`}).join('')}</ol></article>`).join('')}
       <div class="fila-btns atl-acciones"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">Pasar a la app</button><button type="button" class="btn btn-ter" id="atlVer">Ver la semana y los músculos</button></div>
       <p class="nota">Termina cada serie con ${rir} repeticiones en reserva. Calienta 10 minutos y haz la potencia al principio. Si tienes una lesión o dolor, consulta antes con un profesional.</p>
     </div>`;
@@ -5261,6 +5262,8 @@ alEntrar.atletas=pintarAtletas;
    Con la misma fórmula (media de Epley y Brzycki) y los mismos umbrales que la app: enciende tu escalón en el friso. */
 (function(){
   const f=$('#escFrase'),friso=$('#esc12'),res=$('#escRes');if(!f||!friso)return;
+  // en el móvil se desliza: que también se pueda con el teclado
+  if(friso.scrollWidth>friso.clientWidth+4)friso.tabIndex=0;
   const N=[...friso.children].map(li=>li.querySelector('b').textContent),I={s:$('#esSexo'),w:$('#esPeso'),k:$('#esKg'),r:$('#esReps'),e:$('#esEj')};
   const p=E.perfil||{};if(E.flags&&E.flags.perfil&&p.peso){I.w.value=p.peso;I.s.value=p.sexo==='f'?'f':'m'}
   const ancho=()=>CSS.supports('field-sizing','content')||[I.w,I.k,I.r].forEach(i=>i.style.width=Math.max(2,i.value.length+.6)+'ch');

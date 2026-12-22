@@ -2,6 +2,8 @@
    Con la misma fórmula (media de Epley y Brzycki) y los mismos umbrales que la app: enciende tu escalón en el friso. */
 (function(){
   const f=$('#escFrase'),friso=$('#esc12'),res=$('#escRes');if(!f||!friso)return;
+  // en el móvil se desliza: que también se pueda con el teclado
+  if(friso.scrollWidth>friso.clientWidth+4)friso.tabIndex=0;
   const N=[...friso.children].map(li=>li.querySelector('b').textContent),I={s:$('#esSexo'),w:$('#esPeso'),k:$('#esKg'),r:$('#esReps'),e:$('#esEj')};
   const p=E.perfil||{};if(E.flags&&E.flags.perfil&&p.peso){I.w.value=p.peso;I.s.value=p.sexo==='f'?'f':'m'}
   const ancho=()=>CSS.supports('field-sizing','content')||[I.w,I.k,I.r].forEach(i=>i.style.width=Math.max(2,i.value.length+.6)+'ch');

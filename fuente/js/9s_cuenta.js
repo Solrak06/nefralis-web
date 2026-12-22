@@ -349,7 +349,7 @@ function pintarPanel(raiz){
     raiz.innerHTML=h;enlazarPanel(raiz);return}
   const sinSes=!r.sesiones;
   h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista${pestCta!==pestPintada?' entra':''}" id="ctaVista">`;pestPintada=pestCta;
-  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
+  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><h3 aria-level="2">Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
   else h+=vistaPest(d,r,demo);
   h+='</div>';
   raiz.innerHTML=h;enlazarPanel(raiz);
@@ -380,7 +380,7 @@ function vistaSocial(p){
   if(sol.length)h+=`<div class="cta-aviso"><b>${sol.length} ${sol.length===1?'solicitud de amistad pendiente':'solicitudes de amistad pendientes'}</b><span>${sol.map(s=>esc(s.nombre||'Alguien')).join(', ')}. Acéptalas o recházalas en la app, en Social.</span></div>`;
   if(vivos.length)h+=`<div class="cta-caja vivo-caja"><span class="sub">Entrenando ahora</span><div class="vivos">${vivos.map(a=>`<button type="button" class="ahora" data-persona="${esc(a.uid)}" data-rol="amigo"><span class="vf">${fotoDe(a.fotoPerfilUrl,a.nombre)}<i></i></span><span><b>${esc(a.nombre)}</b><small>${esc(a.vivo.rutinaNombre||'Sesión')} · ${hace(Number(a.vivo.iniciadaEn)||Date.now()).replace('hace ','desde hace ')}</small></span></button>`).join('')}</div></div>`;
   h+=`<div class="cta-caja"><span class="sub">Tus amigos · ${am.length}</span>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
-    :`<div class="cta-vacio"><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
+    :`<div class="cta-vacio"><h3 aria-level="2">Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
   /* ranking */
   const tabla=SOCIAL.ranking;
   if(am.length){
@@ -399,7 +399,7 @@ function vistaSocial(p){
 function vistaMuro(){
   if(SOCIAL.muro===null)return `<div class="muro"><div class="esqueleto" style="height:150px"></div><div class="esqueleto" style="height:150px"></div></div>`;
   return SOCIAL.muro.length?`<div class="muro">${SOCIAL.muro.map(postHTML).join('')}</div><p class="nota">Tus publicaciones y las últimas de tus amigos. Para publicar, comentar o reaccionar, usa la app.</p>`
-    :`<div class="cta-caja"><div class="cta-vacio"><h3>El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
+    :`<div class="cta-caja"><div class="cta-vacio"><h3 aria-level="2">El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
 }
 function vistaPerfil(p,demo){
   const u=CUENTA.usuario||{},prov=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'Correo y contraseña':x.providerId).join(' y ')||'—';
@@ -514,12 +514,12 @@ function enlazarPanel(raiz){
   $$('[data-copiar-ses]',raiz).forEach(b=>b.onclick=()=>{const s=CUENTA.datos.sesiones.find(x=>String(x.fecha)===b.dataset.copiarSes);if(s)copiarTexto(sesionATexto(s),'Copiada: pégala en Rutinas → Pegar')});
 }
 function verMarca(m){
-  const W=640,H=260,P=38,hist=m.hist;let grafica='<p class="tenue">Solo hay una sesión con este ejercicio: la gráfica aparece a partir de la segunda.</p>';
+  const W=anchoGraf(640),H=260,P=38,hist=m.hist;let grafica='<p class="tenue">Solo hay una sesión con este ejercicio: la gráfica aparece a partir de la segunda.</p>';
   if(hist.length>1){const xs=hist.map(p=>p[0]),ys=hist.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.floor(Math.min(...ys)/5)*5,y1=Math.ceil(Math.max(...ys)/5)*5||y0+5;
     const X=x=>P+(x-x0)/((x1-x0)||1)*(W-P-14),Y=y=>H-26-(y-y0)/((y1-y0)||1)*(H-44);const pts=hist.map(([x,y])=>`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
-    const guias=[0,.5,1].map(k=>{const v=y0+(y1-y0)*k;return `<line x1="${P}" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(232,234,236,.1)"/><text x="${P-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#8D939B">${Math.round(v)}</text>`}).join('');
+    const guias=[0,.5,1].map(k=>{const v=y0+(y1-y0)*k;return `<line x1="${P}" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(232,234,236,.1)"/><text x="${P-8}" y="${Y(v)+4}" text-anchor="end" font-size="14" style="fill:var(--fg-3)">${Math.round(v)}</text>`}).join('');
     grafica=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Progresión del 1RM estimado">${guias}<polygon points="${X(x0)},${H-26} ${pts.join(' ')} ${X(x1)},${H-26}" fill="rgba(var(--accent-rgb),.14)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${hist.map(([x,y])=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="3.5" fill="var(--oro)"><title>${fechaCorta(x)}: ${fmt(y)} kg</title></circle>`).join('')}
-      <text x="${P}" y="${H-6}" font-size="11" fill="#8D939B">${fechaCorta(x0)}</text><text x="${W-14}" y="${H-6}" text-anchor="end" font-size="11" fill="#8D939B">${fechaCorta(x1)}</text></svg>`}
+      <text x="${P}" y="${H-6}" font-size="14" style="fill:var(--fg-3)">${fechaCorta(x0)}</text><text x="${W-14}" y="${H-6}" text-anchor="end" font-size="14" style="fill:var(--fg-3)">${fechaCorta(x1)}</text></svg>`}
   const sube=hist.length>1?hist[hist.length-1][1]-hist[0][1]:0;
   const e=ESCAL.editar?null:escalonDe(m,ESCAL.c);
   abrirDialogo({titulo:esc(m.nombre),ancho:'720px',cuerpo:`<div class="cifras" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px"><div class="cifra oro"><small>Mejor marca</small><b>${fmtKg(m.peso)}<i>kg × ${m.reps}</i></b></div><div class="cifra acc"><small>1RM estimado</small><b>${fmt(m.rm)}<i>kg</i></b></div><div class="cifra"><small>Desde la primera</small><b>${sube>=0?'+':''}${fmt(sube)}<i>kg</i></b></div></div>${grafica}${e?`<div class="esc-lista" style="margin-top:14px">${escFila(m,e)}</div>`:''}<p class="nota">Mejor 1RM estimado de cada sesión (${m.n} ${m.n===1?'sesión':'sesiones'}). Es una estimación, no un máximo real.</p>`});

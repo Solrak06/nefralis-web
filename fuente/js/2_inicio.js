@@ -19,7 +19,6 @@ function mostrarFrase(nueva){
   tecleo=setInterval(()=>{i++;if(i>=t2.length){clearInterval(tecleo);el.removeAttribute('translate');el.textContent=t2}else el.textContent=t2.slice(0,i)},34);
   const completar=()=>{clearInterval(tecleo);el.removeAttribute('translate');el.textContent=t2};
   $('#fraseCaja').onclick=e=>{if(!e.target.closest('#btnOtra'))completar()};
-  $('#fraseCaja').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();completar()}};
 }
 $('#btnOtra').onclick=e=>{e.stopPropagation();mostrarFrase(true)};
 

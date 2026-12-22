@@ -36,13 +36,13 @@ function dialogoCalentar(x,kgObjetivo){
 function historialEjercicio(id){
   const pts=[];E.sesiones.forEach(s=>s.ejs.forEach(x=>{if(x.id!==id)return;const best=Math.max(0,...x.series.map(z=>rm(z.kg,z.reps)||0));pts.push({t:s.fin,rm:best,series:x.series,nota:x.nota})}));
   if(!pts.length)return '';
-  const conRm=pts.filter(p=>p.rm>0).slice(-14),W=600,H=150;
+  const conRm=pts.filter(p=>p.rm>0).slice(-14),W=anchoGraf(600),H=150;
   let graf='';
   if(conRm.length>1){const mn=Math.min(...conRm.map(p=>p.rm)),mx=Math.max(...conRm.map(p=>p.rm)),y=v=>H-20-(mx>mn?(v-mn)/(mx-mn):.5)*(H-50),x=i=>20+i*(W-40)/(conRm.length-1);
     const pts2=conRm.map((p,i)=>`${x(i)},${y(p.rm)}`).join(' ');
     graf=`<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del 1RM estimado"><polygon points="${x(0)},${H-20} ${pts2} ${x(conRm.length-1)},${H-20}" style="fill:rgba(var(--accent-rgb),.15)"/><polyline points="${pts2}" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round"/>
       ${conRm.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.rm)}" r="${i===conRm.length-1?6:4}" style="fill:${i===conRm.length-1?'var(--ivory)':'var(--accent)'}"><title>${new Date(p.t).toLocaleDateString('es-ES')}: ${fmt(p.rm)} kg</title></circle>`).join('')}
-      <text x="${x(conRm.length-1)}" y="${y(conRm[conRm.length-1].rm)-12}" text-anchor="end" style="fill:var(--fg);font:700 13px var(--f-sans)">${fmt(conRm[conRm.length-1].rm)} kg</text></svg>`}
+      <text x="${x(conRm.length-1)}" y="${y(conRm[conRm.length-1].rm)-12}" text-anchor="end" style="fill:var(--fg);font:500 16px var(--f-sans)">${fmt(conRm[conRm.length-1].rm)} kg</text></svg>`}
   return `<div><span class="sub">Tu historial</span>${graf}
     <div class="hist-ej">${pts.slice(-5).reverse().map(p=>`<div><span class="muy-tenue">${new Date(p.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span><span>${p.series.map(z=>(z.kg?fmtKg(z.kg)+'×':'')+z.reps).join(', ')}</span>${p.rm?`<b>${fmt(p.rm)}</b>`:''}${p.nota?`<small>“${esc(p.nota)}”</small>`:''}</div>`).join('')}</div></div>`;
 }

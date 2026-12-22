@@ -23,7 +23,7 @@ function pintarHerr(id){
   const marcas=mejoresMarcas(),conMarca=Object.keys(marcas).filter(k=>CATID[k]);
   const selMarca=`${conMarca.length?`<div class="campo" style="flex-basis:240px"><label for="hMarca">Usar mi mejor marca</label><select id="hMarca"><option value="">—</option>${conMarca.map(k=>`<option value="${k}">${esc(CATID[k].n)} · ${fmtKg(marcas[k].kg)}×${marcas[k].reps}</option>`).join('')}</select></div>`:''}`;
   if(id==='rm'){
-    H.innerHTML=`<h3>1RM y carga de hoy</h3><p class="desc">Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre 1 y 12 repeticiones.</p>
+    H.innerHTML=`<h3 aria-level="2">1RM y carga de hoy</h3><p class="desc">Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre 1 y 12 repeticiones.</p>
     <div class="campos">${selMarca}<div class="campo"><label for="rmP">Peso (kg)</label><input id="rmP" type="number" inputmode="decimal" value="${leerLS('rmP',80)}" min="0" step="0.5"></div>
     <div class="campo"><label for="rmR">Repeticiones</label><input id="rmR" type="number" inputmode="numeric" value="${leerLS('rmR',8)}" min="1" max="30"></div></div>
     <div class="resultado"><div class="gran num" id="rmRes">—</div><p class="res-pie" id="rmPie"></p></div>
@@ -39,7 +39,7 @@ function pintarHerr(id){
     H.oninput=calc;H.onchange=e=>{if(e.target.id==='hMarca'&&e.target.value){const m=marcas[e.target.value];$('#rmP').value=m.kg;$('#rmR').value=m.reps}calc()};calc();
   }
   if(id==='rir'){
-    H.innerHTML=`<h3>Cargas por RIR</h3><p class="desc">Con tu 1RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a 2,5 kg.</p>
+    H.innerHTML=`<h3 aria-level="2">Cargas por RIR</h3><p class="desc">Con tu 1RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a 2,5 kg.</p>
     <div class="campos">${selMarca}<div class="campo"><label for="rirRM">Tu 1RM (kg)</label><input id="rirRM" type="number" inputmode="decimal" value="${leerLS('rirRM',100)}"></div></div>
     <div class="scroll-x"><table class="tabla-rir" id="tRir"></table></div>
     <p class="fuente">Basado en la misma fórmula que el 1RM estimado. Las celdas vacías superan 12 repeticiones efectivas, donde la estimación deja de ser fiable.</p>`;
@@ -51,7 +51,7 @@ function pintarHerr(id){
     const KG=[[25,'#C8423B',150],[20,'#3B6FC8',140],[15,'#D9B13B',125],[10,'#3E9A57',108],[5,'#E7E8EA',86],[2.5,'#1b1b1b',70],[1.25,'#9AA0A6',58],[0.5,'#c0c4ca',48]];
     const LB=[[45,'#3B6FC8',140],[35,'#D9B13B',125],[25,'#3E9A57',108],[10,'#E7E8EA',86],[5,'#C8423B',72],[2.5,'#9AA0A6',58]];
     let st=Object.assign({u:'kg',tengo:{kg:[25,20,15,10,5,2.5,1.25],lb:[45,35,25,10,5,2.5]},cierre:0},leerLS('discosCfg',{}));
-    H.innerHTML=`<h3>Discos por lado</h3><p class="desc">Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.</p>
+    H.innerHTML=`<h3 aria-level="2">Discos por lado</h3><p class="desc">Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.</p>
     <div class="campos"><div class="campo"><span class="etq">Unidad</span><div class="segmento" id="dU"><button type="button" data-u="kg" aria-pressed="${st.u==='kg'}">kg</button><button type="button" data-u="lb" aria-pressed="${st.u==='lb'}">lb</button></div></div>
      <div class="campo"><label for="dT">Peso total</label><input id="dT" type="number" inputmode="decimal" value="${leerLS('dT',102.5)}" min="0" step="0.5"></div>
      <div class="campo"><label for="dB">Barra</label><select id="dB"></select></div>
@@ -78,7 +78,7 @@ function pintarHerr(id){
     pintaCfg();calc();
   }
   if(id==='aprox'){
-    H.innerHTML=`<h3>Calentamiento</h3><p class="desc">Series de aproximación hasta tu peso de trabajo, redondeadas a 2,5 kg, con los discos de cada lado. No cuentan como volumen.</p>
+    H.innerHTML=`<h3 aria-level="2">Calentamiento</h3><p class="desc">Series de aproximación hasta tu peso de trabajo, redondeadas a 2,5 kg, con los discos de cada lado. No cuentan como volumen.</p>
     <div class="campos"><div class="campo"><label for="aW">Peso de trabajo (kg)</label><input id="aW" type="number" inputmode="decimal" value="${leerLS('aW',100)}" step="2.5"></div>
     <div class="campo"><label for="aB">Barra (kg)</label><input id="aB" type="number" inputmode="decimal" value="20"></div></div><div class="aprox" id="aL"></div>`;
     const calc=()=>{const w=+$('#aW').value,b=+$('#aB').value;guardarLS('aW',w);
@@ -88,7 +88,7 @@ function pintarHerr(id){
   }
   if(id==='nivel'){
     const ops=CAT.filter(e=>e.h&&e.u==='RATIO_PESO_CORPORAL'&&!e.b).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');
-    H.innerHTML=`<h3>Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
+    H.innerHTML=`<h3 aria-level="2">Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
     <div class="campos"><div class="campo" style="flex-basis:240px"><label for="nE">Ejercicio</label><select id="nE">${ops}</select></div>
     <div class="campo"><label for="nKg">Peso (kg)</label><input id="nKg" type="number" inputmode="decimal" value="${leerLS('nKg',100)}"></div>
     <div class="campo"><label for="nR">Repeticiones</label><input id="nR" type="number" inputmode="numeric" value="${leerLS('nR',1)}" min="1" max="12"></div></div>
@@ -111,7 +111,7 @@ function pintarHerr(id){
   }
   if(id==='dots'){
     const pre=k=>marcas[k]?Math.round(marcas[k].rm*2)/2:'';
-    H.innerHTML=`<h3>Total y DOTS</h3><p class="desc">Suma tus mejores marcas en sentadilla, press banca y peso muerto. La puntuación DOTS ajusta el total al peso corporal para poder comparar entre categorías, como en powerlifting.</p>
+    H.innerHTML=`<h3 aria-level="2">Total y DOTS</h3><p class="desc">Suma tus mejores marcas en sentadilla, press banca y peso muerto. La puntuación DOTS ajusta el total al peso corporal para poder comparar entre categorías, como en powerlifting.</p>
     <div class="campos"><div class="campo"><label for="dS">Sentadilla (kg)</label><input id="dS" type="number" inputmode="decimal" value="${leerLS('dS',pre('sentadilla_barra')||140)}"></div>
      <div class="campo"><label for="dBn">Press banca (kg)</label><input id="dBn" type="number" inputmode="decimal" value="${leerLS('dBn',pre('press_banca_barra')||100)}"></div>
      <div class="campo"><label for="dM">Peso muerto (kg)</label><input id="dM" type="number" inputmode="decimal" value="${leerLS('dM',pre('peso_muerto_barra')||170)}"></div>
@@ -130,7 +130,7 @@ function pintarHerr(id){
     const MODOS={tabata:{n:'Tabata',d:'8 rondas de 20 s de trabajo y 10 s de descanso.',tr:20,de:10,ro:8},emom:{n:'EMOM',d:'Cada minuto, al empezar, haces tu bloque; descansas lo que sobre.',tr:60,de:0,ro:10},amrap:{n:'AMRAP',d:'Tantas rondas como puedas en el tiempo. Apunta cada una.',tr:600,de:0,ro:1},libre:{n:'A tu medida',d:'Elige trabajo, descanso y rondas.',tr:40,de:20,ro:6}};
     let cfg=Object.assign({modo:'tabata'},leerLS('intCfg',{}));const m0=MODOS[cfg.modo];
     const T={fase:'listo',r:0,fin:0,pausa:0,cuenta:0};
-    H.innerHTML=`<h3>Intervalos</h3><p class="desc">Temporizador para circuitos, cardio o acondicionamiento. Pitidos en los cambios y cuenta atrás de tres segundos.</p>
+    H.innerHTML=`<h3 aria-level="2">Intervalos</h3><p class="desc">Temporizador para circuitos, cardio o acondicionamiento. Pitidos en los cambios y cuenta atrás de tres segundos.</p>
     <div class="opciones" id="iModos" style="margin-top:16px">${Object.entries(MODOS).map(([k,v])=>`<button type="button" class="opcion" data-m="${k}" aria-pressed="${cfg.modo===k}"><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
     <div class="campos" id="iCampos"></div>
     <div class="intervalo" id="iReloj"></div>`;
@@ -145,7 +145,7 @@ function pintarHerr(id){
       const qq=T.pausa?Math.ceil(T.pausa/1000):q;
       $('#iReloj').innerHTML=`<div class="asalto fase-${T.fase==='trabajo'?'trabajo':T.fase==='descanso'?'descanso':T.fase==='prep'?'prep':'listo'} "><div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${T.fase==='listo'||T.fase==='fin'?0:(1-qq/durFase())*578}" transform="rotate(-90 100 100)"/></svg>
         <div class="asalto-centro"><span class="fase">${{listo:'Preparado',prep:'Prepárate',trabajo:cfg.modo==='amrap'?'A por rondas':'Trabajo',descanso:'Descanso',fin:'Terminado'}[T.fase]}</span><b class="num">${T.fase==='fin'?'✓':Math.floor(qq/60)+':'+String(qq%60).padStart(2,'0')}</b><span class="num">${cfg.modo==='amrap'?`${T.cuenta} rondas`:`Ronda ${Math.min(T.r+1,val('ro'))} de ${val('ro')}`}</span></div></div>
-        <div class="asalto-info"><span class="etq">${MODOS[cfg.modo].n}</span><h3>${cfg.modo==='amrap'?`${val('tr')/60} minutos`:`${val('ro')} × ${tDesc(val('tr'))}${val('de')?' / '+tDesc(val('de')):''}`}</h3><p class="tenue">Duración total: ${tDesc(cfg.modo==='amrap'?val('tr'):total())}</p>
+        <div class="asalto-info"><span class="etq">${MODOS[cfg.modo].n}</span><h3 aria-level="2">${cfg.modo==='amrap'?`${val('tr')/60} minutos`:`${val('ro')} × ${tDesc(val('tr'))}${val('de')?' / '+tDesc(val('de')):''}`}</h3><p class="tenue">Duración total: ${tDesc(cfg.modo==='amrap'?val('tr'):total())}</p>
          <div class="fila-btns">${T.fase==='listo'||T.fase==='fin'?`<button class="btn btn-pri" type="button" data-i="go">${svg('play',2)}${T.fase==='fin'?'Otra vez':'Empezar'}</button>`:`<button class="btn btn-pri" type="button" data-i="pausa">${T.pausa?'Seguir':'Pausa'}</button>${cfg.modo==='amrap'&&T.fase==='trabajo'?'<button class="btn btn-sec" type="button" data-i="ronda">+1 ronda</button>':'<button class="btn btn-sec" type="button" data-i="saltar">Saltar</button>'}<button class="btn btn-peligro btn-peq" type="button" data-i="parar">Parar</button>`}</div></div></div>`};
     const avanzar=()=>{if(T.fase==='prep'){T.fase='trabajo';tono(880,.5,.25)}
       else if(T.fase==='trabajo'){T.r++;if(T.r>=val('ro')||cfg.modo==='amrap'){T.fase='fin';clearInterval(timerT);tono(660,.3);setTimeout(()=>tono(880,.6),350);reloj();return}if(val('de')>0){T.fase='descanso';tono(440,.6,.22)}else tono(880,.5,.25)}
@@ -163,7 +163,7 @@ function pintarHerr(id){
     campos();reloj();
   }
   if(id==='descanso'){
-    H.innerHTML=`<h3>Descanso entre series</h3><p class="desc">Elige un tiempo; suena un aviso suave al acabar.</p>
+    H.innerHTML=`<h3 aria-level="2">Descanso entre series</h3><p class="desc">Elige un tiempo; suena un aviso suave al acabar.</p>
     <div class="timer"><svg viewBox="0 0 200 200" role="img" aria-label="Cuenta atrás"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--inner)" stroke-width="12"/><circle id="tAro" cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="0" transform="rotate(-90 100 100)"/><text id="tTxt" x="100" y="112" text-anchor="middle" style="fill:var(--fg);font:800 40px var(--f-sans)">1:30</text></svg>
     <div style="display:flex;flex-direction:column;gap:14px"><div class="chips" id="tPres">${[45,60,90,120,180,240].map(s=>`<button class="chip num" type="button" data-s="${s}" aria-pressed="${s===90}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</button>`).join('')}</div>
     <div class="fila-btns"><button class="btn btn-pri" type="button" id="tGo">Empezar</button><button class="btn btn-sec" type="button" id="tReset">Reiniciar</button><button class="btn btn-sec btn-peq" type="button" id="tMas">+15 s</button></div></div></div>
@@ -181,7 +181,7 @@ function pintarHerr(id){
   }
   if(id==='kcal'){
     const p=E.perfil;
-    H.innerHTML=`<h3>Calorías y proteína</h3><p class="desc">Estimación con la fórmula de Mifflin-St Jeor y un rango de ±5 %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.</p>
+    H.innerHTML=`<h3 aria-level="2">Calorías y proteína</h3><p class="desc">Estimación con la fórmula de Mifflin-St Jeor y un rango de ±5 %, como el plan guiado de la app. Es un punto de partida: ajústalo según cómo evolucione tu peso en dos o tres semanas.</p>
     <div class="campos"><div class="campo"><span class="etq">Sexo</span><div class="segmento" id="kS"><button type="button" data-v="m" aria-pressed="${p.sexo==='m'}">Hombre</button><button type="button" data-v="f" aria-pressed="${p.sexo==='f'}">Mujer</button></div></div>
      <div class="campo"><label for="kEdad">Edad</label><input id="kEdad" type="number" inputmode="numeric" value="${p.edad}"></div>
      <div class="campo"><label for="kPeso">Peso (kg)</label><input id="kPeso" type="number" inputmode="decimal" value="${p.peso}"></div>

@@ -48,7 +48,7 @@ function pintarEntrenar(){
   clearInterval(relojSes);
   const S=E.enCurso;
   if(!S){
-    if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
+    if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3 aria-level="2">Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
     const hoy=hoySem(),orden=[...E.rutinas].sort((a,b)=>(b.id===E.activa)-(a.id===E.activa));
     const deHoy=[];orden.forEach(r=>r.dias.forEach(d=>{if(d.dia===hoy)deHoy.push([r,d])}));
     const yaHoy=E.sesiones.some(s=>new Date(s.fin).toDateString()===new Date().toDateString());
@@ -77,7 +77,7 @@ function pintarEntrenar(){
    ${S.notaDia?`<p class="aviso" style="margin-bottom:12px">${esc(S.notaDia)}</p>`:''}<div class="entreno"><div>
     ${foco&&S.ejs.length>1?`<div class="foco-nav"><button class="icon-btn" type="button" data-a="focoAnt" aria-label="Ejercicio anterior" ${S.focoI===0?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button><div class="foco-puntos">${S.ejs.map((x,i)=>`<button type="button" data-foco="${i}" class="${i===S.focoI?'on':''} ${x.series.every(z=>z.hecha)?'hecho':''}" aria-label="Ejercicio ${i+1}"></button>`).join('')}</div><button class="icon-btn" type="button" data-a="focoSig" aria-label="Ejercicio siguiente" ${S.focoI>=S.ejs.length-1?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>`:''}
     ${S.ejs.map((x,i)=>{if(foco&&i!==S.focoI)return '';const e=CATID[x.id]||{n:x.id,m:'Pecho'},sug=sugerencia(x),u=ultimaVez(x.id);
-      return `<div class="ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3>${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
+      return `<div class="ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3 aria-level="2">${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
        <p class="sugerencia">${sug.sube?'▲ ':''}${esc(sug.txt)}${(()=>{const n=u&&u.s.ejs.find(y=>y.id===x.id)?.nota;return n?`<br><span class="muy-tenue">Tu nota de la última vez: “${esc(n)}”</span>`:''})()}</p>
        <div style="overflow-x:auto"><table class="series-t"><thead><tr><th>#</th><th>Anterior</th><th>Kg</th><th>${x.seg?'Seg':'Reps'}</th>${conRir?'<th>RIR</th>':''}<th></th></tr></thead><tbody>
         ${x.series.map((z,j)=>filaSerie(x,j,z,u?.series[j],sug)).join('')}</tbody></table></div>
@@ -168,7 +168,7 @@ let verEjemplo=false,verSes=10;
 function pintarHistorial(){
   const real=E.sesiones.length>0,ses=real?E.sesiones:(verEjemplo?datosEjemplo():[]);
   if(histTab!=='resumen'&&(ses.length||histTab==='peso')){RC().innerHTML=tabsHist()+(!real&&histTab!=='peso'?'<p class="aviso" style="margin-bottom:14px">Estás viendo datos de ejemplo.</p>':'')+'<div id="histOtra"></div>';enlazarTabsHist();pintarHistOtra(histTab==='peso'?E.sesiones:ses);return}
-  if(!ses.length){RC().innerHTML=tabsHist()+`<div class="tarjeta vacio"><h3>Tres semanas registradas y ya puedes comparar</h3><p>Aquí verás tu volumen semanal, tu constancia y la evolución del 1RM estimado de cada ejercicio. Empieza con tu primera sesión.</p>
+  if(!ses.length){RC().innerHTML=tabsHist()+`<div class="tarjeta vacio"><h3 aria-level="2">Tres semanas registradas y ya puedes comparar</h3><p>Aquí verás tu volumen semanal, tu constancia y la evolución del 1RM estimado de cada ejercicio. Empieza con tu primera sesión.</p>
     <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="ent">Entrenar</button><button class="btn btn-sec" type="button" data-a="ejemplo">Ver con datos de ejemplo</button></div></div>`;
     enlazarTabsHist();RC().onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='ent')irSub('entrenar');if(a==='ejemplo'){verEjemplo=true;pintarHistorial()}};return}
   const ahora=Date.now(),mes=new Date();mes.setDate(1);mes.setHours(0,0,0,0);
@@ -177,10 +177,10 @@ function pintarHistorial(){
   // volumen por semana, 12 semanas
   const sem0=semanaDe(ahora),semanas=Array.from({length:12},(_,i)=>sem0-(11-i)*7*864e5);
   const volSem=semanas.map(w=>ses.filter(s=>semanaDe(s.fin)===w).reduce((a,s)=>a+(s.volumen||0),0));
-  const maxV=Math.max(...volSem,1),W=600,H=200,bw=W/12;
-  const barras=volSem.map((v,i)=>{const h=v/maxV*(H-40);return `<rect x="${i*bw+8}" y="${H-22-h}" width="${bw-16}" height="${Math.max(h,1)}" rx="4" style="fill:${i===11?'var(--accent)':'rgba(var(--accent-rgb),.45)'}"><title>${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}: ${Math.round(v).toLocaleString('es-ES')} kg</title></rect>
-     ${i%2===1||i===11?`<text x="${i*bw+bw/2}" y="${H-6}" text-anchor="middle" style="fill:var(--fg-3);font-size:11px">${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</text>`:''}`}).join('');
-  const maxTxt=`<text x="0" y="12" style="fill:var(--fg-3);font-size:11px">${Math.round(maxV/1000*10)/10} t</text><line x1="0" x2="${W}" y1="${H-22-(H-40)}" y2="${H-22-(H-40)}" style="stroke:var(--line)" stroke-dasharray="3 4"/>`;
+  const maxV=Math.max(...volSem,1),W=anchoGraf(600),H=200,bw=W/12;
+  const barras=volSem.map((v,i)=>{const h=v/maxV*(H-44);return `<rect x="${i*bw+bw*.16}" y="${H-26-h}" width="${bw*.68}" height="${Math.max(h,1)}" rx="4" style="fill:${i===11?'var(--accent)':'rgba(var(--accent-rgb),.45)'}"><title>${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}: ${Math.round(v).toLocaleString('es-ES')} kg</title></rect>
+     ${i%2===1||i===11?`<text x="${i===11?W:i*bw+bw/2}" y="${H-6}" text-anchor="${i===11?'end':'middle'}" style="fill:var(--fg-3);font-size:14px">${new Date(semanas[i]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</text>`:''}`}).join('');
+  const maxTxt=`<text x="0" y="12" style="fill:var(--fg-3);font-size:14px">${fmt(maxV/1000,1)} t</text><line x1="0" x2="${W}" y1="${H-26-(H-44)}" y2="${H-26-(H-44)}" style="stroke:var(--line)" stroke-dasharray="3 4"/>`;
   // mapa de constancia: 16 semanas
   const dias=new Set(ses.map(s=>new Date(s.fin).toDateString()));const inicioMapa=sem0-15*7*864e5;
   const celdas=Array.from({length:16*7},(_,k)=>{const t=inicioMapa+k*864e5;const ds=new Date(t).toDateString();const futuro=t>ahora;return `<i class="${dias.has(ds)?'n2':''}" style="${futuro?'opacity:.25':''}" title="${new Date(t).toLocaleDateString('es-ES')}"></i>`}).join('');
