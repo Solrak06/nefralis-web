@@ -20,7 +20,6 @@ const cargar=()=>datos||(datos=fetch(RAIZ+'assets/datos/sitio.json').then(r=>{if
 const seg=(el,alCambiar)=>{el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));alCambiar(b.dataset.v)})};
 const segHTML=(ops,act)=>ops.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===act}">${t}</button>`).join('');
 const cifras=(k,p,h,g)=>`<div class="w-cifras"><div class="w-cifra k"><b>${n0(k)}</b><span>kcal</span></div><div class="w-cifra p"><b>${n1(p)} g</b><span>Proteína</span></div><div class="w-cifra h"><b>${n1(h)} g</b><span>Hidratos</span></div><div class="w-cifra g"><b>${n1(g)} g</b><span>Grasa</span></div></div>`;
-const reparto=(p,h,g)=>{const t=p*4+h*4+g*9||1;const a=[p*4/t*100,h*4/t*100,g*9/t*100];return `<div class="s-reparto" role="img" aria-label="Reparto de las calorías: ${n0(a[0])} % proteína, ${n0(a[1])} % hidratos, ${n0(a[2])} % grasa"><i class="p" style="width:${a[0]}%"></i><i class="h" style="width:${a[1]}%"></i><i class="g" style="width:${a[2]}%"></i></div><div class="s-leyenda"><span class="p">Proteína ${n0(a[0])} %</span><span class="h">Hidratos ${n0(a[1])} %</span><span class="g">Grasa ${n0(a[2])} %</span></div>`};
 
 /* ───────── gramos de un alimento (ficha) ───────── */
 function wGramos(el){
@@ -147,15 +146,14 @@ function wNecesidades(el){
     if(!(basal>0)||!(v.peso>0)){res.innerHTML='<p class="w-ayuda">Revisa los datos.</p>';return}
     const lista=COMIDAS[v.comidas],max=Math.max(...lista.map(x=>x[1])),pp=p/lista.length;
     res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Gasto diario <b>${n0(gasto)} kcal</b>${v.obj==='perder'?' · déficit del 15 %':v.obj==='ganar'?' · superávit del 10 %':''}. Estimación con Mifflin-St Jeor: ajústala si tu peso no cambia como esperas en 2-3 semanas.</p>
-      <details class="w-comidas" open><summary tabindex="-1">Repartir en comidas</summary><div class="w-comidas-cab"><span>Comidas al día</span><div class="w-seg w-seg-peq" role="group" aria-label="Número de comidas">${[3,4,5].map(n=>`<button type="button" data-comidas="${n}" aria-pressed="${n===v.comidas}">${n}</button>`).join('')}</div></div>
+      <div class="w-comidas"><b class="w-com-tit">Repartir en comidas</b><div class="w-comidas-cab"><span>Comidas al día</span><div class="w-seg w-seg-peq" role="group" aria-label="Número de comidas">${[3,4,5].map(n=>`<button type="button" data-comidas="${n}" aria-pressed="${n===v.comidas}">${n}</button>`).join('')}</div></div>
         <div class="w-com-lista">${lista.map(([n,f])=>`<div class="w-com"><span>${n}</span><i aria-hidden="true"><em style="width:${Math.round(f/max*100)}%"></em></i><b>${n0(kcal*f)} kcal</b><small>${n0(pp)} g prot.</small></div>`).join('')}</div>
-</details>`;
+</div>`;
     LS.guardar('necesidades',v);LS.guardar('metaKcal',Math.round(kcal));LS.guardar('metaMacros',{k:Math.round(kcal),p:Math.round(p),h:Math.round(h),g:Math.round(g)});dispatchEvent(new Event('nef-meta'));
   };
   el.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;v[k]=k==='act'?e.target.value:num(e.target.value);v.mio=true;pinta()});
   $$('.w-seg[data-k]',el).forEach(s=>seg(s,x=>{v[s.dataset.k]=x;v.mio=true;pinta()}));
-  res.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.w-comidas'))v.verComidas=e.target.open},true);
-  res.addEventListener('click',e=>{const b=e.target.closest('[data-comidas]');if(!b)return;v.comidas=+b.dataset.comidas;v.verComidas=true;pinta();const n=$(`[data-comidas="${v.comidas}"]`,res);if(n)n.focus()});
+  res.addEventListener('click',e=>{const b=e.target.closest('[data-comidas]');if(!b)return;v.comidas=+b.dataset.comidas;pinta();const n=$(`[data-comidas="${v.comidas}"]`,res);if(n)n.focus()});
   pinta();
 }
 
@@ -244,16 +242,20 @@ async function wPerfil(el){
 /* la tabla de escalones de la ficha sigue a la calculadora (tu peso y tu sexo) */
 document.addEventListener('nef-fuerza',e=>{const t=$('[data-tabla-escalones]');if(!t)return;const d=e.detail;
   $$('tbody tr',t).forEach((tr,i)=>{tr.classList.toggle('yo',i===d.i);const c=$('[data-um]',tr);if(c)c.textContent=(Math.round(d.um[i]*10)/10).toLocaleString('es-ES')});
-  const es=$('[data-escalera]');if(es){$$('.s-esc-p',es).forEach((x,i)=>{x.classList.toggle('yo',i===d.i);x.classList.toggle('hecho',i<d.i);const b=$('[data-um]',x);if(b)b.textContent=(Math.round(d.um[i]*10)/10).toLocaleString('es-ES')});
-    const yo=$('.s-esc-p.yo',es);if(yo&&es.scrollWidth>es.clientWidth+4)es.scrollLeft=yo.offsetLeft-es.offsetLeft-es.clientWidth/2+yo.offsetWidth/2}
   const p=$('[data-tabla-pie]');if(p&&t.dataset.ratio)p.textContent=`Para ${d.sexo==='h'?'un hombre':'una mujer'} de ${n1(d.pc)} kg.`});
 
-/* ───────── buscador de los directorios ───────── */
+/* ───────── directorios: un grupo cada vez; al escribir se busca en todos ───────── */
 function wFiltro(inp){
-  const zona=document.getElementById(inp.dataset.filtra),vacio=$('.s-vacio',zona.parentNode);
-  inp.addEventListener('input',()=>{const q=norm(inp.value.trim());let hay=0;
-    $$('.s-grupo',zona).forEach(g=>{let n=0;$$('.s-item',g).forEach(a=>{const ok=!q||norm(a.dataset.q||a.textContent).includes(q);a.hidden=!ok;if(ok)n++});g.hidden=!n;hay+=n});
-    if(vacio)vacio.hidden=!!hay});
+  const zona=document.getElementById(inp.dataset.filtra),vacio=$('.al-vacio',zona),gs=$$('.s-grupo',zona),bs=$$('[data-grupo]',zona);
+  let elegido=gs[0].id;
+  const pinta=()=>{const q=norm(inp.value.trim());let hay=0;
+    gs.forEach(g=>{let n=0;$$('.s-item',g).forEach(a=>{const ok=!q||norm(a.dataset.q||a.textContent).includes(q);a.hidden=!ok;if(ok)n++});g.hidden=q?!n:g.id!==elegido;g.toggleAttribute('data-solo',!q);if(!g.hidden)hay+=n});
+    bs.forEach(b=>b.setAttribute('aria-selected',String(!q&&b.dataset.grupo===elegido)));zona.dataset.ve=q?'busca':elegido;vacio.hidden=!!hay};
+  const elige=id=>{if(!gs.some(g=>g.id===id))return false;elegido=id;inp.value='';pinta();const b=bs.find(x=>x.dataset.grupo===id),t=b.parentNode;if(t.scrollWidth>t.clientWidth)t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2});return true};
+  zona.addEventListener('click',e=>{const b=e.target.closest('[data-grupo]');if(b)elige(b.dataset.grupo)});
+  inp.addEventListener('input',pinta);
+  const deHash=()=>{if(elige(decodeURIComponent(location.hash.slice(1))))inp.closest('section').scrollIntoView()};
+  addEventListener('hashchange',deHash);pinta();if(location.hash)deHash();
 }
 
 /* ───────── 1RM y porcentajes ───────── */
@@ -297,26 +299,6 @@ function montar(raiz=document){
 }
 window.NefralisSitio={montar,datos:cargar,nivelDe};
 
-/* ───────── barra de la app: sube al deslizar en cualquier pantalla ───────── */
-const MSJ={calorias:['Haz una foto a tu plato','La app calcula calorías y macros de tu comida y lleva tu día.'],
-  ejercicios:['Registra cada serie','La app apunta tus marcas y te dice en qué escalón está cada músculo.'],
-  rutinas:['Lleva tu rutina en el móvil','Series, descansos, récords y tu semana, sin papel.'],
-  _:['Nefralis para Android','Entrena. Comparte. Progresa.']};
-function barraApp(){
-  if(sessionStorage.getItem('nef_appbar_cerrada'))return;
-  const bar=document.createElement('aside');bar.className='appbar';bar.setAttribute('aria-label','La app de Nefralis');
-  bar.innerHTML=`<img src="${RAIZ}assets/logo64.png" alt="" width="42" height="42"><div style="min-width:0"><b></b><span></span></div><a href="${RAIZ}#app">Ver la app</a><button type="button" aria-label="Cerrar">×</button>`;
-  document.body.appendChild(bar);
-  const seccion=()=>document.body.dataset.seccion||(location.hash||'').slice(1)||'_';
-  const texto=()=>{const m=MSJ[seccion()]||MSJ._;$('b',bar).textContent=m[0];$('span',bar).textContent=m[1]};
-  let cerrada=false,t=0;
-  const mira=()=>{t=0;if(cerrada)return;const enApp=!document.documentElement.classList.contains('sitio')&&['#app','#cuenta'].includes(location.hash);
-    const ver=scrollY>360&&!enApp&&!document.querySelector('dialog[open]');if(ver&&!bar.classList.contains('sube'))texto();bar.classList.toggle('sube',ver);document.documentElement.classList.toggle('con-appbar',ver)};
-  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(mira)},{passive:true});addEventListener('hashchange',()=>setTimeout(()=>{texto();mira()},60));
-  $('button',bar).addEventListener('click',()=>{cerrada=true;bar.classList.remove('sube');document.documentElement.classList.remove('con-appbar');try{sessionStorage.setItem('nef_appbar_cerrada','1')}catch(e){}});
-  mira();
-}
-
 /* ───────── anuncios ───────── */
 function anuncios(){
   if(!ADS.cliente)return;
@@ -324,6 +306,6 @@ function anuncios(){
   $$('.anuncio').forEach(a=>{a.classList.add('activo');a.innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${ADS.cliente}" data-ad-format="auto" data-full-width-responsive="true"${a.dataset.hueco?` data-ad-slot="${a.dataset.hueco}"`:''}></ins>`;(window.adsbygoogle=window.adsbygoogle||[]).push({})});
 }
 
-const arranca=()=>{quemar();montar();anuncios()};   /* v8.2: sin barra promocional al deslizar */
+const arranca=()=>{quemar();montar();anuncios()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',arranca):arranca();
 })();

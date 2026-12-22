@@ -29,3 +29,6 @@ function abrirBuscador(){
   if(!SITIO_B.d)cargarSitioB().then(()=>{if($('#gq',c)){idx=indiceBusqueda();pinta()}}).catch(()=>{});
 }
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();abrirBuscador()}else if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!dlg.open){e.preventDefault();abrirBuscador()}});
+/* las páginas sueltas enlazan a #buscar: se abre el buscador sobre la portada */
+const irBuscar=()=>{if(location.hash==='#buscar'){history.replaceState(null,'','#inicio');abrirBuscador()}};
+addEventListener('load',irBuscar);addEventListener('hashchange',irBuscar);

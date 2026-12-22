@@ -30,6 +30,33 @@
   const fmt = n => lang === 'en' ? n.replace(/[.,]/g, c => (c === '.' ? ',' : '.')) : n;
   const LETRA = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]/;
 
+  /* ── fechas: la web las escribe en español («martes, 22 de diciembre», «22 dic 2026»); aquí se rehacen en el idioma ── */
+  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const RD = '(' + DIAS.join('|') + '|dom|lun|mar|mié|jue|vie|sáb)', RL = '(' + DIAS.join('|') + ')', RM = '(' + MESES.join('|') + '|ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)', FE = '(?:' + RD + ',? )?(\\d{1,2}) (?:de )?' + RM + '\\.?(?:,? (?:de )?(\\d{4}))?';
+  const F_DIA = new RegExp('^' + FE + '$', 'i'), F_MES = new RegExp('^' + RM + '(?: (?:de )?(\\d{4}))?$', 'i'), F_SEM = new RegExp('^(?:' + RL + '|' + RD + '(?= \\d))(?: (\\d{1,2}))?$', 'i');
+  const F_CABEZA = new RegExp('^' + RL + ', (.+)$', 'i'), F_COLA = new RegExp('^(.+?)(,? )(' + FE + '|' + RL + ')$', 'i');
+  const quita = x => x.toLowerCase().slice(0, 3), nDia = x => DIAS.findIndex(d => quita(d) === quita(x)), nMes = x => MESES.findIndex(d => quita(d) === quita(x));
+  const intl = (o, d, orig) => { const t = new Intl.DateTimeFormat({ pt: 'pt-BR' }[lang] || lang, o).format(d); return /^[A-ZÁÉÍÓÚ]/.test(orig) ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
+  function fecha(s) {
+    let m = F_DIA.exec(s);
+    if (m) {
+      const largo = x => ((MESES.includes(x.toLowerCase()) || DIAS.includes(x.toLowerCase())) ? 'long' : 'short'), hoy = new Date().getFullYear(), o = { day: 'numeric', month: largo(m[3]) };
+      let y = +m[4] || hoy;
+      if (m[1]) { o.weekday = largo(m[1]); if (!m[4]) for (let i = 0; i < 12; i++) { const a = hoy + (i % 2 ? (i + 1) / 2 : -i / 2); if (new Date(a, nMes(m[3]), +m[2], 12).getDay() === nDia(m[1])) { y = a; break; } } }   // el año en que ese día cae en ese día de la semana
+      if (m[4]) o.year = 'numeric';
+      return intl(o, new Date(y, nMes(m[3]), +m[2], 12), s);
+    }
+    if ((m = F_MES.exec(s))) return intl({ month: MESES.includes(m[1].toLowerCase()) ? 'long' : 'short', ...(m[2] ? { year: 'numeric' } : {}) }, new Date(+m[2] || 2026, nMes(m[1]), 1, 12), s);
+    if ((m = F_SEM.exec(s))) return intl({ weekday: m[1] ? 'long' : 'short' }, new Date(2023, 0, 1 + nDia(m[1] || m[2]), 12), s) + (m[3] ? ' ' + m[3] : '');
+    if ((m = F_CABEZA.exec(s))) { const t = buscar(m[2]); return t === undefined ? undefined : fecha(m[1]) + ', ' + t; }
+    if ((m = F_COLA.exec(s))) {   // «última vez el 22 dic», «Hoy, martes», «60 kg × 5, 22 dic»
+      const t = LETRA.test(m[1].replace(/\b(kg|kcal|g|min|h|s|t)\b/g, '')) ? buscar(m[1]) : m[1].replace(NUM, fmt);
+      return t === undefined ? undefined : t + m[2] + fecha(m[3]);
+    }
+    return undefined;
+  }
+  const COMILLAS = { fr: ['« ', ' »'], de: ['„', '“'], it: ['«', '»'] };
+
   /** Un nombre dentro de una plantilla: tal cual, o en minúscula como en las páginas («press banca» sale de «Press banca»). */
   function nombre(x, lista = true) {
     const t0 = nombre1(x);
@@ -61,6 +88,10 @@
       t = D[s.replace(NUM, '{n}')];
       if (t !== undefined) { let i = 0; return t.replace(/\{n\}/g, () => fmt(nums[i++] || '')); }
     }
+    if (s.startsWith('· ')) return (t = buscar(s.slice(2))) === undefined ? undefined : '· ' + t;
+    const f = fecha(s);
+    if (f !== undefined) return f;
+    if (/^“[^“”]+”$/.test(s) && (t = buscar(s.slice(1, -1))) !== undefined) { const [a, z] = COMILLAS[lang] || ['“', '”']; return a + t + z; }
     if (s.includes(' · ')) {
       const p = s.split(' · ');
       let alguno = false;
@@ -76,7 +107,7 @@
       let ok = true;
       for (let i = 1; i < m.length && ok; i++) {
         if (tipos[i - 1] === 'n') ns.push(m[i]);
-        else { const y = nombre(m[i]); if (y === undefined) ok = false; else xs.push(y); }
+        else { const y = nombre(m[i]); if (y !== undefined) xs.push(y); else if (/[«“„]\{x\}/.test(dest)) xs.push(m[i]); else ok = false; }   // entre comillas puede ir un nombre puesto por la persona
       }
       if (!ok) continue;
       let i = 0, j = 0;

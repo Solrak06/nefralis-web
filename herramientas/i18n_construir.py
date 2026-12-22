@@ -83,6 +83,15 @@ def tsv(lang):
         if len(c) >= 3 and c[0] == 'E': t[norm(c[1])] = c[2]
     return t
 
+# las fechas no se traducen aquí: las rehace assets/i18n.js en cada idioma
+RL = '(?:domingo|lunes|martes|miércoles|jueves|viernes|sábado)'; RD = RL[:-1] + '|dom|lun|mar|mié|jue|vie|sáb)'
+RM = '(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)'
+def sin_fecha(t):
+    t = t.strip()
+    if re.fullmatch(rf'(?:{RL}|{RD}(?= ))(?: \{{n\}})?|{RM}(?: (?:de )?\{{n\}})?', t, re.I): return ''
+    t = re.sub(rf'^{RL}, (?=\S)', '', t, flags=re.I) if not re.match(rf'^{RL}, \{{n\}} (?:de )?{RM}', t, re.I) else t
+    return re.sub(rf',? ?(?:(?:{RD},? )?\{{n\}} (?:de )?{RM}\.?(?:,? (?:de )?\{{n\}})?|(?<=, ){RL})$', '', t, flags=re.I)
+
 os.makedirs(os.path.join(web, 'assets', 'i18n'), exist_ok=True)
 os.makedirs(os.path.join(d, 'i18n', 'traducciones'), exist_ok=True)
 for lang in IDIOMAS:
@@ -103,7 +112,7 @@ for lang in IDIOMAS:
         if v is None:
             falta[k] = USDA.get(k, '') if lang == 'en' else ''
             continue
-        if v != k: out[k] = v
+        if v != k or '{x}' in k: out[k] = v
         elif k in ENTIDADES: out[k] = v   # nombres que no cambian (kettlebell, brownie): se guardan para las plantillas
     # nombres (ejercicios, alimentos, músculos, material…) ya traducidos: las frases que los llevan dentro se vuelven plantillas
     ENT = {k for k in ENTIDADES if k in out}
@@ -111,9 +120,13 @@ for lang in IDIOMAS:
     ENT = sorted((k for k in ENT if len(k) >= 4), key=len, reverse=True)
     L = 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ'
     RE_ENT = re.compile('(?<![' + L + '])(?:' + '|'.join(map(re.escape, ENT)) + ')(?![' + L + '])')
+    sabe = lambda t: t in out or t in propia or t == '{x}' or not LETRA.search(re.sub(r'\{[nx]\}|\b(?:kg|kcal|g|min|h|t)\b', '', t))
     def traducible(t):
-        t = t.strip(' ·:,.()')
-        return (not t) or (not LETRA.search(t)) or t in out or all((p.strip() in out or not LETRA.search(p)) for p in t.split(' · '))
+        """¿lo resuelve ya assets/i18n.js por trozos (fechas, citas, «a · b», nombres entre comillas)?"""
+        t = sin_fecha(t)
+        if any(sabe(t.strip(c)) for c in (' ', ' ·', ' ·“”', ' ·:,()')): return True
+        t = t.strip(' ·:,.()“”')
+        return sabe(t) or re.sub('«[^»]+»', '«{x}»', t) in propia or ' · ' in t and all(traducible(p) for p in t.split(' · '))
     plant = {}
     for k in list(falta):
         if len(k) <= 2 and k not in ENTIDADES or k in ('NEFRALIS', 'Nefralis') or re.fullmatch(r'[a-z0-9_]+|[a-z]+[0-9]', k) and ' ' not in k and '_' in k or re.fullmatch(r'(pot|inf|sup|uni|prev|core)\d', k): falta.pop(k); continue
@@ -123,16 +136,19 @@ for lang in IDIOMAS:
         if traducible(k): falta.pop(k); continue
         if '{x}' in k: continue
         t = RE_ENT.sub('{x}', k)
+        if t != k and all(traducible(z) for z in re.split(r'</?[A-Z]/?>', t)): falta.pop(k); continue
         if t != k and t.strip() != '{x}' and LETRA.search(t.replace('{x}', '')):
             plant.setdefault(t, []).append(k)
     for t, ks in plant.items():   # basta con una: solo se recoge una muestra de las fichas y la plantilla vale para las demás
         for k in ks: falta.pop(k, None)
+        t1 = re.sub(r'\{x\}(?:, \{x\})+', '{x}', t)   # el traductor entiende listas dentro de una sola {x}
         if t in propia: out[t] = propia[t]
+        elif t1 in propia: out[t1] = propia[t1]
         elif re.fullmatch(r'\{x\}(?: · \{x\})*', t): pass   # «{x} · {x}»: ya se traduce por trozos
         else: falta[t] = ''
     # las traducciones propias que no salieron en el recorrido también van (textos de estados raros)
     for k, v in propia.items():
-        if k not in out and v != k: out[k] = v
+        if k not in out and (v != k or '{x}' in k): out[k] = v
     json.dump(out, open(os.path.join(web, 'assets', 'i18n', lang + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(falta, open(os.path.join(d, 'i18n', 'pendiente_' + lang + '.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
     tam = os.path.getsize(os.path.join(web, 'assets', 'i18n', lang + '.json')) // 1024

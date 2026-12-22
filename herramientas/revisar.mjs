@@ -4,29 +4,13 @@
 // Escribe <salida>/<ancho>/<vista>[.<idioma>].jpg (página entera), «…-p1.jpg» (primera pantalla) y una línea por vista en <salida>/informe.ndjson.
 import fs from 'node:fs';
 import path from 'node:path';
-import http from 'node:http';
-import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { servir, abrir, cerrar, espera, GLOBAL } from './servir.mjs';
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
 const SALIDA = path.resolve(args[0]);
-// «npm root -g» tarda 45 s en este equipo: primero se mira la carpeta de siempre
-const G = [path.join(process.env.APPDATA || '', 'npm', 'node_modules')].find((d) => fs.existsSync(path.join(d, 'hyperframes'))) || execSync('npm root -g').toString().trim();
-const puppeteer = createRequire(path.join(G, 'hyperframes', 'package.json'))('puppeteer-core');
-const AXE = fs.readFileSync(path.join(G, 'axe-core', 'axe.min.js'), 'utf8');
-const WEB = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-// Servidor propio en un puerto libre: el de Python rechaza conexiones con varios navegadores a la vez
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.xml': 'text/xml', '.txt': 'text/plain' };
-const servidor = http.createServer((q, r) => {
-  let f = path.join(WEB, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/^\/nefralis-web/, ''));
-  if (!f.startsWith(WEB)) { r.writeHead(403); return r.end(); }
-  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-  if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
-});
-await new Promise((ok) => servidor.listen(0, '127.0.0.1', 1024, ok));
-const BASE = opt('base', `http://127.0.0.1:${servidor.address().port}/nefralis-web/`);
+const AXE = fs.readFileSync(path.join(GLOBAL, 'axe-core', 'axe.min.js'), 'utf8');
+const servidor = await servir();
+const BASE = opt('base', servidor.base);
 const ANCHOS = opt('anchos', '1440,390').split(',').map(Number);
 const IDIOMAS = opt('idiomas', 'es').split(',');
 const SOLO = opt('solo', '') ? opt('solo').split(',') : null;
@@ -34,7 +18,6 @@ const CAPTURAS = !args.includes('--sin-capturas'), CON_AXE = !args.includes('--s
 const S = (h) => '?sinintro#' + h;
 // [nombre, ruta, acción opcional en la página antes de medir]
 const clic = (sel) => async (p) => { await p.evaluate((s) => document.querySelector(s)?.click(), sel); await espera(700); };
-const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 let VISTAS = [
   ['inicio', S('inicio')], ['calorias', S('calorias')], ['ejercicios', S('ejercicios')],
   ['rutinas-crear', S('rutinas')], ['rutinas-importar', S('rutinas'), clic('#subRut [data-s=pegar]')], ['rutinas-planes', S('rutinas'), clic('#subRut [data-s=planes]')],
@@ -42,7 +25,8 @@ let VISTAS = [
   ['atletas', S('atletas')], ['atletas-boxeo', S('atletas=boxeo')], ['app', S('app')], ['aprende', S('aprende')], ['taller', S('taller')],
   ['entrenadores', S('entrenadores')], ['gimnasios', S('gimnasios')], ['precios', S('precios')], ['cuenta', S('cuenta')], ['marca', S('marca')], ['versiones', S('versiones')], ['privacidad', S('privacidad')],
   ['p-calorias', 'calorias/'], ['p-alimento', 'calorias/huevo-cocido/'], ['p-ejercicios', 'ejercicios/'], ['p-ejercicio', 'ejercicios/press-banca-con-barra/'], ['p-rutinas', 'rutinas/'], ['p-rutina', 'rutinas/full-body/'],
-  ['p-atletas', 'atletas/'], ['p-atleta', 'atletas/boxeo/'], ['p-entrenadores', 'entrenadores/'], ['p-gimnasios', 'gimnasios/'], ['p-planes', 'planes/'], ['p-aprende', 'aprende/'], ['p-404', '404.html'],
+  ['p-atletas', 'atletas/'], ['p-atleta', 'atletas/boxeo/'], ['p-entrenadores', 'entrenadores/'], ['p-gimnasios', 'gimnasios/'], ['p-planes', 'planes/'], ['p-aprende', 'aprende/'], ['p-musculo', 'ejercicios/ejercicios-de-pecho/'], ['p-clasificacion', 'calorias/alimentos-con-mas-proteina/'], ['p-diarias', 'calorias/calculadora-calorias-diarias/'], ['p-1rm', 'ejercicios/calculadora-1rm/'],
+  ['p-principio', 'aprende/volumen/'], ['p-guia', 'aprende/tu-primer-dia-en-el-gimnasio/'], ['p-glosario', 'aprende/glosario/'], ['p-mitos', 'aprende/mitos/'], ['p-404', '404.html'],
 ];
 if (SOLO) VISTAS = VISTAS.filter(([n]) => SOLO.includes(n));
 const informe = [];
@@ -66,7 +50,6 @@ function medir() {
 { const t = await (await fetch(BASE)).text(); if (!/<title>[^<]*Nefralis/.test(t)) { console.error('En ' + BASE + ' no está la web de Nefralis'); process.exit(2); } }
 // Un solo Chrome y varias ventanas aisladas a la vez
 const cola = ANCHOS.flatMap((ancho) => IDIOMAS.flatMap((idioma) => VISTAS.map((v) => ({ ancho, idioma, v }))));
-const abrir = async (n = 3) => { try { return await puppeteer.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, protocolTimeout: 120000, args: ['--hide-scrollbars', '--force-color-profile=srgb'] }); } catch (x) { if (!n) throw x; await espera(2000); return abrir(n - 1); } };
 const nav = await abrir();
 fs.mkdirSync(SALIDA, { recursive: true });
 async function obrero() {
@@ -99,6 +82,5 @@ async function obrero() {
   }
 }
 await Promise.all(Array.from({ length: Math.min(+opt('a-la-vez', 3), cola.length) }, obrero));
-// nav.close() a secas: en Windows, matar el árbol de procesos llena la salida de avisos
-await nav.close();
-servidor.close(); process.exit(0);
+await cerrar(nav);
+servidor.cerrar(); process.exit(0);

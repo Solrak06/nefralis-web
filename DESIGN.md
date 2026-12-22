@@ -40,7 +40,7 @@ es una imagen, no un `gradient`.
 - Ancho máximo 1240 px; texto, 68 caracteres.
 
 ## Gesto propio: lo tallado
-- El busto de la portada es un relieve que se ilumina según el cursor (`fuente/luz.js`, WebGL). Sin WebGL, o con «reducir
+- El busto de la portada es un relieve que se ilumina según el cursor (`fuente/js/9zz1_luz.js`, WebGL). Sin WebGL, o con «reducir
   movimiento», queda la misma imagen fija (`assets/luz/`).
 - Los 12 escalones, los deportes y los músculos son figuras talladas en la losa (`.tallado`): apagadas en reposo, encendidas al
   pasar, al enfocar o cuando son las tuyas.

@@ -2300,6 +2300,7 @@ $('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],o
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'10.0',f:'22 de diciembre de 2026',t:'Luz rasante',p:['La web entera, rediseñada: figuras talladas en piedra, una luz que las recorre y los colores de la app.','M:Una pantalla por herramienta. Pestañas e índices en lugar de secciones plegadas.','Nefralis for Trainers y Nefralis for Gyms tienen su página, presentadas como lo que son: propuestas.','M:Las páginas de alimentos, ejercicios y rutinas comparten diseño con el resto y son mucho más cortas en el móvil.']},
  {v:'9.3',f:'21 de diciembre de 2026',t:'Seis idiomas y Nefralis for Athletes',p:['La web habla los mismos idiomas que la app: español, inglés, portugués, francés, italiano y alemán. Se elige con el globo de la cabecera.','Nefralis for Athletes: elige tu deporte, tu temporada, tus días y tu nivel, y te da el trabajo de gimnasio que le falta, con prevención de lesiones.','Doce deportes, del boxeo al voleibol, cada uno con su página y su plan para pasar a la app.']},
  {v:'9.2',f:'20 de diciembre de 2026',t:'Con el lenguaje del tráiler',p:['La portada dice en una frase lo que ofrece la web, con el buscador de alimentos y ejercicios en el primer pantallazo.','Titulares como los del tráiler: dos líneas, la segunda en cian, o en oro para récords y escalones.','Los 12 escalones, de Iniciado a Titán, ahora también en la portada.','La app se cuenta por capítulos, del 01 · Sesión al 08 · Músculos, cada uno con su captura y un dato real.','Las páginas de alimentos y ejercicios tienen la misma cabecera que la web y ya no esconden secciones plegadas.']},
  {v:'9.1',f:'20 de diciembre de 2026',t:'Fichas e ítems como en la app',p:['Los ejercicios, las tarjetas de la portada y las opciones del generador son ahora filas como las de la app: icono en su casilla, nombre, dato y flecha.','La ficha de cada ejercicio se rehace: panel con el mapa muscular, la técnica en tarjetas y los 12 escalones de la app, de Iniciado a Titán, con su figura.','La web usa Roboto, la misma letra que la app.']},
@@ -2428,7 +2429,7 @@ const VERSIONES_WEB=[
  {v:'5.1',f:'14 de diciembre de 2026',t:'Estatuas de mármol, entrenadores y una cuenta con pestañas',p:[
   'N:Entrenadores: sección nueva para entrenadores personales, con lo que permite el Modo Entrenador de la app y, con tu cuenta, tus alumnos y sus sesiones en pantalla grande.',
   'N:Mi cuenta, rehecha: cabecera de atleta y seis pestañas (Resumen, Sesiones, Marcas, Músculos, Amigos y Entrenador). Al entrar se desbloquean el podio de tus marcas, el buscador de sesiones, la descarga en CSV, «Copiar como rutina», el mapa de tus músculos por periodo, el frente a frente con tus amigos y el plan de tu entrenador.',
-  'N:Barra de accesos fija abajo a la derecha: YouTube, TikTok y Google Play abren una vista previa dentro de la web antes de salir, y al lado queda el asistente.',
+  'N:Barra de accesos fija abajo a la derecha: YouTube, TikTok y la app abren una vista previa dentro de la web antes de salir, y al lado queda el asistente.',
   'M:El mapa muscular es ahora una estatua de mármol con laurel y pedestal: los músculos trabajados se iluminan sobre la piedra.',
   'M:Inicio rediseñado: cifras en la portada, siete puertas con imagen para entrar a cada parte de la web, manifiesto a pantalla completa y un cierre nuevo. Menos bloques repetidos.',
   'M:«Mi cuenta» sale de la barra superior (ya tiene su botón a la derecha) y entra «Entrenadores».',
@@ -2718,7 +2719,7 @@ function enlazarMapa(raiz,alPulsar){
 const cargarImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
 async function lienzoBase(){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  try{await document.fonts.load('500 60px Jost, sans-serif');await document.fonts.load('500 40px Roboto, sans-serif');await document.fonts.load('italic 500 40px "Cormorant Garamond"')}catch(e){}
+  try{await document.fonts.load('500 60px Jost, sans-serif');await document.fonts.load('500 40px Roboto, sans-serif')}catch(e){}
   c.fillStyle='#0E0F11';c.fillRect(0,0,W,H);
   try{const f=FONDOS.find(x=>x[0]===ap.fondo&&x[2])||FONDOS.find(x=>x[0]==='partenon');const img=await cargarImg(f[2]);const esc=Math.max(W/img.width,H/img.height);c.globalAlpha=.55;c.drawImage(img,(W-img.width*esc)/2,(H-img.height*esc)/2,img.width*esc,img.height*esc);c.globalAlpha=1}catch(e){}
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,15,17,.55)');g.addColorStop(.45,'rgba(14,15,17,.82)');g.addColorStop(1,'rgba(14,15,17,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -2729,7 +2730,7 @@ function firma(c,W,H){
   const [r,g,b]=hexRgb(ap.color);
   c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(72,H-118,46,4);
   c.font='500 30px Jost, sans-serif';c.fillStyle='#E7E8EA';c.textAlign='left';c.fillText('NEFRALIS',72,H-72);
-  c.font='italic 500 30px "Cormorant Garamond", Georgia, serif';c.fillStyle='#BCC0C6';c.textAlign='right';c.fillText('Don’t Be Afraid.',W-72,H-72);c.textAlign='left';
+  c.font='400 30px Jost, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';c.fillText('Don’t Be Afraid.',W-72,H-72);c.textAlign='left';
 }
 async function tarjetaRutina(r){
   const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
@@ -2766,7 +2767,7 @@ async function tarjetaSesion(s){
     c.font='400 24px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';const best=x.series.reduce((a,z)=>(rm(z.kg,z.reps)||0)>(rm(a.kg,a.reps)||0)?z:a,x.series[0]);
     c.fillText((best.kg?fmtKg(best.kg)+' kg × ':'')+best.reps+(pr?'   PR':''),W-96,yy+51);c.textAlign='left';
     if(pr){c.fillStyle='#C9A96E';c.fillRect(72,yy+12,6,60)}});
-  if(s.nota){c.font='italic 500 34px "Cormorant Garamond", Georgia, serif';c.fillStyle='#E7E8EA';textoAjustado(c,`“${s.nota}”`,72,H-190,W-144,40,2)}
+  if(s.nota){c.font='400 34px Jost, sans-serif';c.fillStyle='#E7E8EA';textoAjustado(c,`“${s.nota}”`,72,H-190,W-144,40,2)}
   firma(c,W,H);return cv;
 }
 async function compartirImagen(cv,nombre){
@@ -2809,6 +2810,9 @@ function abrirBuscador(){
   if(!SITIO_B.d)cargarSitioB().then(()=>{if($('#gq',c)){idx=indiceBusqueda();pinta()}}).catch(()=>{});
 }
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();abrirBuscador()}else if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!dlg.open){e.preventDefault();abrirBuscador()}});
+/* las páginas sueltas enlazan a #buscar: se abre el buscador sobre la portada */
+const irBuscar=()=>{if(location.hash==='#buscar'){history.replaceState(null,'','#inicio');abrirBuscador()}};
+addEventListener('load',irBuscar);addEventListener('hashchange',irBuscar);
 
 /* ═════════════ Mesociclo, calentamiento, notas, historial por ejercicio y «Tu semana» ═════════════ */
 
@@ -3487,13 +3491,13 @@ const ASIS=(function(){
     'Nefralis está disponible para <b>Android</b>. El enlace de descarga está en la bio de nuestras redes.',['tiktok','youtube','app']],
    [/iphone|ios\b|apple|ipad/,'Por ahora Nefralis es una app nativa solo para <b>Android</b>. Esta web sí funciona en cualquier móvil u ordenador: puedes crear rutinas, consultar ejercicios y ver tu cuenta.',['rutina','cuenta']],
    [/precio|cuanto (cuesta|vale)|gratis|de pago|suscripcion|premium|coste|pagar/,
-    'Hoy la app no tiene ningún pago. Estamos diseñando <b>Nefralis Pro</b>, con un precio previsto de 4,99 € al mes: modo gymbro, fotos de tus comidas analizadas con IA, subir tus propias rutinas y planes personalizados ampliados. Los planes para entrenadores y para gimnasios también están en diseño y su precio se anunciará antes. Esta web es de uso libre.',['precios','app']],
+    'Hoy la app no tiene ningún pago. Estamos diseñando <b>Nefralis Pro</b>, con un precio previsto de 4,99 € al mes: modo gymbro, fotos de tus comidas analizadas con IA, subir tus propias rutinas y planes personalizados ampliados. Los planes para entrenadores y para gimnasios son una propuesta y aún no tienen precio.',['precios','app']],
    [/iniciar sesion|inicio de sesion|entrar con|login|loguear|acceder|mi cuenta|registr|crear( una)? cuenta|contrasena|clave olvid|no puedo entrar/,
     'Puedes entrar en la web con <b>la misma cuenta de la app</b> (correo y contraseña, o Google). Verás tu perfil, tus sesiones, tu volumen por semana, tus mejores marcas y tu constancia.\n\nLa web solo <b>lee</b> tus datos: no cambia nada de tu cuenta. Las cuentas nuevas se crean desde la app, y si olvidaste la contraseña puedes pedir un correo para cambiarla.',['cuenta']],
    [/pasar .*(a la app|al movil)|importar|exportar|codigo|nefralis_rutina|llevar.*rutina.*app|de la web a/,
     'Para pasar una rutina de la web a la app:'+'<ol><li>Crea o elige la rutina aquí.</li><li>Pulsa <b>A la app</b> y copia el código de cada día.</li><li>En la app: <b>Rutinas → Importar / Exportar</b> y pégalo.</li></ol>Se crea con sus ejercicios del catálogo, series, descansos y día de la semana.',['rutina','planes']],
    [/escalon|iniciado|titan|semidios|hoplita|gladiador|espartano|pretoriano|centurion|legionario|liga|nivel(es)? (de )?(musc|la app)|rango/,
-    'Cada músculo sube por <b>doce escalones</b> según lo que levantas:\n'+ESCALONES.map((e,i)=>`${ROM[i]} ${e[1]}`).join(' · ')+'.',[['Ver los escalones',()=>{location.hash='inicio';setTimeout(()=>$('.escalones-sec')?.scrollIntoView({behavior:reducido?'auto':'smooth'}),120)}],herr('nivel','Mi nivel de fuerza')]],
+    'Cada músculo sube por <b>doce escalones</b> según lo que levantas:\n'+ESCALONES.map((e,i)=>`${ROM[i]} ${e[1]}`).join(' · ')+'.',[['Ver los escalones',()=>{location.hash='inicio';setTimeout(()=>$('#escala')?.scrollIntoView({behavior:reducido?'auto':'smooth'}),120)}],herr('nivel','Mi nivel de fuerza')]],
    [/foto.*comida|comida.*foto|ia.*(comida|nutri)|analisis de (fotos|comida)|macros|nutricion|calorias de la app|codigo de barras/,
     'En la app, la IA analiza la <b>foto de tu comida</b> y propone alimentos, gramos y macros, que tú revisas y editas. Hay 10 análisis al día. Sin IA puedes usar el código de barras, apuntar a mano o repetir una comida reciente.\n\nAquí en la web tienes la calculadora de calorías y proteína.',[herr('kcal','Calcular mis calorías'),'app']],
    [/privacidad|mis datos|quien ve|rgpd|seguridad|se guarda|datos personales|borrar mis datos/,
@@ -3502,11 +3506,11 @@ const ASIS=(function(){
    [/entrenador(es)? personal|soy entrenador|modo entrenador|mis alumnos|alumno|para entrenadores|trainer/,
     'Nefralis tiene un <b>Modo Entrenador Personal</b>. Se activa en la app (Ajustes → Social → Modo Entrenador Personal; tu nombre debe empezar por «TRAINER »). Tu alumno te lo pide desde tu perfil y, al aceptarlo, ves sus sesiones serie a serie, le dejas comentarios, le asignas rutinas y le propones su plan y su nutrición.\n\nEn esta web, entrando con tu cuenta, tienes a tus alumnos en pantalla grande.',[['Nefralis para entrenadores',ir('entrenadores')],'cuenta']],
    [/nefralis gym|tengo un gimnasio|mi gimnasio|llevo un gimnasio|dueno de un gimnasio|dueño de un gimnasio|para gimnasios|codigo qr|qr de la maquina|maquinas del gimnasio|ajustes de la maquina/,
-    'Estamos diseñando Nefralis para gimnasios. Primero, <b>tus máquinas</b>: les pones un nombre, guardas tus ajustes y cada una lleva su propio historial. Después, un piloto con un gimnasio y diez máquinas con su código QR: la ficha explica la máquina y, al identificarte, recuperas tus ajustes. Aún no está disponible; buscamos el primer gimnasio.',['gimnasios','precios']],
+    '<b>Nefralis for Gyms</b> es una propuesta: todavía no existe. La idea es que cada socio tenga en su app las máquinas del gimnasio ya cargadas, las rutinas del gimnasio, retos y clasificaciones, y que el gimnasio vea la constancia en un panel, sin datos personales de nadie. Dinos si te interesa y qué le pedirías.',['gimnasios','precios']],
    [/gymbro|amigos|social|comunidad|entrenador|compartir|alumno|entrenar juntos/,
     'En <b>Social</b> puedes añadir amigos, elegir un <b>gymbro</b> para entrenar en directo y vincular a tu <b>entrenador</b>, que ve tus sesiones, te deja comentarios y te propone rutinas o un plan de nutrición que tú aceptas o rechazas. También puedes compartir resúmenes de tus entrenos.',['app','cuenta']],
    [/mentor|estoic|filosof|marco aurelio|seneca|epicteto/,
-    'El <b>modo mentor</b> filtra la frase del día, los saludos y las despedidas de la app según el pensador que elijas. Aquí cambia la frase de la portada.',[['Elegir mentor',()=>{location.hash='mentores'}],['Dame una frase',()=>pregunta('Dime una frase')]]],
+    'El <b>modo mentor</b> filtra la frase del día, los saludos y las despedidas de la app según el pensador que elijas. Aquí cambia la frase del día.',[['Elegir mentor',()=>{location.hash='mentores'}],['Dame una frase',()=>pregunta('Dime una frase')]]],
    [/redes|tiktok|youtube|instagram|seguir(os)?|videos|canal/,
     'Estamos en <b>YouTube</b> (@nefralisapp) y <b>TikTok</b> (@nefralis): historias de quien volvió tras caer, ciencia sin ruido y cómo se construye la app.',['youtube','tiktok','redes']],
    [/quien (la )?(hace|hizo|creo|desarroll)|creador|autor|equipo|empresa/,

@@ -4,7 +4,7 @@
 const cargarImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
 async function lienzoBase(){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  try{await document.fonts.load('500 60px Jost, sans-serif');await document.fonts.load('500 40px Roboto, sans-serif');await document.fonts.load('italic 500 40px "Cormorant Garamond"')}catch(e){}
+  try{await document.fonts.load('500 60px Jost, sans-serif');await document.fonts.load('500 40px Roboto, sans-serif')}catch(e){}
   c.fillStyle='#0E0F11';c.fillRect(0,0,W,H);
   try{const f=FONDOS.find(x=>x[0]===ap.fondo&&x[2])||FONDOS.find(x=>x[0]==='partenon');const img=await cargarImg(f[2]);const esc=Math.max(W/img.width,H/img.height);c.globalAlpha=.55;c.drawImage(img,(W-img.width*esc)/2,(H-img.height*esc)/2,img.width*esc,img.height*esc);c.globalAlpha=1}catch(e){}
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,15,17,.55)');g.addColorStop(.45,'rgba(14,15,17,.82)');g.addColorStop(1,'rgba(14,15,17,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -15,7 +15,7 @@ function firma(c,W,H){
   const [r,g,b]=hexRgb(ap.color);
   c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(72,H-118,46,4);
   c.font='500 30px Jost, sans-serif';c.fillStyle='#E7E8EA';c.textAlign='left';c.fillText('NEFRALIS',72,H-72);
-  c.font='italic 500 30px "Cormorant Garamond", Georgia, serif';c.fillStyle='#BCC0C6';c.textAlign='right';c.fillText('Don’t Be Afraid.',W-72,H-72);c.textAlign='left';
+  c.font='400 30px Jost, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';c.fillText('Don’t Be Afraid.',W-72,H-72);c.textAlign='left';
 }
 async function tarjetaRutina(r){
   const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
@@ -52,7 +52,7 @@ async function tarjetaSesion(s){
     c.font='400 24px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';const best=x.series.reduce((a,z)=>(rm(z.kg,z.reps)||0)>(rm(a.kg,a.reps)||0)?z:a,x.series[0]);
     c.fillText((best.kg?fmtKg(best.kg)+' kg × ':'')+best.reps+(pr?'   PR':''),W-96,yy+51);c.textAlign='left';
     if(pr){c.fillStyle='#C9A96E';c.fillRect(72,yy+12,6,60)}});
-  if(s.nota){c.font='italic 500 34px "Cormorant Garamond", Georgia, serif';c.fillStyle='#E7E8EA';textoAjustado(c,`“${s.nota}”`,72,H-190,W-144,40,2)}
+  if(s.nota){c.font='400 34px Jost, sans-serif';c.fillStyle='#E7E8EA';textoAjustado(c,`“${s.nota}”`,72,H-190,W-144,40,2)}
   firma(c,W,H);return cv;
 }
 async function compartirImagen(cv,nombre){

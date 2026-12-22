@@ -7,7 +7,7 @@ para GitHub Pages y para cualquier alojamiento estático.
 """
 import os, glob, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import capas
+import podar
 
 web = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
@@ -24,12 +24,11 @@ BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_pa
 # no esperar por ellas. Su paquete sale de intro/ (ver LEEME) y lleva la huella de los archivos para no quedarse en caché.
 import hashlib, re
 huella = hashlib.sha1(b''.join(open(os.path.join(web, 'assets', 'intro', n), 'rb').read() for n in ('intro.js', 'contornos.webp', 'volumen.webp'))).hexdigest()[:8]
-# v10: la hoja nueva y la de las páginas sueltas salen de fuente/. La antigua va en la misma capa que el resto del CSS anterior.
+# v10: una sola hoja (fuente/nefralis.css) dentro de index.html. La de las páginas sueltas es esa misma, recortada a lo que usan, más fuente/sitio.css.
 escribe = lambda n, t: open(os.path.join(web, 'assets', n), 'w', encoding='utf8', newline='\n').write(t)
-escribe('nefralis.css', leer(os.path.join(fuente, 'nefralis.css')))
-escribe('sitio.css', '/* generada desde fuente/sitio.css por construir.py */\n' + capas.en_capas(leer(os.path.join(fuente, 'sitio.css')), 'viejo'))
-# sitio.css y sitio.js cambian con la web: llevan la huella de su contenido para que nadie se quede con los antiguos en caché
-vs = {n: '?v=' + hashlib.sha1(open(os.path.join(web, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('sitio.css', 'sitio.js', 'i18n.js')}
+escribe('sitio.css', podar.para_paginas())
+# sitio.js e i18n.js cambian con la web: llevan la huella de su contenido para que nadie se quede con los antiguos en caché
+vs = {n: '?v=' + hashlib.sha1(open(os.path.join(web, 'assets', n), 'rb').read()).hexdigest()[:8] for n in ('sitio.js', 'i18n.js')}
 # v9.3: multilenguaje (assets/i18n.js). La cabecera decide el idioma antes de pintar: ?lang=xx, el elegido antes o el del
 # navegador. Fuera del español, la página espera oculta (máx. 2,5 s) a su diccionario para no enseñar un parpadeo en español.
 def _huella_dic():
@@ -84,8 +83,6 @@ cabeza = f'''<!DOCTYPE html>
 <script>{umbral}</script>
 <link rel="preload" as="image" href="assets/luz/busto.webp" media="(min-width:801px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/luz/busto-m.webp" media="(max-width:800px)" fetchpriority="high">
-<link rel="preload" href="assets/sitio.css{vs['sitio.css']}" as="style">
-<link rel="stylesheet" href="assets/sitio.css{vs['sitio.css']}" media="print" id="sitioCss">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/jost-normal-6.woff2" crossorigin>
@@ -97,8 +94,7 @@ partes = [
     cabeza + sello,
     '<style>\n' + leer(os.path.join(fuente, 'nefralis.css')) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
     leer(os.path.join(fuente, 'body.html')),
-    '\n<script>(()=>{const l=document.getElementById("sitioCss");const on=()=>{l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})()</script>\n'
-    '<script src="assets/i18n.js' + vs['i18n.js'] + '" defer></script>\n<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
+    '\n<script src="assets/i18n.js' + vs['i18n.js'] + '" defer></script>\n<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
 ]
 # v8.5: el código y los datos van en assets/app.js (defer): el HTML pesa ~350 KB menos de lo que hay que analizar antes de
 # pintar, y el navegador guarda el script en caché entre visitas. La huella de su contenido evita versiones viejas.

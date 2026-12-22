@@ -1,47 +1,35 @@
 [
 [
-"{n} g",
-9889
+"{n} kg",
+4013
 ],
 [
-"{n} kg",
-4073
+"{n} g",
+2821
 ],
 [
 "<A>{n}</A> kcal",
 562
 ],
 [
-"Ejercicios",
-550
-],
-[
-"Rutinas",
-543
-],
-[
-"top {n} %",
-540
-],
-[
-"Calorías",
-532
-],
-[
 "La app",
 486
 ],
 [
-"Barra",
-443
+"Ejercicios",
+388
+],
+[
+"Calorías",
+370
 ],
 [
 "Tabla",
-404
+368
 ],
 [
-"Peso corporal",
-399
+"Rutinas",
+341
 ],
 [
 "Athletes",
@@ -52,6 +40,10 @@
 332
 ],
 [
+"Barra",
+328
+],
+[
 "NEFRALIS",
 324
 ],
@@ -60,20 +52,16 @@
 324
 ],
 [
-"Mancuernas",
-298
-],
-[
-"Máquina",
-256
+"Peso corporal",
+311
 ],
 [
 "{n} reps",
-239
+231
 ],
 [
-"Polea",
-237
+"Mancuernas",
+209
 ],
 [
 "Nivel medio",
@@ -88,36 +76,28 @@
 181
 ],
 [
-"kcal",
-181
-],
-[
-"Proteína",
-181
-],
-[
-"Hidratos",
-181
-],
-[
-"Grasa",
-181
+"{n} min",
+180
 ],
 [
 "Nefralis",
 179
 ],
 [
-"Aprendiz",
+"Máquina",
 179
 ],
 [
-"Ejercicio",
+"Polea",
 165
 ],
 [
-"{n} min",
-165
+"Entrenadores",
+163
+],
+[
+"Gimnasios",
+163
 ],
 [
 "Saltar al contenido",
@@ -125,6 +105,10 @@
 ],
 [
 "Nefralis, inicio",
+162
+],
+[
+"Buscar",
 162
 ],
 [
@@ -136,6 +120,22 @@
 162
 ],
 [
+"Taller",
+162
+],
+[
+"La marca",
+162
+],
+[
+"Precios",
+162
+],
+[
+"Versiones",
+162
+],
+[
 "Privacidad",
 162
 ],
@@ -144,84 +144,72 @@
 162
 ],
 [
-"Centurión",
-157
-],
-[
-"Hoplita",
-156
-],
-[
-"Gladiador",
-156
-],
-[
-"Espartano",
-156
-],
-[
-"Iniciado",
-150
-],
-[
-"Titán",
-145
-],
-[
 "Preguntas frecuentes",
 142
 ],
 [
-"g",
+"kcal",
 135
 ],
 [
-"{n}<A>g</A>",
+"Proteína",
 135
+],
+[
+"Hidratos",
+135
+],
+[
+"Grasa",
+135
+],
+[
+"Ejercicio",
+129
 ],
 [
 "Hombre",
-123
+122
 ],
 [
 "Mujer",
-123
+122
 ],
 [
-"Material",
-107
+"Aprendiz",
+120
 ],
 [
-"Discípulo",
-104
+"Hoplita",
+110
 ],
 [
-"Legionario",
-97
+"Gladiador",
+110
 ],
 [
-"{n} kcal",
+"Centurión",
+108
+],
+[
+"Espartano",
+108
+],
+[
+"Iniciado",
+105
+],
+[
+"Titán",
 95
 ],
 [
 "kg",
-93
+92
 ],
 [
 "Superas al <A>{n} %</A> de quienes entrenan",
 92
-],
-[
-"Pretoriano",
-92
-],
-[
-"Héroe",
-91
-],
-[
-"Semidiós",
-91
 ],
 [
 "Nivel medio · hombre {n} kg",
@@ -248,16 +236,12 @@
 90
 ],
 [
-"Otro material",
-86
-],
-[
 "{n} s",
 75
 ],
 [
-"· {n} ejercicios",
-73
+"Otro material",
+68
 ],
 [
 "Iniciado: {n} kg",
@@ -328,27 +312,35 @@
 56
 ],
 [
-"Multipower",
-50
+"Legionario",
+49
 ],
 [
-"Kettlebell",
-50
-],
-[
-"Sexo",
-47
+"Tren superior",
+48
 ],
 [
 "Cargando…",
 47
 ],
 [
+"Clasificaciones",
+46
+],
+[
 "Alimentos con más proteína",
 46
 ],
 [
+"Más proteína por caloría",
+46
+],
+[
 "Alimentos bajos en calorías",
+46
+],
+[
+"Alimentos con más calorías",
 46
 ],
 [
@@ -360,11 +352,39 @@
 46
 ],
 [
+"Alimentos ricos en calcio",
+46
+],
+[
+"Alimentos ricos en potasio",
+46
+],
+[
+"Alimentos ricos en magnesio",
+46
+],
+[
+"Alimentos con vitamina C",
+46
+],
+[
+"Dulces y bebidas: cuánto azúcar tienen",
+46
+],
+[
+"Alimentos ricos en hidratos",
+46
+],
+[
 "¿Qué nivel tienes?",
 46
 ],
 [
 "Tu nivel de fuerza",
+46
+],
+[
+"Sexo",
 46
 ],
 [
@@ -388,6 +408,18 @@
 46
 ],
 [
+"Discípulo",
+46
+],
+[
+"Pretoriano",
+46
+],
+[
+"Semidiós",
+46
+],
+[
 "Valor nutricional por {n} g",
 45
 ],
@@ -396,15 +428,11 @@
 45
 ],
 [
-"Energía",
-45
-],
-[
-"{n} g de proteína por cada {n} kcal",
-45
-],
-[
 "Cantidad",
+45
+],
+[
+"{n} kcal",
 45
 ],
 [
@@ -432,15 +460,11 @@
 45
 ],
 [
-"Por {n} g, de menos a más calorías.",
+"Por {n} g, de menos a más calorías. Ocupa el puesto {n} de {n}.",
 45
 ],
 [
 "Alimento",
-45
-],
-[
-"Analizar una comida completa",
 45
 ],
 [
@@ -456,11 +480,7 @@
 45
 ],
 [
-"{n}<A>kcal</A>",
-45
-],
-[
-"Estimación del gasto total para una persona de <A>{n}</A> kg, con los valores MET del Compendio de Actividades Físicas. Cambia los gramos en la calculadora de arriba y se recalcula. No es una cuenta que haya que saldar: sirve para hacerse una idea de la energía.",
+"Estimación del gasto total para una persona de <A>{n}</A> kg, con los valores MET del Compendio de Actividades Físicas.",
 45
 ],
 [
@@ -484,11 +504,11 @@
 45
 ],
 [
-"Todos los ejercicios",
+"Héroe",
 45
 ],
 [
-"Mapa muscular interactivo",
+"Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.",
 45
 ],
 [
@@ -548,10 +568,6 @@
 43
 ],
 [
-"USDA FoodData Central, n.º {n}",
-43
-],
-[
 "Valores del alimento tal y como se come. Fuente: <A>USDA FoodData Central, n.º {n}</A> (SR Legacy, dominio público).",
 43
 ],
@@ -572,12 +588,8 @@
 38
 ],
 [
-"Bloque",
-36
-],
-[
-"Series × reps",
-36
+"Kettlebell",
+37
 ],
 [
 "Potencia",
@@ -588,15 +600,15 @@
 36
 ],
 [
-"Tren superior",
-36
-],
-[
 "Hombros",
 36
 ],
 [
 "Azúcares",
+33
+],
+[
+"Multipower",
 33
 ],
 [
@@ -640,10 +652,6 @@
 31
 ],
 [
-"Redondeado a medio kilo. Para repeticiones distintas de {n}, usa la calculadora de arriba: estima tu {n}RM.",
-31
-],
-[
 "Según los escalones de Nefralis, un hombre de {n} kg entra en el nivel medio (Hoplita, la mitad de quienes entrenan) con un {n}RM de {n} kg y una mujer de {n} kg con {n} kg. Un nivel alto (Gladiador, top {n} %) empieza en {n} kg y {n} kg.",
 31
 ],
@@ -653,10 +661,6 @@
 ],
 [
 "Con la fórmula de Epley, la misma que usa la app: peso × ({n} + repeticiones / {n}). Con {n} repetición, el {n}RM es el propio peso. Cuantas menos repeticiones, más fiable es la estimación.",
-31
-],
-[
-"<A>La columna «Tú» usa los datos de la calculadora.</A> Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.",
 31
 ],
 [
@@ -780,8 +784,24 @@
 22
 ],
 [
+"Cardio",
+22
+],
+[
 "Siguiente: <A>Discípulo</A>, a {n} kg de {n}RM",
 22
+],
+[
+"Sobrecarga progresiva",
+21
+],
+[
+"Volumen",
+21
+],
+[
+"Frecuencia",
+21
 ],
 [
 "Cuello",
@@ -796,19 +816,55 @@
 21
 ],
 [
-"Cardio",
-21
-],
-[
-"Sobrecarga progresiva",
+"Esfuerzo y RIR",
 20
 ],
 [
-"Volumen",
+"Repeticiones y carga",
 20
 ],
 [
-"Frecuencia",
+"Descanso entre series",
+20
+],
+[
+"Selección de ejercicios",
+20
+],
+[
+"Técnica y rango de movimiento",
+20
+],
+[
+"Recuperación",
+20
+],
+[
+"Constancia",
+20
+],
+[
+"Tu primer día en el gimnasio",
+20
+],
+[
+"Calentamiento general",
+20
+],
+[
+"Cómo elegir el peso la primera vez",
+20
+],
+[
+"Volver tras un parón",
+20
+],
+[
+"Entrenar con poco tiempo",
+20
+],
+[
+"Cuándo hacer una descarga",
 20
 ],
 [
@@ -824,67 +880,23 @@
 19
 ],
 [
+"Mitos",
+19
+],
+[
 "Saltos al cajón",
 19
 ],
 [
-"Dominadas",
+"Todos los ejercicios, por músculo",
 19
 ],
 [
-"Esfuerzo y RIR",
+"Principios y guías",
 18
 ],
 [
-"Repeticiones y carga",
-18
-],
-[
-"Descanso entre series",
-18
-],
-[
-"Selección de ejercicios",
-18
-],
-[
-"Técnica y rango de movimiento",
-18
-],
-[
-"Recuperación",
-18
-],
-[
-"Constancia",
-18
-],
-[
-"Tu primer día en el gimnasio",
-18
-],
-[
-"Calentamiento general",
-18
-],
-[
-"Cómo elegir el peso la primera vez",
-18
-],
-[
-"Volver tras un parón",
-18
-],
-[
-"Entrenar con poco tiempo",
-18
-],
-[
-"Cuándo hacer una descarga",
-18
-],
-[
-"Mitos",
+"Dominadas",
 18
 ],
 [
@@ -896,11 +908,11 @@
 18
 ],
 [
-"Abductores",
+"Aductores",
 18
 ],
 [
-"Entra en cada uno para ver su técnica, sus variantes y la tabla completa de escalones con tu peso.",
+"Abductores",
 18
 ],
 [
@@ -920,23 +932,15 @@
 18
 ],
 [
-"Sentadilla búlgara",
-17
-],
-[
 "Balanceo con kettlebell",
 17
 ],
 [
-"Aductores",
+"Sentadilla búlgara",
 17
 ],
 [
 "Peso muerto rumano",
-16
-],
-[
-"width={n}",
 16
 ],
 [
@@ -948,7 +952,7 @@
 16
 ],
 [
-"{n} ejercicios →",
+"{n} ejercicios",
 16
 ],
 [
@@ -972,19 +976,15 @@
 16
 ],
 [
+"Material",
+16
+],
+[
 "Revisión",
 16
 ],
 [
 "Indicaciones generales, pendientes de revisión por un profesional cualificado.",
-16
-],
-[
-"Tu copia",
-16
-],
-[
-"Al abrirla en el generador creas tu copia: lo que cambies es tuyo y no toca la plantilla. Compartir una rutina nunca publica tu historial.",
 16
 ],
 [
@@ -1004,63 +1004,15 @@
 16
 ],
 [
-"Compota de manzana",
-15
-],
-[
-"Dátiles",
-15
-],
-[
-"Frambuesas",
-15
-],
-[
-"Higo chumbo",
-15
-],
-[
-"Macedonia en almíbar",
-15
-],
-[
-"Manzana",
-15
-],
-[
-"Naranja",
-15
-],
-[
-"Níspero",
-15
-],
-[
-"Plátano macho",
-15
-],
-[
-"Tamarindo",
-15
-],
-[
-"Zumo de piña",
-15
-],
-[
-"{n} h {n} min",
-15
-],
-[
 "Burpees",
 15
 ],
 [
-"Con máquina <A>· {n}</A>",
+"Con máquina <A>{n}</A>",
 15
 ],
 [
-"{n} sesiones · {n} ejercicios →",
+"{n} sesiones · {n} ejercicios",
 15
 ],
 [
@@ -1088,14 +1040,6 @@
 14
 ],
 [
-"Baremo propio de la app Nefralis, pensado para gente que entrena con regularidad: es una referencia orientativa, no un estudio de población. Cada cuerpo progresa a su ritmo.",
-14
-],
-[
-"Lo esencial del movimiento, en tres pasos.",
-14
-],
-[
 "Preparación",
 14
 ],
@@ -1108,15 +1052,15 @@
 14
 ],
 [
-"Con peso corporal <A>· {n}</A>",
+"Con peso corporal <A>{n}</A>",
 14
 ],
 [
-"Elevación de tibial",
+"Cuerpo completo",
 13
 ],
 [
-"Tren superior <A>· {n} ejercicios</A>",
+"Elevación de tibial",
 13
 ],
 [
@@ -1125,10 +1069,6 @@
 ],
 [
 "Rotación externa en polea",
-13
-],
-[
-"Plátano",
 13
 ],
 [
@@ -1148,24 +1088,12 @@
 13
 ],
 [
-"Con mancuernas <A>· {n}</A>",
+"Con mancuernas <A>{n}</A>",
 13
 ],
 [
-"Con barra <A>· {n}</A>",
+"Con barra <A>{n}</A>",
 13
-],
-[
-"Ver el plan →",
-12
-],
-[
-"Ajustar mi plan",
-12
-],
-[
-"Otros deportes",
-12
 ],
 [
 "Lo que pide tu deporte",
@@ -1180,15 +1108,23 @@
 12
 ],
 [
-"El plan, día a día",
+"Ajustar mi plan",
 12
 ],
 [
-"La fuerza se convierte en potencia: menos repeticiones, más intención y velocidad. Termina cada serie con {n} repeticiones en reserva y haz la potencia al principio, fresco.",
+"Otros deportes",
 12
 ],
 [
-"Indicaciones generales. Si tienes una lesión o dolor, consulta antes con un profesional.",
+"Pierna y potencia",
+12
+],
+[
+"Peso muerto con barra hexagonal",
+12
+],
+[
+"Termina cada serie con {n} repeticiones en reserva y haz la potencia al principio, fresco. Indicaciones generales: si tienes una lesión o dolor, consulta antes con un profesional.",
 12
 ],
 [
@@ -1208,18 +1144,6 @@
 12
 ],
 [
-"Pierna y potencia <A>· {n} ejercicios</A>",
-12
-],
-[
-"Cuerpo completo <A>· {n} ejercicios</A>",
-12
-],
-[
-"Peso muerto con barra hexagonal",
-12
-],
-[
 "Rueda abdominal de rodillas",
 12
 ],
@@ -1229,210 +1153,6 @@
 ],
 [
 "Giro ruso con mancuerna",
-12
-],
-[
-"Albaricoque",
-12
-],
-[
-"Arándanos",
-12
-],
-[
-"Arándanos rojos",
-12
-],
-[
-"Arándanos rojos secos",
-12
-],
-[
-"Caqui",
-12
-],
-[
-"Carambola",
-12
-],
-[
-"Cerezas",
-12
-],
-[
-"Chirimoya",
-12
-],
-[
-"Ciruela",
-12
-],
-[
-"Ciruelas pasas",
-12
-],
-[
-"Coco",
-12
-],
-[
-"Fresas",
-12
-],
-[
-"Granada",
-12
-],
-[
-"Grosellas",
-12
-],
-[
-"Grosellas negras",
-12
-],
-[
-"Guayaba",
-12
-],
-[
-"Higos",
-12
-],
-[
-"Higos secos",
-12
-],
-[
-"Kiwi",
-12
-],
-[
-"Kiwi amarillo",
-12
-],
-[
-"Kumquat",
-12
-],
-[
-"Lichi",
-12
-],
-[
-"Lima",
-12
-],
-[
-"Limón",
-12
-],
-[
-"Mandarina",
-12
-],
-[
-"Mango",
-12
-],
-[
-"Manzana deshidratada",
-12
-],
-[
-"Maracuyá",
-12
-],
-[
-"Melocotón",
-12
-],
-[
-"Melocotón en almíbar",
-12
-],
-[
-"Melón",
-12
-],
-[
-"Membrillo",
-12
-],
-[
-"Moras",
-12
-],
-[
-"Moras de morera",
-12
-],
-[
-"Nectarina",
-12
-],
-[
-"Orejones",
-12
-],
-[
-"Papaya",
-12
-],
-[
-"Pasas",
-12
-],
-[
-"Pera",
-12
-],
-[
-"Piña",
-12
-],
-[
-"Piña en su jugo",
-12
-],
-[
-"Plátano deshidratado",
-12
-],
-[
-"Pomelo",
-12
-],
-[
-"Sandía",
-12
-],
-[
-"Uva espina",
-12
-],
-[
-"Uvas",
-12
-],
-[
-"Zumo de limón",
-12
-],
-[
-"Zumo de manzana",
-12
-],
-[
-"Zumo de pomelo",
-12
-],
-[
-"Zumo de uva",
-12
-],
-[
-"Ver la tabla →",
 12
 ],
 [
@@ -1468,10 +1188,6 @@
 12
 ],
 [
-"El gesto es el mismo; con carga, el peso depende de lo que uses.",
-12
-],
-[
 "Variantes con peso corporal",
 12
 ],
@@ -1480,23 +1196,15 @@
 12
 ],
 [
-"ver la rutina",
+"Con polea <A>{n}</A>",
 12
-],
-[
-"{n} sesiones · ver la rutina",
-12
-],
-[
-"Con polea <A>· {n}</A>",
-12
-],
-[
-"Cargada de potencia",
-11
 ],
 [
 "Dominadas agarre neutro",
+11
+],
+[
+"Cargada de potencia",
 11
 ],
 [
@@ -1504,75 +1212,11 @@
 11
 ],
 [
-"Pan integral",
-11
-],
-[
-"Cilantro",
-11
-],
-[
-"Diente de león",
-11
-],
-[
-"Pak choi",
-11
-],
-[
-"Rúcula",
-11
-],
-[
-"Shiitake",
-11
-],
-[
-"Tomate seco",
-11
-],
-[
-"Zumo de tomate",
-11
-],
-[
-"Barrita de cereales",
-11
-],
-[
-"Bebida energética",
-11
-],
-[
-"Brownie",
-11
-],
-[
-"Café instantáneo",
-11
-],
-[
-"Horchata",
-11
-],
-[
-"Magdalenas",
-11
-],
-[
-"Nachos",
-11
-],
-[
-"frutas",
-11
-],
-[
 "Frutas: comparativa",
 11
 ],
 [
-"Dentro de <A>frutas</A> ocupa el puesto {n} de {n} de menos a más calorías.",
+"Frutas ({n})",
 11
 ],
 [
@@ -1596,10 +1240,6 @@
 11
 ],
 [
-"Leer →",
-10
-],
-[
 "Qué dice la evidencia",
 10
 ],
@@ -1612,7 +1252,7 @@
 10
 ],
 [
-"Press banca con mancuernas",
+"Sentadilla frontal",
 10
 ],
 [
@@ -1620,31 +1260,7 @@
 10
 ],
 [
-"Sentadilla frontal",
-10
-],
-[
-"Arroz glutinoso",
-10
-],
-[
-"Arroz vaporizado",
-10
-],
-[
-"Avena cocida",
-10
-],
-[
-"Ñame",
-10
-],
-[
-"Tortitas de arroz",
-10
-],
-[
-"({n} g)",
+"Press banca con mancuernas",
 10
 ],
 [
@@ -1684,7 +1300,7 @@
 10
 ],
 [
-"Por si no tienes barra o no está libre. El gesto es el mismo; el peso cambia según el material.",
+"Para abdominales, con otro movimiento",
 10
 ],
 [
@@ -1692,11 +1308,7 @@
 10
 ],
 [
-"Para abdominales, con otro movimiento",
-10
-],
-[
-"Con multipower <A>· {n}</A>",
+"Con multipower <A>{n}</A>",
 10
 ],
 [
@@ -1712,7 +1324,7 @@
 10
 ],
 [
-"Sentadilla trasera con barra",
+"Cargada colgante",
 9
 ],
 [
@@ -1720,11 +1332,15 @@
 9
 ],
 [
+"Sentadilla trasera con barra",
+9
+],
+[
 "Empuje de cadera con barra",
 9
 ],
 [
-"Cargada colgante",
+"También:",
 9
 ],
 [
@@ -1749,10 +1365,6 @@
 ],
 [
 "Peso muerto sumo con déficit",
-9
-],
-[
-"En diseño",
 9
 ],
 [
@@ -1788,647 +1400,11 @@
 8
 ],
 [
-"Caracoles",
+"Frambuesas",
 8
 ],
 [
-"Mejillones",
-8
-],
-[
-"Rape",
-8
-],
-[
-"Sepia",
-8
-],
-[
-"Arroz blanco",
-8
-],
-[
-"Avena",
-8
-],
-[
-"Acelgas",
-8
-],
-[
-"Aguacate",
-8
-],
-[
-"Ajo",
-8
-],
-[
-"Albahaca",
-8
-],
-[
-"Alcachofa",
-8
-],
-[
-"Alcaparras",
-8
-],
-[
-"Alga nori",
-8
-],
-[
-"Alga wakame",
-8
-],
-[
-"Apio",
-8
-],
-[
-"Berenjena",
-8
-],
-[
-"Berros",
-8
-],
-[
-"Brócoli",
-8
-],
-[
-"Brotes de bambú",
-8
-],
-[
-"Brotes de soja",
-8
-],
-[
-"Calabacín",
-8
-],
-[
-"Calabaza",
-8
-],
-[
-"Canela",
-8
-],
-[
-"Canónigos",
-8
-],
-[
-"Cardo",
-8
-],
-[
-"Castañas de agua",
-8
-],
-[
-"Cebolla",
-8
-],
-[
-"Cebolleta",
-8
-],
-[
-"Chalota",
-8
-],
-[
-"Champiñón portobello",
-8
-],
-[
-"Champiñones",
-8
-],
-[
-"Chirivía",
-8
-],
-[
-"Chucrut",
-8
-],
-[
-"Col",
-8
-],
-[
-"Coles de Bruselas",
-8
-],
-[
-"Coliflor",
-8
-],
-[
-"Colinabo",
-8
-],
-[
-"Comino",
-8
-],
-[
-"Concentrado de tomate",
-8
-],
-[
-"Cúrcuma",
-8
-],
-[
-"Endibia",
-8
-],
-[
-"Espárragos",
-8
-],
-[
-"Espinacas",
-8
-],
-[
-"Espinacas crudas",
-8
-],
-[
-"Espirulina",
-8
-],
-[
-"Grelos",
-8
-],
-[
-"Guisantes",
-8
-],
-[
-"Hinojo",
-8
-],
-[
-"Jalapeño",
-8
-],
-[
-"Jengibre",
-8
-],
-[
-"Judías verdes",
-8
-],
-[
-"Kale",
-8
-],
-[
-"Lechuga",
-8
-],
-[
-"Lechuga iceberg",
-8
-],
-[
-"Maíz",
-8
-],
-[
-"Menestra",
-8
-],
-[
-"Menta",
-8
-],
-[
-"Nabo",
-8
-],
-[
-"Okra",
-8
-],
-[
-"Orégano",
-8
-],
-[
-"Palmito",
-8
-],
-[
-"Pepinillos",
-8
-],
-[
-"Pepino",
-8
-],
-[
-"Perejil",
-8
-],
-[
-"Pimentón",
-8
-],
-[
-"Pimienta negra",
-8
-],
-[
-"Pimiento",
-8
-],
-[
-"Pimiento amarillo",
-8
-],
-[
-"Pimiento asado",
-8
-],
-[
-"Pimiento verde",
-8
-],
-[
-"Puerro",
-8
-],
-[
-"Rábano",
-8
-],
-[
-"Remolacha",
-8
-],
-[
-"Setas de ostra",
-8
-],
-[
-"Tomate",
-8
-],
-[
-"Tomate triturado",
-8
-],
-[
-"Zanahoria",
-8
-],
-[
-"Zanahoria cocida",
-8
-],
-[
-"Agua de coco",
-8
-],
-[
-"Arroz con leche",
-8
-],
-[
-"Azúcar",
-8
-],
-[
-"Azúcar moreno",
-8
-],
-[
-"Bebida de almendra",
-8
-],
-[
-"Bebida de soja",
-8
-],
-[
-"Bechamel",
-8
-],
-[
-"Bizcocho",
-8
-],
-[
-"Cacao en polvo",
-8
-],
-[
-"Café solo",
-8
-],
-[
-"Caldo de pollo",
-8
-],
-[
-"Caldo de verduras",
-8
-],
-[
-"Caramelos",
-8
-],
-[
-"Cerveza",
-8
-],
-[
-"Cerveza light",
-8
-],
-[
-"Chicle",
-8
-],
-[
-"Chocolate blanco",
-8
-],
-[
-"Chocolate con leche",
-8
-],
-[
-"Chocolate negro",
-8
-],
-[
-"Crema de cacao",
-8
-],
-[
-"Crema de champiñones",
-8
-],
-[
-"Croissant",
-8
-],
-[
-"Donut",
-8
-],
-[
-"Dulce de leche",
-8
-],
-[
-"Galletas",
-8
-],
-[
-"Galletas con pepitas de chocolate",
-8
-],
-[
-"Galletas de avena",
-8
-],
-[
-"Galletas saladas",
-8
-],
-[
-"Gaseosa de limón",
-8
-],
-[
-"Gelatina",
-8
-],
-[
-"Ginebra",
-8
-],
-[
-"Gominolas",
-8
-],
-[
-"Helado",
-8
-],
-[
-"Hojaldre",
-8
-],
-[
-"Kétchup",
-8
-],
-[
-"Leche de coco",
-8
-],
-[
-"Licor de café",
-8
-],
-[
-"Limonada",
-8
-],
-[
-"Manzanilla",
-8
-],
-[
-"Mayonesa",
-8
-],
-[
-"Melaza",
-8
-],
-[
-"Mermelada",
-8
-],
-[
-"Miel",
-8
-],
-[
-"Mostaza",
-8
-],
-[
-"Natillas",
-8
-],
-[
-"Nubes",
-8
-],
-[
-"Patatas chips",
-8
-],
-[
-"Pesto",
-8
-],
-[
-"Proteína en polvo",
-8
-],
-[
-"Refresco",
-8
-],
-[
-"Refresco de cola light",
-8
-],
-[
-"Ron",
-8
-],
-[
-"Sal",
-8
-],
-[
-"Salsa barbacoa",
-8
-],
-[
-"Salsa césar",
-8
-],
-[
-"Salsa de soja",
-8
-],
-[
-"Salsa de tomate",
-8
-],
-[
-"Salsa ranch",
-8
-],
-[
-"Salsa rosa",
-8
-],
-[
-"Salsa teriyaki",
-8
-],
-[
-"Salsa worcestershire",
-8
-],
-[
-"Sirope de agave",
-8
-],
-[
-"Sirope de arce",
-8
-],
-[
-"Sirope de chocolate",
-8
-],
-[
-"Sopa de fideos",
-8
-],
-[
-"Sopa de tomate",
-8
-],
-[
-"Sorbete",
-8
-],
-[
-"Tabasco",
-8
-],
-[
-"Tarta de chocolate",
-8
-],
-[
-"Tarta de manzana",
-8
-],
-[
-"Tarta de queso",
-8
-],
-[
-"Té",
-8
-],
-[
-"Té verde",
-8
-],
-[
-"Tónica",
-8
-],
-[
-"Vinagre",
-8
-],
-[
-"Vinagre balsámico",
-8
-],
-[
-"Vinagreta",
-8
-],
-[
-"Vino",
-8
-],
-[
-"Vino blanco",
-8
-],
-[
-"Vodka",
-8
-],
-[
-"Whisky",
-8
-],
-[
-"Yogur helado",
-8
-],
-[
-"Zumo de naranja",
+"Manzana",
 8
 ],
 [
@@ -2516,7 +1492,7 @@
 8
 ],
 [
-"Con otro material <A>· {n}</A>",
+"Con otro material <A>{n}</A>",
 8
 ],
 [
@@ -2524,19 +1500,11 @@
 8
 ],
 [
-"Ya en la app",
-8
-],
-[
-"Lo estamos probando",
-8
-],
-[
-"Curl nórdico",
+"Press de hombro con mancuernas",
 7
 ],
 [
-"Press de hombro con mancuernas",
+"Curl nórdico",
 7
 ],
 [
@@ -2568,251 +1536,11 @@
 7
 ],
 [
-"Queso fontina",
+"Naranja",
 7
 ],
 [
-"Queso roquefort",
-7
-],
-[
-"Yogur desnatado",
-7
-],
-[
-"Amaranto",
-7
-],
-[
-"Arroz crudo",
-7
-],
-[
-"Arroz integral",
-7
-],
-[
-"Arroz salvaje",
-7
-],
-[
-"Bagel",
-7
-],
-[
-"Boniato",
-7
-],
-[
-"Bulgur",
-7
-],
-[
-"Cebada",
-7
-],
-[
-"Cereales",
-7
-],
-[
-"Cuscús",
-7
-],
-[
-"Espelta",
-7
-],
-[
-"Fideos chinos",
-7
-],
-[
-"Fideos de arroz",
-7
-],
-[
-"Fideos de huevo",
-7
-],
-[
-"Germen de trigo",
-7
-],
-[
-"Gofre",
-7
-],
-[
-"Granola",
-7
-],
-[
-"Harina de garbanzo",
-7
-],
-[
-"Harina de trigo",
-7
-],
-[
-"Harina integral",
-7
-],
-[
-"Kamut",
-7
-],
-[
-"Maicena",
-7
-],
-[
-"Mijo",
-7
-],
-[
-"Muffin inglés",
-7
-],
-[
-"Palomitas",
-7
-],
-[
-"Pan blanco",
-7
-],
-[
-"Pan de avena",
-7
-],
-[
-"Pan de centeno",
-7
-],
-[
-"Pan de hamburguesa",
-7
-],
-[
-"Pan de maíz",
-7
-],
-[
-"Pan de pita",
-7
-],
-[
-"Pan multicereales",
-7
-],
-[
-"Pan sin gluten",
-7
-],
-[
-"Pasta",
-7
-],
-[
-"Pasta cruda",
-7
-],
-[
-"Pasta fresca",
-7
-],
-[
-"Pasta integral",
-7
-],
-[
-"Patata cocida",
-7
-],
-[
-"Patata cruda",
-7
-],
-[
-"Patatas asadas",
-7
-],
-[
-"Patatas fritas",
-7
-],
-[
-"Patatas fritas de horno",
-7
-],
-[
-"Pizza",
-7
-],
-[
-"Polenta",
-7
-],
-[
-"Puré de patatas",
-7
-],
-[
-"Quinoa",
-7
-],
-[
-"Salvado de avena",
-7
-],
-[
-"Salvado de trigo",
-7
-],
-[
-"Sémola",
-7
-],
-[
-"Soba",
-7
-],
-[
-"Taro",
-7
-],
-[
-"Teff",
-7
-],
-[
-"Tortilla de maíz",
-7
-],
-[
-"Tortilla de trigo",
-7
-],
-[
-"Tortitas",
-7
-],
-[
-"Tostada",
-7
-],
-[
-"Trigo sarraceno",
-7
-],
-[
-"Yuca",
-7
-],
-[
-"dulces, bebidas y otros",
+"Níspero",
 7
 ],
 [
@@ -2820,11 +1548,7 @@
 7
 ],
 [
-"Dentro de <A>dulces, bebidas y otros</A> ocupa el puesto {n} de {n} de menos a más calorías.",
-7
-],
-[
-"verduras",
+"Dulces, bebidas y otros ({n})",
 7
 ],
 [
@@ -2832,11 +1556,7 @@
 7
 ],
 [
-"Dentro de <A>verduras</A> ocupa el puesto {n} de {n} de menos a más calorías.",
-7
-],
-[
-"Sentadilla",
+"Verduras ({n})",
 7
 ],
 [
@@ -2920,15 +1640,11 @@
 7
 ],
 [
-"{n} pasos →",
+"{n} pasos",
 6
 ],
 [
 "Paso a paso",
-6
-],
-[
-"Pruébalo:",
 6
 ],
 [
@@ -2964,23 +1680,23 @@
 6
 ],
 [
-"Alubias en salsa de tomate",
+"Albaricoque",
 6
 ],
 [
-"Azukis",
+"Piña",
 6
 ],
 [
-"Espaguetis a la boloñesa",
+"Plátano macho",
 6
 ],
 [
-"Lentejas guisadas",
+"Tamarindo",
 6
 ],
 [
-"cereales, pan y féculas",
+"Zumo de piña",
 6
 ],
 [
@@ -2988,15 +1704,7 @@
 6
 ],
 [
-"Dentro de <A>cereales, pan y féculas</A> ocupa el puesto {n} de {n} de menos a más calorías.",
-6
-],
-[
-"Press banca",
-6
-],
-[
-"Press militar",
+"Cereales, pan y féculas ({n})",
 6
 ],
 [
@@ -3196,7 +1904,7 @@
 6
 ],
 [
-"Con kettlebell <A>· {n}</A>",
+"Con kettlebell <A>{n}</A>",
 6
 ],
 [
@@ -3213,6 +1921,10 @@
 ],
 [
 "Comba",
+6
+],
+[
+"Sentadilla",
 6
 ],
 [
@@ -3248,195 +1960,95 @@
 5
 ],
 [
-"Pollo picado",
+"Caracoles",
 5
 ],
 [
-"Abadejo",
+"Mejillones",
 5
 ],
 [
-"Almejas",
+"Rape",
 5
 ],
 [
-"Anchoas",
+"Sepia",
 5
 ],
 [
-"Anguila",
+"Queso fontina",
 5
 ],
 [
-"Arenque",
+"Queso roquefort",
 5
 ],
 [
-"Arenque ahumado",
+"Arroz glutinoso",
 5
 ],
 [
-"Atún en aceite",
+"Arroz vaporizado",
 5
 ],
 [
-"Atún en lata",
+"Ñame",
 5
 ],
 [
-"Atún fresco",
+"Pan integral",
 5
 ],
 [
-"Bacalao salado",
+"Cilantro",
 5
 ],
 [
-"Bogavante",
+"Diente de león",
 5
 ],
 [
-"Bonito en lata",
+"Rúcula",
 5
 ],
 [
-"Boquerones",
+"Shiitake",
 5
 ],
 [
-"Caballa",
+"Zumo de tomate",
 5
 ],
 [
-"Calamares",
+"Compota de manzana",
 5
 ],
 [
-"Cangrejo",
+"Dátiles",
 5
 ],
 [
-"Cangrejo de río",
+"Higo chumbo",
 5
 ],
 [
-"Carbonero",
+"Mandarina",
 5
 ],
 [
-"Carpa",
+"Barrita de cereales",
 5
 ],
 [
-"Caviar",
+"Nachos",
 5
 ],
 [
-"Esturión",
+"Espaguetis a la boloñesa",
 5
 ],
 [
-"Gambas",
-5
-],
-[
-"Langosta",
-5
-],
-[
-"Lenguado",
-5
-],
-[
-"Lubina",
-5
-],
-[
-"Lucio",
-5
-],
-[
-"Merluza",
-5
-],
-[
-"Mero",
-5
-],
-[
-"Ostras",
-5
-],
-[
-"Palitos de pescado",
-5
-],
-[
-"Perca",
-5
-],
-[
-"Pescado rebozado",
-5
-],
-[
-"Pez espada",
-5
-],
-[
-"Pulpo",
-5
-],
-[
-"Rodaballo",
-5
-],
-[
-"Salmón",
-5
-],
-[
-"Salmón ahumado",
-5
-],
-[
-"Salmón en lata",
-5
-],
-[
-"Salmón salvaje",
-5
-],
-[
-"Sardinas",
-5
-],
-[
-"Surimi",
-5
-],
-[
-"Tilapia",
-5
-],
-[
-"Trucha",
-5
-],
-[
-"Vieiras",
-5
-],
-[
-"Yogur natural",
-5
-],
-[
-"Semillas de calabaza",
-5
-],
-[
-"Pizza de pepperoni",
+"Lentejas guisadas",
 5
 ],
 [
@@ -3712,23 +2324,11 @@
 5
 ],
 [
-"Por si no tienes mancuernas o no está libre. El gesto es el mismo; el peso cambia según el material.",
-5
-],
-[
 "Variantes con mancuernas",
 5
 ],
 [
-"Por si no tienes polea o no está libre. El gesto es el mismo; el peso cambia según el material.",
-5
-],
-[
 "Calistenia — Avanzado",
-5
-],
-[
-"Rutinas con este ejercicio",
 5
 ],
 [
@@ -3768,6 +2368,14 @@
 5
 ],
 [
+"Press banca",
+5
+],
+[
+"Press militar",
+5
+],
+[
 "Los entrenamientos con el equipo siguen igual. Esto va aparte, en el gimnasio. Este es el plan de pretemporada, {n} días, nivel intermedio.",
 4
 ],
@@ -3784,179 +2392,123 @@
 4
 ],
 [
-"Batido de chocolate",
+"Pollo picado",
 4
 ],
 [
-"Crema agria",
+"Yogur desnatado",
 4
 ],
 [
-"Ghee",
+"Avena cocida",
 4
 ],
 [
-"Kéfir",
+"Teff",
 4
 ],
 [
-"Leche condensada",
+"Tortitas de arroz",
 4
 ],
 [
-"Leche de cabra",
+"Alubias en salsa de tomate",
 4
 ],
 [
-"Leche de oveja",
+"Azukis",
 4
 ],
 [
-"Leche desnatada",
+"Pak choi",
 4
 ],
 [
-"Leche en polvo",
+"Tomate seco",
 4
 ],
 [
-"Leche entera",
+"Arándanos rojos",
 4
 ],
 [
-"Leche evaporada",
+"Chirimoya",
 4
 ],
 [
-"Mantequilla",
+"Ciruelas pasas",
 4
 ],
 [
-"Mantequilla sin sal",
+"Granada",
 4
 ],
 [
-"Mozzarella",
+"Grosellas",
 4
 ],
 [
-"Mozzarella light",
+"Higos secos",
 4
 ],
 [
-"Nata",
+"Macedonia en almíbar",
 4
 ],
 [
-"Nata montada",
+"Manzana deshidratada",
 4
 ],
 [
-"Nata para cocinar",
+"Orejones",
 4
 ],
 [
-"Parmesano",
+"Pera",
 4
 ],
 [
-"Queso azul",
+"Plátano",
 4
 ],
 [
-"Queso brie",
+"Uva espina",
 4
 ],
 [
-"Queso camembert",
+"Semillas de calabaza",
 4
 ],
 [
-"Queso cheddar",
+"Bebida energética",
 4
 ],
 [
-"Queso cottage",
+"Brownie",
 4
 ],
 [
-"Queso cottage desnatado",
+"Café instantáneo",
 4
 ],
 [
-"Queso crema",
+"Donut",
 4
 ],
 [
-"Queso crema light",
+"Horchata",
 4
 ],
 [
-"Queso curado",
+"Magdalenas",
 4
 ],
 [
-"Queso de cabra",
+"Salsa ranch",
 4
 ],
 [
-"Queso edam",
-4
-],
-[
-"Queso emmental",
-4
-],
-[
-"Queso en lonchas light",
-4
-],
-[
-"Queso feta",
-4
-],
-[
-"Queso fresco",
-4
-],
-[
-"Queso gouda",
-4
-],
-[
-"Queso gruyère",
-4
-],
-[
-"Queso provolone",
-4
-],
-[
-"Ricotta",
-4
-],
-[
-"Suero de leche",
-4
-],
-[
-"Yogur de frutas",
-4
-],
-[
-"Yogur griego",
-4
-],
-[
-"Yogur griego desnatado",
-4
-],
-[
-"{n} g prot.",
-4
-],
-[
-"pescado y marisco",
+"Pizza de pepperoni",
 4
 ],
 [
@@ -3964,11 +2516,7 @@
 4
 ],
 [
-"Dentro de <A>pescado y marisco</A> ocupa el puesto {n} de {n} de menos a más calorías.",
-4
-],
-[
-"Peso muerto",
+"Pescado y marisco ({n})",
 4
 ],
 [
@@ -4388,15 +2936,7 @@
 4
 ],
 [
-"{n} rep",
-4
-],
-[
 "Para femoral, con otro movimiento",
-4
-],
-[
-"Por si no tienes multipower o no está libre. El gesto es el mismo; el peso cambia según el material.",
 4
 ],
 [
@@ -4409,10 +2949,6 @@
 ],
 [
 "Variaciones más exigentes con peso corporal. Requiere base previa.",
-4
-],
-[
-"Por si no tienes máquina o no está libre. El gesto es el mismo; el peso cambia según el material.",
 4
 ],
 [
@@ -4496,15 +3032,147 @@
 4
 ],
 [
-"Abrir →",
+"Abadejo",
 3
 ],
 [
-"Calculadora de {n}RM",
+"Bogavante",
 3
 ],
 [
-"Pechuga de pollo",
+"Cangrejo de río",
+3
+],
+[
+"Carpa",
+3
+],
+[
+"Gambas",
+3
+],
+[
+"Ostras",
+3
+],
+[
+"Pez espada",
+3
+],
+[
+"Pulpo",
+3
+],
+[
+"Rodaballo",
+3
+],
+[
+"Salmón salvaje",
+3
+],
+[
+"Surimi",
+3
+],
+[
+"Trucha",
+3
+],
+[
+"Queso azul",
+3
+],
+[
+"Queso cheddar",
+3
+],
+[
+"Queso curado",
+3
+],
+[
+"Queso edam",
+3
+],
+[
+"Queso emmental",
+3
+],
+[
+"Queso gouda",
+3
+],
+[
+"Queso gruyère",
+3
+],
+[
+"Queso provolone",
+3
+],
+[
+"Yogur natural",
+3
+],
+[
+"Amaranto",
+3
+],
+[
+"Arroz blanco",
+3
+],
+[
+"Arroz integral",
+3
+],
+[
+"Arroz salvaje",
+3
+],
+[
+"Avena",
+3
+],
+[
+"Boniato",
+3
+],
+[
+"Bulgur",
+3
+],
+[
+"Cebada",
+3
+],
+[
+"Fideos de arroz",
+3
+],
+[
+"Mijo",
+3
+],
+[
+"Patata cocida",
+3
+],
+[
+"Patatas asadas",
+3
+],
+[
+"Quinoa",
+3
+],
+[
+"Soba",
+3
+],
+[
+"Trigo sarraceno",
 3
 ],
 [
@@ -4516,14 +3184,6 @@
 3
 ],
 [
-"Alubias negras",
-3
-],
-[
-"Alubias pintas",
-3
-],
-[
 "Alubias rojas",
 3
 ],
@@ -4532,79 +3192,195 @@
 3
 ],
 [
-"Falafel",
-3
-],
-[
-"Frijoles refritos",
-3
-],
-[
-"Garbanzos",
-3
-],
-[
-"Garbanzos en conserva",
-3
-],
-[
 "Guisantes secos",
 3
 ],
 [
-"Habas",
+"Albahaca",
 3
 ],
 [
-"Harina de soja",
+"Alcachofa",
 3
 ],
 [
-"Hummus",
+"Alcaparras",
 3
 ],
 [
-"Judías mungo",
+"Alga wakame",
 3
 ],
 [
-"Lentejas",
+"Calabacín",
 3
 ],
 [
-"Lentejas rojas",
+"Castañas de agua",
 3
 ],
 [
-"Miso",
+"Col",
 3
 ],
 [
-"Natto",
+"Endibia",
 3
 ],
 [
-"Soja cocida",
+"Espinacas crudas",
 3
 ],
 [
-"Tempeh",
+"Lechuga",
 3
 ],
 [
-"Tofu",
+"Menestra",
 3
 ],
 [
-"Aceite de oliva",
+"Pepino",
 3
 ],
 [
-"Albóndigas",
+"Pimiento",
 3
 ],
 [
-"Arroz a la cubana",
+"Pimiento amarillo",
+3
+],
+[
+"Pimiento asado",
+3
+],
+[
+"Rábano",
+3
+],
+[
+"Remolacha",
+3
+],
+[
+"Arándanos",
+3
+],
+[
+"Ciruela",
+3
+],
+[
+"Maracuyá",
+3
+],
+[
+"Melocotón",
+3
+],
+[
+"Melocotón en almíbar",
+3
+],
+[
+"Melón",
+3
+],
+[
+"Moras",
+3
+],
+[
+"Moras de morera",
+3
+],
+[
+"Nectarina",
+3
+],
+[
+"Papaya",
+3
+],
+[
+"Pomelo",
+3
+],
+[
+"Zumo de manzana",
+3
+],
+[
+"Zumo de pomelo",
+3
+],
+[
+"Azúcar",
+3
+],
+[
+"Azúcar moreno",
+3
+],
+[
+"Bebida de soja",
+3
+],
+[
+"Chocolate con leche",
+3
+],
+[
+"Crema de cacao",
+3
+],
+[
+"Crema de champiñones",
+3
+],
+[
+"Galletas",
+3
+],
+[
+"Galletas con pepitas de chocolate",
+3
+],
+[
+"Galletas de avena",
+3
+],
+[
+"Nubes",
+3
+],
+[
+"Patatas chips",
+3
+],
+[
+"Pesto",
+3
+],
+[
+"Salsa de soja",
+3
+],
+[
+"Salsa de tomate",
+3
+],
+[
+"Tarta de chocolate",
+3
+],
+[
+"Tarta de queso",
+3
+],
+[
+"Zumo de naranja",
 3
 ],
 [
@@ -4612,43 +3388,7 @@
 3
 ],
 [
-"Bocadillo de calamares",
-3
-],
-[
-"Bocadillo de jamón",
-3
-],
-[
-"Bocadillo de tortilla",
-3
-],
-[
-"Calamares a la romana",
-3
-],
-[
 "Cocido madrileño",
-3
-],
-[
-"Croquetas",
-3
-],
-[
-"Empanada gallega",
-3
-],
-[
-"Ensaladilla rusa",
-3
-],
-[
-"Fabada",
-3
-],
-[
-"Flamenquín",
 3
 ],
 [
@@ -4656,19 +3396,7 @@
 3
 ],
 [
-"Gazpacho",
-3
-],
-[
-"Huevos rotos",
-3
-],
-[
 "Macarrones con tomate",
-3
-],
-[
-"Migas",
 3
 ],
 [
@@ -4676,35 +3404,7 @@
 3
 ],
 [
-"Pan con tomate",
-3
-],
-[
-"Patatas bravas",
-3
-],
-[
-"Pisto",
-3
-],
-[
-"Pollo al curry",
-3
-],
-[
-"Pulpo a la gallega",
-3
-],
-[
 "Salmorejo",
-3
-],
-[
-"Tortilla de patatas",
-3
-],
-[
-"lácteos",
 3
 ],
 [
@@ -4712,7 +3412,7 @@
 3
 ],
 [
-"Dentro de <A>lácteos</A> ocupa el puesto {n} de {n} de menos a más calorías.",
+"Lácteos ({n})",
 3
 ],
 [
@@ -5364,10 +4064,6 @@
 3
 ],
 [
-"Las plantillas de Nefralis que lo usan, con sus series día a día.",
-3
-],
-[
 "Sin material. Ideal para empezar usando peso corporal.",
 3
 ],
@@ -5508,11 +4204,11 @@
 3
 ],
 [
-"Trabajo de pies",
+"Esquivas y bloqueos",
 3
 ],
 [
-"Esquivas y bloqueos",
+"Trabajo de pies",
 3
 ],
 [
@@ -5529,6 +4225,10 @@
 ],
 [
 "Extensiones de tríceps",
+3
+],
+[
+"Peso muerto",
 3
 ],
 [
@@ -5600,111 +4300,7 @@
 2
 ],
 [
-"gimnasio",
-2
-],
-[
-"{n}RM",
-2
-],
-[
-"RIR",
-2
-],
-[
-"RPE",
-2
-],
-[
-"Serie efectiva",
-2
-],
-[
-"Tonelaje",
-2
-],
-[
-"Doble progresión",
-2
-],
-[
-"Split",
-2
-],
-[
-"Cuerpo completo",
-2
-],
-[
-"Torso / Pierna",
-2
-],
-[
-"Empuje / Tirón / Pierna",
-2
-],
-[
-"Compuesto",
-2
-],
-[
-"Aislamiento",
-2
-],
-[
-"Bisagra de cadera",
-2
-],
-[
-"Fallo muscular",
-2
-],
-[
-"Descarga",
-2
-],
-[
-"Superserie",
-2
-],
-[
-"Calentamiento",
-2
-],
-[
-"Rango de movimiento",
-2
-],
-[
-"Excéntrica",
-2
-],
-[
-"Concéntrica",
-2
-],
-[
-"PR",
-2
-],
-[
-"Racha",
-2
-],
-[
-"Gymbro",
-2
-],
-[
-"Principios y guías",
-2
-],
-[
-"Potencia de cadera que llega al puño",
-2
-],
-[
-"Hombros que aguantan todos los asaltos",
+"Calculadora de {n}RM",
 2
 ],
 [
@@ -5712,23 +4308,7 @@
 2
 ],
 [
-"Fuerza para controlar en el suelo",
-2
-],
-[
-"Potencia para derribar",
-2
-],
-[
 "Running",
-2
-],
-[
-"Una zancada elástica que gasta menos",
-2
-],
-[
-"Gemelos y sóleo que aguantan los kilómetros",
 2
 ],
 [
@@ -5736,23 +4316,7 @@
 2
 ],
 [
-"Fuerza de pierna en cada pedalada",
-2
-],
-[
-"Cadera y glúteo que empujan",
-2
-],
-[
 "Natación",
-2
-],
-[
-"Dorsales y espalda que tiran del agua",
-2
-],
-[
-"Hombros sanos tras miles de brazadas",
 2
 ],
 [
@@ -5760,23 +4324,7 @@
 2
 ],
 [
-"Aceleración y cambios de dirección",
-2
-],
-[
-"Isquios fuertes para el sprint",
-2
-],
-[
 "Baloncesto",
-2
-],
-[
-"Salto vertical",
-2
-],
-[
-"Frenadas y cambios de ritmo",
 2
 ],
 [
@@ -5784,23 +4332,7 @@
 2
 ],
 [
-"Una rotación de tronco potente",
-2
-],
-[
-"Hombro y codo que aguantan miles de golpes",
-2
-],
-[
 "Rugby",
-2
-],
-[
-"Fuerza máxima para el contacto",
-2
-],
-[
-"Potencia para placar y empujar",
 2
 ],
 [
@@ -5808,43 +4340,11 @@
 2
 ],
 [
-"Fuerza de agarre",
-2
-],
-[
-"Tracción con control",
-2
-],
-[
 "Velocidad y saltos",
 2
 ],
 [
-"Tobillos reactivos",
-2
-],
-[
-"Cadera potente para acelerar",
-2
-],
-[
 "Voleibol",
-2
-],
-[
-"Salto vertical repetido",
-2
-],
-[
-"Hombro para rematar y sacar",
-2
-],
-[
-"Isquiotibiales",
-2
-],
-[
-"Tendón de Aquiles",
 2
 ],
 [
@@ -5856,7 +4356,11 @@
 2
 ],
 [
-"Alitas de pollo",
+"Isquiotibiales",
+2
+],
+[
+"Tendón de Aquiles",
 2
 ],
 [
@@ -5864,91 +4368,7 @@
 2
 ],
 [
-"Bacon",
-2
-],
-[
-"Bacon de pavo",
-2
-],
-[
-"Bisonte",
-2
-],
-[
-"Cabrito",
-2
-],
-[
-"Callos",
-2
-],
-[
-"Carne en conserva",
-2
-],
-[
-"Carne picada",
-2
-],
-[
-"Carne picada de cerdo",
-2
-],
-[
-"Carne picada extra magra",
-2
-],
-[
-"Carne picada magra",
-2
-],
-[
-"Cecina",
-2
-],
-[
-"Chorizo",
-2
-],
-[
-"Chuleta de cerdo",
-2
-],
-[
-"Ciervo",
-2
-],
-[
-"Codorniz",
-2
-],
-[
 "Conejo",
-2
-],
-[
-"Corazón de ternera",
-2
-],
-[
-"Cordero",
-2
-],
-[
-"Costillas de cerdo",
-2
-],
-[
-"Faisán",
-2
-],
-[
-"Falda de ternera",
-2
-],
-[
-"Fiambre de pollo",
 2
 ],
 [
@@ -5956,39 +4376,7 @@
 2
 ],
 [
-"Foie gras",
-2
-],
-[
-"Hamburguesa de ternera",
-2
-],
-[
-"Hígado de pollo",
-2
-],
-[
 "Hígado de ternera",
-2
-],
-[
-"Jabalí",
-2
-],
-[
-"Jamón cocido",
-2
-],
-[
-"Jamón serrano",
-2
-],
-[
-"Lacón",
-2
-],
-[
-"Lengua de ternera",
 2
 ],
 [
@@ -5996,31 +4384,7 @@
 2
 ],
 [
-"Mollejas de pollo",
-2
-],
-[
-"Morcilla",
-2
-],
-[
-"Mortadela",
-2
-],
-[
-"Muslo de pavo",
-2
-],
-[
 "Muslo de pollo",
-2
-],
-[
-"Pastrami",
-2
-],
-[
-"Paté",
 2
 ],
 [
@@ -6028,31 +4392,11 @@
 2
 ],
 [
-"Pavo",
-2
-],
-[
 "Pavo picado",
 2
 ],
 [
-"Pechuga de pavo en lonchas",
-2
-],
-[
-"Pechuga de pollo cruda",
-2
-],
-[
-"Pepperoni",
-2
-],
-[
-"Pollo asado con piel",
-2
-],
-[
-"Pollo frito rebozado",
+"Pechuga de pollo",
 2
 ],
 [
@@ -6060,31 +4404,55 @@
 2
 ],
 [
-"Riñones de ternera",
-2
-],
-[
-"Salami",
-2
-],
-[
-"Salchicha",
-2
-],
-[
-"Salchichas de Frankfurt",
-2
-],
-[
-"Solomillo de cerdo",
-2
-],
-[
 "Solomillo de ternera",
 2
 ],
 [
-"Ternera guisada",
+"Almejas",
+2
+],
+[
+"Arenque",
+2
+],
+[
+"Atún en aceite",
+2
+],
+[
+"Atún en lata",
+2
+],
+[
+"Atún fresco",
+2
+],
+[
+"Calamares",
+2
+],
+[
+"Esturión",
+2
+],
+[
+"Langosta",
+2
+],
+[
+"Lenguado",
+2
+],
+[
+"Merluza",
+2
+],
+[
+"Salmón en lata",
+2
+],
+[
+"Vieiras",
 2
 ],
 [
@@ -6092,39 +4460,379 @@
 2
 ],
 [
-"Aceite de aguacate",
+"Batido de chocolate",
 2
 ],
 [
-"Aceite de coco",
+"Kéfir",
 2
 ],
 [
-"Aceite de colza",
+"Leche de cabra",
 2
 ],
 [
-"Aceite de girasol",
+"Leche entera",
 2
 ],
 [
-"Aceite de linaza",
+"Parmesano",
 2
 ],
 [
-"Aceite de maíz",
+"Queso cottage desnatado",
 2
 ],
 [
-"Aceite de palma",
+"Queso crema",
 2
 ],
 [
-"Aceite de sésamo",
+"Queso fresco",
 2
 ],
 [
-"Aceitunas",
+"Suero de leche",
+2
+],
+[
+"Yogur griego",
+2
+],
+[
+"Yogur griego desnatado",
+2
+],
+[
+"Arroz crudo",
+2
+],
+[
+"Bagel",
+2
+],
+[
+"Cereales",
+2
+],
+[
+"Cuscús",
+2
+],
+[
+"Espelta",
+2
+],
+[
+"Fideos chinos",
+2
+],
+[
+"Fideos de huevo",
+2
+],
+[
+"Granola",
+2
+],
+[
+"Harina de garbanzo",
+2
+],
+[
+"Kamut",
+2
+],
+[
+"Maicena",
+2
+],
+[
+"Muffin inglés",
+2
+],
+[
+"Palomitas",
+2
+],
+[
+"Pan blanco",
+2
+],
+[
+"Pan de centeno",
+2
+],
+[
+"Pan de maíz",
+2
+],
+[
+"Pan multicereales",
+2
+],
+[
+"Pasta cruda",
+2
+],
+[
+"Pasta fresca",
+2
+],
+[
+"Patata cruda",
+2
+],
+[
+"Patatas fritas de horno",
+2
+],
+[
+"Pizza",
+2
+],
+[
+"Puré de patatas",
+2
+],
+[
+"Salvado de avena",
+2
+],
+[
+"Salvado de trigo",
+2
+],
+[
+"Tortilla de maíz",
+2
+],
+[
+"Alubias negras",
+2
+],
+[
+"Alubias pintas",
+2
+],
+[
+"Frijoles refritos",
+2
+],
+[
+"Garbanzos",
+2
+],
+[
+"Garbanzos en conserva",
+2
+],
+[
+"Habas",
+2
+],
+[
+"Judías mungo",
+2
+],
+[
+"Lentejas",
+2
+],
+[
+"Soja cocida",
+2
+],
+[
+"Tofu",
+2
+],
+[
+"Aguacate",
+2
+],
+[
+"Ajo",
+2
+],
+[
+"Apio",
+2
+],
+[
+"Berros",
+2
+],
+[
+"Brotes de bambú",
+2
+],
+[
+"Calabaza",
+2
+],
+[
+"Canela",
+2
+],
+[
+"Cebolla",
+2
+],
+[
+"Champiñones",
+2
+],
+[
+"Chirivía",
+2
+],
+[
+"Chucrut",
+2
+],
+[
+"Coles de Bruselas",
+2
+],
+[
+"Coliflor",
+2
+],
+[
+"Colinabo",
+2
+],
+[
+"Comino",
+2
+],
+[
+"Concentrado de tomate",
+2
+],
+[
+"Cúrcuma",
+2
+],
+[
+"Espinacas",
+2
+],
+[
+"Espirulina",
+2
+],
+[
+"Lechuga iceberg",
+2
+],
+[
+"Maíz",
+2
+],
+[
+"Menta",
+2
+],
+[
+"Orégano",
+2
+],
+[
+"Pepinillos",
+2
+],
+[
+"Perejil",
+2
+],
+[
+"Pimentón",
+2
+],
+[
+"Pimienta negra",
+2
+],
+[
+"Pimiento verde",
+2
+],
+[
+"Puerro",
+2
+],
+[
+"Tomate",
+2
+],
+[
+"Zanahoria",
+2
+],
+[
+"Arándanos rojos secos",
+2
+],
+[
+"Caqui",
+2
+],
+[
+"Carambola",
+2
+],
+[
+"Coco",
+2
+],
+[
+"Fresas",
+2
+],
+[
+"Guayaba",
+2
+],
+[
+"Higos",
+2
+],
+[
+"Kiwi amarillo",
+2
+],
+[
+"Kumquat",
+2
+],
+[
+"Lichi",
+2
+],
+[
+"Mango",
+2
+],
+[
+"Membrillo",
+2
+],
+[
+"Pasas",
+2
+],
+[
+"Plátano deshidratado",
+2
+],
+[
+"Uvas",
+2
+],
+[
+"Aceite de oliva",
 2
 ],
 [
@@ -6132,71 +4840,11 @@
 2
 ],
 [
-"Almendras tostadas",
-2
-],
-[
 "Anacardos",
 2
 ],
 [
-"Avellanas",
-2
-],
-[
 "Cacahuetes",
-2
-],
-[
-"Castañas",
-2
-],
-[
-"Coco rallado",
-2
-],
-[
-"Crema de almendras",
-2
-],
-[
-"Crema de anacardo",
-2
-],
-[
-"Crema de cacahuete",
-2
-],
-[
-"Frutos secos variados",
-2
-],
-[
-"Manteca de cerdo",
-2
-],
-[
-"Margarina",
-2
-],
-[
-"Nueces",
-2
-],
-[
-"Nueces de Brasil",
-2
-],
-[
-"Nueces de macadamia",
-2
-],
-[
-"Nueces pecanas",
-2
-],
-[
-"Piñones",
 2
 ],
 [
@@ -6228,7 +4876,115 @@
 2
 ],
 [
-"Tahini",
+"Bechamel",
+2
+],
+[
+"Bizcocho",
+2
+],
+[
+"Caramelos",
+2
+],
+[
+"Cerveza",
+2
+],
+[
+"Chicle",
+2
+],
+[
+"Chocolate blanco",
+2
+],
+[
+"Croissant",
+2
+],
+[
+"Dulce de leche",
+2
+],
+[
+"Galletas saladas",
+2
+],
+[
+"Gaseosa de limón",
+2
+],
+[
+"Gelatina",
+2
+],
+[
+"Gominolas",
+2
+],
+[
+"Licor de café",
+2
+],
+[
+"Limonada",
+2
+],
+[
+"Melaza",
+2
+],
+[
+"Mermelada",
+2
+],
+[
+"Miel",
+2
+],
+[
+"Mostaza",
+2
+],
+[
+"Proteína en polvo",
+2
+],
+[
+"Refresco",
+2
+],
+[
+"Salsa rosa",
+2
+],
+[
+"Salsa worcestershire",
+2
+],
+[
+"Sirope de agave",
+2
+],
+[
+"Sirope de arce",
+2
+],
+[
+"Sirope de chocolate",
+2
+],
+[
+"Tónica",
+2
+],
+[
+"Vino blanco",
+2
+],
+[
+"Whisky",
 2
 ],
 [
@@ -6245,14 +5001,6 @@
 ],
 [
 "Hamburguesa con queso",
-2
-],
-[
-"Lasaña",
-2
-],
-[
-"Macarrones con queso",
 2
 ],
 [
@@ -6280,19 +5028,31 @@
 2
 ],
 [
+"Arroz a la cubana",
+2
+],
+[
+"Gazpacho",
+2
+],
+[
+"Huevos rotos",
+2
+],
+[
+"Pisto",
+2
+],
+[
+"Pulpo a la gallega",
+2
+],
+[
+"Tortilla de patatas",
+2
+],
+[
 "Busca un alimento",
-2
-],
-[
-"Número de comidas",
-2
-],
-[
-"Gasto diario <A>{n} kcal</A>. Estimación con Mifflin-St Jeor: ajústala si tu peso no cambia como esperas en {n}-{n} semanas.",
-2
-],
-[
-"legumbres",
 2
 ],
 [
@@ -6304,7 +5064,7 @@
 2
 ],
 [
-"Dentro de <A>legumbres</A> ocupa el puesto {n} de {n} de menos a más calorías.",
+"Legumbres ({n})",
 2
 ],
 [
@@ -6340,11 +5100,11 @@
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de caracoles?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de cilantro?",
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de cilantro?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de caracoles?",
 2
 ],
 [
@@ -6360,7 +5120,7 @@
 2
 ],
 [
-"platos españoles",
+"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera.",
 2
 ],
 [
@@ -6368,15 +5128,11 @@
 2
 ],
 [
-"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera.",
-2
-],
-[
 "Platos españoles: comparativa",
 2
 ],
 [
-"Dentro de <A>platos españoles</A> ocupa el puesto {n} de {n} de menos a más calorías.",
+"Platos españoles ({n})",
 2
 ],
 [
@@ -6388,11 +5144,11 @@
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de horchata?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de lentejas guisadas?",
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de lentejas guisadas?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de horchata?",
 2
 ],
 [
@@ -6416,15 +5172,11 @@
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de ñame?",
-2
-],
-[
-"¿Cuánto ejercicio hace falta para quemar {n} unidad de naranja?",
-2
-],
-[
 "¿Cuánto ejercicio hace falta para quemar {n} g de níspero?",
+2
+],
+[
+"¿Cuánto ejercicio hace falta para quemar {n} g de ñame?",
 2
 ],
 [
@@ -6432,11 +5184,11 @@
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} unidad de pan integral?",
+"¿Cuánto ejercicio hace falta para quemar {n} unidad de naranja?",
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de pizza de pepperoni?",
+"¿Cuánto ejercicio hace falta para quemar {n} unidad de pan integral?",
 2
 ],
 [
@@ -6444,15 +5196,19 @@
 2
 ],
 [
+"¿Cuánto ejercicio hace falta para quemar {n} g de pizza de pepperoni?",
+2
+],
+[
 "¿Cuánto ejercicio hace falta para quemar {n} g de pollo picado?",
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de queso fontina?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de queso roquefort?",
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de queso roquefort?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de queso fontina?",
 2
 ],
 [
@@ -6464,15 +5220,11 @@
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de semillas de calabaza?",
-2
-],
-[
 "¿Cuánto ejercicio hace falta para quemar {n} g de sepia?",
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de shiitake?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de semillas de calabaza?",
 2
 ],
 [
@@ -6480,11 +5232,15 @@
 2
 ],
 [
-"¿Cuánto ejercicio hace falta para quemar {n} g de tomate seco?",
+"¿Cuánto ejercicio hace falta para quemar {n} g de shiitake?",
 2
 ],
 [
 "¿Cuánto ejercicio hace falta para quemar {n} g de tortitas de arroz?",
+2
+],
+[
+"¿Cuánto ejercicio hace falta para quemar {n} g de tomate seco?",
 2
 ],
 [
@@ -6497,78 +5253,6 @@
 ],
 [
 "¿Cuánto ejercicio hace falta para quemar {n} g de zumo de tomate?",
-2
-],
-[
-"Ejercicios de hombros",
-2
-],
-[
-"Ejercicios de cuádriceps",
-2
-],
-[
-"Ejercicios de dorsales",
-2
-],
-[
-"Ejercicios de pecho",
-2
-],
-[
-"Ejercicios de abdominales",
-2
-],
-[
-"Ejercicios de bíceps",
-2
-],
-[
-"Ejercicios de tríceps",
-2
-],
-[
-"Ejercicios de femoral",
-2
-],
-[
-"Ejercicios de glúteos",
-2
-],
-[
-"Ejercicios de lumbar",
-2
-],
-[
-"Ejercicios de antebrazos",
-2
-],
-[
-"Ejercicios de espalda",
-2
-],
-[
-"Ejercicios de gemelos",
-2
-],
-[
-"Ejercicios de trapecio",
-2
-],
-[
-"Ejercicios de cardio",
-2
-],
-[
-"Ejercicios de aductores",
-2
-],
-[
-"Ejercicios de cuello",
-2
-],
-[
-"Ejercicios de abductores",
 2
 ],
 [
@@ -6640,10 +5324,6 @@
 2
 ],
 [
-"La plantilla de Nefralis que lo usa, con sus series día a día.",
-2
-],
-[
 "Siguiente: <A>Centurión</A>, a {n} reps",
 2
 ],
@@ -6661,10 +5341,6 @@
 ],
 [
 "Siguiente: <A>Gladiador</A>, a {n} kg de {n}RM",
-2
-],
-[
-"Con otro material, el mismo movimiento: gemelos con barra (barra), gemelos peso corporal (peso corporal), gemelos con mancuernas (mancuernas).",
 2
 ],
 [
@@ -6708,6 +5384,10 @@
 2
 ],
 [
+"Con otro material, el mismo movimiento: gemelos con barra (barra), gemelos peso corporal (peso corporal), gemelos con mancuernas (mancuernas).",
+2
+],
+[
 "Variante de peso muerto rumano",
 2
 ],
@@ -6724,19 +5404,7 @@
 2
 ],
 [
-"{n} segundos",
-2
-],
-[
 "Variante de prensa de piernas",
-2
-],
-[
-"Escalón {n} de {n}: Espartano",
-2
-],
-[
-"Siguiente: <A>Pretoriano</A>, a {n} kg de {n}RM",
 2
 ],
 [
@@ -6748,19 +5416,55 @@
 2
 ],
 [
+"Escalón {n} de {n}: Espartano",
+2
+],
+[
+"Siguiente: <A>Pretoriano</A>, a {n} kg de {n}RM",
+2
+],
+[
+"Nefralis for Trainers",
+2
+],
+[
+"Cuéntanos qué te parece",
+2
+],
+[
+"Lo que ya tienes en la app",
+2
+],
+[
+"Lo que proponemos",
+2
+],
+[
+"Todavía no existe: dinos si te interesa y qué le pedirías.",
+2
+],
+[
 "Aún no tiene precio. Lo publicaremos antes de que salga.",
 2
 ],
 [
-"Planes y precios",
+"Planes",
 2
 ],
 [
-"Ver la app",
+"Propuesta",
 2
 ],
 [
 "Por anunciar",
+2
+],
+[
+"Ver la propuesta",
+2
+],
+[
+"Nefralis for Gyms",
 2
 ],
 [
@@ -6804,15 +5508,15 @@
 2
 ],
 [
+"Manoplas",
+2
+],
+[
 "Saco: ráfagas",
 2
 ],
 [
 "Saco: golpes al cuerpo",
-2
-],
-[
-"Manoplas",
 2
 ],
 [
@@ -6828,7 +5532,7 @@
 2
 ],
 [
-"Full Body <A>· {n} ejercicios</A>",
+"Full Body <A>{n} ejercicios</A>",
 2
 ],
 [
@@ -6842,10 +5546,6 @@
 [
 "Curl femoral",
 2
-],
-[
-"sin ruido",
-1
 ],
 [
 "Lo que de verdad mueve el progreso, explicado corto y con algo que puedes aplicar hoy.",
@@ -6884,39 +5584,27 @@
 1
 ],
 [
-"Sube la temperatura",
+"La adherencia pesa más que casi cualquier variable de programación. Un plan razonable sostenido durante meses gana a uno perfecto abandonado en tres semanas.",
 1
 ],
 [
-"Tres a cinco minutos de bici, remo o caminar rápido. Que notes que respiras más.",
+"Elige un número de días que puedas cumplir en tus peores semanas.",
 1
 ],
 [
-"Mueve las articulaciones del día",
+"Si faltas, retoma donde lo dejaste. No hay deuda que pagar.",
 1
 ],
 [
-"Círculos de hombro, cadera y tobillo; sentadillas sin peso; bisagras con un palo. Diez repeticiones de cada cosa.",
+"Mide la constancia por semanas, no por días.",
 1
 ],
 [
-"Activa lo que vas a usar",
+"Las rachas en Nefralis celebran la continuidad sin castigar el descanso. Al volver tras un parón, una línea de bienvenida y nada más.",
 1
 ],
 [
-"Unas pocas series ligeras de un ejercicio parecido: flexiones antes de press, puentes antes de peso muerto.",
-1
-],
-[
-"Haz las series de aproximación",
-1
-],
-[
-"Del primer ejercicio pesado, sube en tres o cuatro escalones hasta tu peso de trabajo. El botón Calentar de la sesión te las calcula.",
-1
-],
-[
-"Calentamiento general: guía paso a paso | Nefralis",
+"Constancia: qué es y cómo aplicarlo al entrenar | Nefralis",
 1
 ],
 [
@@ -6956,27 +5644,75 @@
 1
 ],
 [
-"La adherencia pesa más que casi cualquier variable de programación. Un plan razonable sostenido durante meses gana a uno perfecto abandonado en tres semanas.",
+"Sube la temperatura",
 1
 ],
 [
-"Elige un número de días que puedas cumplir en tus peores semanas.",
+"Tres a cinco minutos de bici, remo o caminar rápido. Que notes que respiras más.",
 1
 ],
 [
-"Si faltas, retoma donde lo dejaste. No hay deuda que pagar.",
+"Mueve las articulaciones del día",
 1
 ],
 [
-"Mide la constancia por semanas, no por días.",
+"Círculos de hombro, cadera y tobillo; sentadillas sin peso; bisagras con un palo. Diez repeticiones de cada cosa.",
 1
 ],
 [
-"Las rachas en Nefralis celebran la continuidad sin castigar el descanso. Al volver tras un parón, una línea de bienvenida y nada más.",
+"Activa lo que vas a usar",
 1
 ],
 [
-"Constancia: qué es y cómo aplicarlo al entrenar | Nefralis",
+"Unas pocas series ligeras de un ejercicio parecido: flexiones antes de press, puentes antes de peso muerto.",
+1
+],
+[
+"Haz las series de aproximación",
+1
+],
+[
+"Del primer ejercicio pesado, sube en tres o cuatro escalones hasta tu peso de trabajo. El botón Calentar de la sesión te las calcula.",
+1
+],
+[
+"Calentamiento general: guía paso a paso | Nefralis",
+1
+],
+[
+"Quita accesorios, no básicos",
+1
+],
+[
+"Mantén los dos o tres ejercicios principales y deja uno o dos accesorios.",
+1
+],
+[
+"Usa superseries",
+1
+],
+[
+"Empareja ejercicios que no compiten (pecho con espalda, bíceps con tríceps) con el eslabón del editor: descansas mientras trabaja el otro.",
+1
+],
+[
+"Elige el reparto correcto",
+1
+],
+[
+"Con poco tiempo, cuerpo completo dos o tres días rinde más que dividir mucho.",
+1
+],
+[
+"Ajusta el asistente",
+1
+],
+[
+"Elige {n} o {n} minutos en el paso Semana y el generador recorta por ti.",
+1
+],
+[
+"Entrenar con poco tiempo: guía paso a paso | Nefralis",
 1
 ],
 [
@@ -7040,42 +5776,6 @@
 1
 ],
 [
-"Quita accesorios, no básicos",
-1
-],
-[
-"Mantén los dos o tres ejercicios principales y deja uno o dos accesorios.",
-1
-],
-[
-"Usa superseries",
-1
-],
-[
-"Empareja ejercicios que no compiten (pecho con espalda, bíceps con tríceps) con el eslabón del editor: descansas mientras trabaja el otro.",
-1
-],
-[
-"Elige el reparto correcto",
-1
-],
-[
-"Con poco tiempo, cuerpo completo dos o tres días rinde más que dividir mucho.",
-1
-],
-[
-"Ajusta el asistente",
-1
-],
-[
-"Elige {n} o {n} minutos en el paso Semana y el generador recorta por ti.",
-1
-],
-[
-"Entrenar con poco tiempo: guía paso a paso | Nefralis",
-1
-],
-[
 "Para ganar músculo, las series tienen que ser exigentes. Una revisión no encontró diferencias globales entre entrenar al fallo o quedarse cerca, y el fallo cuesta más recuperarse. Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso.",
 1
 ],
@@ -7128,7 +5828,15 @@
 1
 ],
 [
+"{n}RM",
+1
+],
+[
 "El peso máximo que podrías levantar una sola vez. Nefralis lo estima con la media de Epley y Brzycki a partir de series de {n} a {n} repeticiones.",
+1
+],
+[
+"RIR",
 1
 ],
 [
@@ -7136,7 +5844,15 @@
 1
 ],
 [
+"RPE",
+1
+],
+[
 "Esfuerzo percibido del {n} al {n}. Un RPE {n} equivale aproximadamente a RIR {n}.",
+1
+],
+[
+"Serie efectiva",
 1
 ],
 [
@@ -7148,7 +5864,15 @@
 1
 ],
 [
+"Tonelaje",
+1
+],
+[
 "Suma de kilos por repeticiones en una sesión o semana. Útil para ver tendencias, no para comparar ejercicios distintos.",
+1
+],
+[
+"Doble progresión",
 1
 ],
 [
@@ -7164,6 +5888,10 @@
 1
 ],
 [
+"Split",
+1
+],
+[
 "Forma de repartir los músculos en los días: cuerpo completo, torso/pierna, empuje/tirón/pierna…",
 1
 ],
@@ -7172,7 +5900,15 @@
 1
 ],
 [
+"Torso / Pierna",
+1
+],
+[
 "Reparto en días de tren superior y de tren inferior. Habitual con {n} días.",
+1
+],
+[
+"Empuje / Tirón / Pierna",
 1
 ],
 [
@@ -7180,7 +5916,15 @@
 1
 ],
 [
+"Compuesto",
+1
+],
+[
 "Ejercicio que mueve varias articulaciones: sentadilla, press, remo, peso muerto.",
+1
+],
+[
+"Aislamiento",
 1
 ],
 [
@@ -7188,7 +5932,15 @@
 1
 ],
 [
+"Bisagra de cadera",
+1
+],
+[
 "Patrón de flexionar la cadera con la espalda neutra: peso muerto, rumano, hip thrust.",
+1
+],
+[
+"Fallo muscular",
 1
 ],
 [
@@ -7196,7 +5948,15 @@
 1
 ],
 [
+"Descarga",
+1
+],
+[
 "Semana con menos volumen o intensidad para recuperar y volver con más fuerza.",
+1
+],
+[
+"Superserie",
 1
 ],
 [
@@ -7204,7 +5964,15 @@
 1
 ],
 [
+"Calentamiento",
+1
+],
+[
 "Series de aproximación con cargas crecientes antes de las de trabajo. No cuentan como volumen.",
+1
+],
+[
+"Rango de movimiento",
 1
 ],
 [
@@ -7212,7 +5980,15 @@
 1
 ],
 [
+"Excéntrica",
+1
+],
+[
 "La fase de bajada o de alargamiento del músculo. Conviene controlarla.",
+1
+],
+[
+"Concéntrica",
 1
 ],
 [
@@ -7220,11 +5996,23 @@
 1
 ],
 [
+"PR",
+1
+],
+[
 "Récord personal. En Nefralis, una serie es PR si su {n}RM estimado supera tu mejor marca anterior.",
 1
 ],
 [
+"Racha",
+1
+],
+[
 "Días o semanas seguidas entrenando. En Nefralis celebra la continuidad sin castigar el descanso.",
+1
+],
+[
+"Gymbro",
 1
 ],
 [
@@ -7237,6 +6025,30 @@
 ],
 [
 "Glosario de gimnasio: {n}RM, RIR, RPE, volumen y más | Nefralis",
+1
+],
+[
+"Dormir lo suficiente (en general, {n}–{n} horas en adultos) y comer proteína suficiente son la base. Los estudios sugieren que el beneficio de la proteína se estabiliza alrededor de {n} g por kilo de peso corporal al día, con margen hasta unos {n} g en algunos casos.",
+1
+],
+[
+"Reparte la proteína en tres o cuatro comidas.",
+1
+],
+[
+"Las semanas de estrés o poco sueño, baja un poco el volumen en vez de forzar.",
+1
+],
+[
+"Una semana de descarga cada cierto tiempo puede ayudar a volver con fuerza.",
+1
+],
+[
+"El taller incluye una calculadora orientativa de calorías y proteína, con el mismo rango que usa la app.",
+1
+],
+[
+"Recuperación: qué es y cómo aplicarlo al entrenar | Nefralis",
 1
 ],
 [
@@ -7324,30 +6136,6 @@
 1
 ],
 [
-"Dormir lo suficiente (en general, {n}–{n} horas en adultos) y comer proteína suficiente son la base. Los estudios sugieren que el beneficio de la proteína se estabiliza alrededor de {n} g por kilo de peso corporal al día, con margen hasta unos {n} g en algunos casos.",
-1
-],
-[
-"Reparte la proteína en tres o cuatro comidas.",
-1
-],
-[
-"Las semanas de estrés o poco sueño, baja un poco el volumen en vez de forzar.",
-1
-],
-[
-"Una semana de descarga cada cierto tiempo puede ayudar a volver con fuerza.",
-1
-],
-[
-"El taller incluye una calculadora orientativa de calorías y proteína, con el mismo rango que usa la app.",
-1
-],
-[
-"Recuperación: qué es y cómo aplicarlo al entrenar | Nefralis",
-1
-],
-[
 "Para hipertrofia, rangos amplios (aproximadamente de {n} a {n} repeticiones) funcionan si las series se llevan cerca del fallo. Para fuerza máxima conviene practicar con cargas altas, de {n} a {n} repeticiones.",
 1
 ],
@@ -7396,6 +6184,30 @@
 1
 ],
 [
+"Recorridos completos o con énfasis en la posición estirada tienden a dar resultados iguales o mejores que los parciales. Controlar la bajada mejora la calidad y reduce el riesgo de perder la posición.",
+1
+],
+[
+"Baja controlado, sin rebotes.",
+1
+],
+[
+"Prioriza el rango que puedes controlar sobre el peso.",
+1
+],
+[
+"Graba una serie de vez en cuando y compara.",
+1
+],
+[
+"Los ejercicios más habituales tienen ficha con preparación, ejecución y errores frecuentes.",
+1
+],
+[
+"Técnica y rango de movimiento: qué es y cómo aplicarlo al entrenar | Nefralis",
+1
+],
+[
 "El cuerpo se adapta a lo que le pides de forma repetida. Si la carga, las repeticiones o el volumen no cambian nunca, la adaptación se frena. La progresión puede venir por más peso, más repeticiones con el mismo peso, mejor técnica o más series.",
 1
 ],
@@ -7420,27 +6232,27 @@
 1
 ],
 [
-"Recorridos completos o con énfasis en la posición estirada tienden a dar resultados iguales o mejores que los parciales. Controlar la bajada mejora la calidad y reduce el riesgo de perder la posición.",
+"Los análisis que comparan distintos volúmenes sugieren que más series semanales tienden a dar más hipertrofia, con rendimientos decrecientes. Muchas personas progresan bien con unas {n}–{n} series semanales por músculo; los principiantes, con bastante menos.",
 1
 ],
 [
-"Baja controlado, sin rebotes.",
+"Cuenta series cercanas al fallo, no las de calentamiento.",
 1
 ],
 [
-"Prioriza el rango que puedes controlar sobre el peso.",
+"Empieza en la parte baja del rango y sube solo si recuperas bien.",
 1
 ],
 [
-"Graba una serie de vez en cuando y compara.",
+"Si el rendimiento cae varias semanas seguidas, puede sobrar volumen.",
 1
 ],
 [
-"Los ejercicios más habituales tienen ficha con preparación, ejecución y errores frecuentes.",
+"El panel del constructor suma las series de cada músculo en tiempo real y te muestra si estás dentro de un rango orientativo para tu objetivo.",
 1
 ],
 [
-"Técnica y rango de movimiento: qué es y cómo aplicarlo al entrenar | Nefralis",
+"Volumen: qué es y cómo aplicarlo al entrenar | Nefralis",
 1
 ],
 [
@@ -7488,30 +6300,6 @@
 1
 ],
 [
-"Los análisis que comparan distintos volúmenes sugieren que más series semanales tienden a dar más hipertrofia, con rendimientos decrecientes. Muchas personas progresan bien con unas {n}–{n} series semanales por músculo; los principiantes, con bastante menos.",
-1
-],
-[
-"Cuenta series cercanas al fallo, no las de calentamiento.",
-1
-],
-[
-"Empieza en la parte baja del rango y sube solo si recuperas bien.",
-1
-],
-[
-"Si el rendimiento cae varias semanas seguidas, puede sobrar volumen.",
-1
-],
-[
-"El panel del constructor suma las series de cada músculo en tiempo real y te muestra si estás dentro de un rango orientativo para tu objetivo.",
-1
-],
-[
-"Volumen: qué es y cómo aplicarlo al entrenar | Nefralis",
-1
-],
-[
 "Baja el volumen a la mitad",
 1
 ],
@@ -7548,67 +6336,7 @@
 1
 ],
 [
-"tu deporte",
-1
-],
-[
 "Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.",
-1
-],
-[
-"Crear mi plan",
-1
-],
-[
-"Elige tu deporte",
-1
-],
-[
-"Potencia de cadera que llega al puño · Hombros que aguantan todos los asaltos",
-1
-],
-[
-"Fuerza para controlar en el suelo · Potencia para derribar",
-1
-],
-[
-"Una zancada elástica que gasta menos · Gemelos y sóleo que aguantan los kilómetros",
-1
-],
-[
-"Fuerza de pierna en cada pedalada · Cadera y glúteo que empujan",
-1
-],
-[
-"Dorsales y espalda que tiran del agua · Hombros sanos tras miles de brazadas",
-1
-],
-[
-"Aceleración y cambios de dirección · Isquios fuertes para el sprint",
-1
-],
-[
-"Salto vertical · Frenadas y cambios de ritmo",
-1
-],
-[
-"Una rotación de tronco potente · Hombro y codo que aguantan miles de golpes",
-1
-],
-[
-"Fuerza máxima para el contacto · Potencia para placar y empujar",
-1
-],
-[
-"Fuerza de agarre · Tracción con control",
-1
-],
-[
-"Tobillos reactivos · Cadera potente para acelerar",
-1
-],
-[
-"Salto vertical repetido · Hombro para rematar y sacar",
 1
 ],
 [
@@ -7620,39 +6348,11 @@
 1
 ],
 [
-"velocidad y saltos",
+"Salto vertical",
 1
 ],
 [
-"Tus sesiones de pista siguen igual. Esto va en el gimnasio. Este es el plan de pretemporada, {n} días, nivel intermedio.",
-1
-],
-[
-"Isquios a prueba de sprint",
-1
-],
-[
-"Fuerza el mismo día que la velocidad, después; así el día siguiente descansa todo el sistema.",
-1
-],
-[
-"¿Cuántos días de gimnasio necesito para velocidad y saltos?",
-1
-],
-[
-"Las más típicas de este deporte: isquiotibiales, tendón de aquiles, espalda baja. Los ejercicios de prevención las trabajan cada semana.",
-1
-],
-[
-"Gimnasio para <A>velocidad y saltos</A>",
-1
-],
-[
-"Rutina de gimnasio para velocidad y saltos: fuerza, potencia y prevención | Nefralis",
-1
-],
-[
-"baloncesto",
+"Frenadas y cambios de ritmo",
 1
 ],
 [
@@ -7680,11 +6380,47 @@
 1
 ],
 [
-"boxeo",
+"Tobillos reactivos",
 1
 ],
 [
-"El saco, la comba y los asaltos siguen en tu club. Aquí va lo que te hace pegar más fuerte y aguantar más. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+"Cadera potente para acelerar",
+1
+],
+[
+"Isquios a prueba de sprint",
+1
+],
+[
+"Fuerza el mismo día que la velocidad, después; así el día siguiente descansa todo el sistema.",
+1
+],
+[
+"Tus sesiones de pista siguen igual. Esto va en el gimnasio. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+1
+],
+[
+"¿Cuántos días de gimnasio necesito para velocidad y saltos?",
+1
+],
+[
+"Las más típicas de este deporte: isquiotibiales, tendón de aquiles, espalda baja. Los ejercicios de prevención las trabajan cada semana.",
+1
+],
+[
+"Gimnasio para <A>velocidad y saltos</A>",
+1
+],
+[
+"Rutina de gimnasio para velocidad y saltos: fuerza, potencia y prevención | Nefralis",
+1
+],
+[
+"Potencia de cadera que llega al puño",
+1
+],
+[
+"Hombros que aguantan todos los asaltos",
 1
 ],
 [
@@ -7697,6 +6433,10 @@
 ],
 [
 "La fuerza, lejos de los días de guanteo y nunca el día antes de un combate.",
+1
+],
+[
+"El saco, la comba y los asaltos siguen en tu club. Aquí va lo que te hace pegar más fuerte y aguantar más. Este es el plan de pretemporada, {n} días, nivel intermedio.",
 1
 ],
 [
@@ -7716,11 +6456,11 @@
 1
 ],
 [
-"ciclismo",
+"Fuerza de pierna en cada pedalada",
 1
 ],
 [
-"Tus salidas siguen igual. Aquí va la fuerza que la bici no te da. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+"Cadera y glúteo que empujan",
 1
 ],
 [
@@ -7733,6 +6473,10 @@
 ],
 [
 "Fuerza el día después de la salida suave; deja libre el día antes de las salidas largas o de calidad.",
+1
+],
+[
+"Tus salidas siguen igual. Aquí va la fuerza que la bici no te da. Este es el plan de pretemporada, {n} días, nivel intermedio.",
 1
 ],
 [
@@ -7752,11 +6496,11 @@
 1
 ],
 [
-"escalada",
+"Fuerza de agarre",
 1
 ],
 [
-"Tus sesiones de pared siguen igual. Aquí va el empuje y la estabilidad que la pared no entrena. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+"Tracción con control",
 1
 ],
 [
@@ -7776,6 +6520,10 @@
 1
 ],
 [
+"Tus sesiones de pared siguen igual. Aquí va el empuje y la estabilidad que la pared no entrena. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+1
+],
+[
 "¿Cuántos días de gimnasio necesito para escalada?",
 1
 ],
@@ -7792,7 +6540,11 @@
 1
 ],
 [
-"fútbol",
+"Aceleración y cambios de dirección",
+1
+],
+[
+"Isquios fuertes para el sprint",
 1
 ],
 [
@@ -7828,11 +6580,11 @@
 1
 ],
 [
-"mma y artes marciales",
+"Fuerza para controlar en el suelo",
 1
 ],
 [
-"La técnica, el sparring y el grappling siguen en tu club. Aquí va la fuerza que los sostiene. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+"Potencia para derribar",
 1
 ],
 [
@@ -7841,6 +6593,10 @@
 ],
 [
 "Gimnasio los días de técnica suave; deja dos días entre la fuerza pesada y el sparring duro.",
+1
+],
+[
+"La técnica, el sparring y el grappling siguen en tu club. Aquí va la fuerza que los sostiene. Este es el plan de pretemporada, {n} días, nivel intermedio.",
 1
 ],
 [
@@ -7860,11 +6616,11 @@
 1
 ],
 [
-"natación",
+"Dorsales y espalda que tiran del agua",
 1
 ],
 [
-"Tus metros en el agua siguen igual. Aquí va lo que te hace tirar más y proteger el hombro. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+"Hombros sanos tras miles de brazadas",
 1
 ],
 [
@@ -7877,6 +6633,10 @@
 ],
 [
 "Gimnasio después de una sesión de agua suave; evita la fuerza de tren superior justo antes de una sesión dura de agua.",
+1
+],
+[
+"Tus metros en el agua siguen igual. Aquí va lo que te hace tirar más y proteger el hombro. Este es el plan de pretemporada, {n} días, nivel intermedio.",
 1
 ],
 [
@@ -7896,7 +6656,11 @@
 1
 ],
 [
-"rugby",
+"Fuerza máxima para el contacto",
+1
+],
+[
+"Potencia para placar y empujar",
 1
 ],
 [
@@ -7924,11 +6688,11 @@
 1
 ],
 [
-"running",
+"Una zancada elástica que gasta menos",
 1
 ],
 [
-"Tus rodajes, series y tirada larga siguen igual. Esto va en los días de gimnasio. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+"Gemelos y sóleo que aguantan los kilómetros",
 1
 ],
 [
@@ -7941,6 +6705,10 @@
 ],
 [
 "Gimnasio los días de rodaje suave o después de las series, nunca antes de la tirada larga.",
+1
+],
+[
+"Tus rodajes, series y tirada larga siguen igual. Esto va en los días de gimnasio. Este es el plan de pretemporada, {n} días, nivel intermedio.",
 1
 ],
 [
@@ -7960,11 +6728,11 @@
 1
 ],
 [
-"tenis y pádel",
+"Una rotación de tronco potente",
 1
 ],
 [
-"Tus horas de pista siguen igual. Aquí va la fuerza que protege el brazo y da potencia al golpe. Este es el plan de pretemporada, {n} días, nivel intermedio.",
+"Hombro y codo que aguantan miles de golpes",
 1
 ],
 [
@@ -7977,6 +6745,10 @@
 ],
 [
 "Gimnasio los días sin partido o después de un entrenamiento suave en pista.",
+1
+],
+[
+"Tus horas de pista siguen igual. Aquí va la fuerza que protege el brazo y da potencia al golpe. Este es el plan de pretemporada, {n} días, nivel intermedio.",
 1
 ],
 [
@@ -7996,7 +6768,11 @@
 1
 ],
 [
-"voleibol",
+"Salto vertical repetido",
+1
+],
+[
+"Hombro para rematar y sacar",
 1
 ],
 [
@@ -8024,11 +6800,7 @@
 1
 ],
 [
-"lo que comes",
-1
-],
-[
-"{n} alimentos y platos",
+"Calculadora de calorías diarias y macros",
 1
 ],
 [
@@ -8036,11 +6808,7 @@
 1
 ],
 [
-"Kilocalorías por {n} g. Entra en cada alimento para ver sus macros, calcular tu ración y compararlo con los de su grupo.",
-1
-],
-[
-"Calculadora de calorías diarias y macros",
+"Kilocalorías por {n} g.",
 1
 ],
 [
@@ -8049,6 +6817,326 @@
 ],
 [
 "Filtrar la tabla: queso, arroz, lentejas…",
+1
+],
+[
+"Carnes y aves",
+1
+],
+[
+"Pescado y marisco",
+1
+],
+[
+"Huevos",
+1
+],
+[
+"Lácteos",
+1
+],
+[
+"Cereales, pan y féculas",
+1
+],
+[
+"Legumbres",
+1
+],
+[
+"Verduras",
+1
+],
+[
+"Frutas",
+1
+],
+[
+"Frutos secos y grasas",
+1
+],
+[
+"Dulces, bebidas y otros",
+1
+],
+[
+"Comida rápida y preparados",
+1
+],
+[
+"Platos españoles",
+1
+],
+[
+"Alitas de pollo",
+1
+],
+[
+"Bacon",
+1
+],
+[
+"Bacon de pavo",
+1
+],
+[
+"Bisonte",
+1
+],
+[
+"Cabrito",
+1
+],
+[
+"Callos",
+1
+],
+[
+"Carne en conserva",
+1
+],
+[
+"Carne picada",
+1
+],
+[
+"Carne picada de cerdo",
+1
+],
+[
+"Carne picada extra magra",
+1
+],
+[
+"Carne picada magra",
+1
+],
+[
+"Cecina",
+1
+],
+[
+"Chorizo",
+1
+],
+[
+"Chuleta de cerdo",
+1
+],
+[
+"Ciervo",
+1
+],
+[
+"Codorniz",
+1
+],
+[
+"Corazón de ternera",
+1
+],
+[
+"Cordero",
+1
+],
+[
+"Costillas de cerdo",
+1
+],
+[
+"Faisán",
+1
+],
+[
+"Falda de ternera",
+1
+],
+[
+"Fiambre de pollo",
+1
+],
+[
+"Foie gras",
+1
+],
+[
+"Hamburguesa de ternera",
+1
+],
+[
+"Hígado de pollo",
+1
+],
+[
+"Jabalí",
+1
+],
+[
+"Jamón cocido",
+1
+],
+[
+"Jamón serrano",
+1
+],
+[
+"Lacón",
+1
+],
+[
+"Lengua de ternera",
+1
+],
+[
+"Mollejas de pollo",
+1
+],
+[
+"Morcilla",
+1
+],
+[
+"Mortadela",
+1
+],
+[
+"Muslo de pavo",
+1
+],
+[
+"Pastrami",
+1
+],
+[
+"Paté",
+1
+],
+[
+"Pavo",
+1
+],
+[
+"Pechuga de pavo en lonchas",
+1
+],
+[
+"Pechuga de pollo cruda",
+1
+],
+[
+"Pepperoni",
+1
+],
+[
+"Pollo asado con piel",
+1
+],
+[
+"Pollo frito rebozado",
+1
+],
+[
+"Riñones de ternera",
+1
+],
+[
+"Salami",
+1
+],
+[
+"Salchicha",
+1
+],
+[
+"Salchichas de Frankfurt",
+1
+],
+[
+"Solomillo de cerdo",
+1
+],
+[
+"Ternera guisada",
+1
+],
+[
+"Anchoas",
+1
+],
+[
+"Anguila",
+1
+],
+[
+"Arenque ahumado",
+1
+],
+[
+"Bacalao salado",
+1
+],
+[
+"Bonito en lata",
+1
+],
+[
+"Boquerones",
+1
+],
+[
+"Caballa",
+1
+],
+[
+"Cangrejo",
+1
+],
+[
+"Carbonero",
+1
+],
+[
+"Caviar",
+1
+],
+[
+"Lubina",
+1
+],
+[
+"Lucio",
+1
+],
+[
+"Mero",
+1
+],
+[
+"Palitos de pescado",
+1
+],
+[
+"Perca",
+1
+],
+[
+"Pescado rebozado",
+1
+],
+[
+"Salmón",
+1
+],
+[
+"Salmón ahumado",
+1
+],
+[
+"Sardinas",
+1
+],
+[
+"Tilapia",
 1
 ],
 [
@@ -8084,95 +7172,643 @@
 1
 ],
 [
+"Crema agria",
+1
+],
+[
+"Ghee",
+1
+],
+[
+"Leche condensada",
+1
+],
+[
+"Leche de oveja",
+1
+],
+[
+"Leche desnatada",
+1
+],
+[
+"Leche en polvo",
+1
+],
+[
+"Leche evaporada",
+1
+],
+[
+"Mantequilla",
+1
+],
+[
+"Mantequilla sin sal",
+1
+],
+[
+"Mozzarella",
+1
+],
+[
+"Mozzarella light",
+1
+],
+[
+"Nata",
+1
+],
+[
+"Nata montada",
+1
+],
+[
+"Nata para cocinar",
+1
+],
+[
+"Queso brie",
+1
+],
+[
+"Queso camembert",
+1
+],
+[
+"Queso cottage",
+1
+],
+[
+"Queso crema light",
+1
+],
+[
+"Queso de cabra",
+1
+],
+[
+"Queso en lonchas light",
+1
+],
+[
+"Queso feta",
+1
+],
+[
+"Ricotta",
+1
+],
+[
+"Yogur de frutas",
+1
+],
+[
+"Germen de trigo",
+1
+],
+[
+"Gofre",
+1
+],
+[
+"Harina de trigo",
+1
+],
+[
+"Harina integral",
+1
+],
+[
+"Pan de avena",
+1
+],
+[
+"Pan de hamburguesa",
+1
+],
+[
+"Pan de pita",
+1
+],
+[
+"Pan sin gluten",
+1
+],
+[
+"Pasta",
+1
+],
+[
+"Pasta integral",
+1
+],
+[
+"Patatas fritas",
+1
+],
+[
+"Polenta",
+1
+],
+[
+"Sémola",
+1
+],
+[
+"Taro",
+1
+],
+[
+"Tortilla de trigo",
+1
+],
+[
+"Tortitas",
+1
+],
+[
+"Tostada",
+1
+],
+[
+"Yuca",
+1
+],
+[
+"Falafel",
+1
+],
+[
+"Harina de soja",
+1
+],
+[
+"Hummus",
+1
+],
+[
+"Lentejas rojas",
+1
+],
+[
+"Miso",
+1
+],
+[
+"Natto",
+1
+],
+[
+"Tempeh",
+1
+],
+[
+"Acelgas",
+1
+],
+[
+"Alga nori",
+1
+],
+[
+"Berenjena",
+1
+],
+[
+"Brócoli",
+1
+],
+[
+"Brotes de soja",
+1
+],
+[
+"Canónigos",
+1
+],
+[
+"Cardo",
+1
+],
+[
+"Cebolleta",
+1
+],
+[
+"Chalota",
+1
+],
+[
+"Champiñón portobello",
+1
+],
+[
+"Espárragos",
+1
+],
+[
+"Grelos",
+1
+],
+[
+"Guisantes",
+1
+],
+[
+"Hinojo",
+1
+],
+[
+"Jalapeño",
+1
+],
+[
+"Jengibre",
+1
+],
+[
+"Judías verdes",
+1
+],
+[
+"Kale",
+1
+],
+[
+"Nabo",
+1
+],
+[
+"Okra",
+1
+],
+[
+"Palmito",
+1
+],
+[
+"Setas de ostra",
+1
+],
+[
+"Tomate triturado",
+1
+],
+[
+"Zanahoria cocida",
+1
+],
+[
+"Cerezas",
+1
+],
+[
+"Grosellas negras",
+1
+],
+[
+"Kiwi",
+1
+],
+[
+"Lima",
+1
+],
+[
+"Limón",
+1
+],
+[
+"Piña en su jugo",
+1
+],
+[
+"Sandía",
+1
+],
+[
+"Zumo de limón",
+1
+],
+[
+"Zumo de uva",
+1
+],
+[
+"Aceite de aguacate",
+1
+],
+[
+"Aceite de coco",
+1
+],
+[
+"Aceite de colza",
+1
+],
+[
+"Aceite de girasol",
+1
+],
+[
+"Aceite de linaza",
+1
+],
+[
+"Aceite de maíz",
+1
+],
+[
+"Aceite de palma",
+1
+],
+[
+"Aceite de sésamo",
+1
+],
+[
+"Aceitunas",
+1
+],
+[
+"Almendras tostadas",
+1
+],
+[
+"Avellanas",
+1
+],
+[
+"Castañas",
+1
+],
+[
+"Coco rallado",
+1
+],
+[
+"Crema de almendras",
+1
+],
+[
+"Crema de anacardo",
+1
+],
+[
+"Crema de cacahuete",
+1
+],
+[
+"Frutos secos variados",
+1
+],
+[
+"Manteca de cerdo",
+1
+],
+[
+"Margarina",
+1
+],
+[
+"Nueces",
+1
+],
+[
+"Nueces de Brasil",
+1
+],
+[
+"Nueces de macadamia",
+1
+],
+[
+"Nueces pecanas",
+1
+],
+[
+"Piñones",
+1
+],
+[
+"Tahini",
+1
+],
+[
+"Agua de coco",
+1
+],
+[
+"Arroz con leche",
+1
+],
+[
+"Bebida de almendra",
+1
+],
+[
+"Cacao en polvo",
+1
+],
+[
+"Café solo",
+1
+],
+[
+"Caldo de pollo",
+1
+],
+[
+"Caldo de verduras",
+1
+],
+[
+"Cerveza light",
+1
+],
+[
+"Chocolate negro",
+1
+],
+[
+"Ginebra",
+1
+],
+[
+"Helado",
+1
+],
+[
+"Hojaldre",
+1
+],
+[
+"Kétchup",
+1
+],
+[
+"Leche de coco",
+1
+],
+[
+"Manzanilla",
+1
+],
+[
+"Mayonesa",
+1
+],
+[
+"Natillas",
+1
+],
+[
+"Refresco de cola light",
+1
+],
+[
+"Ron",
+1
+],
+[
+"Sal",
+1
+],
+[
+"Salsa barbacoa",
+1
+],
+[
+"Salsa césar",
+1
+],
+[
+"Salsa teriyaki",
+1
+],
+[
+"Sopa de fideos",
+1
+],
+[
+"Sopa de tomate",
+1
+],
+[
+"Sorbete",
+1
+],
+[
+"Tabasco",
+1
+],
+[
+"Tarta de manzana",
+1
+],
+[
+"Té",
+1
+],
+[
+"Té verde",
+1
+],
+[
+"Vinagre",
+1
+],
+[
+"Vinagre balsámico",
+1
+],
+[
+"Vinagreta",
+1
+],
+[
+"Vino",
+1
+],
+[
+"Vodka",
+1
+],
+[
+"Yogur helado",
+1
+],
+[
+"Lasaña",
+1
+],
+[
+"Macarrones con queso",
+1
+],
+[
+"Albóndigas",
+1
+],
+[
+"Bocadillo de calamares",
+1
+],
+[
+"Bocadillo de jamón",
+1
+],
+[
+"Bocadillo de tortilla",
+1
+],
+[
+"Calamares a la romana",
+1
+],
+[
+"Croquetas",
+1
+],
+[
+"Empanada gallega",
+1
+],
+[
+"Ensaladilla rusa",
+1
+],
+[
+"Fabada",
+1
+],
+[
+"Flamenquín",
+1
+],
+[
+"Migas",
+1
+],
+[
+"Pan con tomate",
+1
+],
+[
+"Patatas bravas",
+1
+],
+[
+"Pollo al curry",
+1
+],
+[
 "Ningún alimento coincide.",
 1
 ],
 [
 "Valores por {n} g de alimento tal y como se come. Fuente: USDA FoodData Central, conjunto SR Legacy (dominio público). Los platos preparados se calculan con una receta tipo y son orientativos.",
-1
-],
-[
-"Clasificaciones",
-1
-],
-[
-"Ordenados por gramos de proteína en {n} g de alimento tal y como se come (cocinado, si se come cocinado).",
-1
-],
-[
-"Más proteína por caloría",
-1
-],
-[
-"Lo que interesa cuando quieres comer mucha proteína sin pasarte de calorías: gramos de proteína por cada {n} kcal. Solo alimentos con al menos {n} g de proteína por {n} g.",
-1
-],
-[
-"Ordenados de menos a más calorías por {n} g. Arriba, los que más llenan el plato por menos energía.",
-1
-],
-[
-"Alimentos con más calorías",
-1
-],
-[
-"Los más densos en energía: útiles para ganar peso y fáciles de pasarse sin darse cuenta.",
-1
-],
-[
-"Ordenados por gramos de fibra en {n} g de alimento.",
-1
-],
-[
-"Ordenados por miligramos de hierro en {n} g de alimento.",
-1
-],
-[
-"Alimentos ricos en calcio",
-1
-],
-[
-"Ordenados por miligramos de calcio en {n} g de alimento.",
-1
-],
-[
-"Alimentos ricos en potasio",
-1
-],
-[
-"Ordenados por miligramos de potasio en {n} g de alimento.",
-1
-],
-[
-"Alimentos ricos en magnesio",
-1
-],
-[
-"Ordenados por miligramos de magnesio en {n} g de alimento.",
-1
-],
-[
-"Alimentos con vitamina C",
-1
-],
-[
-"Ordenados por miligramos de vitamina C en {n} g de alimento.",
-1
-],
-[
-"Dulces y bebidas: cuánto azúcar tienen",
-1
-],
-[
-"Gramos de azúcares en {n} g de dulces, bebidas y salsas, de más a menos.",
-1
-],
-[
-"Alimentos ricos en hidratos",
-1
-],
-[
-"Ordenados por gramos de hidratos de carbono en {n} g.",
 1
 ],
 [
@@ -8272,107 +7908,11 @@
 1
 ],
 [
-"Tu objetivo diario",
-1
-],
-[
-"Edad",
-1
-],
-[
-"Altura",
-1
-],
-[
-"cm",
-1
-],
-[
-"Altura · cm",
-1
-],
-[
-"Peso",
-1
-],
-[
-"Peso · kg",
-1
-],
-[
-"Actividad",
-1
-],
-[
-"Sedentario: trabajo sentado",
-1
-],
-[
-"Ligero: deporte {n}-{n} días",
-1
-],
-[
-"Moderado: deporte {n}-{n} días",
-1
-],
-[
-"Alto: deporte {n}-{n} días",
-1
-],
-[
-"Muy alto: doble sesión",
-1
-],
-[
-"Objetivo",
-1
-],
-[
-"Perder",
-1
-],
-[
-"Mantener",
-1
-],
-[
-"Ganar",
-1
-],
-[
-"Repartir en comidas",
-1
-],
-[
-"Comidas al día",
-1
-],
-[
-"Desayuno",
-1
-],
-[
-"Comida",
-1
-],
-[
-"Merienda",
-1
-],
-[
-"Cena",
-1
-],
-[
 "Aún no has añadido nada.",
 1
 ],
 [
 "Prueba con",
-1
-],
-[
-"alubias en salsa de tomate",
 1
 ],
 [
@@ -8384,11 +7924,11 @@
 1
 ],
 [
-"tiene {n} g de alubias en salsa de tomate. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de alubias en salsa de tomate",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de alubias en salsa de tomate",
+"tiene {n} g de alubias en salsa de tomate. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8444,10 +7984,6 @@
 1
 ],
 [
-"arroz glutinoso",
-1
-],
-[
 "arroz para sushi",
 1
 ],
@@ -8456,11 +7992,11 @@
 1
 ],
 [
-"tiene {n} g de arroz glutinoso. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de arroz glutinoso",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de arroz glutinoso",
+"tiene {n} g de arroz glutinoso. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8516,19 +8052,15 @@
 1
 ],
 [
-"arroz vaporizado",
-1
-],
-[
 "Calorías de arroz vaporizado según la cantidad",
 1
 ],
 [
-"tiene {n} g de arroz vaporizado. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de arroz vaporizado",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de arroz vaporizado",
+"tiene {n} g de arroz vaporizado. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8584,19 +8116,15 @@
 1
 ],
 [
-"avena cocida",
-1
-],
-[
 "Calorías de avena cocida según la cantidad",
 1
 ],
 [
-"tiene {n} g de avena cocida. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de avena cocida",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de avena cocida",
+"tiene {n} g de avena cocida. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8644,19 +8172,15 @@
 1
 ],
 [
-"azukis",
-1
-],
-[
 "Calorías de azukis según la cantidad",
 1
 ],
 [
-"tiene {n} g de azukis. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de azukis",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de azukis",
+"tiene {n} g de azukis. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8704,19 +8228,15 @@
 1
 ],
 [
-"barrita de cereales",
-1
-],
-[
 "Calorías de barrita de cereales según la cantidad",
 1
 ],
 [
-"tiene {n} g de barrita de cereales. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de barrita de cereales",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de barrita de cereales",
+"tiene {n} g de barrita de cereales. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8744,7 +8264,7 @@
 1
 ],
 [
-"{n} g de barrita de cereales aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} h {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de barrita de cereales aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
@@ -8772,19 +8292,15 @@
 1
 ],
 [
-"bebida energética",
-1
-],
-[
 "Calorías de bebida energética según la cantidad",
 1
 ],
 [
-"tiene {n} g de bebida energética. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de bebida energética",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de bebida energética",
+"tiene {n} g de bebida energética. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8840,19 +8356,15 @@
 1
 ],
 [
-"brownie",
-1
-],
-[
 "Calorías de brownie según la cantidad",
 1
 ],
 [
-"tiene {n} g de brownie. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de brownie",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de brownie",
+"tiene {n} g de brownie. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8880,7 +8392,7 @@
 1
 ],
 [
-"{n} g de brownie aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de brownie aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
@@ -8908,19 +8420,15 @@
 1
 ],
 [
-"café instantáneo",
-1
-],
-[
 "Calorías de café instantáneo según la cantidad",
 1
 ],
 [
-"tiene {n} g de café instantáneo. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de café instantáneo",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de café instantáneo",
+"tiene {n} g de café instantáneo. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -8948,7 +8456,7 @@
 1
 ],
 [
-"{n} g de café instantáneo aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de café instantáneo aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
@@ -8976,87 +8484,15 @@
 1
 ],
 [
-"caracoles",
-1
-],
-[
-"Calorías de caracoles según la cantidad",
-1
-],
-[
-"tiene {n} g de caracoles. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
-"Fibra, azúcares, sal y minerales de caracoles",
-1
-],
-[
-"¿Cuántas calorías tienen {n} g de caracoles?",
-1
-],
-[
-"{n} g de caracoles tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
-1
-],
-[
-"¿Cuánta proteína tiene caracoles?",
-1
-],
-[
-"Caracoles tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una fuente de proteína muy densa.",
-1
-],
-[
-"¿Cuánta fibra y cuánto azúcar tiene caracoles?",
-1
-],
-[
-"Por cada {n} g, caracoles tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
-1
-],
-[
-"{n} g de caracoles aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
-1
-],
-[
-"¿Caracoles engorda?",
-1
-],
-[
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Caracoles es bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de la proteína.",
-1
-],
-[
-"Caracoles: <A>{n} kcal</A>",
-1
-],
-[
-"Calorías y macros de <A>caracoles</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
-1
-],
-[
-"<A>Caracoles</A> es bajo en calorías y es una fuente de proteína muy densa: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la proteína ({n} %).",
-1
-],
-[
-"Caracoles: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"cilantro",
-1
-],
-[
 "Calorías de cilantro según la cantidad",
 1
 ],
 [
-"tiene {n} g de cilantro. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de cilantro",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de cilantro",
+"tiene {n} g de cilantro. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9112,7 +8548,67 @@
 1
 ],
 [
-"compota de manzana",
+"Calorías de caracoles según la cantidad",
+1
+],
+[
+"Fibra, azúcares, sal y minerales de caracoles",
+1
+],
+[
+"tiene {n} g de caracoles. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
+"¿Cuántas calorías tienen {n} g de caracoles?",
+1
+],
+[
+"{n} g de caracoles tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+1
+],
+[
+"¿Cuánta proteína tiene caracoles?",
+1
+],
+[
+"Caracoles tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una fuente de proteína muy densa.",
+1
+],
+[
+"¿Cuánta fibra y cuánto azúcar tiene caracoles?",
+1
+],
+[
+"Por cada {n} g, caracoles tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+1
+],
+[
+"{n} g de caracoles aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+1
+],
+[
+"¿Caracoles engorda?",
+1
+],
+[
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Caracoles es bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de la proteína.",
+1
+],
+[
+"Caracoles: <A>{n} kcal</A>",
+1
+],
+[
+"Calorías y macros de <A>caracoles</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+1
+],
+[
+"<A>Caracoles</A> es bajo en calorías y es una fuente de proteína muy densa: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la proteína ({n} %).",
+1
+],
+[
+"Caracoles: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -9120,11 +8616,11 @@
 1
 ],
 [
-"tiene {n} g de compota de manzana. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de compota de manzana",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de compota de manzana",
+"tiene {n} g de compota de manzana. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9180,19 +8676,15 @@
 1
 ],
 [
-"dátiles",
-1
-],
-[
 "Calorías de dátiles según la cantidad",
 1
 ],
 [
-"tiene {n} unidad de dátiles ({n} g). Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de dátiles",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de dátiles",
+"tiene {n} unidad de dátiles ({n} g). Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9256,19 +8748,15 @@
 1
 ],
 [
-"diente de león",
-1
-],
-[
 "Calorías de diente de león según la cantidad",
 1
 ],
 [
-"tiene {n} g de diente de león. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de diente de león",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de diente de león",
+"tiene {n} g de diente de león. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9321,10 +8809,6 @@
 ],
 [
 "Diente de león: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"espaguetis a la boloñesa",
 1
 ],
 [
@@ -9384,19 +8868,15 @@
 1
 ],
 [
-"frambuesas",
-1
-],
-[
 "Calorías de frambuesas según la cantidad",
 1
 ],
 [
-"tiene {n} g de frambuesas. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de frambuesas",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de frambuesas",
+"tiene {n} g de frambuesas. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9452,10 +8932,6 @@
 1
 ],
 [
-"higo chumbo",
-1
-],
-[
 "tuna",
 1
 ],
@@ -9464,11 +8940,11 @@
 1
 ],
 [
-"tiene {n} g de higo chumbo. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de higo chumbo",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de higo chumbo",
+"tiene {n} g de higo chumbo. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9513,78 +8989,6 @@
 ],
 [
 "Higo chumbo: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"horchata",
-1
-],
-[
-"Calorías de horchata según la cantidad",
-1
-],
-[
-"tiene {n} g de horchata. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
-"Fibra, azúcares, sal y minerales de horchata",
-1
-],
-[
-"¿Cuántas calorías tienen {n} g de horchata?",
-1
-],
-[
-"{n} g de horchata tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
-1
-],
-[
-"¿Cuánta proteína tiene horchata?",
-1
-],
-[
-"Horchata tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: aporta poca proteína para sus calorías.",
-1
-],
-[
-"¿Cuánta fibra y cuánto azúcar tiene horchata?",
-1
-],
-[
-"Por cada {n} g, horchata tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
-1
-],
-[
-"{n} g de horchata aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
-1
-],
-[
-"¿Horchata engorda?",
-1
-],
-[
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Horchata es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
-1
-],
-[
-"Horchata: <A>{n} kcal</A>",
-1
-],
-[
-"Calorías y macros de <A>horchata</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
-1
-],
-[
-"<A>Horchata</A> es muy bajo en calorías y aporta poca proteína para sus calorías: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
-1
-],
-[
-"Horchata: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"lentejas guisadas",
 1
 ],
 [
@@ -9640,7 +9044,67 @@
 1
 ],
 [
-"macedonia en almíbar",
+"Calorías de horchata según la cantidad",
+1
+],
+[
+"Fibra, azúcares, sal y minerales de horchata",
+1
+],
+[
+"tiene {n} g de horchata. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
+"¿Cuántas calorías tienen {n} g de horchata?",
+1
+],
+[
+"{n} g de horchata tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+1
+],
+[
+"¿Cuánta proteína tiene horchata?",
+1
+],
+[
+"Horchata tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: aporta poca proteína para sus calorías.",
+1
+],
+[
+"¿Cuánta fibra y cuánto azúcar tiene horchata?",
+1
+],
+[
+"Por cada {n} g, horchata tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+1
+],
+[
+"{n} g de horchata aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+1
+],
+[
+"¿Horchata engorda?",
+1
+],
+[
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Horchata es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
+1
+],
+[
+"Horchata: <A>{n} kcal</A>",
+1
+],
+[
+"Calorías y macros de <A>horchata</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+1
+],
+[
+"<A>Horchata</A> es muy bajo en calorías y aporta poca proteína para sus calorías: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
+1
+],
+[
+"Horchata: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -9648,11 +9112,11 @@
 1
 ],
 [
-"tiene {n} g de macedonia en almíbar. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de macedonia en almíbar",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de macedonia en almíbar",
+"tiene {n} g de macedonia en almíbar. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9708,19 +9172,15 @@
 1
 ],
 [
-"magdalenas",
-1
-],
-[
 "Calorías de magdalenas según la cantidad",
 1
 ],
 [
-"tiene {n} g de magdalenas. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de magdalenas",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de magdalenas",
+"tiene {n} g de magdalenas. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9740,7 +9200,7 @@
 1
 ],
 [
-"{n} g de magdalenas aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de magdalenas aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
@@ -9768,19 +9228,15 @@
 1
 ],
 [
-"manzana",
-1
-],
-[
 "Calorías de manzana según la cantidad",
 1
 ],
 [
-"tiene {n} unidad de manzana ({n} g). Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de manzana",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de manzana",
+"tiene {n} unidad de manzana ({n} g). Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9844,19 +9300,15 @@
 1
 ],
 [
-"mejillones",
-1
-],
-[
 "Calorías de mejillones según la cantidad",
 1
 ],
 [
-"tiene {n} g de mejillones. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de mejillones",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de mejillones",
+"tiene {n} g de mejillones. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9904,10 +9356,6 @@
 1
 ],
 [
-"nachos",
-1
-],
-[
 "totopos",
 1
 ],
@@ -9916,11 +9364,11 @@
 1
 ],
 [
-"tiene {n} g de nachos. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de nachos",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de nachos",
+"tiene {n} g de nachos. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -9948,7 +9396,7 @@
 1
 ],
 [
-"{n} g de nachos aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} h {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de nachos aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
@@ -9976,7 +9424,59 @@
 1
 ],
 [
-"ñame",
+"Calorías de níspero según la cantidad",
+1
+],
+[
+"Fibra, azúcares, sal y minerales de níspero",
+1
+],
+[
+"tiene {n} g de níspero. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
+"¿Cuántas calorías tienen {n} g de níspero?",
+1
+],
+[
+"{n} g de níspero tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+1
+],
+[
+"¿Cuánta proteína tiene níspero?",
+1
+],
+[
+"Níspero tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: aporta poca proteína para sus calorías.",
+1
+],
+[
+"{n} g de níspero aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+1
+],
+[
+"¿Níspero engorda?",
+1
+],
+[
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Níspero es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
+1
+],
+[
+"Níspero: <A>{n} kcal</A>",
+1
+],
+[
+"Calorías y macros de <A>níspero</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+1
+],
+[
+"<A>Níspero</A> es muy bajo en calorías y aporta poca proteína para sus calorías: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
+1
+],
+[
+"Níspero: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -9984,11 +9484,11 @@
 1
 ],
 [
-"tiene {n} g de ñame. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de ñame",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de ñame",
+"tiene {n} g de ñame. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10044,7 +9544,71 @@
 1
 ],
 [
-"naranja",
+"col china",
+1
+],
+[
+"Calorías de pak choi según la cantidad",
+1
+],
+[
+"Fibra, azúcares, sal y minerales de pak choi",
+1
+],
+[
+"tiene {n} g de pak choi. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
+"¿Cuántas calorías tienen {n} g de pak choi?",
+1
+],
+[
+"{n} g de pak choi tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+1
+],
+[
+"¿Cuánta proteína tiene pak choi?",
+1
+],
+[
+"Pak choi tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una fuente de proteína muy densa.",
+1
+],
+[
+"¿Cuánta fibra y cuánto azúcar tiene pak choi?",
+1
+],
+[
+"Por cada {n} g, pak choi tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+1
+],
+[
+"{n} g de pak choi aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+1
+],
+[
+"¿Pak choi engorda?",
+1
+],
+[
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Pak choi es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
+1
+],
+[
+"Pak choi: <A>{n} kcal</A>",
+1
+],
+[
+"Calorías y macros de <A>pak choi</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+1
+],
+[
+"<A>Pak choi</A> es muy bajo en calorías y es una fuente de proteína muy densa: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
+1
+],
+[
+"Pak choi: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -10052,11 +9616,11 @@
 1
 ],
 [
-"tiene {n} unidad de naranja ({n} g). Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de naranja",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de naranja",
+"tiene {n} unidad de naranja ({n} g). Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10120,151 +9684,15 @@
 1
 ],
 [
-"níspero",
-1
-],
-[
-"Calorías de níspero según la cantidad",
-1
-],
-[
-"tiene {n} g de níspero. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
-"Fibra, azúcares, sal y minerales de níspero",
-1
-],
-[
-"¿Cuántas calorías tienen {n} g de níspero?",
-1
-],
-[
-"{n} g de níspero tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
-1
-],
-[
-"¿Cuánta proteína tiene níspero?",
-1
-],
-[
-"Níspero tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: aporta poca proteína para sus calorías.",
-1
-],
-[
-"{n} g de níspero aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
-1
-],
-[
-"¿Níspero engorda?",
-1
-],
-[
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Níspero es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
-1
-],
-[
-"Níspero: <A>{n} kcal</A>",
-1
-],
-[
-"Calorías y macros de <A>níspero</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
-1
-],
-[
-"<A>Níspero</A> es muy bajo en calorías y aporta poca proteína para sus calorías: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
-1
-],
-[
-"Níspero: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"pak choi",
-1
-],
-[
-"col china",
-1
-],
-[
-"Calorías de pak choi según la cantidad",
-1
-],
-[
-"tiene {n} g de pak choi. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
-"Fibra, azúcares, sal y minerales de pak choi",
-1
-],
-[
-"¿Cuántas calorías tienen {n} g de pak choi?",
-1
-],
-[
-"{n} g de pak choi tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
-1
-],
-[
-"¿Cuánta proteína tiene pak choi?",
-1
-],
-[
-"Pak choi tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una fuente de proteína muy densa.",
-1
-],
-[
-"¿Cuánta fibra y cuánto azúcar tiene pak choi?",
-1
-],
-[
-"Por cada {n} g, pak choi tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
-1
-],
-[
-"{n} g de pak choi aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
-1
-],
-[
-"¿Pak choi engorda?",
-1
-],
-[
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Pak choi es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
-1
-],
-[
-"Pak choi: <A>{n} kcal</A>",
-1
-],
-[
-"Calorías y macros de <A>pak choi</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
-1
-],
-[
-"<A>Pak choi</A> es muy bajo en calorías y es una fuente de proteína muy densa: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
-1
-],
-[
-"Pak choi: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"pan integral",
-1
-],
-[
 "Calorías de pan integral según la cantidad",
 1
 ],
 [
-"tiene {n} unidad de pan integral ({n} g). Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de pan integral",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de pan integral",
+"tiene {n} unidad de pan integral ({n} g). Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10328,99 +9756,15 @@
 1
 ],
 [
-"pizza de pepperoni",
-1
-],
-[
-"comida rápida y preparados",
-1
-],
-[
-"Calorías de pizza de pepperoni según la cantidad",
-1
-],
-[
-"tiene {n} g de pizza de pepperoni. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
-"Fibra, azúcares, sal y minerales de pizza de pepperoni",
-1
-],
-[
-"Comida rápida y preparados: comparativa",
-1
-],
-[
-"¿Cuántas calorías tienen {n} g de pizza de pepperoni?",
-1
-],
-[
-"{n} g de pizza de pepperoni tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
-1
-],
-[
-"¿Cuánta proteína tiene pizza de pepperoni?",
-1
-],
-[
-"Pizza de pepperoni tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
-1
-],
-[
-"¿Cuánta fibra y cuánto azúcar tiene pizza de pepperoni?",
-1
-],
-[
-"Por cada {n} g, pizza de pepperoni tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
-1
-],
-[
-"{n} g de pizza de pepperoni aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
-1
-],
-[
-"¿Pizza de pepperoni engorda?",
-1
-],
-[
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Pizza de pepperoni es de densidad calórica media ({n} kcal por {n} g) y el {n} % de sus calorías viene de la grasa.",
-1
-],
-[
-"Pizza de pepperoni: <A>{n} kcal</A>",
-1
-],
-[
-"Calorías y macros de <A>pizza de pepperoni</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
-1
-],
-[
-"<A>Pizza de pepperoni</A> es de densidad calórica media y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la grasa ({n} %).",
-1
-],
-[
-"Dentro de <A>comida rápida y preparados</A> ocupa el puesto {n} de {n} de menos a más calorías.",
-1
-],
-[
-"Pizza de pepperoni: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"plátano macho",
-1
-],
-[
 "Calorías de plátano macho según la cantidad",
 1
 ],
 [
-"tiene {n} g de plátano macho. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de plátano macho",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de plátano macho",
+"tiene {n} g de plátano macho. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10476,11 +9820,75 @@
 1
 ],
 [
-"pollo picado",
+"Calorías de pizza de pepperoni según la cantidad",
 1
 ],
 [
-"carnes y aves",
+"Fibra, azúcares, sal y minerales de pizza de pepperoni",
+1
+],
+[
+"tiene {n} g de pizza de pepperoni. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
+"Comida rápida y preparados: comparativa",
+1
+],
+[
+"Comida rápida y preparados ({n})",
+1
+],
+[
+"¿Cuántas calorías tienen {n} g de pizza de pepperoni?",
+1
+],
+[
+"{n} g de pizza de pepperoni tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+1
+],
+[
+"¿Cuánta proteína tiene pizza de pepperoni?",
+1
+],
+[
+"Pizza de pepperoni tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
+1
+],
+[
+"¿Cuánta fibra y cuánto azúcar tiene pizza de pepperoni?",
+1
+],
+[
+"Por cada {n} g, pizza de pepperoni tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+1
+],
+[
+"{n} g de pizza de pepperoni aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+1
+],
+[
+"¿Pizza de pepperoni engorda?",
+1
+],
+[
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Pizza de pepperoni es de densidad calórica media ({n} kcal por {n} g) y el {n} % de sus calorías viene de la grasa.",
+1
+],
+[
+"Pizza de pepperoni: <A>{n} kcal</A>",
+1
+],
+[
+"Calorías y macros de <A>pizza de pepperoni</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+1
+],
+[
+"<A>Pizza de pepperoni</A> es de densidad calórica media y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la grasa ({n} %).",
+1
+],
+[
+"Pizza de pepperoni: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -10488,15 +9896,19 @@
 1
 ],
 [
-"tiene {n} g de pollo picado. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
 "Fibra, azúcares, sal y minerales de pollo picado",
 1
 ],
 [
+"tiene {n} g de pollo picado. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
 "Carnes y aves: comparativa",
+1
+],
+[
+"Carnes y aves ({n})",
 1
 ],
 [
@@ -10548,83 +9960,7 @@
 1
 ],
 [
-"Dentro de <A>carnes y aves</A> ocupa el puesto {n} de {n} de menos a más calorías.",
-1
-],
-[
 "Pollo picado: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"queso fontina",
-1
-],
-[
-"Calorías de queso fontina según la cantidad",
-1
-],
-[
-"tiene {n} g de queso fontina. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
-"Fibra, azúcares, sal y minerales de queso fontina",
-1
-],
-[
-"¿Cuántas calorías tienen {n} g de queso fontina?",
-1
-],
-[
-"{n} g de queso fontina tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
-1
-],
-[
-"¿Cuánta proteína tiene queso fontina?",
-1
-],
-[
-"Queso fontina tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
-1
-],
-[
-"¿Cuánta fibra y cuánto azúcar tiene queso fontina?",
-1
-],
-[
-"Por cada {n} g, queso fontina tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
-1
-],
-[
-"{n} g de queso fontina aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
-1
-],
-[
-"¿Queso fontina engorda?",
-1
-],
-[
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Queso fontina es muy denso en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de la grasa.",
-1
-],
-[
-"Queso fontina: <A>{n} kcal</A>",
-1
-],
-[
-"Calorías y macros de <A>queso fontina</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
-1
-],
-[
-"<A>Queso fontina</A> es muy denso en calorías y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la grasa ({n} %).",
-1
-],
-[
-"Queso fontina: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"queso roquefort",
 1
 ],
 [
@@ -10632,11 +9968,11 @@
 1
 ],
 [
-"tiene {n} g de queso roquefort. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de queso roquefort",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de queso roquefort",
+"tiene {n} g de queso roquefort. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10656,7 +9992,7 @@
 1
 ],
 [
-"{n} g de queso roquefort aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de queso roquefort aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
@@ -10684,7 +10020,67 @@
 1
 ],
 [
-"rape",
+"Calorías de queso fontina según la cantidad",
+1
+],
+[
+"Fibra, azúcares, sal y minerales de queso fontina",
+1
+],
+[
+"tiene {n} g de queso fontina. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
+"¿Cuántas calorías tienen {n} g de queso fontina?",
+1
+],
+[
+"{n} g de queso fontina tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+1
+],
+[
+"¿Cuánta proteína tiene queso fontina?",
+1
+],
+[
+"Queso fontina tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
+1
+],
+[
+"¿Cuánta fibra y cuánto azúcar tiene queso fontina?",
+1
+],
+[
+"Por cada {n} g, queso fontina tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+1
+],
+[
+"{n} g de queso fontina aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+1
+],
+[
+"¿Queso fontina engorda?",
+1
+],
+[
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Queso fontina es muy denso en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de la grasa.",
+1
+],
+[
+"Queso fontina: <A>{n} kcal</A>",
+1
+],
+[
+"Calorías y macros de <A>queso fontina</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+1
+],
+[
+"<A>Queso fontina</A> es muy denso en calorías y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la grasa ({n} %).",
+1
+],
+[
+"Queso fontina: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -10692,11 +10088,11 @@
 1
 ],
 [
-"tiene {n} g de rape. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de rape",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de rape",
+"tiene {n} g de rape. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10744,19 +10140,15 @@
 1
 ],
 [
-"rúcula",
-1
-],
-[
 "Calorías de rúcula según la cantidad",
 1
 ],
 [
-"tiene {n} g de rúcula. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de rúcula",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de rúcula",
+"tiene {n} g de rúcula. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10812,94 +10204,6 @@
 1
 ],
 [
-"semillas de calabaza",
-1
-],
-[
-"pipas de calabaza",
-1
-],
-[
-"frutos secos y grasas",
-1
-],
-[
-"Calorías de semillas de calabaza según la cantidad",
-1
-],
-[
-"tiene {n} g de semillas de calabaza. Para gastarlas hacen falta, más o menos:",
-1
-],
-[
-"Fibra, azúcares, sal y minerales de semillas de calabaza",
-1
-],
-[
-"Frutos secos y grasas: comparativa",
-1
-],
-[
-"¿Cuántas calorías tienen {n} g de semillas de calabaza?",
-1
-],
-[
-"{n} g de semillas de calabaza tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
-1
-],
-[
-"¿Cuánta proteína tiene semillas de calabaza?",
-1
-],
-[
-"Semillas de calabaza tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
-1
-],
-[
-"¿Cuánta fibra y cuánto azúcar tiene semillas de calabaza?",
-1
-],
-[
-"Por cada {n} g, semillas de calabaza tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
-1
-],
-[
-"{n} g de semillas de calabaza aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} h {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
-1
-],
-[
-"¿Semillas de calabaza engorda?",
-1
-],
-[
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Semillas de calabaza es muy denso en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de la grasa.",
-1
-],
-[
-"Semillas de calabaza: <A>{n} kcal</A>",
-1
-],
-[
-"Calorías y macros de <A>semillas de calabaza</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
-1
-],
-[
-"<A>Semillas de calabaza</A> es muy denso en calorías y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la grasa ({n} %).",
-1
-],
-[
-"Dentro de <A>frutos secos y grasas</A> ocupa el puesto {n} de {n} de menos a más calorías.",
-1
-],
-[
-"Semillas de calabaza: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"sepia",
-1
-],
-[
 "choco",
 1
 ],
@@ -10908,11 +10212,11 @@
 1
 ],
 [
-"tiene {n} g de sepia. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de sepia",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de sepia",
+"tiene {n} g de sepia. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -10960,79 +10264,79 @@
 1
 ],
 [
-"shiitake",
+"pipas de calabaza",
 1
 ],
 [
-"setas shiitake",
+"Calorías de semillas de calabaza según la cantidad",
 1
 ],
 [
-"Calorías de shiitake según la cantidad",
+"Fibra, azúcares, sal y minerales de semillas de calabaza",
 1
 ],
 [
-"tiene {n} g de shiitake. Para gastarlas hacen falta, más o menos:",
+"tiene {n} g de semillas de calabaza. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de shiitake",
+"Frutos secos y grasas: comparativa",
 1
 ],
 [
-"¿Cuántas calorías tienen {n} g de shiitake?",
+"Frutos secos y grasas ({n})",
 1
 ],
 [
-"{n} g de shiitake tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+"¿Cuántas calorías tienen {n} g de semillas de calabaza?",
 1
 ],
 [
-"¿Cuánta proteína tiene shiitake?",
+"{n} g de semillas de calabaza tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
 1
 ],
 [
-"Shiitake tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: aporta poca proteína para sus calorías.",
+"¿Cuánta proteína tiene semillas de calabaza?",
 1
 ],
 [
-"¿Cuánta fibra y cuánto azúcar tiene shiitake?",
+"Semillas de calabaza tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
 1
 ],
 [
-"Por cada {n} g, shiitake tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+"¿Cuánta fibra y cuánto azúcar tiene semillas de calabaza?",
 1
 ],
 [
-"{n} g de shiitake aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"Por cada {n} g, semillas de calabaza tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
 1
 ],
 [
-"¿Shiitake engorda?",
+"{n} g de semillas de calabaza aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Shiitake es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
+"¿Semillas de calabaza engorda?",
 1
 ],
 [
-"Shiitake: <A>{n} kcal</A>",
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Semillas de calabaza es muy denso en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de la grasa.",
 1
 ],
 [
-"Calorías y macros de <A>shiitake</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+"Semillas de calabaza: <A>{n} kcal</A>",
 1
 ],
 [
-"<A>Shiitake</A> es muy bajo en calorías y aporta poca proteína para sus calorías: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
+"Calorías y macros de <A>semillas de calabaza</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
 1
 ],
 [
-"Shiitake: calorías y macros por {n} g | Nefralis",
+"<A>Semillas de calabaza</A> es muy denso en calorías y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de la grasa ({n} %).",
 1
 ],
 [
-"tamarindo",
+"Semillas de calabaza: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -11040,11 +10344,11 @@
 1
 ],
 [
-"tiene {n} g de tamarindo. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de tamarindo",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de tamarindo",
+"tiene {n} g de tamarindo. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -11100,75 +10404,71 @@
 1
 ],
 [
-"tomate seco",
+"setas shiitake",
 1
 ],
 [
-"Calorías de tomate seco según la cantidad",
+"Calorías de shiitake según la cantidad",
 1
 ],
 [
-"tiene {n} g de tomate seco. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de shiitake",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de tomate seco",
+"tiene {n} g de shiitake. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
-"¿Cuántas calorías tienen {n} g de tomate seco?",
+"¿Cuántas calorías tienen {n} g de shiitake?",
 1
 ],
 [
-"{n} g de tomate seco tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+"{n} g de shiitake tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
 1
 ],
 [
-"¿Cuánta proteína tiene tomate seco?",
+"¿Cuánta proteína tiene shiitake?",
 1
 ],
 [
-"Tomate seco tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
+"Shiitake tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: aporta poca proteína para sus calorías.",
 1
 ],
 [
-"¿Cuánta fibra y cuánto azúcar tiene tomate seco?",
+"¿Cuánta fibra y cuánto azúcar tiene shiitake?",
 1
 ],
 [
-"Por cada {n} g, tomate seco tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+"Por cada {n} g, shiitake tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
 1
 ],
 [
-"{n} g de tomate seco aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de shiitake aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
-"¿Tomate seco engorda?",
+"¿Shiitake engorda?",
 1
 ],
 [
-"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Tomate seco es de densidad calórica media ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Shiitake es muy bajo en calorías ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
 1
 ],
 [
-"Tomate seco: <A>{n} kcal</A>",
+"Shiitake: <A>{n} kcal</A>",
 1
 ],
 [
-"Calorías y macros de <A>tomate seco</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+"Calorías y macros de <A>shiitake</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
 1
 ],
 [
-"<A>Tomate seco</A> es de densidad calórica media y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
+"<A>Shiitake</A> es muy bajo en calorías y aporta poca proteína para sus calorías: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
 1
 ],
 [
-"Tomate seco: calorías y macros por {n} g | Nefralis",
-1
-],
-[
-"tortitas de arroz",
+"Shiitake: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -11176,11 +10476,11 @@
 1
 ],
 [
-"tiene {n} g de tortitas de arroz. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de tortitas de arroz",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de tortitas de arroz",
+"tiene {n} g de tortitas de arroz. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -11200,7 +10500,7 @@
 1
 ],
 [
-"{n} g de tortitas de arroz aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} h {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+"{n} g de tortitas de arroz aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
 1
 ],
 [
@@ -11228,7 +10528,67 @@
 1
 ],
 [
-"yogur desnatado",
+"Calorías de tomate seco según la cantidad",
+1
+],
+[
+"Fibra, azúcares, sal y minerales de tomate seco",
+1
+],
+[
+"tiene {n} g de tomate seco. Para gastarlas hacen falta, más o menos:",
+1
+],
+[
+"¿Cuántas calorías tienen {n} g de tomate seco?",
+1
+],
+[
+"{n} g de tomate seco tienen {n} kcal, con {n} g de proteína, {n} g de hidratos de carbono y {n} g de grasa.",
+1
+],
+[
+"¿Cuánta proteína tiene tomate seco?",
+1
+],
+[
+"Tomate seco tiene {n} g de proteína por cada {n} g, es decir, {n} g de proteína por cada {n} kcal: es una buena fuente de proteína.",
+1
+],
+[
+"¿Cuánta fibra y cuánto azúcar tiene tomate seco?",
+1
+],
+[
+"Por cada {n} g, tomate seco tiene {n} g de fibra y {n} g de azúcares, además de {n} mg de sodio ({n} g de sal).",
+1
+],
+[
+"{n} g de tomate seco aporta {n} kcal. Una persona de {n} kg las gasta con unos {n} min andando, {n} min corriendo o {n} min de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.",
+1
+],
+[
+"¿Tomate seco engorda?",
+1
+],
+[
+"Ningún alimento engorda por sí solo: depende de las calorías totales del día. Tomate seco es de densidad calórica media ({n} kcal por {n} g) y el {n} % de sus calorías viene de los hidratos.",
+1
+],
+[
+"Tomate seco: <A>{n} kcal</A>",
+1
+],
+[
+"Calorías y macros de <A>tomate seco</A> por {n} g: <B>{n} g</B> de proteína, <C>{n} g</C> de hidratos y <D>{n} g</D> de grasa.",
+1
+],
+[
+"<A>Tomate seco</A> es de densidad calórica media y es una buena fuente de proteína: <B>{n} g de proteína por cada {n} kcal</B>. La mayor parte de su energía viene de los hidratos ({n} %).",
+1
+],
+[
+"Tomate seco: calorías y macros por {n} g | Nefralis",
 1
 ],
 [
@@ -11236,11 +10596,11 @@
 1
 ],
 [
-"tiene {n} unidad de yogur desnatado ({n} g). Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de yogur desnatado",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de yogur desnatado",
+"tiene {n} unidad de yogur desnatado ({n} g). Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -11304,19 +10664,15 @@
 1
 ],
 [
-"zumo de piña",
-1
-],
-[
 "Calorías de zumo de piña según la cantidad",
 1
 ],
 [
-"tiene {n} g de zumo de piña. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de zumo de piña",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de zumo de piña",
+"tiene {n} g de zumo de piña. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -11372,19 +10728,15 @@
 1
 ],
 [
-"zumo de tomate",
-1
-],
-[
 "Calorías de zumo de tomate según la cantidad",
 1
 ],
 [
-"tiene {n} g de zumo de tomate. Para gastarlas hacen falta, más o menos:",
+"Fibra, azúcares, sal y minerales de zumo de tomate",
 1
 ],
 [
-"Fibra, azúcares, sal y minerales de zumo de tomate",
+"tiene {n} g de zumo de tomate. Para gastarlas hacen falta, más o menos:",
 1
 ],
 [
@@ -11440,31 +10792,11 @@
 1
 ],
 [
-"deberías levantar",
-1
-],
-[
-"{n} ejercicios.",
-1
-],
-[
 "Tus marcas, escalón a escalón",
 1
 ],
 [
 "Guarda tu marca en varios ejercicios y verás tu escalón en cada uno, tu punto fuerte y tu escalón medio. Se queda en este navegador: no hace falta cuenta.",
-1
-],
-[
-"Son los mismos {n} escalones de la app, de Iniciado a Titán, con los kilos de cada uno calculados con tu peso corporal.",
-1
-],
-[
-"Todos los ejercicios, por músculo",
-1
-],
-[
-"Cada ficha tiene su calculadora de nivel, los umbrales de los {n} escalones y sus variantes.",
 1
 ],
 [
@@ -11516,15 +10848,79 @@
 1
 ],
 [
-"Elige un ejercicio, escribe tu marca y mira en qué escalón estás y a cuánta gente superas. Después, entra en cada ejercicio: técnica, variantes y la tabla completa de niveles. <A>{n} ejercicios.</A>",
+"Elige un ejercicio, escribe tu marca y mira en qué escalón estás y a cuánta gente superas. <A>{n} ejercicios.</A>",
 1
 ],
 [
-"Cardio <A>{n}</A>",
+"Hombros <A>{n}</A><B>Ejercicios de hombros</B>",
 1
 ],
 [
-"Aductores <A>{n}</A>",
+"Cuádriceps <A>{n}</A><B>Ejercicios de cuádriceps</B>",
+1
+],
+[
+"Dorsales <A>{n}</A><B>Ejercicios de dorsales</B>",
+1
+],
+[
+"Pecho <A>{n}</A><B>Ejercicios de pecho</B>",
+1
+],
+[
+"Abdominales <A>{n}</A><B>Ejercicios de abdominales</B>",
+1
+],
+[
+"Bíceps <A>{n}</A><B>Ejercicios de bíceps</B>",
+1
+],
+[
+"Tríceps <A>{n}</A><B>Ejercicios de tríceps</B>",
+1
+],
+[
+"Femoral <A>{n}</A><B>Ejercicios de femoral</B>",
+1
+],
+[
+"Glúteos <A>{n}</A><B>Ejercicios de glúteos</B>",
+1
+],
+[
+"Lumbar <A>{n}</A><B>Ejercicios de lumbar</B>",
+1
+],
+[
+"Antebrazos <A>{n}</A><B>Ejercicios de antebrazos</B>",
+1
+],
+[
+"Espalda <A>{n}</A><B>Ejercicios de espalda</B>",
+1
+],
+[
+"Gemelos <A>{n}</A><B>Ejercicios de gemelos</B>",
+1
+],
+[
+"Trapecio <A>{n}</A><B>Ejercicios de trapecio</B>",
+1
+],
+[
+"Cardio <A>{n}</A><B>Ejercicios de cardio</B>",
+1
+],
+[
+"Aductores <A>{n}</A><B>Ejercicios de aductores</B>",
+1
+],
+[
+"Cuello <A>{n}</A><B>Ejercicios de cuello</B>",
+1
+],
+[
+"Abductores <A>{n}</A><B>Ejercicios de abductores</B>",
 1
 ],
 [
@@ -11541,6 +10937,46 @@
 ],
 [
 "Empieza por",
+1
+],
+[
+"Tumbado en un banco agarrado tras la cabeza, baja el cuerpo recto como una tabla.",
+1
+],
+[
+"¿Cuánto bandera del dragón es mucho? Niveles por repeticiones seguidas",
+1
+],
+[
+"Alternativas a bandera del dragón",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de bandera del dragón.",
+1
+],
+[
+"¿Cuántas repeticiones de bandera del dragón son un buen nivel?",
+1
+],
+[
+"¿Qué puedo hacer en lugar de bandera del dragón?",
+1
+],
+[
+"Con otro material, el mismo movimiento: crunch abdominal en polea (polea), crunch en polea de pie (polea), rueda abdominal (otro material). Si no puedes hacer ese gesto, para abdominales hay otros movimientos, como plancha, burpees, press pallof; cambian el patrón, así que su peso no se compara con el de bandera del dragón.",
+1
+],
+[
+"¿Qué músculo trabaja bandera del dragón?",
+1
+],
+[
+"El músculo principal de bandera del dragón es abdominales. Se hace con peso corporal.",
+1
+],
+[
+"Bandera del dragón: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -11597,46 +11033,6 @@
 ],
 [
 "Arrancada de potencia: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
-"Tumbado en un banco agarrado tras la cabeza, baja el cuerpo recto como una tabla.",
-1
-],
-[
-"¿Cuánto bandera del dragón es mucho? Niveles por repeticiones seguidas",
-1
-],
-[
-"Alternativas a bandera del dragón",
-1
-],
-[
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de bandera del dragón.",
-1
-],
-[
-"¿Cuántas repeticiones de bandera del dragón son un buen nivel?",
-1
-],
-[
-"¿Qué puedo hacer en lugar de bandera del dragón?",
-1
-],
-[
-"Con otro material, el mismo movimiento: crunch abdominal en polea (polea), crunch en polea de pie (polea), rueda abdominal (otro material). Si no puedes hacer ese gesto, para abdominales hay otros movimientos, como plancha, burpees, press pallof; cambian el patrón, así que su peso no se compara con el de bandera del dragón.",
-1
-],
-[
-"¿Qué músculo trabaja bandera del dragón?",
-1
-],
-[
-"El músculo principal de bandera del dragón es abdominales. Se hace con peso corporal.",
-1
-],
-[
-"Bandera del dragón: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -11729,6 +11125,58 @@
 ],
 [
 "Bicho muerto con peso: técnica y niveles de fuerza | Nefralis",
+1
+],
+[
+"Barra guiada sobre los trapecios: bisagra de cadera con espalda neutra.",
+1
+],
+[
+"¿Cuánto buenos días en multipower es mucho? Niveles por {n}RM en kg",
+1
+],
+[
+"Buenos días en multipower: kilos por peso corporal",
+1
+],
+[
+"Alternativas a buenos días en multipower",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de buenos días en multipower.",
+1
+],
+[
+"¿Cuánto buenos días en multipower debería levantar?",
+1
+],
+[
+"¿Cuánto es un buen buenos días en multipower para mi peso?",
+1
+],
+[
+"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En buenos días en multipower, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
+1
+],
+[
+"¿Qué puedo hacer en lugar de buenos días en multipower?",
+1
+],
+[
+"Con otro material, el mismo movimiento: hiperextensiones (peso corporal), superman (peso corporal), hiperextensiones con peso (otro material). Si no puedes hacer ese gesto, para lumbar hay otros movimientos, como peso muerto sumo con déficit; cambian el patrón, así que su peso no se compara con el de buenos días en multipower.",
+1
+],
+[
+"¿Qué músculo trabaja buenos días en multipower?",
+1
+],
+[
+"El músculo principal de buenos días en multipower es lumbar. Se hace con multipower. Es una variante de buenos días con barra.",
+1
+],
+[
+"Buenos días en multipower: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -11833,58 +11281,6 @@
 ],
 [
 "Buenos días con mancuerna: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
-"Barra guiada sobre los trapecios: bisagra de cadera con espalda neutra.",
-1
-],
-[
-"¿Cuánto buenos días en multipower es mucho? Niveles por {n}RM en kg",
-1
-],
-[
-"Buenos días en multipower: kilos por peso corporal",
-1
-],
-[
-"Alternativas a buenos días en multipower",
-1
-],
-[
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de buenos días en multipower.",
-1
-],
-[
-"¿Cuánto buenos días en multipower debería levantar?",
-1
-],
-[
-"¿Cuánto es un buen buenos días en multipower para mi peso?",
-1
-],
-[
-"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En buenos días en multipower, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
-1
-],
-[
-"¿Qué puedo hacer en lugar de buenos días en multipower?",
-1
-],
-[
-"Con otro material, el mismo movimiento: hiperextensiones (peso corporal), superman (peso corporal), hiperextensiones con peso (otro material). Si no puedes hacer ese gesto, para lumbar hay otros movimientos, como peso muerto sumo con déficit; cambian el patrón, así que su peso no se compara con el de buenos días en multipower.",
-1
-],
-[
-"¿Qué músculo trabaja buenos días en multipower?",
-1
-],
-[
-"El músculo principal de buenos días en multipower es lumbar. Se hace con multipower. Es una variante de buenos días con barra.",
-1
-],
-[
-"Buenos días en multipower: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -12072,62 +11468,6 @@
 1
 ],
 [
-"De rodillas con el asa a un lado, flexiona el tronco hacia la cadera.",
-1
-],
-[
-"Variante de crunch abdominal en polea",
-1
-],
-[
-"¿Cuánto crunch en polea a un lado es mucho? Niveles por {n}RM en kg",
-1
-],
-[
-"Crunch en polea a un lado: kilos por peso corporal",
-1
-],
-[
-"Alternativas a crunch en polea a un lado",
-1
-],
-[
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de crunch en polea a un lado.",
-1
-],
-[
-"¿Cuánto crunch en polea a un lado debería levantar?",
-1
-],
-[
-"¿Cuánto es un buen crunch en polea a un lado para mi peso?",
-1
-],
-[
-"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En crunch en polea a un lado, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
-1
-],
-[
-"¿Qué puedo hacer en lugar de crunch en polea a un lado?",
-1
-],
-[
-"Con otro material, el mismo movimiento: crunch abdominal (peso corporal), sit-ups (peso corporal), rueda abdominal (otro material). Si no puedes hacer ese gesto, para abdominales hay otros movimientos, como plancha, burpees, press pallof; cambian el patrón, así que su peso no se compara con el de crunch en polea a un lado.",
-1
-],
-[
-"¿Qué músculo trabaja crunch en polea a un lado?",
-1
-],
-[
-"El músculo principal de crunch en polea a un lado es abdominales. Se hace con polea. Es una variante de crunch abdominal en polea.",
-1
-],
-[
-"Crunch en polea a un lado: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
 "Espalda y codos pegados a la pared para evitar el balanceo.",
 1
 ],
@@ -12181,6 +11521,62 @@
 ],
 [
 "Curl con barra apoyado en la pared: técnica y niveles de fuerza | Nefralis",
+1
+],
+[
+"De rodillas con el asa a un lado, flexiona el tronco hacia la cadera.",
+1
+],
+[
+"Variante de crunch abdominal en polea",
+1
+],
+[
+"¿Cuánto crunch en polea a un lado es mucho? Niveles por {n}RM en kg",
+1
+],
+[
+"Crunch en polea a un lado: kilos por peso corporal",
+1
+],
+[
+"Alternativas a crunch en polea a un lado",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de crunch en polea a un lado.",
+1
+],
+[
+"¿Cuánto crunch en polea a un lado debería levantar?",
+1
+],
+[
+"¿Cuánto es un buen crunch en polea a un lado para mi peso?",
+1
+],
+[
+"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En crunch en polea a un lado, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
+1
+],
+[
+"¿Qué puedo hacer en lugar de crunch en polea a un lado?",
+1
+],
+[
+"Con otro material, el mismo movimiento: crunch abdominal (peso corporal), sit-ups (peso corporal), rueda abdominal (otro material). Si no puedes hacer ese gesto, para abdominales hay otros movimientos, como plancha, burpees, press pallof; cambian el patrón, así que su peso no se compara con el de crunch en polea a un lado.",
+1
+],
+[
+"¿Qué músculo trabaja crunch en polea a un lado?",
+1
+],
+[
+"El músculo principal de crunch en polea a un lado es abdominales. Se hace con polea. Es una variante de crunch abdominal en polea.",
+1
+],
+[
+"Crunch en polea a un lado: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -12400,6 +11796,38 @@
 1
 ],
 [
+"Ejercicios de abdominales",
+1
+],
+[
+"Todos los ejercicios de abdominales del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
+1
+],
+[
+"Los {n} ejercicios de abdominales",
+1
+],
+[
+"¿Cuántos ejercicios de abdominales hay que hacer?",
+1
+],
+[
+"Para la mayoría basta con {n} o {n} ejercicios de abdominales por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
+1
+],
+[
+"¿Cuál es el mejor ejercicio de abdominales?",
+1
+],
+[
+"Ejercicios de <A>abdominales</A>",
+1
+],
+[
+"Ejercicios de abdominales: {n} ejercicios con sus niveles de fuerza | Nefralis",
+1
+],
+[
 "La máquina te quita parte del peso para que completes las repeticiones.",
 1
 ],
@@ -12488,39 +11916,7 @@
 1
 ],
 [
-"abdominales",
-1
-],
-[
-"Todos los ejercicios de abdominales del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
-1
-],
-[
-"Los {n} ejercicios de abdominales",
-1
-],
-[
-"¿Cuántos ejercicios de abdominales hay que hacer?",
-1
-],
-[
-"Para la mayoría basta con {n} o {n} ejercicios de abdominales por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
-1
-],
-[
-"¿Cuál es el mejor ejercicio de abdominales?",
-1
-],
-[
-"Ejercicios de <A>abdominales</A>",
-1
-],
-[
-"Ejercicios de abdominales: {n} ejercicios con sus niveles de fuerza | Nefralis",
-1
-],
-[
-"abductores",
+"Ejercicios de abductores",
 1
 ],
 [
@@ -12552,7 +11948,7 @@
 1
 ],
 [
-"aductores",
+"Ejercicios de aductores",
 1
 ],
 [
@@ -12584,7 +11980,7 @@
 1
 ],
 [
-"antebrazos",
+"Ejercicios de antebrazos",
 1
 ],
 [
@@ -12616,71 +12012,7 @@
 1
 ],
 [
-"bíceps",
-1
-],
-[
-"Todos los ejercicios de bíceps del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
-1
-],
-[
-"Los {n} ejercicios de bíceps",
-1
-],
-[
-"¿Cuántos ejercicios de bíceps hay que hacer?",
-1
-],
-[
-"Para la mayoría basta con {n} o {n} ejercicios de bíceps por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
-1
-],
-[
-"¿Cuál es el mejor ejercicio de bíceps?",
-1
-],
-[
-"Ejercicios de <A>bíceps</A>",
-1
-],
-[
-"Ejercicios de bíceps: {n} ejercicios con sus niveles de fuerza | Nefralis",
-1
-],
-[
-"cardio",
-1
-],
-[
-"Todos los ejercicios de cardio del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
-1
-],
-[
-"Los {n} ejercicios de cardio",
-1
-],
-[
-"¿Cuántos ejercicios de cardio hay que hacer?",
-1
-],
-[
-"Para la mayoría basta con {n} o {n} ejercicios de cardio por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
-1
-],
-[
-"¿Cuál es el mejor ejercicio de cardio?",
-1
-],
-[
-"Ejercicios de <A>cardio</A>",
-1
-],
-[
-"Ejercicios de cardio: {n} ejercicios con sus niveles de fuerza | Nefralis",
-1
-],
-[
-"cuádriceps",
+"Ejercicios de cuádriceps",
 1
 ],
 [
@@ -12712,7 +12044,71 @@
 1
 ],
 [
-"cuello",
+"Ejercicios de cardio",
+1
+],
+[
+"Todos los ejercicios de cardio del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
+1
+],
+[
+"Los {n} ejercicios de cardio",
+1
+],
+[
+"¿Cuántos ejercicios de cardio hay que hacer?",
+1
+],
+[
+"Para la mayoría basta con {n} o {n} ejercicios de cardio por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
+1
+],
+[
+"¿Cuál es el mejor ejercicio de cardio?",
+1
+],
+[
+"Ejercicios de <A>cardio</A>",
+1
+],
+[
+"Ejercicios de cardio: {n} ejercicios con sus niveles de fuerza | Nefralis",
+1
+],
+[
+"Ejercicios de bíceps",
+1
+],
+[
+"Todos los ejercicios de bíceps del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
+1
+],
+[
+"Los {n} ejercicios de bíceps",
+1
+],
+[
+"¿Cuántos ejercicios de bíceps hay que hacer?",
+1
+],
+[
+"Para la mayoría basta con {n} o {n} ejercicios de bíceps por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
+1
+],
+[
+"¿Cuál es el mejor ejercicio de bíceps?",
+1
+],
+[
+"Ejercicios de <A>bíceps</A>",
+1
+],
+[
+"Ejercicios de bíceps: {n} ejercicios con sus niveles de fuerza | Nefralis",
+1
+],
+[
+"Ejercicios de cuello",
 1
 ],
 [
@@ -12744,7 +12140,7 @@
 1
 ],
 [
-"dorsales",
+"Ejercicios de dorsales",
 1
 ],
 [
@@ -12776,71 +12172,7 @@
 1
 ],
 [
-"espalda",
-1
-],
-[
-"Todos los ejercicios de espalda del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
-1
-],
-[
-"Los {n} ejercicios de espalda",
-1
-],
-[
-"¿Cuántos ejercicios de espalda hay que hacer?",
-1
-],
-[
-"Para la mayoría basta con {n} o {n} ejercicios de espalda por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
-1
-],
-[
-"¿Cuál es el mejor ejercicio de espalda?",
-1
-],
-[
-"Ejercicios de <A>espalda</A>",
-1
-],
-[
-"Ejercicios de espalda: {n} ejercicios con sus niveles de fuerza | Nefralis",
-1
-],
-[
-"femoral",
-1
-],
-[
-"Todos los ejercicios de femoral del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
-1
-],
-[
-"Los {n} ejercicios de femoral",
-1
-],
-[
-"¿Cuántos ejercicios de femoral hay que hacer?",
-1
-],
-[
-"Para la mayoría basta con {n} o {n} ejercicios de femoral por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
-1
-],
-[
-"¿Cuál es el mejor ejercicio de femoral?",
-1
-],
-[
-"Ejercicios de <A>femoral</A>",
-1
-],
-[
-"Ejercicios de femoral: {n} ejercicios con sus niveles de fuerza | Nefralis",
-1
-],
-[
-"gemelos",
+"Ejercicios de gemelos",
 1
 ],
 [
@@ -12872,7 +12204,71 @@
 1
 ],
 [
-"glúteos",
+"Ejercicios de espalda",
+1
+],
+[
+"Todos los ejercicios de espalda del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
+1
+],
+[
+"Los {n} ejercicios de espalda",
+1
+],
+[
+"¿Cuántos ejercicios de espalda hay que hacer?",
+1
+],
+[
+"Para la mayoría basta con {n} o {n} ejercicios de espalda por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
+1
+],
+[
+"¿Cuál es el mejor ejercicio de espalda?",
+1
+],
+[
+"Ejercicios de <A>espalda</A>",
+1
+],
+[
+"Ejercicios de espalda: {n} ejercicios con sus niveles de fuerza | Nefralis",
+1
+],
+[
+"Ejercicios de femoral",
+1
+],
+[
+"Todos los ejercicios de femoral del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
+1
+],
+[
+"Los {n} ejercicios de femoral",
+1
+],
+[
+"¿Cuántos ejercicios de femoral hay que hacer?",
+1
+],
+[
+"Para la mayoría basta con {n} o {n} ejercicios de femoral por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
+1
+],
+[
+"¿Cuál es el mejor ejercicio de femoral?",
+1
+],
+[
+"Ejercicios de <A>femoral</A>",
+1
+],
+[
+"Ejercicios de femoral: {n} ejercicios con sus niveles de fuerza | Nefralis",
+1
+],
+[
+"Ejercicios de glúteos",
 1
 ],
 [
@@ -12904,39 +12300,7 @@
 1
 ],
 [
-"hombros",
-1
-],
-[
-"Todos los ejercicios de hombros del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
-1
-],
-[
-"Los {n} ejercicios de hombros",
-1
-],
-[
-"¿Cuántos ejercicios de hombros hay que hacer?",
-1
-],
-[
-"Para la mayoría basta con {n} o {n} ejercicios de hombros por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
-1
-],
-[
-"¿Cuál es el mejor ejercicio de hombros?",
-1
-],
-[
-"Ejercicios de <A>hombros</A>",
-1
-],
-[
-"Ejercicios de hombros: {n} ejercicios con sus niveles de fuerza | Nefralis",
-1
-],
-[
-"lumbar",
+"Ejercicios de lumbar",
 1
 ],
 [
@@ -12968,7 +12332,39 @@
 1
 ],
 [
-"pecho",
+"Ejercicios de hombros",
+1
+],
+[
+"Todos los ejercicios de hombros del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
+1
+],
+[
+"Los {n} ejercicios de hombros",
+1
+],
+[
+"¿Cuántos ejercicios de hombros hay que hacer?",
+1
+],
+[
+"Para la mayoría basta con {n} o {n} ejercicios de hombros por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
+1
+],
+[
+"¿Cuál es el mejor ejercicio de hombros?",
+1
+],
+[
+"Ejercicios de <A>hombros</A>",
+1
+],
+[
+"Ejercicios de hombros: {n} ejercicios con sus niveles de fuerza | Nefralis",
+1
+],
+[
+"Ejercicios de pecho",
 1
 ],
 [
@@ -13000,39 +12396,7 @@
 1
 ],
 [
-"trapecio",
-1
-],
-[
-"Todos los ejercicios de trapecio del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
-1
-],
-[
-"Los {n} ejercicios de trapecio",
-1
-],
-[
-"¿Cuántos ejercicios de trapecio hay que hacer?",
-1
-],
-[
-"Para la mayoría basta con {n} o {n} ejercicios de trapecio por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
-1
-],
-[
-"¿Cuál es el mejor ejercicio de trapecio?",
-1
-],
-[
-"Ejercicios de <A>trapecio</A>",
-1
-],
-[
-"Ejercicios de trapecio: {n} ejercicios con sus niveles de fuerza | Nefralis",
-1
-],
-[
-"tríceps",
+"Ejercicios de tríceps",
 1
 ],
 [
@@ -13061,6 +12425,38 @@
 ],
 [
 "Ejercicios de tríceps: {n} ejercicios con sus niveles de fuerza | Nefralis",
+1
+],
+[
+"Ejercicios de trapecio",
+1
+],
+[
+"Todos los ejercicios de trapecio del catálogo de Nefralis, ordenados por material, con la marca que separa un nivel medio de uno alto.",
+1
+],
+[
+"Los {n} ejercicios de trapecio",
+1
+],
+[
+"¿Cuántos ejercicios de trapecio hay que hacer?",
+1
+],
+[
+"Para la mayoría basta con {n} o {n} ejercicios de trapecio por sesión y entre {n} y {n} series a la semana, repartidas en dos días. Aquí tienes {n} para elegir según tu material.",
+1
+],
+[
+"¿Cuál es el mejor ejercicio de trapecio?",
+1
+],
+[
+"Ejercicios de <A>trapecio</A>",
+1
+],
+[
+"Ejercicios de trapecio: {n} ejercicios con sus niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -13160,6 +12556,58 @@
 1
 ],
 [
+"Manos juntas formando un diamante.",
+1
+],
+[
+"Variante de flexiones",
+1
+],
+[
+"¿Cuánto flexiones diamante es mucho? Niveles por repeticiones seguidas",
+1
+],
+[
+"Alternativas a flexiones diamante",
+1
+],
+[
+"Para pecho, con otro movimiento",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de flexiones diamante.",
+1
+],
+[
+"Rutinas con flexiones diamante",
+1
+],
+[
+"¿Cuántas repeticiones de flexiones diamante son un buen nivel?",
+1
+],
+[
+"¿Qué puedo hacer en lugar de flexiones diamante?",
+1
+],
+[
+"Si no puedes hacer ese gesto, para pecho hay otros movimientos, como press banca con barra, press inclinado con barra, press declinado con barra; cambian el patrón, así que su peso no se compara con el de flexiones diamante.",
+1
+],
+[
+"¿Qué músculo trabaja flexiones diamante?",
+1
+],
+[
+"El músculo principal de flexiones diamante es pecho. Se hace con peso corporal. Es una variante de flexiones.",
+1
+],
+[
+"Flexiones diamante: técnica y niveles de fuerza | Nefralis",
+1
+],
+[
 "Polea alta. Codos pegados al torso.",
 1
 ],
@@ -13216,55 +12664,63 @@
 1
 ],
 [
-"Manos juntas formando un diamante.",
+"Una pierna en el suelo y la mancuerna sobre la cadera.",
 1
 ],
 [
-"Variante de flexiones",
+"Variante de empuje de cadera a una pierna",
 1
 ],
 [
-"¿Cuánto flexiones diamante es mucho? Niveles por repeticiones seguidas",
+"Técnica de hip thrust a una pierna con mancuerna",
 1
 ],
 [
-"Alternativas a flexiones diamante",
+"¿Cuánto hip thrust a una pierna con mancuerna es mucho? Niveles por {n}RM en kg",
 1
 ],
 [
-"Para pecho, con otro movimiento",
+"Hip thrust a una pierna con mancuerna: kilos por peso corporal",
 1
 ],
 [
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de flexiones diamante.",
+"Alternativas a hip thrust a una pierna con mancuerna",
 1
 ],
 [
-"Rutinas con flexiones diamante",
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de hip thrust a una pierna con mancuerna.",
 1
 ],
 [
-"¿Cuántas repeticiones de flexiones diamante son un buen nivel?",
+"¿Cuánto hip thrust a una pierna con mancuerna debería levantar?",
 1
 ],
 [
-"¿Qué puedo hacer en lugar de flexiones diamante?",
+"¿Cuánto es un buen hip thrust a una pierna con mancuerna para mi peso?",
 1
 ],
 [
-"Si no puedes hacer ese gesto, para pecho hay otros movimientos, como press banca con barra, press inclinado con barra, press declinado con barra; cambian el patrón, así que su peso no se compara con el de flexiones diamante.",
+"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En hip thrust a una pierna con mancuerna, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
 1
 ],
 [
-"¿Qué músculo trabaja flexiones diamante?",
+"¿Qué puedo hacer en lugar de hip thrust a una pierna con mancuerna?",
 1
 ],
 [
-"El músculo principal de flexiones diamante es pecho. Se hace con peso corporal. Es una variante de flexiones.",
+"Con otro material, el mismo movimiento: empuje de cadera con barra (barra), puente de glúteo con barra (barra), patada de glúteo en polea (polea). Si no puedes hacer ese gesto, para glúteos hay otros movimientos, como balanceo con kettlebell, hiperextensión inversa, sentadilla sumo con mancuerna; cambian el patrón, así que su peso no se compara con el de hip thrust a una pierna con mancuerna.",
 1
 ],
 [
-"Flexiones diamante: técnica y niveles de fuerza | Nefralis",
+"¿Qué músculo trabaja hip thrust a una pierna con mancuerna?",
+1
+],
+[
+"El músculo principal de hip thrust a una pierna con mancuerna es glúteos. Se hace con mancuernas. Es una variante de empuje de cadera a una pierna.",
+1
+],
+[
+"Hip thrust a una pierna con mancuerna: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -13361,66 +12817,6 @@
 ],
 [
 "Gemelos de pie en máquina: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
-"Una pierna en el suelo y la mancuerna sobre la cadera.",
-1
-],
-[
-"Variante de empuje de cadera a una pierna",
-1
-],
-[
-"Técnica de hip thrust a una pierna con mancuerna",
-1
-],
-[
-"¿Cuánto hip thrust a una pierna con mancuerna es mucho? Niveles por {n}RM en kg",
-1
-],
-[
-"Hip thrust a una pierna con mancuerna: kilos por peso corporal",
-1
-],
-[
-"Alternativas a hip thrust a una pierna con mancuerna",
-1
-],
-[
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de hip thrust a una pierna con mancuerna.",
-1
-],
-[
-"¿Cuánto hip thrust a una pierna con mancuerna debería levantar?",
-1
-],
-[
-"¿Cuánto es un buen hip thrust a una pierna con mancuerna para mi peso?",
-1
-],
-[
-"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En hip thrust a una pierna con mancuerna, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
-1
-],
-[
-"¿Qué puedo hacer en lugar de hip thrust a una pierna con mancuerna?",
-1
-],
-[
-"Con otro material, el mismo movimiento: empuje de cadera con barra (barra), puente de glúteo con barra (barra), patada de glúteo en polea (polea). Si no puedes hacer ese gesto, para glúteos hay otros movimientos, como balanceo con kettlebell, hiperextensión inversa, sentadilla sumo con mancuerna; cambian el patrón, así que su peso no se compara con el de hip thrust a una pierna con mancuerna.",
-1
-],
-[
-"¿Qué músculo trabaja hip thrust a una pierna con mancuerna?",
-1
-],
-[
-"El músculo principal de hip thrust a una pierna con mancuerna es glúteos. Se hace con mancuernas. Es una variante de empuje de cadera a una pierna.",
-1
-],
-[
-"Hip thrust a una pierna con mancuerna: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -13648,6 +13044,46 @@
 1
 ],
 [
+"Sujeta dos discos juntos por la cara lisa solo con los dedos.",
+1
+],
+[
+"¿Cuánto pinza de discos es mucho? Niveles por segundos",
+1
+],
+[
+"Alternativas a pinza de discos",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de pinza de discos.",
+1
+],
+[
+"¿Cuántas segundos de pinza de discos son un buen nivel?",
+1
+],
+[
+"¿Qué puedo hacer en lugar de pinza de discos?",
+1
+],
+[
+"Con otro material, el mismo movimiento: paseo del granjero (mancuernas), colgado de la barra (peso corporal). Si no puedes hacer ese gesto, para antebrazos hay otros movimientos, como curl de muñeca; cambian el patrón, así que su peso no se compara con el de pinza de discos.",
+1
+],
+[
+"¿Qué músculo trabaja pinza de discos?",
+1
+],
+[
+"El músculo principal de pinza de discos es antebrazos. Se hace con otro material.",
+1
+],
+[
+"Pinza de discos: técnica y niveles de fuerza | Nefralis",
+1
+],
+[
 "Barra guiada pegada a las piernas: empuja la cadera atrás.",
 1
 ],
@@ -13704,46 +13140,6 @@
 1
 ],
 [
-"Sujeta dos discos juntos por la cara lisa solo con los dedos.",
-1
-],
-[
-"¿Cuánto pinza de discos es mucho? Niveles por segundos",
-1
-],
-[
-"Alternativas a pinza de discos",
-1
-],
-[
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de pinza de discos.",
-1
-],
-[
-"¿Cuántas segundos de pinza de discos son un buen nivel?",
-1
-],
-[
-"¿Qué puedo hacer en lugar de pinza de discos?",
-1
-],
-[
-"Con otro material, el mismo movimiento: paseo del granjero (mancuernas), colgado de la barra (peso corporal). Si no puedes hacer ese gesto, para antebrazos hay otros movimientos, como curl de muñeca; cambian el patrón, así que su peso no se compara con el de pinza de discos.",
-1
-],
-[
-"¿Qué músculo trabaja pinza de discos?",
-1
-],
-[
-"El músculo principal de pinza de discos es antebrazos. Se hace con otro material.",
-1
-],
-[
-"Pinza de discos: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
 "En posición de flexión con los brazos rectos y el cuerpo alineado.",
 1
 ],
@@ -13785,50 +13181,6 @@
 ],
 [
 "Plancha con brazos estirados: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
-"En posición de flexión, toca el hombro contrario sin balancear la cadera.",
-1
-],
-[
-"Variante de mountain climbers",
-1
-],
-[
-"¿Cuánto plancha con toque de hombro es mucho? Niveles por repeticiones seguidas",
-1
-],
-[
-"Alternativas a plancha con toque de hombro",
-1
-],
-[
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de plancha con toque de hombro.",
-1
-],
-[
-"¿Cuántas repeticiones de plancha con toque de hombro son un buen nivel?",
-1
-],
-[
-"¿Qué puedo hacer en lugar de plancha con toque de hombro?",
-1
-],
-[
-"Con otro material, el mismo movimiento: crunch abdominal en polea (polea), crunch en polea de pie (polea), rueda abdominal (otro material). Si no puedes hacer ese gesto, para abdominales hay otros movimientos, como plancha, burpees, press pallof; cambian el patrón, así que su peso no se compara con el de plancha con toque de hombro.",
-1
-],
-[
-"¿Qué músculo trabaja plancha con toque de hombro?",
-1
-],
-[
-"El músculo principal de plancha con toque de hombro es abdominales. Se hace con peso corporal. Es una variante de mountain climbers.",
-1
-],
-[
-"Plancha con toque de hombro: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -13885,6 +13237,50 @@
 ],
 [
 "Prensa con pies altos: técnica y niveles de fuerza | Nefralis",
+1
+],
+[
+"En posición de flexión, toca el hombro contrario sin balancear la cadera.",
+1
+],
+[
+"Variante de mountain climbers",
+1
+],
+[
+"¿Cuánto plancha con toque de hombro es mucho? Niveles por repeticiones seguidas",
+1
+],
+[
+"Alternativas a plancha con toque de hombro",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de plancha con toque de hombro.",
+1
+],
+[
+"¿Cuántas repeticiones de plancha con toque de hombro son un buen nivel?",
+1
+],
+[
+"¿Qué puedo hacer en lugar de plancha con toque de hombro?",
+1
+],
+[
+"Con otro material, el mismo movimiento: crunch abdominal en polea (polea), crunch en polea de pie (polea), rueda abdominal (otro material). Si no puedes hacer ese gesto, para abdominales hay otros movimientos, como plancha, burpees, press pallof; cambian el patrón, así que su peso no se compara con el de plancha con toque de hombro.",
+1
+],
+[
+"¿Qué músculo trabaja plancha con toque de hombro?",
+1
+],
+[
+"El músculo principal de plancha con toque de hombro es abdominales. Se hace con peso corporal. Es una variante de mountain climbers.",
+1
+],
+[
+"Plancha con toque de hombro: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -13948,62 +13344,6 @@
 1
 ],
 [
-"Prensa con trayectoria horizontal.",
-1
-],
-[
-"Técnica de prensa horizontal",
-1
-],
-[
-"¿Cuánto prensa horizontal es mucho? Niveles por {n}RM en kg",
-1
-],
-[
-"Prensa horizontal: kilos por peso corporal",
-1
-],
-[
-"Alternativas a prensa horizontal",
-1
-],
-[
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de prensa horizontal.",
-1
-],
-[
-"¿Cuánto prensa horizontal debería levantar?",
-1
-],
-[
-"¿Cuánto es un buen prensa horizontal para mi peso?",
-1
-],
-[
-"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En prensa horizontal, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
-1
-],
-[
-"¿Qué puedo hacer en lugar de prensa horizontal?",
-1
-],
-[
-"Si no puedes hacer ese gesto, para cuádriceps hay otros movimientos, como sentadilla con barra, extensión de cuádriceps, zancadas con barra; cambian el patrón, así que su peso no se compara con el de prensa horizontal.",
-1
-],
-[
-"¿Qué músculo trabaja prensa horizontal?",
-1
-],
-[
-"El músculo principal de prensa horizontal es cuádriceps. Se hace con máquina. Es una variante de prensa de piernas.",
-1
-],
-[
-"Prensa horizontal: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
 "Agarre cerrado con la barra guiada: codos pegados al cuerpo.",
 1
 ],
@@ -14060,59 +13400,59 @@
 1
 ],
 [
-"Press con un extremo de barra en landmine.",
+"Prensa con trayectoria horizontal.",
 1
 ],
 [
-"Variante de press militar con barra",
+"Técnica de prensa horizontal",
 1
 ],
 [
-"¿Cuánto press con barra anclada es mucho? Niveles por {n}RM en kg",
+"¿Cuánto prensa horizontal es mucho? Niveles por {n}RM en kg",
 1
 ],
 [
-"Press con barra anclada: kilos por peso corporal",
+"Prensa horizontal: kilos por peso corporal",
 1
 ],
 [
-"Alternativas a press con barra anclada",
+"Alternativas a prensa horizontal",
 1
 ],
 [
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de press con barra anclada.",
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de prensa horizontal.",
 1
 ],
 [
-"¿Cuánto press con barra anclada debería levantar?",
+"¿Cuánto prensa horizontal debería levantar?",
 1
 ],
 [
-"¿Cuánto es un buen press con barra anclada para mi peso?",
+"¿Cuánto es un buen prensa horizontal para mi peso?",
 1
 ],
 [
-"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En press con barra anclada, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
+"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En prensa horizontal, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
 1
 ],
 [
-"¿Qué puedo hacer en lugar de press con barra anclada?",
+"¿Qué puedo hacer en lugar de prensa horizontal?",
 1
 ],
 [
-"Con otro material, el mismo movimiento: press de hombro con mancuernas (mancuernas), press hombro sentado mancuernas (mancuernas), press de hombro en máquina (máquina). Si no puedes hacer ese gesto, para hombros hay otros movimientos, como jalón a la cara en polea, envión de empuje, elevaciones laterales; cambian el patrón, así que su peso no se compara con el de press con barra anclada.",
+"Si no puedes hacer ese gesto, para cuádriceps hay otros movimientos, como sentadilla con barra, extensión de cuádriceps, zancadas con barra; cambian el patrón, así que su peso no se compara con el de prensa horizontal.",
 1
 ],
 [
-"¿Qué músculo trabaja press con barra anclada?",
+"¿Qué músculo trabaja prensa horizontal?",
 1
 ],
 [
-"El músculo principal de press con barra anclada es hombros. Se hace con barra. Es una variante de press militar con barra.",
+"El músculo principal de prensa horizontal es cuádriceps. Se hace con máquina. Es una variante de prensa de piernas.",
 1
 ],
 [
-"Press con barra anclada: técnica y niveles de fuerza | Nefralis",
+"Prensa horizontal: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -14169,6 +13509,62 @@
 ],
 [
 "Press de hombro unilateral en máquina: técnica y niveles de fuerza | Nefralis",
+1
+],
+[
+"Press con un extremo de barra en landmine.",
+1
+],
+[
+"Variante de press militar con barra",
+1
+],
+[
+"¿Cuánto press con barra anclada es mucho? Niveles por {n}RM en kg",
+1
+],
+[
+"Press con barra anclada: kilos por peso corporal",
+1
+],
+[
+"Alternativas a press con barra anclada",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de press con barra anclada.",
+1
+],
+[
+"¿Cuánto press con barra anclada debería levantar?",
+1
+],
+[
+"¿Cuánto es un buen press con barra anclada para mi peso?",
+1
+],
+[
+"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En press con barra anclada, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
+1
+],
+[
+"¿Qué puedo hacer en lugar de press con barra anclada?",
+1
+],
+[
+"Con otro material, el mismo movimiento: press de hombro con mancuernas (mancuernas), press hombro sentado mancuernas (mancuernas), press de hombro en máquina (máquina). Si no puedes hacer ese gesto, para hombros hay otros movimientos, como jalón a la cara en polea, envión de empuje, elevaciones laterales; cambian el patrón, así que su peso no se compara con el de press con barra anclada.",
+1
+],
+[
+"¿Qué músculo trabaja press con barra anclada?",
+1
+],
+[
+"El músculo principal de press con barra anclada es hombros. Se hace con barra. Es una variante de press militar con barra.",
+1
+],
+[
+"Press con barra anclada: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -14277,6 +13673,62 @@
 ],
 [
 "Rotación externa en polea: técnica y niveles de fuerza | Nefralis",
+1
+],
+[
+"Una kettlebell contra el pecho mientras avanzas con zancadas.",
+1
+],
+[
+"Variante de zancadas con mancuernas",
+1
+],
+[
+"¿Cuánto zancadas con kettlebell al pecho es mucho? Niveles por {n}RM en kg",
+1
+],
+[
+"Zancadas con kettlebell al pecho: kilos por peso corporal",
+1
+],
+[
+"Alternativas a zancadas con kettlebell al pecho",
+1
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de zancadas con kettlebell al pecho.",
+1
+],
+[
+"¿Cuánto zancadas con kettlebell al pecho debería levantar?",
+1
+],
+[
+"¿Cuánto es un buen zancadas con kettlebell al pecho para mi peso?",
+1
+],
+[
+"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En zancadas con kettlebell al pecho, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
+1
+],
+[
+"¿Qué puedo hacer en lugar de zancadas con kettlebell al pecho?",
+1
+],
+[
+"Con otro material, el mismo movimiento: zancadas con barra (barra), zancadas reversas barra (barra), zancadas con mancuernas (mancuernas). Si no puedes hacer ese gesto, para cuádriceps hay otros movimientos, como sentadilla con barra, prensa de piernas, extensión de cuádriceps; cambian el patrón, así que su peso no se compara con el de zancadas con kettlebell al pecho.",
+1
+],
+[
+"¿Qué músculo trabaja zancadas con kettlebell al pecho?",
+1
+],
+[
+"El músculo principal de zancadas con kettlebell al pecho es cuádriceps. Se hace con kettlebell. Es una variante de zancadas con mancuernas.",
+1
+],
+[
+"Zancadas con kettlebell al pecho: técnica y niveles de fuerza | Nefralis",
 1
 ],
 [
@@ -14416,139 +13868,35 @@
 1
 ],
 [
-"Una kettlebell contra el pecho mientras avanzas con zancadas.",
+"Relieve de mármol con un entrenador que corrige la sentadilla de su alumna",
 1
 ],
 [
-"Variante de zancadas con mancuernas",
+"Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.",
 1
 ],
 [
-"¿Cuánto zancadas con kettlebell al pecho es mucho? Niveles por {n}RM en kg",
+"Mis alumnos: invita con tu código y envía rutinas y planes de nutrición.",
 1
 ],
 [
-"Zancadas con kettlebell al pecho: kilos por peso corporal",
+"Revisión semanal y respuestas de tus alumnos en una bandeja.",
 1
 ],
 [
-"Alternativas a zancadas con kettlebell al pecho",
+"Un panel en el ordenador con todos tus alumnos a la vez.",
 1
 ],
 [
-"Por si no tienes kettlebell o no está libre. El gesto es el mismo; el peso cambia según el material.",
+"Programas por semanas que envías a varios alumnos de golpe.",
 1
 ],
 [
-"Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de zancadas con kettlebell al pecho.",
+"Tu nombre y tu logo en las rutinas que mandas.",
 1
 ],
 [
-"¿Cuánto zancadas con kettlebell al pecho debería levantar?",
-1
-],
-[
-"¿Cuánto es un buen zancadas con kettlebell al pecho para mi peso?",
-1
-],
-[
-"Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En zancadas con kettlebell al pecho, el nivel medio para un hombre es {n} × su peso y para una mujer {n} × su peso. Usa la calculadora de arriba con tus datos.",
-1
-],
-[
-"¿Qué puedo hacer en lugar de zancadas con kettlebell al pecho?",
-1
-],
-[
-"Con otro material, el mismo movimiento: zancadas con barra (barra), zancadas reversas barra (barra), zancadas con mancuernas (mancuernas). Si no puedes hacer ese gesto, para cuádriceps hay otros movimientos, como sentadilla con barra, prensa de piernas, extensión de cuádriceps; cambian el patrón, así que su peso no se compara con el de zancadas con kettlebell al pecho.",
-1
-],
-[
-"¿Qué músculo trabaja zancadas con kettlebell al pecho?",
-1
-],
-[
-"El músculo principal de zancadas con kettlebell al pecho es cuádriceps. Se hace con kettlebell. Es una variante de zancadas con mancuernas.",
-1
-],
-[
-"Zancadas con kettlebell al pecho: técnica y niveles de fuerza | Nefralis",
-1
-],
-[
-"Entrenadores",
-1
-],
-[
-"Tu criterio.",
-1
-],
-[
-"Tus alumnos entrenan con la app de Nefralis y tú ves lo que hacen de verdad, sin hojas de cálculo ni capturas por WhatsApp.",
-1
-],
-[
-"Entrar como entrenador",
-1
-],
-[
-"Ver el panel en la web",
-1
-],
-[
-"Lo que ya puedes hacer con cada alumno",
-1
-],
-[
-"Sus sesiones, serie a serie",
-1
-],
-[
-"Fecha, ejercicios, kilos y repeticiones de cada entreno de tu alumno, en cuanto lo termina.",
-1
-],
-[
-"Comenta cada sesión",
-1
-],
-[
-"Déjale una nota en el entreno. Tu alumno la ve en la app y puede responderte.",
-1
-],
-[
-"Asígnale rutinas",
-1
-],
-[
-"Envíale una de tus rutinas: le llega como propuesta y decide si la añade a las suyas.",
-1
-],
-[
-"Plan y objetivos",
-1
-],
-[
-"Escribe su plan por semanas («Semana {n}-{n}: fuerza…») y lo tendrá siempre a mano.",
-1
-],
-[
-"Plan de nutrición",
-1
-],
-[
-"Propón un rango de calorías, proteína, hidratos, grasas y agua. Tu alumno lo acepta o lo rechaza.",
-1
-],
-[
-"Quién necesita un vistazo",
-1
-],
-[
-"La app ordena a tus alumnos y cada aviso dice por qué: «Lleva {n} días sin registrar nada» no es lo mismo que «{n} sesiones que no has comentado».",
-1
-],
-[
-"Cómo empezar",
+"Empieza con el modo entrenador",
 1
 ],
 [
@@ -14572,75 +13920,7 @@
 1
 ],
 [
-"Desde ese momento ves lo que comparte contigo y puedes comentar, asignar rutinas y proponerle su plan. Tu alumno puede desvincularte cuando quiera.",
-1
-],
-[
-"En pruebas y en diseño",
-1
-],
-[
-"Cada función dice en qué punto está. «Lo estamos probando» quiere decir que funciona en la versión de la app que estamos probando y llegará a todos con la próxima actualización.",
-1
-],
-[
-"Ya en la web",
-1
-],
-[
-"Tus alumnos, en el ordenador",
-1
-],
-[
-"La misma bandeja en pantalla grande: quién necesita un vistazo y por qué, sus respuestas y los cambios que se repiten. Desde su ficha comentas una sesión, le propones una rutina o le pides una revisión.",
-1
-],
-[
-"La indicación llega a la siguiente sesión",
-1
-],
-[
-"Dejas el comentario en la sesión y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.",
-1
-],
-[
-"La revisión de la semana",
-1
-],
-[
-"Tres preguntas: qué pudo completar, qué tuvo que cambiar y qué necesita de ti. Le llega precargada con lo que registró, la corrige si hace falta y puede saltarse una semana sin penalización.",
-1
-],
-[
-"Comparar antes de enviar",
-1
-],
-[
-"Si ya le mandaste una rutina con ese nombre, ves en qué quedó y qué cambia antes de mandarle la nueva. Lo que ya entrenó no se reescribe.",
-1
-],
-[
-"Tu código para invitar a los tuyos",
-1
-],
-[
-"Un código privado para traer a tus alumnos: lo compartes y te llega su solicitud.",
-1
-],
-[
-"Un editor de bloques",
-1
-],
-[
-"Duplica una semana, cambia una variable en varias series y compara antes de enviar.",
-1
-],
-[
-"Una IA que resume, no que decide",
-1
-],
-[
-"Te cuenta hechos enlazados a cada sesión y te propone cambios. Nada le llega a tu alumno sin tu aprobación, y puedes apagarla.",
+"Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.",
 1
 ],
 [
@@ -14660,14 +13940,6 @@
 1
 ],
 [
-"¿Puedo revisar a mis alumnos desde el ordenador?",
-1
-],
-[
-"Sí. Entra en la web de Nefralis con tu cuenta de entrenador: verás quién necesita un vistazo, sus respuestas y, en la ficha de cada alumno, sus sesiones para comentarlas, proponerle una rutina o pedirle una revisión de la semana.",
-1
-],
-[
 "¿Cuánto cuesta el plan para entrenadores?",
 1
 ],
@@ -14680,271 +13952,27 @@
 1
 ],
 [
-"Tus alumnos. Sus series. <A>Tu criterio.</A>",
-1
-],
-[
-"Qué incluye cada plan, el de entrenadores y lo que ya tiene la app: <A>Planes y precios</A>.",
-1
-],
-[
 "App para entrenadores personales: tus alumnos y sus series | Nefralis",
 1
 ],
 [
-"Gimnasios",
+"Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.",
 1
 ],
 [
-"recuerda por ti.",
+"La app de hoy",
 1
 ],
 [
-"¿En qué agujero ponías el asiento? Estamos probando en la app una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; el gimnasio entero, después.",
+"Sesiones, récords, rutinas, calorías, peso, calendario, los {n} escalones y las rutinas que te mande tu entrenador.",
 1
 ],
 [
-"Tengo un gimnasio",
+"Sin pagos",
 1
 ],
 [
-"Para ti, ya en pruebas",
-1
-],
-[
-"Mis máquinas",
-1
-],
-[
-"Ponle a cada máquina un nombre que reconozcas («Prensa de la ventana») y anota cómo la ajustas. La próxima vez que la elijas, Nefralis te devuelve tus ajustes y tu última carga. No hace falta que tu gimnasio esté en Nefralis, y se guarda solo en tu móvil.",
-1
-],
-[
-"Cada máquina, su historial",
-1
-],
-[
-"Dos prensas no pesan igual: el historial de cada máquina va por separado dentro del mismo ejercicio, y la gráfica marca cada cambio de máquina. Sin inventar equivalencias entre una y otra.",
-1
-],
-[
-"Máquina ocupada",
-1
-],
-[
-"Un botón para dejar ese ejercicio para después y seguir con el siguiente; lo que ya habías registrado se queda y vuelves cuando quede libre.",
-1
-],
-[
-"En otro gimnasio",
-1
-],
-[
-"Alternativas explicadas con lo que sí hay, con aviso si cambia el movimiento, y al volver recuperas tu rutina de siempre. Distinguir «no registrada» de «no existe» necesita el inventario del gimnasio: eso está en diseño.",
-1
-],
-[
-"Tu primer día",
-1
-],
-[
-"Encuentras la máquina de tu rutina sin saber su nombre técnico, ves cómo se usa y sabes a quién pedir ayuda. Funciona aunque haya poca cobertura. Don’t be afraid.",
-1
-],
-[
-"Para el gimnasio: piloto de sala",
-1
-],
-[
-"En diseño. Empezaremos con un gimnasio independiente y diez máquinas: que un socio identifique una máquina y vuelva a consultar su ajuste. Nada de cuotas, tornos ni reservas.",
-1
-],
-[
-"Acuerdo",
-1
-],
-[
-"Quién mantiene las fichas, qué zonas entran, cuánto dura y qué datos verá el gimnasio. Nunca fotos de socios ni de vestuarios.",
-1
-],
-[
-"Inventario",
-1
-],
-[
-"Alias, zona, foto, ejercicios y estado de cada máquina. Si se usa IA, propone y deja en blanco lo que no sabe; el encargado confirma la ficha.",
-1
-],
-[
-"Señalización",
-1
-],
-[
-"Una etiqueta legible con un código QR que se puede retirar. Si se estropea, la máquina se busca por su nombre.",
-1
-],
-[
-"Uso",
-1
-],
-[
-"La ficha pública explica para qué sirve la máquina y dónde está. Tus ajustes y tu historial solo aparecen cuando te identificas.",
-1
-],
-[
-"Mantenimiento",
-1
-],
-[
-"Cualquiera puede avisar de una ficha equivocada, una máquina retirada o una avería. El responsable lo revisa antes de cambiar nada.",
-1
-],
-[
-"Evaluación",
-1
-],
-[
-"Contamos quién vuelve a consultar una máquina y cuánto tiempo le cuesta al gimnasio. Si no compensa, se retira sin perder tu historial.",
-1
-],
-[
-"Nadie llega solo",
-1
-],
-[
-"La comunidad crece por etapas: primero dos personas que vuelven a entrenar juntas, después un grupo y después una sala. Antes de abrir Nefralis a gente que no conoces, tienen que funcionar pedir, aceptar, silenciar, bloquear y denunciar.",
-1
-],
-[
-"Dos personas",
-1
-],
-[
-"Pide a un amigo ser tu gymbro, invítale a una sesión y entrenad a la vez. Cualquiera de los dos puede dejarlo sin dar explicaciones.",
-1
-],
-[
-"Un grupo privado",
-1
-],
-[
-"Amigos que preparan juntos una semana y comparten el logro que eligen, no todo lo que hacen.",
-1
-],
-[
-"Tu gimnasio",
-1
-],
-[
-"Avisos oficiales, un reto opcional y la bienvenida a quien llega. Con alguien que modera de verdad.",
-1
-],
-[
-"Entre gimnasios",
-1
-],
-[
-"Retos por equipos en los que cuenta la participación, no los kilos: así un gimnasio pequeño puede ganar a uno grande.",
-1
-],
-[
-"¿Tiene que estar mi gimnasio en Nefralis para guardar mis máquinas?",
-1
-],
-[
-"No. Mis máquinas es tuyo: le pones un nombre a cada máquina, anotas tus ajustes y Nefralis te los devuelve la próxima vez. Está en la versión de la app que estamos probando.",
-1
-],
-[
-"¿Dónde se guardan mis máquinas y mis ajustes?",
-1
-],
-[
-"Solo en tu móvil. No se suben a ningún sitio.",
-1
-],
-[
-"¿El gimnasio verá mis entrenamientos?",
-1
-],
-[
-"No. El plan para gimnasios está en diseño y parte de esa regla: el gimnasio modera sus espacios, no tus mensajes ni tu historial.",
-1
-],
-[
-"¿Cuánto cuesta el plan para gimnasios?",
-1
-],
-[
-"Tengo un gimnasio, ¿cómo participo en el piloto?",
-1
-],
-[
-"Buscamos un gimnasio independiente, diez máquinas frecuentes y alguien que pueda mantener las fichas. Escríbenos por TikTok (@nefralis).",
-1
-],
-[
-"La máquina <A>recuerda por ti.</A>",
-1
-],
-[
-"Qué incluye cada plan, el de gimnasios y lo que ya tiene la app: <A>Planes y precios</A>.",
-1
-],
-[
-"Nefralis para gimnasios: guarda cada máquina y tus ajustes | Nefralis",
-1
-],
-[
-"Planes",
-1
-],
-[
-"Ve más lejos con Pro.",
-1
-],
-[
-"Todo lo que la app hace hoy no tiene ningún pago. Nefralis Pro añadirá lo necesario para ir más allá a un precio pensado para que cualquiera pueda tenerlo. Quien entrena a otros o lleva un gimnasio tendrá su propio plan.",
-1
-],
-[
-"Usar la web",
-1
-],
-[
-"Los planes",
-1
-],
-[
-"Para entrenar cada día",
-1
-],
-[
-"lo que ya tiene la app",
-1
-],
-[
-"Registro de sesiones: series, kilos, descansos y notas",
-1
-],
-[
-"Récords, {n}RM estimado y gráficas de progreso",
-1
-],
-[
-"Rutinas, plantillas y la vista de la semana",
-1
-],
-[
-"Calorías, macros, comidas y peso corporal",
-1
-],
-[
-"Calendario, racha y los {n} escalones",
-1
-],
-[
-"Amigos, muro y las rutinas que te mande tu entrenador",
+"Conocer la app",
 1
 ],
 [
@@ -14952,135 +13980,23 @@
 1
 ],
 [
-"Para ir más lejos",
+"En diseño",
 1
 ],
 [
-"al mes",
+"Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.",
 1
 ],
 [
-"precio previsto",
+"al mes, precio previsto",
 1
 ],
 [
-"al mes · precio previsto",
+"Para quien lleva a varios alumnos.",
 1
 ],
 [
-"Modo gymbro: entrenad juntos, a la vez",
-1
-],
-[
-"Fotos de tus comidas analizadas con IA",
-1
-],
-[
-"Sube tus propias rutinas",
-1
-],
-[
-"Planes personalizados ampliados: más objetivos, más ajustes y adaptados a tu material",
-1
-],
-[
-"Y más funciones en camino",
-1
-],
-[
-"Para entrenadores",
-1
-],
-[
-"Si llevas a varios alumnos",
-1
-],
-[
-"Tus alumnos en el ordenador, ordenados por quién necesita un vistazo",
-1
-],
-[
-"La indicación llega a su siguiente sesión",
-1
-],
-[
-"Editor de bloques que no reescribe lo ya entrenado",
-1
-],
-[
-"Revisión de la semana",
-1
-],
-[
-"Una IA que resume y tú apruebas",
-1
-],
-[
-"Ver lo que viene para entrenadores",
-1
-],
-[
-"Para gimnasios",
-1
-],
-[
-"Si llevas una sala",
-1
-],
-[
-"Fichas de tus máquinas con su código QR",
-1
-],
-[
-"Tus socios recuperan sus ajustes y su historial",
-1
-],
-[
-"Modo «Tu primer día» para quien llega",
-1
-],
-[
-"Avisos, un reto opcional y bienvenida",
-1
-],
-[
-"Avisos de averías revisados por tu equipo",
-1
-],
-[
-"Ver lo que viene para gimnasios",
-1
-],
-[
-"Ningún plan de pago está a la venta todavía. {n} € al mes es el precio previsto para Nefralis Pro. Los precios para entrenadores y gimnasios se publicarán aquí antes de que salgan.",
-1
-],
-[
-"Lo que no cambia con ningún plan",
-1
-],
-[
-"Tu historial es tuyo",
-1
-],
-[
-"Si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.",
-1
-],
-[
-"Lo básico, siempre rápido",
-1
-],
-[
-"Registrar una serie seguirá funcionando sin comunidad, sin conexión y sin IA.",
-1
-],
-[
-"Tú decides quién ve qué",
-1
-],
-[
-"Tu entrenador ve lo que compartes; un gimnasio no hereda sus permisos, y un amigo no ve tu peso por compartir una sesión.",
+"Para quien lleva una sala.",
 1
 ],
 [
@@ -15124,19 +14040,55 @@
 1
 ],
 [
-"Entrena hoy. <A>Ve más lejos con Pro.</A>",
-1
-],
-[
 "Planes y precios: Nefralis y Nefralis Pro | Nefralis",
 1
 ],
 [
-"hecha en un minuto",
+"Relieve de mármol con tres atletas entrenando",
 1
 ],
 [
-"{n} plantillas",
+"Para gimnasios: tus socios entrenan con Nefralis y el gimnasio los acompaña.",
+1
+],
+[
+"Cada socio apunta sus sesiones y sus récords con Nefralis.",
+1
+],
+[
+"Rutinas, progreso muscular y constancia de cada socio, en su móvil.",
+1
+],
+[
+"Las máquinas del gimnasio, ya cargadas en la app de cada socio.",
+1
+],
+[
+"Rutinas del gimnasio que el socio guarda con un toque.",
+1
+],
+[
+"Retos y clasificaciones entre los socios.",
+1
+],
+[
+"Un panel con la constancia del gimnasio, sin datos personales de nadie.",
+1
+],
+[
+"¿El gimnasio verá mis entrenamientos?",
+1
+],
+[
+"No. El plan para gimnasios está en diseño y parte de esa regla: el gimnasio modera sus espacios, no tus mensajes ni tu historial.",
+1
+],
+[
+"¿Cuánto cuesta el plan para gimnasios?",
+1
+],
+[
+"Nefralis for Gyms: la propuesta para gimnasios | Nefralis",
 1
 ],
 [
@@ -15144,15 +14096,7 @@
 1
 ],
 [
-"Ver ejercicios",
-1
-],
-[
 "Plantillas listas para entrenar",
-1
-],
-[
-"Las mismas que trae la app. Cada una, con sus ejercicios y series día a día.",
 1
 ],
 [
@@ -15160,7 +14104,7 @@
 1
 ],
 [
-"{n} sesión · {n} ejercicios →",
+"{n} sesión · {n} ejercicios",
 1
 ],
 [
@@ -15196,7 +14140,107 @@
 1
 ],
 [
-"Rutinas de gimnasio: plantillas y generador gratis | Nefralis",
+"Rutinas de gimnasio: plantillas y generador | Nefralis",
+1
+],
+[
+"Guanteo técnico",
+1
+],
+[
+"Saco: esquiva y contraataque",
+1
+],
+[
+"Saco: ángulos y pivotes",
+1
+],
+[
+"Con compañero?",
+1
+],
+[
+"¿Cuántos días tiene la rutina Boxeo · Con compañero?",
+1
+],
+[
+"{n} sesiones distintas, con {n} ejercicios en total. Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
+1
+],
+[
+"Manoplas y guanteo <A>{n} ejercicios</A>",
+1
+],
+[
+"Boxeo · Manoplas y guanteo <A>{n} ejercicios</A>",
+1
+],
+[
+"Defensa y contraataque <A>{n} ejercicios</A>",
+1
+],
+[
+"Boxeo · Defensa y contraataque <A>{n} ejercicios</A>",
+1
+],
+[
+"Con compañero: ejercicios y series día a día | Nefralis",
+1
+],
+[
+"Rutina Boxeo · Con compañero: ejercicios y series día a día | Nefralis",
+1
+],
+[
+"Saco: golpes de potencia",
+1
+],
+[
+"Saco: ganchos ascendentes",
+1
+],
+[
+"Saco: trabajo en corto",
+1
+],
+[
+"Saco: asalto libre",
+1
+],
+[
+"Acondicionamiento?",
+1
+],
+[
+"¿Cuántos días tiene la rutina Boxeo · Acondicionamiento?",
+1
+],
+[
+"{n} sesiones distintas, con {n} ejercicios en total. Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
+1
+],
+[
+"Cardio de boxeador <A>{n} ejercicios</A>",
+1
+],
+[
+"Boxeo · Cardio de boxeador <A>{n} ejercicios</A>",
+1
+],
+[
+"Potencia <A>{n} ejercicios</A>",
+1
+],
+[
+"Boxeo · Potencia <A>{n} ejercicios</A>",
+1
+],
+[
+"Acondicionamiento: ejercicios y series día a día | Nefralis",
+1
+],
+[
+"Rutina Boxeo · Acondicionamiento: ejercicios y series día a día | Nefralis",
 1
 ],
 [
@@ -15248,147 +14292,15 @@
 1
 ],
 [
-"Tren inferior <A>· {n} ejercicios</A>",
+"Tren superior <A>{n} ejercicios</A>",
+1
+],
+[
+"Tren inferior <A>{n} ejercicios</A>",
 1
 ],
 [
 "Rutina Bandas elásticas en casa: ejercicios y series día a día | Nefralis",
-1
-],
-[
-"Saco: golpes de potencia",
-1
-],
-[
-"Saco: ganchos ascendentes",
-1
-],
-[
-"Saco: trabajo en corto",
-1
-],
-[
-"Saco: asalto libre",
-1
-],
-[
-"Acondicionamiento?",
-1
-],
-[
-"¿Cuántos días tiene la rutina Boxeo · Acondicionamiento?",
-1
-],
-[
-"{n} sesiones distintas, con {n} ejercicios en total. Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
-1
-],
-[
-"Cardio de boxeador <A>· {n} ejercicios</A>",
-1
-],
-[
-"Boxeo · Cardio de boxeador <A>· {n} ejercicios</A>",
-1
-],
-[
-"Potencia <A>· {n} ejercicios</A>",
-1
-],
-[
-"Boxeo · Potencia <A>· {n} ejercicios</A>",
-1
-],
-[
-"Acondicionamiento: ejercicios y series día a día | Nefralis",
-1
-],
-[
-"Rutina Boxeo · Acondicionamiento: ejercicios y series día a día | Nefralis",
-1
-],
-[
-"Guanteo técnico",
-1
-],
-[
-"Saco: esquiva y contraataque",
-1
-],
-[
-"Saco: ángulos y pivotes",
-1
-],
-[
-"Con compañero?",
-1
-],
-[
-"¿Cuántos días tiene la rutina Boxeo · Con compañero?",
-1
-],
-[
-"{n} sesiones distintas, con {n} ejercicios en total. Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
-1
-],
-[
-"Manoplas y guanteo <A>· {n} ejercicios</A>",
-1
-],
-[
-"Boxeo · Manoplas y guanteo <A>· {n} ejercicios</A>",
-1
-],
-[
-"Defensa y contraataque <A>· {n} ejercicios</A>",
-1
-],
-[
-"Boxeo · Defensa y contraataque <A>· {n} ejercicios</A>",
-1
-],
-[
-"Con compañero: ejercicios y series día a día | Nefralis",
-1
-],
-[
-"Rutina Boxeo · Con compañero: ejercicios y series día a día | Nefralis",
-1
-],
-[
-"Iniciación?",
-1
-],
-[
-"¿Cuántos días tiene la rutina Boxeo · Iniciación?",
-1
-],
-[
-"{n} sesiones distintas, con {n} ejercicios en total. Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
-1
-],
-[
-"Fundamentos <A>· {n} ejercicios</A>",
-1
-],
-[
-"Boxeo · Fundamentos <A>· {n} ejercicios</A>",
-1
-],
-[
-"Sombra en casa <A>· {n} ejercicios</A>",
-1
-],
-[
-"Boxeo · Sombra en casa <A>· {n} ejercicios</A>",
-1
-],
-[
-"Iniciación: ejercicios y series día a día | Nefralis",
-1
-],
-[
-"Rutina Boxeo · Iniciación: ejercicios y series día a día | Nefralis",
 1
 ],
 [
@@ -15428,19 +14340,19 @@
 1
 ],
 [
-"Precisión <A>· {n} ejercicios</A>",
+"Precisión <A>{n} ejercicios</A>",
 1
 ],
 [
-"Boxeo · Precisión <A>· {n} ejercicios</A>",
+"Boxeo · Precisión <A>{n} ejercicios</A>",
 1
 ],
 [
-"Ritmo y reflejos <A>· {n} ejercicios</A>",
+"Ritmo y reflejos <A>{n} ejercicios</A>",
 1
 ],
 [
-"Boxeo · Ritmo y reflejos <A>· {n} ejercicios</A>",
+"Boxeo · Ritmo y reflejos <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15449,6 +14361,42 @@
 ],
 [
 "Rutina Boxeo · Pera y doble elástico: ejercicios y series día a día | Nefralis",
+1
+],
+[
+"Iniciación?",
+1
+],
+[
+"¿Cuántos días tiene la rutina Boxeo · Iniciación?",
+1
+],
+[
+"{n} sesiones distintas, con {n} ejercicios en total. Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
+1
+],
+[
+"Fundamentos <A>{n} ejercicios</A>",
+1
+],
+[
+"Boxeo · Fundamentos <A>{n} ejercicios</A>",
+1
+],
+[
+"Sombra en casa <A>{n} ejercicios</A>",
+1
+],
+[
+"Boxeo · Sombra en casa <A>{n} ejercicios</A>",
+1
+],
+[
+"Iniciación: ejercicios y series día a día | Nefralis",
+1
+],
+[
+"Rutina Boxeo · Iniciación: ejercicios y series día a día | Nefralis",
 1
 ],
 [
@@ -15476,19 +14424,19 @@
 1
 ],
 [
-"Técnica en el saco <A>· {n} ejercicios</A>",
+"Técnica en el saco <A>{n} ejercicios</A>",
 1
 ],
 [
-"Boxeo · Técnica en el saco <A>· {n} ejercicios</A>",
+"Boxeo · Técnica en el saco <A>{n} ejercicios</A>",
 1
 ],
 [
-"Intervalos en el saco <A>· {n} ejercicios</A>",
+"Intervalos en el saco <A>{n} ejercicios</A>",
 1
 ],
 [
-"Boxeo · Intervalos en el saco <A>· {n} ejercicios</A>",
+"Boxeo · Intervalos en el saco <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15528,15 +14476,15 @@
 1
 ],
 [
-"Empuje avanzado <A>· {n} ejercicios</A>",
+"Empuje avanzado <A>{n} ejercicios</A>",
 1
 ],
 [
-"Tirón avanzado <A>· {n} ejercicios</A>",
+"Tirón avanzado <A>{n} ejercicios</A>",
 1
 ],
 [
-"Pierna avanzada <A>· {n} ejercicios</A>",
+"Pierna avanzada <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15572,15 +14520,15 @@
 1
 ],
 [
-"Empuje <A>· {n} ejercicios</A>",
+"Empuje <A>{n} ejercicios</A>",
 1
 ],
 [
-"Tirón <A>· {n} ejercicios</A>",
+"Tirón <A>{n} ejercicios</A>",
 1
 ],
 [
-"Pierna <A>· {n} ejercicios</A>",
+"Pierna <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15608,11 +14556,11 @@
 1
 ],
 [
-"HIIT corto ({n}-{n} min) <A>· {n} ejercicios</A>",
+"HIIT corto ({n}-{n} min) <A>{n} ejercicios</A>",
 1
 ],
 [
-"Circuito funcional <A>· {n} ejercicios</A>",
+"Circuito funcional <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15629,54 +14577,6 @@
 ],
 [
 "Rutina Full Body: ejercicios y series día a día | Nefralis",
-1
-],
-[
-"Patada de glúteo",
-1
-],
-[
-"Abducciones de cadera",
-1
-],
-[
-"Sentadilla sumo",
-1
-],
-[
-"¿Cuántos días tiene la rutina Glúteo focus?",
-1
-],
-[
-"{n} sesiones distintas, con {n} ejercicios en total. Trabajo enfocado en glúteos. {n} sesiones por semana.",
-1
-],
-[
-"Glúteo A",
-1
-],
-[
-"Fuerza <A>· {n} ejercicios</A>",
-1
-],
-[
-"Glúteo A · Fuerza <A>· {n} ejercicios</A>",
-1
-],
-[
-"Glúteo B",
-1
-],
-[
-"Volumen <A>· {n} ejercicios</A>",
-1
-],
-[
-"Glúteo B · Volumen <A>· {n} ejercicios</A>",
-1
-],
-[
-"Rutina Glúteo focus: ejercicios y series día a día | Nefralis",
 1
 ],
 [
@@ -15716,11 +14616,11 @@
 1
 ],
 [
-"Empuje + Pierna <A>· {n} ejercicios</A>",
+"Empuje + Pierna <A>{n} ejercicios</A>",
 1
 ],
 [
-"Día A · Empuje + Pierna <A>· {n} ejercicios</A>",
+"Día A · Empuje + Pierna <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15728,11 +14628,11 @@
 1
 ],
 [
-"Tirón + Core <A>· {n} ejercicios</A>",
+"Tirón + Core <A>{n} ejercicios</A>",
 1
 ],
 [
-"Día B · Tirón + Core <A>· {n} ejercicios</A>",
+"Día B · Tirón + Core <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15740,7 +14640,7 @@
 1
 ],
 [
-"Día C · Full Body <A>· {n} ejercicios</A>",
+"Día C · Full Body <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15760,23 +14660,71 @@
 1
 ],
 [
-"Día de Sentadilla <A>· {n} ejercicios</A>",
+"Día de Sentadilla <A>{n} ejercicios</A>",
 1
 ],
 [
-"Día de Press Banca <A>· {n} ejercicios</A>",
+"Día de Press Banca <A>{n} ejercicios</A>",
 1
 ],
 [
-"Día de Peso Muerto <A>· {n} ejercicios</A>",
+"Día de Peso Muerto <A>{n} ejercicios</A>",
 1
 ],
 [
-"Día Hombro/Accesorios <A>· {n} ejercicios</A>",
+"Día Hombro/Accesorios <A>{n} ejercicios</A>",
 1
 ],
 [
 "Rutina Powerlifting — Los {n} grandes: ejercicios y series día a día | Nefralis",
+1
+],
+[
+"Patada de glúteo",
+1
+],
+[
+"Abducciones de cadera",
+1
+],
+[
+"Sentadilla sumo",
+1
+],
+[
+"¿Cuántos días tiene la rutina Glúteo focus?",
+1
+],
+[
+"{n} sesiones distintas, con {n} ejercicios en total. Trabajo enfocado en glúteos. {n} sesiones por semana.",
+1
+],
+[
+"Glúteo A",
+1
+],
+[
+"Fuerza <A>{n} ejercicios</A>",
+1
+],
+[
+"Glúteo A · Fuerza <A>{n} ejercicios</A>",
+1
+],
+[
+"Glúteo B",
+1
+],
+[
+"Volumen <A>{n} ejercicios</A>",
+1
+],
+[
+"Glúteo B · Volumen <A>{n} ejercicios</A>",
+1
+],
+[
+"Rutina Glúteo focus: ejercicios y series día a día | Nefralis",
 1
 ],
 [
@@ -15792,15 +14740,15 @@
 1
 ],
 [
-"Push (Empuje) <A>· {n} ejercicios</A>",
+"Push (Empuje) <A>{n} ejercicios</A>",
 1
 ],
 [
-"Pull (Tirón) <A>· {n} ejercicios</A>",
+"Pull (Tirón) <A>{n} ejercicios</A>",
 1
 ],
 [
-"Legs (Pierna) <A>· {n} ejercicios</A>",
+"Legs (Pierna) <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15820,11 +14768,11 @@
 1
 ],
 [
-"{n}x{n} - A <A>· {n} ejercicios</A>",
+"{n}x{n} - A <A>{n} ejercicios</A>",
 1
 ],
 [
-"{n}x{n} - B <A>· {n} ejercicios</A>",
+"{n}x{n} - B <A>{n} ejercicios</A>",
 1
 ],
 [
@@ -15840,11 +14788,11 @@
 1
 ],
 [
-"Upper <A>· {n} ejercicios</A>",
+"Upper <A>{n} ejercicios</A>",
 1
 ],
 [
-"Lower <A>· {n} ejercicios</A>",
+"Lower <A>{n} ejercicios</A>",
 1
 ],
 [

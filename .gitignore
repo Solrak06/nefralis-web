@@ -18,6 +18,7 @@ herramientas/*
 !herramientas/i18n_construir.py
 !herramientas/i18n_juntar.py
 !herramientas/i18n_recoger_paginas.py
+!herramientas/i18n_paginas.mjs
 !herramientas/i18n_comprobar.py
 !herramientas/atletas_siluetas.py
 !herramientas/i18n/
