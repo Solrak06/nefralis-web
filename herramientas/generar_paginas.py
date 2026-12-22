@@ -147,7 +147,8 @@ def directorio(ident, grupos, vacio, buscar):
     return (f'<label class="al-busca"><span class="s-salto">{buscar[0]}</span>{LUPA}<input type="search" placeholder="{buscar[1]}" autocomplete="off" data-filtra="{ident}"></label>'
             f'<div class="con-indice s-dir" id="{ident}"><div class="indice-t" role="tablist">' + ''.join(f'<button type="button" role="tab" aria-selected="{str(not i).lower()}" data-grupo="{g[0]}">{e(g[1])}</button>' for i, g in enumerate(grupos)) + '</div><div>'
             + ''.join(f'<section class="s-grupo" id="{i}"><h3>{e(t)} <span>{n}</span>{x}</h3><div class="s-rejilla">{h}</div></section>' for i, t, n, x, h in grupos) + f'<p class="al-vacio" hidden>{vacio}</p></div></div>')
-tallado = lambda ruta: f'<span class="tallado" style="--f:url({{R}}{ruta})" aria-hidden="true"></span>'
+# ruta completa y no relativa: un url() dentro de una variable se resuelve desde la hoja de estilos (assets/), no desde la página
+tallado = lambda ruta: f'<span class="tallado" style="--f:url({RAIZ}{ruta})" aria-hidden="true"></span>'
 
 def nombrar_tablas(h):
     """cada tabla se llama como el título que la precede, o como su primera columna si ese nombre ya está usado en la página"""

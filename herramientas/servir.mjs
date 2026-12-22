@@ -8,7 +8,9 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const cache = new Map(); // comprimido en memoria, como lo entrega GitHub Pages
 export async function servir(puerto = 0) {
   const s = http.createServer((q, r) => {
-    let f = path.join(WEB, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/^\/nefralis-web/, ''));
+    // fuera de /nefralis-web/ no hay nada, igual que en GitHub Pages: así una ruta mal formada falla también aquí
+    const ruta = decodeURIComponent(q.url.split(/[?#]/)[0]); if (!ruta.startsWith('/nefralis-web/')) { r.writeHead(404); return r.end(); }
+    let f = path.join(WEB, ruta.slice('/nefralis-web'.length));
     if (f.startsWith(WEB) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     if (!f.startsWith(WEB) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
     const ext = path.extname(f), h = { 'content-type': TIPOS[ext] || 'application/octet-stream', 'cache-control': 'no-cache' };
