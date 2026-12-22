@@ -241,7 +241,7 @@ function cuerpoMio(){
 function escalonDe(m,c){
   const D=ESCAL.d;if(!D||!c||!c.pc||!c.sexo||!window.NefralisSitio)return null;const e=D.por[norm(m.nombre)];if(!e)return null;
   const um=(c.sexo==='h'?e.h:e.f).map(x=>Math.round(x*c.pc*2)/2),rm=m.reps<=1?m.peso:m.peso*(1+m.reps/30),r=NefralisSitio.nivelDe(rm,um,D.top);
-  return{i:r.i,nombre:D.esc[r.i],sigNombre:D.esc[r.i+1]||'',falta:r.sig!=null?Math.max(0,r.sig-rm):0,frac:r.frac,supera:100-r.top,rm,slug:e.s,img:'assets/escalones/'+norm(D.esc[r.i])+'.webp'};
+  return{i:r.i,nombre:D.esc[r.i],sigNombre:D.esc[r.i+1]||'',falta:r.sig!=null?Math.max(0,r.sig-rm):0,frac:r.frac,supera:100-r.top,rm,slug:e.s,img:'assets/escalones/m/'+norm(D.esc[r.i])+'.webp'};
 }
 const fmtSup=s=>s>=99?(Math.floor(s*100)/100).toLocaleString('es-ES'):s>=90?(Math.round(s*10)/10).toLocaleString('es-ES'):Math.round(s).toLocaleString('es-ES');
 const escFila=(m,e)=>`<a class="esc-f" href="ejercicios/${e.slug}/" title="Técnica y tabla completa de ${esc(m.nombre)}"><img src="${e.img}" alt="" width="42" height="42" loading="lazy"><span class="esc-n"><b>${esc(m.nombre)}</b><small>${esc(e.nombre)} · escalón ${e.i+1} de 12</small></span><span class="esc-b" aria-hidden="true"><i style="width:${Math.round(e.frac*100)}%"></i></span><span class="esc-s">${e.sigNombre?`${fmtKg(Math.max(.5,Math.ceil(e.falta*2)/2))} kg para ${esc(e.sigNombre)}`:'Último escalón'}</span></a>`;

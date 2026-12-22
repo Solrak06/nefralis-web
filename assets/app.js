@@ -1905,7 +1905,7 @@ function abrirFicha(id){
     ${historialEjercicio(e.id)}
     ${u?`<div><div class="fila-btns" style="justify-content:space-between"><span class="etq-app">Niveles de fuerza</span><button class="link-btn" type="button" id="fPerfil">${E.perfil.sexo==='f'?'Mujer':'Hombre'} · ${fmtKg(peso)} kg · cambiar</button></div>
       <p class="tenue" style="margin-top:6px">Los 12 escalones de Nefralis. ${conPeso(e)?'1RM necesario para cada uno con tu peso corporal.':e.u==='SEGUNDOS'?'Segundos aguantados para cada uno.':'Repeticiones seguidas para cada uno.'}</p>
-      <div class="escalones12" id="fNiv">${ESC12.map((n,i)=>`<div data-n="${i}"><img src="assets/escalones/${slugEsc12(n)}.webp" alt="" width="40" height="40" loading="lazy"><span>${n}</span><b>${i===0?'—':valNivel(u[i])+' '+unidad}</b></div>`).join('')}</div>
+      <div class="escalones12" id="fNiv">${ESC12.map((n,i)=>`<div data-n="${i}"><img src="assets/escalones/p/${slugEsc12(n)}.webp" alt="" width="40" height="40" loading="lazy"><span>${n}</span><b>${i===0?'—':valNivel(u[i])+' '+unidad}</b></div>`).join('')}</div>
       <div class="campos" style="margin-top:14px;align-items:flex-end">${conPeso(e)?`<div class="campo"><label for="fKg">Tu mejor peso (kg)</label><input id="fKg" type="number" inputmode="decimal" placeholder="80"></div><div class="campo"><label for="fReps">Repeticiones</label><input id="fReps" type="number" inputmode="numeric" placeholder="5" min="1" max="12"></div>`:`<div class="campo"><label for="fReps">Tu mejor marca (${unidad})</label><input id="fReps" type="number" inputmode="numeric" placeholder="10"></div>`}
        <p class="tenue" id="fRes" style="flex:2 1 200px">${mejor&&conPeso(e)?'':'Escribe tu mejor marca para ver tu escalón.'}</p></div></div>`:''}
     ${otroMat.length||mismoMat.length||otroMov.length?`<div class="alt"><span class="etq-app">Alternativas</span>
@@ -3916,7 +3916,7 @@ function cuerpoMio(){
 function escalonDe(m,c){
   const D=ESCAL.d;if(!D||!c||!c.pc||!c.sexo||!window.NefralisSitio)return null;const e=D.por[norm(m.nombre)];if(!e)return null;
   const um=(c.sexo==='h'?e.h:e.f).map(x=>Math.round(x*c.pc*2)/2),rm=m.reps<=1?m.peso:m.peso*(1+m.reps/30),r=NefralisSitio.nivelDe(rm,um,D.top);
-  return{i:r.i,nombre:D.esc[r.i],sigNombre:D.esc[r.i+1]||'',falta:r.sig!=null?Math.max(0,r.sig-rm):0,frac:r.frac,supera:100-r.top,rm,slug:e.s,img:'assets/escalones/'+norm(D.esc[r.i])+'.webp'};
+  return{i:r.i,nombre:D.esc[r.i],sigNombre:D.esc[r.i+1]||'',falta:r.sig!=null?Math.max(0,r.sig-rm):0,frac:r.frac,supera:100-r.top,rm,slug:e.s,img:'assets/escalones/m/'+norm(D.esc[r.i])+'.webp'};
 }
 const fmtSup=s=>s>=99?(Math.floor(s*100)/100).toLocaleString('es-ES'):s>=90?(Math.round(s*10)/10).toLocaleString('es-ES'):Math.round(s).toLocaleString('es-ES');
 const escFila=(m,e)=>`<a class="esc-f" href="ejercicios/${e.slug}/" title="Técnica y tabla completa de ${esc(m.nombre)}"><img src="${e.img}" alt="" width="42" height="42" loading="lazy"><span class="esc-n"><b>${esc(m.nombre)}</b><small>${esc(e.nombre)} · escalón ${e.i+1} de 12</small></span><span class="esc-b" aria-hidden="true"><i style="width:${Math.round(e.frac*100)}%"></i></span><span class="esc-s">${e.sigNombre?`${fmtKg(Math.max(.5,Math.ceil(e.falta*2)/2))} kg para ${esc(e.sigNombre)}`:'Último escalón'}</span></a>`;
@@ -5303,6 +5303,9 @@ addEventListener('nef-elige',()=>irPestana('pestEj','fuerza'),true);
     if(e.isIntersecting&&e.intersectionRatio>.45){if(!quieto||!v.muted)juega(v)}else if(!v.paused){v.pause();v.muted=true}
     pinta()}),{threshold:[0,.45,.8]});
   todos.forEach(v=>{io.observe(v);v.addEventListener('play',pinta);v.addEventListener('pause',pinta)});
+  // las figuras de la portada y la primera imagen del vídeo se piden al acercarse, no al abrir la web
+  const cerca=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;v.classList.add('cerca');if(v.dataset.poster)v.poster=v.dataset.poster;cerca.unobserve(v)}}),{rootMargin:'500px'});
+  [...todos,...document.querySelectorAll('#v-inicio>.sec')].forEach(v=>cerca.observe(v));
   secs.forEach(s=>{const v=s.querySelector('video');
     s.querySelector('.trailer-sonido').addEventListener('click',()=>{const on=v.muted;todos.forEach(x=>{if(x!==v){x.muted=true}});v.muted=!on;if(on){if(v.ended||v.currentTime>v.duration-.3)v.currentTime=0;juega(v)}pinta()});
     s.querySelector('.trailer-play').addEventListener('click',()=>{v.muted=false;todos.forEach(x=>{if(x!==v)x.muted=true});juega(v);pinta()});

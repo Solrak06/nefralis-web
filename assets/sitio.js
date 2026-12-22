@@ -190,7 +190,7 @@ async function wFuerza(el){
     const r=nivelDe(rm,um,D.top),nombre=D.esc[r.i];
     const falta=r.sig!=null?r.sig-rm:0;
     const gm=guardadas()[v.id],yaG=!!gm&&gm.reps===v.reps&&(!peso||gm.kg===v.kg);
-    res.innerHTML=`<div class="w-nivel"><img src="${RAIZ}assets/escalones/${slugEsc(nombre)}.webp" alt="" width="96" height="96"><div><em>${esc(e.n)}</em><b>${esc(nombre)}</b><p>Superas al <strong>${fSup(100-r.top)} %</strong> de quienes entrenan${peso?` · 1RM <b>${n1(rm)} kg</b>`:''}</p></div></div>
+    res.innerHTML=`<div class="w-nivel"><img src="${RAIZ}assets/escalones/m/${slugEsc(nombre)}.webp" alt="" width="96" height="96"><div><em>${esc(e.n)}</em><b>${esc(nombre)}</b><p>Superas al <strong>${fSup(100-r.top)} %</strong> de quienes entrenan${peso?` · 1RM <b>${n1(rm)} kg</b>`:''}</p></div></div>
       <div class="w-escalera" role="img" aria-label="Escalón ${r.i+1} de 12: ${esc(nombre)}">${D.esc.map((n,i)=>`<i class="${i<r.i?'hecho':i===r.i?'aqui':''}" style="--h:${((i+2)/13).toFixed(3)}" title="${esc(n)}: ${peso?n1(um[i])+' kg':n0(um[i])+' '+uni}">${i===r.i?`<em style="--f:${r.frac.toFixed(2)}"></em>`:''}</i>`).join('')}</div><div class="w-escala-pie"><span>Iniciado</span><span>Titán</span></div>
       <p class="w-sig">${r.sig!=null?`<span>Siguiente: <b>${esc(D.esc[r.i+1])}</b>, a ${peso?n1(r.sig)+' kg de 1RM':n0(r.sig)+' '+uni}</span><span>Te ${!peso&&Math.ceil(falta)===1?'falta':'faltan'} <b>${peso?n1(falta)+' kg':n0(Math.ceil(falta))+' '+(Math.ceil(falta)===1?(e.t===2?'segundo':'rep'):(e.t===2?'segundos':'reps'))}</b></span>`:'<span>Último escalón: <b>Titán</b>. Menos del 0,1 % llega aquí.</span>'}</p>
       <div class="w-acciones"><button type="button" class="w-guardar" data-guardar aria-pressed="${yaG}">${yaG?'Guardada':'Guardar en mi perfil'}</button>
@@ -219,7 +219,7 @@ async function wPerfil(el){
   el.innerHTML='<div class="w-tit"><b>Tu perfil de fuerza</b><span>Cargando…</span></div>';
   let D;try{D=await cargar()}catch(e){el.innerHTML='<p class="w-hueco">No se han podido cargar los ejercicios. Recarga la página.</p>';return}
   const porId=Object.fromEntries(D.ej.map(e=>[e.id,e]));
-  const img=(i,t)=>`<img src="${RAIZ}assets/escalones/${slugEsc(D.esc[i])}.webp" alt="" width="${t}" height="${t}" loading="lazy">`;
+  const img=(i,t)=>`<img src="${RAIZ}assets/escalones/${t>50?'m':'p'}/${slugEsc(D.esc[i])}.webp" alt="" width="${t}" height="${t}" loading="lazy">`;
   const pinta=()=>{
     const v=Object.assign({sexo:'h',pc:80},LS.leer('fuerza',{})),M=guardadas();
     const filas=Object.entries(M).filter(([id])=>porId[id]).map(([id,m])=>{const e=porId[id],peso=e.t===0,base=v.sexo==='h'?e.h:e.f,um=peso?base.map(x=>x*v.pc):base,

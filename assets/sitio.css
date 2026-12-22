@@ -499,6 +499,8 @@ html:not([lang="es"]) .s-alias{display:none}
 .s-vr{width:36px;margin-right:8px}
 .s-tabla :is(th,td):first-child{min-width:96px}
 .s-tabla .pos:first-child{min-width:0}
+.s-tabla[data-por-peso] :is(th,td):first-child{min-width:64px}
+.s-tabla[data-por-peso] :is(th,td):nth-child(6){display:none}
 .s-esc{gap:10px}
 .s-esc .tallado{width:26px;height:30px}
 .s-filas a{grid-template-columns:minmax(0,1fr);padding:20px 0}

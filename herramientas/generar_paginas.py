@@ -418,12 +418,12 @@ for x in EJ:
     # …y enlace a una rutina compatible: las plantillas que lo usan
     en_pl = [q for q in PL if any((resolver_ej(z['n']) or {}).get('id') == x['id'] for d in q['r'] if not d.get('t') for z in d['ejs'])]
     base = porId.get(x['b']) if x.get('b') else None
-    fs = ''.join(f'<tr><td><span class="s-esc">{tallado(f"assets/escalones/{slug(ESC[i])}.webp")}<b>{ESC[i]}</b></span></td><td>{num(TOP[i], 1)} %</td><td>{num(umbral(x, "h", i, 80))}{" kg" if t == 0 else ""}</td><td>{num(umbral(x, "m", i, 65))}{" kg" if t == 0 else ""}</td><td data-um>{num(umbral(x, "h", i, 80))}</td></tr>' for i in range(12))
+    fs = ''.join(f'<tr><td><span class="s-esc">{tallado(f"assets/escalones/p/{slug(ESC[i])}.webp")}<b>{ESC[i]}</b></span></td><td>{num(TOP[i], 1)} %</td><td>{num(umbral(x, "h", i, 80))}{" kg" if t == 0 else ""}</td><td>{num(umbral(x, "m", i, 65))}{" kg" if t == 0 else ""}</td><td data-um>{num(umbral(x, "h", i, 80))}</td></tr>' for i in range(12))
     porpeso = ''
     if t == 0:
         NIV = [1, 3, 5, 6, 7]
         def tb(sexo, pesos):
-            return tabla(f'<th>{"Hombre" if sexo == "h" else "Mujer"} · peso corporal</th>{"".join(f"<th>{ESC[i]}</th>" for i in NIV)}', ''.join(f'<tr><td><b>{pc} kg</b></td>{"".join(f"<td>{num(umbral(x, sexo, i, pc))} kg</td>" for i in NIV)}</tr>' for pc in pesos))
+            return tabla(f'<th>{"Hombre" if sexo == "h" else "Mujer"} · peso corporal</th>{"".join(f"<th>{ESC[i]}</th>" for i in NIV)}', ''.join(f'<tr><td><b>{pc} kg</b></td>{"".join(f"<td>{num(umbral(x, sexo, i, pc))} kg</td>" for i in NIV)}</tr>' for pc in pesos), ' data-por-peso')
         porpeso = sec(f'{e(N)}: kilos por peso corporal', tb('h', (60, 70, 80, 90, 100, 110)) + '<div style="margin-top:40px">' + tb('m', (50, 60, 70, 80, 90)) + '</div>',
                       '1RM con el que se entra en cada escalón según lo que pesas. Hoplita es el nivel medio (top 50 %); Gladiador, el 10 % mejor.')
     que = '1RM en kg' if t == 0 else 'segundos' if t == 2 else 'repeticiones seguidas'
