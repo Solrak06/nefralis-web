@@ -53,7 +53,7 @@ function fijarObjetivo(id){
 function tarjetaObjetivos(){
   const l=E.objetivos||[];if(!l.length)return '';
   return `<div class="objetivos">${l.map(o=>{const e=CATID[o.id]||{n:o.id,m:'Pecho'},pr=progresoObjetivo(o);
-    return `<div class="tarjeta objetivo ${pr.hecho?'hecho':''}"><img src="${icono(e.m)}" alt=""><div><b>${esc(e.n)}</b><div class="obj-barra"><i style="width:${pr.p*100}%"></i></div>
+    return `<div class="objetivo ${pr.hecho?'hecho':''}"><img src="${icono(e.m)}" alt=""><div><b>${esc(e.n)}</b><div class="obj-barra"><i style="width:${pr.p*100}%"></i></div>
       <small>${pr.hecho?'Objetivo conseguido. Fija otro cuando quieras.':pr.actual?`${fmt(pr.actual)} de ${fmtKg(o.kg)} kg${pr.semanas?` · a tu ritmo, unas ${pr.semanas} semanas`:' · sigue sumando sesiones para estimar el plazo'}`:`Sin registros todavía · objetivo ${fmtKg(o.kg)} kg`}</small></div>
       <button class="icon-btn peq" type="button" data-quitar-obj="${o.id}" aria-label="Quitar objetivo">${svg('cerrar',2)}</button></div>`}).join('')}</div>`;
 }

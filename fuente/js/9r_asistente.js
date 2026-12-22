@@ -103,7 +103,7 @@ const ASIS=(function(){
   function respGlosario(t){
     const q=limpia(t).replace(/^(que es|que significa|que son|definicion de|significado de|explicame|explica)\s+(el |la |los |las |un |una )?/,'').trim();if(!q)return null;
     const g=GLOSARIO.find(([k])=>norm(k)===q)||GLOSARIO.find(([k])=>norm(k).split(/[ (/]/).includes(q))||(q.length>3&&GLOSARIO.find(([k])=>norm(k).includes(q)||q.includes(norm(k))));
-    if(g)return{t:`<b>${esc(g[0])}</b>\n${esc(g[1])}`,acc:[['Ver el glosario',ir('aprende',()=>{const i=$('#buscaGlos');if(i){i.value=g[0];pintarGlosario();i.scrollIntoView({block:'center'})}})]]};
+    if(g)return{t:`<b>${esc(g[0])}</b>\n${esc(g[1])}`,acc:[['Ver el glosario',ir('aprende',()=>{const i=$('#buscaGlos');if(i){i.value=g[0];pintarGlosario();irPestana('pestApr','glosario');i.scrollIntoView({block:'center'})}})]]};
     const p=PRINCIPIOS.find(x=>norm(x.t).includes(q)||(q.length>5&&q.includes(norm(x.t))));
     if(p)return{t:`<b>${esc(p.t)}</b> · ${esc(p.r)}\n\n${esc(p.ev)}`+(p.ap?lista(p.ap.map(esc)):''),acc:['aprende']};
     return null;
@@ -159,16 +159,15 @@ const ASIS=(function(){
   }
 
   /* ───── interfaz ───── */
-  const boton=document.createElement('button');boton.type='button';boton.className='as-boton';boton.id='asBoton';boton.setAttribute('aria-controls','asPanel');boton.setAttribute('aria-expanded','false');boton.setAttribute('aria-label','Abrir el asistente de Nefralis');
-  boton.innerHTML=`<img src="${AVATAR}" alt="" width="46" height="46"><i class="punto" aria-hidden="true"></i><span class="txt">Pregúntame</span>`;
+  let vuelve=null;   /* al cerrar, el foco vuelve a lo que lo abrió */
   const panel=document.createElement('section');panel.className='as-panel';panel.id='asPanel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','asTit');
-  panel.innerHTML=`<header class="as-cab"><img src="${AVATAR}" alt="" width="44" height="44"><div><b id="asTit">ASISTENTE</b><small>Contesta al momento · sin servidor</small></div>
+  panel.innerHTML=`<header class="as-cab"><img src="${AVATAR}" alt="" width="44" height="44"><div><h2 id="asTit">Asistente</h2><small>Contesta sin salir de esta página</small></div>
     <button type="button" class="icon-btn peq" id="asNuevo" aria-label="Empezar de nuevo" title="Empezar de nuevo">${svg('deshacer',2)}</button><button type="button" class="icon-btn peq" id="asX" aria-label="Cerrar el asistente">${svg('cerrar',2)}</button></header>
     <div class="as-msgs" id="asMsgs" aria-live="polite"></div>
     <div class="as-pie"><div class="as-chips" id="asChips"></div>
       <form class="as-form" id="asForm"><input id="asTxt" type="text" autocomplete="off" maxlength="300" placeholder="Pregunta lo que quieras…" aria-label="Tu pregunta" enterkeyhint="send"><button class="as-env" type="submit" aria-label="Enviar">${ICO_ENVIA}</button></form>
       <p class="as-nota">Orientativo. No sustituye a un profesional.</p></div>`;
-  document.body.append(boton,panel);
+  document.body.append(panel);
   const msgs=$('#asMsgs',panel),txt=$('#asTxt',panel),chips=$('#asChips',panel);
   let charla=[];try{charla=JSON.parse(sessionStorage.getItem('nef_charla')||'[]')}catch(e){charla=[]}
   const guardaCharla=()=>{try{sessionStorage.setItem('nef_charla',JSON.stringify(charla.slice(-40).map(m=>({q:m.q,t:m.t}))))}catch(e){}};
@@ -202,16 +201,14 @@ const ASIS=(function(){
   const CHIPS=['¿Qué es Nefralis?','¿Cómo se hace la sentadilla?','1RM 100x5','Ejercicios de espalda','Hazme una rutina','¿Qué es el RIR?','Dime una frase','¿Cómo entro con mi cuenta?'];
   chips.innerHTML='';CHIPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>pregunta(c);chips.append(b)});
   $('#asForm',panel).addEventListener('submit',ev=>{ev.preventDefault();const q=txt.value;txt.value='';pregunta(q)});
-  function abre(){if(!pintado)pintaTodo();panel.hidden=false;boton.classList.add('abierto');boton.classList.remove('nuevo');boton.setAttribute('aria-expanded','true');
+  function abre(){if(!pintado)pintaTodo();vuelve=document.activeElement;panel.hidden=false;
     try{sessionStorage.setItem('nef_asis_visto','1')}catch(e){}
     const baja=()=>{msgs.style.scrollBehavior='auto';msgs.scrollTop=msgs.scrollHeight};baja();requestAnimationFrame(baja);if(conRaton)txt.focus({preventScroll:true})}
-  function cierra(){if(panel.hidden)return;panel.hidden=true;boton.classList.remove('abierto');boton.setAttribute('aria-expanded','false')}
-  boton.onclick=abre;$('#asX',panel).onclick=()=>{cierra();boton.focus()};
+  function cierra(){if(panel.hidden)return;panel.hidden=true;if(vuelve&&vuelve.focus)vuelve.focus({preventScroll:true})}
+  $('#asX',panel).onclick=cierra;
   $('#asNuevo',panel).onclick=()=>{charla=[];guardaCharla();pintaTodo()};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!dlg.open){cierra();boton.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!dlg.open)cierra()});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-asistente]');if(b){e.preventDefault();abre()}});
-  let visto=false;try{visto=!!sessionStorage.getItem('nef_asis_visto')}catch(e){}
-  if(!visto&&!reducido)setTimeout(()=>boton.classList.add('nuevo'),2600);
   return {abre,cierra,pregunta,responde};
 })();
 function pregunta(q){ASIS.pregunta(q)}

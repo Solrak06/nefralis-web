@@ -252,6 +252,7 @@ const VERSIONES_WEB=[
   'N:Doce colores de acento y fondos clásicos.']}
 ];
 const TIPOS_V={N:['Nuevo','nuevo'],M:['Mejora','mejora'],A:['Arreglo','arreglo']};
+let verVer=6;
 const fVer=Object.assign({tipo:'',fuente:'web',q:''},leerLS('fVer',{}));
 function pintarVersiones(){
   guardarLS('fVer',fVer);
@@ -259,17 +260,17 @@ function pintarVersiones(){
   const web=VERSIONES_WEB.map(x=>({...x,origen:'web',items:x.p.map(s=>{const t=s[1]===':'&&TIPOS_V[s[0]]?s[0]:'N';return{t,txt:s[1]===':'?s.slice(2):s}})}));
   const app=nov.map(x=>({v:'',f:x.f,t:x.t,origen:'app',items:x.p.map(s=>({t:'',txt:s}))}));
   const todas=(fVer.fuente==='web'?web:fVer.fuente==='app'?app:[...web,...app]);
-  const cuenta={N:0,M:0,A:0};web.forEach(x=>x.items.forEach(i=>cuenta[i.t]++));
-  $('#versionesStats').innerHTML=`<div><b>${VERSIONES_WEB.length}</b><span>versiones de la web</span></div><div><b>${cuenta.N}</b><span>novedades</span></div><div><b>${cuenta.M}</b><span>mejoras</span></div><div><b>${cuenta.A}</b><span>arreglos</span></div><div><b>${nov.length}</b><span>entregas de la app</span></div>`;
-  $('#versionesFiltros').innerHTML=`<div class="segmento" id="vFuente" style="max-width:420px">${[['web','Web'],['app','App'],['todo','Todo']].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${fVer.fuente===k}">${n}</button>`).join('')}</div>
-    <div class="chips">${[['','Todo'],['N','Nuevo'],['M','Mejora'],['A','Arreglo']].map(([k,n])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${fVer.tipo===k}" ${fVer.fuente==='app'&&k?'disabled':''}>${k?`<i class="tipo-pt ${TIPOS_V[k][1]}"></i>`:''}${n}</button>`).join('')}</div>
-    <div class="campo busca" style="flex:1 1 220px;max-width:340px"><label for="vQ" class="sr">Buscar en el historial</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="vQ" class="input" type="search" value="${esc(fVer.q)}" placeholder="Buscar un cambio…" autocomplete="off"></div>`;
+  $('#versionesStats').textContent=`${VERSIONES_WEB.length} versiones de la web y ${nov.length} entregas de la app.`;
+  const op=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
+  $('#versionesFiltros').innerHTML=`<label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar en el historial</span><input id="vQ" type="search" value="${esc(fVer.q)}" placeholder="Buscar un cambio…" autocomplete="off"></label>
+    <label class="al-orden"><span class="s-salto">Dónde</span><select id="vFuente">${[['web','Web'],['app','App'],['todo','Web y app']].map(([k,n])=>op(k,n,fVer.fuente===k)).join('')}</select></label>
+    <label class="al-orden"><span class="s-salto">Tipo</span><select id="vTipo"${fVer.fuente==='app'?' disabled':''}>${[['','Todos los cambios'],['N','Nuevo'],['M','Mejora'],['A','Arreglo']].map(([k,n])=>op(k,n,fVer.tipo===k)).join('')}</select></label>`;
   const filtradas=todas.map(x=>({...x,items:x.items.filter(i=>(!fVer.tipo||i.t===fVer.tipo)&&(!q||norm(i.txt+' '+x.t).includes(q)))})).filter(x=>x.items.length);
-  $('#versionesWeb').innerHTML=filtradas.map((x,i)=>`<article class="version ${i===0&&x.origen==='web'&&x.v===VERSIONES_WEB[0].v?'ultima':''}">
-     <div class="v-marca ${x.origen}"><span class="num">${x.origen==='web'?'v'+x.v:'APP'}</span></div>
-     <details class="tarjeta v-cuerpo" ${i<2||q||fVer.tipo?'open':''}><summary><span class="v-fecha">${x.f.toUpperCase()}${x.origen==='web'&&x.v===VERSIONES_WEB[0].v?' · <b>ACTUAL</b>':''}${x.origen==='app'?' · NEFRALIS PARA ANDROID':''}</span><h3>${esc(x.t)}</h3><span class="v-cuenta">${x.items.length} ${x.items.length===1?'cambio':'cambios'}</span></summary>
-      <ul class="v-items">${x.items.map(it=>`<li>${it.t&&it.t!=='N'?`<span class="tipo ${TIPOS_V[it.t][1]}">${TIPOS_V[it.t][0]}</span>`:''}<span>${esc(it.txt)}</span></li>`).join('')}</ul></details></article>`).join('')||'<p class="tenue">Ningún cambio coincide con la búsqueda.</p>';
-  $('#versionesFiltros').onclick=e=>{const f=e.target.closest('[data-f]');if(f){fVer.fuente=f.dataset.f;if(f.dataset.f==='app')fVer.tipo='';pintarVersiones();return}const t=e.target.closest('[data-t]');if(t){fVer.tipo=t.dataset.t;pintarVersiones()}};
+  $('#versionesWeb').innerHTML=filtradas.slice(0,verVer).map(x=>`<article class="version"><header><b>${x.origen==='web'?'v'+x.v:'App'}</b><span>${x.f}</span></header>
+     <div><h2>${esc(x.t)}</h2><ul class="v-items">${x.items.map(it=>`<li>${esc(it.txt)}</li>`).join('')}</ul></div></article>`).join('')+(filtradas.length>verVer?'<button class="btn btn-sec" type="button" id="vMas">Ver más</button>':'')||'<p class="tenue">Ningún cambio coincide con la búsqueda.</p>';
+  $('#vFuente').onchange=e=>{fVer.fuente=e.target.value;if(fVer.fuente==='app')fVer.tipo='';verVer=6;pintarVersiones();$('#vFuente').focus()};
+  $('#vTipo').onchange=e=>{fVer.tipo=e.target.value;verVer=6;pintarVersiones();$('#vTipo').focus()};
+  if($('#vMas'))$('#vMas').onclick=()=>{verVer=999;pintarVersiones()};
   let tq=null;$('#vQ').oninput=e=>{fVer.q=e.target.value;clearTimeout(tq);tq=setTimeout(()=>{const p=e.target.selectionStart;pintarVersiones();const i=$('#vQ');i.focus();i.setSelectionRange(p,p)},200)};
 }
 alEntrar.versiones=pintarVersiones;
@@ -292,22 +293,22 @@ const PRIVACIDAD=[
 ];
 (function(){
   $('#privacidadTxt').innerHTML=PRIVACIDAD.map(([t,p],i)=>`<section class="ley" style="--i:${i}"><h2 class="sub">${esc(t)}</h2><p>${!CONTACTO?esc(p):esc(p).replace(esc(CONTACTO),`<span class="correo">${esc(CONTACTO)}</span> <button class="link-btn" type="button" data-copiar-correo>Copiar</button>`)}</p></section>`).join('')+
-   '<p class="nota" style="margin-top:20px">Última actualización: 16 de octubre de 2026. Texto pendiente de revisión legal.</p>';
+   '<p class="nota">Última actualización: 16 de octubre de 2026. Texto pendiente de revisión legal.</p>';
   $('#privacidadTxt').onclick=e=>{if(e.target.closest('[data-copiar-correo]'))copiarTexto(CONTACTO,'Correo copiado')};
 })();
 
 /* v8.2 · menú «Más»: desplegable agrupado en escritorio, hoja inferior en el móvil */
 const MAS_GRUPOS=[
-  ['Aprender',[['#aprende','libro','Aprende','Volumen, RIR, frecuencia y progresión'],['#taller','calc','Taller','1RM, discos por lado y descansos']]],
-  ['Nefralis',[['#marca','medalla','La marca','Manifiesto, origen y mentores'],['#precios','check','Precios','Qué incluye cada plan de la app'],['#versiones','resumen','Versiones','Qué ha cambiado en la web'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']]],
-  ['Tú',[['perfil','nivel','Tus medidas','Sexo, peso y altura para tus niveles'],['apariencia','ajustes','Apariencia','Color y tamaño de letra']]]];
+  ['Aprender',[['#aprende','Aprende'],['#taller','Taller','1RM, discos, calorías y descansos']]],
+  ['Nefralis',[['#marca','La marca'],['#precios','Precios'],['#versiones','Versiones'],['#privacidad','Privacidad']]],
+  ['Tú',[['perfil','Tus medidas'],['apariencia','Apariencia']]]];
 function htmlMas(movil){
-  const extra=movil?[['Web',[['#atletas','rutina','Nefralis for Athletes','Planes de gimnasio para tu deporte'],['asistente','ia','Asistente','Pregunta por la app, rutinas o calorías'],['#app','pesa','La app','Qué hace y cómo conseguirla'],['#entrenadores','medalla','Entrenadores','El modo entrenador personal'],['#gimnasios','inicio','Gimnasios','Nefralis para tu centro']]]]:[];
-  return [...extra,...MAS_GRUPOS].map(([g,l])=>`<div class="mas-grupo"><span class="mas-g">${g}</span>${l.map(([h,k,t,d])=>{
-    const dentro=`<span class="ic">${svg(k)}</span><span class="mas-t"><b>${t}</b><small>${d}</small></span>`;
+  const extra=movil?[['Web',[['#atletas','Nefralis for Athletes'],['#app','La app'],['#entrenadores','Entrenadores'],['#gimnasios','Gimnasios'],['asistente','Asistente']]]]:[];
+  return [...extra,...MAS_GRUPOS].map(([g,l])=>`<div class="mas-grupo"><span class="mas-g">${g}</span>${l.map(([h,t,d])=>{
+    const dentro=t+(d?`<small>${d}</small>`:'');
     return h.startsWith('#')?`<a href="${h}" role="menuitem">${dentro}</a>`:`<button type="button" role="menuitem" data-mas="${h}">${dentro}</button>`}).join('')}</div>`).join('');
 }
-function accionMas(k){if(k==='perfil')abrirPerfil();if(k==='asistente'){const x=document.querySelector('.mu-asis');x&&x.click()}if(k==='apariencia')abrirPanel(true)}
+function accionMas(k){if(k==='perfil')abrirPerfil();if(k==='asistente')ASIS.abre();if(k==='apariencia')abrirPanel(true)}
 let masPop=null;
 function cerrarMasPop(){if(!masPop)return;masPop.remove();masPop=null;$('#masEscritorio').setAttribute('aria-expanded','false')}
 function abrirMas(){

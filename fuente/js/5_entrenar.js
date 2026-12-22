@@ -44,29 +44,21 @@ function tickDescanso(){
   txt.textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');aro.style.strokeDashoffset=251.3*(1-q/descanso.total);
   if(q<=0){clearInterval(descanso.t);descanso.total=0;txt.textContent='¡Listo!';pitido();toast('Descanso terminado')}
 }
-function celebrar(cont){
-  const k=intensidad();if(!k||!cont)return;const n=Math.round(22*k),rc=cont.getBoundingClientRect();
-  for(let i=0;i<n;i++){const s=document.createElement('i');const a=Math.random()*6.28,dd=50+Math.random()*80*k;
-    s.style.cssText=`position:fixed;left:${rc.left+rc.width/2}px;top:${rc.top+rc.height/2}px;width:5px;height:5px;border-radius:50%;z-index:95;background:${i%3?'var(--accent)':'#C9A96E'};pointer-events:none`;
-    document.body.appendChild(s);s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*dd}px,${Math.sin(a)*dd}px)`,opacity:0}],{duration:900+Math.random()*400,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove()}
-}
-
 function pintarEntrenar(){
   clearInterval(relojSes);
   const S=E.enCurso;
   if(!S){
-    if(!E.rutinas.length){RC().innerHTML=`<div class="tarjeta vacio"><h3>Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
+    if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
     const hoy=hoySem(),orden=[...E.rutinas].sort((a,b)=>(b.id===E.activa)-(a.id===E.activa));
     const deHoy=[];orden.forEach(r=>r.dias.forEach(d=>{if(d.dia===hoy)deHoy.push([r,d])}));
     const yaHoy=E.sesiones.some(s=>new Date(s.fin).toDateString()===new Date().toDateString());
     const ultS=E.sesiones[E.sesiones.length-1];
-    RC().innerHTML=`<div class="fila-btns barra-entreno"><button class="btn btn-sec btn-peq" type="button" data-x="libre">${svg('mas',2)}Sesión libre</button>${ultS?`<button class="btn btn-sec btn-peq" type="button" data-x="repetir">${svg('cambiar',2)}Repetir «${esc(ultS.diaNombre)}»</button>`:''}</div>
-      ${deHoy.length?`<div class="tarjeta" style="padding:20px;margin-bottom:16px;border-color:rgba(var(--accent-rgb),.6)"><span class="sub">Hoy, ${DIAS_LARGO[hoy].toLowerCase()}</span>
-        <div class="fila-btns" style="justify-content:space-between;margin-top:12px">${deHoy.map(([r,d])=>`<div><b style="font-family:var(--f-display);font-size:22px;letter-spacing:.05em">${esc(d.nombre)}</b><br><span class="tenue" style="font-size:13px">${esc(r.nombre)} · ${d.ejs.length} ejercicios · ≈ ${minutosDia(d)} min</span></div><button class="btn btn-pri" type="button" data-r="${r.id}" data-d="${d.id}">${svg('play',2)}Empezar</button>`).join('')}</div>
-        ${yaHoy?'<p class="nota" style="margin-top:10px">Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.</p>':''}</div>`:
-       `<p class="aviso" style="margin-bottom:16px">Hoy no tienes ningún día asignado. Puedes entrenar cualquiera de estos o descansar: el descanso también cuenta.</p>`}
-      <div class="lista-rutinas">${orden.map(r=>`<div class="tarjeta rutina-card"><h3>${esc(r.nombre)}</h3><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
-        return `<button type="button" data-r="${r.id}" data-d="${d.id}"><span>${esc(d.nombre)}<br><small>${u?'Última vez: '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'Sin registrar todavía'}${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><span class="link-btn" style="padding:0">Empezar</span></button>`}).join('')}</div></div>`).join('')}</div>`;
+    const boton=(r,d,t)=>`<button type="button" data-r="${r.id}" data-d="${d.id}"><span>${esc(d.nombre)}<small>${t}</small></span><em>Empezar</em></button>`;
+    RC().innerHTML=`${deHoy.length?`<div class="hoy-toca">${deHoy.map(([r,d])=>`<div><p class="tenue">Hoy, ${DIAS_LARGO[hoy].toLowerCase()}</p><h2>${esc(d.nombre)}</h2><p>${d.ejs.length} ejercicios, ≈ ${minutosDia(d)} min</p></div><button class="btn btn-pri" type="button" data-r="${r.id}" data-d="${d.id}">Empezar</button>`).join('')}${yaHoy?'<p class="nota">Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.</p>':''}</div>`
+      :'<p class="hoy-libre">Hoy no tienes ningún día asignado. Entrena cualquiera de estos o descansa: el descanso también cuenta.</p>'}
+      <div class="fila-btns"><button class="btn btn-sec" type="button" data-x="libre">Sesión libre</button>${ultS?`<button class="btn btn-sec" type="button" data-x="repetir">Repetir «${esc(ultS.diaNombre)}»</button>`:''}</div>
+      <div class="lista-rutinas">${orden.map(r=>`<article class="rutina-card"><h2>${esc(r.nombre)}</h2><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
+        return boton(r,d,(d.dia!=null?DIAS_LARGO[d.dia]+', ':'')+(u?'última vez el '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'sin registrar todavía'))}).join('')}</div></article>`).join('')}</div>`;
     RC().onclick=e=>{const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='libre')empezarLibre();if(x.dataset.x==='repetir')repetirUltima();return}const b=e.target.closest('[data-r][data-d]');if(!b)return;const r=E.rutinas.find(x=>x.id===b.dataset.r);if(r)empezarSesion(r,b.dataset.d)};
     return;
   }
@@ -80,25 +72,25 @@ function pintarEntrenar(){
      <td><button class="check" type="button" data-a="check" aria-pressed="${z.hecha}" aria-label="Marcar serie ${j+1} como hecha">${svg('check',2.4)}</button>${z.pr?'<span class="pr-tag">PR</span>':''}</td></tr>`;
   const hechas=S.ejs.reduce((a,x)=>a+x.series.filter(z=>z.hecha).length,0),total=S.ejs.reduce((a,x)=>a+x.series.length,0);
   const foco=!!leerLS('modoFoco',matchMedia('(max-width:700px)').matches);const conRir=!!leerLS('rirSerie',false);S.focoI=Math.min(S.focoI||0,Math.max(0,S.ejs.length-1));
-  RC().innerHTML=`<div class="entreno-cab"><div><span class="sub">${esc(S.rutinaNombre)}</span><h2 style="margin-top:6px">${esc(S.diaNombre)}</h2></div>
+  RC().innerHTML=`<div class="entreno-cab"><div><h2>${esc(S.diaNombre)}</h2><p class="tenue">${esc(S.rutinaNombre)}</p></div>
      <div class="fila-btns"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">Modo foco</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">RIR por serie</button>${S.meso!=null&&S.meso<5?`<span class="pill opc">Semana ${S.meso+1} · ${MESO[S.meso].n}</span>`:''}<span class="pill num" id="relojSes">0:00</span><span class="pill num">${hechas}/${total} series</span></div></div>
    ${S.notaDia?`<p class="aviso" style="margin-bottom:12px">${esc(S.notaDia)}</p>`:''}<div class="entreno"><div>
     ${foco&&S.ejs.length>1?`<div class="foco-nav"><button class="icon-btn" type="button" data-a="focoAnt" aria-label="Ejercicio anterior" ${S.focoI===0?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button><div class="foco-puntos">${S.ejs.map((x,i)=>`<button type="button" data-foco="${i}" class="${i===S.focoI?'on':''} ${x.series.every(z=>z.hecha)?'hecho':''}" aria-label="Ejercicio ${i+1}"></button>`).join('')}</div><button class="icon-btn" type="button" data-a="focoSig" aria-label="Ejercicio siguiente" ${S.focoI>=S.ejs.length-1?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>`:''}
     ${S.ejs.map((x,i)=>{if(foco&&i!==S.focoI)return '';const e=CATID[x.id]||{n:x.id,m:'Pecho'},sug=sugerencia(x),u=ultimaVez(x.id);
-      return `<div class="tarjeta ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3>${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
+      return `<div class="ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3>${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
        <p class="sugerencia">${sug.sube?'▲ ':''}${esc(sug.txt)}${(()=>{const n=u&&u.s.ejs.find(y=>y.id===x.id)?.nota;return n?`<br><span class="muy-tenue">Tu nota de la última vez: “${esc(n)}”</span>`:''})()}</p>
        <div style="overflow-x:auto"><table class="series-t"><thead><tr><th>#</th><th>Anterior</th><th>Kg</th><th>${x.seg?'Seg':'Reps'}</th>${conRir?'<th>RIR</th>':''}<th></th></tr></thead><tbody>
         ${x.series.map((z,j)=>filaSerie(x,j,z,u?.series[j],sug)).join('')}</tbody></table></div>
-       <div class="pie"><div class="fila-btns"><button class="link-btn" type="button" data-a="s+">+ Serie</button>${x.series.length>1?'<button class="link-btn" type="button" data-a="s-">− Serie</button>':''}</div><span class="muy-tenue" style="font-size:12.5px">${mejor1RM(x.id)?'Mejor 1RM est.: '+fmt(mejor1RM(x.id))+' kg':''}</span></div>
-       <details class="nota-ej" ${x.nota?'open':''}><summary>Nota del ejercicio</summary><textarea class="input" rows="2" data-nota placeholder="Agarre, molestias, sensaciones…" aria-label="Nota de ${esc(e.n)}">${esc(x.nota||'')}</textarea></details></div>`}).join('')}
+       <div class="pie"><div class="fila-btns"><button class="link-btn" type="button" data-a="s+">+ Serie</button>${x.series.length>1?'<button class="link-btn" type="button" data-a="s-">− Serie</button>':''}</div><span class="muy-tenue">${mejor1RM(x.id)?'Mejor 1RM est.: '+fmt(mejor1RM(x.id))+' kg':''}</span></div>
+       <textarea class="input" rows="1" data-nota placeholder="Nota del ejercicio" aria-label="Nota de ${esc(e.n)}">${esc(x.nota||'')}</textarea></div>`}).join('')}
     <button class="btn btn-sec anadir-ses" type="button" data-a="anadirEj">${svg('mas',2)}Añadir ejercicio a la sesión</button>
-    <div class="tarjeta" style="padding:18px;display:flex;flex-direction:column;gap:12px"><label class="etq" for="notaSes">¿Cómo ha ido? (opcional)</label><textarea id="notaSes" class="input" rows="2" placeholder="Pesado pero limpio">${esc(S.nota)}</textarea>
-     <div class="fila-btns" style="justify-content:space-between"><button class="btn btn-peligro btn-peq" type="button" data-a="descartar">Descartar</button><button class="btn btn-pri" type="button" data-a="terminar">${svg('check',2)}Terminar sesión</button></div></div>
+    <div class="ses-fin"><label class="etq" for="notaSes">¿Cómo ha ido? (opcional)</label><textarea id="notaSes" class="input" rows="2" placeholder="Pesado pero limpio">${esc(S.nota)}</textarea>
+     <div class="fila-btns"><button class="link-btn discreto" type="button" data-a="descartar">Descartar</button><button class="btn btn-pri" type="button" data-a="terminar">${svg('check',2)}Terminar sesión</button></div></div>
    </div>
    <div class="barra-ses" role="region" aria-label="Progreso de la sesión"><button type="button" class="bs-desc" data-a="d+" aria-label="Descanso, toca para sumar 15 segundos"><small>Descanso</small><b id="dTxt2" class="num">—</b></button><div class="bs-prog"><span class="num">${hechas}/${total} series</span><i><b style="width:${total?hechas/total*100:0}%"></b></i></div><button class="btn btn-pri btn-peq" type="button" data-a="terminar">${svg('check',2)}Terminar</button></div>
-   <aside class="reloj-flot"><div class="tarjeta"><div class="reloj"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--inner)" stroke-width="9"/><circle id="dAro" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg>
-      <div class="reloj-txt"><small class="etq">Descanso</small><br><b id="dTxt" aria-live="off">—</b><div class="fila-btns" style="gap:4px;margin-top:4px"><button class="link-btn" type="button" data-a="d-">−15</button><button class="link-btn" type="button" data-a="d+">+15</button></div></div></div></div>
-    <div class="tarjeta resumen-ses"><span class="sub">Esta sesión</span><div class="kpis"><div><b class="num" id="kVol">0</b><span>kg de volumen</span></div><div><b class="num" id="kPr">0</b><span>récords</span></div></div>
+   <aside class="reloj-flot"><div><div class="reloj"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--inner)" stroke-width="9"/><circle id="dAro" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg>
+      <div class="reloj-txt"><small>Descanso</small><b id="dTxt" aria-live="off">—</b><div class="fila-btns" style="gap:4px;margin-top:4px"><button class="link-btn" type="button" data-a="d-">−15</button><button class="link-btn" type="button" data-a="d+">+15</button></div></div></div></div>
+    <div class="resumen-ses"><span class="sub">Esta sesión</span><div class="kpis"><div><b class="num" id="kVol">0</b><span>kg de volumen</span></div><div><b class="num" id="kPr">0</b><span>récords</span></div></div>
      <p class="nota" style="margin-top:10px">Al marcar una serie arranca el descanso. Si dejas un campo vacío, se usa el valor sugerido.</p></div></aside></div>`;
   const pintaKpis=()=>{let v=0,p=0;S.ejs.forEach(x=>x.series.forEach(z=>{if(z.hecha){v+=(+z.kg||0)*(+z.reps||0);if(z.pr)p++}}));const kv=$('#kVol');if(kv){kv.textContent=Math.round(v).toLocaleString('es-ES');$('#kPr').textContent=p}};
   pintaKpis();
@@ -160,7 +152,7 @@ function terminarSesion(){
     E.enCurso=null;descanso.total=0;mantenerPantalla(false);guardar();cerrarDialogo();const guardada=E.sesiones[E.sesiones.length-1];setTimeout(()=>{const t=$('#toast');t.innerHTML=`${t.textContent} · <button class="link-btn" type="button" id="tImg">Imagen</button>`;const bi=$('#tImg');if(bi)bi.onclick=()=>tarjetaSesion(guardada).then(cv=>compartirImagen(cv,'nefralis-sesion.png'))},30);
     const vuelta=E.sesiones.length>1&&(Date.now()-E.sesiones[E.sesiones.length-2].fin)>10*864e5;
     toast(vuelta?'Bienvenido de vuelta. Seguimos desde aquí.':prs.length?`Sesión guardada · ${prs.length} ${prs.length===1?'récord':'récords'}`:'Sesión guardada');
-    pintarModulos();irSub('historial');
+    irSub('historial');
   };
 }
 
@@ -172,7 +164,7 @@ function datosEjemplo(){
     out.push({id:'ej'+w+d,rutinaNombre:'Ejemplo',diaNombre:['Cuerpo completo A','Cuerpo completo B','Cuerpo completo C'][d/2],diaId:'x'+d,inicio:t-3600e3,fin:t,nota:'',ejs,volumen:Math.round(ejs.reduce((a,x)=>a+x.series.reduce((b,z)=>b+z.kg*z.reps,0),0)),prs:[]})}
   return out;
 }
-let verEjemplo=false;
+let verEjemplo=false,verSes=10;
 function pintarHistorial(){
   const real=E.sesiones.length>0,ses=real?E.sesiones:(verEjemplo?datosEjemplo():[]);
   if(histTab!=='resumen'&&(ses.length||histTab==='peso')){RC().innerHTML=tabsHist()+(!real&&histTab!=='peso'?'<p class="aviso" style="margin-bottom:14px">Estás viendo datos de ejemplo.</p>':'')+'<div id="histOtra"></div>';enlazarTabsHist();pintarHistOtra(histTab==='peso'?E.sesiones:ses);return}
@@ -198,24 +190,25 @@ function pintarHistorial(){
     const sp=pts.length>1?`<svg width="90" height="26" viewBox="0 0 90 26" aria-hidden="true"><polyline fill="none" style="stroke:var(--accent)" stroke-width="2" points="${pts.map((p,i)=>`${i/(pts.length-1)*86+2},${22-(mx>mn?(p[1]-mn)/(mx-mn)*18:9)}`).join(' ')}"/></svg>`:'';
     return [best[1],`<tr><td>${esc(CATID[id]?.n||id)}</td><td class="n"><b>${fmt(best[1])}</b> kg</td><td class="n muy-tenue">${new Date(best[0]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</td><td>${sp}</td></tr>`]}).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('');
   RC().innerHTML=tabsHist()+`${!real?'<p class="aviso" style="margin-bottom:14px">Estás viendo datos de ejemplo. Desaparecen en cuanto guardes tu primera sesión.</p>':''}
-   <div class="hist-top"><div class="tarjeta"><b>${ses.length}</b><span>sesiones</span></div><div class="tarjeta"><b>${ses.filter(s=>s.fin>=mes.getTime()).length}</b><span>este mes</span></div><div class="tarjeta"><b>${fmt(vt/1000,1)} t</b><span>de volumen total</span></div><div class="tarjeta"><b>${real?nPR:'—'}</b><span>récords batidos</span></div></div>
+   <div class="kpis hist-top"><div><b>${ses.length}</b><span>sesiones</span></div><div><b>${ses.filter(s=>s.fin>=mes.getTime()).length}</b><span>este mes</span></div><div><b>${fmt(vt/1000,1)} t</b><span>de volumen total</span></div><div><b>${real?nPR:'—'}</b><span>récords batidos</span></div></div>
    <div class="hist-grid">
-    <div style="display:flex;flex-direction:column;gap:16px">
-     <div class="tarjeta" style="padding:18px"><span class="sub">Volumen por semana</span><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Volumen semanal de las últimas 12 semanas" style="margin-top:12px">${maxTxt}${barras}</svg></div>
-     <div class="tarjeta" style="padding:0;overflow:hidden"><div style="padding:16px 16px 6px" class="fila-btns"><span class="sub">Sesiones</span>${real?`<button class="link-btn" type="button" data-a="csv" style="margin-left:auto">${svg('descargar',2).replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} CSV</button>`:''}</div>
-      ${[...ses].reverse().slice(0,30).map(s=>`<details class="sesion-h"><summary><span><b>${esc(s.diaNombre)}</b><small>${new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} · ${esc(s.rutinaNombre)}</small></span><span class="num">${Math.round(s.volumen||0).toLocaleString('es-ES')} kg${s.prs?.length?' <span class="pr-tag">'+s.prs.length+' PR</span>':''}</span></summary>
+    <div class="hist-col">
+     <section><span class="sub">Volumen por semana</span><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Volumen semanal de las últimas 12 semanas" >${maxTxt}${barras}</svg></section>
+     <section><div class="hist-cab"><span class="sub">Sesiones</span>${real?`<button class="link-btn" type="button" data-a="csv">Descargar CSV</button>`:''}</div>
+      ${[...ses].reverse().slice(0,verSes).map(s=>`<details class="sesion-h"><summary><span><b>${esc(s.diaNombre)}</b><small>${new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} · ${esc(s.rutinaNombre)}</small></span><span class="num">${Math.round(s.volumen||0).toLocaleString('es-ES')} kg${s.prs?.length?' <span class="pr-tag">'+s.prs.length+' PR</span>':''}</span></summary>
         <div class="det">${s.ejs.map(x=>`<span><b style="color:var(--fg)">${esc(CATID[x.id]?.n||x.id)}</b>: ${x.series.map(z=>(z.kg?fmtKg(z.kg)+'×':'')+z.reps).join(', ')}${x.nota?` <i class="muy-tenue">· ${esc(x.nota)}</i>`:''}</span>`).join('')}${s.nota?`<span style="font-style:italic">“${esc(s.nota)}”</span>`:''}
-        ${real?`<span class="fila-btns"><button class="link-btn" type="button" data-a="imgSes" data-s="${s.id}" style="padding-left:0">Imagen para compartir</button><button class="link-btn" type="button" data-a="borrarSes" data-s="${s.id}" style="color:#F2A29D">Eliminar sesión</button></span>`:''}</div></details>`).join('')}</div>
+        ${real?`<span class="fila-btns"><button class="link-btn" type="button" data-a="imgSes" data-s="${s.id}" style="padding-left:0">Imagen para compartir</button><button class="link-btn" type="button" data-a="borrarSes" data-s="${s.id}" style="color:#F2A29D">Eliminar sesión</button></span>`:''}</div></details>`).join('')}${ses.length>verSes?'<button class="btn btn-sec" type="button" data-a="masSes">Ver más</button>':''}</section>
     </div>
-    <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="hist-col">
      ${seriesReales(ses)}
-     <div class="tarjeta" style="padding:18px"><span class="sub">Constancia</span><div class="mapa" style="--cols:16">${celdas}</div><p class="nota" style="margin-top:10px">Últimas 16 semanas, de lunes a domingo. Descansar no rompe nada.</p></div>
-     <div class="tarjeta" style="padding:0;overflow:hidden"><div style="padding:16px 16px 4px"><span class="sub">Mejor 1RM estimado</span></div><div style="overflow-x:auto"><table class="records-t"><thead><tr><th>Ejercicio</th><th style="text-align:right">1RM</th><th style="text-align:right">Fecha</th><th>Tendencia</th></tr></thead><tbody>${filasR||'<tr><td colspan="4" class="tenue">Sin series con peso todavía.</td></tr>'}</tbody></table></div></div>
+     <section><span class="sub">Constancia</span><div class="mapa" style="--cols:16">${celdas}</div><p class="nota" style="margin-top:10px">Últimas 16 semanas, de lunes a domingo. Descansar no rompe nada.</p></section>
+     <section><span class="sub">Mejor 1RM estimado</span><div style="overflow-x:auto"><table class="records-t"><thead><tr><th>Ejercicio</th><th style="text-align:right">1RM</th><th style="text-align:right">Fecha</th><th>Tendencia</th></tr></thead><tbody>${filasR||'<tr><td colspan="4" class="tenue">Sin series con peso todavía.</td></tr>'}</tbody></table></div></section>
     </div></div>`;
   enlazarTabsHist();
   RC().onclick=e=>{const z=e.target.closest('[data-musculo]');if(z){filtrarMusculo(z.dataset.musculo);return}const b=e.target.closest('[data-a]');if(!b)return;
+    if(b.dataset.a==='masSes'){verSes+=20;pintarHistorial();return}
     if(b.dataset.a==='imgSes'){const s=E.sesiones.find(x=>x.id===b.dataset.s);if(s){toast('Preparando la imagen…');tarjetaSesion(s).then(cv=>compartirImagen(cv,'nefralis-sesion.png'))}return}
-    if(b.dataset.a==='borrarSes'){const s=E.sesiones.find(x=>x.id===b.dataset.s);if(s)confirmar('Eliminar sesión',`Se elimina la sesión de “${esc(s.diaNombre)}” del ${new Date(s.fin).toLocaleDateString('es-ES')}. Sus series dejarán de contar en récords y gráficas.`,()=>{E.sesiones=E.sesiones.filter(x=>x!==s);guardar();pintarHistorial();pintarModulos()})}
+    if(b.dataset.a==='borrarSes'){const s=E.sesiones.find(x=>x.id===b.dataset.s);if(s)confirmar('Eliminar sesión',`Se elimina la sesión de “${esc(s.diaNombre)}” del ${new Date(s.fin).toLocaleDateString('es-ES')}. Sus series dejarán de contar en récords y gráficas.`,()=>{E.sesiones=E.sesiones.filter(x=>x!==s);guardar();pintarHistorial();})}
     if(b.dataset.a==='csv'){const L=['fecha,rutina,dia,ejercicio,serie,kg,reps,1rm_estimado'];E.sesiones.forEach(s=>s.ejs.forEach(x=>x.series.forEach((z,k)=>L.push([new Date(s.fin).toISOString().slice(0,10),s.rutinaNombre,s.diaNombre,CATID[x.id]?.n||x.id,k+1,z.kg,z.reps,rm(z.kg,z.reps)?fmt(rm(z.kg,z.reps)).replace(',','.'):''].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))))); ofrecerArchivo('nefralis-sesiones.csv',L.join('\n'),'text/csv')}
   };
 }

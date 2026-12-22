@@ -28,17 +28,17 @@ function pintarAsaltos(S){
   const x=S.ejs[Math.min(AS.i,S.ejs.length-1)],e=CATID[x.id]||{n:x.id},sig=AS.r+1<x.series.length?null:S.ejs[AS.i+1];
   const tot=S.ejs.reduce((a,y)=>a+y.series.length,0),hechas=S.ejs.reduce((a,y)=>a+y.series.filter(z=>z.hecha).length,0);
   const etq={listo:'Preparado',prep:'Prepárate',trabajo:'Trabajo',descanso:'Descanso',fin:'Sesión completa'}[AS.fase];
-  RC().innerHTML=`<div class="entreno-cab"><div><span class="sub">${esc(S.rutinaNombre)}</span><h2 style="margin-top:6px">${esc(S.diaNombre)}</h2></div><div class="fila-btns"><span class="pill num">${hechas}/${tot} asaltos</span></div></div>
-   <div class="tarjeta asalto fase-${AS.fase}">
+  RC().innerHTML=`<div class="entreno-cab"><div><p class="tenue">${esc(S.rutinaNombre)}</p><h2>${esc(S.diaNombre)}</h2></div><span class="tenue num">${hechas} de ${tot} asaltos</span></div>
+   <div class="asalto fase-${AS.fase}">
     <div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle id="asAro" cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${AS.fase==='listo'||AS.fase==='fin'?0:578}" transform="rotate(-90 100 100)"/></svg>
      <div class="asalto-centro"><span class="fase">${etq}</span><b id="asT" class="num">${AS.fase==='listo'?tDesc(x.trab||60):AS.fase==='fin'?'✓':''}</b><span class="num">${AS.fase==='fin'?'':`Asalto ${Math.min(AS.r+1,x.series.length)} de ${x.series.length}`}</span></div></div>
     <div class="asalto-info">${AS.fase==='fin'?`<h3>Buen trabajo</h3><p class="tenue">Has completado todos los asaltos. Guarda la sesión para que cuente en tu historial.</p>`:
       `<span class="etq">Ejercicio ${AS.i+1} de ${S.ejs.length}</span><h3>${esc(e.n)}</h3>${e.box?`<p class="consejo">“${esc(e.box.c)}”</p>`:''}<p class="tenue">${tDesc(x.trab||60)} de trabajo · ${tDesc(x.desc||30)} de descanso</p>
       ${sig?`<p class="nota">Después: ${esc(CATID[sig.id]?.n||'')}</p>`:''}`}
-     <div class="fila-btns" style="margin-top:8px">${AS.fase==='fin'?`<button class="btn btn-pri" type="button" data-as="terminar">${svg('check',2)}Guardar sesión</button>`:
+     <div class="fila-btns">${AS.fase==='fin'?`<button class="btn btn-pri" type="button" data-as="terminar">${svg('check',2)}Guardar sesión</button>`:
       AS.fase==='listo'?`<button class="btn btn-pri" type="button" data-as="go">${svg('play',2)}Empezar</button>`:
       `<button class="btn btn-pri" type="button" data-as="pausa">${AS.pausa?'Seguir':'Pausa'}</button><button class="btn btn-sec" type="button" data-as="saltar">Saltar fase</button>`}
-      <button class="btn btn-peligro btn-peq" type="button" data-as="descartar">Descartar</button></div></div>
+      <button class="link-btn" type="button" data-as="descartar">Descartar</button></div></div>
    </div>
    <div class="lista-asaltos">${S.ejs.map((y,i)=>`<div class="${i===AS.i&&AS.fase!=='fin'?'actual':''}"><b>${esc(CATID[y.id]?.n||'')}</b><span class="puntos">${y.series.map(z=>`<i class="${z.hecha?'ok':''}"></i>`).join('')}</span></div>`).join('')}</div>`;
   if(['prep','trabajo','descanso'].includes(AS.fase)&&!AS.pausa){AS.t=setInterval(()=>tickAsalto(S),250);tickAsalto(S)}

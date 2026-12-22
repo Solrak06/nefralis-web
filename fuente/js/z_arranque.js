@@ -1,6 +1,6 @@
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
-mostrarFrase(false);pintarModulos();pintarTuSemana();pintarPrimerosPasos();
+mostrarFrase(false);pintarTuSemana();pintarPrimerosPasos();
 /* v8.4: lo de vistas ocultas se pinta al entrar en ellas (arranque más ligero) */
 const unaVez=(f)=>{let hecho=false;return()=>{if(!hecho){hecho=true;f()}}};
 {const _m=alEntrar.marca,pm=unaVez(pintarMentores);alEntrar.marca=()=>{_m&&_m();pm();document.querySelectorAll('#v-marca img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}}

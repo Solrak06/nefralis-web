@@ -42,15 +42,16 @@ const PRINCIPIOS=[
   ap:['Elige un número de días que puedas cumplir en tus peores semanas.','Si faltas, retoma donde lo dejaste. No hay deuda que pagar.','Mide la constancia por semanas, no por días.'],
   app:'Las rachas en Nefralis celebran la continuidad sin castigar el descanso. Al volver tras un parón, una línea de bienvenida y nada más.'}
 ];
-$('#principios').innerHTML=PRINCIPIOS.map((p,i)=>`<details class="tarjeta principio" ${i===0?'open':''}><summary><span class="rn">${ROM[i]}</span><span><h3>${p.t}</h3><p>${p.r}</p></span></summary>
-  <div class="cuerpo"><h4>Lo que sugiere la evidencia</h4><p>${p.ev}</p><h4>Cómo aplicarlo</h4><ul>${p.ap.map(x=>`<li>${x}</li>`).join('')}</ul><p class="en-app">${p.app}</p></div></details>`).join('');
+$('#principios').innerHTML=`<div class="indice-t" role="tablist" aria-label="Principios">${PRINCIPIOS.map((p,i)=>`<button type="button" role="tab" data-pr="${i}" aria-selected="${i===0}">${p.t}</button>`).join('')}</div>
+  <div>${PRINCIPIOS.map((p,i)=>`<article class="principio"${i?' hidden':''}><h2>${p.t}</h2><p class="entrada">${p.r}</p><p>${p.ev}</p><h3>Cómo aplicarlo</h3><ul>${p.ap.map(x=>`<li>${x}</li>`).join('')}</ul><h3>En Nefralis</h3><p>${p.app}</p></article>`).join('')}</div>`;
+$('#principios').onclick=e=>{const b=e.target.closest('[data-pr]');if(!b)return;$$('[data-pr]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.principio').forEach((a,i)=>a.hidden=i!==+b.dataset.pr)};
 
 /* RIR interactivo */
 (function(){
   const T=[['RIR 0','Fallo. No sale ni una más con buena técnica.','Úsalo con moderación, sobre todo en aislamientos y máquinas.'],['RIR 1','Quedaba una. La última fue muy lenta.','Zona habitual en accesorios para ganar músculo.'],['RIR 2','Quedaban dos. Exigente pero controlado.','Buen punto para la mayoría de series de trabajo.'],['RIR 3','Quedaban tres. Se nota el esfuerzo.','Básicos pesados, técnica nueva o semanas de vuelta.'],['RIR 4','Quedaban cuatro o más.','Calentamiento o series de técnica. Cuenta poco como estímulo.']];
-  $('#rir').innerHTML=`<div><h3 id="rirT"></h3><p class="tenue" id="rirD" style="margin-top:6px;font-size:17px"></p><p class="nota" id="rirU" style="margin-top:8px"></p>
-    <label class="sr" for="rirR">Repeticiones en reserva</label><input type="range" id="rirR" min="0" max="4" step="1" value="2" style="margin-top:18px"><div class="rir-escala"><span>0</span><span>1</span><span>2</span><span>3</span><span>4+</span></div></div>
-    <div><div class="rir-vis" id="rirV" aria-hidden="true"></div><p class="nota" style="margin-top:8px">Una serie de 10 repeticiones posibles: las rellenas son las que haces, las discontinuas las que te guardas.</p></div>`;
+  $('#rir').innerHTML=`<div><h3 id="rirT"></h3><p id="rirD"></p><p class="tenue" id="rirU"></p>
+    <label class="sr" for="rirR">Repeticiones en reserva</label><input type="range" id="rirR" min="0" max="4" step="1" value="2"><div class="rir-escala"><span>0</span><span>1</span><span>2</span><span>3</span><span>4+</span></div></div>
+    <div><div class="rir-vis" id="rirV" aria-hidden="true"></div><p class="nota">Una serie de 10 repeticiones posibles: las rellenas son las que haces, las discontinuas las que te guardas.</p></div>`;
   const pinta=v=>{const[t,d,u]=T[v];$('#rirT').textContent=t;$('#rirD').textContent=d;$('#rirU').textContent=u;
     $('#rirV').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<10-v?'hecha':'reserva'}" style="height:${30+i*7}%"></i>`).join('')};
   $('#rirR').oninput=e=>pinta(+e.target.value);pinta(2);
@@ -58,19 +59,6 @@ $('#principios').innerHTML=PRINCIPIOS.map((p,i)=>`<details class="tarjeta princi
 
 if($('#irPlanes'))$('#irPlanes').onclick=e=>{e.preventDefault();location.hash='rutinas';setTimeout(()=>irSub('planes'),0)};
 
-/* mitos */
-const MITOS=[
- ['La ciencia dice…','Si acabas al fallo, la serie vale más.','Una revisión no encontró diferencias globales significativas en fuerza e hipertrofia entre entrenar al fallo o sin llegar a él. El esfuerzo importa, pero también lo que puedes repetir y recuperar.','Deja una o dos repeticiones en reserva en tus básicos y compara en tres semanas.'],
- ['La ciencia dice…','Las agujetas miden lo que has crecido.','Pueden aparecer tras un estímulo nuevo, pero su ausencia no significa que el entrenamiento no haya servido. El progreso se ve en rendimiento, carga, técnica y tendencia durante semanas.','Persigue adaptación, no dolor. Mira tu 1RM estimado, no tus agujetas.'],
- ['Entrena con intención','Descansar entre series es perder el tiempo.','El descanso forma parte de la sesión. Hay ganancias con intervalos cortos y largos, con indicios de ventaja para los largos en algunas condiciones.','Descansa lo que necesites para repetir la siguiente serie con la calidad prevista.'],
- ['Entrena con intención','Ya me acuerdo de lo que levanté.','Recordamos la sensación y olvidamos el dato. Apuntar carga, repeticiones y una nota breve te da una referencia para volver.','Registra solo lo que te ayude a comparar. Un registro no entrena por ti.'],
- ['Archivo clásico','Milo de Crotona demostró la sobrecarga progresiva.','Milo cargando un ternero que crecía es una metáfora poderosa, no un estudio. El principio útil: el estímulo debe evolucionar con carga, repeticiones, técnica, volumen y recuperación.','Guarda la metáfora. Aplica el matiz.'],
- ['Esto no es motivación','Si faltas, no lo quieres suficiente.','Faltaste ayer. Eso ya ocurrió. Hoy tienes otra decisión, no una deuda infinita. La constancia no exige una biografía perfecta; exige encontrar una manera de regresar.','Vuelve a una práctica que puedas mantener. Volver también cuenta.']
-];
-if($('#mitos'))$('#mitos').innerHTML=MITOS.map(([s,f,b,p])=>`<button class="mito" type="button" aria-pressed="false"><span class="gira">
-  <span class="cara f"><span class="serie-n">${s}</span><span class="h">“${f}”</span><span class="girar">Ver contexto ↻</span></span>
-  <span class="cara b" aria-hidden="true"><span class="serie-n">Contexto</span><span class="p">${b}</span><span class="prueba"><b>Qué probar esta semana</b>${p}</span></span></span></button>`).join('');
-if($('#mitos'))$('#mitos').onclick=e=>{const b=e.target.closest('.mito');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.cara.b').setAttribute('aria-hidden',!on);b.querySelector('.cara.f').setAttribute('aria-hidden',on)};
 
 /* glosario */
 const GLOSARIO=[
@@ -102,5 +90,5 @@ const GLOSARIO=[
  ['Gymbro','En la app, la persona con la que entrenas y que puede verte entrenar en directo.']
 ];
 function pintarGlosario(){const q=norm($('#buscaGlos').value).trim();const l=GLOSARIO.filter(([t,d])=>!q||norm(t).includes(q)||norm(d).includes(q));
-  $('#glosario').innerHTML=l.map(([t,d])=>`<div class="tarjeta termino"><b>${t}</b><p>${d}</p></div>`).join('')||'<p class="tenue">Ningún término coincide.</p>'}
+  $('#glosario').innerHTML=l.map(([t,d])=>`<div class="termino"><dt>${t}</dt><dd>${d}</dd></div>`).join('')||'<p class="tenue">Ningún término coincide.</p>'}
 $('#buscaGlos').oninput=pintarGlosario;pintarGlosario();

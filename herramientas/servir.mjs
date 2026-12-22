@@ -23,4 +23,6 @@ export const GLOBAL = [path.join(process.env.APPDATA || '', 'npm', 'node_modules
 export const puppeteer = createRequire(path.join(GLOBAL, 'hyperframes', 'package.json'))('puppeteer-core');
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function abrir(n = 3) { try { return await puppeteer.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, protocolTimeout: 120000, args: ['--hide-scrollbars', '--force-color-profile=srgb'] }); } catch (x) { if (!n) throw x; await espera(2000); return abrir(n - 1); } }
+// con el equipo cargado, close() puede no volver nunca: se le dan 3 s y se mata solo el navegador que abrimos nosotros
+export async function cerrar(n) { await Promise.race([n.close().catch(() => {}), espera(3000)]); try { n.process()?.kill('SIGKILL'); } catch {} }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) { const s = await servir(+process.argv[2] || 8791); console.log(s.base); }

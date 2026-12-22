@@ -17,12 +17,12 @@ function pintarTest(){
   let orden=TEST.map((_,i)=>i).sort(()=>Math.random()-.5),i=0,aciertos=0,respondida=false;
   const pinta=()=>{
     if(i>=orden.length){const pct=aciertos/TEST.length;const m=Math.max(mejor??0,aciertos);guardarLS('testMejor',m);
-      cont.innerHTML=`<div class="test-fin"><span class="etq">Resultado</span><b class="num">${aciertos} / ${TEST.length}</b><p class="tenue">${pct===1?'Perfecto. Ya sabes más que la mayoría del gimnasio.':pct>=.7?'Muy bien. Repasa las que fallaste en los principios de arriba.':'Buen comienzo: los principios de arriba lo explican con calma.'}</p><p class="nota">Tu mejor marca: ${m} / ${TEST.length}</p><button class="btn btn-pri" type="button" data-t="otra">Repetir el test</button></div>`;
+      cont.innerHTML=`<div class="test-fin"><span class="etq">Resultado</span><b class="num">${aciertos} / ${TEST.length}</b><p class="tenue">${pct===1?'Perfecto. Ya sabes más que la mayoría del gimnasio.':pct>=.7?'Muy bien. Repasa las que fallaste en Principios.':'Buen comienzo: Principios lo explica con calma.'}</p><p class="nota">Tu mejor marca: ${m} / ${TEST.length}</p><button class="btn btn-pri" type="button" data-t="otra">Repetir el test</button></div>`;
       if(pct>=.7&&intensidad())celebrar(cont);return}
     const [p,ops,ok,exp]=TEST[orden[i]];respondida=false;
-    cont.innerHTML=`<div class="test-cab"><span class="etq">Pregunta ${i+1} de ${TEST.length}</span><span class="etq" id="testAc">${aciertos} aciertos${mejor!=null?` · tu mejor marca ${mejor}`:''}</span></div><div class="pp-barra"><i style="width:${i/TEST.length*100}%;background:var(--accent)"></i></div>
+    cont.innerHTML=`<div class="test-cab"><span class="etq">Pregunta ${i+1} de ${TEST.length}</span><span class="etq" id="testAc">${aciertos} aciertos${mejor!=null?` · tu mejor marca ${mejor}`:''}</span></div><div class="pp-barra"><i style="width:${i/TEST.length*100}%"></i></div>
       <h3 class="test-p">${p}</h3><div class="test-ops">${ops.map((o,k)=>[o,k]).sort(()=>Math.random()-.5).map(([o,k])=>`<button type="button" class="opcion" data-o="${k}">${o}</button>`).join('')}</div><p class="test-exp" id="testExp" hidden></p>
-      <div class="fila-btns" style="justify-content:flex-end"><button class="btn btn-pri" type="button" data-t="sig" hidden>${i===orden.length-1?'Ver resultado':'Siguiente'}</button></div>`;
+      <div class="fila-btns"><button class="btn btn-pri" type="button" data-t="sig" hidden>${i===orden.length-1?'Ver resultado':'Siguiente'}</button></div>`;
   };
   cont.onclick=e=>{const o=e.target.closest('[data-o]');
     if(o&&!respondida){respondida=true;const [,,ok,exp]=TEST[orden[i]];const k=+o.dataset.o;if(k===ok)aciertos++;const ac=$('#testAc',cont);if(ac)ac.textContent=`${aciertos} ${aciertos===1?'acierto':'aciertos'}${mejor!=null?` · tu mejor marca ${mejor}`:''}`;

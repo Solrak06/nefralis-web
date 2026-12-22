@@ -1,24 +1,4 @@
-/* ═════════════ v5.3 · Pulido: luz del cursor en las tarjetas nuevas y cifras de la cuenta que cuentan una vez ═════════════ */
-(function(){
-  if(!conRaton||sinMovimiento())return;
-  const SEL='.cta-caja,.ej-card,.post,.ent-poder,.ent-u';
-  let pend=null,ult=null;
-  document.addEventListener('pointermove',e=>{
-    if(e.pointerType&&e.pointerType!=='mouse')return;
-    pend=e;if(ult)return;
-    ult=requestAnimationFrame(()=>{ult=null;const c=pend.target.closest&&pend.target.closest(SEL);if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--lx',(pend.clientX-r.left)+'px');c.style.setProperty('--ly',(pend.clientY-r.top)+'px')});
-  },{passive:true});
-})();
-let cifrasContadas='';
-function contarCuenta(raiz){
-  const quien=(CUENTA.usuario&&CUENTA.usuario.uid)||CUENTA.estado;if(cifrasContadas===quien||sinMovimiento())return;cifrasContadas=quien;
-  $$('.atleta-cifras dd',raiz).forEach((b,i)=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=n.nodeValue.trim().match(/^([\d.]+(?:,\d+)?)$/);if(!m)return;
-    const fin=parseFloat(m[1].replace(/\./g,'').replace(',','.'));if(!isFinite(fin)||fin===0)return;const dec=(m[1].split(',')[1]||'').length,dur=900,t0=performance.now()+i*60,texto=n.nodeValue;
-    const cero=v=>v.toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-    const paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur));if(!n.isConnected)return;if(k>=1){n.nodeValue=texto;return}n.nodeValue=cero(fin*(1-Math.pow(1-k,4)));requestAnimationFrame(paso)};
-    n.nodeValue=cero(0);requestAnimationFrame(paso)});
-}
-
+/* ═════════════ v5.3 · Diálogos: arrastrar para cerrar y buscador sin espera ═════════════ */
 /* hoja del móvil: arrastrar la cabecera hacia abajo cierra el diálogo (distancia o velocidad) */
 (function(){
   const d=$('#dlg');if(!d)return;let y0=0,t0=0,dy=0,act=false;

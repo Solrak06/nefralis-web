@@ -7,7 +7,7 @@ function indiceBusqueda(){
   PLANES.forEach(p=>l.push({tipo:'Plan',t:p.n,d:p.cat+(p.app?' · plantilla de la app':''),ir:()=>{location.hash='rutinas';setTimeout(()=>{irSub('planes');verPlan(p)},60)}}));
   E.rutinas.forEach(r=>l.push({tipo:'Mi rutina',t:r.nombre,d:`${r.dias.length} días`,ir:()=>{location.hash='rutinas';setTimeout(()=>irSub('mis'),0)}}));
   PRINCIPIOS.forEach(p=>l.push({tipo:'Principio',t:p.t,d:p.r,ir:()=>{location.hash='aprende'}}));
-  GLOSARIO.forEach(([t,d])=>l.push({tipo:'Glosario',t,d,ir:()=>{location.hash='aprende';setTimeout(()=>{const i=$('#buscaGlos');i.value=t;pintarGlosario();i.scrollIntoView({block:'center'})},120)}}));
+  GLOSARIO.forEach(([t,d])=>l.push({tipo:'Glosario',t,d,ir:()=>{location.hash='aprende';setTimeout(()=>{const i=$('#buscaGlos');i.value=t;pintarGlosario();irPestana('pestApr','glosario');i.scrollIntoView({block:'center'})},120)}}));
   HERR.forEach(([id,,n])=>l.push({tipo:'Herramienta',t:n,d:'Taller',ir:()=>{herrSel=id;guardarLS('herr',id);location.hash='taller'}}));
   return l;
 }

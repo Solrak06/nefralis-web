@@ -32,9 +32,9 @@ const GUIAS=[
   ['Cada cuánto','Muchas personas la hacen cada 4–8 semanas; el bloque de 5 semanas del editor la incluye al final.'],
   ['Después','Vuelve a tu rutina normal. Muchas veces la primera semana tras la descarga trae marcas nuevas.']]}
 ];
-$('#guias').innerHTML=GUIAS.map((g,i)=>`<button type="button" class="tarjeta guia" data-guia="${i}"><span class="ic">${svg(g.ic)}</span><span><b>${g.t}</b><small>${g.r}</small></span><span class="guia-n">${g.pasos.length} pasos</span></button>`).join('');
+$('#guias').innerHTML=GUIAS.map((g,i)=>`<button type="button" class="guia" data-guia="${i}"><b>${g.t}</b><span>${g.r}</span><small>${g.pasos.length} pasos</small></button>`).join('');
 $('#guias').onclick=e=>{const b=e.target.closest('[data-guia]');if(!b)return;const g=GUIAS[+b.dataset.guia];
-  abrirDialogo({titulo:'Guía',ancho:'640px',cuerpo:`<h2 class="guia-tit">${g.t}</h2><p class="tenue">${g.r}</p><ol class="guia-pasos">${g.pasos.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol><p class="nota">Orientaciones generales. Si tienes una lesión o una condición médica, consulta antes con un profesional.</p>`})};
+  abrirDialogo({titulo:g.t,ancho:'680px',cuerpo:`<p class="tenue">${g.r}</p><ol class="guia-pasos">${g.pasos.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol><p class="nota">Orientaciones generales. Si tienes una lesión o una condición médica, consulta antes con un profesional.</p>`})};
 
 /* sesión libre: sin rutina, añadiendo ejercicios sobre la marcha */
 function empezarLibre(){

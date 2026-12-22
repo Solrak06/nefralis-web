@@ -10,7 +10,7 @@ const HERR=[
  ['descanso','reloj','Descanso','Cuenta atrás entre series'],
  ['kcal','nutri','Calorías y proteína','Rango orientativo y reparto de macros']];
 let herrSel=leerLS('herr','rm'),timerT=null;
-$('#herrTabs').innerHTML=HERR.map(([id,ic,n,d])=>`<button class="herr-tab" role="tab" aria-selected="${id===herrSel}" data-h="${id}">${svg(ic)}<span><b>${n}</b><small>${d}</small></span></button>`).join('');
+$('#herrTabs').innerHTML=HERR.map(([id,ic,n,d])=>`<button class="herr-tab" role="tab" aria-selected="${id===herrSel}" data-h="${id}">${n}</button>`).join('');
 $('#herrTabs').onclick=e=>{const b=e.target.closest('.herr-tab');if(!b)return;herrSel=b.dataset.h;guardarLS('herr',herrSel);$$('.herr-tab').forEach(x=>x.setAttribute('aria-selected',x===b));pintarHerr(herrSel);if(matchMedia('(max-width:900px)').matches)$('#herrPanel').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})};
 alEntrar.taller=()=>{$$('.herr-tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.h===herrSel));pintarHerr(herrSel)};
 /* inverso del 1RM: qué peso equivale a n repeticiones al fallo */
@@ -26,7 +26,7 @@ function pintarHerr(id){
     <div class="campos">${selMarca}<div class="campo"><label for="rmP">Peso (kg)</label><input id="rmP" type="number" inputmode="decimal" value="${leerLS('rmP',80)}" min="0" step="0.5"></div>
     <div class="campo"><label for="rmR">Repeticiones</label><input id="rmR" type="number" inputmode="numeric" value="${leerLS('rmR',8)}" min="1" max="30"></div></div>
     <div class="resultado"><div class="gran num" id="rmRes">—</div><p class="res-pie" id="rmPie"></p></div>
-    <div class="hoy-carga tarjeta"><span class="sub">Carga para hoy</span><div class="campos"><div class="campo"><label for="hoyR">Repeticiones objetivo</label><input id="hoyR" type="number" inputmode="numeric" value="${leerLS('hoyR',8)}" min="1" max="12"></div><div class="campo"><label for="hoyRir">Dejando en reserva (RIR)</label><select id="hoyRir">${[0,1,2,3,4].map(n=>`<option ${n===leerLS('hoyRir',2)?'selected':''}>${n}</option>`).join('')}</select></div></div><p class="hoy-res" id="hoyRes"></p></div>
+    <div class="hoy-carga"><span class="sub">Carga para hoy</span><div class="campos"><div class="campo"><label for="hoyR">Repeticiones objetivo</label><input id="hoyR" type="number" inputmode="numeric" value="${leerLS('hoyR',8)}" min="1" max="12"></div><div class="campo"><label for="hoyRir">Dejando en reserva (RIR)</label><select id="hoyRir">${[0,1,2,3,4].map(n=>`<option ${n===leerLS('hoyRir',2)?'selected':''}>${n}</option>`).join('')}</select></div></div><p class="hoy-res" id="hoyRes"></p></div>
     <div class="tabla-pct" id="rmTabla"></div>`;
     const calc=()=>{const p=+$('#rmP').value,r=+$('#rmR').value;guardarLS('rmP',p);guardarLS('rmR',r);const v=rm(p,r);
       if(!v){$('#rmRes').textContent='—';$('#rmPie').textContent=r>12?'Con más de 12 repeticiones la estimación no es fiable; la app no la usa para récords.':'Introduce un peso y entre 1 y 12 repeticiones.';$('#rmTabla').innerHTML='';$('#hoyRes').textContent='';return}
@@ -40,7 +40,7 @@ function pintarHerr(id){
   if(id==='rir'){
     H.innerHTML=`<h3>Cargas por RIR</h3><p class="desc">Con tu 1RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a 2,5 kg.</p>
     <div class="campos">${selMarca}<div class="campo"><label for="rirRM">Tu 1RM (kg)</label><input id="rirRM" type="number" inputmode="decimal" value="${leerLS('rirRM',100)}"></div></div>
-    <div class="scroll-x" style="margin-top:18px"><table class="tabla-rir" id="tRir"></table></div>
+    <div class="scroll-x"><table class="tabla-rir" id="tRir"></table></div>
     <p class="fuente">Basado en la misma fórmula que el 1RM estimado. Las celdas vacías superan 12 repeticiones efectivas, donde la estimación deja de ser fiable.</p>`;
     const calc=()=>{const v=+$('#rirRM').value;guardarLS('rirRM',v);if(!(v>0)){$('#tRir').innerHTML='';return}
       $('#tRir').innerHTML=`<thead><tr><th>Reps</th>${[0,1,2,3,4].map(k=>`<th>RIR ${k}</th>`).join('')}</tr></thead><tbody>${Array.from({length:12},(_,i)=>i+1).map(n=>`<tr><th>${n}</th>${[0,1,2,3,4].map(k=>{const ef=n+k;return ef>12?'<td class="vacia">—</td>':`<td style="--p:${(1/factorRM(ef)).toFixed(3)}"><b>${fmtKg(redondear(v/factorRM(ef)))}</b><small>${Math.round(100/factorRM(ef))} %</small></td>`}).join('')}</tr>`).join('')}</tbody>`};
@@ -94,7 +94,7 @@ function pintarHerr(id){
     <p class="nota" style="margin-top:10px">Perfil: ${E.perfil.sexo==='f'?'mujer':'hombre'}, ${fmtKg(E.perfil.peso)} kg. <button class="link-btn" type="button" id="nPerfil">Cambiar</button></p>
     <div class="resultado"><div class="gran" id="nRes" style="font-family:var(--f-display);font-size:clamp(32px,5vw,52px)">—</div><p class="res-pie" id="nPie"></p></div>
     <div class="escala10" id="nEsc" aria-hidden="true"></div>
-    <div class="niveles10" id="nNiv" style="margin-top:14px"></div>
+    <div class="niveles10" id="nNiv"></div>
     <p class="fuente">Umbrales del catálogo de Nefralis, calibrados con Strength Level cuando hay datos. Son los 12 escalones de la app, de Iniciado a Titán.</p>`;
     $('#nE').value=leerLS('nE','press_banca_barra');if(!$('#nE').value)$('#nE').selectedIndex=0;
     const calc=()=>{const e=CATID[$('#nE').value];if(!e)return;guardarLS('nE',e.id);const kg=+$('#nKg').value,r=+$('#nR').value;guardarLS('nKg',kg);guardarLS('nR',r);
@@ -142,7 +142,7 @@ function pintarHerr(id){
     const durFase=()=>T.fase==='prep'?10:T.fase==='trabajo'?val('tr'):val('de');
     const reloj=()=>{const q=T.fase==='listo'?val('tr'):T.fase==='fin'?0:Math.max(0,Math.ceil(((T.pausa||T.fin)-(T.pausa?0:Date.now()))/1000));
       const qq=T.pausa?Math.ceil(T.pausa/1000):q;
-      $('#iReloj').innerHTML=`<div class="asalto fase-${T.fase==='trabajo'?'trabajo':T.fase==='descanso'?'descanso':T.fase==='prep'?'prep':'listo'} tarjeta" style="margin-top:18px"><div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${T.fase==='listo'||T.fase==='fin'?0:(1-qq/durFase())*578}" transform="rotate(-90 100 100)"/></svg>
+      $('#iReloj').innerHTML=`<div class="asalto fase-${T.fase==='trabajo'?'trabajo':T.fase==='descanso'?'descanso':T.fase==='prep'?'prep':'listo'} "><div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${T.fase==='listo'||T.fase==='fin'?0:(1-qq/durFase())*578}" transform="rotate(-90 100 100)"/></svg>
         <div class="asalto-centro"><span class="fase">${{listo:'Preparado',prep:'Prepárate',trabajo:cfg.modo==='amrap'?'A por rondas':'Trabajo',descanso:'Descanso',fin:'Terminado'}[T.fase]}</span><b class="num">${T.fase==='fin'?'✓':Math.floor(qq/60)+':'+String(qq%60).padStart(2,'0')}</b><span class="num">${cfg.modo==='amrap'?`${T.cuenta} rondas`:`Ronda ${Math.min(T.r+1,val('ro'))} de ${val('ro')}`}</span></div></div>
         <div class="asalto-info"><span class="etq">${MODOS[cfg.modo].n}</span><h3>${cfg.modo==='amrap'?`${val('tr')/60} minutos`:`${val('ro')} × ${tDesc(val('tr'))}${val('de')?' / '+tDesc(val('de')):''}`}</h3><p class="tenue">Duración total: ${tDesc(cfg.modo==='amrap'?val('tr'):total())}</p>
          <div class="fila-btns">${T.fase==='listo'||T.fase==='fin'?`<button class="btn btn-pri" type="button" data-i="go">${svg('play',2)}${T.fase==='fin'?'Otra vez':'Empezar'}</button>`:`<button class="btn btn-pri" type="button" data-i="pausa">${T.pausa?'Seguir':'Pausa'}</button>${cfg.modo==='amrap'&&T.fase==='trabajo'?'<button class="btn btn-sec" type="button" data-i="ronda">+1 ronda</button>':'<button class="btn btn-sec" type="button" data-i="saltar">Saltar</button>'}<button class="btn btn-peligro btn-peq" type="button" data-i="parar">Parar</button>`}</div></div></div>`};
@@ -198,7 +198,7 @@ function pintarHerr(id){
       const prot=Math.round(pe*(ob<0?2:1.8)),gr=Math.round(k*.27/9),hc=Math.max(0,Math.round((k-prot*4-gr*9)/4));
       const tot=prot*4+gr*9+hc*4||1;
       $('#kRes').innerHTML=`<div class="kcal-res"><div><span>Calorías al día</span><b>${lo.toLocaleString('es-ES')}–${hi.toLocaleString('es-ES')}</b><span>kcal</span></div><div><span>Proteína</span><b>${Math.round(pe*1.6)}–${Math.round(pe*2.2)} g</b><span>1,6–2,2 g por kilo</span></div><div><span>Gasto en reposo</span><b>${Math.round(bmr).toLocaleString('es-ES')}</b><span>kcal (Mifflin-St Jeor)</span></div></div>
-        <div class="tarjeta reparto"><span class="sub">Un reparto posible</span><div class="barra-macros"><i style="width:${prot*4/tot*100}%;background:var(--protein)"></i><i style="width:${hc*4/tot*100}%;background:var(--carbs)"></i><i style="width:${gr*9/tot*100}%;background:var(--fat)"></i></div>
+        <div class="reparto"><span class="sub">Un reparto posible</span><div class="barra-macros"><i style="width:${prot*4/tot*100}%;background:var(--protein)"></i><i style="width:${hc*4/tot*100}%;background:var(--carbs)"></i><i style="width:${gr*9/tot*100}%;background:var(--fat)"></i></div>
          <div class="macros-l"><span><i style="background:var(--protein)"></i>Proteína <b>${prot} g</b></span><span><i style="background:var(--carbs)"></i>Hidratos <b>${hc} g</b></span><span><i style="background:var(--fat)"></i>Grasas <b>${gr} g</b></span></div>
          <p class="nota">Por comida, con ${com}: unas ${Math.round(k/com)} kcal y ${Math.round(prot/com)} g de proteína. Los mismos colores que la pestaña Nutrición de la app.</p></div>`};
     H.oninput=calc;H.onchange=calc;$('#kS').onclick=e=>{const b=e.target.closest('button');if(!b)return;sx=b.dataset.v;$$('#kS button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()};calc();

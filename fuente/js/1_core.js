@@ -76,6 +76,12 @@ const I={
 };
 const svg=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
+/* ───────── v10 · Pestañas de una herramienta (data-tabs="id del contenedor"): una pantalla cada vez ───────── */
+function irPestana(id,p){const c=$('#'+id),t=$(`[data-tabs="${id}"]`);if(!c||!t)return;c.dataset.ve=p;t.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));alaVista(t)}
+/* en el móvil la tira de pestañas se desplaza: la elegida queda siempre a la vista */
+function alaVista(t){const b=t&&t.querySelector('[aria-selected="true"]');if(b&&t.scrollWidth>t.clientWidth)t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:reducido?'auto':'smooth'})}
+$$('[data-tabs]').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)irPestana(t.dataset.tabs,b.dataset.p)}));
+
 /* ───────── Apariencia ───────── */
 const COLORES=[["Predeterminado","#4AA6C4"],["Rojo","#CB6A6A"],["Granate","#A8546B"],["Naranja","#CB8243"],["Mostaza","#CFA84D"],["Verde","#59A565"],["Teal","#4DB6AC"],["Cian","#3FA6BB"],["Azul","#5398D4"],["Morado","#BA68C8"],["Marrón","#A1887F"],["Grafito","#90A4AE"]];
 const FONDOS=[["liso","Sin imagen",""],["wallpaper2","La espalda","assets/wallpaper2.webp"],["estatua","Estatua","assets/fondos/estatua.webp"],["partenon","Partenón","assets/fondos/partenon.webp"],["olimpia","Olimpia","assets/fondos/olimpia.webp"],["amanecer_espartano","Amanecer espartano","assets/fondos/amanecer_espartano.webp"],["angel_caido","Ángel caído","assets/fondos/angel_caido.webp"],["biblioteca_estoica","Biblioteca estoica","assets/fondos/biblioteca_estoica.webp"],["estoico_cosmos","Cosmos estoico","assets/fondos/estoico_cosmos.webp"],["mar_egeo","Mar Egeo","assets/fondos/mar_egeo.webp"],["ronin","Ronin","assets/fondos/ronin.webp"]];
@@ -101,7 +107,7 @@ $('#colores').addEventListener('click',e=>{const b=e.target.closest('.color');if
 $('#fondos').addEventListener('click',e=>{const b=e.target.closest('.fondo-op');if(!b)return;ap.fondo=b.dataset.f;guardarLS('fondo',ap.fondo);aplicarFondo(ap.fondo)});
 $('#velo').addEventListener('input',e=>{ap.velo=+e.target.value;guardarLS('velo',ap.velo);aplicarVelo(ap.velo)});
 $('#estilo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ap.estilo=b.dataset.v;guardarLS('estilo',ap.estilo);marcarEstilo();toast('Estilo '+b.textContent.toLowerCase())});
-function abrirPanel(si){const p=$('#panel');if(si)$$('.fondo-op[data-src]').forEach(b=>{if(b.dataset.src)b.style.backgroundImage=`url('${b.dataset.src}')`;b.removeAttribute('data-src')});   /* v8.4: miniaturas solo al abrir */
+function abrirPanel(si){const p=$('#panel');if(si)$$('.fondo-op[data-src]').forEach(b=>{if(b.dataset.src)b.style.setProperty('--img',`url('${b.dataset.src}')`);b.removeAttribute('data-src')});   /* v8.4: miniaturas solo al abrir */
   p.classList.toggle('abierto',si);p.setAttribute('aria-hidden',!si);$('#veloPanel').classList.toggle('on',si);$('#btnApariencia').setAttribute('aria-expanded',si);if(si)setTimeout(()=>$('#cerrarPanel').focus(),60);else $('#btnApariencia').focus()}
 $('#btnApariencia').onclick=()=>abrirPanel(true);$('#cerrarPanel').onclick=()=>abrirPanel(false);$('#veloPanel').onclick=()=>abrirPanel(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('abierto'))abrirPanel(false)});
@@ -190,7 +196,7 @@ async function ofrecerArchivo(nombre,texto,tipo){
 }
 function copiarTexto(t,msg){
   const ok=()=>toast(msg||'Copiado');
-  const fallo=()=>{abrirDialogo({titulo:'Copiar',cuerpo:`<p class="tenue">Selecciona el texto y cópialo.</p><textarea class="input" rows="12" readonly style="font-size:13px">${esc(t)}</textarea>`});setTimeout(()=>{const ta=$('#dlgCaja textarea');ta&&ta.select()},50)};
+  const fallo=()=>{abrirDialogo({titulo:'Copiar',cuerpo:`<p class="tenue">Selecciona el texto y cópialo.</p><textarea class="input" rows="12" readonly>${esc(t)}</textarea>`});setTimeout(()=>{const ta=$('#dlgCaja textarea');ta&&ta.select()},50)};
   try{navigator.clipboard.writeText(t).then(ok,fallo)}catch(e){fallo()}
 }
 
@@ -232,7 +238,7 @@ function abrirPerfil(despues){
    <div class="campos"><div class="campo"><label for="pfAltura">Altura (cm)</label><input id="pfAltura" type="number" inputmode="numeric" min="120" max="230" value="${p.altura}"></div>
    <div class="campo"><label for="pfEdad">Edad</label><input id="pfEdad" type="number" inputmode="numeric" min="14" max="99" value="${p.edad}"></div></div>
    <p class="nota"><span class="estado-guardado"></span></p>
-   <div class="tarjeta copia"><span class="sub">Tus datos</span><p class="tenue" style="font-size:14px">Rutinas, sesiones, pesajes y favoritos de esta web. La app tiene su propia copia en Ajustes → Exportar mis datos.</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="pfCopia">Copia de seguridad</button><button class="btn btn-sec btn-peq" type="button" id="pfRest">Restaurar copia</button><button class="btn btn-peligro btn-peq" type="button" id="pfBorrar">Borrar todo</button></div></div>`,
+   <div class="copia"><span class="sub">Tus datos</span><p class="tenue">Rutinas, sesiones, pesajes y favoritos de esta web. La app tiene su propia copia en Ajustes → Exportar mis datos.</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="pfCopia">Copia de seguridad</button><button class="btn btn-sec btn-peq" type="button" id="pfRest">Restaurar copia</button><button class="btn btn-peligro btn-peq" type="button" id="pfBorrar">Borrar todo</button></div></div>`,
    pie:`<button class="btn btn-pri btn-peq" type="button" id="pfOk">Guardar</button>`});
   let sx=p.sexo;
   $('#pfSexo',c).onclick=e=>{const b=e.target.closest('button');if(!b)return;sx=b.dataset.v;$$('#pfSexo button',c).forEach(x=>x.setAttribute('aria-pressed',x===b))};

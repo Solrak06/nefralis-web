@@ -21,27 +21,27 @@ function histAnio(ses){
   const A=datosAnio(ses,sel);if(!A)return '<p class="tenue">Sin sesiones este año.</p>';
   const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const mx=Math.max(1,...A.porMes);
-  return `<div class="fila-btns" style="justify-content:space-between;margin-bottom:12px">${anios.length>1?`<div class="segmento">${anios.map(a=>`<button type="button" data-anio="${a}" aria-pressed="${a===sel}">${a}</button>`).join('')}</div>`:'<span></span>'}<button class="btn btn-sec btn-peq" type="button" data-anio-img>${svg('descargar',2)}Imagen de tu año</button></div>
-   <div class="anio">
-    <div class="anio-hero tarjeta"><span class="etq">Tu ${A.anio}</span><b class="anio-n num">${A.dias}</b><span>${A.dias===1?'día entrenando':'días entrenando'}</span><p class="tenue">${A.n} sesiones · ${fmt(A.horas,0)} horas</p></div>
-    <div class="anio-c tarjeta"><span class="etq">Has levantado</span><b class="num">${fmt(A.ton,1)} t</b><p>${equivalencia(A.ton)}</p></div>
-    <div class="anio-c tarjeta"><span class="etq">Mejor racha</span><b class="num">${A.racha} ${A.racha===1?'día':'días'}</b><p>${A.racha===1?'sin días seguidos todavía':'seguidos entrenando'}</p></div>
-    ${A.ej?`<div class="anio-c tarjeta"><span class="etq">Tu ejercicio</span><b>${esc(CATID[A.ej.id]?.n||'')}</b><p>${A.ej.series} series en el año</p></div>`:''}
-    ${A.grupo?`<div class="anio-c tarjeta"><span class="etq">El músculo que más trabajaste</span><b>${A.grupo}</b><p>contando las series de todo el año</p></div>`:''}
-    <div class="anio-c tarjeta"><span class="etq">Tu mes</span><b>${MES[A.mes][0].toUpperCase()+MES[A.mes].slice(1)}</b><p>${A.nMes} sesiones</p><div class="anio-meses">${A.porMes.map((n,i)=>`<i style="height:${n/mx*100}%" class="${i===A.mes?'on':''}" title="${MES[i]}: ${n}"></i>`).join('')}</div></div>
-    ${A.hora?`<div class="anio-c tarjeta"><span class="etq">Sueles entrenar</span><b>${A.hora}</b><p>la franja en la que más sesiones has hecho</p></div>`:''}
-    ${A.saltos.length?`<div class="anio-c tarjeta anio-saltos"><span class="etq">Tus mayores saltos</span>${A.saltos.map(([id,a,b])=>`<div><span>${esc(CATID[id]?.n||id)}</span><span class="num">${fmt(a)} → <b>${fmt(b)}</b> kg</span><small class="sube">+${fmt((b/a-1)*100,0)} %</small></div>`).join('')}</div>`:''}
-   </div>`;
+  const fila=(q,v,d)=>`<div><dt>${q}</dt><dd>${v}<small>${d}</small></dd></div>`;
+  return `<div class="anio"><div class="anio-hero"><b class="num">${A.dias}</b><h2>${A.dias===1?'día entrenando':'días entrenando'} en ${A.anio}</h2><p>${A.n} sesiones y ${fmt(A.horas,0)} horas</p>
+     <div class="anio-meses" aria-hidden="true">${A.porMes.map((n,i)=>`<span class="${i===A.mes?'on':''}"><i style="height:${n/mx*100}%"></i>${MES[i][0].toUpperCase()}</span>`).join('')}</div>
+     <div class="fila-btns">${anios.length>1?`<div class="segmento">${anios.map(a=>`<button type="button" data-anio="${a}" aria-pressed="${a===sel}">${a}</button>`).join('')}</div>`:''}<button class="btn btn-sec" type="button" data-anio-img>Imagen de tu año</button></div></div>
+    <dl class="anio-l">${fila('Has levantado',fmt(A.ton,1)+' t',equivalencia(A.ton))}
+     ${fila('Mejor racha',A.racha+(A.racha===1?' día':' días'),A.racha===1?'sin días seguidos todavía':'seguidos entrenando')}
+     ${A.ej?fila('Tu ejercicio',esc(CATID[A.ej.id]?.n||''),A.ej.series+' series en el año'):''}
+     ${A.grupo?fila('El músculo que más trabajaste',A.grupo,'contando las series de todo el año'):''}
+     ${fila('Tu mes',MES[A.mes][0].toUpperCase()+MES[A.mes].slice(1),A.nMes+' sesiones')}
+     ${A.hora?fila('Sueles entrenar',A.hora,'la franja en la que más sesiones has hecho'):''}
+     ${A.saltos.map(([id,a,b],i)=>fila(i?'':'Tus mayores saltos',esc(CATID[id]?.n||id),`de ${fmt(a)} a ${fmt(b)} kg, +${fmt((b/a-1)*100,0)} %`)).join('')}</dl></div>`;
 }
 async function tarjetaAnio(A){
   const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='800 26px Manrope, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI AÑO EN NEFRALIS',72,120);
-  c.font='700 200px Cinzel, Georgia, serif';c.fillStyle='#F4ECDD';c.fillText(String(A.anio),60,320);
+  c.font='500 26px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI AÑO EN NEFRALIS',72,120);
+  c.font='500 200px Jost, sans-serif';c.fillStyle='#E7E8EA';c.fillText(String(A.anio),60,320);
   const filas=[[`${A.dias}`,'días entrenando'],[`${fmt(A.ton,1)} t`,equivalencia(A.ton)],[`${A.racha}`,'días seguidos, mi mejor racha'],[A.ej?CATID[A.ej.id]?.n||'':'—','mi ejercicio'],[A.grupo||'—','el músculo que más trabajé']];
   filas.forEach(([n,t],i)=>{const y=430+i*150;c.fillStyle='rgba(28,30,34,.85)';c.beginPath();c.roundRect?c.roundRect(72,y,W-144,124,20):c.rect(72,y,W-144,124);c.fill();
     c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillRect(72,y,6,124);
-    c.font='800 52px Manrope, sans-serif';c.fillStyle='#E7E8EA';let s=n;while(c.measureText(s).width>W-220&&s.length>4)s=s.slice(0,-2);c.fillText(s,104,y+66);
-    c.font='500 26px Manrope, sans-serif';c.fillStyle='#BCC0C6';c.fillText(t,104,y+104)});
+    c.font='500 52px Roboto, sans-serif';c.fillStyle='#E7E8EA';let s=n;while(c.measureText(s).width>W-220&&s.length>4)s=s.slice(0,-2);c.fillText(s,104,y+66);
+    c.font='400 26px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.fillText(t,104,y+104)});
   firma(c,W,H);return cv;
 }
 
@@ -51,7 +51,7 @@ function aplicarAcces(){document.documentElement.style.setProperty('--escala',ap
   $$('#escalaSel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===ap.escala));const q=$('#quietoSel');if(q)q.checked=!!ap.quieto}
 (function(){const cuerpo=$('.panel-cuerpo');if(!cuerpo)return;const d=document.createElement('div');
   d.innerHTML=`<span class="sub">Lectura</span><div class="segmento" id="escalaSel" style="margin-top:14px">${[[.9,'Pequeño'],[1,'Normal'],[1.1,'Grande'],[1.2,'Muy grande']].map(([e,n])=>`<button type="button" data-e="${e}" aria-pressed="false">${n}</button>`).join('')}</div>
-   <label class="tenue" style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="quietoSel"> Reducir movimiento (sin brasas, rayos ni transiciones)</label>`;
+   <label class="tenue" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="quietoSel"> Reducir movimiento (sin brasas, rayos ni transiciones)</label>`;
   cuerpo.appendChild(d);
   $('#escalaSel').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;ap.escala=+b.dataset.e;guardarLS('escala',ap.escala);aplicarAcces()};
   $('#quietoSel').onchange=e=>{ap.quieto=e.target.checked;guardarLS('quieto',ap.quieto);aplicarAcces();toast(ap.quieto?'Movimiento reducido':'Movimiento normal')};

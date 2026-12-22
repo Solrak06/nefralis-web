@@ -3,9 +3,9 @@ let subRut=leerLS('subRut','crear');
 let iaSample=null;
 const RC=()=>$('#rutContenido');
 
-function irSub(s){subRut=s;guardarLS('subRut',s);$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));pintarRutinas()}
+function irSub(s){subRut=s;guardarLS('subRut',s);$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));pintarRutinas();alaVista($('#subRut'))}
 $('#subRut').onclick=e=>{const b=e.target.closest('button');if(b)irSub(b.dataset.s)};
-alEntrar.rutinas=()=>{$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===subRut));pintarRutinas()};
+alEntrar.rutinas=()=>{$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===subRut));pintarRutinas();alaVista($('#subRut'))};
 function pintarRutinas(){
   $('#cuentaRut').textContent=E.rutinas.length;
   if(vistaActual!=='rutinas')return;
@@ -110,8 +110,10 @@ const tDesc=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s}
 const PILA_ED={};
 /* WEB-03 (dosier §16): cómo estaba cada rutina guardada al abrirla, para «Descartar cambios». Solo en esta pestaña. */
 const ORIG_ED={};
-let verMapaEd=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('det-mapa'))verMapaEd=e.target.open},true);
+/* en el móvil el editor enseña un día cada vez */
+let diaEd=0,diasEd='';
 function pintarEditor({r,nueva}){
+  if(diasEd.split('|')[0]!==r.id)diaEd=0;else if(+diasEd.split('|')[1]<r.dias.length)diaEd=r.dias.length-1;diaEd=Math.min(diaEd,Math.max(0,r.dias.length-1));diasEd=r.id+'|'+r.dias.length;
   const a=analizar(r),cfg=r.cfg||{};const antes=JSON.stringify(r);const pila=PILA_ED[r.id]||(PILA_ED[r.id]=[]);
   const TRAB_OP=[30,45,60,90,120,150,180];
   const filaEj=(x,i,d)=>{const e=CATID[x.id]||{n:x.id,m:'Pecho'};const ops=(x.seg?SEG_OP:REPS_OP).slice();
@@ -151,31 +153,31 @@ function pintarEditor({r,nueva}){
   RC().innerHTML=`
    <div class="editor-cab"><div style="flex:1 1 320px;min-width:0"><label class="sr" for="nomRut">Nombre de la rutina</label><input class="titulo-rutina" id="nomRut" value="${esc(r.nombre)}" maxlength="60"></div>
     <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Empezar de nuevo</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('copiar',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
-   ${cfg.objetivo?`<div class="fila-btns" style="margin-bottom:16px"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
+   ${cfg.objetivo?`<div class="fila-btns ed-cfg"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
    <div class="editor">
     <div class="dias-editor">
-     ${r.dias.map((d,di)=>`<div class="tarjeta dia" data-d="${d.id}">
+     ${r.dias.length>1?`<div class="dias-tabs" role="tablist" aria-label="Día">${r.dias.map((d,di)=>`<button type="button" role="tab" data-dia="${di}" aria-selected="${di===diaEd}">${esc(d.nombre)}</button>`).join('')}</div>`:''}
+     ${r.dias.map((d,di)=>`<div class="dia${di===diaEd?' vis':''}" data-d="${d.id}">
        <div class="dia-cab"><label class="sr" for="dn-${d.id}">Nombre del día</label><input id="dn-${d.id}" data-c="dnombre" value="${esc(d.nombre)}" maxlength="30">
         <span class="meta"><label class="sr" for="ds-${d.id}">Día de la semana</label><select id="ds-${d.id}" data-c="dsem"><option value="">Sin día</option>${DIAS_LARGO.map((n,i)=>`<option value="${i}" ${d.dia===i?'selected':''}>${n}</option>`).join('')}</select>
         ${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="num">≈ ${a.mins[di]} min</span><span class="num">${d.ejs.reduce((s,x)=>s+x.series,0)} series</span>${r.dias.length>1?`<span class="dia-orden"><button class="icon-btn peq" type="button" data-a="diaUp" aria-label="Subir «${esc(d.nombre)}»" title="Subir el día" ${di===0?'disabled':''}>${svg('arriba',2)}</button><button class="icon-btn peq" type="button" data-a="diaDown" aria-label="Bajar «${esc(d.nombre)}»" title="Bajar el día" ${di===r.dias.length-1?'disabled':''}>${svg('abajo',2)}</button></span>`:''}</span></div>
        <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(d.nota||'')}" maxlength="200" placeholder="Nota del día">
        <div class="ejs">${d.ejs.map((x,i)=>filaEj(x,i,d)).join('')||'<p class="tenue" style="padding:16px">Sin ejercicios. Añade el primero.</p>'}</div>
        <div class="dia-pie"><button class="btn btn-sec btn-peq" type="button" data-a="add">${svg('mas',2)}Añadir ejercicio</button>
-        <div class="fila-btns">${d.ejs.some(x=>x.slot)?'<button class="link-btn" type="button" data-a="variar" title="Cambia cada ejercicio por otro del mismo patrón">Variar ejercicios</button>':''}${botonPegarAqui(d)}<button class="link-btn" type="button" data-a="copiarDia">Copiar día</button><button class="link-btn" type="button" data-a="dupDia">Duplicar día</button><button class="link-btn" type="button" data-a="delDia" style="color:#F2A29D">Quitar día</button></div></div>
+        <div class="fila-btns">${d.ejs.some(x=>x.slot)?'<button class="link-btn" type="button" data-a="variar" title="Cambia cada ejercicio por otro del mismo patrón">Variar ejercicios</button>':''}${botonPegarAqui(d)}<button class="link-btn" type="button" data-a="copiarDia">Copiar día</button><button class="link-btn" type="button" data-a="dupDia">Duplicar día</button><button class="link-btn" type="button" data-a="delDia">Quitar día</button></div></div>
       </div>`).join('')}
      <div class="fila-btns">${botonPegarDia(r)}<button class="btn btn-sec" type="button" data-a="addDia" ${r.dias.length>=7?'disabled':''}>${svg('mas',2)}Añadir día</button><button class="btn btn-sec" type="button" data-a="addDiaT" ${r.dias.length>=7?'disabled':''}>${svg('reloj',2)}Añadir día por tiempos</button></div>
      <p class="nota">Arrastra para reordenar, también entre días. El eslabón une dos ejercicios en superserie.</p>
     </div>
     <aside class="analisis" aria-label="Análisis de la rutina">
-     <div class="tarjeta"><span class="sub">Tu semana</span>
+     <div class="an-parte"><span class="sub">Tu semana</span>
       <div class="semana">${sem}</div>
       <div class="kpis"><div><b>${r.dias.length}</b><span>días</span></div><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div><div><b>${r.dias.reduce((s,d)=>s+d.ejs.length,0)}</b><span>ejercicios</span></div></div></div>
      ${tarjetaMeso(r)}
-     <div class="tarjeta"><span class="sub">Series por músculo</span>
-      <div class="vol-lista">${volHtml}</div>
+     <div class="an-parte"><span class="sub">Series por músculo</span>
+      ${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16))})}<div class="vol-lista">${volHtml}</div>
       <div class="leyenda"><span><i style="border:1px dashed rgba(232,234,236,.5)"></i>rango</span><span><i style="background:#7d8590"></i>bajo</span><span><i style="background:var(--accent)"></i>en rango</span><span><i style="background:var(--warn)"></i>alto</span></div></div>
-     <details class="tarjeta det-mapa"${verMapaEd?' open':''}><summary><span class="sub">Mapa de la semana</span></summary>${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16))})}</details>
-     <div class="tarjeta"><span class="sub">Equilibrio</span>
+     <div class="an-parte"><span class="sub">Equilibrio</span>
       <div class="balanza"><div class="barra"><i style="width:${a.empuje/tot*100}%;background:var(--accent)"></i><i style="width:${a.tiron/tot*100}%;background:var(--sepia)"></i></div><div class="etqs"><span>Empuje ${fmt(a.empuje,0)}</span><span>Tirón ${fmt(a.tiron,0)}</span></div></div>
       <div class="balanza"><div class="barra"><i style="width:${a.sup/tot2*100}%;background:var(--accent)"></i><i style="width:${a.inf/tot2*100}%;background:#7d8590"></i></div><div class="etqs"><span>Tren superior ${a.sup}</span><span>Pierna ${a.inf}</span></div></div>
       <ul class="consejos">${consejos(r,a).map(([c,t])=>`<li class="${c}">${t}</li>`).join('')}</ul>
@@ -183,6 +185,7 @@ function pintarEditor({r,nueva}){
      </div>
     </aside>
    </div>`;
+  $$('[data-dia]',RC()).forEach(b=>b.onclick=()=>{diaEd=+b.dataset.dia;$$('[data-dia]',RC()).forEach(x=>x.setAttribute('aria-selected',x===b));$$('.dias-editor>.dia',RC()).forEach((d,i)=>d.classList.toggle('vis',i===diaEd))});alaVista($('.dias-tabs',RC()));
   pintarEstadoGuardado();
   const cambiado=()=>{pila.push(antes);if(pila.length>40)pila.shift();if(nueva)E.borrador=r;guardar();pintarEditor({r,nueva})};
   const deshacer=()=>{const p=pila.pop();if(!p)return;const prev=JSON.parse(p);Object.keys(r).forEach(k=>delete r[k]);Object.assign(r,prev);asegurarPropios();if(nueva)E.borrador=r;guardar();pintarEditor({r,nueva});toast('Deshecho')};
@@ -221,12 +224,12 @@ function pintarEditor({r,nueva}){
   };
   RC().onclick=e=>{const z=e.target.closest('[data-musculo]');if(z){filtrarMusculo(z.dataset.musculo);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const {d,i}=ejDe(b);if(clipEditor(a,r,d,i,cambiado))return;
     if(a==='nueva'){confirmar('Empezar de nuevo','Se descarta esta rutina sin guardar y vuelves a las preguntas.',()=>{E.borrador=null;guardar();pintarCrear()},'Descartar');return}
-    if(a==='guardarR'){r.nombre=$('#nomRut').value.trim()||r.nombre;if(E.rutinas.some(x=>x.id===r.id)){E.borrador=null;guardar();irSub('mis');return}E.rutinas.push(r);E.activa=r.id;E.borrador=null;guardar();toast('Rutina guardada');celebrar();irSub('mis');pintarModulos();return}
+    if(a==='guardarR'){r.nombre=$('#nomRut').value.trim()||r.nombre;if(E.rutinas.some(x=>x.id===r.id)){E.borrador=null;guardar();irSub('mis');return}E.rutinas.push(r);E.activa=r.id;E.borrador=null;guardar();toast('Rutina guardada');irSub('mis');return}
     if(a==='cerrarEd'){delete ORIG_ED[r.id];E.editandoId=null;guardar();irSub('mis');return}
     if(a==='descartarEd'){const o=ORIG_ED[r.id];if(!o)return;
       confirmar('Descartar los cambios',`«${esc(r.nombre)}» vuelve a como estaba cuando la abriste. Lo que has cambiado desde entonces se pierde.`,()=>{
         const prev=JSON.parse(o);Object.keys(r).forEach(k=>delete r[k]);Object.assign(r,prev);asegurarPropios();
-        delete ORIG_ED[r.id];PILA_ED[r.id]=[];E.editandoId=null;guardar();irSub('mis');pintarModulos();toast('Cambios descartados')},'Descartar');return}
+        delete ORIG_ED[r.id];PILA_ED[r.id]=[];E.editandoId=null;guardar();irSub('mis');toast('Cambios descartados')},'Descartar');return}
     if(a==='addDia'){const nd={id:uid(),nombre:'Día '+(r.dias.length+1),tipo:'FB',dia:null,ejs:[]};r.dias.push(nd);cambiado();return}
     if(a==='ia'){revisarConIA(r);return}
     if(a==='aApp'){pasarAApp(r);return}
@@ -266,7 +269,7 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
     ${base?`<p class="tenue">Primero las variantes del mismo movimiento; después, otros ejercicios para ${esc(base.m.toLowerCase())}.</p>`:''}
     <div class="campos"><div class="campo busca" style="flex:2 1 220px"><label for="selQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="selQ" type="search" autocomplete="off" placeholder="Nombre del ejercicio"></div>
      <div class="campo"><label for="selG">Grupo</label><select id="selG"><option value="">Todos</option>${[...GRUPOS,'Boxeo'].map(g=>`<option ${g===grupo?'selected':''}>${g}</option>`).join('')}</select></div></div>
-    ${cfg?.material&&cfg.material!=='gym'?`<label class="tenue" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="selMat" ${soloMaterial?'checked':''}> Solo con mi material (${MATERIALES[cfg.material].n.toLowerCase()})</label>`:''}
+    ${cfg?.material&&cfg.material!=='gym'?`<label class="tenue" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="selMat" ${soloMaterial?'checked':''}> Solo con mi material (${MATERIALES[cfg.material].n.toLowerCase()})</label>`:''}
     <div class="lista-sel" id="selLista"></div>`});
   const pinta=()=>{
     let l=FUENTE.filter(e=>(!grupo||(grupo==='Boxeo'?!!e.box:GRUPO_DE[e.m]===grupo))&&(!soloMaterial||MATERIALES[cfg.material].ok(e))&&(!q||norm(e.n).includes(norm(q))));
@@ -283,18 +286,18 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
 
 /* ───────── mis rutinas ───────── */
 function pintarMis(){
-  if(!E.rutinas.length){RC().innerHTML=`<div class="tarjeta vacio"><h3>Aún no tienes rutinas</h3><p>Crea una en cinco preguntas, parte de uno de los planes o importa el texto que exporta la app.</p>
-    <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="crear">Crear rutina</button><button class="btn btn-sec" type="button" data-a="planes">Ver planes</button><button class="btn btn-sec" type="button" data-a="importarTxt">${svg('subir',2)}Importar texto</button><button class="btn btn-sec" type="button" data-a="importar">${svg('subir',2)}Archivo .json</button></div></div>`;
+  if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Aún no tienes rutinas</h3><p>Crea una en cinco preguntas o parte de una plantilla.</p>
+    <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="crear">Crear rutina</button><button class="btn btn-sec" type="button" data-a="planes">Ver plantillas</button><button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button></div></div>`;
     RC().onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='crear')irSub('crear');if(a==='importar')$('#fileImport').click();if(a==='importarTxt')importarTexto();if(a==='planes')irSub('planes')};return}
-  RC().innerHTML=`<div class="fila-btns" style="justify-content:space-between;margin-bottom:14px"><span class="estado-guardado"></span><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="importarTxt">${svg('subir',2)}Importar texto</button><button class="btn btn-sec btn-peq" type="button" data-a="importar">${svg('subir',2)}.json</button>${botonPegarRutina()}<button class="btn btn-sec btn-peq" type="button" data-a="irPegar">${svg('subir',2)}Pegar</button><button class="btn btn-pri btn-peq" type="button" data-a="crear">${svg('mas',2)}Nueva rutina</button></div></div>
-   <div class="lista-rutinas">${E.rutinas.map(r=>{const a=analizar(r);return `<div class="tarjeta rutina-card" data-r="${r.id}">
-     <div class="fila-btns" style="justify-content:space-between"><h3>${esc(r.nombre)}</h3>${E.activa===r.id?'<span class="pill acc">Activa</span>':`<button class="link-btn" type="button" data-a="activa">Marcar activa</button>`}</div>
+  RC().innerHTML=`<div class="mis-cab"><span class="estado-guardado"></span>${botonPegarRutina()}<button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button><button class="btn btn-pri" type="button" data-a="crear">Nueva rutina</button></div>
+   <div class="lista-rutinas">${E.rutinas.map(r=>{const a=analizar(r),ss=E.sesiones.filter(s=>s.rutinaId===r.id),u=ss[ss.length-1];return `<article class="rutina-card" data-r="${r.id}">
+     <div class="rut-cab"><h2>${esc(r.nombre)}</h2>${E.activa===r.id?'<span class="pill acc">Activa</span>':`<button class="link-btn" type="button" data-a="activa">Marcar activa</button>`}</div>
      ${avisoPlantilla(r)}${origenEnlace(r)}
-     <div class="info">${r.cfg?.objetivo?`<span class="pill">${OBJETIVOS[r.cfg.objetivo].n}</span>`:''}<span class="pill">${r.dias.length} días</span><span class="pill">${a.series} series/sem</span><span class="pill">≈ ${a.media} min</span></div>
-     ${(()=>{const ss=E.sesiones.filter(s=>s.rutinaId===r.id);const u=ss[ss.length-1];return `<div class="rut-resumen"><div class="mapa-mini">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div><div class="rut-cifras"><span><b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}</span><span>${u?'Última: '+new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):'Sin estrenar todavía'}</span>${r.meso?.inicio&&semanaMeso(r)<5?`<span class="pill opc">Bloque: semana ${semanaMeso(r)+1}</span>`:''}</div></div>`})()}
-     <div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)} <small>${d.dia!=null?'· '+DIAS_LARGO[d.dia]:''} · ${d.ejs.length} ejercicios</small></span><span class="link-btn" style="padding:0">${svg('play',2).replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} Entrenar</span></button>`).join('')}</div>
-     <div class="fila-btns" style="margin-top:auto"><button class="btn btn-sec btn-peq" type="button" data-a="editar">${svg('editar',2)}Editar</button><button class="btn btn-pri btn-peq" type="button" data-a="app">${svg('copiar',2)}A la app</button><button class="btn btn-sec btn-peq" type="button" data-a="exportar">${svg('descargar',2)}Exportar</button><button class="btn btn-sec btn-peq" type="button" data-a="imagen">Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="enlace">${svg('enlace',2)}Enlace</button><button class="icon-btn peq" type="button" data-a="copiarRut" aria-label="Copiar rutina" title="Copiar">${svg('copiar',2)}</button><button class="icon-btn peq" type="button" data-a="duplicar" aria-label="Duplicar" title="Duplicar">${svg('duplicar',2)}</button><button class="icon-btn peq" type="button" data-a="borrar" aria-label="Eliminar" title="Eliminar">${svg('borrar',2)}</button></div>
-    </div>`}).join('')}</div>`;
+     <div class="rut-cuerpo"><div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)}<small>${d.dia!=null?DIAS_LARGO[d.dia]+', ':''}${d.ejs.length} ejercicios</small></span><em>Entrenar</em></button>`).join('')}</div>
+      <aside class="rut-lado"><div class="mapa-mini" aria-hidden="true">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div>
+       <ul>${r.cfg?.objetivo?`<li>${OBJETIVOS[r.cfg.objetivo].n}</li>`:''}<li><b>${a.series}</b> series por semana</li><li><b>≈ ${a.media}</b> min por sesión</li><li>${ss.length?`<b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}`:'Sin estrenar todavía'}</li>${u?`<li>Última: ${new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</li>`:''}${r.meso?.inicio&&semanaMeso(r)<5?`<li>Bloque: semana ${semanaMeso(r)+1}</li>`:''}</ul></aside></div>
+     <div class="rut-acc"><button class="btn btn-pri" type="button" data-a="app">Pasar a la app</button><button class="btn btn-sec" type="button" data-a="editar">Editar</button>${[['enlace','Enlace'],['imagen','Imagen'],['exportar','Exportar'],['copiarRut','Copiar'],['duplicar','Duplicar'],['borrar','Eliminar']].map(([k,n])=>`<button class="discreto" type="button" data-a="${k}">${n}</button>`).join('')}</div>
+    </article>`}).join('')}</div>`;
   pintarEstadoGuardado();
   RC().onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
     if(a==='crear'){E.editandoId=null;if(!E.borrador){E.asistente=Object.assign({},CFG_DEF,E.asistente,{paso:0})}guardar();irSub('crear');return}
@@ -304,11 +307,11 @@ function pintarMis(){
     if(a==='pegarRut'){pegarRutinaClip();return}
     const r=E.rutinas.find(x=>x.id===b.closest('[data-r]')?.dataset.r);if(!r)return;
     if(a==='plCambio'){verCambioPlantilla(r);return}
-    if(a==='activa'){E.activa=r.id;guardar();pintarMis();pintarModulos()}
+    if(a==='activa'){E.activa=r.id;guardar();pintarMis();}
     if(a==='editar'){ORIG_ED[r.id]=JSON.stringify(r);E.editandoId=r.id;guardar();irSub('crear')}
     if(a==='empezar')empezarSesion(r,b.dataset.d);
     if(a==='duplicar'){const c=JSON.parse(JSON.stringify(r));c.id=uid();c.nombre+=' (copia)';c.creada=Date.now();c.dias.forEach(d=>{d.id=uid();d.ejs.forEach(x=>x.u=uid())});E.rutinas.push(c);guardar();pintarMis();toast('Rutina duplicada')}
-    if(a==='borrar')confirmar('Eliminar rutina',`Se elimina “${esc(r.nombre)}”. Las sesiones que ya registraste se quedan en el historial.`,()=>{E.rutinas=E.rutinas.filter(x=>x!==r);if(E.activa===r.id)E.activa=E.rutinas[0]?.id||null;guardar();pintarMis();pintarModulos();toast('Rutina eliminada')});
+    if(a==='borrar')confirmar('Eliminar rutina',`Se elimina “${esc(r.nombre)}”. Las sesiones que ya registraste se quedan en el historial.`,()=>{E.rutinas=E.rutinas.filter(x=>x!==r);if(E.activa===r.id)E.activa=E.rutinas[0]?.id||null;guardar();pintarMis();toast('Rutina eliminada')});
     if(a==='copiarRut'){copiarAlClip('rutina',r,r.nombre);return}
     if(a==='exportar')exportarRutina(r);
     if(a==='app')pasarAApp(r);
@@ -328,7 +331,7 @@ function rutinaATexto(r){
 function exportarRutina(r){
   const nombre=norm(r.nombre).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rutina';
   const c=abrirDialogo({titulo:'Exportar rutina',cuerpo:`<p class="tenue">Elige el formato. El texto sirve para pasarla a la app o compartirla; el archivo .json se puede volver a importar aquí.</p>
-    <pre style="background:var(--card);border-radius:12px;padding:14px;font-size:12.5px;max-height:38vh;overflow:auto;white-space:pre-wrap;margin:0">${esc(rutinaATexto(r))}</pre>`,
+    <pre class="codigo">${esc(rutinaATexto(r))}</pre>`,
     pie:`<button class="btn btn-sec btn-peq" type="button" data-x="app">${svg('copiar',2)}Para la app</button><button class="btn btn-sec btn-peq" type="button" data-x="copiar">${svg('copiar',2)}Copiar texto</button><button class="btn btn-sec btn-peq" type="button" data-x="txt">${svg('descargar',2)}.txt</button><button class="btn btn-pri btn-peq" type="button" data-x="json">${svg('descargar',2)}.json</button>`});
   c.onclick=e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;
     if(x==='app'){pasarAApp(r);return}

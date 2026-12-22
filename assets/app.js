@@ -203,6 +203,12 @@ const I={
 };
 const svg=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
+/* ───────── v10 · Pestañas de una herramienta (data-tabs="id del contenedor"): una pantalla cada vez ───────── */
+function irPestana(id,p){const c=$('#'+id),t=$(`[data-tabs="${id}"]`);if(!c||!t)return;c.dataset.ve=p;t.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));alaVista(t)}
+/* en el móvil la tira de pestañas se desplaza: la elegida queda siempre a la vista */
+function alaVista(t){const b=t&&t.querySelector('[aria-selected="true"]');if(b&&t.scrollWidth>t.clientWidth)t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:reducido?'auto':'smooth'})}
+$$('[data-tabs]').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)irPestana(t.dataset.tabs,b.dataset.p)}));
+
 /* ───────── Apariencia ───────── */
 const COLORES=[["Predeterminado","#4AA6C4"],["Rojo","#CB6A6A"],["Granate","#A8546B"],["Naranja","#CB8243"],["Mostaza","#CFA84D"],["Verde","#59A565"],["Teal","#4DB6AC"],["Cian","#3FA6BB"],["Azul","#5398D4"],["Morado","#BA68C8"],["Marrón","#A1887F"],["Grafito","#90A4AE"]];
 const FONDOS=[["liso","Sin imagen",""],["wallpaper2","La espalda","assets/wallpaper2.webp"],["estatua","Estatua","assets/fondos/estatua.webp"],["partenon","Partenón","assets/fondos/partenon.webp"],["olimpia","Olimpia","assets/fondos/olimpia.webp"],["amanecer_espartano","Amanecer espartano","assets/fondos/amanecer_espartano.webp"],["angel_caido","Ángel caído","assets/fondos/angel_caido.webp"],["biblioteca_estoica","Biblioteca estoica","assets/fondos/biblioteca_estoica.webp"],["estoico_cosmos","Cosmos estoico","assets/fondos/estoico_cosmos.webp"],["mar_egeo","Mar Egeo","assets/fondos/mar_egeo.webp"],["ronin","Ronin","assets/fondos/ronin.webp"]];
@@ -228,7 +234,7 @@ $('#colores').addEventListener('click',e=>{const b=e.target.closest('.color');if
 $('#fondos').addEventListener('click',e=>{const b=e.target.closest('.fondo-op');if(!b)return;ap.fondo=b.dataset.f;guardarLS('fondo',ap.fondo);aplicarFondo(ap.fondo)});
 $('#velo').addEventListener('input',e=>{ap.velo=+e.target.value;guardarLS('velo',ap.velo);aplicarVelo(ap.velo)});
 $('#estilo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ap.estilo=b.dataset.v;guardarLS('estilo',ap.estilo);marcarEstilo();toast('Estilo '+b.textContent.toLowerCase())});
-function abrirPanel(si){const p=$('#panel');if(si)$$('.fondo-op[data-src]').forEach(b=>{if(b.dataset.src)b.style.backgroundImage=`url('${b.dataset.src}')`;b.removeAttribute('data-src')});   /* v8.4: miniaturas solo al abrir */
+function abrirPanel(si){const p=$('#panel');if(si)$$('.fondo-op[data-src]').forEach(b=>{if(b.dataset.src)b.style.setProperty('--img',`url('${b.dataset.src}')`);b.removeAttribute('data-src')});   /* v8.4: miniaturas solo al abrir */
   p.classList.toggle('abierto',si);p.setAttribute('aria-hidden',!si);$('#veloPanel').classList.toggle('on',si);$('#btnApariencia').setAttribute('aria-expanded',si);if(si)setTimeout(()=>$('#cerrarPanel').focus(),60);else $('#btnApariencia').focus()}
 $('#btnApariencia').onclick=()=>abrirPanel(true);$('#cerrarPanel').onclick=()=>abrirPanel(false);$('#veloPanel').onclick=()=>abrirPanel(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#panel').classList.contains('abierto'))abrirPanel(false)});
@@ -317,7 +323,7 @@ async function ofrecerArchivo(nombre,texto,tipo){
 }
 function copiarTexto(t,msg){
   const ok=()=>toast(msg||'Copiado');
-  const fallo=()=>{abrirDialogo({titulo:'Copiar',cuerpo:`<p class="tenue">Selecciona el texto y cópialo.</p><textarea class="input" rows="12" readonly style="font-size:13px">${esc(t)}</textarea>`});setTimeout(()=>{const ta=$('#dlgCaja textarea');ta&&ta.select()},50)};
+  const fallo=()=>{abrirDialogo({titulo:'Copiar',cuerpo:`<p class="tenue">Selecciona el texto y cópialo.</p><textarea class="input" rows="12" readonly>${esc(t)}</textarea>`});setTimeout(()=>{const ta=$('#dlgCaja textarea');ta&&ta.select()},50)};
   try{navigator.clipboard.writeText(t).then(ok,fallo)}catch(e){fallo()}
 }
 
@@ -359,7 +365,7 @@ function abrirPerfil(despues){
    <div class="campos"><div class="campo"><label for="pfAltura">Altura (cm)</label><input id="pfAltura" type="number" inputmode="numeric" min="120" max="230" value="${p.altura}"></div>
    <div class="campo"><label for="pfEdad">Edad</label><input id="pfEdad" type="number" inputmode="numeric" min="14" max="99" value="${p.edad}"></div></div>
    <p class="nota"><span class="estado-guardado"></span></p>
-   <div class="tarjeta copia"><span class="sub">Tus datos</span><p class="tenue" style="font-size:14px">Rutinas, sesiones, pesajes y favoritos de esta web. La app tiene su propia copia en Ajustes → Exportar mis datos.</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="pfCopia">Copia de seguridad</button><button class="btn btn-sec btn-peq" type="button" id="pfRest">Restaurar copia</button><button class="btn btn-peligro btn-peq" type="button" id="pfBorrar">Borrar todo</button></div></div>`,
+   <div class="copia"><span class="sub">Tus datos</span><p class="tenue">Rutinas, sesiones, pesajes y favoritos de esta web. La app tiene su propia copia en Ajustes → Exportar mis datos.</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="pfCopia">Copia de seguridad</button><button class="btn btn-sec btn-peq" type="button" id="pfRest">Restaurar copia</button><button class="btn btn-peligro btn-peq" type="button" id="pfBorrar">Borrar todo</button></div></div>`,
    pie:`<button class="btn btn-pri btn-peq" type="button" id="pfOk">Guardar</button>`});
   let sx=p.sexo;
   $('#pfSexo',c).onclick=e=>{const b=e.target.closest('button');if(!b)return;sx=b.dataset.v;$$('#pfSexo button',c).forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -377,35 +383,7 @@ $('#btnBuscar').onclick=()=>abrirBuscador();
 const refrescos=[];
 function refrescarTodo(){refrescos.forEach(f=>{try{f()}catch(e){console.error(e)}})}
 
-/* ═════════════ Inicio: presentación, frase del día, origen, mentores ═════════════ */
-
-/* lienzo: rayos, polvo en tres profundidades y brasas, como la presentación de la app */
-(function lienzo(){
-  const cv=$('#lienzo');if(cv)cv.remove();return;   /* v8.3: sin rayos ni brasas: el vídeo es la única imagen */const cx=cv.getContext('2d');let W,H,part=[],brasas=[],vivo=true;const t0=performance.now();
-  function tam(){const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-    part=[];const n=Math.round(W*H/9000);for(let i=0;i<n;i++)part.push({x:Math.random()*W,y:Math.random()*H,z:[.35,.65,1][i%3],r:Math.random()*1.4+.3,f:Math.random()*6.28})}
-  function frame(t){
-    requestAnimationFrame(frame);
-    if(!vivo||vistaActual!=='inicio'||!W||tapada())return;
-    const k=intensidad(),T=(t-t0)/1000,[r,g,b]=hexRgb(ap.color);
-    cx.clearRect(0,0,W,H);cx.save();cx.globalCompositeOperation='lighter';
-    for(let i=0;i<5;i++){const a=-.55+i*.27+Math.sin(T*.12+i)*.05,len=H*1.4,ox=W*.72,oy=-40;
-      const gr=cx.createLinearGradient(ox,oy,ox+Math.sin(a)*len,oy+Math.cos(a)*len);
-      gr.addColorStop(0,`rgba(${r},${g},${b},${.07*k})`);gr.addColorStop(1,'rgba(0,0,0,0)');
-      cx.fillStyle=gr;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox+Math.sin(a-.05)*len,oy+Math.cos(a-.05)*len);cx.lineTo(ox+Math.sin(a+.05)*len,oy+Math.cos(a+.05)*len);cx.fill()}
-    for(const p of part){p.x+=Math.sin(T*.3+p.f)*.12*p.z;p.y-=.08*p.z;if(p.y<-5)p.y=H+5;
-      const al=(.25+.35*Math.sin(T*1.3+p.f*3)**2)*p.z*Math.min(k,1.2);
-      cx.fillStyle=`rgba(244,236,221,${al})`;cx.beginPath();cx.arc(p.x,p.y,p.r*p.z,0,6.28);cx.fill()}
-    if(Math.random()<.18*k)brasas.push({x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*.4,vy:-(Math.random()*1.1+.5),v:1,r:Math.random()*1.8+.6});
-    for(let i=brasas.length-1;i>=0;i--){const e=brasas[i];e.x+=e.vx+Math.sin(T*2+i)*.2;e.y+=e.vy;e.v-=.0035;
-      if(e.v<=0){brasas.splice(i,1);continue}
-      const gl=cx.createRadialGradient(e.x,e.y,0,e.x,e.y,e.r*5);gl.addColorStop(0,`rgba(255,${170},80,${e.v*.9})`);gl.addColorStop(1,'rgba(255,120,40,0)');
-      cx.fillStyle=gl;cx.beginPath();cx.arc(e.x,e.y,e.r*5,0,6.28);cx.fill()}
-    cx.restore()}
-  addEventListener('resize',tam);alEntrar.inicio=()=>setTimeout(tam,0);
-  new IntersectionObserver(es=>{vivo=es[0].isIntersecting}).observe(cv);
-  if(!reducido)requestAnimationFrame(frame);
-})();
+/* ═════════════ Inicio: frase del día, origen, mentores ═════════════ */
 
 /* frase del día, filtrada por mentor */
 const NOMBRE={};DATOS.m.forEach(m=>NOMBRE[m.id]=m.n);
@@ -442,32 +420,16 @@ $('#btnOtra').onclick=e=>{e.stopPropagation();mostrarFrase(true)};
 
 /* mentores */
 function pintarMentores(){
-  $('#mentoresLista').innerHTML=DATOS.m.map(m=>`<button class="tarjeta mentor" type="button" data-m="${m.id}" aria-pressed="${m.id===mentor}">
-    <span class="ini">${esc(m.n.replace(/^(Marco |Catón el |Zenón de )/,'')[0])}</span><span class="esp">${esc(m.e)}</span><span class="nm">${esc(m.n)}</span><span class="per">${esc(m.p)}</span><q>${esc(m.c)}</q></button>`).join('');
+  $('#mentoresLista').innerHTML=DATOS.m.map(m=>`<button class="mentor" type="button" data-m="${m.id}" aria-pressed="${m.id===mentor}">
+    <b>${esc(m.n)}</b><span>${esc(m.c)}</span></button>`).join('');
   const mm=DATOS.m.find(x=>x.id===mentor);
   $('#mentorEstado').textContent=mm?`Mentor: ${mm.n}. ${mm.d}`:'Sin mentor: frases de todos.';
   $('#btnSinMentor').hidden=!mentor;
 }
 $('#mentoresLista').onclick=e=>{const b=e.target.closest('.mentor');if(!b)return;mentor=b.dataset.m===mentor?null:b.dataset.m;guardarLS('mentor',mentor);pintarMentores();mostrarFrase(false);
-  toast(mentor?`${NOMBRE[mentor]} te acompaña: mira la frase de arriba`:'Mentor quitado');if(mentor)scrollTo({top:0,behavior:reducido?'auto':'smooth'})};
+  toast(mentor?`${NOMBRE[mentor]} te acompaña: mira la frase de arriba`:'Mentor quitado');if(mentor)$('#fraseCaja').scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'})};
 $('#btnSinMentor').onclick=()=>{mentor=null;guardarLS('mentor',null);pintarMentores();mostrarFrase(false)};
 
-/* módulos y cifras */
-function pintarModulos(){
-  const r=E.rutinas.find(x=>x.id===E.activa)||E.rutinas[0];
-  const mods=[
-    ['#rutinas','rutina','Crea tu rutina',r?`Sigue con “${esc(r.nombre)}” o diseña otra en cinco preguntas.`:'Cinco preguntas, un reparto semanal y cada ejercicio editable. Con volumen por músculo en tiempo real.',r?'Abrir mis rutinas':'Empezar'],
-    ['#planes','libro','Planes',`${PLANES.length} planes listos: gimnasio, fuerza, casa, calistenia y boxeo. Cárgalos o pásalos a la app.`,'Ver planes'],
-    ['#ejercicios','pesa','Biblioteca',`${CATD.e.length} ejercicios del catálogo de la app, ${EXTRA_EJ.length} extra y ${BOX.length} técnicas de boxeo, con fichas y niveles de fuerza.`,'Explorar'],
-    ['#aprende','escalera','Aprende','Volumen, RIR, frecuencia, descanso y progresión, explicados sin ruido.','Leer']];
-  $('#modulos').innerHTML=mods.map(([h,k,t,d,c])=>`<a class="tarjeta modulo" href="${h}"><span class="ic">${svg(k)}</span><h3>${t}</h3><p>${d}</p><span class="ir">${c} →</span></a>`).join('');
-  const ses=E.sesiones;
-  const semana=ses.filter(s=>Date.now()-s.fin<7*864e5).length;
-  const cifras=ses.length?[[ses.length,'sesiones registradas'],[semana,'esta semana'],[fmt(ses.reduce((a,s)=>a+(s.volumen||0),0)/1000,1)+' t','levantadas en total'],[E.rutinas.length,E.rutinas.length===1?'rutina guardada':'rutinas guardadas']]
-    :[[CAT.length+BOX.length,'ejercicios y técnicas'],[PLANES.length,'planes para importar'],[BOX.length,'técnicas de boxeo'],[DATOS.m.length,'mentores filosóficos']];
-  $('#cifrasHero').innerHTML=cifras.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
-}
-refrescos.push(pintarModulos);
 
 /* ═════════════ Generador de rutinas: datos y reglas ═════════════ */
 
@@ -1022,9 +984,9 @@ let subRut=leerLS('subRut','crear');
 let iaSample=null;
 const RC=()=>$('#rutContenido');
 
-function irSub(s){subRut=s;guardarLS('subRut',s);$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));pintarRutinas()}
+function irSub(s){subRut=s;guardarLS('subRut',s);$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));pintarRutinas();alaVista($('#subRut'))}
 $('#subRut').onclick=e=>{const b=e.target.closest('button');if(b)irSub(b.dataset.s)};
-alEntrar.rutinas=()=>{$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===subRut));pintarRutinas()};
+alEntrar.rutinas=()=>{$$('#subRut button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===subRut));pintarRutinas();alaVista($('#subRut'))};
 function pintarRutinas(){
   $('#cuentaRut').textContent=E.rutinas.length;
   if(vistaActual!=='rutinas')return;
@@ -1129,8 +1091,10 @@ const tDesc=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s}
 const PILA_ED={};
 /* WEB-03 (dosier §16): cómo estaba cada rutina guardada al abrirla, para «Descartar cambios». Solo en esta pestaña. */
 const ORIG_ED={};
-let verMapaEd=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('det-mapa'))verMapaEd=e.target.open},true);
+/* en el móvil el editor enseña un día cada vez */
+let diaEd=0,diasEd='';
 function pintarEditor({r,nueva}){
+  if(diasEd.split('|')[0]!==r.id)diaEd=0;else if(+diasEd.split('|')[1]<r.dias.length)diaEd=r.dias.length-1;diaEd=Math.min(diaEd,Math.max(0,r.dias.length-1));diasEd=r.id+'|'+r.dias.length;
   const a=analizar(r),cfg=r.cfg||{};const antes=JSON.stringify(r);const pila=PILA_ED[r.id]||(PILA_ED[r.id]=[]);
   const TRAB_OP=[30,45,60,90,120,150,180];
   const filaEj=(x,i,d)=>{const e=CATID[x.id]||{n:x.id,m:'Pecho'};const ops=(x.seg?SEG_OP:REPS_OP).slice();
@@ -1170,31 +1134,31 @@ function pintarEditor({r,nueva}){
   RC().innerHTML=`
    <div class="editor-cab"><div style="flex:1 1 320px;min-width:0"><label class="sr" for="nomRut">Nombre de la rutina</label><input class="titulo-rutina" id="nomRut" value="${esc(r.nombre)}" maxlength="60"></div>
     <div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="deshacer" ${pila.length?'':'disabled'} title="Deshacer (Ctrl+Z)">${svg('deshacer',2)}Deshacer</button>${nueva?`<button class="btn btn-sec btn-peq" type="button" data-a="nueva">Empezar de nuevo</button><button class="btn btn-pri" type="button" data-a="guardarR">${svg('check',2)}Guardar rutina</button>`:`<span class="estado-guardado"></span><button class="btn btn-sec btn-peq" type="button" data-a="imagen">${svg('descargar',2)}Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="aApp">${svg('copiar',2)}A la app</button>${ORIG_ED[r.id]&&ORIG_ED[r.id]!==JSON.stringify(r)?'<button class="btn btn-sec btn-peq" type="button" data-a="descartarEd">Descartar cambios</button>':''}<button class="btn btn-pri btn-peq" type="button" data-a="cerrarEd">Hecho</button>`}</div></div>
-   ${cfg.objetivo?`<div class="fila-btns" style="margin-bottom:16px"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
+   ${cfg.objetivo?`<div class="fila-btns ed-cfg"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
    <div class="editor">
     <div class="dias-editor">
-     ${r.dias.map((d,di)=>`<div class="tarjeta dia" data-d="${d.id}">
+     ${r.dias.length>1?`<div class="dias-tabs" role="tablist" aria-label="Día">${r.dias.map((d,di)=>`<button type="button" role="tab" data-dia="${di}" aria-selected="${di===diaEd}">${esc(d.nombre)}</button>`).join('')}</div>`:''}
+     ${r.dias.map((d,di)=>`<div class="dia${di===diaEd?' vis':''}" data-d="${d.id}">
        <div class="dia-cab"><label class="sr" for="dn-${d.id}">Nombre del día</label><input id="dn-${d.id}" data-c="dnombre" value="${esc(d.nombre)}" maxlength="30">
         <span class="meta"><label class="sr" for="ds-${d.id}">Día de la semana</label><select id="ds-${d.id}" data-c="dsem"><option value="">Sin día</option>${DIAS_LARGO.map((n,i)=>`<option value="${i}" ${d.dia===i?'selected':''}>${n}</option>`).join('')}</select>
         ${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="num">≈ ${a.mins[di]} min</span><span class="num">${d.ejs.reduce((s,x)=>s+x.series,0)} series</span>${r.dias.length>1?`<span class="dia-orden"><button class="icon-btn peq" type="button" data-a="diaUp" aria-label="Subir «${esc(d.nombre)}»" title="Subir el día" ${di===0?'disabled':''}>${svg('arriba',2)}</button><button class="icon-btn peq" type="button" data-a="diaDown" aria-label="Bajar «${esc(d.nombre)}»" title="Bajar el día" ${di===r.dias.length-1?'disabled':''}>${svg('abajo',2)}</button></span>`:''}</span></div>
        <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(d.nota||'')}" maxlength="200" placeholder="Nota del día">
        <div class="ejs">${d.ejs.map((x,i)=>filaEj(x,i,d)).join('')||'<p class="tenue" style="padding:16px">Sin ejercicios. Añade el primero.</p>'}</div>
        <div class="dia-pie"><button class="btn btn-sec btn-peq" type="button" data-a="add">${svg('mas',2)}Añadir ejercicio</button>
-        <div class="fila-btns">${d.ejs.some(x=>x.slot)?'<button class="link-btn" type="button" data-a="variar" title="Cambia cada ejercicio por otro del mismo patrón">Variar ejercicios</button>':''}${botonPegarAqui(d)}<button class="link-btn" type="button" data-a="copiarDia">Copiar día</button><button class="link-btn" type="button" data-a="dupDia">Duplicar día</button><button class="link-btn" type="button" data-a="delDia" style="color:#F2A29D">Quitar día</button></div></div>
+        <div class="fila-btns">${d.ejs.some(x=>x.slot)?'<button class="link-btn" type="button" data-a="variar" title="Cambia cada ejercicio por otro del mismo patrón">Variar ejercicios</button>':''}${botonPegarAqui(d)}<button class="link-btn" type="button" data-a="copiarDia">Copiar día</button><button class="link-btn" type="button" data-a="dupDia">Duplicar día</button><button class="link-btn" type="button" data-a="delDia">Quitar día</button></div></div>
       </div>`).join('')}
      <div class="fila-btns">${botonPegarDia(r)}<button class="btn btn-sec" type="button" data-a="addDia" ${r.dias.length>=7?'disabled':''}>${svg('mas',2)}Añadir día</button><button class="btn btn-sec" type="button" data-a="addDiaT" ${r.dias.length>=7?'disabled':''}>${svg('reloj',2)}Añadir día por tiempos</button></div>
      <p class="nota">Arrastra para reordenar, también entre días. El eslabón une dos ejercicios en superserie.</p>
     </div>
     <aside class="analisis" aria-label="Análisis de la rutina">
-     <div class="tarjeta"><span class="sub">Tu semana</span>
+     <div class="an-parte"><span class="sub">Tu semana</span>
       <div class="semana">${sem}</div>
       <div class="kpis"><div><b>${r.dias.length}</b><span>días</span></div><div><b>${a.series}</b><span>series / semana</span></div><div><b>≈ ${a.media}</b><span>min por sesión</span></div><div><b>${r.dias.reduce((s,d)=>s+d.ejs.length,0)}</b><span>ejercicios</span></div></div></div>
      ${tarjetaMeso(r)}
-     <div class="tarjeta"><span class="sub">Series por músculo</span>
-      <div class="vol-lista">${volHtml}</div>
+     <div class="an-parte"><span class="sub">Series por músculo</span>
+      ${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16))})}<div class="vol-lista">${volHtml}</div>
       <div class="leyenda"><span><i style="border:1px dashed rgba(232,234,236,.5)"></i>rango</span><span><i style="background:#7d8590"></i>bajo</span><span><i style="background:var(--accent)"></i>en rango</span><span><i style="background:var(--warn)"></i>alto</span></div></div>
-     <details class="tarjeta det-mapa"${verMapaEd?' open':''}><summary><span class="sub">Mapa de la semana</span></summary>${mapaSVG({valores:valoresDeGrupos(a.vol,(rangoGrupo(cfg,'Pecho')[1]||16))})}</details>
-     <div class="tarjeta"><span class="sub">Equilibrio</span>
+     <div class="an-parte"><span class="sub">Equilibrio</span>
       <div class="balanza"><div class="barra"><i style="width:${a.empuje/tot*100}%;background:var(--accent)"></i><i style="width:${a.tiron/tot*100}%;background:var(--sepia)"></i></div><div class="etqs"><span>Empuje ${fmt(a.empuje,0)}</span><span>Tirón ${fmt(a.tiron,0)}</span></div></div>
       <div class="balanza"><div class="barra"><i style="width:${a.sup/tot2*100}%;background:var(--accent)"></i><i style="width:${a.inf/tot2*100}%;background:#7d8590"></i></div><div class="etqs"><span>Tren superior ${a.sup}</span><span>Pierna ${a.inf}</span></div></div>
       <ul class="consejos">${consejos(r,a).map(([c,t])=>`<li class="${c}">${t}</li>`).join('')}</ul>
@@ -1202,6 +1166,7 @@ function pintarEditor({r,nueva}){
      </div>
     </aside>
    </div>`;
+  $$('[data-dia]',RC()).forEach(b=>b.onclick=()=>{diaEd=+b.dataset.dia;$$('[data-dia]',RC()).forEach(x=>x.setAttribute('aria-selected',x===b));$$('.dias-editor>.dia',RC()).forEach((d,i)=>d.classList.toggle('vis',i===diaEd))});alaVista($('.dias-tabs',RC()));
   pintarEstadoGuardado();
   const cambiado=()=>{pila.push(antes);if(pila.length>40)pila.shift();if(nueva)E.borrador=r;guardar();pintarEditor({r,nueva})};
   const deshacer=()=>{const p=pila.pop();if(!p)return;const prev=JSON.parse(p);Object.keys(r).forEach(k=>delete r[k]);Object.assign(r,prev);asegurarPropios();if(nueva)E.borrador=r;guardar();pintarEditor({r,nueva});toast('Deshecho')};
@@ -1240,12 +1205,12 @@ function pintarEditor({r,nueva}){
   };
   RC().onclick=e=>{const z=e.target.closest('[data-musculo]');if(z){filtrarMusculo(z.dataset.musculo);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const {d,i}=ejDe(b);if(clipEditor(a,r,d,i,cambiado))return;
     if(a==='nueva'){confirmar('Empezar de nuevo','Se descarta esta rutina sin guardar y vuelves a las preguntas.',()=>{E.borrador=null;guardar();pintarCrear()},'Descartar');return}
-    if(a==='guardarR'){r.nombre=$('#nomRut').value.trim()||r.nombre;if(E.rutinas.some(x=>x.id===r.id)){E.borrador=null;guardar();irSub('mis');return}E.rutinas.push(r);E.activa=r.id;E.borrador=null;guardar();toast('Rutina guardada');celebrar();irSub('mis');pintarModulos();return}
+    if(a==='guardarR'){r.nombre=$('#nomRut').value.trim()||r.nombre;if(E.rutinas.some(x=>x.id===r.id)){E.borrador=null;guardar();irSub('mis');return}E.rutinas.push(r);E.activa=r.id;E.borrador=null;guardar();toast('Rutina guardada');irSub('mis');return}
     if(a==='cerrarEd'){delete ORIG_ED[r.id];E.editandoId=null;guardar();irSub('mis');return}
     if(a==='descartarEd'){const o=ORIG_ED[r.id];if(!o)return;
       confirmar('Descartar los cambios',`«${esc(r.nombre)}» vuelve a como estaba cuando la abriste. Lo que has cambiado desde entonces se pierde.`,()=>{
         const prev=JSON.parse(o);Object.keys(r).forEach(k=>delete r[k]);Object.assign(r,prev);asegurarPropios();
-        delete ORIG_ED[r.id];PILA_ED[r.id]=[];E.editandoId=null;guardar();irSub('mis');pintarModulos();toast('Cambios descartados')},'Descartar');return}
+        delete ORIG_ED[r.id];PILA_ED[r.id]=[];E.editandoId=null;guardar();irSub('mis');toast('Cambios descartados')},'Descartar');return}
     if(a==='addDia'){const nd={id:uid(),nombre:'Día '+(r.dias.length+1),tipo:'FB',dia:null,ejs:[]};r.dias.push(nd);cambiado();return}
     if(a==='ia'){revisarConIA(r);return}
     if(a==='aApp'){pasarAApp(r);return}
@@ -1285,7 +1250,7 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
     ${base?`<p class="tenue">Primero las variantes del mismo movimiento; después, otros ejercicios para ${esc(base.m.toLowerCase())}.</p>`:''}
     <div class="campos"><div class="campo busca" style="flex:2 1 220px"><label for="selQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="selQ" type="search" autocomplete="off" placeholder="Nombre del ejercicio"></div>
      <div class="campo"><label for="selG">Grupo</label><select id="selG"><option value="">Todos</option>${[...GRUPOS,'Boxeo'].map(g=>`<option ${g===grupo?'selected':''}>${g}</option>`).join('')}</select></div></div>
-    ${cfg?.material&&cfg.material!=='gym'?`<label class="tenue" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="selMat" ${soloMaterial?'checked':''}> Solo con mi material (${MATERIALES[cfg.material].n.toLowerCase()})</label>`:''}
+    ${cfg?.material&&cfg.material!=='gym'?`<label class="tenue" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="selMat" ${soloMaterial?'checked':''}> Solo con mi material (${MATERIALES[cfg.material].n.toLowerCase()})</label>`:''}
     <div class="lista-sel" id="selLista"></div>`});
   const pinta=()=>{
     let l=FUENTE.filter(e=>(!grupo||(grupo==='Boxeo'?!!e.box:GRUPO_DE[e.m]===grupo))&&(!soloMaterial||MATERIALES[cfg.material].ok(e))&&(!q||norm(e.n).includes(norm(q))));
@@ -1302,18 +1267,18 @@ function elegirEjercicio({titulo,cfg,base,alElegir,tiempos}){
 
 /* ───────── mis rutinas ───────── */
 function pintarMis(){
-  if(!E.rutinas.length){RC().innerHTML=`<div class="tarjeta vacio"><h3>Aún no tienes rutinas</h3><p>Crea una en cinco preguntas, parte de uno de los planes o importa el texto que exporta la app.</p>
-    <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="crear">Crear rutina</button><button class="btn btn-sec" type="button" data-a="planes">Ver planes</button><button class="btn btn-sec" type="button" data-a="importarTxt">${svg('subir',2)}Importar texto</button><button class="btn btn-sec" type="button" data-a="importar">${svg('subir',2)}Archivo .json</button></div></div>`;
+  if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Aún no tienes rutinas</h3><p>Crea una en cinco preguntas o parte de una plantilla.</p>
+    <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="crear">Crear rutina</button><button class="btn btn-sec" type="button" data-a="planes">Ver plantillas</button><button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button></div></div>`;
     RC().onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='crear')irSub('crear');if(a==='importar')$('#fileImport').click();if(a==='importarTxt')importarTexto();if(a==='planes')irSub('planes')};return}
-  RC().innerHTML=`<div class="fila-btns" style="justify-content:space-between;margin-bottom:14px"><span class="estado-guardado"></span><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" data-a="importarTxt">${svg('subir',2)}Importar texto</button><button class="btn btn-sec btn-peq" type="button" data-a="importar">${svg('subir',2)}.json</button>${botonPegarRutina()}<button class="btn btn-sec btn-peq" type="button" data-a="irPegar">${svg('subir',2)}Pegar</button><button class="btn btn-pri btn-peq" type="button" data-a="crear">${svg('mas',2)}Nueva rutina</button></div></div>
-   <div class="lista-rutinas">${E.rutinas.map(r=>{const a=analizar(r);return `<div class="tarjeta rutina-card" data-r="${r.id}">
-     <div class="fila-btns" style="justify-content:space-between"><h3>${esc(r.nombre)}</h3>${E.activa===r.id?'<span class="pill acc">Activa</span>':`<button class="link-btn" type="button" data-a="activa">Marcar activa</button>`}</div>
+  RC().innerHTML=`<div class="mis-cab"><span class="estado-guardado"></span>${botonPegarRutina()}<button class="btn btn-sec" type="button" data-a="importarTxt">Importar</button><button class="btn btn-pri" type="button" data-a="crear">Nueva rutina</button></div>
+   <div class="lista-rutinas">${E.rutinas.map(r=>{const a=analizar(r),ss=E.sesiones.filter(s=>s.rutinaId===r.id),u=ss[ss.length-1];return `<article class="rutina-card" data-r="${r.id}">
+     <div class="rut-cab"><h2>${esc(r.nombre)}</h2>${E.activa===r.id?'<span class="pill acc">Activa</span>':`<button class="link-btn" type="button" data-a="activa">Marcar activa</button>`}</div>
      ${avisoPlantilla(r)}${origenEnlace(r)}
-     <div class="info">${r.cfg?.objetivo?`<span class="pill">${OBJETIVOS[r.cfg.objetivo].n}</span>`:''}<span class="pill">${r.dias.length} días</span><span class="pill">${a.series} series/sem</span><span class="pill">≈ ${a.media} min</span></div>
-     ${(()=>{const ss=E.sesiones.filter(s=>s.rutinaId===r.id);const u=ss[ss.length-1];return `<div class="rut-resumen"><div class="mapa-mini">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div><div class="rut-cifras"><span><b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}</span><span>${u?'Última: '+new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):'Sin estrenar todavía'}</span>${r.meso?.inicio&&semanaMeso(r)<5?`<span class="pill opc">Bloque: semana ${semanaMeso(r)+1}</span>`:''}</div></div>`})()}
-     <div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)} <small>${d.dia!=null?'· '+DIAS_LARGO[d.dia]:''} · ${d.ejs.length} ejercicios</small></span><span class="link-btn" style="padding:0">${svg('play',2).replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} Entrenar</span></button>`).join('')}</div>
-     <div class="fila-btns" style="margin-top:auto"><button class="btn btn-sec btn-peq" type="button" data-a="editar">${svg('editar',2)}Editar</button><button class="btn btn-pri btn-peq" type="button" data-a="app">${svg('copiar',2)}A la app</button><button class="btn btn-sec btn-peq" type="button" data-a="exportar">${svg('descargar',2)}Exportar</button><button class="btn btn-sec btn-peq" type="button" data-a="imagen">Imagen</button><button class="btn btn-sec btn-peq" type="button" data-a="enlace">${svg('enlace',2)}Enlace</button><button class="icon-btn peq" type="button" data-a="copiarRut" aria-label="Copiar rutina" title="Copiar">${svg('copiar',2)}</button><button class="icon-btn peq" type="button" data-a="duplicar" aria-label="Duplicar" title="Duplicar">${svg('duplicar',2)}</button><button class="icon-btn peq" type="button" data-a="borrar" aria-label="Eliminar" title="Eliminar">${svg('borrar',2)}</button></div>
-    </div>`}).join('')}</div>`;
+     <div class="rut-cuerpo"><div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)}<small>${d.dia!=null?DIAS_LARGO[d.dia]+', ':''}${d.ejs.length} ejercicios</small></span><em>Entrenar</em></button>`).join('')}</div>
+      <aside class="rut-lado"><div class="mapa-mini" aria-hidden="true">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div>
+       <ul>${r.cfg?.objetivo?`<li>${OBJETIVOS[r.cfg.objetivo].n}</li>`:''}<li><b>${a.series}</b> series por semana</li><li><b>≈ ${a.media}</b> min por sesión</li><li>${ss.length?`<b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}`:'Sin estrenar todavía'}</li>${u?`<li>Última: ${new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</li>`:''}${r.meso?.inicio&&semanaMeso(r)<5?`<li>Bloque: semana ${semanaMeso(r)+1}</li>`:''}</ul></aside></div>
+     <div class="rut-acc"><button class="btn btn-pri" type="button" data-a="app">Pasar a la app</button><button class="btn btn-sec" type="button" data-a="editar">Editar</button>${[['enlace','Enlace'],['imagen','Imagen'],['exportar','Exportar'],['copiarRut','Copiar'],['duplicar','Duplicar'],['borrar','Eliminar']].map(([k,n])=>`<button class="discreto" type="button" data-a="${k}">${n}</button>`).join('')}</div>
+    </article>`}).join('')}</div>`;
   pintarEstadoGuardado();
   RC().onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
     if(a==='crear'){E.editandoId=null;if(!E.borrador){E.asistente=Object.assign({},CFG_DEF,E.asistente,{paso:0})}guardar();irSub('crear');return}
@@ -1323,11 +1288,11 @@ function pintarMis(){
     if(a==='pegarRut'){pegarRutinaClip();return}
     const r=E.rutinas.find(x=>x.id===b.closest('[data-r]')?.dataset.r);if(!r)return;
     if(a==='plCambio'){verCambioPlantilla(r);return}
-    if(a==='activa'){E.activa=r.id;guardar();pintarMis();pintarModulos()}
+    if(a==='activa'){E.activa=r.id;guardar();pintarMis();}
     if(a==='editar'){ORIG_ED[r.id]=JSON.stringify(r);E.editandoId=r.id;guardar();irSub('crear')}
     if(a==='empezar')empezarSesion(r,b.dataset.d);
     if(a==='duplicar'){const c=JSON.parse(JSON.stringify(r));c.id=uid();c.nombre+=' (copia)';c.creada=Date.now();c.dias.forEach(d=>{d.id=uid();d.ejs.forEach(x=>x.u=uid())});E.rutinas.push(c);guardar();pintarMis();toast('Rutina duplicada')}
-    if(a==='borrar')confirmar('Eliminar rutina',`Se elimina “${esc(r.nombre)}”. Las sesiones que ya registraste se quedan en el historial.`,()=>{E.rutinas=E.rutinas.filter(x=>x!==r);if(E.activa===r.id)E.activa=E.rutinas[0]?.id||null;guardar();pintarMis();pintarModulos();toast('Rutina eliminada')});
+    if(a==='borrar')confirmar('Eliminar rutina',`Se elimina “${esc(r.nombre)}”. Las sesiones que ya registraste se quedan en el historial.`,()=>{E.rutinas=E.rutinas.filter(x=>x!==r);if(E.activa===r.id)E.activa=E.rutinas[0]?.id||null;guardar();pintarMis();toast('Rutina eliminada')});
     if(a==='copiarRut'){copiarAlClip('rutina',r,r.nombre);return}
     if(a==='exportar')exportarRutina(r);
     if(a==='app')pasarAApp(r);
@@ -1347,7 +1312,7 @@ function rutinaATexto(r){
 function exportarRutina(r){
   const nombre=norm(r.nombre).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rutina';
   const c=abrirDialogo({titulo:'Exportar rutina',cuerpo:`<p class="tenue">Elige el formato. El texto sirve para pasarla a la app o compartirla; el archivo .json se puede volver a importar aquí.</p>
-    <pre style="background:var(--card);border-radius:12px;padding:14px;font-size:12.5px;max-height:38vh;overflow:auto;white-space:pre-wrap;margin:0">${esc(rutinaATexto(r))}</pre>`,
+    <pre class="codigo">${esc(rutinaATexto(r))}</pre>`,
     pie:`<button class="btn btn-sec btn-peq" type="button" data-x="app">${svg('copiar',2)}Para la app</button><button class="btn btn-sec btn-peq" type="button" data-x="copiar">${svg('copiar',2)}Copiar texto</button><button class="btn btn-sec btn-peq" type="button" data-x="txt">${svg('descargar',2)}.txt</button><button class="btn btn-pri btn-peq" type="button" data-x="json">${svg('descargar',2)}.json</button>`});
   c.onclick=e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;
     if(x==='app'){pasarAApp(r);return}
@@ -1403,26 +1368,23 @@ function pintarPlanes(){
     .filter(([p,x])=>(!fPlan.dias||(fPlan.dias===6?x.dias>=6:x.dias===fPlan.dias))&&(!fPlan.dur||x.min<=fPlan.dur)&&(!fPlan.origen||(fPlan.origen==='app')===!!p.app)&&(!q||norm(p.n+' '+p.d+' '+x.r.dias.map(d=>d.nombre).join(' ')).includes(q)));
   if(fPlan.orden==='dias')l.sort((a,b)=>a[1].dias-b[1].dias);if(fPlan.orden==='min')l.sort((a,b)=>a[1].min-b[1].min);if(fPlan.orden==='az')l.sort((a,b)=>a[0].n.localeCompare(b[0].n,'es'));
   const NIV={princ:'Empezando',inter:'Intermedio',avanz:'Avanzado'};
-  RC().innerHTML=`<div class="filtros-plan tarjeta">
-     <div class="chips" role="group" aria-label="Tipo de plan">${CATS_PLAN.map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="${c===catPlan}">${c} <span class="muy-tenue num">${c==='Todos'?PLANES.length:PLANES.filter(p=>p.cat===c).length}</span></button>`).join('')}</div>
-     <div class="campos">
-      <div class="campo busca" style="flex:2 1 220px"><label for="pQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pQ" type="search" value="${esc(fPlan.q)}" placeholder="Glúteo, fuerza, casa…" autocomplete="off"></div>
-      <div class="campo"><label for="pDias">Días</label><select id="pDias"><option value="0">Cualquiera</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${fPlan.dias===n?'selected':''}>${n}${n===6?' o más':''}</option>`).join('')}</select></div>
-      <div class="campo"><label for="pDur">Sesiones de</label><select id="pDur"><option value="0">Cualquier duración</option>${[45,60,75,90].map(n=>`<option value="${n}" ${fPlan.dur===n?'selected':''}>Hasta ${n} min</option>`).join('')}</select></div>
-      <div class="campo"><label for="pOrig">Origen</label><select id="pOrig"><option value="">Todos</option><option value="web" ${fPlan.origen==='web'?'selected':''}>Planes de la web</option><option value="app" ${fPlan.origen==='app'?'selected':''}>Plantillas de la app</option></select></div>
-      <div class="campo"><label for="pOrd">Orden</label><select id="pOrd"><option value="rec">Recomendado</option><option value="dias" ${fPlan.orden==='dias'?'selected':''}>Menos días</option><option value="min" ${fPlan.orden==='min'?'selected':''}>Sesiones más cortas</option><option value="az" ${fPlan.orden==='az'?'selected':''}>A–Z</option></select></div>
-     </div></div>
-   <p class="resultados-n">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
-   <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="tarjeta plan" data-p="${p.id}">
-      <div class="plan-cab">${p.cat} · ${NIV[x.nivel]}${p.app?' · plantilla de la app':''}</div>
-      <h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
-      <div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div>
-      <div class="plan-dias">${x.r.dias.map(d=>`<span><b>${esc(d.nombre)}</b><small>${d.ejs.length} ${d.tiempos?'por tiempos':'ejercicios'}</small></span>`).join('')}</div>
-      <div class="fila-btns" style="margin-top:auto"><button class="btn btn-pri btn-peq" type="button" data-a="cargar">Usar este plan</button><button class="btn btn-sec btn-peq" type="button" data-a="ver">Ver</button><button class="btn btn-sec btn-peq" type="button" data-a="app" title="Copiar el código para importar en la app">${svg('copiar',2)}A la app</button></div>
+  const tipo=fPlan.origen?'o:'+fPlan.origen:catPlan,op=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
+  RC().innerHTML=`<div class="filtros">
+     <label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un plan</span><input id="pQ" type="search" value="${esc(fPlan.q)}" placeholder="Glúteo, fuerza, casa…" autocomplete="off"></label>
+     <label class="al-orden"><span class="s-salto">Tipo de plan</span><select id="pTipo">${CATS_PLAN.map(c=>op(c,c==='Todos'?'Todos los tipos':c,c===tipo)).join('')}${op('o:web','Planes de la web',tipo==='o:web')}${op('o:app','Plantillas de la app',tipo==='o:app')}</select></label>
+     <label class="al-orden"><span class="s-salto">Días</span><select id="pDias">${op(0,'Días',!fPlan.dias)}${[1,2,3,4,5,6].map(n=>op(n,n===1?'1 día':n===6?'6 días o más':n+' días',fPlan.dias===n)).join('')}</select></label>
+     <label class="al-orden"><span class="s-salto">Duración</span><select id="pDur">${op(0,'Duración',!fPlan.dur)}${[45,60,75,90].map(n=>op(n,`Hasta ${n} min`,fPlan.dur===n)).join('')}</select></label>
+     <label class="al-orden"><span class="s-salto">Orden</span><select id="pOrd">${[['rec','Recomendados'],['dias','Menos días'],['min','Más cortos'],['az','De la A a la Z']].map(([v,t])=>op(v,t,fPlan.orden===v)).join('')}</select></label>
+    </div>
+   <p class="resultados-n" style="margin-top:20px">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
+   <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="plan" data-p="${p.id}">
+      <div><h3><button type="button" data-a="ver">${esc(p.n)}</button></h3><p>${esc(p.d)}</p></div>
+      <div><div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div><div class="plan-cab">${p.cat} · ${NIV[x.nivel]}</div></div>
+      <button class="btn btn-sec" type="button" data-a="cargar">Usar este plan</button>
      </article>`).join('')||'<div class="tarjeta vacio"><h3>Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
   let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
-  RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pOrig')fPlan.origen=e.target.value;if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
-  RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}const c=e.target.closest('[data-cat]');if(c){maxPlan=12;catPlan=c.dataset.cat;guardarLS('catPlan',catPlan);pintarPlanes();return}
+  RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pTipo'){const v=e.target.value;fPlan.origen=v.startsWith('o:')?v.slice(2):'';catPlan=fPlan.origen?'Todos':v;guardarLS('catPlan',catPlan)}if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
+  RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}
     const b=e.target.closest('[data-a]');if(!b)return;
     if(b.dataset.a==='limpiar'){Object.assign(fPlan,{dias:0,dur:0,origen:'',q:''});catPlan='Todos';guardarLS('catPlan',catPlan);pintarPlanes();return}
     if(b.dataset.a==='crear'){irSub('crear');return}
@@ -1438,14 +1400,14 @@ function cargarPlan(pl){
 }
 function verPlan(pl){
   const {r,a,dias,min,ejs}=datosPlan(pl);
-  const c=abrirDialogo({titulo:'Plan',ancho:'860px',cuerpo:`
-    <div class="plan-ficha-cab"><div><div class="fila-btns"><span class="pill ${pl.app?'opc':'acc'}">${pl.app?'Plantilla de la app':'Plan Nefralis web'}</span><span class="pill">${pl.cat}</span></div><h2>${esc(pl.n)}</h2><p class="tenue">${esc(pl.d)}</p></div></div>
+  const c=abrirDialogo({titulo:esc(pl.n),ancho:'900px',cuerpo:`
+    <p class="tenue">${esc(pl.d)}</p>
     <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><b>${dias}</b><span>${dias===1?'día':'días'}</span></div><div><b>≈ ${min}</b><span>min por sesión</span></div><div><b>${a.series}</b><span>series / semana</span></div><div><b>${ejs}</b><span>ejercicios</span></div></div>
     <div class="plan-ficha">
      <div><span class="sub">Semana sugerida</span><div class="ts-semana mini" style="margin-top:12px">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
       <span class="sub" style="margin-top:18px">Músculos que trabaja</span>${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div>
-     <div class="plan-dias-lista">${r.dias.map(d=>`<div class="tarjeta" style="padding:0;overflow:hidden"><div class="dia-cab" style="padding:10px 14px"><b style="letter-spacing:.1em;text-transform:uppercase;font-size:13px">${esc(d.nombre)}</b>${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="meta num">≈ ${minutosDia(d)} min</span></div>
-      ${d.ejs.map(x=>{const e=CATID[x.id]||{};return `<div class="ej" style="grid-template-columns:36px minmax(0,1fr);padding:8px 14px"><img loading="lazy" src="${icono(e.m)}" alt="" style="width:36px;height:36px"><div><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button>${e.propio?' <span class="rol">Propio</span>':e.web?' <span class="rol">Extra</span>':''}<br><small class="tenue">${d.tiempos?`${x.series} × ${tDesc(x.trab)} trabajo · ${tDesc(x.desc)} descanso`:`${x.series} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir}`}</small></div></div>`}).join('')}</div>`).join('')}</div>
+     <div class="plan-dias-lista">${r.dias.map(d=>`<div class="tarjeta" ><div class="dia-cab"><b>${esc(d.nombre)}</b>${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="meta num">≈ ${minutosDia(d)} min</span></div>
+      ${d.ejs.map(x=>{const e=CATID[x.id]||{};return `<div class="ej-min"><img loading="lazy" src="${icono(e.m)}" alt="" width="44" height="44"><div><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button>${e.propio?' <span class="rol">Propio</span>':e.web?' <span class="rol">Extra</span>':''}<br><small class="tenue">${d.tiempos?`${x.series} × ${tDesc(x.trab)} trabajo · ${tDesc(x.desc)} descanso`:`${x.series} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir}`}</small></div></div>`}).join('')}</div>`).join('')}</div>
     </div>
     ${fichaPlantilla(pl,r)}
     ${pl.app?'<p class="nota">Esta plantilla ya existe dentro de la app (Rutinas → Plantillas). Aquí puedes ajustarla antes de pasarla.</p>':''}`,
@@ -1494,9 +1456,9 @@ function textoSimple(d){return d.ejs.map(x=>{const e=CATID[x.id]||{};return `${e
 function pasarAApp(r){
   let modo='codigo';
   const c=abrirDialogo({titulo:'Pasar a Nefralis',ancho:'760px',cuerpo:`
-    <div class="segmento" id="paModo" style="max-width:460px"><button type="button" data-m="codigo" aria-pressed="true">Código exacto</button><button type="button" data-m="simple" aria-pressed="false">Texto simple</button></div>
+    <div class="segmento" id="paModo"><button type="button" data-m="codigo" aria-pressed="true">Código exacto</button><button type="button" data-m="simple" aria-pressed="false">Texto simple</button></div>
     <ol class="pasos-app" id="paPasos"></ol>
-    <div id="paDias" style="display:flex;flex-direction:column;gap:10px"></div>`,
+    <div class="codigo-dias" id="paDias"></div>`,
     pie:`<button class="btn btn-sec btn-peq" type="button" id="paTodo">${svg('descargar',2)}Descargar todo (.txt)</button>`});
   const pinta=()=>{
     $$('#paModo button',c).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===modo));
@@ -1504,7 +1466,7 @@ function pasarAApp(r){
       ?'<li>Copia el código de un día.</li><li>En la app: <b>Rutinas → Importar / Exportar</b>, pega el código e importa.</li><li>Repite con cada día: en Nefralis cada día es una rutina. Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.</li>'
       :'<li>Copia el texto de un día.</li><li>En la app: <b>Rutinas → Importar rutina</b>, pégalo y ponle el nombre del día.</li><li>Revisa las filas antes de importar. Este formato solo lleva nombre y series.</li>';
     $('#paDias',c).innerHTML=r.dias.map((d,i)=>{const t=modo==='codigo'?diaAApp(d,r):textoSimple(d);
-      return `<div class="tarjeta codigo-dia"><div class="fila-btns" style="justify-content:space-between"><span><b>${esc(d.nombre)}</b> <small class="muy-tenue">${d.ejs.length} ejercicios${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><button class="btn btn-pri btn-peq" type="button" data-copiar="${i}">${svg('copiar',2)}Copiar</button></div>
+      return `<div class="codigo-dia"><header><span><b>${esc(d.nombre)}</b> <small class="muy-tenue">${d.ejs.length} ejercicios${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><button class="btn btn-sec btn-peq" type="button" data-copiar="${i}">${svg('copiar',2)}Copiar</button></header>
         <pre class="codigo">${esc(t)}</pre></div>`}).join('');
   };
   pinta();
@@ -1592,29 +1554,21 @@ function tickDescanso(){
   txt.textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');aro.style.strokeDashoffset=251.3*(1-q/descanso.total);
   if(q<=0){clearInterval(descanso.t);descanso.total=0;txt.textContent='¡Listo!';pitido();toast('Descanso terminado')}
 }
-function celebrar(cont){
-  const k=intensidad();if(!k||!cont)return;const n=Math.round(22*k),rc=cont.getBoundingClientRect();
-  for(let i=0;i<n;i++){const s=document.createElement('i');const a=Math.random()*6.28,dd=50+Math.random()*80*k;
-    s.style.cssText=`position:fixed;left:${rc.left+rc.width/2}px;top:${rc.top+rc.height/2}px;width:5px;height:5px;border-radius:50%;z-index:95;background:${i%3?'var(--accent)':'#C9A96E'};pointer-events:none`;
-    document.body.appendChild(s);s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*dd}px,${Math.sin(a)*dd}px)`,opacity:0}],{duration:900+Math.random()*400,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove()}
-}
-
 function pintarEntrenar(){
   clearInterval(relojSes);
   const S=E.enCurso;
   if(!S){
-    if(!E.rutinas.length){RC().innerHTML=`<div class="tarjeta vacio"><h3>Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
+    if(!E.rutinas.length){RC().innerHTML=`<div class="vacio"><h3>Tu próxima sesión empieza aquí</h3><p>Crea o importa una rutina, o empieza una sesión libre y añade los ejercicios sobre la marcha.</p><div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" id="irCrear">Crear rutina</button><button class="btn btn-sec" type="button" id="irLibre">Sesión libre</button></div></div>`;$('#irCrear').onclick=()=>irSub('crear');$('#irLibre').onclick=()=>empezarLibre();return}
     const hoy=hoySem(),orden=[...E.rutinas].sort((a,b)=>(b.id===E.activa)-(a.id===E.activa));
     const deHoy=[];orden.forEach(r=>r.dias.forEach(d=>{if(d.dia===hoy)deHoy.push([r,d])}));
     const yaHoy=E.sesiones.some(s=>new Date(s.fin).toDateString()===new Date().toDateString());
     const ultS=E.sesiones[E.sesiones.length-1];
-    RC().innerHTML=`<div class="fila-btns barra-entreno"><button class="btn btn-sec btn-peq" type="button" data-x="libre">${svg('mas',2)}Sesión libre</button>${ultS?`<button class="btn btn-sec btn-peq" type="button" data-x="repetir">${svg('cambiar',2)}Repetir «${esc(ultS.diaNombre)}»</button>`:''}</div>
-      ${deHoy.length?`<div class="tarjeta" style="padding:20px;margin-bottom:16px;border-color:rgba(var(--accent-rgb),.6)"><span class="sub">Hoy, ${DIAS_LARGO[hoy].toLowerCase()}</span>
-        <div class="fila-btns" style="justify-content:space-between;margin-top:12px">${deHoy.map(([r,d])=>`<div><b style="font-family:var(--f-display);font-size:22px;letter-spacing:.05em">${esc(d.nombre)}</b><br><span class="tenue" style="font-size:13px">${esc(r.nombre)} · ${d.ejs.length} ejercicios · ≈ ${minutosDia(d)} min</span></div><button class="btn btn-pri" type="button" data-r="${r.id}" data-d="${d.id}">${svg('play',2)}Empezar</button>`).join('')}</div>
-        ${yaHoy?'<p class="nota" style="margin-top:10px">Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.</p>':''}</div>`:
-       `<p class="aviso" style="margin-bottom:16px">Hoy no tienes ningún día asignado. Puedes entrenar cualquiera de estos o descansar: el descanso también cuenta.</p>`}
-      <div class="lista-rutinas">${orden.map(r=>`<div class="tarjeta rutina-card"><h3>${esc(r.nombre)}</h3><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
-        return `<button type="button" data-r="${r.id}" data-d="${d.id}"><span>${esc(d.nombre)}<br><small>${u?'Última vez: '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'Sin registrar todavía'}${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><span class="link-btn" style="padding:0">Empezar</span></button>`}).join('')}</div></div>`).join('')}</div>`;
+    const boton=(r,d,t)=>`<button type="button" data-r="${r.id}" data-d="${d.id}"><span>${esc(d.nombre)}<small>${t}</small></span><em>Empezar</em></button>`;
+    RC().innerHTML=`${deHoy.length?`<div class="hoy-toca">${deHoy.map(([r,d])=>`<div><p class="tenue">Hoy, ${DIAS_LARGO[hoy].toLowerCase()}</p><h2>${esc(d.nombre)}</h2><p>${d.ejs.length} ejercicios, ≈ ${minutosDia(d)} min</p></div><button class="btn btn-pri" type="button" data-r="${r.id}" data-d="${d.id}">Empezar</button>`).join('')}${yaHoy?'<p class="nota">Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.</p>':''}</div>`
+      :'<p class="hoy-libre">Hoy no tienes ningún día asignado. Entrena cualquiera de estos o descansa: el descanso también cuenta.</p>'}
+      <div class="fila-btns"><button class="btn btn-sec" type="button" data-x="libre">Sesión libre</button>${ultS?`<button class="btn btn-sec" type="button" data-x="repetir">Repetir «${esc(ultS.diaNombre)}»</button>`:''}</div>
+      <div class="lista-rutinas">${orden.map(r=>`<article class="rutina-card"><h2>${esc(r.nombre)}</h2><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
+        return boton(r,d,(d.dia!=null?DIAS_LARGO[d.dia]+', ':'')+(u?'última vez el '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'sin registrar todavía'))}).join('')}</div></article>`).join('')}</div>`;
     RC().onclick=e=>{const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='libre')empezarLibre();if(x.dataset.x==='repetir')repetirUltima();return}const b=e.target.closest('[data-r][data-d]');if(!b)return;const r=E.rutinas.find(x=>x.id===b.dataset.r);if(r)empezarSesion(r,b.dataset.d)};
     return;
   }
@@ -1628,25 +1582,25 @@ function pintarEntrenar(){
      <td><button class="check" type="button" data-a="check" aria-pressed="${z.hecha}" aria-label="Marcar serie ${j+1} como hecha">${svg('check',2.4)}</button>${z.pr?'<span class="pr-tag">PR</span>':''}</td></tr>`;
   const hechas=S.ejs.reduce((a,x)=>a+x.series.filter(z=>z.hecha).length,0),total=S.ejs.reduce((a,x)=>a+x.series.length,0);
   const foco=!!leerLS('modoFoco',matchMedia('(max-width:700px)').matches);const conRir=!!leerLS('rirSerie',false);S.focoI=Math.min(S.focoI||0,Math.max(0,S.ejs.length-1));
-  RC().innerHTML=`<div class="entreno-cab"><div><span class="sub">${esc(S.rutinaNombre)}</span><h2 style="margin-top:6px">${esc(S.diaNombre)}</h2></div>
+  RC().innerHTML=`<div class="entreno-cab"><div><h2>${esc(S.diaNombre)}</h2><p class="tenue">${esc(S.rutinaNombre)}</p></div>
      <div class="fila-btns"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">Modo foco</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">RIR por serie</button>${S.meso!=null&&S.meso<5?`<span class="pill opc">Semana ${S.meso+1} · ${MESO[S.meso].n}</span>`:''}<span class="pill num" id="relojSes">0:00</span><span class="pill num">${hechas}/${total} series</span></div></div>
    ${S.notaDia?`<p class="aviso" style="margin-bottom:12px">${esc(S.notaDia)}</p>`:''}<div class="entreno"><div>
     ${foco&&S.ejs.length>1?`<div class="foco-nav"><button class="icon-btn" type="button" data-a="focoAnt" aria-label="Ejercicio anterior" ${S.focoI===0?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button><div class="foco-puntos">${S.ejs.map((x,i)=>`<button type="button" data-foco="${i}" class="${i===S.focoI?'on':''} ${x.series.every(z=>z.hecha)?'hecho':''}" aria-label="Ejercicio ${i+1}"></button>`).join('')}</div><button class="icon-btn" type="button" data-a="focoSig" aria-label="Ejercicio siguiente" ${S.focoI>=S.ejs.length-1?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>`:''}
     ${S.ejs.map((x,i)=>{if(foco&&i!==S.focoI)return '';const e=CATID[x.id]||{n:x.id,m:'Pecho'},sug=sugerencia(x),u=ultimaVez(x.id);
-      return `<div class="tarjeta ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img loading="lazy" src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3>${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
+      return `<div class="ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img loading="lazy" src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3>${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir} · descanso ${tDesc(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
        <p class="sugerencia">${sug.sube?'▲ ':''}${esc(sug.txt)}${(()=>{const n=u&&u.s.ejs.find(y=>y.id===x.id)?.nota;return n?`<br><span class="muy-tenue">Tu nota de la última vez: “${esc(n)}”</span>`:''})()}</p>
        <div style="overflow-x:auto"><table class="series-t"><thead><tr><th>#</th><th>Anterior</th><th>Kg</th><th>${x.seg?'Seg':'Reps'}</th>${conRir?'<th>RIR</th>':''}<th></th></tr></thead><tbody>
         ${x.series.map((z,j)=>filaSerie(x,j,z,u?.series[j],sug)).join('')}</tbody></table></div>
-       <div class="pie"><div class="fila-btns"><button class="link-btn" type="button" data-a="s+">+ Serie</button>${x.series.length>1?'<button class="link-btn" type="button" data-a="s-">− Serie</button>':''}</div><span class="muy-tenue" style="font-size:12.5px">${mejor1RM(x.id)?'Mejor 1RM est.: '+fmt(mejor1RM(x.id))+' kg':''}</span></div>
-       <details class="nota-ej" ${x.nota?'open':''}><summary>Nota del ejercicio</summary><textarea class="input" rows="2" data-nota placeholder="Agarre, molestias, sensaciones…" aria-label="Nota de ${esc(e.n)}">${esc(x.nota||'')}</textarea></details></div>`}).join('')}
+       <div class="pie"><div class="fila-btns"><button class="link-btn" type="button" data-a="s+">+ Serie</button>${x.series.length>1?'<button class="link-btn" type="button" data-a="s-">− Serie</button>':''}</div><span class="muy-tenue">${mejor1RM(x.id)?'Mejor 1RM est.: '+fmt(mejor1RM(x.id))+' kg':''}</span></div>
+       <textarea class="input" rows="1" data-nota placeholder="Nota del ejercicio" aria-label="Nota de ${esc(e.n)}">${esc(x.nota||'')}</textarea></div>`}).join('')}
     <button class="btn btn-sec anadir-ses" type="button" data-a="anadirEj">${svg('mas',2)}Añadir ejercicio a la sesión</button>
-    <div class="tarjeta" style="padding:18px;display:flex;flex-direction:column;gap:12px"><label class="etq" for="notaSes">¿Cómo ha ido? (opcional)</label><textarea id="notaSes" class="input" rows="2" placeholder="Pesado pero limpio">${esc(S.nota)}</textarea>
-     <div class="fila-btns" style="justify-content:space-between"><button class="btn btn-peligro btn-peq" type="button" data-a="descartar">Descartar</button><button class="btn btn-pri" type="button" data-a="terminar">${svg('check',2)}Terminar sesión</button></div></div>
+    <div class="ses-fin"><label class="etq" for="notaSes">¿Cómo ha ido? (opcional)</label><textarea id="notaSes" class="input" rows="2" placeholder="Pesado pero limpio">${esc(S.nota)}</textarea>
+     <div class="fila-btns"><button class="link-btn discreto" type="button" data-a="descartar">Descartar</button><button class="btn btn-pri" type="button" data-a="terminar">${svg('check',2)}Terminar sesión</button></div></div>
    </div>
    <div class="barra-ses" role="region" aria-label="Progreso de la sesión"><button type="button" class="bs-desc" data-a="d+" aria-label="Descanso, toca para sumar 15 segundos"><small>Descanso</small><b id="dTxt2" class="num">—</b></button><div class="bs-prog"><span class="num">${hechas}/${total} series</span><i><b style="width:${total?hechas/total*100:0}%"></b></i></div><button class="btn btn-pri btn-peq" type="button" data-a="terminar">${svg('check',2)}Terminar</button></div>
-   <aside class="reloj-flot"><div class="tarjeta"><div class="reloj"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--inner)" stroke-width="9"/><circle id="dAro" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg>
-      <div class="reloj-txt"><small class="etq">Descanso</small><br><b id="dTxt" aria-live="off">—</b><div class="fila-btns" style="gap:4px;margin-top:4px"><button class="link-btn" type="button" data-a="d-">−15</button><button class="link-btn" type="button" data-a="d+">+15</button></div></div></div></div>
-    <div class="tarjeta resumen-ses"><span class="sub">Esta sesión</span><div class="kpis"><div><b class="num" id="kVol">0</b><span>kg de volumen</span></div><div><b class="num" id="kPr">0</b><span>récords</span></div></div>
+   <aside class="reloj-flot"><div><div class="reloj"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--inner)" stroke-width="9"/><circle id="dAro" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg>
+      <div class="reloj-txt"><small>Descanso</small><b id="dTxt" aria-live="off">—</b><div class="fila-btns" style="gap:4px;margin-top:4px"><button class="link-btn" type="button" data-a="d-">−15</button><button class="link-btn" type="button" data-a="d+">+15</button></div></div></div></div>
+    <div class="resumen-ses"><span class="sub">Esta sesión</span><div class="kpis"><div><b class="num" id="kVol">0</b><span>kg de volumen</span></div><div><b class="num" id="kPr">0</b><span>récords</span></div></div>
      <p class="nota" style="margin-top:10px">Al marcar una serie arranca el descanso. Si dejas un campo vacío, se usa el valor sugerido.</p></div></aside></div>`;
   const pintaKpis=()=>{let v=0,p=0;S.ejs.forEach(x=>x.series.forEach(z=>{if(z.hecha){v+=(+z.kg||0)*(+z.reps||0);if(z.pr)p++}}));const kv=$('#kVol');if(kv){kv.textContent=Math.round(v).toLocaleString('es-ES');$('#kPr').textContent=p}};
   pintaKpis();
@@ -1708,7 +1662,7 @@ function terminarSesion(){
     E.enCurso=null;descanso.total=0;mantenerPantalla(false);guardar();cerrarDialogo();const guardada=E.sesiones[E.sesiones.length-1];setTimeout(()=>{const t=$('#toast');t.innerHTML=`${t.textContent} · <button class="link-btn" type="button" id="tImg">Imagen</button>`;const bi=$('#tImg');if(bi)bi.onclick=()=>tarjetaSesion(guardada).then(cv=>compartirImagen(cv,'nefralis-sesion.png'))},30);
     const vuelta=E.sesiones.length>1&&(Date.now()-E.sesiones[E.sesiones.length-2].fin)>10*864e5;
     toast(vuelta?'Bienvenido de vuelta. Seguimos desde aquí.':prs.length?`Sesión guardada · ${prs.length} ${prs.length===1?'récord':'récords'}`:'Sesión guardada');
-    pintarModulos();irSub('historial');
+    irSub('historial');
   };
 }
 
@@ -1720,7 +1674,7 @@ function datosEjemplo(){
     out.push({id:'ej'+w+d,rutinaNombre:'Ejemplo',diaNombre:['Cuerpo completo A','Cuerpo completo B','Cuerpo completo C'][d/2],diaId:'x'+d,inicio:t-3600e3,fin:t,nota:'',ejs,volumen:Math.round(ejs.reduce((a,x)=>a+x.series.reduce((b,z)=>b+z.kg*z.reps,0),0)),prs:[]})}
   return out;
 }
-let verEjemplo=false;
+let verEjemplo=false,verSes=10;
 function pintarHistorial(){
   const real=E.sesiones.length>0,ses=real?E.sesiones:(verEjemplo?datosEjemplo():[]);
   if(histTab!=='resumen'&&(ses.length||histTab==='peso')){RC().innerHTML=tabsHist()+(!real&&histTab!=='peso'?'<p class="aviso" style="margin-bottom:14px">Estás viendo datos de ejemplo.</p>':'')+'<div id="histOtra"></div>';enlazarTabsHist();pintarHistOtra(histTab==='peso'?E.sesiones:ses);return}
@@ -1746,24 +1700,25 @@ function pintarHistorial(){
     const sp=pts.length>1?`<svg width="90" height="26" viewBox="0 0 90 26" aria-hidden="true"><polyline fill="none" style="stroke:var(--accent)" stroke-width="2" points="${pts.map((p,i)=>`${i/(pts.length-1)*86+2},${22-(mx>mn?(p[1]-mn)/(mx-mn)*18:9)}`).join(' ')}"/></svg>`:'';
     return [best[1],`<tr><td>${esc(CATID[id]?.n||id)}</td><td class="n"><b>${fmt(best[1])}</b> kg</td><td class="n muy-tenue">${new Date(best[0]).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</td><td>${sp}</td></tr>`]}).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('');
   RC().innerHTML=tabsHist()+`${!real?'<p class="aviso" style="margin-bottom:14px">Estás viendo datos de ejemplo. Desaparecen en cuanto guardes tu primera sesión.</p>':''}
-   <div class="hist-top"><div class="tarjeta"><b>${ses.length}</b><span>sesiones</span></div><div class="tarjeta"><b>${ses.filter(s=>s.fin>=mes.getTime()).length}</b><span>este mes</span></div><div class="tarjeta"><b>${fmt(vt/1000,1)} t</b><span>de volumen total</span></div><div class="tarjeta"><b>${real?nPR:'—'}</b><span>récords batidos</span></div></div>
+   <div class="kpis hist-top"><div><b>${ses.length}</b><span>sesiones</span></div><div><b>${ses.filter(s=>s.fin>=mes.getTime()).length}</b><span>este mes</span></div><div><b>${fmt(vt/1000,1)} t</b><span>de volumen total</span></div><div><b>${real?nPR:'—'}</b><span>récords batidos</span></div></div>
    <div class="hist-grid">
-    <div style="display:flex;flex-direction:column;gap:16px">
-     <div class="tarjeta" style="padding:18px"><span class="sub">Volumen por semana</span><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Volumen semanal de las últimas 12 semanas" style="margin-top:12px">${maxTxt}${barras}</svg></div>
-     <div class="tarjeta" style="padding:0;overflow:hidden"><div style="padding:16px 16px 6px" class="fila-btns"><span class="sub">Sesiones</span>${real?`<button class="link-btn" type="button" data-a="csv" style="margin-left:auto">${svg('descargar',2).replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} CSV</button>`:''}</div>
-      ${[...ses].reverse().slice(0,30).map(s=>`<details class="sesion-h"><summary><span><b>${esc(s.diaNombre)}</b><small>${new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} · ${esc(s.rutinaNombre)}</small></span><span class="num">${Math.round(s.volumen||0).toLocaleString('es-ES')} kg${s.prs?.length?' <span class="pr-tag">'+s.prs.length+' PR</span>':''}</span></summary>
+    <div class="hist-col">
+     <section><span class="sub">Volumen por semana</span><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Volumen semanal de las últimas 12 semanas" >${maxTxt}${barras}</svg></section>
+     <section><div class="hist-cab"><span class="sub">Sesiones</span>${real?`<button class="link-btn" type="button" data-a="csv">Descargar CSV</button>`:''}</div>
+      ${[...ses].reverse().slice(0,verSes).map(s=>`<details class="sesion-h"><summary><span><b>${esc(s.diaNombre)}</b><small>${new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} · ${esc(s.rutinaNombre)}</small></span><span class="num">${Math.round(s.volumen||0).toLocaleString('es-ES')} kg${s.prs?.length?' <span class="pr-tag">'+s.prs.length+' PR</span>':''}</span></summary>
         <div class="det">${s.ejs.map(x=>`<span><b style="color:var(--fg)">${esc(CATID[x.id]?.n||x.id)}</b>: ${x.series.map(z=>(z.kg?fmtKg(z.kg)+'×':'')+z.reps).join(', ')}${x.nota?` <i class="muy-tenue">· ${esc(x.nota)}</i>`:''}</span>`).join('')}${s.nota?`<span style="font-style:italic">“${esc(s.nota)}”</span>`:''}
-        ${real?`<span class="fila-btns"><button class="link-btn" type="button" data-a="imgSes" data-s="${s.id}" style="padding-left:0">Imagen para compartir</button><button class="link-btn" type="button" data-a="borrarSes" data-s="${s.id}" style="color:#F2A29D">Eliminar sesión</button></span>`:''}</div></details>`).join('')}</div>
+        ${real?`<span class="fila-btns"><button class="link-btn" type="button" data-a="imgSes" data-s="${s.id}" style="padding-left:0">Imagen para compartir</button><button class="link-btn" type="button" data-a="borrarSes" data-s="${s.id}" style="color:#F2A29D">Eliminar sesión</button></span>`:''}</div></details>`).join('')}${ses.length>verSes?'<button class="btn btn-sec" type="button" data-a="masSes">Ver más</button>':''}</section>
     </div>
-    <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="hist-col">
      ${seriesReales(ses)}
-     <div class="tarjeta" style="padding:18px"><span class="sub">Constancia</span><div class="mapa" style="--cols:16">${celdas}</div><p class="nota" style="margin-top:10px">Últimas 16 semanas, de lunes a domingo. Descansar no rompe nada.</p></div>
-     <div class="tarjeta" style="padding:0;overflow:hidden"><div style="padding:16px 16px 4px"><span class="sub">Mejor 1RM estimado</span></div><div style="overflow-x:auto"><table class="records-t"><thead><tr><th>Ejercicio</th><th style="text-align:right">1RM</th><th style="text-align:right">Fecha</th><th>Tendencia</th></tr></thead><tbody>${filasR||'<tr><td colspan="4" class="tenue">Sin series con peso todavía.</td></tr>'}</tbody></table></div></div>
+     <section><span class="sub">Constancia</span><div class="mapa" style="--cols:16">${celdas}</div><p class="nota" style="margin-top:10px">Últimas 16 semanas, de lunes a domingo. Descansar no rompe nada.</p></section>
+     <section><span class="sub">Mejor 1RM estimado</span><div style="overflow-x:auto"><table class="records-t"><thead><tr><th>Ejercicio</th><th style="text-align:right">1RM</th><th style="text-align:right">Fecha</th><th>Tendencia</th></tr></thead><tbody>${filasR||'<tr><td colspan="4" class="tenue">Sin series con peso todavía.</td></tr>'}</tbody></table></div></section>
     </div></div>`;
   enlazarTabsHist();
   RC().onclick=e=>{const z=e.target.closest('[data-musculo]');if(z){filtrarMusculo(z.dataset.musculo);return}const b=e.target.closest('[data-a]');if(!b)return;
+    if(b.dataset.a==='masSes'){verSes+=20;pintarHistorial();return}
     if(b.dataset.a==='imgSes'){const s=E.sesiones.find(x=>x.id===b.dataset.s);if(s){toast('Preparando la imagen…');tarjetaSesion(s).then(cv=>compartirImagen(cv,'nefralis-sesion.png'))}return}
-    if(b.dataset.a==='borrarSes'){const s=E.sesiones.find(x=>x.id===b.dataset.s);if(s)confirmar('Eliminar sesión',`Se elimina la sesión de “${esc(s.diaNombre)}” del ${new Date(s.fin).toLocaleDateString('es-ES')}. Sus series dejarán de contar en récords y gráficas.`,()=>{E.sesiones=E.sesiones.filter(x=>x!==s);guardar();pintarHistorial();pintarModulos()})}
+    if(b.dataset.a==='borrarSes'){const s=E.sesiones.find(x=>x.id===b.dataset.s);if(s)confirmar('Eliminar sesión',`Se elimina la sesión de “${esc(s.diaNombre)}” del ${new Date(s.fin).toLocaleDateString('es-ES')}. Sus series dejarán de contar en récords y gráficas.`,()=>{E.sesiones=E.sesiones.filter(x=>x!==s);guardar();pintarHistorial();})}
     if(b.dataset.a==='csv'){const L=['fecha,rutina,dia,ejercicio,serie,kg,reps,1rm_estimado'];E.sesiones.forEach(s=>s.ejs.forEach(x=>x.series.forEach((z,k)=>L.push([new Date(s.fin).toISOString().slice(0,10),s.rutinaNombre,s.diaNombre,CATID[x.id]?.n||x.id,k+1,z.kg,z.reps,rm(z.kg,z.reps)?fmt(rm(z.kg,z.reps)).replace(',','.'):''].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))))); ofrecerArchivo('nefralis-sesiones.csv',L.join('\n'),'text/csv')}
   };
 }
@@ -1798,17 +1753,17 @@ function pintarAsaltos(S){
   const x=S.ejs[Math.min(AS.i,S.ejs.length-1)],e=CATID[x.id]||{n:x.id},sig=AS.r+1<x.series.length?null:S.ejs[AS.i+1];
   const tot=S.ejs.reduce((a,y)=>a+y.series.length,0),hechas=S.ejs.reduce((a,y)=>a+y.series.filter(z=>z.hecha).length,0);
   const etq={listo:'Preparado',prep:'Prepárate',trabajo:'Trabajo',descanso:'Descanso',fin:'Sesión completa'}[AS.fase];
-  RC().innerHTML=`<div class="entreno-cab"><div><span class="sub">${esc(S.rutinaNombre)}</span><h2 style="margin-top:6px">${esc(S.diaNombre)}</h2></div><div class="fila-btns"><span class="pill num">${hechas}/${tot} asaltos</span></div></div>
-   <div class="tarjeta asalto fase-${AS.fase}">
+  RC().innerHTML=`<div class="entreno-cab"><div><p class="tenue">${esc(S.rutinaNombre)}</p><h2>${esc(S.diaNombre)}</h2></div><span class="tenue num">${hechas} de ${tot} asaltos</span></div>
+   <div class="asalto fase-${AS.fase}">
     <div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle id="asAro" cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${AS.fase==='listo'||AS.fase==='fin'?0:578}" transform="rotate(-90 100 100)"/></svg>
      <div class="asalto-centro"><span class="fase">${etq}</span><b id="asT" class="num">${AS.fase==='listo'?tDesc(x.trab||60):AS.fase==='fin'?'✓':''}</b><span class="num">${AS.fase==='fin'?'':`Asalto ${Math.min(AS.r+1,x.series.length)} de ${x.series.length}`}</span></div></div>
     <div class="asalto-info">${AS.fase==='fin'?`<h3>Buen trabajo</h3><p class="tenue">Has completado todos los asaltos. Guarda la sesión para que cuente en tu historial.</p>`:
       `<span class="etq">Ejercicio ${AS.i+1} de ${S.ejs.length}</span><h3>${esc(e.n)}</h3>${e.box?`<p class="consejo">“${esc(e.box.c)}”</p>`:''}<p class="tenue">${tDesc(x.trab||60)} de trabajo · ${tDesc(x.desc||30)} de descanso</p>
       ${sig?`<p class="nota">Después: ${esc(CATID[sig.id]?.n||'')}</p>`:''}`}
-     <div class="fila-btns" style="margin-top:8px">${AS.fase==='fin'?`<button class="btn btn-pri" type="button" data-as="terminar">${svg('check',2)}Guardar sesión</button>`:
+     <div class="fila-btns">${AS.fase==='fin'?`<button class="btn btn-pri" type="button" data-as="terminar">${svg('check',2)}Guardar sesión</button>`:
       AS.fase==='listo'?`<button class="btn btn-pri" type="button" data-as="go">${svg('play',2)}Empezar</button>`:
       `<button class="btn btn-pri" type="button" data-as="pausa">${AS.pausa?'Seguir':'Pausa'}</button><button class="btn btn-sec" type="button" data-as="saltar">Saltar fase</button>`}
-      <button class="btn btn-peligro btn-peq" type="button" data-as="descartar">Descartar</button></div></div>
+      <button class="link-btn" type="button" data-as="descartar">Descartar</button></div></div>
    </div>
    <div class="lista-asaltos">${S.ejs.map((y,i)=>`<div class="${i===AS.i&&AS.fase!=='fin'?'actual':''}"><b>${esc(CATID[y.id]?.n||'')}</b><span class="puntos">${y.series.map(z=>`<i class="${z.hecha?'ok':''}"></i>`).join('')}</span></div>`).join('')}</div>`;
   if(['prep','trabajo','descanso'].includes(AS.fase)&&!AS.pausa){AS.t=setInterval(()=>tickAsalto(S),250);tickAsalto(S)}
@@ -1833,19 +1788,19 @@ const conFicha=new Set(CAT.filter(e=>fichaTecnica(e)).map(e=>e.id));
 const esFav=id=>(E.fav||[]).includes(id);
 function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav.splice(i,1);else E.fav.push(id);guardar();toast(i>=0?'Quitado de favoritos':'Añadido a favoritos');if(vistaActual==='ejercicios')pintarBiblioteca()}
 
-const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:32,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
+const fEj={m:leerLS('fEjM',''),q:'',eq:'',orden:'base',max:24,mat:leerLS('fEjMat',''),agrupar:leerLS('fEjAgr',false)};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-$('#muscFiltro').innerHTML=`<button type="button" data-m="" aria-pressed="true">Todos</button><button type="button" data-m="Favoritos" aria-pressed="false">Favoritos</button><button type="button" data-m="Extra" aria-pressed="false">Extra web</button>`+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<button type="button" data-m="${m}" aria-pressed="false">${m}</button>`).join('')+(BOX.length?`<button type="button" data-m="Boxeo" aria-pressed="false">Boxeo</button>`:'');
-$('#filtroEq').innerHTML='<option value="">Todo el material</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-$('#muscFiltro').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;fEj.m=b.dataset.m;fEj.max=32;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
-$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=32;pintarBiblioteca()};
-$('#filtroEq').onchange=e=>{fEj.eq=e.target.value;fEj.max=32;pintarBiblioteca()};
-$('#filtroOrden').onchange=e=>{fEj.orden=e.target.value;pintarBiblioteca()};
-$('#filtroMat').value=fEj.mat;$('#filtroMat').onchange=e=>{fEj.mat=e.target.value;guardarLS('fEjMat',fEj.mat);fEj.max=32;pintarBiblioteca()};
-$('#agrupar').checked=!!fEj.agrupar;$('#agrupar').onchange=e=>{fEj.agrupar=e.target.checked;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
+$('#muscFiltro').innerHTML='<option value="">Todo el cuerpo</option>'+MUSC_ORDEN.filter(m=>CAT.some(e=>e.m===m)).map(m=>`<option value="${m}">${m}</option>`).join('')+(BOX.length?'<option value="Boxeo">Boxeo</option>':'')+'<option value="Favoritos">Favoritos</option><option value="Extra">Extra web</option>';
+$('#filtroEq').innerHTML='<option value="">Todo el material</option><option value="mat:manc">En casa: mancuernas y banco</option><option value="mat:bw">En casa: solo mi cuerpo</option>'+Object.entries(MATERIAL).filter(([k])=>TODOS_EJ.some(e=>e.eq===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#muscFiltro').onchange=e=>{fEj.m=e.target.value;fEj.max=24;guardarLS('fEjM',fEj.m);pintarBiblioteca()};
+$('#buscaEj').oninput=e=>{fEj.q=e.target.value;fEj.max=24;pintarBiblioteca()};
+$('#filtroEq').onchange=e=>{const v=e.target.value,m=v.startsWith('mat:');fEj.eq=m?'':v;fEj.mat=m?v.slice(4):'';guardarLS('fEjMat',fEj.mat);fEj.max=24;pintarBiblioteca()};
+$('#filtroOrden').onchange=e=>{const v=e.target.value;fEj.agrupar=v==='mov';fEj.orden=fEj.agrupar?'base':v;guardarLS('fEjAgr',fEj.agrupar);pintarBiblioteca()};
+/* las tres listas enseñan siempre lo que está filtrado */
+function ponerFiltrosEj(){$('#muscFiltro').value=fEj.m;$('#filtroEq').value=fEj.mat?'mat:'+fEj.mat:fEj.eq;$('#filtroOrden').value=fEj.agrupar?'mov':fEj.orden}
 $('#btnMasEj').onclick=()=>{fEj.max+=48;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-function filtrarMusculo(m){fEj.m=m;fEj.max=32;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();setTimeout(()=>$('#resN')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'center'}),80)}
+function filtrarMusculo(m){fEj.m=m;fEj.max=24;guardarLS('fEjM',m);if(vistaActual!=='ejercicios')location.hash='ejercicios';else pintarBiblioteca();irPestana('pestEj','tabla')}
 enlazarMapa($('#mapaFiltroSvg'),m=>filtrarMusculo(fEj.m===m?'':m));
 /* Búsqueda por palabras (dosier §04: «espalda + dos mancuernas + casa»): cada palabra tiene que encajar en el
    nombre, el músculo, el movimiento o el material; «espalda», «pierna» o «brazo» abarcan sus músculos y «casa»
@@ -1882,7 +1837,7 @@ function filtrosActivosEj(){
   const a=[];
   if(fEj.m&&fEj.m!=='Favoritos')a.push({k:'m',t:['Boxeo','Extra'].includes(fEj.m)?`el grupo «${fEj.m==='Extra'?'Extra web':fEj.m}»`:`el músculo «${fEj.m}»`});
   if(fEj.eq)a.push({k:'eq',t:`el material «${MATERIAL[fEj.eq]}»`});
-  if(fEj.mat&&MATERIALES[fEj.mat])a.push({k:'mat',t:`«Puedo hacerlo con: ${($('#filtroMat').selectedOptions[0]||{}).text||MATERIALES[fEj.mat].n}»`});
+  if(fEj.mat&&MATERIALES[fEj.mat])a.push({k:'mat',t:`«${$('#filtroEq').selectedOptions[0]?.text||MATERIALES[fEj.mat].n}»`});
   if(fEj.orden==='tec')a.push({k:'tec',t:'«Solo con ficha técnica»'});
   if(fEj.q.trim())a.push({k:'q',t:`la búsqueda «${fEj.q.trim()}»`});
   return a.map(x=>({...x,n:filtrarEj({...fEj,[x.k==='tec'?'orden':x.k]:x.k==='tec'?'base':''}).length}));
@@ -1898,23 +1853,21 @@ function htmlSinResultadosEj(){
 function quitarFiltroEj(k){
   const todo=k==='todo';
   if(todo||k==='m'){fEj.m='';guardarLS('fEjM','')}
-  if(todo||k==='eq'){fEj.eq='';$('#filtroEq').value=''}
-  if(todo||k==='mat'){fEj.mat='';guardarLS('fEjMat','');$('#filtroMat').value=''}
-  if(todo||k==='tec'){if(fEj.orden==='tec'){fEj.orden='base';$('#filtroOrden').value='base'}}
+  if(todo||k==='eq')fEj.eq='';
+  if(todo||k==='mat'){fEj.mat='';guardarLS('fEjMat','')}
+  if(todo||k==='tec'){if(fEj.orden==='tec')fEj.orden='base'}
   if(todo||k==='q'){fEj.q='';$('#buscaEj').value=''}
-  fEj.max=32;pintarBiblioteca();
+  fEj.max=24;pintarBiblioteca();
 }
 function pintarBiblioteca(){
-  $$('#muscFiltro button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fEj.m));
-  const cuenta={};CAT.forEach(e=>cuenta[e.m]=(cuenta[e.m]||0)+1);const mx=Math.max(...Object.values(cuenta));
-  $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:Object.fromEntries(Object.entries(cuenta).map(([m,n])=>[m,.25+.55*n/mx])),sel:fEj.m,leyenda:'Más intenso = más ejercicios en el catálogo. Toca un músculo para filtrar; tócalo otra vez para quitar el filtro.'});
-  $('#mapaSel').textContent=fEj.m&&ICONO[fEj.m]?fEj.m:'';
+  ponerFiltrosEj();
+  $('#mapaFiltroSvg').innerHTML=mapaSVG({valores:{},sel:fEj.m});
   const busq=leerBusqueda(fEj.q);
   let l=filtrarEj(fEj);
   l.sort(fEj.orden==='az'?(a,b)=>a.n.localeCompare(b.n,'es'):(a,b)=>(!!a.box-!!b.box)||((!b.b)-(!a.b))||(conFicha.has(b.id)-conFicha.has(a.id))||a.n.localeCompare(b.n,'es'));
   const lect=lecturaBusqueda(busq);
   $('#resN').textContent=fEj.m==='Favoritos'&&!l.length?'Aún no tienes favoritos. Ábrelos desde la ficha de cualquier ejercicio.':fEj.m==='Favoritos'?`${l.length} ${l.length===1?'favorito':'favoritos'}`:`${l.length} ${l.length===1?'ejercicio':'ejercicios'}${fEj.m==='Extra'?' extra de la web':fEj.m?' de '+fEj.m.toLowerCase():''}${lect?' · '+lect:''}`;
-  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="52" height="52" loading="lazy"><span style="min-width:0"><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${esFav(e.id)?'<span class="tec fav" aria-label="favorito">★</span>':''}</small></span></button>`;
+  const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${icono(e.m)}" alt="" width="56" height="56" loading="lazy"><span><b>${esc(e.n)}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||''}${esFav(e.id)?'<span class="tec fav" aria-label="favorito">★</span>':''}</small></span></button>`;
   if(fEj.agrupar&&l.length){const grupos={};l.forEach(e=>{const k=e.box?'Boxeo':FAMILIA_TXT[e.f]||'Otros';(grupos[k]=grupos[k]||[]).push(e)});
     $('#rejillaEj').innerHTML=Object.entries(grupos).sort((a,b)=>(['Boxeo','Otros'].includes(a[0])-['Boxeo','Otros'].includes(b[0]))||b[1].length-a[1].length).map(([k,v])=>`<div class="grupo-mov"><h3 class="sub">${esc(k)} <span class="muy-tenue">${v.length}</span></h3><div class="rejilla-ej">${v.map(tarj).join('')}</div></div>`).join('');$('#btnMasEj').hidden=true;$('#rejillaEj').classList.add('agrupada');return}
   $('#rejillaEj').classList.remove('agrupada');
@@ -1937,23 +1890,23 @@ function abrirFicha(id){
   const fam=CAT.filter(x=>e.f&&x.f===e.f&&x.id!==e.id),otroMat=fam.filter(x=>x.eq!==e.eq).slice(0,8),mismoMat=fam.filter(x=>x.eq===e.eq).slice(0,8);
   const famsVistas=new Set(),otroMov=[];CAT.forEach(x=>{if(x.m===e.m&&x.f&&x.f!==e.f&&!famsVistas.has(x.f)&&otroMov.length<8){famsVistas.add(x.f);otroMov.push(x)}});
   const sinMat=e.eq==='PESO_CORPORAL'||e.eq==='OTRO',matTxt=(MATERIAL[e.eq]||'').toLowerCase();
-  const chipsAlt=l=>`<div class="chips alt-filas" style="margin-top:10px">${l.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}<small class="alt-mat">${esc(MATERIAL[x.eq]||'')}</small></button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div>`;
+  const chipsAlt=l=>`<div class="alt-filas">${l.map(x=>`<span class="chip-par"><button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}<small class="alt-mat">${esc(MATERIAL[x.eq]||'')}</small></button><button type="button" class="chip cmp-mini" data-cmp="${x.id}" title="Comparar" aria-label="Comparar con ${esc(x.n)}">VS</button></span>`).join('')}</div>`;
   const cred=credito(e);
   const unidad=conPeso(e)?'kg':e.u==='SEGUNDOS'?'s':'reps';
   const valNivel=t=>fmt(t,conPeso(e)?1:0);
   const mejor=mejor1RM(e.id);
   const c=abrirDialogo({titulo:esc(e.n),ancho:'720px',cuerpo:`
-    <div class="ficha-cab"><div class="ficha-top"><span class="fr-ico"><img loading="lazy" src="${icono(e.m)}" alt="" width="64" height="64"></span><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><p>${esc(e.d)}</p><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a></div></div>
+    <div class="ficha-cab"><div class="ficha-top"><div><span class="etq">${esc(e.m)} · ${MATERIAL[e.eq]||''}</span><p>${esc(e.d)}</p><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a></div></div>
     <div class="ficha-mapa">${mapaSVG({valores:Object.fromEntries(Object.entries(cred).flatMap(([g,w])=>(ZONAS_DE_GRUPO[g]||[]).filter(z=>z===e.m||w<1||ZONAS_DE_GRUPO[g].length===1||!ZONAS_DE_GRUPO[g].includes(e.m)).map(z=>[z,w>=1?1:.45]))),sel:ICONO[e.m]?e.m:''})}</div></div>
-    <div class="fila-btns ficha-pills">${e.web?'<span class="pill opc">Extra de la web · al pasarlo a la app se crea como ejercicio propio</span>':''}<span class="pill">${FAMILIA_TXT[e.f]||'Otro'}</span><span class="pill">${TIPO_TXT[e.t]||''}</span>${Object.entries(cred).map(([g,w])=>`<span class="pill ${w>=1?'acc':''}">${g} ${w>=1?'· principal':'· ayuda'}</span>`).join('')}</div>
-    ${fi?`<div><span class="etq-app">Técnica</span><div class="tecnica" style="margin-top:14px"><div><h4><span class="t-ico">${svg('check',2)}</span>Preparación</h4><ul>${fi[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4><span class="t-ico">${svg('play',2)}</span>Ejecución</h4><ul>${fi[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="err"><h4><span class="t-ico">${svg('cerrar',2)}</span>Errores frecuentes</h4><ul>${fi[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    <div class="fila-btns ficha-pills">${e.web?'<span class="pill opc">Extra de la web · al pasarlo a la app se crea como ejercicio propio</span>':''}<span class="pill">${FAMILIA_TXT[e.f]||'Otro'}</span><span class="pill">${TIPO_TXT[e.t]||''}</span>${Object.entries(cred).map(([g,w])=>`<span class="pill ${w>=1?'acc':''}">${g} ${w>=1?'':'(ayuda)'}</span>`).join('')}</div>
+    ${fi?`<div><span class="etq-app">Técnica</span><div class="tecnica"><div><h4>Preparación</h4><ul>${fi[0].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Ejecución</h4><ul>${fi[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="err"><h4>Errores frecuentes</h4><ul>${fi[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
       <p class="nota" style="margin-top:8px">Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.</p></div>`:''}
     ${historialEjercicio(e.id)}
     ${u?`<div><div class="fila-btns" style="justify-content:space-between"><span class="etq-app">Niveles de fuerza</span><button class="link-btn" type="button" id="fPerfil">${E.perfil.sexo==='f'?'Mujer':'Hombre'} · ${fmtKg(peso)} kg · cambiar</button></div>
-      <p class="tenue" style="font-size:13.5px;margin-top:6px">Los 12 escalones de Nefralis. ${conPeso(e)?'1RM necesario para cada uno con tu peso corporal.':e.u==='SEGUNDOS'?'Segundos aguantados para cada uno.':'Repeticiones seguidas para cada uno.'}</p>
+      <p class="tenue" style="margin-top:6px">Los 12 escalones de Nefralis. ${conPeso(e)?'1RM necesario para cada uno con tu peso corporal.':e.u==='SEGUNDOS'?'Segundos aguantados para cada uno.':'Repeticiones seguidas para cada uno.'}</p>
       <div class="escalones12" id="fNiv">${ESC12.map((n,i)=>`<div data-n="${i}"><img src="assets/escalones/${slugEsc12(n)}.webp" alt="" width="40" height="40" loading="lazy"><span>${n}</span><b>${i===0?'—':valNivel(u[i])+' '+unidad}</b></div>`).join('')}</div>
       <div class="campos" style="margin-top:14px;align-items:flex-end">${conPeso(e)?`<div class="campo"><label for="fKg">Tu mejor peso (kg)</label><input id="fKg" type="number" inputmode="decimal" placeholder="80"></div><div class="campo"><label for="fReps">Repeticiones</label><input id="fReps" type="number" inputmode="numeric" placeholder="5" min="1" max="12"></div>`:`<div class="campo"><label for="fReps">Tu mejor marca (${unidad})</label><input id="fReps" type="number" inputmode="numeric" placeholder="10"></div>`}
-       <p class="tenue" id="fRes" style="flex:2 1 200px;font-size:14px">${mejor&&conPeso(e)?'':'Escribe tu mejor marca para ver tu escalón.'}</p></div></div>`:''}
+       <p class="tenue" id="fRes" style="flex:2 1 200px">${mejor&&conPeso(e)?'':'Escribe tu mejor marca para ver tu escalón.'}</p></div></div>`:''}
     ${otroMat.length||mismoMat.length||otroMov.length?`<div class="alt"><span class="etq-app">Alternativas</span>
       ${otroMat.length?`<h4>${sinMat?'El mismo movimiento con material':'El mismo movimiento con otro material'}</h4><p class="tenue">${sinMat?'El gesto es el mismo; con carga, el peso depende de lo que uses.':`Por si no tienes ${esc(matTxt)} o no está libre. El gesto es el mismo; el peso cambia según el material.`}</p>${chipsAlt(otroMat)}`:''}
       ${mismoMat.length?`<h4>${e.eq==='OTRO'?'Variantes':'Variantes con '+esc(matTxt)}</h4>${chipsAlt(mismoMat)}`:''}
@@ -1976,11 +1929,11 @@ function abrirFicha(id){
 function fichaBoxeo(e){
   const b=e.box,sim=TODOS_EJ.filter(x=>x.box&&x.eq===e.eq&&x.id!==e.id).slice(0,8);
   const c=abrirDialogo({titulo:'Ficha de boxeo',ancho:'700px',cuerpo:`
-    <div class="ficha-top"><span class="todos boxeo grande">${svg('llama',1.4)}</span><div><span class="etq">Boxeo · ${esc(b.mat)}</span><h2>${esc(e.n)}</h2>${b.tl?`<p class="muy-tenue" style="margin-top:2px">También: ${esc(b.tl)}</p>`:''}</div></div>
-    <p class="tenue" style="font-size:16px">${esc(b.d)}</p>
+    <div class="ficha-top"><div><span class="etq">Boxeo · ${esc(b.mat)}</span><h2>${esc(e.n)}</h2>${b.tl?`<p class="muy-tenue">También: ${esc(b.tl)}</p>`:''}</div></div>
+    <p>${esc(b.d)}</p>
     <blockquote class="consejo-grande">“${esc(b.c)}”<small>Lo que dice el narrador al empezar el primer asalto</small></blockquote>
-    <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${b.a}</b><span>asaltos sugeridos</span></div><div><b>${tDesc(b.tr)}</b><span>de trabajo</span></div><div><b>${tDesc(b.de)}</b><span>de descanso</span></div></div>
-    ${sim.length?`<div><span class="sub">Con el mismo material</span><div class="chips" style="margin-top:12px">${sim.map(x=>`<button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}</button>`).join('')}</div></div>`:''}
+    <div class="kpis"><div><b>${b.a}</b><span>asaltos sugeridos</span></div><div><b>${tDesc(b.tr)}</b><span>de trabajo</span></div><div><b>${tDesc(b.de)}</b><span>de descanso</span></div></div>
+    ${sim.length?`<div><span class="sub">Con el mismo material</span><div class="chips">${sim.map(x=>`<button type="button" class="chip" data-sim="${x.id}">${esc(x.n)}</button>`).join('')}</div></div>`:''}
     <p class="nota">Se entrena por tiempo, sin peso ni repeticiones. En la app va en rutinas por tiempos, que corren solas.</p>`,
     pie:`<button class="btn btn-pri btn-peq" type="button" id="fAdd">${svg('mas',2)}Añadir a un día por tiempos</button>`});
   c.querySelectorAll('[data-sim]').forEach(x=>x.onclick=()=>abrirFicha(x.dataset.sim));
@@ -1989,7 +1942,7 @@ function fichaBoxeo(e){
 function anadirARutina(e){
   let ruts=[...E.rutinas];if(E.borrador)ruts.unshift(E.borrador);
   if(e.box){const con=ruts.filter(r=>r.dias.some(d=>d.tiempos));
-    if(!con.length){const c=abrirDialogo({titulo:'Añadir a un día por tiempos',cuerpo:'<p class="tenue">Ninguna de tus rutinas tiene un día por tiempos. Empieza desde un plan de boxeo y añade lo que quieras.</p>',pie:'<button class="btn btn-pri btn-peq" type="button" id="irBox">Ver planes de boxeo</button>'});$('#irBox',c).onclick=()=>{cerrarDialogo();catPlan='Boxeo';guardarLS('catPlan','Boxeo');location.hash='rutinas';irSub('planes')};return}
+    if(!con.length){const c=abrirDialogo({titulo:'Añadir a un día por tiempos',cuerpo:'<p class="tenue">Ninguna de tus rutinas tiene un día por tiempos. Empieza desde un plan de boxeo y añade lo que quieras.</p>',pie:'<button class="btn btn-pri btn-peq" type="button" id="irBox">Ver planes de boxeo</button>'});$('#irBox',c).onclick=()=>{cerrarDialogo();catPlan='Boxeo';fPlan.origen='';guardarLS('catPlan','Boxeo');location.hash='rutinas';irSub('planes')};return}
     ruts=con.map(r=>Object.assign(Object.create(null),r,{dias:r.dias.filter(d=>d.tiempos)}))}
   if(!ruts.length){abrirDialogo({titulo:'Añadir a una rutina',cuerpo:'<p class="tenue">Todavía no tienes rutinas. Crea una y vuelve a añadir este ejercicio cuando quieras.</p>',pie:'<a class="btn btn-pri btn-peq" href="#rutinas" data-cerrar>Crear rutina</a>'});return}
   const c=abrirDialogo({titulo:'Añadir '+e.n,cuerpo:`<p class="tenue">Elige el día.</p><div class="lista-sel">${ruts.map(r=>r.dias.map(d=>`<button type="button" data-r="${r.id}" data-d="${d.id}"><img loading="lazy" src="${icono(e.m)}" alt=""><span><b>${esc(d.nombre)}</b><br><small>${esc(r.nombre)}${r===E.borrador?' · sin guardar':''}</small></span><span class="link-btn">Añadir</span></button>`).join('')).join('')}</div>`});
@@ -2041,15 +1994,16 @@ const PRINCIPIOS=[
   ap:['Elige un número de días que puedas cumplir en tus peores semanas.','Si faltas, retoma donde lo dejaste. No hay deuda que pagar.','Mide la constancia por semanas, no por días.'],
   app:'Las rachas en Nefralis celebran la continuidad sin castigar el descanso. Al volver tras un parón, una línea de bienvenida y nada más.'}
 ];
-$('#principios').innerHTML=PRINCIPIOS.map((p,i)=>`<details class="tarjeta principio" ${i===0?'open':''}><summary><span class="rn">${ROM[i]}</span><span><h3>${p.t}</h3><p>${p.r}</p></span></summary>
-  <div class="cuerpo"><h4>Lo que sugiere la evidencia</h4><p>${p.ev}</p><h4>Cómo aplicarlo</h4><ul>${p.ap.map(x=>`<li>${x}</li>`).join('')}</ul><p class="en-app">${p.app}</p></div></details>`).join('');
+$('#principios').innerHTML=`<div class="indice-t" role="tablist" aria-label="Principios">${PRINCIPIOS.map((p,i)=>`<button type="button" role="tab" data-pr="${i}" aria-selected="${i===0}">${p.t}</button>`).join('')}</div>
+  <div>${PRINCIPIOS.map((p,i)=>`<article class="principio"${i?' hidden':''}><h2>${p.t}</h2><p class="entrada">${p.r}</p><p>${p.ev}</p><h3>Cómo aplicarlo</h3><ul>${p.ap.map(x=>`<li>${x}</li>`).join('')}</ul><h3>En Nefralis</h3><p>${p.app}</p></article>`).join('')}</div>`;
+$('#principios').onclick=e=>{const b=e.target.closest('[data-pr]');if(!b)return;$$('[data-pr]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.principio').forEach((a,i)=>a.hidden=i!==+b.dataset.pr)};
 
 /* RIR interactivo */
 (function(){
   const T=[['RIR 0','Fallo. No sale ni una más con buena técnica.','Úsalo con moderación, sobre todo en aislamientos y máquinas.'],['RIR 1','Quedaba una. La última fue muy lenta.','Zona habitual en accesorios para ganar músculo.'],['RIR 2','Quedaban dos. Exigente pero controlado.','Buen punto para la mayoría de series de trabajo.'],['RIR 3','Quedaban tres. Se nota el esfuerzo.','Básicos pesados, técnica nueva o semanas de vuelta.'],['RIR 4','Quedaban cuatro o más.','Calentamiento o series de técnica. Cuenta poco como estímulo.']];
-  $('#rir').innerHTML=`<div><h3 id="rirT"></h3><p class="tenue" id="rirD" style="margin-top:6px;font-size:17px"></p><p class="nota" id="rirU" style="margin-top:8px"></p>
-    <label class="sr" for="rirR">Repeticiones en reserva</label><input type="range" id="rirR" min="0" max="4" step="1" value="2" style="margin-top:18px"><div class="rir-escala"><span>0</span><span>1</span><span>2</span><span>3</span><span>4+</span></div></div>
-    <div><div class="rir-vis" id="rirV" aria-hidden="true"></div><p class="nota" style="margin-top:8px">Una serie de 10 repeticiones posibles: las rellenas son las que haces, las discontinuas las que te guardas.</p></div>`;
+  $('#rir').innerHTML=`<div><h3 id="rirT"></h3><p id="rirD"></p><p class="tenue" id="rirU"></p>
+    <label class="sr" for="rirR">Repeticiones en reserva</label><input type="range" id="rirR" min="0" max="4" step="1" value="2"><div class="rir-escala"><span>0</span><span>1</span><span>2</span><span>3</span><span>4+</span></div></div>
+    <div><div class="rir-vis" id="rirV" aria-hidden="true"></div><p class="nota">Una serie de 10 repeticiones posibles: las rellenas son las que haces, las discontinuas las que te guardas.</p></div>`;
   const pinta=v=>{const[t,d,u]=T[v];$('#rirT').textContent=t;$('#rirD').textContent=d;$('#rirU').textContent=u;
     $('#rirV').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<10-v?'hecha':'reserva'}" style="height:${30+i*7}%"></i>`).join('')};
   $('#rirR').oninput=e=>pinta(+e.target.value);pinta(2);
@@ -2057,19 +2011,6 @@ $('#principios').innerHTML=PRINCIPIOS.map((p,i)=>`<details class="tarjeta princi
 
 if($('#irPlanes'))$('#irPlanes').onclick=e=>{e.preventDefault();location.hash='rutinas';setTimeout(()=>irSub('planes'),0)};
 
-/* mitos */
-const MITOS=[
- ['La ciencia dice…','Si acabas al fallo, la serie vale más.','Una revisión no encontró diferencias globales significativas en fuerza e hipertrofia entre entrenar al fallo o sin llegar a él. El esfuerzo importa, pero también lo que puedes repetir y recuperar.','Deja una o dos repeticiones en reserva en tus básicos y compara en tres semanas.'],
- ['La ciencia dice…','Las agujetas miden lo que has crecido.','Pueden aparecer tras un estímulo nuevo, pero su ausencia no significa que el entrenamiento no haya servido. El progreso se ve en rendimiento, carga, técnica y tendencia durante semanas.','Persigue adaptación, no dolor. Mira tu 1RM estimado, no tus agujetas.'],
- ['Entrena con intención','Descansar entre series es perder el tiempo.','El descanso forma parte de la sesión. Hay ganancias con intervalos cortos y largos, con indicios de ventaja para los largos en algunas condiciones.','Descansa lo que necesites para repetir la siguiente serie con la calidad prevista.'],
- ['Entrena con intención','Ya me acuerdo de lo que levanté.','Recordamos la sensación y olvidamos el dato. Apuntar carga, repeticiones y una nota breve te da una referencia para volver.','Registra solo lo que te ayude a comparar. Un registro no entrena por ti.'],
- ['Archivo clásico','Milo de Crotona demostró la sobrecarga progresiva.','Milo cargando un ternero que crecía es una metáfora poderosa, no un estudio. El principio útil: el estímulo debe evolucionar con carga, repeticiones, técnica, volumen y recuperación.','Guarda la metáfora. Aplica el matiz.'],
- ['Esto no es motivación','Si faltas, no lo quieres suficiente.','Faltaste ayer. Eso ya ocurrió. Hoy tienes otra decisión, no una deuda infinita. La constancia no exige una biografía perfecta; exige encontrar una manera de regresar.','Vuelve a una práctica que puedas mantener. Volver también cuenta.']
-];
-if($('#mitos'))$('#mitos').innerHTML=MITOS.map(([s,f,b,p])=>`<button class="mito" type="button" aria-pressed="false"><span class="gira">
-  <span class="cara f"><span class="serie-n">${s}</span><span class="h">“${f}”</span><span class="girar">Ver contexto ↻</span></span>
-  <span class="cara b" aria-hidden="true"><span class="serie-n">Contexto</span><span class="p">${b}</span><span class="prueba"><b>Qué probar esta semana</b>${p}</span></span></span></button>`).join('');
-if($('#mitos'))$('#mitos').onclick=e=>{const b=e.target.closest('.mito');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.cara.b').setAttribute('aria-hidden',!on);b.querySelector('.cara.f').setAttribute('aria-hidden',on)};
 
 /* glosario */
 const GLOSARIO=[
@@ -2101,7 +2042,7 @@ const GLOSARIO=[
  ['Gymbro','En la app, la persona con la que entrenas y que puede verte entrenar en directo.']
 ];
 function pintarGlosario(){const q=norm($('#buscaGlos').value).trim();const l=GLOSARIO.filter(([t,d])=>!q||norm(t).includes(q)||norm(d).includes(q));
-  $('#glosario').innerHTML=l.map(([t,d])=>`<div class="tarjeta termino"><b>${t}</b><p>${d}</p></div>`).join('')||'<p class="tenue">Ningún término coincide.</p>'}
+  $('#glosario').innerHTML=l.map(([t,d])=>`<div class="termino"><dt>${t}</dt><dd>${d}</dd></div>`).join('')||'<p class="tenue">Ningún término coincide.</p>'}
 $('#buscaGlos').oninput=pintarGlosario;pintarGlosario();
 
 /* ═════════════ Taller ═════════════ */
@@ -2116,7 +2057,7 @@ const HERR=[
  ['descanso','reloj','Descanso','Cuenta atrás entre series'],
  ['kcal','nutri','Calorías y proteína','Rango orientativo y reparto de macros']];
 let herrSel=leerLS('herr','rm'),timerT=null;
-$('#herrTabs').innerHTML=HERR.map(([id,ic,n,d])=>`<button class="herr-tab" role="tab" aria-selected="${id===herrSel}" data-h="${id}">${svg(ic)}<span><b>${n}</b><small>${d}</small></span></button>`).join('');
+$('#herrTabs').innerHTML=HERR.map(([id,ic,n,d])=>`<button class="herr-tab" role="tab" aria-selected="${id===herrSel}" data-h="${id}">${n}</button>`).join('');
 $('#herrTabs').onclick=e=>{const b=e.target.closest('.herr-tab');if(!b)return;herrSel=b.dataset.h;guardarLS('herr',herrSel);$$('.herr-tab').forEach(x=>x.setAttribute('aria-selected',x===b));pintarHerr(herrSel);if(matchMedia('(max-width:900px)').matches)$('#herrPanel').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})};
 alEntrar.taller=()=>{$$('.herr-tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.h===herrSel));pintarHerr(herrSel)};
 /* inverso del 1RM: qué peso equivale a n repeticiones al fallo */
@@ -2132,7 +2073,7 @@ function pintarHerr(id){
     <div class="campos">${selMarca}<div class="campo"><label for="rmP">Peso (kg)</label><input id="rmP" type="number" inputmode="decimal" value="${leerLS('rmP',80)}" min="0" step="0.5"></div>
     <div class="campo"><label for="rmR">Repeticiones</label><input id="rmR" type="number" inputmode="numeric" value="${leerLS('rmR',8)}" min="1" max="30"></div></div>
     <div class="resultado"><div class="gran num" id="rmRes">—</div><p class="res-pie" id="rmPie"></p></div>
-    <div class="hoy-carga tarjeta"><span class="sub">Carga para hoy</span><div class="campos"><div class="campo"><label for="hoyR">Repeticiones objetivo</label><input id="hoyR" type="number" inputmode="numeric" value="${leerLS('hoyR',8)}" min="1" max="12"></div><div class="campo"><label for="hoyRir">Dejando en reserva (RIR)</label><select id="hoyRir">${[0,1,2,3,4].map(n=>`<option ${n===leerLS('hoyRir',2)?'selected':''}>${n}</option>`).join('')}</select></div></div><p class="hoy-res" id="hoyRes"></p></div>
+    <div class="hoy-carga"><span class="sub">Carga para hoy</span><div class="campos"><div class="campo"><label for="hoyR">Repeticiones objetivo</label><input id="hoyR" type="number" inputmode="numeric" value="${leerLS('hoyR',8)}" min="1" max="12"></div><div class="campo"><label for="hoyRir">Dejando en reserva (RIR)</label><select id="hoyRir">${[0,1,2,3,4].map(n=>`<option ${n===leerLS('hoyRir',2)?'selected':''}>${n}</option>`).join('')}</select></div></div><p class="hoy-res" id="hoyRes"></p></div>
     <div class="tabla-pct" id="rmTabla"></div>`;
     const calc=()=>{const p=+$('#rmP').value,r=+$('#rmR').value;guardarLS('rmP',p);guardarLS('rmR',r);const v=rm(p,r);
       if(!v){$('#rmRes').textContent='—';$('#rmPie').textContent=r>12?'Con más de 12 repeticiones la estimación no es fiable; la app no la usa para récords.':'Introduce un peso y entre 1 y 12 repeticiones.';$('#rmTabla').innerHTML='';$('#hoyRes').textContent='';return}
@@ -2146,7 +2087,7 @@ function pintarHerr(id){
   if(id==='rir'){
     H.innerHTML=`<h3>Cargas por RIR</h3><p class="desc">Con tu 1RM, el peso aproximado para cada combinación de repeticiones y repeticiones en reserva. Redondeado a 2,5 kg.</p>
     <div class="campos">${selMarca}<div class="campo"><label for="rirRM">Tu 1RM (kg)</label><input id="rirRM" type="number" inputmode="decimal" value="${leerLS('rirRM',100)}"></div></div>
-    <div class="scroll-x" style="margin-top:18px"><table class="tabla-rir" id="tRir"></table></div>
+    <div class="scroll-x"><table class="tabla-rir" id="tRir"></table></div>
     <p class="fuente">Basado en la misma fórmula que el 1RM estimado. Las celdas vacías superan 12 repeticiones efectivas, donde la estimación deja de ser fiable.</p>`;
     const calc=()=>{const v=+$('#rirRM').value;guardarLS('rirRM',v);if(!(v>0)){$('#tRir').innerHTML='';return}
       $('#tRir').innerHTML=`<thead><tr><th>Reps</th>${[0,1,2,3,4].map(k=>`<th>RIR ${k}</th>`).join('')}</tr></thead><tbody>${Array.from({length:12},(_,i)=>i+1).map(n=>`<tr><th>${n}</th>${[0,1,2,3,4].map(k=>{const ef=n+k;return ef>12?'<td class="vacia">—</td>':`<td style="--p:${(1/factorRM(ef)).toFixed(3)}"><b>${fmtKg(redondear(v/factorRM(ef)))}</b><small>${Math.round(100/factorRM(ef))} %</small></td>`}).join('')}</tr>`).join('')}</tbody>`};
@@ -2200,7 +2141,7 @@ function pintarHerr(id){
     <p class="nota" style="margin-top:10px">Perfil: ${E.perfil.sexo==='f'?'mujer':'hombre'}, ${fmtKg(E.perfil.peso)} kg. <button class="link-btn" type="button" id="nPerfil">Cambiar</button></p>
     <div class="resultado"><div class="gran" id="nRes" style="font-family:var(--f-display);font-size:clamp(32px,5vw,52px)">—</div><p class="res-pie" id="nPie"></p></div>
     <div class="escala10" id="nEsc" aria-hidden="true"></div>
-    <div class="niveles10" id="nNiv" style="margin-top:14px"></div>
+    <div class="niveles10" id="nNiv"></div>
     <p class="fuente">Umbrales del catálogo de Nefralis, calibrados con Strength Level cuando hay datos. Son los 12 escalones de la app, de Iniciado a Titán.</p>`;
     $('#nE').value=leerLS('nE','press_banca_barra');if(!$('#nE').value)$('#nE').selectedIndex=0;
     const calc=()=>{const e=CATID[$('#nE').value];if(!e)return;guardarLS('nE',e.id);const kg=+$('#nKg').value,r=+$('#nR').value;guardarLS('nKg',kg);guardarLS('nR',r);
@@ -2248,7 +2189,7 @@ function pintarHerr(id){
     const durFase=()=>T.fase==='prep'?10:T.fase==='trabajo'?val('tr'):val('de');
     const reloj=()=>{const q=T.fase==='listo'?val('tr'):T.fase==='fin'?0:Math.max(0,Math.ceil(((T.pausa||T.fin)-(T.pausa?0:Date.now()))/1000));
       const qq=T.pausa?Math.ceil(T.pausa/1000):q;
-      $('#iReloj').innerHTML=`<div class="asalto fase-${T.fase==='trabajo'?'trabajo':T.fase==='descanso'?'descanso':T.fase==='prep'?'prep':'listo'} tarjeta" style="margin-top:18px"><div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${T.fase==='listo'||T.fase==='fin'?0:(1-qq/durFase())*578}" transform="rotate(-90 100 100)"/></svg>
+      $('#iReloj').innerHTML=`<div class="asalto fase-${T.fase==='trabajo'?'trabajo':T.fase==='descanso'?'descanso':T.fase==='prep'?'prep':'listo'} "><div class="asalto-reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" style="stroke:var(--inner)" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="none" class="aro-fase" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="${T.fase==='listo'||T.fase==='fin'?0:(1-qq/durFase())*578}" transform="rotate(-90 100 100)"/></svg>
         <div class="asalto-centro"><span class="fase">${{listo:'Preparado',prep:'Prepárate',trabajo:cfg.modo==='amrap'?'A por rondas':'Trabajo',descanso:'Descanso',fin:'Terminado'}[T.fase]}</span><b class="num">${T.fase==='fin'?'✓':Math.floor(qq/60)+':'+String(qq%60).padStart(2,'0')}</b><span class="num">${cfg.modo==='amrap'?`${T.cuenta} rondas`:`Ronda ${Math.min(T.r+1,val('ro'))} de ${val('ro')}`}</span></div></div>
         <div class="asalto-info"><span class="etq">${MODOS[cfg.modo].n}</span><h3>${cfg.modo==='amrap'?`${val('tr')/60} minutos`:`${val('ro')} × ${tDesc(val('tr'))}${val('de')?' / '+tDesc(val('de')):''}`}</h3><p class="tenue">Duración total: ${tDesc(cfg.modo==='amrap'?val('tr'):total())}</p>
          <div class="fila-btns">${T.fase==='listo'||T.fase==='fin'?`<button class="btn btn-pri" type="button" data-i="go">${svg('play',2)}${T.fase==='fin'?'Otra vez':'Empezar'}</button>`:`<button class="btn btn-pri" type="button" data-i="pausa">${T.pausa?'Seguir':'Pausa'}</button>${cfg.modo==='amrap'&&T.fase==='trabajo'?'<button class="btn btn-sec" type="button" data-i="ronda">+1 ronda</button>':'<button class="btn btn-sec" type="button" data-i="saltar">Saltar</button>'}<button class="btn btn-peligro btn-peq" type="button" data-i="parar">Parar</button>`}</div></div></div>`};
@@ -2304,7 +2245,7 @@ function pintarHerr(id){
       const prot=Math.round(pe*(ob<0?2:1.8)),gr=Math.round(k*.27/9),hc=Math.max(0,Math.round((k-prot*4-gr*9)/4));
       const tot=prot*4+gr*9+hc*4||1;
       $('#kRes').innerHTML=`<div class="kcal-res"><div><span>Calorías al día</span><b>${lo.toLocaleString('es-ES')}–${hi.toLocaleString('es-ES')}</b><span>kcal</span></div><div><span>Proteína</span><b>${Math.round(pe*1.6)}–${Math.round(pe*2.2)} g</b><span>1,6–2,2 g por kilo</span></div><div><span>Gasto en reposo</span><b>${Math.round(bmr).toLocaleString('es-ES')}</b><span>kcal (Mifflin-St Jeor)</span></div></div>
-        <div class="tarjeta reparto"><span class="sub">Un reparto posible</span><div class="barra-macros"><i style="width:${prot*4/tot*100}%;background:var(--protein)"></i><i style="width:${hc*4/tot*100}%;background:var(--carbs)"></i><i style="width:${gr*9/tot*100}%;background:var(--fat)"></i></div>
+        <div class="reparto"><span class="sub">Un reparto posible</span><div class="barra-macros"><i style="width:${prot*4/tot*100}%;background:var(--protein)"></i><i style="width:${hc*4/tot*100}%;background:var(--carbs)"></i><i style="width:${gr*9/tot*100}%;background:var(--fat)"></i></div>
          <div class="macros-l"><span><i style="background:var(--protein)"></i>Proteína <b>${prot} g</b></span><span><i style="background:var(--carbs)"></i>Hidratos <b>${hc} g</b></span><span><i style="background:var(--fat)"></i>Grasas <b>${gr} g</b></span></div>
          <p class="nota">Por comida, con ${com}: unas ${Math.round(k/com)} kcal y ${Math.round(prot/com)} g de proteína. Los mismos colores que la pestaña Nutrición de la app.</p></div>`};
     H.oninput=calc;H.onchange=calc;$('#kS').onclick=e=>{const b=e.target.closest('button');if(!b)return;sx=b.dataset.v;$$('#kS button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()};calc();
@@ -2315,29 +2256,25 @@ function pintarHerr(id){
 /* v8.9 · capturas reales de la app (Imágenes/Capturas_PlayStore/originales, en assets/app/*.webp) en un móvil.
    Cada fila del índice enseña su pantalla; en el móvil se cambia también deslizando sobre el teléfono. */
 const ZONAS=[
- {id:'sesion',h:['Apunta','cada serie.'],k:'c',dato:{e:'Serie 2 · Press banca',v:'82,5',u:'kg × 5',s:'Récord: 82,5 kg × 5'},t:'Sesión',d:'Kilos y repeticiones de cada serie, con tu récord y la última sesión delante.',mas:['Desliza para cambiar de ejercicio o añade otro justo después.','Avisa si una serie parece un dedo de más.','Cronómetro de la sesión y guardado automático.'],alt:'Sesión de Torso · Fuerza en curso: press banca con barra, récord 82,5 kg × 5, última sesión y tres series apuntadas.'},
- {id:'record',h:['Bate tu','récord.'],k:'o',dato:{e:'1RM estimado · Press banca',v:'94,5',u:'kg',g:1},t:'Récords',d:'Tu mejor marca y el 1RM estimado de cada ejercicio, con su gráfica.',mas:['El récord se calcula por 1RM estimado, no solo por el peso.','La tendencia dice si vas subiendo.'],alt:'Detalle de press banca con barra: mejor marca 82,5 kg × 5, 1RM estimado 94,5 kg y la gráfica de su progresión.'},
- {id:'hoy',h:['Tu día,','de un vistazo.'],k:'c',dato:{e:'Entreno de hoy',v:'21',u:'series',s:'Torso · Fuerza · 9,9/10'},t:'Hoy',d:'El entreno, la nutrición y las tareas del día en una sola pantalla.',mas:['Peso, salud, diario y tareas de cada día en el mismo sitio.'],alt:'Inicio de la app: racha de 2 días, entreno de hoy Torso · Fuerza, nutrición del día y tareas.'},
- {id:'calendario',h:['Cada','entreno.'],k:'c',dato:{e:'Racha actual',v:'2',u:'días',s:'Octubre, marcado día a día'},t:'Constancia',d:'Cada entreno, marcado en el calendario. Y tu racha.',mas:['La racha celebra la continuidad; no castiga el descanso.'],alt:'Calendario mensual de octubre con los días entrenados marcados y la racha.'},
- {id:'rutinas',h:['Tu plan.','Cada día.'],k:'c',dato:{e:'Hecho esta semana',v:'2',u:'rutinas',s:'Pierna · Fuerza y Torso · Volumen'},t:'Rutinas',d:'Tu semana con la rutina de cada día; lo hecho, marcado.',mas:['Plantillas o tu propio plan, día a día.'],alt:'Vista de la semana: la rutina de cada día, las ya hechas con check y el día de descanso.'},
- {id:'nutricion',h:['Cada','caloría.'],k:'c',dato:{e:'Nutrición de hoy',v:'1.019',u:'kcal',b:36,s:'Objetivo: 2.850–3.150 kcal'},t:'Nutrición',d:'Calorías con rango, macros y cada comida del día.',mas:['Foto, galería, código de barras, a mano o repetir una comida.','10 análisis de IA al día; lo que propone, lo revisas tú.'],alt:'Nutrición de hoy: anillo de 1.019 kcal de un objetivo de 2.850 a 3.150, macros, peso corporal y el desayuno.'},
- {id:'peso',h:['Cada','kilo.'],k:'c',dato:{e:'Peso · media de 7 pesajes',v:'77,7',u:'kg',s:'Ha bajado 0,4 kg'},t:'Peso',d:'La media de tus pesajes y hacia dónde va la tendencia.',mas:[],alt:'Peso corporal: 77,7 kg de media de 7 pesajes, ha bajado 0,4 kg, con la gráfica de evolución.'},
- {id:'musculos',h:['Cada músculo,','puntuado.'],k:'o',dato:{e:'Dorsales',v:'Legionario',u:'',s:'5 de 13 músculos puntuados',oro:1},t:'Músculos',d:'Cada músculo, puntuado por escalones: de Iniciado a Titán.',mas:[],alt:'Progreso muscular por nivel: cinco de trece músculos puntuados y el escalón de cada uno.'}
+ {id:'sesion',h:'Apunta cada serie.',t:'Sesión',d:'Kilos y repeticiones de cada serie, con tu récord y la última sesión delante.',mas:['Desliza para cambiar de ejercicio o añade otro justo después.','Avisa si una serie parece un dedo de más.','Cronómetro de la sesión y guardado automático.'],alt:'Sesión de Torso · Fuerza en curso: press banca con barra, récord 82,5 kg × 5, última sesión y tres series apuntadas.'},
+ {id:'record',h:'Bate tu récord.',t:'Récords',d:'Tu mejor marca y el 1RM estimado de cada ejercicio, con su gráfica.',mas:['El récord se calcula por 1RM estimado, no solo por el peso.','La tendencia dice si vas subiendo.'],alt:'Detalle de press banca con barra: mejor marca 82,5 kg × 5, 1RM estimado 94,5 kg y la gráfica de su progresión.'},
+ {id:'hoy',h:'Tu día, de un vistazo.',t:'Hoy',d:'El entreno, la nutrición y las tareas del día en una sola pantalla.',mas:['Peso, salud, diario y tareas de cada día en el mismo sitio.'],alt:'Inicio de la app: racha de 2 días, entreno de hoy Torso · Fuerza, nutrición del día y tareas.'},
+ {id:'calendario',h:'Cada entreno.',t:'Constancia',d:'Cada entreno, marcado en el calendario. Y tu racha.',mas:['La racha celebra la continuidad; no castiga el descanso.'],alt:'Calendario mensual de octubre con los días entrenados marcados y la racha.'},
+ {id:'rutinas',h:'Tu plan. Cada día.',t:'Rutinas',d:'Tu semana con la rutina de cada día; lo hecho, marcado.',mas:['Plantillas o tu propio plan, día a día.'],alt:'Vista de la semana: la rutina de cada día, las ya hechas con check y el día de descanso.'},
+ {id:'nutricion',h:'Cada caloría.',t:'Nutrición',d:'Calorías con rango, macros y cada comida del día.',mas:['Foto, galería, código de barras, a mano o repetir una comida.','10 análisis de IA al día; lo que propone, lo revisas tú.'],alt:'Nutrición de hoy: anillo de 1.019 kcal de un objetivo de 2.850 a 3.150, macros, peso corporal y el desayuno.'},
+ {id:'peso',h:'Cada kilo.',t:'Peso',d:'La media de tus pesajes y hacia dónde va la tendencia.',mas:[],alt:'Peso corporal: 77,7 kg de media de 7 pesajes, ha bajado 0,4 kg, con la gráfica de evolución.'},
+ {id:'musculos',h:'Cada músculo, puntuado.',t:'Músculos',d:'Cada músculo, puntuado por escalones: de Iniciado a Titán.',mas:[],alt:'Progreso muscular por nivel: cinco de trece músculos puntuados y el escalón de cada uno.'}
 ];
 let zonaApp=0;
-const masHTML=z=>z.mas.length?`<span class="mas">${z.mas.map(m=>`<span>${esc(m)}</span>`).join('')}</span>`:'';
-$('#tabsApp').innerHTML=ZONAS.map((z,i)=>`<button class="fila-app" type="button" role="tab" id="tab-${z.id}" aria-selected="${i===0}" aria-controls="pantalla" tabindex="${i===0?0:-1}" data-z="${z.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${z.t}</span></button>`).join('');
-/* v9.2: el capítulo como en el tráiler (antetítulo numerado, titular de dos líneas y una tarjeta con un dato de la captura) */
-const CURVA='<svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M2 30 L18 26 L30 27 L44 20 L58 22 L72 15 L86 16 L100 9 L118 4"/></svg>';
-const capHTML=(z,i)=>`<span class="intro-ante${z.k==='o'?' oro':''}">${String(i+1).padStart(2,'0')} · ${esc(z.t)}</span><h2 class="titulo-cond"><span>${esc(z.h[0])}</span> <span class="${z.k==='o'?'clave-oro':'clave'}">${esc(z.h[1])}</span></h2><p class="d">${esc(z.d)}</p>${z.mas.length?`<ul class="mas">${z.mas.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}`;
-const datoHTML=d=>`<span>${esc(d.e)}</span><b class="${d.oro?'oro':''}">${esc(d.v)}${d.u?`<small>${esc(d.u)}</small>`:''}</b>${d.g?CURVA:''}${d.b?`<i class="barra"><i style="width:${d.b}%"></i></i>`:''}${d.s?`<em>${esc(d.s)}</em>`:''}`;
+$('#tabsApp').innerHTML=ZONAS.map((z,i)=>`<button class="fila-app" type="button" role="tab" id="tab-${z.id}" aria-selected="${i===0}" aria-controls="pantalla" tabindex="${i===0?0:-1}" data-z="${z.id}">${z.t}</button>`).join('');
+const capHTML=z=>`<h2>${esc(z.h)}</h2><p>${esc(z.d)}</p>${z.mas.length?`<ul>${z.mas.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}`;
 $('#pantalla').innerHTML=ZONAS.map((z,i)=>`<img loading="lazy" class="cap${i===0?' on':''}" data-src="assets/app/${z.id}.webp" alt="${esc(z.alt)}" width="600" height="1333" decoding="async"${i?' aria-hidden="true"':''}>`).join('');
 function verZona(i,foco){
   zonaApp=(i+ZONAS.length)%ZONAS.length;const z=ZONAS[zonaApp];
   $$('#tabsApp .fila-app').forEach((b,k)=>{const on=k===zonaApp;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&foco)b.focus()});
   $$('#pantalla .cap').forEach((im,k)=>{im.classList.toggle('on',k===zonaApp);if(k===zonaApp)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true')});
   $('#pantalla').setAttribute('aria-labelledby','tab-'+z.id);
-  $('#appPie').innerHTML=capHTML(z,zonaApp);const dt=$('#appDato');dt.innerHTML=datoHTML(z.dato);dt.classList.remove('entra');void dt.offsetWidth;dt.classList.add('entra');
+  $('#appPie').innerHTML=capHTML(z);
   const l=$('#tabsApp'),b=l.children[zonaApp];if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:reducido?'auto':'smooth'});
 }
 $('#tabsApp').onclick=e=>{const b=e.target.closest('.fila-app');if(b)verZona([...b.parentNode.children].indexOf(b))};
@@ -2357,7 +2294,6 @@ $('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],o
     <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
     <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
     <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p></div>`}).join('');
-if($('#romanos'))$('#romanos').innerHTML=['Inicio','Tu año','Ejercicios','Récords','Grupos musculares','Rutinas','Sesiones','Constancia','Comparar periodos','Peso corporal','Nutrición','Diario y salud','Calculadoras','Exportar a Excel','Ajustes'].map((a,i)=>`<div><b>${ROM[i]}</b><span>${a}</span></div>`).join('');
 
 /* ═════════════ Versiones, privacidad y menú «Más» ═════════════ */
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
@@ -2613,6 +2549,7 @@ const VERSIONES_WEB=[
   'N:Doce colores de acento y fondos clásicos.']}
 ];
 const TIPOS_V={N:['Nuevo','nuevo'],M:['Mejora','mejora'],A:['Arreglo','arreglo']};
+let verVer=6;
 const fVer=Object.assign({tipo:'',fuente:'web',q:''},leerLS('fVer',{}));
 function pintarVersiones(){
   guardarLS('fVer',fVer);
@@ -2620,17 +2557,17 @@ function pintarVersiones(){
   const web=VERSIONES_WEB.map(x=>({...x,origen:'web',items:x.p.map(s=>{const t=s[1]===':'&&TIPOS_V[s[0]]?s[0]:'N';return{t,txt:s[1]===':'?s.slice(2):s}})}));
   const app=nov.map(x=>({v:'',f:x.f,t:x.t,origen:'app',items:x.p.map(s=>({t:'',txt:s}))}));
   const todas=(fVer.fuente==='web'?web:fVer.fuente==='app'?app:[...web,...app]);
-  const cuenta={N:0,M:0,A:0};web.forEach(x=>x.items.forEach(i=>cuenta[i.t]++));
-  $('#versionesStats').innerHTML=`<div><b>${VERSIONES_WEB.length}</b><span>versiones de la web</span></div><div><b>${cuenta.N}</b><span>novedades</span></div><div><b>${cuenta.M}</b><span>mejoras</span></div><div><b>${cuenta.A}</b><span>arreglos</span></div><div><b>${nov.length}</b><span>entregas de la app</span></div>`;
-  $('#versionesFiltros').innerHTML=`<div class="segmento" id="vFuente" style="max-width:420px">${[['web','Web'],['app','App'],['todo','Todo']].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${fVer.fuente===k}">${n}</button>`).join('')}</div>
-    <div class="chips">${[['','Todo'],['N','Nuevo'],['M','Mejora'],['A','Arreglo']].map(([k,n])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${fVer.tipo===k}" ${fVer.fuente==='app'&&k?'disabled':''}>${k?`<i class="tipo-pt ${TIPOS_V[k][1]}"></i>`:''}${n}</button>`).join('')}</div>
-    <div class="campo busca" style="flex:1 1 220px;max-width:340px"><label for="vQ" class="sr">Buscar en el historial</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="vQ" class="input" type="search" value="${esc(fVer.q)}" placeholder="Buscar un cambio…" autocomplete="off"></div>`;
+  $('#versionesStats').textContent=`${VERSIONES_WEB.length} versiones de la web y ${nov.length} entregas de la app.`;
+  const op=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
+  $('#versionesFiltros').innerHTML=`<label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar en el historial</span><input id="vQ" type="search" value="${esc(fVer.q)}" placeholder="Buscar un cambio…" autocomplete="off"></label>
+    <label class="al-orden"><span class="s-salto">Dónde</span><select id="vFuente">${[['web','Web'],['app','App'],['todo','Web y app']].map(([k,n])=>op(k,n,fVer.fuente===k)).join('')}</select></label>
+    <label class="al-orden"><span class="s-salto">Tipo</span><select id="vTipo"${fVer.fuente==='app'?' disabled':''}>${[['','Todos los cambios'],['N','Nuevo'],['M','Mejora'],['A','Arreglo']].map(([k,n])=>op(k,n,fVer.tipo===k)).join('')}</select></label>`;
   const filtradas=todas.map(x=>({...x,items:x.items.filter(i=>(!fVer.tipo||i.t===fVer.tipo)&&(!q||norm(i.txt+' '+x.t).includes(q)))})).filter(x=>x.items.length);
-  $('#versionesWeb').innerHTML=filtradas.map((x,i)=>`<article class="version ${i===0&&x.origen==='web'&&x.v===VERSIONES_WEB[0].v?'ultima':''}">
-     <div class="v-marca ${x.origen}"><span class="num">${x.origen==='web'?'v'+x.v:'APP'}</span></div>
-     <details class="tarjeta v-cuerpo" ${i<2||q||fVer.tipo?'open':''}><summary><span class="v-fecha">${x.f.toUpperCase()}${x.origen==='web'&&x.v===VERSIONES_WEB[0].v?' · <b>ACTUAL</b>':''}${x.origen==='app'?' · NEFRALIS PARA ANDROID':''}</span><h3>${esc(x.t)}</h3><span class="v-cuenta">${x.items.length} ${x.items.length===1?'cambio':'cambios'}</span></summary>
-      <ul class="v-items">${x.items.map(it=>`<li>${it.t&&it.t!=='N'?`<span class="tipo ${TIPOS_V[it.t][1]}">${TIPOS_V[it.t][0]}</span>`:''}<span>${esc(it.txt)}</span></li>`).join('')}</ul></details></article>`).join('')||'<p class="tenue">Ningún cambio coincide con la búsqueda.</p>';
-  $('#versionesFiltros').onclick=e=>{const f=e.target.closest('[data-f]');if(f){fVer.fuente=f.dataset.f;if(f.dataset.f==='app')fVer.tipo='';pintarVersiones();return}const t=e.target.closest('[data-t]');if(t){fVer.tipo=t.dataset.t;pintarVersiones()}};
+  $('#versionesWeb').innerHTML=filtradas.slice(0,verVer).map(x=>`<article class="version"><header><b>${x.origen==='web'?'v'+x.v:'App'}</b><span>${x.f}</span></header>
+     <div><h2>${esc(x.t)}</h2><ul class="v-items">${x.items.map(it=>`<li>${esc(it.txt)}</li>`).join('')}</ul></div></article>`).join('')+(filtradas.length>verVer?'<button class="btn btn-sec" type="button" id="vMas">Ver más</button>':'')||'<p class="tenue">Ningún cambio coincide con la búsqueda.</p>';
+  $('#vFuente').onchange=e=>{fVer.fuente=e.target.value;if(fVer.fuente==='app')fVer.tipo='';verVer=6;pintarVersiones();$('#vFuente').focus()};
+  $('#vTipo').onchange=e=>{fVer.tipo=e.target.value;verVer=6;pintarVersiones();$('#vTipo').focus()};
+  if($('#vMas'))$('#vMas').onclick=()=>{verVer=999;pintarVersiones()};
   let tq=null;$('#vQ').oninput=e=>{fVer.q=e.target.value;clearTimeout(tq);tq=setTimeout(()=>{const p=e.target.selectionStart;pintarVersiones();const i=$('#vQ');i.focus();i.setSelectionRange(p,p)},200)};
 }
 alEntrar.versiones=pintarVersiones;
@@ -2653,22 +2590,22 @@ const PRIVACIDAD=[
 ];
 (function(){
   $('#privacidadTxt').innerHTML=PRIVACIDAD.map(([t,p],i)=>`<section class="ley" style="--i:${i}"><h2 class="sub">${esc(t)}</h2><p>${!CONTACTO?esc(p):esc(p).replace(esc(CONTACTO),`<span class="correo">${esc(CONTACTO)}</span> <button class="link-btn" type="button" data-copiar-correo>Copiar</button>`)}</p></section>`).join('')+
-   '<p class="nota" style="margin-top:20px">Última actualización: 16 de octubre de 2026. Texto pendiente de revisión legal.</p>';
+   '<p class="nota">Última actualización: 16 de octubre de 2026. Texto pendiente de revisión legal.</p>';
   $('#privacidadTxt').onclick=e=>{if(e.target.closest('[data-copiar-correo]'))copiarTexto(CONTACTO,'Correo copiado')};
 })();
 
 /* v8.2 · menú «Más»: desplegable agrupado en escritorio, hoja inferior en el móvil */
 const MAS_GRUPOS=[
-  ['Aprender',[['#aprende','libro','Aprende','Volumen, RIR, frecuencia y progresión'],['#taller','calc','Taller','1RM, discos por lado y descansos']]],
-  ['Nefralis',[['#marca','medalla','La marca','Manifiesto, origen y mentores'],['#precios','check','Precios','Qué incluye cada plan de la app'],['#versiones','resumen','Versiones','Qué ha cambiado en la web'],['#privacidad','libro','Privacidad','Qué se guarda y dónde']]],
-  ['Tú',[['perfil','nivel','Tus medidas','Sexo, peso y altura para tus niveles'],['apariencia','ajustes','Apariencia','Color y tamaño de letra']]]];
+  ['Aprender',[['#aprende','Aprende'],['#taller','Taller','1RM, discos, calorías y descansos']]],
+  ['Nefralis',[['#marca','La marca'],['#precios','Precios'],['#versiones','Versiones'],['#privacidad','Privacidad']]],
+  ['Tú',[['perfil','Tus medidas'],['apariencia','Apariencia']]]];
 function htmlMas(movil){
-  const extra=movil?[['Web',[['#atletas','rutina','Nefralis for Athletes','Planes de gimnasio para tu deporte'],['asistente','ia','Asistente','Pregunta por la app, rutinas o calorías'],['#app','pesa','La app','Qué hace y cómo conseguirla'],['#entrenadores','medalla','Entrenadores','El modo entrenador personal'],['#gimnasios','inicio','Gimnasios','Nefralis para tu centro']]]]:[];
-  return [...extra,...MAS_GRUPOS].map(([g,l])=>`<div class="mas-grupo"><span class="mas-g">${g}</span>${l.map(([h,k,t,d])=>{
-    const dentro=`<span class="ic">${svg(k)}</span><span class="mas-t"><b>${t}</b><small>${d}</small></span>`;
+  const extra=movil?[['Web',[['#atletas','Nefralis for Athletes'],['#app','La app'],['#entrenadores','Entrenadores'],['#gimnasios','Gimnasios'],['asistente','Asistente']]]]:[];
+  return [...extra,...MAS_GRUPOS].map(([g,l])=>`<div class="mas-grupo"><span class="mas-g">${g}</span>${l.map(([h,t,d])=>{
+    const dentro=t+(d?`<small>${d}</small>`:'');
     return h.startsWith('#')?`<a href="${h}" role="menuitem">${dentro}</a>`:`<button type="button" role="menuitem" data-mas="${h}">${dentro}</button>`}).join('')}</div>`).join('');
 }
-function accionMas(k){if(k==='perfil')abrirPerfil();if(k==='asistente'){const x=document.querySelector('.mu-asis');x&&x.click()}if(k==='apariencia')abrirPanel(true)}
+function accionMas(k){if(k==='perfil')abrirPerfil();if(k==='asistente')ASIS.abre();if(k==='apariencia')abrirPanel(true)}
 let masPop=null;
 function cerrarMasPop(){if(!masPop)return;masPop.remove();masPop=null;$('#masEscritorio').setAttribute('aria-expanded','false')}
 function abrirMas(){
@@ -2691,68 +2628,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&masPop){cerrarMasPo
 addEventListener('hashchange',cerrarMasPop);addEventListener('resize',cerrarMasPop);
 $('#masEscritorio').onclick=abrirMas;
 
-/* ═════════════ Movimiento ═════════════ */
-/* barra de progreso de lectura */
-(function(){return;   /* v8.7: la barra de lectura estaba oculta y medía la página en cada desplazamiento */
-  const b=document.createElement('div');b.className='progreso-lectura';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
-  const f=()=>{const h=document.documentElement.scrollHeight-innerHeight;b.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
-
-/* cifras que cuentan */
-function contar(raiz){return;   /* v8.7: las cifras ya no «cuentan» al aparecer (decoración y CPU al arrancar) */
-  if(reducido)return;$$('b',raiz).forEach(b=>{const t=b.textContent.trim();const m=t.match(/^([\d.,]+)(.*)$/);if(!m)return;
-  const fin=parseFloat(m[1].replace(/\./g,'').replace(',','.'));if(!isFinite(fin)||fin===0)return;const dec=(m[1].split(',')[1]||'').length,t0=performance.now(),dur=900;
-  const paso=n=>{const k=Math.max(0,Math.min(1,(n-t0)/dur)),v=fin*(1-Math.pow(1-k,3));b.textContent=v.toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[2];if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)})}
-const _pm=pintarModulos;pintarModulos=function(){_pm();contar($('#cifrasHero'))};
-
-/* busto que sigue al cursor y tarjetas con relieve */
-(function(){if(reducido||matchMedia('(hover:none)').matches)return;
-  const busto=$('.busto');
-  addEventListener('pointermove',e=>{if(vistaActual!=='inicio'||!busto)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;busto.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translate(${x*10}px,${y*8}px)`},{passive:true});
-  document.addEventListener('pointermove',e=>{const c=e.target.closest('.modulo,.plan,.insignia,.mentor');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    c.style.setProperty('--rx',(-y*6)+'deg');c.style.setProperty('--ry',(x*8)+'deg');c.style.setProperty('--mx',((x+.5)*100)+'%');c.style.setProperty('--my',((y+.5)*100)+'%')},{passive:true});
-  document.addEventListener('pointerout',e=>{const c=e.target.closest('.modulo,.plan,.insignia,.mentor');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}},{passive:true});
-})();
-
-/* onda al pulsar botones principales */
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn-pri,.p-btn');if(!b||reducido)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='onda';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';b.appendChild(s);setTimeout(()=>s.remove(),600)});
-
-/* las secciones largas aparecen al llegar (ya visibles si no hay observador) */
-(function(){if(reducido||!('IntersectionObserver' in window))return;
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  $$('.cabecera,.ritual,.origen,.manif-txt,.mentores').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('por-ver');io.observe(el)}});
-})();
-
-/* ═════════════ Planes destacados, métricas y series reales ═════════════ */
-function pintarDestacados(){
-  const ids=['w_ul4','a_ppl','w_manc','a_boxeo_saco'];
-  const l=ids.map(id=>PLANES.find(p=>p.id===id)).filter(Boolean);
-  $('#planesDestacados').innerHTML=l.map(p=>{const r=vistaPlan(p);return `<article class="tarjeta plan" data-p="${p.id}"><div class="plan-cab"><span class="pill ${p.app?'opc':'acc'}">${p.app?'Plantilla de la app':'Plan Nefralis web'}</span><span class="pill">${p.cat}</span></div>
-    <h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="plan-dias">${r.dias.map(d=>`<span><b>${esc(d.nombre)}</b><small>${d.ejs.length} ${d.tiempos?'técnicas':'ejercicios'}</small></span>`).join('')}</div>
-    <div class="fila-btns" style="margin-top:auto"><button class="btn btn-pri btn-peq" type="button" data-a="cargar">Usar este plan</button><button class="btn btn-sec btn-peq" type="button" data-a="app">${svg('copiar',2)}A la app</button></div></article>`}).join('');
-  const n=$('#planesDestacados').parentElement.querySelector('a[href="#planes"]');if(n)n.textContent=`Ver los ${PLANES.length} planes`;
-}
-$('#planesDestacados').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const pl=PLANES.find(x=>x.id===b.closest('[data-p]').dataset.p);if(!pl)return;
-  if(b.dataset.a==='cargar'){location.hash='rutinas';setTimeout(()=>cargarPlan(pl),0)}
-  if(b.dataset.a==='app')pasarAApp(vistaPlan(pl))};
-pintarDestacados();
-
-/* cómo leer las métricas (dossier, sección 35) */
-const METRICAS=[
- ['1RM estimado','Una estimación de tu máximo a una repetición, con la media de Epley y Brzycki y solo con series de 1 a 12 repeticiones.','Que equivale a una prueba máxima real. Puede variar varios kilos.','Los PR se marcan cuando tu 1RM estimado supera tu mejor marca anterior.'],
- ['Nivel de fuerza','Dónde está tu marca frente a estándares de gimnasio para tu sexo y peso corporal, en los 12 escalones de la app.','Un diagnóstico de lo que vales ni una comparación justa entre cuerpos distintos.','Cada ficha de la biblioteca enseña los diez umbrales con tu peso.'],
- ['Volumen','Las series de trabajo que haces por músculo y semana; los músculos que ayudan cuentan media serie.','Que más volumen siempre es mejor. Hay un punto a partir del cual cuesta recuperar.','El constructor marca un rango orientativo según tu objetivo y tu nivel.'],
- ['Tonelaje','La suma de kilos por repeticiones de una sesión o una semana. Sirve para ver tendencias.','Que puedas comparar ejercicios distintos o a dos personas por esa cifra.','El historial lo enseña por semanas.'],
- ['Racha y constancia','Los días o semanas seguidos en los que has entrenado. Una sesión registrada cuenta; una serie suelta, no.','Que descansar es fracasar. Un descanso planificado no rompe nada importante.','El mapa de constancia mira semanas, no días sueltos.'],
- ['Sugerencia de peso','Una propuesta basada en tu última sesión: si completaste el rango, sube; si no, mantén.','Una prescripción. Si un día no estás, quédate en el peso de siempre.','Es la doble progresión del modo Entrenar.']
-];
-if($('#metricas'))$('#metricas').innerHTML=METRICAS.map(([t,si,no,en])=>`<div class="tarjeta metrica"><h3>${t}</h3><p class="si">${si}</p><p class="no">${no}</p><p class="en">${en}</p></div>`).join('');
-
+/* ═════════════ Series reales de la semana ═════════════ */
 /* historial: series hechas por músculo en los últimos 7 días */
 function seriesReales(ses){
   const desde=Date.now()-7*864e5,vol=Object.fromEntries(GRUPOS.map(g=>[g,0]));
   ses.filter(s=>s.fin>=desde).forEach(s=>s.ejs.forEach(x=>{const e=CATID[x.id];if(!e)return;Object.entries(credito(e)).forEach(([g,w])=>{if(g in vol)vol[g]+=x.series.length*w})}));
   const max=Math.max(12,...Object.values(vol));
-  return `<div class="tarjeta" style="padding:18px"><span class="sub">Series esta semana</span>${mapaSVG({valores:valoresDeGrupos(vol,16)})}<div class="vol-lista">${GRUPOS.map(g=>`<div class="vol"><span>${g}</span><span class="pista"><span class="relleno" style="width:${vol[g]/max*100}%"></span></span><b>${fmt(vol[g],vol[g]%1?1:0)}</b></div>`).join('')}</div><p class="nota" style="margin-top:10px">Series registradas en los últimos 7 días, contadas igual que en el constructor.</p></div>`;
+  return `<section><span class="sub">Series esta semana</span>${mapaSVG({valores:valoresDeGrupos(vol,16)})}<div class="vol-lista">${GRUPOS.map(g=>`<div class="vol"><span>${g}</span><span class="pista"><span class="relleno" style="width:${vol[g]/max*100}%"></span></span><b>${fmt(vol[g],vol[g]%1?1:0)}</b></div>`).join('')}</div><p class="nota">Series registradas en los últimos 7 días, contadas igual que en el constructor.</p></section>`;
 }
 
 /* ═════════════ Mapa muscular (frente y espalda) ═════════════
@@ -2835,7 +2717,7 @@ function enlazarMapa(raiz,alPulsar){
 const cargarImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
 async function lienzoBase(){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  try{await document.fonts.load('700 60px Cinzel');await document.fonts.load('600 40px Manrope');await document.fonts.load('italic 500 40px "Cormorant Garamond"')}catch(e){}
+  try{await document.fonts.load('500 60px Jost, sans-serif');await document.fonts.load('500 40px Roboto, sans-serif');await document.fonts.load('italic 500 40px "Cormorant Garamond"')}catch(e){}
   c.fillStyle='#0E0F11';c.fillRect(0,0,W,H);
   try{const f=FONDOS.find(x=>x[0]===ap.fondo&&x[2])||FONDOS.find(x=>x[0]==='partenon');const img=await cargarImg(f[2]);const esc=Math.max(W/img.width,H/img.height);c.globalAlpha=.55;c.drawImage(img,(W-img.width*esc)/2,(H-img.height*esc)/2,img.width*esc,img.height*esc);c.globalAlpha=1}catch(e){}
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(14,15,17,.55)');g.addColorStop(.45,'rgba(14,15,17,.82)');g.addColorStop(1,'rgba(14,15,17,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -2845,21 +2727,21 @@ function textoAjustado(c,t,x,y,maxW,lh,maxL){const pal=String(t).split(' ');let 
 function firma(c,W,H){
   const [r,g,b]=hexRgb(ap.color);
   c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(72,H-118,46,4);
-  c.font='700 30px Cinzel, Georgia, serif';c.fillStyle='#E7E8EA';c.textAlign='left';c.fillText('NEFRALIS',72,H-72);
+  c.font='500 30px Jost, sans-serif';c.fillStyle='#E7E8EA';c.textAlign='left';c.fillText('NEFRALIS',72,H-72);
   c.font='italic 500 30px "Cormorant Garamond", Georgia, serif';c.fillStyle='#BCC0C6';c.textAlign='right';c.fillText('Don’t Be Afraid.',W-72,H-72);c.textAlign='left';
 }
 async function tarjetaRutina(r){
   const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='800 24px Manrope, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI RUTINA',72,110);
-  c.font='700 68px Cinzel, Georgia, serif';c.fillStyle='#F4ECDD';const nl=textoAjustado(c,r.nombre.toUpperCase(),72,190,W-144,78,2);
+  c.font='500 24px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI RUTINA',72,110);
+  c.font='500 68px Jost, sans-serif';c.fillStyle='#E7E8EA';const nl=textoAjustado(c,r.nombre.toUpperCase(),72,190,W-144,78,2);
   let y=190+nl*78+10;const a=analizar(r);
-  c.font='600 28px Manrope, sans-serif';c.fillStyle='#BCC0C6';c.fillText(`${r.dias.length} días · ${a.series} series por semana · ≈ ${a.media} min`,72,y);y+=56;
+  c.font='500 28px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.fillText(`${r.dias.length} días · ${a.series} series por semana · ≈ ${a.media} min`,72,y);y+=56;
   const cols=r.dias.length>3?2:1,colW=(W-144-(cols-1)*28)/cols;let col=0,yCol=[y,y];
   r.dias.forEach(d=>{const x=72+col*(colW+28);let yy=yCol[col];
     c.fillStyle='rgba(28,30,34,.88)';const alto=58+Math.min(d.ejs.length,7)*38+16;c.beginPath();c.roundRect?c.roundRect(x,yy,colW,alto,18):c.rect(x,yy,colW,alto);c.fill();
     c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillRect(x,yy,6,alto);
-    c.font='800 26px Manrope, sans-serif';c.fillStyle='#E7E8EA';c.fillText(d.nombre.toUpperCase().slice(0,26),x+26,yy+42);
-    c.font='500 24px Manrope, sans-serif';d.ejs.slice(0,7).forEach((x2,i)=>{const e=CATID[x2.id]||{n:''};c.fillStyle='#BCC0C6';
+    c.font='500 26px Roboto, sans-serif';c.fillStyle='#E7E8EA';c.fillText(d.nombre.toUpperCase().slice(0,26),x+26,yy+42);
+    c.font='400 24px Roboto, sans-serif';d.ejs.slice(0,7).forEach((x2,i)=>{const e=CATID[x2.id]||{n:''};c.fillStyle='#BCC0C6';
       const t=`${e.n}`;let s=t;while(c.measureText(s).width>colW-150&&s.length>4)s=s.slice(0,-2);if(s!==t)s+='…';c.fillText(s,x+26,yy+84+i*38);
       c.fillStyle='#E7E8EA';c.textAlign='right';c.fillText(d.tiempos?`${x2.series}×${tDesc(x2.trab||60)}`:`${x2.series}×${x2.reps[0]}–${x2.reps[1]}`,x+colW-22,yy+84+i*38);c.textAlign='left'});
     if(d.ejs.length>7){c.fillStyle='#8D939B';c.fillText(`+${d.ejs.length-7} más`,x+26,yy+84+7*38)}
@@ -2868,22 +2750,22 @@ async function tarjetaRutina(r){
 }
 async function tarjetaSesion(s){
   const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='800 24px Manrope, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText(new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).toUpperCase(),72,110);
-  c.font='700 76px Cinzel, Georgia, serif';c.fillStyle='#F4ECDD';const nl=textoAjustado(c,s.diaNombre.toUpperCase(),72,196,W-144,84,2);
+  c.font='500 24px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText(new Date(s.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).toUpperCase(),72,110);
+  c.font='500 76px Jost, sans-serif';c.fillStyle='#E7E8EA';const nl=textoAjustado(c,s.diaNombre.toUpperCase(),72,196,W-144,84,2);
   let y=196+nl*84+30;
   const dur=Math.max(1,Math.round((s.fin-s.inicio)/60000)),ser=s.ejs.reduce((a,x)=>a+x.series.length,0);
   const cifras=[[dur+' min','duración'],[String(ser),'series'],[Math.round(s.volumen||0).toLocaleString('es-ES')+' kg','volumen'],[String(s.prs?.length||0),'récords']];
   const cw=(W-144-3*20)/4;cifras.forEach(([n,t],i)=>{const x=72+i*(cw+20);c.fillStyle='rgba(28,30,34,.88)';c.beginPath();c.roundRect?c.roundRect(x,y,cw,130,18):c.rect(x,y,cw,130);c.fill();
-    c.font='800 38px Manrope, sans-serif';c.fillStyle='#E7E8EA';let tn=n;while(c.measureText(tn).width>cw-30&&tn.length>3)tn=tn.slice(0,-1);c.fillText(tn,x+20,y+64);c.font='600 22px Manrope, sans-serif';c.fillStyle='#8D939B';c.fillText(t,x+20,y+104)});
+    c.font='500 38px Roboto, sans-serif';c.fillStyle='#E7E8EA';let tn=n;while(c.measureText(tn).width>cw-30&&tn.length>3)tn=tn.slice(0,-1);c.fillText(tn,x+20,y+64);c.font='500 22px Roboto, sans-serif';c.fillStyle='#8D939B';c.fillText(t,x+20,y+104)});
   y+=170;
-  c.font='800 24px Manrope, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('EJERCICIOS',72,y);y+=20;
+  c.font='500 24px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('EJERCICIOS',72,y);y+=20;
   s.ejs.slice(0,9).forEach((x,i)=>{const e=CATID[x.id]||{n:x.id};const pr=(s.prs||[]).includes(x.id);const yy=y+i*72;
     c.fillStyle='rgba(28,30,34,.82)';c.beginPath();c.roundRect?c.roundRect(72,yy+12,W-144,60,14):c.rect(72,yy+12,W-144,60);c.fill();
-    c.font='700 26px Manrope, sans-serif';c.fillStyle='#E7E8EA';let n=e.n;while(c.measureText(n).width>560&&n.length>4)n=n.slice(0,-2);c.fillText(n,96,yy+51);
-    c.font='500 24px Manrope, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';const best=x.series.reduce((a,z)=>(rm(z.kg,z.reps)||0)>(rm(a.kg,a.reps)||0)?z:a,x.series[0]);
+    c.font='500 26px Roboto, sans-serif';c.fillStyle='#E7E8EA';let n=e.n;while(c.measureText(n).width>560&&n.length>4)n=n.slice(0,-2);c.fillText(n,96,yy+51);
+    c.font='400 24px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.textAlign='right';const best=x.series.reduce((a,z)=>(rm(z.kg,z.reps)||0)>(rm(a.kg,a.reps)||0)?z:a,x.series[0]);
     c.fillText((best.kg?fmtKg(best.kg)+' kg × ':'')+best.reps+(pr?'   PR':''),W-96,yy+51);c.textAlign='left';
     if(pr){c.fillStyle='#C9A96E';c.fillRect(72,yy+12,6,60)}});
-  if(s.nota){c.font='italic 500 34px "Cormorant Garamond", Georgia, serif';c.fillStyle='#F4ECDD';textoAjustado(c,`“${s.nota}”`,72,H-190,W-144,40,2)}
+  if(s.nota){c.font='italic 500 34px "Cormorant Garamond", Georgia, serif';c.fillStyle='#E7E8EA';textoAjustado(c,`“${s.nota}”`,72,H-190,W-144,40,2)}
   firma(c,W,H);return cv;
 }
 async function compartirImagen(cv,nombre){
@@ -2904,7 +2786,7 @@ function indiceBusqueda(){
   PLANES.forEach(p=>l.push({tipo:'Plan',t:p.n,d:p.cat+(p.app?' · plantilla de la app':''),ir:()=>{location.hash='rutinas';setTimeout(()=>{irSub('planes');verPlan(p)},60)}}));
   E.rutinas.forEach(r=>l.push({tipo:'Mi rutina',t:r.nombre,d:`${r.dias.length} días`,ir:()=>{location.hash='rutinas';setTimeout(()=>irSub('mis'),0)}}));
   PRINCIPIOS.forEach(p=>l.push({tipo:'Principio',t:p.t,d:p.r,ir:()=>{location.hash='aprende'}}));
-  GLOSARIO.forEach(([t,d])=>l.push({tipo:'Glosario',t,d,ir:()=>{location.hash='aprende';setTimeout(()=>{const i=$('#buscaGlos');i.value=t;pintarGlosario();i.scrollIntoView({block:'center'})},120)}}));
+  GLOSARIO.forEach(([t,d])=>l.push({tipo:'Glosario',t,d,ir:()=>{location.hash='aprende';setTimeout(()=>{const i=$('#buscaGlos');i.value=t;pintarGlosario();irPestana('pestApr','glosario');i.scrollIntoView({block:'center'})},120)}}));
   HERR.forEach(([id,,n])=>l.push({tipo:'Herramienta',t:n,d:'Taller',ir:()=>{herrSel=id;guardarLS('herr',id);location.hash='taller'}}));
   return l;
 }
@@ -2940,10 +2822,10 @@ const MESO=[
 function semanaMeso(r){if(!r?.meso?.inicio)return null;const s=Math.floor((Date.now()-r.meso.inicio)/(7*864e5));return s>=0&&s<5?s:s>=5?5:null}
 function tarjetaMeso(r){
   const s=semanaMeso(r);
-  return `<div class="tarjeta"><span class="sub">Progresión de 5 semanas</span>
+  return `<div class="an-parte"><span class="sub">Progresión de 5 semanas</span>
     <div class="meso">${MESO.map((m,i)=>`<div class="${s===i?'actual':s!=null&&i<s?'hecha':''}"><b>S${i+1}</b><span>${m.n}</span><small>RIR ${m.rir}</small></div>`).join('')}</div>
-    <p class="nota" style="margin-top:8px">${s==null?'Entrenar ajusta series y RIR cada semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
-    <div class="fila-btns" style="margin-top:10px">${s==null||s>=5?'<button class="btn btn-sec btn-peq" type="button" data-a="mesoIni">Empezar bloque hoy</button>':'<button class="link-btn" type="button" data-a="mesoFin">Quitar el bloque</button>'}</div></div>`;
+    <p class="nota">${s==null?'Entrenar ajusta series y RIR cada semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
+    <div class="fila-btns">${s==null||s>=5?'<button class="btn btn-sec btn-peq" type="button" data-a="mesoIni">Empezar bloque hoy</button>':'<button class="link-btn" type="button" data-a="mesoFin">Quitar el bloque</button>'}</div></div>`;
 }
 
 /* discos por lado y calentamiento */
@@ -2994,7 +2876,6 @@ function pintarTuSemana(){
       <div class="fila-btns">${enCurso?'<button class="btn btn-pri" type="button" data-ts="seguir">Continuar</button>':deHoy&&!hechos.has(hoy)?`<button class="btn btn-pri" type="button" data-ts="hoy">${svg('play',2)}Empezar</button>`:''}<a class="btn btn-sec" href="#rutinas">Mis rutinas</a></div></div>
     <div class="ts-semana">${DIAS_SEM.map((d,i)=>{const p=plan.find(x=>x.dia===i);return `<div class="${hechos.has(i)?'d-hecho':''} ${i===hoy?'d-hoy':''} ${p?'d-plan':''}"><span>${d}</span><i>${hechos.has(i)?'✓':''}</i><small>${p?esc(p.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
     <div class="ts-ult"><span class="etq">Constancia</span><b>${(n=>n===1?'1 semana seguida':n+' semanas seguidas')(semanasSeguidas())}</b><span class="tenue">con al menos una sesión. Descansar unos días no la rompe.</span>${ult?`<span class="etq" style="margin-top:8px">Última sesión</span><b>${esc(ult.diaNombre)}</b><span class="tenue">${new Date(ult.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})} · ${Math.round(ult.volumen||0).toLocaleString('es-ES')} kg</span>`:''}</div>
-    ${''&&ult?`<div class="ts-ult"><span class="etq">Última sesión</span><b>${esc(ult.diaNombre)}</b><span class="tenue">${new Date(ult.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})} · ${Math.round(ult.volumen||0).toLocaleString('es-ES')} kg${ult.prs?.length?` · ${ult.prs.length} ${ult.prs.length===1?'récord':'récords'}`:''}</span></div>`:''}
    </div>${tarjetaObjetivos()}`;
   cont.onclick=e=>{const b=e.target.closest('[data-ts]');if(!b)return;if(b.dataset.ts==='hoy'&&deHoy)empezarSesion(r,deHoy.id);if(b.dataset.ts==='seguir'){location.hash='rutinas';setTimeout(()=>irSub('entrenar'),0)}};
 }
@@ -3013,11 +2894,11 @@ function histCalendario(ses){
   const y=calMes.getFullYear(),m=calMes.getMonth(),d0=(new Date(y,m,1).getDay()+6)%7,dias=new Date(y,m+1,0).getDate();
   const porDia={};ses.forEach(s=>{const d=new Date(s.fin);if(d.getFullYear()===y&&d.getMonth()===m)(porDia[d.getDate()]=porDia[d.getDate()]||[]).push(s)});
   const nMes=Object.values(porDia).flat().length,vol=Object.values(porDia).flat().reduce((a,s)=>a+(s.volumen||0),0);
-  return `<div class="hist-cal tarjeta"><div class="cal-cab"><button class="icon-btn peq" type="button" data-cal="-1" aria-label="Mes anterior">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button>
+  return `<div class="hist-cal"><div class="cal-cab"><button class="icon-btn peq" type="button" data-cal="-1" aria-label="Mes anterior">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button>
      <h3>${(t=>t[0].toUpperCase()+t.slice(1))(calMes.toLocaleDateString('es-ES',{month:'long',year:'numeric'}))}</h3><button class="icon-btn peq" type="button" data-cal="1" aria-label="Mes siguiente">${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>
-    <p class="tenue" style="text-align:center">${nMes} ${nMes===1?'sesión':'sesiones'} · ${fmt(vol/1000,1)} t de volumen</p>
+    <p class="tenue">${nMes} ${nMes===1?'sesión':'sesiones'} · ${fmt(vol/1000,1)} t de volumen</p>
     <div class="cal-grande">${DIAS_SEM.map(d=>`<b>${d}</b>`).join('')}${'<span class="vacio"></span>'.repeat(d0)}${Array.from({length:dias},(_,i)=>{const l=porDia[i+1]||[];const es=y===hoy.getFullYear()&&m===hoy.getMonth()&&i+1===hoy.getDate();
-      return `<button type="button" class="${l.length?'con':''} ${es?'hoy':''}" data-dia="${i+1}" ${l.length?'':'disabled'}><span class="num">${i+1}</span>${l.length?`<small>${esc(l[0].diaNombre.split(' ')[0])}${l.length>1?' +'+(l.length-1):''}</small>${l.some(s=>s.prs?.length)?'<i class="pr-punto" title="Récord"></i>':''}`:''}</button>`}).join('')}</div>
+      return `<button type="button" class="${l.length?'con':''} ${es?'hoy':''}" data-dia="${i+1}" ${l.length?'':'disabled'}><span class="num">${i+1}</span>${l.length?`<small>${esc(l[0].diaNombre.split(' ')[0])}${l.length>1?' +'+(l.length-1):''}</small>${l.some(s=>s.prs?.length)?'<i class="pr-punto" title="Récord"></i>':''}`:''}</button>`}).join('')}${'<span class="vacio"></span>'.repeat((7-(d0+dias)%7)%7)}</div>
     <div id="calDet"></div></div>`;
 }
 /* récords */
@@ -3027,11 +2908,11 @@ function histRecords(ses){
   const top=Object.entries(best).sort((a,b)=>b[1].rm-a[1].rm).slice(0,9);
   const meses={};eventos.forEach(e=>{const k=new Date(e.t).toISOString().slice(0,7);meses[k]=(meses[k]||0)+1});
   const ks=Object.keys(meses).sort().slice(-12),mx=Math.max(1,...ks.map(k=>meses[k]));
-  return `${(E.objetivos||[]).length?`<div style="margin-bottom:14px"><span class="sub">Tus objetivos</span>${tarjetaObjetivos()}</div>`:'<p class="nota" style="margin-bottom:12px">Fija objetivos de fuerza desde la ficha de cualquier ejercicio.</p>'}<div class="salon">${top.map(([id,b],i)=>{const e=CATID[id]||{n:id,m:'Pecho'};return `<div class="tarjeta trofeo ${i<3?'podio p'+(i+1):''}"><span class="pos">${i+1}</span><img loading="lazy" src="${icono(e.m)}" alt=""><b>${esc(e.n)}</b><span class="rm num">${fmt(b.rm)} kg</span><small>${b.serie?fmtKg(b.serie.kg)+' × '+b.serie.reps:''} · ${new Date(b.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></div>`}).join('')||'<p class="tenue">Aún no hay series con peso.</p>'}</div>
-   <div class="hist-grid" style="margin-top:16px"><div class="tarjeta" style="padding:18px"><span class="sub">Récords por mes</span>
-     ${ks.length?`<div class="barras-mes">${ks.map(k=>`<div><i style="height:${meses[k]/mx*100}%"><span>${meses[k]}</span></i><small>${new Date(k+'-01').toLocaleDateString('es-ES',{month:'short'})}</small></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">Cuando superes una marca, aparecerá aquí.</p>'}</div>
-    <div class="tarjeta" style="padding:0;overflow:hidden"><div style="padding:16px 16px 6px"><span class="sub">Últimos récords</span></div>
-     ${eventos.slice(-12).reverse().map(e=>`<div class="pr-linea"><span>${esc(CATID[e.id]?.n||e.id)}</span><span class="num">${fmt(e.antes)} → <b>${fmt(e.rm)}</b> kg</span><small>${new Date(e.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})} · +${fmt((e.rm/e.antes-1)*100,1)} %</small></div>`).join('')||'<p class="tenue" style="padding:0 16px 16px">Todavía no has batido ninguna marca registrada.</p>'}</div></div>`;
+  return `${(E.objetivos||[]).length?`<div><span class="sub">Tus objetivos</span>${tarjetaObjetivos()}</div>`:'<p class="nota">Fija objetivos de fuerza desde la ficha de cualquier ejercicio.</p>'}<div class="marcas en2">${top.map(([id,b])=>{const e=CATID[id]||{n:id,m:'Pecho'};return `<div class="marca-f fija sin-g"><img loading="lazy" src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><small>${b.serie?fmtKg(b.serie.kg)+' kg × '+b.serie.reps+', ':''}${new Date(b.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></span><span class="rm">${fmt(b.rm)}<i>kg 1RM</i></span></div>`}).join('')||'<p class="tenue">Aún no hay series con peso.</p>'}</div>
+   <div class="hist-grid"><div><span class="sub">Récords por mes</span>
+     ${ks.length?`<div class="barras-mes">${ks.map(k=>`<div><i style="height:${meses[k]/mx*100}%"><span>${meses[k]}</span></i><small>${new Date(k+'-01').toLocaleDateString('es-ES',{month:'short'})}</small></div>`).join('')}</div>`:'<p class="tenue">Cuando superes una marca, aparecerá aquí.</p>'}</div>
+    <div><div><span class="sub">Últimos récords</span></div>
+     ${eventos.slice(-12).reverse().map(e=>`<div class="pr-linea"><span>${esc(CATID[e.id]?.n||e.id)}</span><span class="num">${fmt(e.antes)} → <b>${fmt(e.rm)}</b> kg</span><small>${new Date(e.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})} · +${fmt((e.rm/e.antes-1)*100,1)} %</small></div>`).join('')||'<p class="tenue">Todavía no has batido ninguna marca registrada.</p>'}</div></div>`;
 }
 /* comparar periodos */
 let cmpDias=leerLS('cmpDias',28);
@@ -3042,12 +2923,12 @@ function resumenPeriodo(ses,desde,hasta){
 }
 function histComparar(ses){
   const ahora=Date.now(),d=cmpDias*864e5,A=resumenPeriodo(ses,ahora-d,ahora+1),B=resumenPeriodo(ses,ahora-2*d,ahora-d);
-  const fila=(n,a,b,f=x=>fmt(x,0))=>{const df=a-b,pct=b?df/b*100:null;return `<tr><td>${n}</td><td class="n">${f(b)}</td><td class="n"><b>${f(a)}</b></td><td class="n ${df>0?'sube':df<0?'baja':''}">${df>0?'▲':df<0?'▼':'='} ${pct!=null&&isFinite(pct)?fmt(Math.abs(pct),0)+' %':df?f(Math.abs(df)):''}</td></tr>`};
-  return `<div class="fila-btns" style="margin-bottom:14px"><span class="tenue">Comparar</span><div class="segmento" id="cmpSel">${[[7,'Semana'],[28,'4 semanas'],[91,'Trimestre'],[365,'Año']].map(([n,t])=>`<button type="button" data-cmp="${n}" aria-pressed="${cmpDias===n}">${t}</button>`).join('')}</div><span class="tenue">con el periodo anterior</span></div>
-   <div class="hist-grid"><div class="tarjeta" style="padding:0;overflow:hidden"><table class="records-t comparar-t"><thead><tr><th>Métrica</th><th style="text-align:right">Antes</th><th style="text-align:right">Ahora</th><th style="text-align:right">Cambio</th></tr></thead><tbody>
+  const fila=(n,a,b,f=x=>fmt(x,0))=>{const df=a-b,pct=b?df/b*100:null;return `<tr><td>${n}</td><td class="n">${f(b)}</td><td class="n"><b>${f(a)}</b></td><td class="n ${df>0?'sube':df<0?'baja':''}">${df>0?'+':df<0?'−':'igual'}${pct!=null&&isFinite(pct)&&df?fmt(Math.abs(pct),0)+' %':df?f(Math.abs(df)):''}</td></tr>`};
+  return `<div class="fila-btns cmp-que"><span class="tenue">Comparar</span><div class="segmento" id="cmpSel">${[[7,'Semana'],[28,'4 semanas'],[91,'Trimestre'],[365,'Año']].map(([n,t])=>`<button type="button" data-cmp="${n}" aria-pressed="${cmpDias===n}">${t}</button>`).join('')}</div><span class="tenue">con el periodo anterior</span></div>
+   <div class="hist-grid"><div><table class="records-t comparar-t"><thead><tr><th>Métrica</th><th style="text-align:right">Antes</th><th style="text-align:right">Ahora</th><th style="text-align:right">Cambio</th></tr></thead><tbody>
      ${fila('Sesiones',A.n,B.n)}${fila('Días entrenados',A.dias,B.dias)}${fila('Series',A.series,B.series)}${fila('Volumen (kg)',A.volumen,B.volumen,x=>Math.round(x).toLocaleString('es-ES'))}${fila('Récords',A.prs,B.prs)}${fila('Minutos entrenando',A.min,B.min)}</tbody></table></div>
-    <div class="tarjeta" style="padding:18px"><span class="sub">Series por músculo</span><div class="vol-lista cmp-vol">${GRUPOS.map(g=>{const mx=Math.max(8,A.vol[g],B.vol[g]);return `<div class="vol"><span>${g}</span><span class="pista doble"><span class="relleno antes" style="width:${B.vol[g]/mx*100}%"></span><span class="relleno" style="width:${A.vol[g]/mx*100}%"></span></span><b>${fmt(A.vol[g],A.vol[g]%1?1:0)}</b></div>`}).join('')}</div>
-     <div class="leyenda"><span><i style="background:#7d8590"></i>periodo anterior</span><span><i style="background:var(--accent)"></i>este periodo</span></div></div></div>`;
+    <div><span class="sub">Series por músculo</span><div class="vol-lista cmp-vol">${GRUPOS.map(g=>{const mx=Math.max(8,A.vol[g],B.vol[g]);return `<div class="vol"><span>${g}</span><span class="pista doble"><span class="relleno antes" style="width:${B.vol[g]/mx*100}%"></span><span class="relleno" style="width:${A.vol[g]/mx*100}%"></span></span><b>${fmt(A.vol[g],A.vol[g]%1?1:0)}</b></div>`}).join('')}</div>
+     <div class="leyenda"><span><i class="antes"></i>periodo anterior</span><span><i style="background:var(--accent)"></i>este periodo</span></div></div></div>`;
 }
 /* peso corporal */
 function histPeso(){
@@ -3061,12 +2942,12 @@ function histPeso(){
       ${l.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.kg)}" r="3" style="fill:rgba(232,234,236,.35)"><title>${new Date(p.t).toLocaleDateString('es-ES')}: ${fmtKg(p.kg)} kg</title></circle>`).join('')}
       <polyline fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round" points="${medias.map(p=>`${x(p.t)},${y(p.kg)}`).join(' ')}"/></svg>`}
   const ult=l[l.length-1];
-  return `<div class="hist-grid"><div style="display:flex;flex-direction:column;gap:16px">
-     <div class="tarjeta" style="padding:18px"><span class="sub">Apuntar peso</span><form class="campos" id="pesoForm" style="margin-top:10px;align-items:flex-end"><div class="campo"><label for="pesoKg">Peso (kg)</label><input id="pesoKg" type="number" inputmode="decimal" step="0.1" min="30" max="250" value="${ult?ult.kg:E.perfil.peso}"></div><div class="campo"><label for="pesoF">Fecha</label><input id="pesoF" type="date" value="${new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)}"></div><button class="btn btn-pri" type="submit">Apuntar</button></form>
-      <p class="nota" style="margin-top:8px">Pésate en condiciones parecidas: al levantarte, antes de comer. Lo que cuenta es la media de 7 días, no el dato de un día.</p></div>
-     <div class="tarjeta" style="padding:18px"><span class="sub">Evolución</span>${graf||'<p class="tenue" style="margin-top:10px">Con dos pesajes empieza la gráfica.</p>'}<div class="leyenda"><span><i style="background:rgba(232,234,236,.35)"></i>pesajes</span><span><i style="background:var(--accent)"></i>media de 7 días</span></div></div></div>
-    <div style="display:flex;flex-direction:column;gap:16px"><div class="kpis peso-kpis"><div><b>${ult?fmt(medias[medias.length-1].kg,1):'—'}</b><span>media 7 días (kg)</span></div><div><b>${ritmo==null?'—':(ritmo>0?'+':'')+fmt(ritmo,2)}</b><span>kg por semana (4 sem.)</span></div><div><b>${l.length}</b><span>pesajes</span></div><div><b>${l.length>1?(ult.kg-l[0].kg>0?'+':'')+fmt(ult.kg-l[0].kg,1):'—'}</b><span>desde el primero</span></div></div>
-     <div class="tarjeta" style="padding:0;overflow:hidden"><div style="padding:16px 16px 6px"><span class="sub">Últimos pesajes</span></div>${l.slice(-10).reverse().map(p=>`<div class="pr-linea peso-l"><span>${new Date(p.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</span><b class="num">${fmtKg(p.kg)} kg</b><button class="link-btn" type="button" data-borrar-peso="${p.t}" aria-label="Borrar pesaje">Borrar</button></div>`).join('')||'<p class="tenue" style="padding:0 16px 16px">Sin pesajes todavía.</p>'}</div></div></div>`;
+  return `<div class="hist-grid"><div class="hist-col">
+     <div><span class="sub">Apuntar peso</span><form class="campos" id="pesoForm"><div class="campo"><label for="pesoKg">Peso (kg)</label><input id="pesoKg" type="number" inputmode="decimal" step="0.1" min="30" max="250" value="${ult?ult.kg:E.perfil.peso}"></div><div class="campo"><label for="pesoF">Fecha</label><input id="pesoF" type="date" value="${new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)}"></div><button class="btn btn-pri" type="submit">Apuntar</button></form>
+      <p class="nota">Pésate en condiciones parecidas: al levantarte, antes de comer. Lo que cuenta es la media de 7 días, no el dato de un día.</p></div>
+     <div><span class="sub">Evolución</span>${graf||'<p class="tenue">Con dos pesajes empieza la gráfica.</p>'}<div class="leyenda"><span><i style="background:rgba(232,234,236,.35)"></i>pesajes</span><span><i style="background:var(--accent)"></i>media de 7 días</span></div></div></div>
+    <div class="hist-col"><div class="kpis peso-kpis"><div><b>${ult?fmt(medias[medias.length-1].kg,1):'—'}</b><span>media 7 días (kg)</span></div><div><b>${ritmo==null?'—':(ritmo>0?'+':'')+fmt(ritmo,2)}</b><span>kg por semana (4 sem.)</span></div><div><b>${l.length}</b><span>pesajes</span></div><div><b>${l.length>1?(ult.kg-l[0].kg>0?'+':'')+fmt(ult.kg-l[0].kg,1):'—'}</b><span>desde el primero</span></div></div>
+     <div><div><span class="sub">Últimos pesajes</span></div>${l.slice(-10).reverse().map(p=>`<div class="pr-linea peso-l"><span>${new Date(p.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</span><b class="num">${fmtKg(p.kg)} kg</b><button class="link-btn" type="button" data-borrar-peso="${p.t}" aria-label="Borrar pesaje">Borrar</button></div>`).join('')||'<p class="tenue">Sin pesajes todavía.</p>'}</div></div></div>`;
 }
 function pintarHistOtra(ses){
   const cont=RC().querySelector('#histOtra');if(!cont)return;
@@ -3155,9 +3036,9 @@ const GUIAS=[
   ['Cada cuánto','Muchas personas la hacen cada 4–8 semanas; el bloque de 5 semanas del editor la incluye al final.'],
   ['Después','Vuelve a tu rutina normal. Muchas veces la primera semana tras la descarga trae marcas nuevas.']]}
 ];
-$('#guias').innerHTML=GUIAS.map((g,i)=>`<button type="button" class="tarjeta guia" data-guia="${i}"><span class="ic">${svg(g.ic)}</span><span><b>${g.t}</b><small>${g.r}</small></span><span class="guia-n">${g.pasos.length} pasos</span></button>`).join('');
+$('#guias').innerHTML=GUIAS.map((g,i)=>`<button type="button" class="guia" data-guia="${i}"><b>${g.t}</b><span>${g.r}</span><small>${g.pasos.length} pasos</small></button>`).join('');
 $('#guias').onclick=e=>{const b=e.target.closest('[data-guia]');if(!b)return;const g=GUIAS[+b.dataset.guia];
-  abrirDialogo({titulo:'Guía',ancho:'640px',cuerpo:`<h2 class="guia-tit">${g.t}</h2><p class="tenue">${g.r}</p><ol class="guia-pasos">${g.pasos.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol><p class="nota">Orientaciones generales. Si tienes una lesión o una condición médica, consulta antes con un profesional.</p>`})};
+  abrirDialogo({titulo:g.t,ancho:'680px',cuerpo:`<p class="tenue">${g.r}</p><ol class="guia-pasos">${g.pasos.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol><p class="nota">Orientaciones generales. Si tienes una lesión o una condición médica, consulta antes con un profesional.</p>`})};
 
 /* sesión libre: sin rutina, añadiendo ejercicios sobre la marcha */
 function empezarLibre(){
@@ -3231,7 +3112,7 @@ function fijarObjetivo(id){
 function tarjetaObjetivos(){
   const l=E.objetivos||[];if(!l.length)return '';
   return `<div class="objetivos">${l.map(o=>{const e=CATID[o.id]||{n:o.id,m:'Pecho'},pr=progresoObjetivo(o);
-    return `<div class="tarjeta objetivo ${pr.hecho?'hecho':''}"><img loading="lazy" src="${icono(e.m)}" alt=""><div><b>${esc(e.n)}</b><div class="obj-barra"><i style="width:${pr.p*100}%"></i></div>
+    return `<div class="objetivo ${pr.hecho?'hecho':''}"><img loading="lazy" src="${icono(e.m)}" alt=""><div><b>${esc(e.n)}</b><div class="obj-barra"><i style="width:${pr.p*100}%"></i></div>
       <small>${pr.hecho?'Objetivo conseguido. Fija otro cuando quieras.':pr.actual?`${fmt(pr.actual)} de ${fmtKg(o.kg)} kg${pr.semanas?` · a tu ritmo, unas ${pr.semanas} semanas`:' · sigue sumando sesiones para estimar el plazo'}`:`Sin registros todavía · objetivo ${fmtKg(o.kg)} kg`}</small></div>
       <button class="icon-btn peq" type="button" data-quitar-obj="${o.id}" aria-label="Quitar objetivo">${svg('cerrar',2)}</button></div>`}).join('')}</div>`;
 }
@@ -3280,27 +3161,27 @@ function histAnio(ses){
   const A=datosAnio(ses,sel);if(!A)return '<p class="tenue">Sin sesiones este año.</p>';
   const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const mx=Math.max(1,...A.porMes);
-  return `<div class="fila-btns" style="justify-content:space-between;margin-bottom:12px">${anios.length>1?`<div class="segmento">${anios.map(a=>`<button type="button" data-anio="${a}" aria-pressed="${a===sel}">${a}</button>`).join('')}</div>`:'<span></span>'}<button class="btn btn-sec btn-peq" type="button" data-anio-img>${svg('descargar',2)}Imagen de tu año</button></div>
-   <div class="anio">
-    <div class="anio-hero tarjeta"><span class="etq">Tu ${A.anio}</span><b class="anio-n num">${A.dias}</b><span>${A.dias===1?'día entrenando':'días entrenando'}</span><p class="tenue">${A.n} sesiones · ${fmt(A.horas,0)} horas</p></div>
-    <div class="anio-c tarjeta"><span class="etq">Has levantado</span><b class="num">${fmt(A.ton,1)} t</b><p>${equivalencia(A.ton)}</p></div>
-    <div class="anio-c tarjeta"><span class="etq">Mejor racha</span><b class="num">${A.racha} ${A.racha===1?'día':'días'}</b><p>${A.racha===1?'sin días seguidos todavía':'seguidos entrenando'}</p></div>
-    ${A.ej?`<div class="anio-c tarjeta"><span class="etq">Tu ejercicio</span><b>${esc(CATID[A.ej.id]?.n||'')}</b><p>${A.ej.series} series en el año</p></div>`:''}
-    ${A.grupo?`<div class="anio-c tarjeta"><span class="etq">El músculo que más trabajaste</span><b>${A.grupo}</b><p>contando las series de todo el año</p></div>`:''}
-    <div class="anio-c tarjeta"><span class="etq">Tu mes</span><b>${MES[A.mes][0].toUpperCase()+MES[A.mes].slice(1)}</b><p>${A.nMes} sesiones</p><div class="anio-meses">${A.porMes.map((n,i)=>`<i style="height:${n/mx*100}%" class="${i===A.mes?'on':''}" title="${MES[i]}: ${n}"></i>`).join('')}</div></div>
-    ${A.hora?`<div class="anio-c tarjeta"><span class="etq">Sueles entrenar</span><b>${A.hora}</b><p>la franja en la que más sesiones has hecho</p></div>`:''}
-    ${A.saltos.length?`<div class="anio-c tarjeta anio-saltos"><span class="etq">Tus mayores saltos</span>${A.saltos.map(([id,a,b])=>`<div><span>${esc(CATID[id]?.n||id)}</span><span class="num">${fmt(a)} → <b>${fmt(b)}</b> kg</span><small class="sube">+${fmt((b/a-1)*100,0)} %</small></div>`).join('')}</div>`:''}
-   </div>`;
+  const fila=(q,v,d)=>`<div><dt>${q}</dt><dd>${v}<small>${d}</small></dd></div>`;
+  return `<div class="anio"><div class="anio-hero"><b class="num">${A.dias}</b><h2>${A.dias===1?'día entrenando':'días entrenando'} en ${A.anio}</h2><p>${A.n} sesiones y ${fmt(A.horas,0)} horas</p>
+     <div class="anio-meses" aria-hidden="true">${A.porMes.map((n,i)=>`<span class="${i===A.mes?'on':''}"><i style="height:${n/mx*100}%"></i>${MES[i][0].toUpperCase()}</span>`).join('')}</div>
+     <div class="fila-btns">${anios.length>1?`<div class="segmento">${anios.map(a=>`<button type="button" data-anio="${a}" aria-pressed="${a===sel}">${a}</button>`).join('')}</div>`:''}<button class="btn btn-sec" type="button" data-anio-img>Imagen de tu año</button></div></div>
+    <dl class="anio-l">${fila('Has levantado',fmt(A.ton,1)+' t',equivalencia(A.ton))}
+     ${fila('Mejor racha',A.racha+(A.racha===1?' día':' días'),A.racha===1?'sin días seguidos todavía':'seguidos entrenando')}
+     ${A.ej?fila('Tu ejercicio',esc(CATID[A.ej.id]?.n||''),A.ej.series+' series en el año'):''}
+     ${A.grupo?fila('El músculo que más trabajaste',A.grupo,'contando las series de todo el año'):''}
+     ${fila('Tu mes',MES[A.mes][0].toUpperCase()+MES[A.mes].slice(1),A.nMes+' sesiones')}
+     ${A.hora?fila('Sueles entrenar',A.hora,'la franja en la que más sesiones has hecho'):''}
+     ${A.saltos.map(([id,a,b],i)=>fila(i?'':'Tus mayores saltos',esc(CATID[id]?.n||id),`de ${fmt(a)} a ${fmt(b)} kg, +${fmt((b/a-1)*100,0)} %`)).join('')}</dl></div>`;
 }
 async function tarjetaAnio(A){
   const {cv,c,W,H}=await lienzoBase();const [ra,ga,ba]=hexRgb(ap.color);
-  c.font='800 26px Manrope, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI AÑO EN NEFRALIS',72,120);
-  c.font='700 200px Cinzel, Georgia, serif';c.fillStyle='#F4ECDD';c.fillText(String(A.anio),60,320);
+  c.font='500 26px Roboto, sans-serif';c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillText('MI AÑO EN NEFRALIS',72,120);
+  c.font='500 200px Jost, sans-serif';c.fillStyle='#E7E8EA';c.fillText(String(A.anio),60,320);
   const filas=[[`${A.dias}`,'días entrenando'],[`${fmt(A.ton,1)} t`,equivalencia(A.ton)],[`${A.racha}`,'días seguidos, mi mejor racha'],[A.ej?CATID[A.ej.id]?.n||'':'—','mi ejercicio'],[A.grupo||'—','el músculo que más trabajé']];
   filas.forEach(([n,t],i)=>{const y=430+i*150;c.fillStyle='rgba(28,30,34,.85)';c.beginPath();c.roundRect?c.roundRect(72,y,W-144,124,20):c.rect(72,y,W-144,124);c.fill();
     c.fillStyle=`rgb(${ra},${ga},${ba})`;c.fillRect(72,y,6,124);
-    c.font='800 52px Manrope, sans-serif';c.fillStyle='#E7E8EA';let s=n;while(c.measureText(s).width>W-220&&s.length>4)s=s.slice(0,-2);c.fillText(s,104,y+66);
-    c.font='500 26px Manrope, sans-serif';c.fillStyle='#BCC0C6';c.fillText(t,104,y+104)});
+    c.font='500 52px Roboto, sans-serif';c.fillStyle='#E7E8EA';let s=n;while(c.measureText(s).width>W-220&&s.length>4)s=s.slice(0,-2);c.fillText(s,104,y+66);
+    c.font='400 26px Roboto, sans-serif';c.fillStyle='#BCC0C6';c.fillText(t,104,y+104)});
   firma(c,W,H);return cv;
 }
 
@@ -3310,7 +3191,7 @@ function aplicarAcces(){document.documentElement.style.setProperty('--escala',ap
   $$('#escalaSel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===ap.escala));const q=$('#quietoSel');if(q)q.checked=!!ap.quieto}
 (function(){const cuerpo=$('.panel-cuerpo');if(!cuerpo)return;const d=document.createElement('div');
   d.innerHTML=`<span class="sub">Lectura</span><div class="segmento" id="escalaSel" style="margin-top:14px">${[[.9,'Pequeño'],[1,'Normal'],[1.1,'Grande'],[1.2,'Muy grande']].map(([e,n])=>`<button type="button" data-e="${e}" aria-pressed="false">${n}</button>`).join('')}</div>
-   <label class="tenue" style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="quietoSel"> Reducir movimiento (sin brasas, rayos ni transiciones)</label>`;
+   <label class="tenue" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="quietoSel"> Reducir movimiento (sin brasas, rayos ni transiciones)</label>`;
   cuerpo.appendChild(d);
   $('#escalaSel').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;ap.escala=+b.dataset.e;guardarLS('escala',ap.escala);aplicarAcces()};
   $('#quietoSel').onchange=e=>{ap.quieto=e.target.checked;guardarLS('quieto',ap.quieto);aplicarAcces();toast(ap.quieto?'Movimiento reducido':'Movimiento normal')};
@@ -3350,12 +3231,12 @@ function pintarTest(){
   let orden=TEST.map((_,i)=>i).sort(()=>Math.random()-.5),i=0,aciertos=0,respondida=false;
   const pinta=()=>{
     if(i>=orden.length){const pct=aciertos/TEST.length;const m=Math.max(mejor??0,aciertos);guardarLS('testMejor',m);
-      cont.innerHTML=`<div class="test-fin"><span class="etq">Resultado</span><b class="num">${aciertos} / ${TEST.length}</b><p class="tenue">${pct===1?'Perfecto. Ya sabes más que la mayoría del gimnasio.':pct>=.7?'Muy bien. Repasa las que fallaste en los principios de arriba.':'Buen comienzo: los principios de arriba lo explican con calma.'}</p><p class="nota">Tu mejor marca: ${m} / ${TEST.length}</p><button class="btn btn-pri" type="button" data-t="otra">Repetir el test</button></div>`;
+      cont.innerHTML=`<div class="test-fin"><span class="etq">Resultado</span><b class="num">${aciertos} / ${TEST.length}</b><p class="tenue">${pct===1?'Perfecto. Ya sabes más que la mayoría del gimnasio.':pct>=.7?'Muy bien. Repasa las que fallaste en Principios.':'Buen comienzo: Principios lo explica con calma.'}</p><p class="nota">Tu mejor marca: ${m} / ${TEST.length}</p><button class="btn btn-pri" type="button" data-t="otra">Repetir el test</button></div>`;
       if(pct>=.7&&intensidad())celebrar(cont);return}
     const [p,ops,ok,exp]=TEST[orden[i]];respondida=false;
-    cont.innerHTML=`<div class="test-cab"><span class="etq">Pregunta ${i+1} de ${TEST.length}</span><span class="etq" id="testAc">${aciertos} aciertos${mejor!=null?` · tu mejor marca ${mejor}`:''}</span></div><div class="pp-barra"><i style="width:${i/TEST.length*100}%;background:var(--accent)"></i></div>
+    cont.innerHTML=`<div class="test-cab"><span class="etq">Pregunta ${i+1} de ${TEST.length}</span><span class="etq" id="testAc">${aciertos} aciertos${mejor!=null?` · tu mejor marca ${mejor}`:''}</span></div><div class="pp-barra"><i style="width:${i/TEST.length*100}%"></i></div>
       <h3 class="test-p">${p}</h3><div class="test-ops">${ops.map((o,k)=>[o,k]).sort(()=>Math.random()-.5).map(([o,k])=>`<button type="button" class="opcion" data-o="${k}">${o}</button>`).join('')}</div><p class="test-exp" id="testExp" hidden></p>
-      <div class="fila-btns" style="justify-content:flex-end"><button class="btn btn-pri" type="button" data-t="sig" hidden>${i===orden.length-1?'Ver resultado':'Siguiente'}</button></div>`;
+      <div class="fila-btns"><button class="btn btn-pri" type="button" data-t="sig" hidden>${i===orden.length-1?'Ver resultado':'Siguiente'}</button></div>`;
   };
   cont.onclick=e=>{const o=e.target.closest('[data-o]');
     if(o&&!respondida){respondida=true;const [,,ok,exp]=TEST[orden[i]];const k=+o.dataset.o;if(k===ok)aciertos++;const ac=$('#testAc',cont);if(ac)ac.textContent=`${aciertos} ${aciertos===1?'acierto':'aciertos'}${mejor!=null?` · tu mejor marca ${mejor}`:''}`;
@@ -3411,26 +3292,25 @@ function clipEditor(a,r,d,i,cambiado){
     const nuevos=copiaProfunda(ejs).filter(x=>CATID[x.id]||x.propio).map(x=>{nuevosIds(x);delete x.ss;
       if(d.tiempos&&!x.trab){x.trab=CATID[x.id]?.box?.tr||60;x.seg=true;x.reps=[x.trab,x.trab]}return x});
     if(!nuevos.length){toast('No hay nada que pegar');return true}
-    d.ejs.push(...nuevos);cambiado();toast(`Pegado en ${d.nombre}: ${nuevos.length} ${nuevos.length===1?'ejercicio':'ejercicios'}`);celebrar(.5,.6,.45);return true}
+    d.ejs.push(...nuevos);cambiado();toast(`Pegado en ${d.nombre}: ${nuevos.length} ${nuevos.length===1?'ejercicio':'ejercicios'}`);return true}
   if(a==='pegarDia'&&CLIP){const dias=CLIP.tipo==='dia'?[CLIP.datos]:CLIP.tipo==='rutina'?CLIP.datos.dias:[];
     const sitio=7-r.dias.length;if(sitio<=0){toast('Máximo siete días');return true}
     const nuevos=copiaProfunda(dias).slice(0,sitio).map(nuevosIds);r.dias.push(...nuevos);cambiado();
-    toast(nuevos.length===1?`Día pegado: ${nuevos[0].nombre}`:`${nuevos.length} días pegados`);celebrar(.5,.7,.5);return true}
+    toast(nuevos.length===1?`Día pegado: ${nuevos[0].nombre}`:`${nuevos.length} días pegados`);return true}
   return false;
 }
 function pegarRutinaClip(){if(!CLIP||CLIP.tipo!=='rutina')return;const r=nuevosIds(copiaProfunda(CLIP.datos));
   r.nombre=(CLIP.nombre||r.nombre||'Rutina')+(E.rutinas.some(x=>x.nombre===CLIP.nombre)?' (copia)':'');r.creada=Date.now();
-  E.rutinas.push(r);if(!E.activa)E.activa=r.id;guardar();toast('Rutina pegada en Mis rutinas');celebrar();if(subRut!=='mis')irSub('mis');else pintarMis();pintarModulos()}
+  E.rutinas.push(r);if(!E.activa)E.activa=r.id;guardar();toast('Rutina pegada en Mis rutinas');if(subRut!=='mis')irSub('mis');else pintarMis();}
 
 /* dock flotante con lo que hay copiado */
 function pintarDock(saltar){let el=$('#clipDock');
   if(!CLIP){el&&el.remove();return}
   if(!el){el=document.createElement('div');el.id='clipDock';el.className='clip-dock';el.setAttribute('role','status');document.body.appendChild(el)}
-  el.innerHTML=`<span class="ic">${svg('copiar',2)}</span><span class="txt"><small>${CLIP_TIPOS[CLIP.tipo].toUpperCase()} COPIADO</small><b>${esc(resumenClip(CLIP))}</b></span>
+  el.innerHTML=`<span class="txt"><small>Copiado: ${CLIP_TIPOS[CLIP.tipo].toLowerCase()}</small><b>${esc(resumenClip(CLIP))}</b></span>
     <button type="button" class="link-btn" data-clip="ver">Pegar</button><button type="button" class="icon-btn peq" data-clip="x" aria-label="Vaciar el portapapeles">${svg('cerrar',2)}</button>`;
   el.onclick=e=>{const b=e.target.closest('[data-clip]');if(!b)return;if(b.dataset.clip==='x'){vaciarClip();return}
     location.hash='rutinas';irSub(CLIP.tipo==='rutina'?'mis':(rutinaEnEdicion()?'crear':'pegar'));toast(CLIP.tipo==='rutina'?'Pulsa «Pegar» arriba de tus rutinas':rutinaEnEdicion()?'Usa «Pegar aquí» en el día que quieras':'Abre una rutina para pegarlo en un día')};
-  if(saltar&&!reducido){el.classList.remove('salta');void el.offsetWidth;el.classList.add('salta')}
 }
 
 /* ───────── pestaña Pegar ───────── */
@@ -3470,7 +3350,6 @@ function pintarPegar(){
   const ed=rutinaEnEdicion();
   RC().innerHTML=`<div class="pegar-grid">
     <div class="tarjeta pegar-zona ${textoPegar.trim()?'con-texto':''}">
-      <h2>Pega tu rutina</h2>
       <p class="tenue">Un ejercicio por línea. Las líneas que acaban en dos puntos son días. También vale el código de la app.</p>
       <label class="sr" for="pgTxt">Texto de la rutina</label>
       <textarea class="input" id="pgTxt" rows="9" spellcheck="false" placeholder="Torso:\nPress banca 4x8\nRemo con barra 4x10\nElevaciones laterales 3x15">${esc(textoPegar)}</textarea>
@@ -3478,31 +3357,29 @@ function pintarPegar(){
         <div class="chips">${EJEMPLOS_PEGAR.map(([n],i)=>`<button type="button" class="chip" data-ej="${i}">${n}</button>`).join('')}</div>
         ${textoPegar?'<button type="button" class="link-btn" data-a="limpiarPg">Borrar</button>':''}
       </div>
-      <p class="nota">Ctrl+V funciona en cualquier pestaña de Rutinas.</p>
+      <p class="nota"><button type="button" class="discreto" data-a="pgJson">Abrir un archivo .json</button></p>
     </div>
-    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="tarjeta pegar-vacio"><div class="pv-demo" aria-hidden="true"><span></span><span></span><span></span></div><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
+    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="pegar-vacio"><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
       :err?`<div class="tarjeta pegar-vacio"><h3>Todavía no</h3><p class="aviso">${err}</p></div>`
-      :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue" style="font-size:13.5px">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
+      :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
         <div class="campo" style="margin-top:12px"><label for="pgNom">Nombre de la rutina</label><input id="pgNom" maxlength="60" value="${esc(res.nombre||leerLS('pgNom','')||(res.dias.length===1?res.dias[0].nombre:'Rutina pegada'))}"></div>
         <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img loading="lazy" src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
         <div class="fila-btns" style="margin-top:14px;justify-content:flex-end">${ed?`<button class="btn btn-sec btn-peq" type="button" data-a="pgAnadir" ${ed.r.dias.length>=7?'disabled':''}>Añadir a “${esc(ed.r.nombre.slice(0,20))}”</button>`:''}<button class="btn btn-sec btn-peq" type="button" data-a="pgCopiar">${svg('copiar',2)}Al portapapeles</button><button class="btn btn-pri" type="button" data-a="pgCrear">${svg('check',2)}Crear rutina</button></div></div>`}
     </div></div>
-   <section class="bloques-sec"><div class="cabecera" style="margin:32px 0 12px"><h2>Bloques rápidos</h2>
-     <p>Cópialos y usa «Pegar aquí» en el día que quieras.</p></div>
-    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="tarjeta bloque-r" style="--i:${i}"><img loading="lazy" src="assets/ilustraciones/${b.ils}.webp" alt="" aria-hidden="true"><h3>${b.n}</h3><p class="tenue">${b.d}</p>
-      <ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul>
-      <button class="btn btn-sec btn-peq" type="button" data-bloque="${i}">${svg('copiar',2)}Copiar bloque</button></article>`}).join('')}</div></section>`;
+   <section class="bloques-sec"><h2>Bloques rápidos</h2><p class="tenue">Cópialos y usa «Pegar aquí» en el día que quieras.</p>
+    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="bloque-r"><h3>${b.n}</h3><ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul><button class="link-btn" type="button" data-bloque="${i}">Copiar</button></article>`}).join('')}</div></section>`;
   const ta=$('#pgTxt');let tt=null;
   ta.oninput=()=>{textoPegar=ta.value;guardarLS('textoPegar',textoPegar);clearTimeout(tt);tt=setTimeout(()=>{const p=ta.selectionStart;pintarPegar();const n=$('#pgTxt');n.focus();n.setSelectionRange(p,p)},300)};
   const nom=$('#pgNom');if(nom)nom.oninput=()=>guardarLS('pgNom',nom.value);
   RC().onclick=e=>{const ej=e.target.closest('[data-ej]');if(ej){textoPegar=EJEMPLOS_PEGAR[+ej.dataset.ej][1];guardarLS('textoPegar',textoPegar);guardarLS('pgNom','');pintarPegar();return}
-    const bl=e.target.closest('[data-bloque]');if(bl){const b=BLOQUES[+bl.dataset.bloque];copiarAlClip('ej',b.ejs.map(ejDeBloque).filter(Boolean),b.n);bl.innerHTML=svg('check',2)+'Copiado';bl.classList.add('copiado');return}
+    const bl=e.target.closest('[data-bloque]');if(bl){const b=BLOQUES[+bl.dataset.bloque];copiarAlClip('ej',b.ejs.map(ejDeBloque).filter(Boolean),b.n);bl.textContent='Copiado';bl.classList.add('copiado');return}
     const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
     if(a==='limpiarPg'){textoPegar='';guardarLS('textoPegar','');guardarLS('pgNom','');pintarPegar();return}
+    if(a==='pgJson'){$('#fileImport').click();return}
     if(!res)return;
     const nombre=($('#pgNom')?.value||'').trim()||'Rutina pegada';
     if(a==='pgCrear'){const r={id:uid(),nombre,creada:Date.now(),cfg:Object.assign({},CFG_PLAN,{dias:res.dias.length}),dias:res.dias};
-      E.rutinas.push(r);if(!E.activa)E.activa=r.id;textoPegar='';guardarLS('textoPegar','');guardarLS('pgNom','');guardar();toast(`Rutina creada: ${nombre}`);celebrar();irSub('mis');pintarModulos()}
+      E.rutinas.push(r);if(!E.activa)E.activa=r.id;textoPegar='';guardarLS('textoPegar','');guardarLS('pgNom','');guardar();toast(`Rutina creada: ${nombre}`);irSub('mis');}
     if(a==='pgCopiar')copiarAlClip('rutina',{id:uid(),nombre,dias:res.dias,cfg:Object.assign({},CFG_PLAN,{dias:res.dias.length})},nombre);
     if(a==='pgAnadir'&&ed){const sitio=7-ed.r.dias.length;ed.r.dias.push(...res.dias.slice(0,sitio));if(ed.nueva)E.borrador=ed.r;textoPegar='';guardarLS('textoPegar','');guardar();toast('Días añadidos a tu rutina');irSub('crear')}
   };
@@ -3527,85 +3404,13 @@ function celebrar(fx=.5,fy=.45,escala=1){const k=intensidad()*escala;if(!k)retur
 
 pintarDock();
 
-/* ═════════════ v4.0 · Efectos: aurora, luz, títulos vivos, entradas, demo de pegar ═════════════ */
+/* ═════════════ Movimiento: qué se permite y la barra superior al bajar ═════════════
+   v10: fuera el telón, la aurora, la luz del cursor, el imán de los botones y las entradas en cascada. */
 const sinMovimiento=()=>reducido||!!ap.quieto;
 const conRaton=matchMedia('(hover:hover) and (pointer:fine)').matches;
-
-/* telón con el nombre, solo la primera vez de cada sesión (y solo si no se ha visto la intro) */
-(function(){let visto=false;try{visto=sessionStorage.getItem('nef_telon')==='1';sessionStorage.setItem('nef_telon','1')}catch(e){visto=true}
-  if(visto||sinMovimiento()||document.documentElement.classList.contains('con-umbral'))return;const t=document.createElement('div');t.className='telon';t.setAttribute('aria-hidden','true');t.innerHTML='<span>NEFRALIS</span>';
-  document.body.appendChild(t);const fuera=()=>t.remove();t.onclick=fuera;setTimeout(fuera,1900)})();
-
-/* aurora del acento detrás de todo */
-(function(){const a=document.createElement('div');a.className='aurora';a.setAttribute('aria-hidden','true');a.innerHTML='<i></i><i></i><i></i>';document.body.prepend(a)})();
-
-/* luz que sigue al cursor y foco en la tarjeta de debajo */
-(function(){if(!conRaton)return;const luz=document.createElement('div');luz.className='luz-cursor';luz.setAttribute('aria-hidden','true');document.body.appendChild(luz);
-  let x=0,y=0,pend=false,ultima=null;
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;
-    const c=e.target.closest?.('.tarjeta');if(c!==ultima){ultima&&ultima.classList.remove('foco');ultima=c;c&&c.classList.add('foco')}
-    if(c){const r=c.getBoundingClientRect();c.style.setProperty('--fx',(x-r.left)+'px');c.style.setProperty('--fy',(y-r.top)+'px')}
-    if(sinMovimiento()){luz.classList.remove('on');return}
-    if(!pend){pend=true;requestAnimationFrame(()=>{luz.style.transform=`translate(${x}px,${y}px)`;luz.classList.add('on');pend=false})}},{passive:true});
-  document.addEventListener('pointerleave',()=>luz.classList.remove('on'));
-})();
-
-/* botones principales con un poco de imán */
-(function(){if(!conRaton)return;
-  document.addEventListener('pointermove',e=>{const b=e.target.closest?.('.btn-pri');if(!b||sinMovimiento())return;const r=b.getBoundingClientRect();
-    b.style.translate=`${((e.clientX-r.left)/r.width-.5)*6}px ${((e.clientY-r.top)/r.height-.5)*5}px`},{passive:true});
-  document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.btn-pri');if(b&&!b.contains(e.relatedTarget))b.style.translate=''},{passive:true});
-})();
-
-/* barra superior al bajar (v6.6: sin botón de volver arriba) */
 (function(){const tb=$('.topbar');const f=()=>tb.classList.toggle('bajado',scrollY>12);addEventListener('scroll',f,{passive:true});f()})();
 
-/* títulos que entran palabra a palabra (los fijos de la página) */
-(function(){if(window.__NEF_LANG&&window.__NEF_LANG!=='es')return;   /* v9.3: en otro idioma el título va entero, para traducirlo como frase */
-$$('.cabecera h1,.cabecera h2,.cierre h2').forEach(h=>{if(h.children.length||!h.textContent.trim())return;
-  let w=0;h.innerHTML=h.textContent.trim().split(/(\s+)/).map(p=>/^\s+$/.test(p)?p:`<span class="palabra" style="--w:${w++}">${esc(p)}</span>`).join('');h.classList.add('titulo-vivo')})})();
-
-/* entradas al bajar: al llegar a cada sección, sus piezas suben en cascada.
-   Están visibles desde el principio; la animación solo se dispara al verlas. */
-const SEL_RV='.modulos>*,.cifras-hero>*,.pasos-pasar>*,.planes>*,.ritual>*,.mentores>*,.principios>*,.guias>*,.metricas>*,.mitos>*,.vitrina>*,.bloques>*,.lista-rutinas>*,.rejilla-ej>*,.demo-pegar>*,.faq>*,.origen>*,.romanos>*';
-const ioRv='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;ioRv.unobserve(el);
-  if(el.matches('.titulo-vivo')){el.classList.add('entra');return}
-  const her=[...el.parentElement.children].filter(x=>x.dataset.rvp==='1');const i=Math.max(0,her.indexOf(el));el.style.setProperty('--rv',Math.min(i,8));el.classList.add('rv-on')}),{rootMargin:'0px 0px -6% 0px'}):null;
-function prepararEntradas(){if(!ioRv||sinMovimiento())return;const raiz=$('.vista.activa');if(!raiz)return;
-  $$(SEL_RV,raiz).forEach(el=>{if(el.dataset.rvp)return;el.dataset.rvp='1';ioRv.observe(el)});
-  $$('.titulo-vivo:not(.entra)',raiz).forEach(h=>ioRv.observe(h))}
-{const _irA=irA;irA=function(v,o){_irA(v,o);requestAnimationFrame(prepararEntradas)}}
-
-/* indicador deslizante bajo la pestaña de Rutinas */
-function moverSubInd(){const t=$('#subRut');if(!t||!t.offsetParent)return;let ind=$('.sub-ind',t);if(!ind){ind=document.createElement('span');ind.className='sub-ind';ind.setAttribute('aria-hidden','true');t.appendChild(ind)}
-  const b=$('button[aria-selected="true"]',t);if(!b){ind.style.width=0;return}ind.style.width=(b.offsetWidth-24)+'px';ind.style.transform=`translateX(${b.offsetLeft+12}px)`}
-{const _pr=pintarRutinas;pintarRutinas=function(){_pr();requestAnimationFrame(moverSubInd)}}
-addEventListener('resize',moverSubInd);
-
-/* figuras estoicas en los módulos de Inicio */
-{const ILS=['escudo','estadisticas','entrenamiento','resumen'];const _pm2=pintarModulos;pintarModulos=function(){_pm2();
-  $$('#modulos .modulo').forEach((m,i)=>{if(!$('.ils',m))m.insertAdjacentHTML('beforeend',`<img class="ils" src="assets/ilustraciones/${ILS[i%ILS.length]}.webp" alt="" aria-hidden="true" loading="lazy">`)})}}
-
-/* demo de Inicio: una nota que se escribe sola y se convierte en rutina */
-(function(){const nota=$('#dpNota'),filas=$('#dpFilas');if(!nota||!filas)return;
-  const guion=[['Torso:',null],['Press banca 4x8','press_banca_barra'],['Remo con barra 4x10','remo_barra'],['- Elevaciones laterales 3x15','elevaciones_laterales'],['Dominadas x4','dominadas'],['Curl martillo 3x12','curl_martillo']];
-  const fila=([txt,id])=>{const e=CATID[id];if(!e)return '';const s=(txt.match(/(\d+)\s*x/i)||txt.match(/x\s*(\d+)/i)||[0,3])[1];
-    return `<div class="dp-fila"><img loading="lazy" src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><small>${esc(e.m)} · ${s} series</small></span><span class="ok">✓</span></div>`};
-  const estatico=()=>{nota.innerHTML=esc(guion.map(g=>g[0]).join('\n'));filas.innerHTML=guion.filter(g=>g[1]).map(fila).join('')};
-  if(sinMovimiento()){estatico();return}
-  estatico();let corriendo=false;
-  const ciclo=async()=>{if(corriendo)return;corriendo=true;const espera=ms=>new Promise(r=>setTimeout(r,ms));
-    while(true){if(vistaActual!=='inicio'||document.hidden){await espera(800);continue}
-      nota.innerHTML='<span class="cursor" aria-hidden="true"></span>';filas.innerHTML='';let escrito='';
-      for(const g of guion){for(const ch of g[0]+'\n'){escrito+=ch;nota.innerHTML=esc(escrito)+'<span class="cursor" aria-hidden="true"></span>';await espera(ch==='\n'?260:38)}
-        if(g[1]){filas.insertAdjacentHTML('beforeend',fila(g))}}
-      await espera(4200)}};
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(ciclo,3500)}});io.observe(nota);
-})();
-requestAnimationFrame(prepararEntradas);
-{const b=$('#irPegarInicio');if(b)b.onclick=e=>{e.preventDefault();location.hash='rutinas';setTimeout(()=>irSub('pegar'),0)}}
-
-/* ═════════════ v5.0 · Presentación, barra, polvo de mármol, capturas, escalones y redes ═════════════ */
+/* ═════════════ v5.0 · Redes, escalones y descargas ═════════════ */
 
 /* Redes de Nefralis. Un perfil sin `url` se enseña como «Próximamente». */
 const REDES=[
@@ -3632,130 +3437,14 @@ VISTAS.push('cuenta');
 /* ───────── redes ───────── */
 (function(){
   $$('[data-redes="iconos"]').forEach(c=>{c.innerHTML=REDES.filter(r=>r.url).map(r=>`<a class="red-ic" data-red="${r.id}" href="${r.url}" target="_blank" rel="noopener" aria-label="${r.n} de Nefralis (${r.u})" title="${r.n} · ${r.u}">${r.ic}</a>`).join('')});
-  $$('[data-redes="tarjetas"]').forEach(c=>{c.innerHTML=REDES.map(r=>r.url
-    ?`<a class="red-t rv8" data-red="${r.id}" href="${r.url}" target="_blank" rel="noopener"><span class="ic">${r.ic}</span><div><h3>${r.n}</h3><span class="usuario">${r.u}</span></div><p>${r.d}</p><span class="ir">Abrir ${r.n} ${FLECHA_FUERA}</span></a>`
-    :`<div class="red-t pronto rv8" data-red="${r.id}"><span class="ic">${r.ic}</span><div><h3>${r.n}</h3><span class="usuario">Próximamente</span></div><p>${r.d}</p></div>`).join('')});
-  const v=$('#videos');if(v)v.innerHTML=VIDEOS.map(([id,t],i)=>`<a class="video-t rv8" style="--rk:${i}" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener" aria-label="Ver en YouTube: ${esc(t)}"><img src="assets/videos/${id}.webp" alt="" loading="lazy" width="360" height="640"><i aria-hidden="true"></i><span>${esc(t)}</span></a>`).join('');
+  $$('[data-redes="texto"]').forEach(c=>{c.innerHTML=REDES.filter(r=>r.url).map(r=>`<a class="enlace" href="${r.url}" target="_blank" rel="noopener">${r.n}, ${r.u}</a>`).join(' ')});
+  const v=$('#videos');if(v)v.innerHTML=VIDEOS.map(([id,t],i)=>`<a class="video-t" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener" aria-label="Ver en YouTube: ${esc(t)}"><img src="assets/videos/${id}.webp" alt="" loading="lazy" width="360" height="640"><span>${esc(t)}</span></a>`).join('');
 })();
 
-/* ───────── barra: portada, progreso de lectura ───────── */
-(function(){
-  const prog=$('#naveProgreso');let pend=false;
-  const f=()=>{pend=false;   /* v8.7: sin barra de progreso (estaba oculta): ya no mide la página */
-    document.body.classList.toggle('en-portada',vistaActual==='inicio'&&scrollY<innerHeight*.55)};
-  const pide=()=>{if(!pend){pend=true;requestAnimationFrame(f)}};
-  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);
-  {const _irA=irA;irA=function(v,o){_irA(v,o);pide();setTimeout(pide,80)}}
-  $('#pieBuscar')&&($('#pieBuscar').onclick=()=>abrirBuscador());
-})();
-
-/* ───────── vídeo de la presentación ───────── */
-(function(){
-  const v=$('#introVideo');if(!v)return;
-  let visible=true;const quiereSonar=()=>!sinMovimiento()&&!tapada();
-  const ajusta=()=>{if(quiereSonar()&&visible&&vistaActual==='inicio'&&!document.hidden){const p=v.play();p&&p.catch(()=>{})}else v.pause()};
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;ajusta()},{threshold:.05}).observe(v);
-  document.addEventListener('visibilitychange',ajusta);document.addEventListener('nefralis:umbral',ajusta);
-  {const _irA=irA;irA=function(x,o){_irA(x,o);ajusta()}}
-  ajusta();
-  $('#introBaja').onclick=e=>{e.preventDefault();($('.trailer-sec')||document.body).scrollIntoView({behavior:sinMovimiento()?'auto':'smooth'})};
-})();
-
-/* ───────── polvo de mármol en toda la web ─────────
-   Motas doradas y marfil a tres profundidades que suben despacio, se apartan del cursor
-   y aceleran con el scroll. Se para si la pestaña no se ve. */
-(function(){
-  const cv=$('#polvo');if(cv)cv.remove();return;   /* v8.3: sin partículas (ruido y CPU) */const cx=cv.getContext('2d');
-  let W=0,H=0,P=[],mx=-9999,my=-9999,vs=0,ys=scrollY,t0=performance.now(),vivo=true;
-  function tam(){const dpr=Math.min(devicePixelRatio||1,1.75);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.min(130,Math.round(W*H/16000));P=[];
-    for(let i=0;i<n;i++){const z=Math.random();P.push({x:Math.random()*W,y:Math.random()*H,z:.3+z*.7,r:.5+z*1.5,f:Math.random()*6.28,oro:Math.random()<.42,vx:0,vy:0})}}
-  function frame(t){
-    requestAnimationFrame(frame);if(!vivo||ap.quieto||tapada())return;
-    const T=(t-t0)/1000,k=Math.min(intensidad(),1.5);
-    const dy=scrollY-ys;ys=scrollY;vs+=(dy-vs)*.2;
-    cx.clearRect(0,0,W,H);if(k<=0)return;
-    const [ar,ag,ab]=hexRgb(ap.color);
-    for(const p of P){
-      const ddx=p.x-mx,ddy=p.y-my,d2=ddx*ddx+ddy*ddy;
-      if(d2<19600){const d=Math.sqrt(d2)||1,fz=(1-d/140)*.9;p.vx+=ddx/d*fz;p.vy+=ddy/d*fz}
-      p.vx*=.93;p.vy*=.93;
-      p.x+=Math.sin(T*.25+p.f)*.16*p.z+p.vx;
-      p.y+=-(.1+.22*p.z)-vs*.12*p.z+p.vy;
-      if(p.y<-8){p.y=H+8;p.x=Math.random()*W}else if(p.y>H+8){p.y=-8;p.x=Math.random()*W}
-      if(p.x<-8)p.x=W+8;else if(p.x>W+8)p.x=-8;
-      const al=(.16+.34*Math.sin(T*.9+p.f*2.3)**2)*p.z*k;
-      if(p.z>.8){const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
-        g.addColorStop(0,p.oro?`rgba(201,169,110,${al*.9})`:`rgba(${ar},${ag},${ab},${al*.7})`);g.addColorStop(1,'rgba(0,0,0,0)');
-        cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*5,0,6.283);cx.fill()}
-      cx.fillStyle=p.oro?`rgba(226,198,140,${al})`:`rgba(244,236,221,${al})`;
-      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
-  }
-  addEventListener('resize',tam);tam();
-  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}},{passive:true});
-  document.addEventListener('pointerleave',()=>{mx=my=-9999});
-  document.addEventListener('visibilitychange',()=>{vivo=!document.hidden});
-  requestAnimationFrame(frame);
-})();
-
-/* ───────── capturas reales de la app (Play Store) ───────── */
-const CAPTURAS=[
- ['02','Sesión','Apunta','cada serie.','Sesión en curso de «Torso · Fuerza»: tu récord (82,5 kg × 5), lo que hiciste la última vez, las series ya apuntadas y el cronómetro de la sesión.'],
- ['03','Récords','Bate tu','récord.','Detalle del press banca: mejor marca de 82,5 kg × 5, 1RM estimado de 94,5 kg y la gráfica de progresión con su tendencia.'],
- ['04','Constancia','Cada','entreno.','Vista mensual del inicio: el calendario con los días entrenados, la racha y debajo el entreno y la nutrición de hoy.'],
- ['05','Rutinas','Tu plan.','Cada día.','Rutinas en «Vista Calzada»: la semana con la rutina de cada día, las ya hechas con su marca y el día de hoy señalado.'],
- ['06','Nutrición','Cada','caloría.','Nutrición del día: anillo de calorías, barras de proteínas, hidratos y grasas, peso corporal y las comidas registradas.'],
- ['08','Peso','Cada','kilo.','Peso corporal: peso actual (media de 7 pesajes), tendencia y la gráfica de evolución de agosto a noviembre.'],
- ['07','Músculos','Cada músculo,','puntuado.','Progreso muscular por nivel: los músculos puntuados, tu top 3 y cada uno con su escalón y su barra de progreso.'],
- ['01','Inicio','Tu día,','de un vistazo.','Inicio en vista diaria: racha, el entreno de hoy con su puntuación, la nutrición del día y las tareas hechas.']
-];
-(function(){
-  const c=$('#carrete');if(!c)return;const pts=$('#carretePuntos');
-  c.innerHTML=CAPTURAS.map(([f,k,a,b],i)=>`<button class="cap" type="button" data-i="${i}"><span class="cap-movil"><img src="assets/capturas/${f}.webp" alt="Captura de Nefralis: ${k}" loading="lazy" width="480" height="1067"></span><span class="cap-pie"><small>${String(i+1).padStart(2,'0')} · ${k}</small><b>${a} <em>${b}</em></b></span><span class="sr">Ver en grande</span></button>`).join('');
-  pts.innerHTML=CAPTURAS.map(()=>'<i></i>').join('');
-  const caps=$$('.cap',c),puntos=$$('i',pts);let centro=-1,pend=false;
-  function mide(){pend=false;const r=c.getBoundingClientRect(),mid=r.left+r.width/2;let mejor=0,dm=1e9;
-    caps.forEach((el,i)=>{const b=el.getBoundingClientRect(),d=(b.left+b.width/2-mid)/b.width;const a=Math.min(1,Math.abs(d)/1.6);
-      el.style.setProperty('--d',Math.max(-1,Math.min(1,d/1.6)).toFixed(3));el.style.setProperty('--a',a.toFixed(3));if(Math.abs(d)<dm){dm=Math.abs(d);mejor=i}});
-    if(mejor!==centro){centro=mejor;caps.forEach((el,i)=>el.classList.toggle('centro',i===centro));puntos.forEach((p,i)=>p.classList.toggle('on',i===centro))}}
-  const pide=()=>{if(!pend){pend=true;requestAnimationFrame(mide)}};
-  c.addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);
-  const irCap=i=>{i=Math.max(0,Math.min(caps.length-1,i));const el=caps[i];c.scrollTo({left:el.offsetLeft-(c.clientWidth-el.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})};
-  $('#carreteAntes').onclick=()=>irCap(centro-1);$('#carreteDespues').onclick=()=>irCap(centro+1);
-  c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){irCap(centro+1);e.preventDefault()}if(e.key==='ArrowLeft'){irCap(centro-1);e.preventDefault()}});
-  c.addEventListener('click',e=>{const b=e.target.closest('.cap');if(!b)return;const i=+b.dataset.i;if(i!==centro){irCap(i);return}
-    const [f,k,a,bb,d]=CAPTURAS[i];abrirDialogo({titulo:`${k} · ${a} ${bb}`,ancho:'760px',cuerpo:`<div class="visor-cap"><img loading="lazy" src="assets/capturas/${f}.webp" alt="Captura de Nefralis: ${k}"><div><p>${d}</p><p class="nota" style="margin-top:12px">Captura real de Nefralis para Android, con los datos de una cuenta de ejemplo.</p><div class="fila-btns" style="margin-top:18px"><a class="btn btn-pri btn-peq" href="#app" data-cerrar>Recorrer la app</a></div></div></div>`})});
-  /* arrastrar con el ratón */
-  let ax=null,sl=0,movido=false;
-  c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;ax=e.clientX;sl=c.scrollLeft;movido=false});
-  addEventListener('pointermove',e=>{if(ax==null)return;const d=e.clientX-ax;if(Math.abs(d)>6){movido=true;c.style.scrollSnapType='none';c.scrollLeft=sl-d}});
-  addEventListener('pointerup',()=>{if(ax==null)return;ax=null;c.style.scrollSnapType='';if(movido){const i=centro;setTimeout(()=>irCap(i),0)}});
-  c.addEventListener('click',e=>{if(movido){e.stopPropagation();e.preventDefault();movido=false}},true);
-  {const _ai=alEntrar.inicio;alEntrar.inicio=()=>{_ai&&_ai();requestAnimationFrame(mide)}}
-  requestAnimationFrame(()=>{const el=caps[1];c.scrollLeft=el.offsetLeft-(c.clientWidth-el.offsetWidth)/2;mide()});
-})();
+$('#pieBuscar')&&($('#pieBuscar').onclick=()=>abrirBuscador());
 
 /* ───────── los doce escalones (LigaNefralis.kt) ───────── */
 const ESCALONES=[['iniciado','Iniciado'],['aprendiz','Aprendiz'],['discipulo','Discípulo'],['hoplita','Hoplita'],['legionario','Legionario'],['centurion','Centurión'],['gladiador','Gladiador'],['espartano','Espartano'],['pretoriano','Pretoriano'],['heroe','Héroe'],['semidios','Semidiós'],['titan','Titán']];
-(function(){
-  const o=$('#escalones'),pie=$('#escalonPie');if(!o)return;
-  o.innerHTML=ESCALONES.map(([id,n],i)=>`<li class="escalon" tabindex="0" data-i="${i}" style="--n:${i}"><b>${n}</b><img data-src="assets/escalones/${id}.webp" alt="Figura del escalón ${n}" loading="lazy"><span class="peana" data-n="${ROM[i]}"></span></li>`).join('');
-  const els=$$('.escalon',o);let fijo=null,auto=0,t=null;
-  const pon=i=>{els.forEach((e,k)=>e.classList.toggle('on',k===i));pie.innerHTML=i==null?'':`<b>${ROM[i]} · ${ESCALONES[i][1].toUpperCase()}</b>Escalón ${i+1} de 12`};
-  o.addEventListener('pointerover',e=>{const el=e.target.closest('.escalon');if(el){fijo=+el.dataset.i;pon(fijo)}});
-  o.addEventListener('focusin',e=>{const el=e.target.closest('.escalon');if(el){fijo=+el.dataset.i;pon(fijo)}});
-  o.addEventListener('pointerleave',()=>{fijo=null});
-  /* si nadie toca, la luz sube sola por la escalera */
-  const paso=()=>{if(fijo==null&&vistaActual==='inicio'&&!document.hidden){pon(auto);auto=(auto+1)%12}};
-  new IntersectionObserver(es=>{clearInterval(t);if(es[0].isIntersecting&&!sinMovimiento()){paso();t=setInterval(paso,1500)}},{threshold:.3}).observe(o);
-  pon(sinMovimiento()?11:0);
-})();
-
-/* ───────── entradas suaves de lo nuevo ───────── */
-const ioRv8='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visto');ioRv8.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
-function prepararRv8(raiz=document){$$('.rv8:not(.visto)',raiz).forEach(el=>ioRv8?ioRv8.observe(el):el.classList.add('visto'))}
-$$('.franja-frase .frase-dia,.escaparate .cabecera,.escalones-sec .cabecera,.redes-sec .cabecera').forEach(el=>el.classList.add('rv8'));
-prepararRv8();
 
 /* ───────── descargas de verdad fuera del visor de Claude ───────── */
 {const _of=ofrecerArchivo;ofrecerArchivo=async function(nombre,texto,tipo){
@@ -3868,7 +3557,7 @@ const ASIS=(function(){
   function respGlosario(t){
     const q=limpia(t).replace(/^(que es|que significa|que son|definicion de|significado de|explicame|explica)\s+(el |la |los |las |un |una )?/,'').trim();if(!q)return null;
     const g=GLOSARIO.find(([k])=>norm(k)===q)||GLOSARIO.find(([k])=>norm(k).split(/[ (/]/).includes(q))||(q.length>3&&GLOSARIO.find(([k])=>norm(k).includes(q)||q.includes(norm(k))));
-    if(g)return{t:`<b>${esc(g[0])}</b>\n${esc(g[1])}`,acc:[['Ver el glosario',ir('aprende',()=>{const i=$('#buscaGlos');if(i){i.value=g[0];pintarGlosario();i.scrollIntoView({block:'center'})}})]]};
+    if(g)return{t:`<b>${esc(g[0])}</b>\n${esc(g[1])}`,acc:[['Ver el glosario',ir('aprende',()=>{const i=$('#buscaGlos');if(i){i.value=g[0];pintarGlosario();irPestana('pestApr','glosario');i.scrollIntoView({block:'center'})}})]]};
     const p=PRINCIPIOS.find(x=>norm(x.t).includes(q)||(q.length>5&&q.includes(norm(x.t))));
     if(p)return{t:`<b>${esc(p.t)}</b> · ${esc(p.r)}\n\n${esc(p.ev)}`+(p.ap?lista(p.ap.map(esc)):''),acc:['aprende']};
     return null;
@@ -3924,16 +3613,15 @@ const ASIS=(function(){
   }
 
   /* ───── interfaz ───── */
-  const boton=document.createElement('button');boton.type='button';boton.className='as-boton';boton.id='asBoton';boton.setAttribute('aria-controls','asPanel');boton.setAttribute('aria-expanded','false');boton.setAttribute('aria-label','Abrir el asistente de Nefralis');
-  boton.innerHTML=`<img loading="lazy" src="${AVATAR}" alt="" width="46" height="46"><i class="punto" aria-hidden="true"></i><span class="txt">Pregúntame</span>`;
+  let vuelve=null;   /* al cerrar, el foco vuelve a lo que lo abrió */
   const panel=document.createElement('section');panel.className='as-panel';panel.id='asPanel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','asTit');
-  panel.innerHTML=`<header class="as-cab"><img loading="lazy" src="${AVATAR}" alt="" width="44" height="44"><div><b id="asTit">ASISTENTE</b><small>Contesta al momento · sin servidor</small></div>
+  panel.innerHTML=`<header class="as-cab"><img loading="lazy" src="${AVATAR}" alt="" width="44" height="44"><div><h2 id="asTit">Asistente</h2><small>Contesta sin salir de esta página</small></div>
     <button type="button" class="icon-btn peq" id="asNuevo" aria-label="Empezar de nuevo" title="Empezar de nuevo">${svg('deshacer',2)}</button><button type="button" class="icon-btn peq" id="asX" aria-label="Cerrar el asistente">${svg('cerrar',2)}</button></header>
     <div class="as-msgs" id="asMsgs" aria-live="polite"></div>
     <div class="as-pie"><div class="as-chips" id="asChips"></div>
       <form class="as-form" id="asForm"><input id="asTxt" type="text" autocomplete="off" maxlength="300" placeholder="Pregunta lo que quieras…" aria-label="Tu pregunta" enterkeyhint="send"><button class="as-env" type="submit" aria-label="Enviar">${ICO_ENVIA}</button></form>
       <p class="as-nota">Orientativo. No sustituye a un profesional.</p></div>`;
-  document.body.append(boton,panel);
+  document.body.append(panel);
   const msgs=$('#asMsgs',panel),txt=$('#asTxt',panel),chips=$('#asChips',panel);
   let charla=[];try{charla=JSON.parse(sessionStorage.getItem('nef_charla')||'[]')}catch(e){charla=[]}
   const guardaCharla=()=>{try{sessionStorage.setItem('nef_charla',JSON.stringify(charla.slice(-40).map(m=>({q:m.q,t:m.t}))))}catch(e){}};
@@ -3967,16 +3655,14 @@ const ASIS=(function(){
   const CHIPS=['¿Qué es Nefralis?','¿Cómo se hace la sentadilla?','1RM 100x5','Ejercicios de espalda','Hazme una rutina','¿Qué es el RIR?','Dime una frase','¿Cómo entro con mi cuenta?'];
   chips.innerHTML='';CHIPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>pregunta(c);chips.append(b)});
   $('#asForm',panel).addEventListener('submit',ev=>{ev.preventDefault();const q=txt.value;txt.value='';pregunta(q)});
-  function abre(){if(!pintado)pintaTodo();panel.hidden=false;boton.classList.add('abierto');boton.classList.remove('nuevo');boton.setAttribute('aria-expanded','true');
+  function abre(){if(!pintado)pintaTodo();vuelve=document.activeElement;panel.hidden=false;
     try{sessionStorage.setItem('nef_asis_visto','1')}catch(e){}
     const baja=()=>{msgs.style.scrollBehavior='auto';msgs.scrollTop=msgs.scrollHeight};baja();requestAnimationFrame(baja);if(conRaton)txt.focus({preventScroll:true})}
-  function cierra(){if(panel.hidden)return;panel.hidden=true;boton.classList.remove('abierto');boton.setAttribute('aria-expanded','false')}
-  boton.onclick=abre;$('#asX',panel).onclick=()=>{cierra();boton.focus()};
+  function cierra(){if(panel.hidden)return;panel.hidden=true;if(vuelve&&vuelve.focus)vuelve.focus({preventScroll:true})}
+  $('#asX',panel).onclick=cierra;
   $('#asNuevo',panel).onclick=()=>{charla=[];guardaCharla();pintaTodo()};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!dlg.open){cierra();boton.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!dlg.open)cierra()});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-asistente]');if(b){e.preventDefault();abre()}});
-  let visto=false;try{visto=!!sessionStorage.getItem('nef_asis_visto')}catch(e){}
-  if(!visto&&!reducido)setTimeout(()=>boton.classList.add('nuevo'),2600);
   return {abre,cierra,pregunta,responde};
 })();
 function pregunta(q){ASIS.pregunta(q)}
@@ -4125,12 +3811,8 @@ const correoValido=c=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
 function pintarAcceso(raiz){
   const rec=ACC.modo!=='entrar',crear=ACC.modo==='crear';
   raiz.innerHTML=`<div class="acceso">
-    <div class="acceso-arte"><img loading="lazy" src="assets/video/presentacion.jpg" alt="">
-      <h2>Tu progreso,<br><em>también aquí.</em></h2>
-      <ul><li>Tus sesiones de la app, serie a serie.</li><li>Tus marcas, tu 1RM y el escalón de cada levantamiento.</li><li>Volumen por semana, constancia y músculos trabajados.</li><li>Tus amigos, el muro y, si eres entrenador, tus alumnos.</li></ul>
-    </div>
+    <div class="acceso-arte"><img loading="lazy" src="assets/luz/busto-m.webp" alt=""></div>
     <form class="acceso-form" id="accForm" novalidate>
-      <span class="sub">Mi cuenta</span>
       <h1>${crear?'Crea una contraseña para la web':rec?'Recupera tu contraseña':'Entra con tu cuenta de Nefralis'}</h1>
       <p class="tenue">${crear?'Escribe el correo de tu cuenta de Nefralis. Te enviamos un enlace para ponerle una contraseña y después entras aquí con ese correo. En la app puedes seguir entrando con Google.'
         :rec?'Escribe el correo de tu cuenta y te enviamos un enlace para cambiarla.':'La misma del móvil: tus sesiones, tus marcas y tus amigos.'}</p>
@@ -4141,7 +3823,7 @@ function pintarAcceso(raiz){
       <label class="acc-recordar"><input type="checkbox" id="accRecordar"${ACC.recordar?' checked':''}><span>Mantener la sesión en este navegador</span></label>`}
       <button class="btn btn-pri" type="submit" id="accEntrar">${rec?'Enviarme el enlace':'Entrar'}</button>
       ${rec?`<div class="acceso-pie"><button class="link-btn" type="button" data-modo="entrar">Volver a entrar</button></div>`
-        :`<div class="separa">o</div><div id="accGZona"><button class="btn btn-google" type="button" id="accGoogle">${G_LOGO}Continuar con Google</button></div>
+        :`<div id="accGZona"><button class="btn btn-google" type="button" id="accGoogle">${G_LOGO}Continuar con Google</button></div>
       <div class="acceso-pie"><button class="link-btn" type="button" data-modo="recuperar">He olvidado mi contraseña</button><button class="link-btn" type="button" id="accDemo">Ver un ejemplo</button></div>`}
       <p class="nota">${rec?'Si no llega en unos minutos, mira en la carpeta de correo no deseado.':'¿Aún no tienes cuenta? Se crea en la app, en Social. <a href="#app">Ver la app</a>. Tu contraseña no pasa por esta web: el acceso lo gestiona Firebase, igual que en el móvil.'}</p>
     </form></div>`;
@@ -4237,16 +3919,16 @@ function escalonesHTML(r,demo){
   const cab='<span class="sub">Tus escalones</span>';
   if(!ESCAL.d)return window.NefralisSitio?`<div class="cta-caja">${cab}<div class="esqueleto" style="height:170px;margin-top:12px"></div></div>`:'';
   const c=ESCAL.c;
-  if(!c.pc||!c.sexo||ESCAL.editar)return `<div class="cta-caja">${cab}<p class="tenue" style="margin:10px 0 14px">El baremo va en veces tu peso corporal, así que hacen falta tu peso y tu sexo para situar ${demo?'las marcas del ejemplo':'tus marcas'}.${demo?'':' Se guardan solo en este navegador.'}</p>
+  if(!c.pc||!c.sexo||ESCAL.editar)return `<div class="cta-caja">${cab}<p class="tenue">El baremo va en veces tu peso corporal, así que hacen falta tu peso y tu sexo para situar ${demo?'las marcas del ejemplo':'tus marcas'}.${demo?'':' Se guardan solo en este navegador.'}</p>
     <form class="esc-datos" id="escDatos"><div class="cta-periodo" role="group" aria-label="Sexo"><button type="button" data-sx="h" aria-pressed="${c.sexo!=='m'}">Hombre</button><button type="button" data-sx="m" aria-pressed="${c.sexo==='m'}">Mujer</button></div>
       <label class="campo"><span class="sr">Tu peso en kilos</span><input id="escPeso" type="number" inputmode="decimal" min="30" max="250" step="0.5" placeholder="Tu peso · kg" value="${c.pc||''}"></label><button class="btn btn-pri btn-peq" type="submit">Ver mis escalones</button></form></div>`;
   const l=r.marcas.map(m=>({m,e:escalonDe(m,c)})).filter(x=>x.e).sort((a,b)=>b.e.i-a.e.i||b.e.frac-a.e.frac);
   if(!l.length)return '';
   const t=l[0];
-  return `<div class="cta-caja esc-caja"><div class="cta-barra" style="justify-content:space-between;align-items:center">${cab}<button class="link-btn" type="button" id="escCambiar">${c.sexo==='h'?'Hombre':'Mujer'} · ${fmtKg(c.pc)} kg · cambiar</button></div>
+  return `<div class="cta-caja esc-caja"><div class="cta-barra">${cab}<button class="link-btn" type="button" id="escCambiar">${c.sexo==='h'?'Hombre':'Mujer'} · ${fmtKg(c.pc)} kg · cambiar</button></div>
     <div class="esc-top"><img loading="lazy" src="${t.e.img}" alt="" width="104" height="104"><div><small>Tu mejor escalón</small><b>${esc(t.e.nombre)}</b><span>${esc(t.m.nombre)}: superas al ${fmtSup(t.e.supera)} % de quienes entrenan</span></div></div>
     <div class="esc-lista">${l.slice(0,5).map(x=>escFila(x.m,x.e)).join('')}</div>
-    <p class="nota" style="margin-top:12px">Los 12 escalones de la app, de Iniciado a Titán, calculados con tu mejor serie de cada ejercicio y tu peso corporal. Toca uno para ver su tabla completa.${l.length>5?` Tienes ${l.length} ejercicios con escalón: están todos en Marcas.`:''}</p></div>`;
+    <p class="nota">Los 12 escalones de la app, de Iniciado a Titán, calculados con tu mejor serie de cada ejercicio y tu peso corporal. Toca uno para ver su tabla completa.${l.length>5?` Tienes ${l.length} ejercicios con escalón: están todos en Marcas.`:''}</p></div>`;
 }
 
 /* ───── panel (v5.1): cabecera de atleta + pestañas ───── */
@@ -4256,10 +3938,7 @@ function chispa(hist,w=92,h=30){if(hist.length<2)return '';const xs=hist.map(p=>
   const pts=hist.map(([x,y])=>`${((x-x0)/((x1-x0)||1)*w).toFixed(1)},${(h-3-(y-y0)/((y1-y0)||1)*(h-6)).toFixed(1)}`);const u=pts[pts.length-1].split(',');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${u[0]}" cy="${u[1]}" r="3" fill="var(--oro)"/></svg>`}
 const PEST=[['resumen','Resumen'],['sesiones','Sesiones'],['marcas','Marcas'],['musculos','Músculos'],['amigos','Amigos'],['muro','Muro'],['entrenador','Entrenador'],['perfil','Perfil']];
-let pestPintada='',pestUlt=null;
-function indPest(raiz){const c=$('.cta-pest',raiz);if(!c)return;const a=$('[aria-selected="true"]',c);if(!a)return;const i=document.createElement('i');i.className='pest-ind';i.setAttribute('aria-hidden','true');c.prepend(i);c.classList.add('con-ind');
-  const pon=(x,w)=>{i.style.width=w+'px';i.style.transform='translateX('+x+'px)'},x=a.offsetLeft,w=a.offsetWidth;
-  if(pestUlt&&pestUlt.x!==x&&!sinMovimiento()){i.style.transition='none';pon(pestUlt.x,pestUlt.w);void i.offsetWidth;i.style.transition='';pon(x,w)}else pon(x,w);pestUlt={x,w}}
+let pestPintada='';
 let pestCta=leerLS('pestCta','resumen'),ctaVer=12,ctaBusca='',ctaDias=30,ctaRank='';
 const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,solicitudes:null,recibidas:null,eventos:null,muro:null,ranking:null});
 const SOCIAL=SOCIAL_VACIO();
@@ -4278,44 +3957,42 @@ function calorHTML(r){const hoy=new Date();hoy.setHours(0,0,0,0);const l0=new Da
   return `<div class="calor">${cal}</div><div class="calor-pie"><span>Hace 6 meses</span><span>Hoy</span></div>`}
 function marcaHTML(m,i){const c=CAT_NOMBRE[norm(m.nombre)],e=ESCAL.editar?null:escalonDe(m,ESCAL.c);return `<button class="marca-f" type="button" data-m="${i}"><img loading="lazy" src="${icono(c?c.m:'Pecho')}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}${e?` · <em class="esc-chip"><img loading="lazy" src="${e.img}" alt="" width="18" height="18">${esc(e.nombre)}</em>`:''}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></button>`}
 function musculosDe(d,dias){const hoy=Date.now(),musc={};d.sesiones.filter(s=>s.fecha>hoy-dias*864e5).forEach(s=>s.ejercicios.forEach(e=>{const c=CAT_NOMBRE[norm(e.nombre)];if(!c)return;const n=e.series.filter(x=>!x.cal).length;musc[c.m]=(musc[c.m]||0)+n}));return Object.entries(musc).sort((a,b)=>b[1]-a[1])}
-function podio(marcas){const o=[marcas[1],marcas[0],marcas[2]],cl=['plata','oro','bronce'],n=['II','I','III'];
-  return `<div class="podio">${o.map((m,i)=>m?`<button type="button" class="podio-p ${cl[i]}" data-m="${marcas.indexOf(m)}"><span class="pm-rm">${fmt(m.rm)}<i>kg</i></span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps}</small><span class="peana-p">${n[i]}</span></button>`:'<span></span>').join('')}</div>`}
 const persona=(p,extra='')=>{const f=/^https:\/\//.test(p.fotoPerfilUrl||'')?`<img loading="lazy" src="${esc(p.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(p.nombre||'?').trim()[0]||'?').toUpperCase());
-  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?(p.vivo||p.gymbro||p.friendCode?' · ejemplo':'Ejemplo'):''}</small></span><span class="ir">Ver ›</span></button>`};
+  return `<button type="button" class="persona${p.vivo?' vivo-p':''}${p.gymbro?' gymbro':''}" data-persona="${esc(p.uid)}" data-rol="${extra}"><span class="pf">${f}</span><span><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.vivo?'<em class="en-vivo">Entrenando ahora</em>':p.gymbro?'Tu gymbro':p.friendCode?'Código '+esc(p.friendCode):''}${p.demo?(p.vivo||p.gymbro||p.friendCode?' · ejemplo':'Ejemplo'):''}</small></span></button>`};
 
 function vistaPest(d,r,demo){
   const p=CUENTA.perfil||{};ESCAL.c=demo?(ESCAL.demo||{pc:80,sexo:'h'}):cuerpoMio();
   if(pestCta==='sesiones'){const q=norm(ctaBusca),l=d.sesiones.filter(s=>!q||norm(s.rutinaNombre).includes(q)||s.ejercicios.some(e=>norm(e.nombre).includes(q)));
     return `<div class="cta-barra"><div class="campo"><label for="ctaQ">Buscar</label><input id="ctaQ" type="search" placeholder="Rutina o ejercicio…" value="${esc(ctaBusca)}"></div><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Descargar CSV</button></div>
       <div class="cta-caja"><div class="sesiones-l">${l.slice(0,ctaVer).map((s,i)=>sesionHTML(s,i===0&&!q)).join('')||'<p class="tenue">Ninguna sesión coincide.</p>'}</div>
-      ${l.length>ctaVer?`<div class="fila-btns" style="justify-content:center;margin-top:14px"><button class="btn btn-sec btn-peq" type="button" id="ctaMas">Ver ${Math.min(20,l.length-ctaVer)} más · ${l.length} en total</button></div>`:''}</div>`}
+      ${l.length>ctaVer?`<div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="ctaMas">Ver ${Math.min(20,l.length-ctaVer)} más · ${l.length} en total</button></div>`:''}</div>`}
   if(pestCta==='marcas'){const q=norm(ctaBusca),l=r.marcas.filter(m=>!q||norm(m.nombre).includes(q));
-    return `${r.marcas.length>=3?podio(r.marcas):''}<div class="cta-barra"><div class="campo"><label for="ctaQ">Buscar ejercicio</label><input id="ctaQ" type="search" placeholder="Press, sentadilla…" value="${esc(ctaBusca)}"></div></div>
-      <div class="cta-caja"><div class="marcas">${l.map(m=>marcaHTML(m,r.marcas.indexOf(m))).join('')||'<p class="tenue">Aún no hay series con peso entre 1 y 12 repeticiones.</p>'}</div><p class="nota" style="margin-top:12px">1RM estimado con la media de Epley y Brzycki, como en la app. Toca una marca para ver su progresión.</p></div>`}
+    return `<div class="cta-barra"><div class="campo"><label for="ctaQ">Buscar ejercicio</label><input id="ctaQ" type="search" placeholder="Press, sentadilla…" value="${esc(ctaBusca)}"></div></div>
+      <div class="cta-caja"><div class="marcas">${l.map(m=>marcaHTML(m,r.marcas.indexOf(m))).join('')||'<p class="tenue">Aún no hay series con peso entre 1 y 12 repeticiones.</p>'}</div><p class="nota">1RM estimado con la media de Epley y Brzycki, como en la app. Toca una marca para ver su progresión.</p></div>`}
   if(pestCta==='musculos'){const ms=musculosDe(d,ctaDias),mmax=Math.max(...ms.map(x=>x[1]),1),vals={};ms.forEach(([m,n])=>vals[m]=n/mmax);
     return `<div class="cta-rejilla mus"><div class="cta-caja"><div class="cta-periodo" role="group" aria-label="Periodo">${[7,30,90].map(n=>`<button type="button" data-dias="${n}" aria-pressed="${ctaDias===n}">${n} días</button>`).join('')}</div>${mapaSVG({valores:vals,titulo:'Tus músculos trabajados'})}</div>
-      <div class="cta-caja"><span class="sub">Series por músculo</span><div class="musc-barras">${ms.map(([m,n])=>`<div class="musc-b"><img loading="lazy" src="${icono(m)}" alt=""><span>${esc(m)}</span><span class="pista"><i style="width:${n/mmax*100}%"></i></span><span>${n} series</span></div>`).join('')||'<p class="tenue">Sin series en este periodo.</p>'}</div><p class="nota" style="margin-top:12px">Series de trabajo de los ejercicios que están en el catálogo, por su músculo principal.</p></div></div>`}
+      <div class="cta-caja"><span class="sub">Series por músculo</span><div class="musc-barras">${ms.map(([m,n])=>`<div class="musc-b"><img loading="lazy" src="${icono(m)}" alt=""><span>${esc(m)}</span><span class="pista"><i style="width:${n/mmax*100}%"></i></span><span>${n} series</span></div>`).join('')||'<p class="tenue">Sin series en este periodo.</p>'}</div><p class="nota">Series de trabajo de los ejercicios que están en el catálogo, por su músculo principal.</p></div></div>`}
   if(pestCta==='amigos')return vistaSocial(p);
   if(pestCta==='muro')return vistaMuro();
   if(pestCta==='perfil')return vistaPerfil(p,demo);
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas()+htmlPatrones():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue" style="margin-top:10px">Todavía no tienes alumnos. Pásales tu código de abajo o que te lo pidan desde tu perfil en la app.</p>'}</div>`+htmlInvitar();
-    h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue" style="margin-top:10px">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídele su código y escríbelo en la app, en Social → «¿Tienes entrenador?».</p>'}
+    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas()+htmlPatrones():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue">Todavía no tienes alumnos. Pásales tu código de abajo o que te lo pidan desde tu perfil en la app.</p>'}</div>`+htmlInvitar();
+    h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídele su código y escríbelo en la app, en Social → «¿Tienes entrenador?».</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
-      <div class="cta-caja cta-enlace"><div><span class="sub">¿Eres entrenador personal?</span><p class="tenue" style="margin-top:8px">Mira cómo llevar a tus alumnos con Nefralis: sesiones, comentarios, rutinas y plan de nutrición.</p></div><a class="btn btn-pri btn-peq" href="#entrenadores">Nefralis para entrenadores</a></div>`;
+      <div class="cta-caja cta-enlace"><div><span class="sub">¿Eres entrenador personal?</span><p class="tenue">Mira cómo llevar a tus alumnos con Nefralis: sesiones, comentarios, rutinas y plan de nutrición.</p></div><a class="btn btn-pri btn-peq" href="#entrenadores">Nefralis para entrenadores</a></div>`;
     return h}
   /* resumen */
   const u=r.ultima;
   return `<div class="cta-rejilla"><div class="cta-col">
       ${escalonesHTML(r,demo)}
-      <div class="cta-caja"><span class="sub">Volumen por semana</span><div class="barras">${barrasSemana(r)}</div><p class="nota" style="margin-top:12px">Kilos × repeticiones de las series de trabajo, últimas doce semanas.</p></div>
-      ${r.marcas.length>=3?`<div class="cta-caja"><span class="sub">Tu podio</span>${podio(r.marcas)}<div class="fila-btns" style="justify-content:center"><button class="link-btn" type="button" data-pest="marcas">Ver las ${r.marcas.length} marcas</button></div></div>`:''}
+      <div class="cta-caja"><span class="sub">Volumen por semana</span><div class="barras">${barrasSemana(r)}</div><p class="nota">Kilos × repeticiones de las series de trabajo, últimas doce semanas.</p></div>
+      ${r.marcas.length?`<div class="cta-caja"><span class="sub">Tus mejores marcas</span><div class="marcas">${r.marcas.slice(0,3).map((m,i)=>marcaHTML(m,i)).join('')}</div>${r.marcas.length>3?`<button class="link-btn" type="button" data-pest="marcas">Ver las ${r.marcas.length} marcas</button>`:''}</div>`:''}
     </div><div class="cta-col">
       <div class="cta-caja"><span class="sub">Constancia</span>${calorHTML(r)}</div>
-      ${u?`<div class="cta-caja"><span class="sub">Última sesión</span><div class="sesiones-l" style="margin-top:12px">${sesionHTML(d.sesiones[0],false)}</div><div class="fila-btns" style="justify-content:center;margin-top:10px"><button class="link-btn" type="button" data-pest="sesiones">Ver todas las sesiones</button></div></div>`:''}
+      ${u?`<div class="cta-caja"><span class="sub">Última sesión</span><div class="sesiones-l">${sesionHTML(d.sesiones[0],false)}</div><div class="fila-btns"><button class="link-btn" type="button" data-pest="sesiones">Ver todas las sesiones</button></div></div>`:''}
       <div class="cta-caja"><span class="sub">Sigue desde aquí</span><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear rutina</a><button class="btn btn-sec btn-peq" type="button" id="ctaPreguntar">Preguntar por mis datos</button><a class="btn btn-sec btn-peq" href="#taller">Taller</a></div></div>
     </div></div>`;
 }
@@ -4325,9 +4002,9 @@ function pintarPanel(raiz){
     typeof p.xp==='number'&&`<span class="pill acc">${Math.round(p.xp).toLocaleString('es-ES')} XP</span>`,
     p.createdAt>0&&`<span class="pill">Desde ${new Date(p.createdAt).toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</span>`].filter(Boolean).join('');
   let h=demo?`<div class="cta-demo"><span><b>Datos de ejemplo.</b> Así se ve el panel; ninguna cifra es de una persona real.</span><button class="btn btn-pri btn-peq" type="button" id="ctaSalirDemo">Entrar con mi cuenta</button></div>`:'';
-  h+=`<header class="atleta"><div class="atleta-fondo" aria-hidden="true"></div>
-    <div class="atleta-id"><div class="cta-foto">${demo?'N':avatarHTML()}</div>
-      <div><span class="atleta-ante">Mi cuenta</span><h1>${esc(nombre)}</h1><div class="datos">${pastillas}</div></div>
+  h+=`<header class="atleta">
+    <div class="atleta-id">${demo?'':`<div class="cta-foto">${avatarHTML()}</div>`}
+      <div><h1>${esc(nombre)}</h1><div class="datos">${pastillas}</div></div>
       <div class="acc">${demo?'':`<button class="btn btn-sec btn-peq" type="button" id="ctaRecargar">Actualizar</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir">Cerrar sesión</button>`}</div></div>
     ${r&&r.sesiones?`<dl class="atleta-cifras">
       <div><dt>Sesiones</dt><dd class="cuenta-n" data-n="${r.sesiones}">${r.sesiones}</dd><small>${r.estaSemana} esta semana</small></div>
@@ -4336,12 +4013,12 @@ function pintarPanel(raiz){
       <div><dt>Tiempo</dt><dd>${r.horas}<i>h</i></dd><small>bajo la barra</small></div>
       <div><dt>Marcas</dt><dd>${r.marcas.length}</dd><small>ejercicios con récord</small></div></dl>`:''}</header>`;
   if(CUENTA.estado==='cargando'||!d){
-    h+=CUENTA.error?`<div class="cta-caja" style="margin-top:14px"><p class="acceso-error">${esc(CUENTA.error)}</p></div>`
+    h+=CUENTA.error?`<div class="cta-caja"><p class="acceso-error">${esc(CUENTA.error)}</p></div>`
       :`<div class="cta-rejilla"><div class="esqueleto" style="height:320px"></div><div class="esqueleto" style="height:320px"></div></div>`;
     raiz.innerHTML=h;enlazarPanel(raiz);return}
   const sinSes=!r.sesiones;
   h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista${pestCta!==pestPintada?' entra':''}" id="ctaVista">`;pestPintada=pestCta;
-  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><img loading="lazy" src="assets/ilustraciones/calendario.webp" alt=""><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns" style="justify-content:center;margin-top:16px"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
+  if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><h3>Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
   else h+=vistaPest(d,r,demo);
   h+='</div>';
   raiz.innerHTML=h;enlazarPanel(raiz);
@@ -4371,8 +4048,8 @@ function vistaSocial(p){
   let h='';
   if(sol.length)h+=`<div class="cta-aviso"><b>${sol.length} ${sol.length===1?'solicitud de amistad pendiente':'solicitudes de amistad pendientes'}</b><span>${sol.map(s=>esc(s.nombre||'Alguien')).join(', ')}. Acéptalas o recházalas en la app, en Social.</span></div>`;
   if(vivos.length)h+=`<div class="cta-caja vivo-caja"><span class="sub">Entrenando ahora</span><div class="vivos">${vivos.map(a=>`<button type="button" class="ahora" data-persona="${esc(a.uid)}" data-rol="amigo"><span class="vf">${fotoDe(a.fotoPerfilUrl,a.nombre)}<i></i></span><span><b>${esc(a.nombre)}</b><small>${esc(a.vivo.rutinaNombre||'Sesión')} · ${hace(Number(a.vivo.iniciadaEn)||Date.now()).replace('hace ','desde hace ')}</small></span></button>`).join('')}</div></div>`;
-  h+=`<div class="cta-caja"><span class="sub">Tus amigos · ${am.length}</span>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota" style="margin-top:12px">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
-    :`<div class="cta-vacio"><img loading="lazy" src="assets/ilustraciones/escudo.webp" alt=""><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
+  h+=`<div class="cta-caja"><span class="sub">Tus amigos · ${am.length}</span>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
+    :`<div class="cta-vacio"><h3>Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
   /* ranking */
   const tabla=SOCIAL.ranking;
   if(am.length){
@@ -4380,9 +4057,9 @@ function vistaSocial(p){
     else{const ejs=Object.keys(tabla).filter(k=>tabla[k].length>1).sort((a,b)=>tabla[b].length-tabla[a].length||a.localeCompare(b,'es'));
       if(!ejs.includes(ctaRank))ctaRank=ejs[0]||'';
       const fila=(tabla[ctaRank]||[]).slice().sort((a,b)=>b.pesoKg-a.pesoKg||b.reps-a.reps);
-      h+=`<div class="cta-caja"><div class="cta-barra"><span class="sub">Ranking entre amigos</span>${ejs.length?`<div class="campo" style="max-width:320px"><label for="ctaRank" class="sr">Ejercicio</label><select id="ctaRank">${ejs.map(e=>`<option${e===ctaRank?' selected':''}>${esc(e)}</option>`).join('')}</select></div>`:''}</div>
-        ${fila.length?`<ol class="ranking">${fila.map((r,i)=>`<li class="${r.yo?'yo':''}"><span class="pos p${i+1}">${ROM[i]||i+1}</span><span class="pf">${fotoDe(r.foto,r.nombre)}</span><b>${esc(r.nombre)}${r.yo?' <i>tú</i>':''}</b><span class="marca">${fmtKg(r.pesoKg)} kg${r.reps?' × '+r.reps:''}</span></li>`).join('')}</ol><p class="nota" style="margin-top:10px">Mejor serie de cada uno en este ejercicio, según los récords que cada cuenta comparte.</p>`
-        :'<p class="tenue" style="margin-top:12px">Todavía no hay un ejercicio con récord tuyo y de algún amigo a la vez.</p>'}</div>`}
+      h+=`<div class="cta-caja"><div class="cta-barra"><span class="sub">Ranking entre amigos</span>${ejs.length?`<div class="campo"><label for="ctaRank" class="sr">Ejercicio</label><select id="ctaRank">${ejs.map(e=>`<option${e===ctaRank?' selected':''}>${esc(e)}</option>`).join('')}</select></div>`:''}</div>
+        ${fila.length?`<ol class="ranking">${fila.map((r,i)=>`<li class="${r.yo?'yo':''}"><span class="pos">${i+1}</span><span class="pf">${fotoDe(r.foto,r.nombre)}</span><b>${esc(r.nombre)}${r.yo?' <i>tú</i>':''}</b><span class="marca">${fmtKg(r.pesoKg)} kg${r.reps?' × '+r.reps:''}</span></li>`).join('')}</ol><p class="nota">Mejor serie de cada uno en este ejercicio, según los récords que cada cuenta comparte.</p>`
+        :'<p class="tenue">Todavía no hay un ejercicio con récord tuyo y de algún amigo a la vez.</p>'}</div>`}
   }
   if(rec.length)h+=`<div class="cta-caja"><span class="sub">Rutinas que te han enviado · ${rec.length}</span><div class="recibidas">${rec.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).map((r,i)=>`<article class="recibida"><header><b>${esc(r.rutinaNombre||'Rutina')}</b><small>de ${esc(r.emisorNombre||'un amigo')} · ${hace(Number(r.timestamp)||0)}${r.estado?' · '+esc(r.estado):''}</small></header><ul>${(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`<li>${esc(e.nombre||'')}<span>${e.numSeries||3} series</span></li>`).join('')}</ul><button class="link-btn" type="button" data-copiar-rec="${i}">Copiar como rutina</button></article>`).join('')}</div></div>`;
   if(ev.length)h+=`<div class="cta-caja"><span class="sub">Próximos eventos</span><div class="eventos">${ev.map(e=>{const f=new Date(Number(e.fechaInicio));return `<article class="evento"><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span><div><b>${esc(e.titulo||'Evento')}</b><small>${f.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}${e.gimnasio?' · '+esc(e.gimnasio):''} · ${esc(e.autorNombre||'')} · ${(e.asistentes||[]).length} van</small>${e.descripcion?`<p>${esc(e.descripcion)}</p>`:''}</div></article>`}).join('')}</div></div>`;
@@ -4390,8 +4067,8 @@ function vistaSocial(p){
 }
 function vistaMuro(){
   if(SOCIAL.muro===null)return `<div class="muro"><div class="esqueleto" style="height:150px"></div><div class="esqueleto" style="height:150px"></div></div>`;
-  return SOCIAL.muro.length?`<div class="muro">${SOCIAL.muro.map(postHTML).join('')}</div><p class="nota" style="margin-top:14px;text-align:center">Tus publicaciones y las últimas de tus amigos. Para publicar, comentar o reaccionar, usa la app.</p>`
-    :`<div class="cta-caja"><div class="cta-vacio"><img loading="lazy" src="assets/ilustraciones/racha.webp" alt=""><h3>El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
+  return SOCIAL.muro.length?`<div class="muro">${SOCIAL.muro.map(postHTML).join('')}</div><p class="nota">Tus publicaciones y las últimas de tus amigos. Para publicar, comentar o reaccionar, usa la app.</p>`
+    :`<div class="cta-caja"><div class="cta-vacio"><h3>El muro está vacío</h3><p>Cuando tú o tus amigos publiquéis una sesión, una serie o un resumen del mes en la app, aparecerá aquí.</p></div></div>`;
 }
 function vistaPerfil(p,demo){
   const u=CUENTA.usuario||{},prov=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'Correo y contraseña':x.providerId).join(' y ')||'—';
@@ -4402,11 +4079,11 @@ function vistaPerfil(p,demo){
       ${fila('Gimnasio',esc(p.gimnasio||'Sin indicar'))}${p.friendCode?fila('Código de amigo',`<button class="link-btn" type="button" id="ctaCodigo2">${esc(p.friendCode)} · copiar</button>`):''}
       ${fila('Cuenta',p.cuentaPrivada?'Privada':'Visible para tus amigos')}${fila('Modo entrenador',p.modoEntrenador?'Activado':'Desactivado')}
       ${typeof p.xp==='number'?fila('Experiencia',Math.round(p.xp).toLocaleString('es-ES')+' XP'):''}${(p.createdAt||u.metadata)?fila('En Nefralis desde',f(p.createdAt||(u.metadata&&Date.parse(u.metadata.creationTime)))):''}${demo?'':fila('Último acceso',f(u.metadata&&Date.parse(u.metadata.lastSignInTime)))}</dl>
-      <p class="nota" style="margin-top:12px">El nombre, la foto, el gimnasio y la privacidad se cambian en la app, en tu perfil.</p></div></div>
-    <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue" style="margin:10px 0 14px">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
+      <p class="nota">El nombre, la foto, el gimnasio y la privacidad se cambian en la app, en tu perfil.</p></div></div>
+    <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
       <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" id="ctaJSON">Descargar todo (JSON)</button><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Sesiones en CSV</button></div></div>
-      ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue" style="margin:10px 0 14px">La contraseña la gestiona Firebase: esta web no la ve ni la guarda. ${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Para cambiarla te enviamos un enlace a tu correo.':'Entras con Google; si quieres entrar también con correo y contraseña, te enviamos un enlace para crearla.'}</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="ctaClave">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Cambiar mi contraseña':'Crear una contraseña'}</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
-      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota" style="margin-top:10px">No publica ni cambia nada tuyo. Si eres entrenador, puedes comentar las sesiones de tus alumnos y proponerles un plan de nutrición. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
+      ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue">La contraseña la gestiona Firebase: esta web no la ve ni la guarda. ${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Para cambiarla te enviamos un enlace a tu correo.':'Entras con Google; si quieres entrar también con correo y contraseña, te enviamos un enlace para crearla.'}</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="ctaClave">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Cambiar mi contraseña':'Crear una contraseña'}</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
+      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota">No publica ni cambia nada tuyo. Si eres entrenador, puedes comentar las sesiones de tus alumnos y proponerles un plan de nutrición. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
 }
 async function cargarSocial(){
   if(CUENTA.estado==='demo'){
@@ -4468,16 +4145,16 @@ async function verPersona(uid,rol){
   const r=d.resumen,mias=CUENTA.datos?CUENTA.datos.resumen.marcas:[];
   const comunes=r.marcas.map(m=>[m,mias.find(x=>norm(x.nombre)===norm(m.nombre))]).filter(x=>x[1]).slice(0,8);
   cuerpo.innerHTML=!r.sesiones?'<p class="tenue">Todavía no tiene sesiones subidas.</p>':`
-    <div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${r.sesiones}</b><span>${r.estaSemana} esta semana</span></div><div class="cifra oro"><small>Peso movido</small><b>${fmt(r.toneladas)}<i>t</i></b></div><div class="cifra"><small>Racha</small><b>${r.racha}<i>sem</i></b></div><div class="cifra"><small>Última</small><b style="font-size:20px">${fechaCorta(r.ultima.fecha)}</b></div></div>
+    <div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${r.sesiones}</b><span>${r.estaSemana} esta semana</span></div><div class="cifra oro"><small>Peso movido</small><b>${fmt(r.toneladas)}<i>t</i></b></div><div class="cifra"><small>Racha</small><b>${r.racha}<i>sem</i></b></div><div class="cifra"><small>Última</small><b>${fechaCorta(r.ultima.fecha)}</b></div></div>
     ${rol==='alumno'?htmlSemana(resumenSemanaDe(d.sesiones,Date.now()))+'<div class="revp-zona" data-revp></div>':''}
-    <span class="sub" style="margin-top:18px">Constancia</span>${calorHTML(r)}
-    ${rol!=='alumno'&&comunes.length?`<span class="sub" style="margin-top:18px">Frente a frente · 1RM estimado</span><div class="duelo">${comunes.map(([o,yo])=>{const t=Math.max(o.rm,yo.rm);return `<div class="duelo-f"><b>${esc(o.nombre)}</b><div><span class="yo" style="width:${yo.rm/t*100}%">Tú · ${fmt(yo.rm)}</span><span class="el" style="width:${o.rm/t*100}%">${esc(String(p.nombre||'').split(' ')[0])} · ${fmt(o.rm)}</span></div></div>`}).join('')}</div>`:''}
-    ${rol==='alumno'&&r.marcas.length?`<span class="sub" style="margin-top:18px">Mejores marcas</span><div class="marcas" style="margin-top:10px">${r.marcas.slice(0,5).map(m=>`<div class="marca-f fija"><img loading="lazy" src="${icono((CAT_NOMBRE[norm(m.nombre)]||{m:'Pecho'}).m)}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></div>`).join('')}</div>`:''}
-    <span class="sub" style="margin-top:18px">Últimas sesiones</span><div class="sesiones-l" style="margin-top:10px">${d.sesiones.slice(0,8).map(s=>sesionHTML(s,false).replace(/<div class="ses-acc">.*?<\/div>/,'')).join('')}</div>`;
+    <span class="sub">Constancia</span>${calorHTML(r)}
+    ${rol!=='alumno'&&comunes.length?`<span class="sub">Frente a frente · 1RM estimado</span><div class="duelo">${comunes.map(([o,yo])=>{const t=Math.max(o.rm,yo.rm);return `<div class="duelo-f"><b>${esc(o.nombre)}</b><div><span class="yo" style="width:${yo.rm/t*100}%">Tú · ${fmt(yo.rm)}</span><span class="el" style="width:${o.rm/t*100}%">${esc(String(p.nombre||'').split(' ')[0])} · ${fmt(o.rm)}</span></div></div>`}).join('')}</div>`:''}
+    ${rol==='alumno'&&r.marcas.length?`<span class="sub">Mejores marcas</span><div class="marcas">${r.marcas.slice(0,5).map(m=>`<div class="marca-f fija"><img loading="lazy" src="${icono((CAT_NOMBRE[norm(m.nombre)]||{m:'Pecho'}).m)}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></div>`).join('')}</div>`:''}
+    <span class="sub">Últimas sesiones</span><div class="sesiones-l">${d.sesiones.slice(0,8).map(s=>sesionHTML(s,false).replace(/<div class="ses-acc">.*?<\/div>/,'')).join('')}</div>`;
   if(rol==='alumno')pintarRevisionesPeriodicas($('[data-revp]',cuerpo),uid,!!p.demo);
 }
 function enlazarPanel(raiz){
-  indPest(raiz);if(typeof contarCuenta==='function')contarCuenta(raiz);
+  alaVista($('.cta-pest',raiz));
   const on=(id,f)=>{const b=$('#'+id,raiz);if(b)b.onclick=f};
   on('ctaSalir',async e=>{const b=e.currentTarget;b.disabled=true;try{const f=await cargarFirebase();ACC.modo='entrar';await f.au.signOut(f.auth);toast('Sesión cerrada')}catch(err){b.disabled=false;toast('No se ha podido cerrar la sesión')}});
   on('ctaSalirDemo',()=>{CUENTA.estado='fuera';CUENTA.perfil=null;CUENTA.datos=null;Object.assign(SOCIAL,SOCIAL_VACIO());if(fb&&fb.auth.currentUser)alCambiarUsuario(fb.auth.currentUser);else pintarCuenta()});
@@ -4514,7 +4191,7 @@ function verMarca(m){
       <text x="${P}" y="${H-6}" font-size="11" fill="#8D939B">${fechaCorta(x0)}</text><text x="${W-14}" y="${H-6}" text-anchor="end" font-size="11" fill="#8D939B">${fechaCorta(x1)}</text></svg>`}
   const sube=hist.length>1?hist[hist.length-1][1]-hist[0][1]:0;
   const e=ESCAL.editar?null:escalonDe(m,ESCAL.c);
-  abrirDialogo({titulo:esc(m.nombre),ancho:'720px',cuerpo:`<div class="cifras" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px"><div class="cifra oro"><small>Mejor marca</small><b>${fmtKg(m.peso)}<i>kg × ${m.reps}</i></b></div><div class="cifra acc"><small>1RM estimado</small><b>${fmt(m.rm)}<i>kg</i></b></div><div class="cifra"><small>Desde la primera</small><b>${sube>=0?'+':''}${fmt(sube)}<i>kg</i></b></div></div>${grafica}${e?`<div class="esc-lista" style="margin-top:14px">${escFila(m,e)}</div>`:''}<p class="nota" style="margin-top:10px">Mejor 1RM estimado de cada sesión (${m.n} ${m.n===1?'sesión':'sesiones'}). Es una estimación, no un máximo real.</p>`});
+  abrirDialogo({titulo:esc(m.nombre),ancho:'720px',cuerpo:`<div class="cifras" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px"><div class="cifra oro"><small>Mejor marca</small><b>${fmtKg(m.peso)}<i>kg × ${m.reps}</i></b></div><div class="cifra acc"><small>1RM estimado</small><b>${fmt(m.rm)}<i>kg</i></b></div><div class="cifra"><small>Desde la primera</small><b>${sube>=0?'+':''}${fmt(sube)}<i>kg</i></b></div></div>${grafica}${e?`<div class="esc-lista" style="margin-top:14px">${escFila(m,e)}</div>`:''}<p class="nota">Mejor 1RM estimado de cada sesión (${m.n} ${m.n===1?'sesión':'sesiones'}). Es una estimación, no un máximo real.</p>`});
 }
 function pintarCuenta(){
   const raiz=$('#cuentaRaiz');if(!raiz)return;
@@ -4522,7 +4199,7 @@ function pintarCuenta(){
   else if(leerLS('sesionApp',false)&&!CUENTA.resuelta&&!CUENTA.sinRestaurar){pintarEsperaSesion(raiz);clearTimeout(pintarCuenta.t);
     pintarCuenta.t=setTimeout(()=>falloSesion('No se ha podido recuperar tu sesión. Entra de nuevo.'),9000)}
   else pintarAcceso(raiz);
-  requestAnimationFrame(()=>prepararRv8(raiz));
+  
 }
 /* si Firebase no contesta (sin red, SDK bloqueado), se deja de esperar y se enseña el formulario */
 function falloSesion(t){if(CUENTA.estado!=='fuera'||CUENTA.resuelta||CUENTA.sinRestaurar)return;CUENTA.sinRestaurar=true;CUENTA.error=t;if(vistaActual==='cuenta')pintarCuenta()}
@@ -4535,176 +4212,32 @@ if(leerLS('sesionApp',false))setTimeout(()=>cargarFirebase().catch(sinServidor),
 /* la cuenta, en el menú «Más» del móvil y en el buscador */
 {const _ib=indiceBusqueda;indiceBusqueda=function(){const l=_ib();l.unshift({tipo:'Sección',t:'Mi cuenta',d:'Entra con tu cuenta de la app y mira tus sesiones',ir:()=>{location.hash='cuenta'}});return l}}
 
-/* ═════════════ v5.1 · Muelle: barra fija de accesos abajo a la derecha ═════════════
-   Botones siempre visibles (no se despliegan). YouTube, TikTok y Google Play abren primero una
-   vista previa dentro de la web; desde ahí se decide abrir la pestaña. El último es el asistente. */
-const PLAY={url:'',publicada:false};   /* cuando la ficha sea pública: pon su dirección en url y publicada:true */
-const IC_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.600 2.300c-.4.300-.6.800-.6 1.400v16.600c0 .6.2 1.100.6 1.400l9.300-9.700-9.300-9.700Zm10.700 8.300L5.700 1.800l11.300 6.500-2.700 2.300Zm0 2.800 2.700 2.300-11.300 6.500 8.600-8.800Zm4.100-4 3 1.700c.9.500.9 1.300 0 1.800l-3 1.700-3-3.100 3-2.100Z"/></svg>';
-const MUELLE=(function(){
-  const yt=REDES.find(r=>r.id==='youtube'),tk=REDES.find(r=>r.id==='tiktok'),ig=REDES.find(r=>r.id==='instagram');
-  const tiras=(lista)=>`<div class="mp-tira">${lista.join('')}</div>`;
-  const PANEL={
-    youtube:()=>({marca:'YouTube',usuario:yt.u,ic:yt.ic,color:'#FF3D3D',txt:'Historias de quien volvió tras caer y cómo funciona la app por dentro.',sub:'Últimos vídeos del canal',
-      cuerpo:tiras(VIDEOS.map(([id,t])=>`<a class="mp-v" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener" title="${esc(t)}"><img src="assets/videos/${id}.webp" alt="" loading="lazy"><i aria-hidden="true"></i><span>${esc(t)}</span></a>`)),
-      boton:['Abrir YouTube',yt.url]}),
-    tiktok:()=>({marca:'TikTok',usuario:tk.u,ic:tk.ic,color:'#25F4EE',txt:'«Documenting the journey while building a gym app. Don’t Be Afraid.»',sub:'Los vídeos de Nefralis',
-      cuerpo:tiras(VIDEOS.map(([id,t])=>`<a class="mp-v" href="${tk.url}" target="_blank" rel="noopener" title="${esc(t)}"><img src="assets/videos/${id}.webp" alt="" loading="lazy"><i aria-hidden="true"></i><span>${esc(t)}</span></a>`)),
-      boton:['Abrir TikTok',tk.url]}),
-    instagram:()=>({marca:'Instagram',usuario:ig.u,ic:ig.ic,color:'#E1306C',txt:ig.d,sub:'',cuerpo:'',boton:['Abrir Instagram',ig.url]}),
-    play:()=>({marca:'Google Play',usuario:'Nefralis para Android',ic:IC_PLAY,color:'#34D399',txt:'Registra cada serie, bate tus récords y sube los doce escalones, de Iniciado a Titán.',sub:'La app, por dentro',
-      cuerpo:tiras(CAPTURAS.map((c,i)=>`<button type="button" class="mp-v cap" data-cap="${i}" title="${esc(c[1])}"><img src="assets/capturas/${c[0]}.webp" alt="" loading="lazy"></button>`)),
-      boton:PLAY.publicada?['Abrir Google Play',PLAY.url]:null,
-      nota:PLAY.publicada?'':'La ficha de Google Play todavía no es pública. El enlace de descarga está en la bio de nuestras redes.'})
-  };
-  const botones=[];   /* v8.0: las redes y la descarga ya están en el pie y en «La app»; aquí queda solo el asistente */
-  const nav=document.createElement('nav');nav.className='muelle';nav.id='muelle';nav.setAttribute('aria-label','Redes, descarga y asistente');
-  nav.innerHTML=botones.map(([id,n,ic])=>`<button type="button" class="mu-b" data-mu="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${n}: vista previa" title="${n}">${ic}</button>`).join('')
-    +`<button type="button" class="mu-b mu-asis" data-asistente aria-label="Abrir el asistente de Nefralis" title="Asistente"><img loading="lazy" src="assets/busto.webp" alt="" width="40" height="40"><span class="mu-etq" aria-hidden="true">Asistente</span><i class="punto" aria-hidden="true"></i></button>`;
-  const pop=document.createElement('section');pop.className='muelle-pop';pop.id='muellePop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','mpTit');
-  document.body.append(pop,nav);
-  let abierto='';
-  function cierra(){if(!abierto)return;const b=$(`[data-mu="${abierto}"]`,nav);b&&b.setAttribute('aria-expanded','false');abierto='';pop.hidden=true}
-  function abre(id){
-    if(abierto===id)return cierra();
-    cierra();const d=PANEL[id]();abierto=id;$(`[data-mu="${id}"]`,nav).setAttribute('aria-expanded','true');
-    pop.style.setProperty('--mc',d.color);
-    pop.innerHTML=`<header class="mp-cab"><span class="mp-ic">${d.ic}</span><div><b id="mpTit">${d.marca}</b><small>${esc(d.usuario)}</small></div><button type="button" class="icon-btn peq" id="mpX" aria-label="Cerrar la vista previa">${svg('cerrar',2)}</button></header>
-      <p class="mp-txt">${d.txt}</p>${d.sub?`<span class="mp-sub">${d.sub}</span>`:''}${d.cuerpo}
-      ${d.nota?`<p class="mp-nota">${d.nota}</p>`:''}
-      <div class="mp-pie">${d.boton?`<a class="btn btn-pri" href="${d.boton[1]}" target="_blank" rel="noopener">${d.boton[0]} ${FLECHA_FUERA}</a>`:`<a class="btn btn-pri" href="#app" data-mp-cierra>Recorrer la app</a><button class="btn btn-sec" type="button" data-mu-ir="tiktok">Ver redes</button>`}</div>`;
-    pop.hidden=false;$('#mpX',pop).onclick=()=>{cierra();$(`[data-mu="${id}"]`,nav).focus()};
-    ASIS.cierra();
-  }
-  nav.addEventListener('click',e=>{const b=e.target.closest('[data-mu]');if(b)abre(b.dataset.mu);else if(e.target.closest('[data-asistente]'))cierra()});
-  pop.addEventListener('click',e=>{
-    const c=e.target.closest('[data-cap]');if(c){const i=+c.dataset.cap,x=CAPTURAS[i];cierra();abrirDialogo({titulo:esc(x[1]+" · "+x[2]+" "+x[3]),ancho:'440px',cuerpo:`<img loading="lazy" class="visor-cap" src="assets/capturas/${x[0]}.webp" alt="">`});return}
-    const ir=e.target.closest('[data-mu-ir]');if(ir){abierto='';abre(ir.dataset.muIr);return}
-    if(e.target.closest('[data-mp-cierra]'))cierra()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto&&!dlg.open)cierra()});
-  document.addEventListener('pointerdown',e=>{if(abierto&&!pop.contains(e.target)&&!nav.contains(e.target))cierra()});
-  return {abre,cierra};
-})();
-
 /* ═════════════ v5.1 · Nefralis para entrenadores personales ═════════════
    Todo lo que se describe aquí es el Modo Entrenador Personal que ya tiene la app. La web añade,
    con la cuenta iniciada, la lista de alumnos y sus sesiones en solo lectura. */
 VISTAS.push('entrenadores');
-const ENT_PODERES=[
- ['resumen','Sus sesiones, serie a serie','Fecha, ejercicios, kilos y repeticiones de cada entreno de tu alumno, en cuanto lo termina.'],
- ['editar','Comenta cada sesión','Déjale una nota en el entreno. Él la ve en la app y puede responderte.'],
- ['rutina','Asígnale rutinas','Envíale una de tus rutinas: le llega una notificación y la añade a las suyas.'],
- ['calendario','Plan y objetivos','Escribe su plan por semanas («Semana 1-2: fuerza…») y lo tendrá siempre a mano.'],
- ['nutri','Plan de nutrición','Propón un rango de calorías, proteína, hidratos, grasas y agua. Él lo acepta o lo rechaza.'],
- ['medalla','Revisión técnica','Pídele una revisión y déjale comentarios técnicos sobre la ejecución y las sensaciones.']
-];
 const ENT_PASOS=[
  ['Activa el modo','En la app: Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).'],
  ['Tu alumno te lo pide','Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.'],
  ['Aceptas y empiezas','Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.']
 ];
-/* v6.3 · Lo que viene para entrenadores (dosier §06–07). Estados de la promesa editorial: «Ya en la app» y «En diseño». */
-const TAG_YA='<span class="eco-tag ya">Ya en la app</span>',TAG_DISENO='<span class="eco-tag diseno">En diseño</span>',TAG_PRUEBA='<span class="eco-tag prueba">Lo estamos probando</span>';
-/* Dosier §13, «Promesa editorial»: distinguir «lo estoy diseñando», «lo estamos probando» y «ya puedes usarlo».
-   Cada tarjeta lleva su estado: web = ya en esta web con tu cuenta; prueba = en la versión de la app que estamos probando. */
-const TAG_COACH={web:'<span class="eco-tag ya">Ya en la web</span>',prueba:TAG_PRUEBA,diseno:TAG_DISENO};
-const COACH_DISENO=[
- ['resumen','Tus alumnos, en el ordenador','La misma bandeja que ordena a tus alumnos en la app, en pantalla grande: quién necesita un vistazo y por qué, sus respuestas y los cambios que se repiten. Desde su ficha comentas una sesión o le propones una rutina.','web'],
- ['diario','La indicación llega a la siguiente sesión','Dejas el comentario en la sesión y tu alumno lo ve al empezar a entrenar, no perdido en un chat. Y sabes si le ha llegado.','prueba'],
- ['calendario','La revisión de la semana','Tres preguntas: qué pudo completar, qué tuvo que cambiar y qué necesita de ti. Le llega precargada con lo que registró, la corrige si hace falta y puede saltarse una semana sin penalización.','prueba'],
- ['enlace','Tu código para invitar a los tuyos','Un código privado para traer a tus alumnos: lo compartes y te llega su solicitud. El directorio público llegará cuando haya entrenadores suficientes.','prueba'],
- ['rutina','Un editor de bloques','Duplica una semana, cambia una variable en varias series y compara antes de enviar. Lo que tu alumno ya entrenó no se reescribe.','diseno'],
- ['ia','Una IA que resume, no que decide','Te cuenta hechos enlazados a cada sesión y te propone cambios. Nada le llega a tu alumno sin tu aprobación, y puedes apagarla. Mientras tanto, «Últimos 7 días» ya te da los hechos de su semana con sus fechas, sin IA.','diseno']
-];
-/* Los motivos y sus frases son los de RevisionAlumnos.kt en la app: la web no inventa otro criterio. */
-const COACH_AVISOS=[
- ['rojo','Alejandro','Lleva 12 días sin registrar nada','Revisar'],
- ['oro','Marta','3 sesiones recientes que no has comentado','Revisar'],
- ['cian','David','Aún no ha registrado ninguna sesión con la rutina que le mandaste','Aplazar']
-];
-function htmlCoachFuturo(){
-  return `<section class="bloque compacto coach-futuro"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Lo que viene · en pruebas y en diseño</span><h2>Abre la semana sabiendo a quién revisar</h2><p class="lead">El modo entrenador ya ordena a tus alumnos según quién necesita un vistazo. Esa revisión ya está también en esta web, y tu indicación llegará a la siguiente sesión del alumno, no a un chat. Cada tarjeta dice en qué punto está.</p></div>
-    <figure class="coach-demo rv8">
-      <div class="coach-barra" aria-hidden="true"><i></i><i></i><i></i><span>Nefralis · Mis alumnos</span></div>
-      <div class="coach-cuerpo">
-        <div class="coach-kpis"><div><b>12</b><span>alumnos</span></div><div><b>3</b><span>necesitan un vistazo</span></div><div><b>1</b><span>solicitud nueva</span></div></div>
-        <div class="coach-cols">
-          <div><h3>Necesitan un vistazo</h3><ul class="coach-aten">${COACH_AVISOS.map(([c,n,t,a])=>`<li><i class="pt ${c}" aria-hidden="true"></i><div><b>${n}</b><span>${t}</span></div><em>${a}</em></li>`).join('')}</ul>
-            <p class="coach-orden">Ordenados con el criterio de la app, y cada aviso dice por qué.</p></div>
-          <div class="coach-ficha"><h3>Marta · próxima sesión: pierna</h3>
-            <p class="coach-sesion"><span>Jueves</span> Prensa 160 kg × 10 · 10 · 8</p>
-            <div class="coach-nota"><small>Tu indicación</small><p>Mantén 160 y busca las tres series de 10 antes de subir. Baja más despacio.</p></div>
-            <p class="coach-estado">${svg('check',2.2)}<span>La verá al empezar su próxima sesión de pierna</span></p></div>
-        </div>
-      </div>
-      <figcaption>Maqueta con datos inventados, no una función disponible. Los avisos usan las mismas frases que la app.</figcaption>
-    </figure>
-    <div class="ent-poderes">${COACH_DISENO.map(([ic,t,d,e],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${TAG_COACH[e]||TAG_DISENO}</article>`).join('')}</div>
-    <div class="eco-banda rv8"><div><span class="sub">Piloto para entrenadores</span><h3>Buscamos entrenadores para probarlo</h3><p>Cuatro semanas con tres a cinco entrenadores y dos alumnos voluntarios cada uno, para medir si de verdad te ahorra tiempo. Si llevas a varios alumnos, escríbenos por TikTok. El plan para entrenadores no tiene precio todavía: lo publicaremos antes de que salga.</p></div><div class="eco-banda-acc"><a class="btn btn-pri" href="${'https://www.tiktok.com/@nefralis'}" target="_blank" rel="noopener">Escribir por TikTok</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div></div>
-  </div></section>`;
-}
 function pintarEntrenadores(){
   const raiz=$('#entRaiz');if(!raiz)return;
   const dentro=CUENTA.estado==='dentro',p=CUENTA.perfil||{},esEnt=dentro&&p.modoEntrenador,al=SOCIAL.alumnos;
-  let panel;
-  if(!dentro)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Entra con tu cuenta de entrenador</h3><p>Verás aquí a tus alumnos, con sus últimas sesiones, su constancia y sus mejores marcas, en una pantalla grande.</p></div><a class="btn btn-pri" href="#cuenta">Entrar</a></div>`;
-  else if(!esEnt)panel=`<div class="ent-panel"><div><span class="sub">Tu panel de alumnos</span><h3>Tu cuenta no tiene activado el modo entrenador</h3><p>Actívalo en la app (Ajustes → Social → Modo Entrenador Personal) y vuelve: tus alumnos aparecerán aquí.</p></div><a class="btn btn-sec" href="#cuenta">Mi cuenta</a></div>`;
-  else if(al===null)panel=`<div class="ent-panel"><div class="esqueleto" style="height:90px;flex:1"></div></div>`;
-  else panel=`<div class="ent-panel col"><div><span class="sub">Tus alumnos · ${al.length}</span><h3>${al.length?'Toca a un alumno para revisar su trabajo':'Todavía no tienes alumnos'}</h3></div>${al.length?htmlRevision()+htmlRespuestas()+htmlPatrones():''}${al.length?`<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p>Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}</div>`;
-  raiz.innerHTML=`
-  <section class="ent-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
-    <span class="intro-ante">Para entrenadores personales</span>
-    <h1>Tus alumnos.<br>Sus series.<br><em>Tu criterio.</em></h1>
-    <p>Nefralis tiene un Modo Entrenador Personal: tus alumnos entrenan con la app y tú ves lo que hacen de verdad, sin hojas de cálculo ni capturas por WhatsApp.</p>
-    <div class="fila-btns"><a class="btn btn-pri" href="#cuenta">${dentro?'Mi cuenta':'Entrar como entrenador'}</a><a class="btn btn-sec" href="#rutinas">Crear una rutina para un alumno</a></div>
-  </div></section>
-  <section class="bloque compacto"><div class="wrap">${panel}</div></section>
-  <section class="bloque compacto"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Modo Entrenador Personal</span><h2>Lo que puedes hacer con cada alumno</h2>${TAG_YA}</div>
-    <div class="ent-poderes">${ENT_PODERES.map(([ic,t,d],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p><i aria-hidden="true">${ROM[i]}</i></article>`).join('')}</div>
-  </div></section>
-  <section class="bloque compacto"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Cómo empezar</span><h2>Tres pasos, todos en la app</h2></div>
-    <ol class="ent-pasos">${ENT_PASOS.map(([t,d],i)=>`<li class="rv8" style="--rk:${i}"><span class="n">${ROM[i]}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
-  </div></section>
-  <section class="bloque compacto"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Desde esta web</span><h2>Prepara el trabajo en grande</h2><p class="lead">Monta la rutina en el ordenador y pásala a la app con un código. Tu alumno la importa en segundos.</p></div>
-    <div class="ent-util">
-      <a class="ent-u rv8" href="#rutinas"><img loading="lazy" src="assets/ilustraciones/entrenamiento.webp" alt=""><div><h3>Constructor de rutinas</h3><p>Cinco preguntas, el volumen por músculo a la vista y cada ejercicio editable.</p></div></a>
-      <a class="ent-u rv8" href="#ejercicios"><img loading="lazy" src="assets/ilustraciones/casco.webp" alt=""><div><h3>489 ejercicios con ficha</h3><p>Ejecución, errores típicos y alternativas para explicar la técnica.</p></div></a>
-      <a class="ent-u rv8" href="#taller"><img loading="lazy" src="assets/ilustraciones/estadisticas.webp" alt=""><div><h3>Calculadoras</h3><p>1RM y carga del día, calorías y proteína, discos por lado y calentamiento.</p></div></a>
-    </div>
-    <p class="nota" style="margin-top:18px">El alumno decide: es él quien pide vincularse y puede quitarte como entrenador cuando quiera. Desde la web puedes ver sus sesiones, comentarlas y proponerle un plan de nutrición; las rutinas se le envían desde la app.</p>
-  </div></section>
-  ${htmlCoachFuturo()}`;
+  /* con sesión de entrenador, lo primero es el trabajo: el panel de alumnos va antes que la propuesta */
+  let panel='';
+  if(esEnt&&al===null)panel='<div class="esqueleto" style="height:90px"></div>';
+  else if(esEnt)panel=`<h1>Tus alumnos</h1>${al.length?`${htmlRevision()+htmlRespuestas()+htmlPatrones()}<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p class="tenue">Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}`;
+  raiz.innerHTML=`${panel?`<section class="pagina wrap ent-panel">${panel}</section>`:''}${htmlPropuesta(PROPUESTAS.ent,panel?'h2':'h1')}
+  <section class="sec wrap"><div class="cab-dos"><h2>Empieza con el modo entrenador</h2><p>${esEnt?'Ya lo tienes activado.':dentro?'Tu cuenta todavía no lo tiene activado.':'Si ya lo usas, entra y verás a tus alumnos en esta página. <a class="enlace" href="#cuenta">Entrar</a>'}</p></div>
+   <ol class="pasos3">${ENT_PASOS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`;
   $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
-  requestAnimationFrame(()=>prepararRv8(raiz));
   if(esEnt&&al===null)cargarSocial();
 }
 alEntrar.entrenadores=pintarEntrenadores;
-{const _ib2=indiceBusqueda;indiceBusqueda=function(){const l=_ib2();l.unshift({tipo:'Sección',t:'Entrenadores',d:'Modo Entrenador Personal: alumnos, comentarios, rutinas y plan',ir:()=>{location.hash='entrenadores'}});return l}}
+{const _ib2=indiceBusqueda;indiceBusqueda=function(){const l=_ib2();l.unshift({tipo:'Sección',t:'Nefralis for Trainers',d:'Modo entrenador, tus alumnos y la propuesta',ir:()=>{location.hash='entrenadores'}});return l}}
 
-/* ═════════════ v5.3 · Pulido: luz del cursor en las tarjetas nuevas y cifras de la cuenta que cuentan una vez ═════════════ */
-(function(){
-  if(!conRaton||sinMovimiento())return;
-  const SEL='.cta-caja,.ej-card,.post,.ent-poder,.ent-u';
-  let pend=null,ult=null;
-  document.addEventListener('pointermove',e=>{
-    if(e.pointerType&&e.pointerType!=='mouse')return;
-    pend=e;if(ult)return;
-    ult=requestAnimationFrame(()=>{ult=null;const c=pend.target.closest&&pend.target.closest(SEL);if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--lx',(pend.clientX-r.left)+'px');c.style.setProperty('--ly',(pend.clientY-r.top)+'px')});
-  },{passive:true});
-})();
-let cifrasContadas='';
-function contarCuenta(raiz){
-  const quien=(CUENTA.usuario&&CUENTA.usuario.uid)||CUENTA.estado;if(cifrasContadas===quien||sinMovimiento())return;cifrasContadas=quien;
-  $$('.atleta-cifras dd',raiz).forEach((b,i)=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=n.nodeValue.trim().match(/^([\d.]+(?:,\d+)?)$/);if(!m)return;
-    const fin=parseFloat(m[1].replace(/\./g,'').replace(',','.'));if(!isFinite(fin)||fin===0)return;const dec=(m[1].split(',')[1]||'').length,dur=900,t0=performance.now()+i*60,texto=n.nodeValue;
-    const cero=v=>v.toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-    const paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur));if(!n.isConnected)return;if(k>=1){n.nodeValue=texto;return}n.nodeValue=cero(fin*(1-Math.pow(1-k,4)));requestAnimationFrame(paso)};
-    n.nodeValue=cero(0);requestAnimationFrame(paso)});
-}
-
+/* ═════════════ v5.3 · Diálogos: arrastrar para cerrar y buscador sin espera ═════════════ */
 /* hoja del móvil: arrastrar la cabecera hacia abajo cierra el diálogo (distancia o velocidad) */
 (function(){
   const d=$('#dlg');if(!d)return;let y0=0,t0=0,dy=0,act=false;
@@ -4737,7 +4270,7 @@ verPersona=async function(uid,rol){
 }}
 async function panelEntrenador(z,uid){
   const {fs,db}=fb,yo=CUENTA.usuario.uid,nombre=nombreCuenta().slice(0,80),ref=fs.doc(db,'users',uid,'planNutricionAsignado',yo);
-  z.innerHTML=`<span class="sub" style="margin-top:24px">Plan de nutrición para tu alumno</span><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
+  z.innerHTML=`<span class="sub">Plan de nutrición para tu alumno</span><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
   let plan=null,leido=true,ses=[];
   try{const d=await fs.getDoc(ref);plan=d.exists()?d.data():null}catch(e){leido=false}
   // Las sesiones para comentar, solo si las comparte contigo (dosier §12; el plan de nutrición no depende de eso, como en la app)
@@ -4750,19 +4283,19 @@ async function panelEntrenador(z,uid){
   const v=k=>plan&&plan[k]!=null?plan[k]:'';
   const campo=(k,t,ph,extra='')=>`<label class="campo"><span class="etq">${t}</span><input name="${k}" type="number" inputmode="numeric" step="1" min="${PLAN_LIM[k][0]}" max="${PLAN_LIM[k][1]}" value="${esc(v(k))}" placeholder="${ph}" ${extra}></label>`;
   const estado=plan?({pendiente:'Pendiente: tu alumno aún no ha respondido',aceptado:'Aceptado por tu alumno',aceptada:'Aceptado por tu alumno',rechazado:'Rechazado por tu alumno',rechazada:'Rechazado por tu alumno'}[plan.estado]||String(plan.estado||'')):'';
-  z.innerHTML=`<span class="sub" style="margin-top:24px">Plan de nutrición para tu alumno</span>
-    ${!leido?'<p class="acceso-error" style="margin-top:10px">No se ha podido comprobar si ya le has propuesto un plan. Puedes enviarlo igualmente.</p>':plan?`<p class="acceso-ok" style="margin-top:10px">Ya le has propuesto un plan. ${esc(estado)}. Si envías otro, sustituye al anterior y vuelve a quedar pendiente.</p>`:'<p class="tenue" style="margin-top:8px;font-size:14px">Le llega a la app como propuesta: él decide si la acepta.</p>'}
+  z.innerHTML=`<span class="sub">Plan de nutrición para tu alumno</span>
+    ${!leido?'<p class="acceso-error">No se ha podido comprobar si ya le has propuesto un plan. Puedes enviarlo igualmente.</p>':plan?`<p class="acceso-ok">Ya le has propuesto un plan. ${esc(estado)}. Si envías otro, sustituye al anterior y vuelve a quedar pendiente.</p>`:'<p class="tenue">Le llega a la app como propuesta: él decide si la acepta.</p>'}
     <form class="ent-plan" id="entPlan" novalidate>
       <div class="ent-plan-f">${campo('kcalMin','Calorías mínimas','2000')}${campo('kcalMax','Calorías máximas','2300')}${campo('proteina','Proteína (g)','150')}${campo('carbohidratos','Hidratos (g)','250')}${campo('grasas','Grasas (g)','70')}${campo('agua','Vasos de agua (opcional)','8')}</div>
-      <label class="campo" style="margin-top:12px"><span class="etq">Nota para tu alumno (opcional)</span><textarea name="nota" maxlength="300" rows="2" class="input" placeholder="Por ejemplo: reparte la proteína en 4 comidas.">${esc(v('nota'))}</textarea></label>
-      <p class="tenue" id="entPlanKcal" style="font-size:13px;margin-top:8px"></p>
-      <div id="entPlanMsg" aria-live="polite" style="margin-top:10px"></div>
-      <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="submit">${plan?'Enviar plan nuevo':'Enviar propuesta'}</button>${plan?'<button class="btn btn-sec btn-peq" type="button" id="entPlanQuitar">Retirar mi plan</button>':''}</div>
+      <label class="campo"><span class="etq">Nota para tu alumno (opcional)</span><textarea name="nota" maxlength="300" rows="2" class="input" placeholder="Por ejemplo: reparte la proteína en 4 comidas.">${esc(v('nota'))}</textarea></label>
+      <p class="tenue" id="entPlanKcal"></p>
+      <div id="entPlanMsg" aria-live="polite"></div>
+      <div class="fila-btns"><button class="btn btn-pri btn-peq" type="submit">${plan?'Enviar plan nuevo':'Enviar propuesta'}</button>${plan?'<button class="btn btn-sec btn-peq" type="button" id="entPlanQuitar">Retirar mi plan</button>':''}</div>
     </form>
     <div data-prop-rut></div>
     ${pats.length?`<div class="pat-ent"><span class="sub">Se repite en sus últimas sesiones</span>${pats.map((r,i)=>`<p class="pat-l">Cambió <b>${esc(r.de)}</b> por <b>${esc(r.a)}</b> en ${r.veces} sesiones.</p>
-      <button type="button" class="btn btn-sec btn-peq" data-pat-preguntar="${i}">Escribirle la pregunta</button>`).join('')}<p class="tenue" style="font-size:13px;margin-top:8px">La pregunta se escribe en la sesión más reciente con ese cambio. Revísala y pulsa «Guardar comentario»: no se envía sola.</p></div>`:''}
-    ${sesC.length?`<span class="sub" style="margin-top:24px">Comenta sus últimas sesiones</span><div class="ent-coms">${sesC.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
+      <button type="button" class="btn btn-sec btn-peq" data-pat-preguntar="${i}">Escribirle la pregunta</button>`).join('')}<p class="tenue">La pregunta se escribe en la sesión más reciente con ese cambio. Revísala y pulsa «Guardar comentario»: no se envía sola.</p></div>`:''}
+    ${sesC.length?`<span class="sub">Comenta sus últimas sesiones</span><div class="ent-coms">${sesC.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
       <textarea class="input" rows="2" maxlength="500" placeholder="Escribe un comentario para tu alumno…">${esc(String(s.comentarioEntrenador||''))}</textarea>
       ${sustDe(s).length||ocupDe(s).length?`<div class="ent-cambios"><span>Cambios de ese día</span>${sustDe(s).map(c=>`<p>${esc(c.de)} → ${esc(c.a)}${c.fija?' · cambiado en su rutina':''}</p>`).join('')}${ocupDe(s).map(o=>`<p class="tenue">Estaba ocupado: ${esc(o)}</p>`).join('')}</div>`:''}
       ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
@@ -4856,13 +4389,13 @@ async function pintarProponerRutina(z,uid){
   try{const q=await fs.getDocs(fs.query(col,fs.where('emisorUid','==',yo)));env=q.docs.map(x=>x.data()).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5)}catch(e){leidas=false}
   if(!z.isConnected)return;
   const dias=diasProponibles(E.rutinas);
-  z.innerHTML=`<span class="sub" style="margin-top:24px">Proponerle una rutina</span>
+  z.innerHTML=`<span class="sub">Proponerle una rutina</span>
     ${dias.length?`<label class="campo" style="margin-top:10px"><span class="etq">Uno de tus días guardados en Rutinas</span><select class="input" data-prop-sel>${dias.map(o=>`<option value="${esc(o.k)}">${esc(o.nombre)} · ${o.d.ejs.length} ejercicios</option>`).join('')}</select></label>
       <div data-prop-vista>${htmlVistaPropuesta(dias[0],env)}</div>
-      <p class="tenue" style="font-size:13px">Le llega a la app como propuesta: ve qué cambia frente a la rutina que ya tiene y la acepta, te pide cambios o la rechaza. Viajan los ejercicios y las series, como cuando la mandas desde la app. Para adaptarla antes, edítala en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button>.</p>
+      <p class="tenue">Le llega a la app como propuesta: ve qué cambia frente a la rutina que ya tiene y la acepta, te pide cambios o la rechaza. Viajan los ejercicios y las series, como cuando la mandas desde la app. Para adaptarla antes, edítala en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button>.</p>
       <div class="fila-btns" style="margin-top:12px"><button class="btn btn-pri btn-peq" type="button" data-prop-env>Enviar la propuesta</button><span class="ent-com-msg" data-prop-msg aria-live="polite"></span></div>`
       :`<p class="tenue" style="margin-top:8px">Crea o guarda una rutina en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button> (con una plantilla, el generador o importando tus notas) y aquí podrás mandársela. Los días por tiempos, como los de boxeo, no se pueden enviar desde aquí.</p>`}
-    ${!leidas?'<p class="tenue" style="font-size:13px">No se ha podido comprobar lo que ya le has propuesto.</p>':htmlPropuestasEnviadas(env)}`;
+    ${!leidas?'<p class="tenue">No se ha podido comprobar lo que ya le has propuesto.</p>':htmlPropuestasEnviadas(env)}`;
   z.querySelectorAll('[data-prop-ir]').forEach(b=>b.onclick=()=>{cerrarDialogo();location.hash='rutinas';setTimeout(()=>irSub('mis'),60)});
   const sel=$('[data-prop-sel]',z),elegido=()=>dias.find(o=>o.k===(sel&&sel.value));
   if(sel)sel.onchange=()=>{$('[data-prop-vista]',z).innerHTML=htmlVistaPropuesta(elegido(),env)};
@@ -5002,14 +4535,14 @@ function pintarExpl(){
   $('#exL').innerHTML=l.length?l.slice(0,EXPL.ver).map(filaExpl).join(''):
     `<li class="al-vacio">${q?`Nada con «${esc(q)}»`:'Ningún alimento'}${EXPL.gr?` en ${esc(EXPL.gr.toLowerCase())}`:''}${o[0]==='ppk'&&q?' entre los que tienen proteína':''}. <button type="button" data-limpia>${EXPL.gr||o[0]==='ppk'?'Buscar en todos':'Borrar la búsqueda'}</button></li>`;
   const resto=l.length-EXPL.ver,mas=$('#exMas');mas.hidden=resto<=0;if(resto>0)mas.textContent=`Ver ${Math.min(24,resto)} más`;
-  $$('#exGr button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gr===EXPL.gr)));
+  $('#exGr').value=EXPL.gr;
 }
 function montarExpl(){
   const caja=$('#explAl');if(!caja||EXPL.montado||!window.NefralisSitio)return;EXPL.montado=true;
   caja.innerHTML=`<h2 id="h-expl" class="s-salto">Tabla de alimentos</h2>
-    <div class="al-ctrl"><label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un alimento</span><input id="exQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca un alimento: pollo, arroz…"></label>
-      <label class="al-orden"><span class="s-salto">Ordenar por</span><select id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label></div>
-    <div class="al-grupos" id="exGr" role="group" aria-label="Grupo de alimentos"><button type="button" data-gr="" aria-pressed="true">Todos</button>${EXPL_GRUPOS.map(g=>`<button type="button" data-gr="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join('')}</div>
+    <div class="filtros"><label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un alimento</span><input id="exQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Pollo, arroz, tortilla…"></label>
+      <label class="al-orden"><span class="s-salto">Ordenar por</span><select id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label>
+      <label class="al-orden"><span class="s-salto">Grupo</span><select id="exGr"><option value="">Todos los grupos</option>${EXPL_GRUPOS.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label></div>
     <div class="al-tabla" id="exTabla" data-orden="p">
       <div class="al-cab" aria-hidden="true"><span>Por 100 g</span><span data-c="k">kcal</span><span data-c="p">Prot.</span><span data-c="h">Hidr.</span><span data-c="g">Grasa</span><span></span></div>
       <ol class="al-lista" id="exL"><li class="al-carga"><div class="esqueleto" style="height:420px"></div></li></ol>
@@ -5019,7 +4552,7 @@ function montarExpl(){
     .catch(()=>{$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
   let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{EXPL.q=e.target.value;EXPL.ver=12;pintarExpl()},90)});
   $('#exOrden').addEventListener('change',e=>{EXPL.orden=e.target.value;EXPL.ver=12;pintarExpl()});
-  $('#exGr').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;EXPL.gr=b.dataset.gr;EXPL.ver=12;pintarExpl()});
+  $('#exGr').addEventListener('change',e=>{EXPL.gr=e.target.value;EXPL.ver=12;pintarExpl()});
   $('#exMas').addEventListener('click',()=>{EXPL.ver+=24;pintarExpl()});
   $('#exL').addEventListener('click',e=>{
     if(e.target.closest('[data-limpia]')){
@@ -5030,13 +4563,7 @@ function montarExpl(){
     b.classList.add('hecho');setTimeout(()=>b.classList.remove('hecho'),900);
     toast(`${mayus1(a.n)}: ${a.u?f0(a.u)+' g (1 unidad)':'100 g'} al plato`);
   });
-  /* los dos plegables del lado: el plato abierto en escritorio y resumido en el móvil; el objetivo, con su cifra */
-  const dp=$('#calPlato'),ancho=matchMedia('(min-width:901px)');
-  if(dp){const pon=()=>{dp.open=ancho.matches||dp.dataset.abierto==='1'};pon();ancho.addEventListener('change',pon);
-    dp.addEventListener('toggle',()=>{if(!ancho.matches)dp.dataset.abierto=dp.open?'1':''});
-    addEventListener('nef-plato-total',e=>{const d=e.detail;$('#calPlatoRes').textContent=d.n?`${d.n} ${d.n===1?'alimento':'alimentos'} · ${f0(d.k)} kcal`:'vacío'})}
-  const pm=()=>{let k=0;try{k=JSON.parse(localStorage.getItem('nef_metaKcal'))||0}catch(e){}const r=$('#calMetaRes');if(r)r.textContent=k?f0(k)+' kcal':''};
-  addEventListener('nef-meta',pm);pm();
+  addEventListener('nef-plato-total',e=>{const n=e.detail.n,r=$('#calPlatoRes');r.textContent=n;r.hidden=!n});
 }
 /* sitio.js (que trae los datos) se carga con defer, después de este script: si aún no está, se espera a load */
 const entrarCalorias=()=>{if(window.NefralisSitio)montarExpl();else addEventListener('load',montarExpl,{once:true})};
@@ -5064,180 +4591,41 @@ pintarMis=function(){
     const pl=PLANES.find(p=>p.id===b.closest('[data-p]').dataset.p);if(!pl)return;if(b.dataset.e==='ver')verPlan(pl);else cargarPlan(pl)});
 };
 
-/* ═════════════ v6.3 · Gimnasios, comunidad y planes ═════════════
-   Sigue 00_NEFRALIS_ESTRATEGIA.md: primero la máquina privada (§08), después el piloto de sala (§09) y la
-   comunidad por etapas (§10). Lo que no existe se marca «En diseño» (§13): una maqueta no es una función.
+/* ═════════════ v10 · Gyms, Trainers y precios ═════════════
+   Gyms y Trainers son propuestas: sus textos son los de ui/atletas/PropuestaScreen.kt de la app. Lo que no existe se dice.
    Los planes de pago no tienen precio salvo Pro (4,99 €, previsto, decisión de Carlos). */
 VISTAS.push('gimnasios','precios');
 const TIKTOK_NEF='https://www.tiktok.com/@nefralis';
-const ecoTag=e=>e==='ya'?TAG_YA:TAG_DISENO;
-
-/* QR decorativo (no se puede escanear): 21 × 21 módulos con los tres cuadros de posición */
-function qrDecorativo(semilla=11){
-  let s=semilla;const r=()=>(s=(s*9301+49297)%233280)/233280,n=21;
-  const esq=(x,y)=>(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8);
-  let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!esq(x,y)&&r()<.47)d+=`M${x} ${y}h1v1h-1z`;
-  const f=(x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
-  return `<svg class="gym-qr" viewBox="-1.5 -1.5 24 24" aria-hidden="true"><rect x="-1.5" y="-1.5" width="24" height="24" rx="2" fill="#F4ECDD"/><path fill="#15161A" fill-rule="evenodd" d="${f(0,0)}${f(n-7,0)}${f(0,n-7)}${d}"/></svg>`;
+const PROPUESTAS={
+  gym:{n:'Nefralis for Gyms',f:'gimnasio',alt:'Relieve de mármol con tres atletas entrenando',d:'Para gimnasios: tus socios entrenan con Nefralis y el gimnasio los acompaña.',
+    ya:['Cada socio apunta sus sesiones y sus récords con Nefralis.','Rutinas, progreso muscular y constancia de cada socio, en su móvil.'],
+    prop:['Las máquinas del gimnasio, ya cargadas en la app de cada socio.','Rutinas del gimnasio que el socio guarda con un toque.','Retos y clasificaciones entre los socios.','Un panel con la constancia del gimnasio, sin datos personales de nadie.']},
+  ent:{n:'Nefralis for Trainers',f:'entrenador',alt:'Relieve de mármol con un entrenador que corrige la sentadilla de su alumna',d:'Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.',
+    ya:['Mis alumnos: invita con tu código y envía rutinas y planes de nutrición.','Revisión semanal y respuestas de tus alumnos en una bandeja.'],
+    prop:['Un panel en el ordenador con todos tus alumnos a la vez.','Programas por semanas que envías a varios alumnos de golpe.','Tu nombre y tu logo en las rutinas que mandas.']}
+};
+function htmlPropuesta(p,h="h1"){
+  const lista=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  return `<section class="prop-cab"><img loading="lazy" src="assets/luz/${p.f}.webp" alt="${p.alt}" width="1536" height="1024" decoding="async"><div class="wrap"><${h}>${p.n}</${h}><p>${p.d}</p><a class="btn btn-pri" href="${TIKTOK_NEF}" target="_blank" rel="noopener">Cuéntanos qué te parece</a></div></section>
+  <section class="wrap prop-dos"><div><h2>Lo que ya tienes en la app</h2>${lista(p.ya)}</div><div><h2>Lo que proponemos</h2><p>Todavía no existe: dinos si te interesa y qué le pedirías.</p>${lista(p.prop)}</div></section>`;
 }
+alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)r.innerHTML=htmlPropuesta(PROPUESTAS.gym)};
 
-/* ───────── Gimnasios y comunidad ───────── */
-const GYM_HIST=[
-  ['Lunes','Prensa de la ventana','180 kg × 10',''],
-  ['Jueves','Prensa del fondo','140 kg × 10','Otra máquina'],
-  ['Lunes siguiente','Prensa de la ventana','Vuelven tus 180 kg y tu ajuste','']
-];
-const GYM_PILOTO=[
-  ['Acuerdo','Quién mantiene las fichas, qué zonas entran, cuánto dura y qué datos verá el gimnasio. Nunca fotos de socios ni de vestuarios.'],
-  ['Inventario','Alias, zona, foto, ejercicios y estado de cada máquina. Si se usa IA, propone y deja en blanco lo que no sabe; el encargado confirma la ficha.'],
-  ['Señalización','Una etiqueta legible con un código QR que se puede retirar. Si se estropea, la máquina se busca por su nombre.'],
-  ['Uso','La ficha pública explica para qué sirve la máquina y dónde está. Tus ajustes y tu historial solo aparecen cuando te identificas.'],
-  ['Mantenimiento','Cualquiera puede avisar de una ficha equivocada, una máquina retirada o una avería. El responsable lo revisa antes de cambiar nada.'],
-  ['Evaluación','Contamos quién vuelve a consultar una máquina y cuánto tiempo le cuesta al gimnasio. Si no compensa, se retira sin perder tu historial.']
-];
-const GYM_DEMOS=[
-  ['medalla','Tu primer día','Encuentras la máquina de tu rutina sin saber su nombre técnico, ves cómo se usa y sabes a quién pedir ayuda. Funciona aunque haya poca cobertura. Don’t be afraid.','diseno'],
-  ['cambiar','En otro gimnasio','Si no encuentras una máquina, Nefralis distingue «no registrada» de «no existe», te propone alternativas con lo que sí hay y, al volver, recuperas tu rutina de siempre. Las alternativas explicadas, con aviso si cambia el movimiento, ya están en la versión que estamos probando.','diseno'],
-  ['reloj','Máquina ocupada','Un botón para dejar ese ejercicio para después y seguir con el siguiente; lo que ya habías registrado se queda y vuelves cuando quede libre. Usar la alternativa que dejó tu entrenador aún está en diseño.','prueba']
-];
-const GYM_ETAPAS=[
-  ['social','Dos personas','Pide a un amigo ser tu gymbro, invítale a una sesión y entrenad a la vez. Cualquiera de los dos puede dejarlo sin dar explicaciones.','ya'],
-  ['escalera','Un grupo privado','Amigos que preparan juntos una semana y comparten el logro que eligen, no todo lo que hacen.','diseno'],
-  ['inicio','Tu gimnasio','Avisos oficiales, un reto opcional y la bienvenida a quien llega. Con alguien que modera de verdad.','diseno'],
-  ['nivel','Entre gimnasios','Retos por equipos en los que cuenta la participación, no los kilos: así un gimnasio pequeño puede ganar a uno grande.','diseno']
-];
-const GYM_SEGURIDAD=[
-  'Dónde y cuándo entrenas se comparte solo si tú lo decides, con quién y hasta cuándo.',
-  'Nadie que no conozcas ve quién está entrenando ahora.',
-  'Antes de abrir Nefralis a gente que no conoces, tienen que funcionar pedir, aceptar, silenciar, bloquear y denunciar.',
-  'El gimnasio modera sus espacios, no tus mensajes ni tu historial.',
-  'El resumen del año lo revisas antes de compartirlo y puedes quitar lo que quieras.'
-];
-
-function pintarGimnasios(){
-  const raiz=$('#gymRaiz');if(!raiz)return;
-  raiz.innerHTML=`
-  <section class="ent-hero gym-hero"><div class="ent-hero-fondo" aria-hidden="true"></div><div class="wrap">
-    <span class="eyebrow-oro">Para gimnasios y su gente</span>
-    <h1>La máquina<br><em>recuerda por ti.</em></h1>
-    <p>¿En qué agujero ponías el asiento? Estamos probando en la app una forma de guardar cada máquina con tus ajustes y su propio historial. Primero para ti; el gimnasio entero, después.</p>
-    <div class="fila-btns"><a class="btn btn-pri" href="#gym-sala" data-salto="gym-sala">Tengo un gimnasio</a><a class="btn btn-sec" href="#precios">Ver los planes</a></div>
-  </div></section>
-
-  <section class="bloque compacto"><div class="wrap gym-dos">
-    <figure class="gym-placa personal rv8">
-      <span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span>
-      <div class="gym-placa-cab"><div><small>Prensa de piernas · mi máquina</small><h3>Prensa de la ventana</h3></div></div>
-      <dl class="gym-ajustes"><div><dt>Respaldo</dt><dd>3</dd></div><div><dt>Asiento</dt><dd>4</dd></div><div><dt>Tope</dt><dd>2</dd></div><div><dt>Última vez</dt><dd>180 kg × 10</dd></div></dl>
-      <p class="gym-nota"><b>Tu nota</b> Pies a la altura de la segunda línea.</p>
-      <div class="gym-acc" aria-hidden="true"><span>Empezar serie</span><span>Cambiar de máquina</span></div>
-      <figcaption>Maqueta con datos inventados.</figcaption>
-    </figure>
-    <div class="rv8">
-      <span class="sub">Mis máquinas</span>
-      <h2 class="gym-h2">Ponle un nombre que reconozcas</h2>
-      <p class="lead">«Prensa de la ventana». Anotas cómo la ajustas y empiezas la serie. La próxima vez que la elijas, Nefralis te devuelve tus ajustes y tu última carga. No hace falta que tu gimnasio esté en Nefralis, y si entrenas en casa o con peso libre no tienes que configurar nada.</p>
-      <p class="gym-estado">Ya funciona en la versión que estamos probando: se guarda solo en tu móvil y no se sube a ningún sitio. Llegará a todos con la próxima actualización.</p>
-      ${TAG_PRUEBA}
-    </div>
-  </div></section>
-
-  <section class="bloque compacto"><div class="wrap gym-dos inverso">
-    <div class="rv8">
-      <span class="sub">Cada máquina, su historial</span>
-      <h2 class="gym-h2">Por qué hoy levantas menos en otra prensa</h2>
-      <p class="lead">Dos prensas no pesan igual. Nefralis guarda el historial de cada máquina por separado dentro del mismo ejercicio: al elegir la de la ventana ves lo que hiciste en ella, no en la del fondo. Sin calcular una caída de fuerza que no existe ni inventar equivalencias entre una máquina y otra.</p>
-      <p class="gym-estado">El historial por máquina y la gráfica que marca cada cambio de máquina ya están en la versión que estamos probando. Si apuntaste una sesión en la máquina equivocada, la corriges y ves antes qué cifras cambian.</p>
-      ${TAG_PRUEBA}
-    </div>
-    <ol class="gym-hist rv8" aria-label="Ejemplo: prensa de piernas en dos máquinas">
-      ${GYM_HIST.map(([d,m,v,t])=>`<li${t?' class="cambio"':''}><span class="d">${d}</span><span class="m">${m}${t?` <em>${t}</em>`:''}</span><b>${v}</b></li>`).join('')}
-      <li class="pie">Ejemplo con datos inventados.</li>
-    </ol>
-  </div></section>
-
-  <section class="bloque compacto" id="gym-sala"><div class="wrap">
-    <div class="gym-dos sala">
-      <div class="rv8">
-        <span class="sub">Para el gimnasio · piloto de sala</span>
-        <h2 class="gym-h2">Tus máquinas como guía de bienvenida</h2>
-        <p class="lead">Empezaremos con un gimnasio independiente y diez máquinas. El objetivo es sencillo: que un socio identifique una máquina y vuelva a consultar su ajuste. Nada de cuotas, tornos ni reservas.</p>
-        ${TAG_DISENO}
-      </div>
-      <figure class="gym-placa rv8">
-        <span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span><span class="tornillo" aria-hidden="true"></span>
-        <div class="gym-placa-cab">${qrDecorativo()}<div><small>Máquina 07 · Zona de piernas</small><h3>Extensión de cuádriceps</h3></div></div>
-        <ul class="gym-ficha"><li>Para qué sirve y cómo se ajusta</li><li>Tus ajustes y tu última carga, al identificarte</li><li>Avisar de una avería o de una ficha equivocada</li></ul>
-        <p class="gym-operativa"><i aria-hidden="true"></i>Operativa · revisada el 2 de diciembre</p>
-        <figcaption>Maqueta: el código es decorativo. Escanear una etiqueta nunca da acceso a los datos de nadie.</figcaption>
-      </figure>
-    </div>
-    <ol class="ent-pasos gym-pasos">${GYM_PILOTO.map(([t,d],i)=>`<li class="rv8" style="--rk:${i}"><span class="n">${ROM[i]}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
-  </div></section>
-
-  <section class="bloque compacto"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Tres pruebas que debe pasar</span><h2>Pensado para los momentos difíciles</h2></div>
-    <div class="ent-poderes">${GYM_DEMOS.map(([ic,t,d,e],i)=>`<article class="ent-poder rv8" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${e==='prueba'?TAG_PRUEBA:TAG_DISENO}</article>`).join('')}</div>
-  </div></section>
-
-  <section class="bloque compacto"><div class="wrap">
-    <div class="cabecera rv8"><span class="sub">Comunidad</span><h2>Nadie llega solo</h2><p class="lead">La comunidad de Nefralis crece por etapas: primero dos personas que vuelven a entrenar juntas, después un grupo y después una sala. Abrir cincuenta grupos vacíos no es una comunidad.</p></div>
-    <ol class="gym-etapas">${GYM_ETAPAS.map(([ic,t,d,e],i)=>`<li class="rv8 ${e}" style="--rk:${i}"><span class="ic">${svg(ic)}</span><h3>${t}</h3><p>${d}</p>${ecoTag(e)}</li>`).join('')}</ol>
-    <div class="gym-reto rv8">
-      <div><span class="sub">Un reto de ejemplo</span><h3>Volvemos juntos</h3><p>Cada pareja elige una sesión que quiere compartir esa semana. Cuenta una participación por pareja, sin importar los kilos ni la duración. No premia entrenar más que nadie, no castiga los descansos y no compara cuerpos.</p></div>
-      <ul>${GYM_SEGURIDAD.map(x=>`<li>${svg('check',2.2)}<span>${x}</span></li>`).join('')}</ul>
-    </div>
-    <div class="eco-banda rv8"><div><span class="sub">Piloto de sala</span><h3>Buscamos el primer gimnasio</h3><p>Un gimnasio independiente, diez máquinas frecuentes y alguien que pueda mantener las fichas. Si llevas uno, escríbenos por TikTok. El plan para gimnasios no tiene precio todavía: lo publicaremos antes de que salga.</p></div><div class="eco-banda-acc"><a class="btn btn-pri" href="${TIKTOK_NEF}" target="_blank" rel="noopener">Escribir por TikTok</a></div></div>
-  </div></section>`;
-  /* «Tengo un gimnasio» baja al piloto sin cambiar de vista (el hash es del enrutador) */
-  $$('[data-salto]',raiz).forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.salto)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-  requestAnimationFrame(()=>prepararRv8(raiz));
-}
-alEntrar.gimnasios=pintarGimnasios;
-
-/* ───────── Precios ───────── */
 const PLANES_NEF=[
-  {id:'base',nombre:'Nefralis',para:'Para entrenar cada día',precio:'0 €',per:'lo que ya tiene la app',
-    lista:['Registro de sesiones: series, kilos, descansos y notas','Récords, 1RM estimado y gráficas de progreso','Rutinas, plantillas y la vista de la semana','Calorías, macros, comidas y peso corporal','Calendario, racha y los 12 escalones','Amigos, muro y las rutinas que te mande tu entrenador'],
-    cta:['Conocer la app','#app']},
-  {id:'pro',nombre:'Nefralis Pro',para:'Para ir más lejos',precio:'4,99 €',per:'al mes · precio previsto',estado:'diseno',
-    lista:['Modo gymbro: entrenad juntos, a la vez','Fotos de tus comidas analizadas con IA','Sube tus propias rutinas','Planes personalizados ampliados: más objetivos, más ajustes y adaptados a tu material','Y más funciones en camino'],
-    cta:['Empezar con la app','#app']},
-  {id:'ent',nombre:'Para entrenadores',para:'Si llevas a varios alumnos',precio:'Por anunciar',estado:'diseno',
-    lista:['Tus alumnos en el ordenador, ordenados por quién necesita un vistazo','La indicación llega a su siguiente sesión','Editor de bloques que no reescribe lo ya entrenado','Revisión de la semana','Una IA que resume y tú apruebas'],
-    cta:['Ver lo que viene','#entrenadores']},
-  {id:'gym',nombre:'Para gimnasios',para:'Si llevas una sala',precio:'Por anunciar',estado:'diseno',
-    lista:['Fichas de tus máquinas con su código QR','Tus socios recuperan sus ajustes y su historial','Modo «Tu primer día» para quien llega','Avisos, un reto opcional y bienvenida','Avisos de averías revisados por tu equipo'],
-    cta:['Ver lo que viene','#gimnasios']}
+  ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Sin pagos','#app','Conocer la app'],
+  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes, precio previsto'],
+  ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','Por anunciar','#entrenadores','Ver la propuesta'],
+  ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','Por anunciar','#gimnasios','Ver la propuesta']
 ];
-const PRINCIPIOS_NEF=[
-  ['Tu historial es tuyo','Si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.'],
-  ['Lo básico, siempre rápido','Registrar una serie seguirá funcionando sin comunidad, sin conexión y sin IA.'],
-  ['Tú decides quién ve qué','Tu entrenador ve lo que compartes; un gimnasio no hereda sus permisos, y un amigo no ve tu peso por compartir una sesión.']
-];
-function pintarPrecios(){
-  const raiz=$('#preRaiz');if(!raiz)return;
-  raiz.innerHTML=`
-  <section class="bloque pre-cab"><div class="wrap">
-    <div class="cabecera centro rv8"><span class="sub">Planes</span><h1 class="pre-h1">Entrena hoy.<br><em>Ve más lejos con Pro.</em></h1>
-    <p class="lead">Todo lo que la app hace hoy no tiene ningún pago. Nefralis Pro añadirá lo necesario para ir más allá a un precio pensado para que cualquiera pueda tenerlo. Quien entrena a otros o lleva un gimnasio tendrá su propio plan.</p></div>
-    <div class="pre-planes">${PLANES_NEF.map((p,i)=>`<article class="pre-plan ${p.id} rv8" style="--rk:${i}" aria-labelledby="pp-${p.id}">
-      <header>${p.estado?ecoTag(p.estado):TAG_YA}<h2 id="pp-${p.id}">${p.nombre}</h2><p>${p.para}</p></header>
-      <div class="pre-precio${p.per?'':' texto'}"><b>${p.precio}</b>${p.per?`<span>${p.per}</span>`:''}</div>
-      <ul>${p.lista.map(x=>`<li>${svg('check',2.2)}<span>${x}</span></li>`).join('')}</ul>
-      <a class="btn ${p.id==='pro'?'btn-pri':'btn-sec'}" href="${p.cta[1]}">${p.cta[0]}</a>
-    </article>`).join('')}</div>
-    <div class="pre-principios">${PRINCIPIOS_NEF.map(([t,d],i)=>`<div class="rv8" style="--rk:${i}"><span class="n">${ROM[i]}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>
-    <p class="nota pre-nota">Ningún plan de pago está a la venta todavía. 4,99 € al mes es el precio previsto para Nefralis Pro. Los precios para entrenadores y gimnasios se publicarán aquí antes de que salgan.</p>
-  </div></section>`;
-  requestAnimationFrame(()=>prepararRv8(raiz));
-}
-alEntrar.precios=pintarPrecios;
+alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
+  r.innerHTML=`<section class="pagina wrap"><div class="cab-dos"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.</p></div>
+   <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div><p>${d}</p><div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="enlace" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
+   <p class="nota">Tu historial es tuyo: si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.</p></section>`};
 
 /* buscador de la web */
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();l.unshift(
-  {tipo:'Sección',t:'Precios y planes',d:'Nefralis Pro por 4,99 € al mes (previsto) y planes para entrenadores y gimnasios',ir:()=>{location.hash='precios'}},
-  {tipo:'Sección',t:'Gimnasios y comunidad',d:'Tus máquinas con sus ajustes, historial por máquina, piloto de sala y gymbros',ir:()=>{location.hash='gimnasios'}});return l}}
+  {tipo:'Sección',t:'Precios y planes',d:'Nefralis Pro por 4,99 € al mes (previsto) y las propuestas para entrenadores y gimnasios',ir:()=>{location.hash='precios'}},
+  {tipo:'Sección',t:'Nefralis for Gyms',d:'La propuesta para gimnasios',ir:()=>{location.hash='gimnasios'}});return l}}
 
 /* ═════════════ v6.4 · «Necesitan un vistazo» también en la web (dosier §06, ENT-03) ═════════════
    Las mismas tres razones, el mismo orden y las mismas frases que RevisionAlumnos.kt en la app,
@@ -5466,13 +4854,13 @@ const REVP_PREG=['¿Qué has podido completar esta semana?','¿Has tenido que ca
 function htmlPedirRevision(l,demo){
   const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   const pend=l.find(r=>!(Number(r.respondidaEn)>0)&&!(Number(r.omitidaEn)>0));
-  return `<details class="revp-pedir"${l.length?'':' open'}><summary>Pedirle una revisión de la semana</summary>
+  return `<section class="revp-pedir"><span class="sub">Pedirle una revisión de la semana</span>
     <p class="tenue">La verá la próxima vez que abra la app, donde ya te lee: no le suena ni le tapa nada. Con la versión que estamos probando, le llega con su semana precargada para corregirla y puede omitirla sin penalización.</p>
     ${pend?`<p class="revp-aviso">Tiene una sin contestar del ${esc(f(Number(pend.enviadaEn)||0))}. Si mandas otra, verá las dos.</p>`:''}
     ${REVP_PREG.map((q,i)=>`<label class="campo"><span class="etq">Pregunta ${i+1}</span><textarea class="input" rows="2" maxlength="120" data-revp-q>${esc(q)}</textarea></label>`).join('')}
     <label class="revp-esc"><input type="checkbox" data-revp-escala> Añadir una escala del 1 al 5</label>
     <label class="campo" data-revp-etq hidden><span class="etq">Qué mide la escala</span><input class="input" maxlength="120" value="¿Cómo de dura fue la semana?"></label>
-    <div class="fila-btns" style="margin-top:10px"><button class="btn btn-pri btn-peq" type="button" data-revp-enviar${demo?' disabled':''}>Enviar la revisión</button><span class="ent-com-msg" data-revp-msg aria-live="polite">${demo?'En la cuenta de prueba no se envía nada.':''}</span></div></details>`}
+    <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" data-revp-enviar${demo?' disabled':''}>Enviar la revisión</button><span class="ent-com-msg" data-revp-msg aria-live="polite">${demo?'En la cuenta de prueba no se envía nada.':''}</span></div></section>`}
 function enlazarPedirRevision(z,uid){
   const b=$('[data-revp-enviar]',z),chk=$('[data-revp-escala]',z),etq=$('[data-revp-etq]',z);
   if(chk&&etq)chk.onchange=()=>{etq.hidden=!chk.checked};
@@ -5781,38 +5169,20 @@ function planAtleta(dep,o=fAtl){
     d:T.d,src:{r:dias},atl:true};
 }
 
-function figAtl(dep,cls=''){return `<span class="atl-fig ${cls}" style="--f:url(assets/atletas/${dep.f}.webp)" aria-hidden="true"></span>`}
+const FASE_ATL={fuera:'fuera de temporada',pre:'en pretemporada',en:'en temporada'};
+const figAtl=dep=>`<span class="tallado" style="--f:url(assets/atletas/${dep.f}.webp)" aria-hidden="true"></span>`;
 
 function pintarAtletas(){
   const raiz=$('#atlRaiz');if(!raiz)return;
   {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1]))fAtl.dep=h[1];history.replaceState(null,'','#atletas')}}
   guardarLS('fAtl',fAtl);
   const dep=ATL.deportes.find(d=>d.id===fAtl.dep);
-  const chips=(g,ops,act)=>`<div class="chips atl-chips" role="group" aria-label="${g}">${ops.map(([v,n])=>`<button type="button" class="chip" data-g="${g}" data-v="${v}" aria-pressed="${String(v)===String(act)}">${n}</button>`).join('')}</div>`;
-  raiz.innerHTML=`
-  <section class="atl-hero"><div class="wrap">
-    <span class="intro-ante">Nefralis for Athletes</span>
-    <h1 class="titulo-cond"><span>Entrena para</span> <span class="clave">tu deporte.</span></h1>
-    <p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p>
-  </div></section>
-  <section class="bloque compacto"><div class="wrap">
-    <h2 class="atl-paso"><b>1</b>Tu deporte</h2>
-    <div class="atl-deportes" role="group" aria-label="Tu deporte">${ATL.deportes.map(d=>`<button type="button" class="atl-dep" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<span class="atl-dep-n">${d.n}</span></button>`).join('')}</div>
-  </div></section>
-  <section class="bloque compacto atl-ajustes" ${dep?'':'hidden'}><div class="wrap">
-    <h2 class="atl-paso"><b>2</b>Tu momento</h2>
-    <div class="atl-preguntas">
-      <div><span class="etq">Temporada</span>${chips('Temporada',Object.entries(ATL.temporadas).map(([k,v])=>[k,v.n]),fAtl.temp)}</div>
-      <div><span class="etq">Días de gimnasio por semana</span>${chips('Días',[[1,'1'],[2,'2'],[3,'3'],[4,'4']],fAtl.dias)}</div>
-      <div><span class="etq">Tu nivel en el gimnasio</span>${chips('Nivel',Object.entries(ATL_NIV),fAtl.nivel)}</div>
-    </div>
-    ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="atl-aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
-  </div></section>
-  <section class="bloque compacto" id="atlPlan" ${dep?'':'hidden'}><div class="wrap">${dep?htmlPlanAtleta(dep):''}</div></section>
-  ${dep?'':`<section class="bloque compacto"><div class="wrap atl-vacio"><p>Elige un deporte y verás tu plan aquí: qué pide tu deporte, qué lesiones prevenimos y tus días de gimnasio, ejercicio a ejercicio.</p></div></section>`}`;
-  raiz.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{const nuevo=fAtl.dep!==b.dataset.dep;fAtl.dep=b.dataset.dep;pintarAtletas();if(nuevo)setTimeout(()=>$('.atl-ajustes')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'}),30)});
-  raiz.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;if(g==='Temporada')fAtl.temp=v;else if(g==='Días')fAtl.dias=+v;else fAtl.nivel=v;
-    const y=scrollY;pintarAtletas();scrollTo({top:y,behavior:'auto'});$(`#atlRaiz [data-g="${g}"][data-v="${v}"]`)?.focus()});
+  raiz.innerHTML=`<section class="pagina"><div class="wrap cab-dos"><h1>Nefralis for Athletes</h1><p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p></div>
+   <ul class="friso ${dep?'tira':'deportes'}" aria-label="Tu deporte">${ATL.deportes.map(d=>`<li${d.id===fAtl.dep?' class="tuyo"':''}><button type="button" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<b>${d.n}</b></button></li>`).join('')}</ul></section>
+   ${dep?`<section class="wrap atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:''}`;
+  {const s=$('.friso.tira .tuyo',raiz),f=s?.parentNode;if(f&&f.scrollWidth>f.clientWidth)f.scrollLeft=s.offsetLeft-(f.clientWidth-s.offsetWidth)/2}
+  raiz.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{fAtl.dep=b.dataset.dep;pintarAtletas();$(`#atlRaiz [data-dep="${fAtl.dep}"]`)?.focus({preventScroll:true});$('#atlPlan').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
+  raiz.querySelectorAll('select[data-g]').forEach(s=>s.onchange=()=>{const g=s.dataset.g;fAtl[g]=g==='dias'?+s.value:s.value;const y=scrollY;pintarAtletas();scrollTo({top:y,behavior:'auto'});$(`#atlRaiz [data-g="${g}"]`)?.focus({preventScroll:true})});
   const pl=dep&&planAtleta(dep);
   if(pl){
     $('#atlUsar').onclick=()=>cargarPlan(pl);
@@ -5822,29 +5192,19 @@ function pintarAtletas(){
   }
 }
 function htmlPlanAtleta(dep){
-  const pl=planAtleta(dep),T=ATL.temporadas[fAtl.temp];
-  const series=pl.src.r.reduce((s,d)=>s+d.ejs.reduce((a,x)=>a+x.s,0),0);
-  return `<div class="atl-plan">
-    <aside class="atl-perfil">
-      ${figAtl(dep,'grande')}
-      <span class="intro-ante">${T.n}</span>
-      <h2 class="titulo-cond atl-dep-titulo">${dep.n}</h2>
-      <div class="atl-cifras"><span><b class="num">${fAtl.dias}</b> ${fAtl.dias===1?'día':'días'}</span><span><b class="num">${series}</b> series / semana</span><span><b>${ATL_NIV[fAtl.nivel]}</b></span></div>
-      <h3>Lo que pide</h3>
-      <ul class="atl-pide">${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3>Lesiones que prevenimos</h3>
-      <div class="atl-les">${dep.lesiones.map(x=>`<span>${x}</span>`).join('')}</div>
-      <h3>Cómo encaja en tu semana</h3>
-      <p>${dep.semana}</p>
-      <p class="tenue">${dep.club}</p>
-    </aside>
-    <div class="atl-dias">
-      ${pl.src.r.map((d,i)=>`<article class="atl-dia"><header><span class="atl-dia-n num">${String(i+1).padStart(2,'0')}</span><h3>${d.n}</h3><span class="tenue num">${d.ejs.length} ejercicios</span></header>
-        <ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><span class="atl-blq">${BLOQUE_ETQ[x.blq]}</span><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span class="atl-dosis num">${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</span></li>`}).join('')}</ol></article>`).join('')}
-      <p class="atl-nota">RIR ${pl.src.r[0]?.ejs[0]?.rir}: termina cada serie con ${pl.src.r[0]?.ejs[0]?.rir} repeticiones en reserva. Calienta 10 minutos antes y haz la potencia al principio, fresco. Si tienes una lesión o dolor, consulta antes con un profesional.</p>
-      <div class="fila-btns atl-acciones"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">${svg('copiar',2)}Pasar a la app</button><button type="button" class="btn btn-sec" id="atlVer">Ver la semana y los músculos</button></div>
-    </div>
-  </div>`;
+  const pl=planAtleta(dep),rir=pl.src.r[0]?.ejs[0]?.rir;
+  const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(fAtl[g])?' selected':''}>${n}</option>`).join('')}</select>`;
+  return `<aside class="atl-perfil"><div class="tuyo">${figAtl(dep)}</div>
+      <h3>Lo que pide</h3><ul>${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3>Lesiones que prevenimos</h3><ul>${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3>En tu semana</h3><p>${dep.semana}</p><p>${dep.club}</p></aside>
+    <div class="atl-dias"><h2>${dep.n}</h2>
+      <p class="frase"><span>Estoy</span> ${sel('temp',Object.keys(ATL.temporadas).map(k=>[k,FASE_ATL[k]]),'Temporada')}<span>, voy al gimnasio</span> ${sel('dias',[1,2,3,4].map(n=>[n,n===1?'1 día':n+' días']),'Días de gimnasio por semana')} <span>por semana y mi nivel es</span> ${sel('nivel',Object.entries(ATL_NIV).map(([k,n])=>[k,n.toLowerCase()]),'Tu nivel en el gimnasio')}</p>
+      ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
+      ${pl.src.r.map(d=>`<article class="atl-dia"><h3>${d.n}</h3><ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${BLOQUE_ETQ[x.blq]}</span><b>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</b></li>`}).join('')}</ol></article>`).join('')}
+      <div class="fila-btns atl-acciones"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">Pasar a la app</button><button type="button" class="btn btn-ter" id="atlVer">Ver la semana y los músculos</button></div>
+      <p class="nota">Termina cada serie con ${rir} repeticiones en reserva. Calienta 10 minutos y haz la potencia al principio. Si tienes una lesión o dolor, consulta antes con un profesional.</p>
+    </div>`;
 }
 alEntrar.atletas=pintarAtletas;
 
@@ -5912,22 +5272,11 @@ alEntrar.atletas=pintarAtletas;
   const _i=alEntrar.inicio;alEntrar.inicio=()=>{_i&&_i();antes=-1;pinta(false)};
   document.querySelector('.pie').addEventListener('click',e=>{const b=e.target.closest('[data-mas]');if(b)accionMas(b.dataset.mas)});
 })();
+/* elegir un ejercicio en «Tu perfil» lleva a «Tu fuerza» con él puesto */
+addEventListener('nef-elige',()=>irPestana('pestEj','fuerza'),true);
 
-/* ═════════════ v8.0 · Calma: los plegables del lado y las cifras de la portada ═════════════ */
+/* ═════════════ v8.0 · Calma: las cifras de la portada y la cuenta de rutinas ═════════════ */
 (function(){
-  /* un plegable que en escritorio va siempre abierto y en el móvil se resume en una línea */
-  const ancho=matchMedia('(min-width:901px)');
-  const fijo=id=>{const d=$('#'+id);if(!d)return;const pon=()=>{d.open=ancho.matches||d.dataset.abierto==='1'};pon();ancho.addEventListener('change',pon);
-    d.addEventListener('toggle',()=>{if(!ancho.matches)d.dataset.abierto=d.open?'1':''})};
-  document.addEventListener('nef-fuerza',e=>{const r=$('#ejNivelRes');if(r)r.textContent=(e.detail&&e.detail.nombre)||''});
-  addEventListener('nef-perfil-total',e=>{const r=$('#ejPerfilRes'),d=e.detail||{};if(r)r.textContent=d.n?`${d.esc} · ${d.n} ${d.n===1?'marca':'marcas'}`:'sin marcas'});
-  /* la portada dice cuánto hay de verdad */
-  /* en el móvil el botón del asistente tapaba controles de las filas: se esconde al bajar y vuelve al subir */
-  (function(){const m=$('#muelle');if(!m)return;const movil=matchMedia('(max-width:900px)');let y0=scrollY,tic=false;
-    addEventListener('scroll',()=>{if(tic)return;tic=true;requestAnimationFrame(()=>{tic=false;const y=scrollY;
-      if(Math.abs(y-y0)<8)return;m.classList.toggle('oculto',movil.matches&&y>y0&&y>120);y0=y})},{passive:true})})();
-  /* iconos de las pestañas de Rutinas y la cuenta solo si hay rutinas */
-  document.querySelectorAll('#subRut [data-ic]').forEach(i=>{i.outerHTML=svg(i.dataset.ic,1.7)});
   (function(){const c=$('#cuentaRut');if(!c)return;const ver=()=>{c.hidden=!(+c.textContent>0)};ver();new MutationObserver(ver).observe(c,{childList:true,characterData:true,subtree:true})})();
   const pon=(k,n)=>{if(n>0)$$(`[data-cuenta="${k}"]`).forEach(el=>el.textContent=n)};
   try{pon('ejercicios',(typeof TODOS_EJ!=='undefined'?TODOS_EJ:CAT).length);pon('planes',PLANES.length)}catch(e){}
@@ -5957,7 +5306,7 @@ alEntrar.atletas=pintarAtletas;
 
 /* ═════════════ Arranque ═════════════ */
 aplicarColor(ap.color);aplicarFondo(ap.fondo);aplicarVelo(ap.velo);marcarEstilo();
-mostrarFrase(false);pintarModulos();pintarTuSemana();pintarPrimerosPasos();
+mostrarFrase(false);pintarTuSemana();pintarPrimerosPasos();
 /* v8.4: lo de vistas ocultas se pinta al entrar en ellas (arranque más ligero) */
 const unaVez=(f)=>{let hecho=false;return()=>{if(!hecho){hecho=true;f()}}};
 {const _m=alEntrar.marca,pm=unaVez(pintarMentores);alEntrar.marca=()=>{_m&&_m();pm();document.querySelectorAll('#v-marca img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}}

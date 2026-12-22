@@ -18,3 +18,5 @@
   const _i=alEntrar.inicio;alEntrar.inicio=()=>{_i&&_i();antes=-1;pinta(false)};
   document.querySelector('.pie').addEventListener('click',e=>{const b=e.target.closest('[data-mas]');if(b)accionMas(b.dataset.mas)});
 })();
+/* elegir un ejercicio en «Tu perfil» lleva a «Tu fuerza» con él puesto */
+addEventListener('nef-elige',()=>irPestana('pestEj','fuerza'),true);

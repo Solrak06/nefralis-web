@@ -13,26 +13,23 @@ function pintarPlanes(){
     .filter(([p,x])=>(!fPlan.dias||(fPlan.dias===6?x.dias>=6:x.dias===fPlan.dias))&&(!fPlan.dur||x.min<=fPlan.dur)&&(!fPlan.origen||(fPlan.origen==='app')===!!p.app)&&(!q||norm(p.n+' '+p.d+' '+x.r.dias.map(d=>d.nombre).join(' ')).includes(q)));
   if(fPlan.orden==='dias')l.sort((a,b)=>a[1].dias-b[1].dias);if(fPlan.orden==='min')l.sort((a,b)=>a[1].min-b[1].min);if(fPlan.orden==='az')l.sort((a,b)=>a[0].n.localeCompare(b[0].n,'es'));
   const NIV={princ:'Empezando',inter:'Intermedio',avanz:'Avanzado'};
-  RC().innerHTML=`<div class="filtros-plan tarjeta">
-     <div class="chips" role="group" aria-label="Tipo de plan">${CATS_PLAN.map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="${c===catPlan}">${c} <span class="muy-tenue num">${c==='Todos'?PLANES.length:PLANES.filter(p=>p.cat===c).length}</span></button>`).join('')}</div>
-     <div class="campos">
-      <div class="campo busca" style="flex:2 1 220px"><label for="pQ">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="top:auto;bottom:14px;transform:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pQ" type="search" value="${esc(fPlan.q)}" placeholder="Glúteo, fuerza, casa…" autocomplete="off"></div>
-      <div class="campo"><label for="pDias">Días</label><select id="pDias"><option value="0">Cualquiera</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${fPlan.dias===n?'selected':''}>${n}${n===6?' o más':''}</option>`).join('')}</select></div>
-      <div class="campo"><label for="pDur">Sesiones de</label><select id="pDur"><option value="0">Cualquier duración</option>${[45,60,75,90].map(n=>`<option value="${n}" ${fPlan.dur===n?'selected':''}>Hasta ${n} min</option>`).join('')}</select></div>
-      <div class="campo"><label for="pOrig">Origen</label><select id="pOrig"><option value="">Todos</option><option value="web" ${fPlan.origen==='web'?'selected':''}>Planes de la web</option><option value="app" ${fPlan.origen==='app'?'selected':''}>Plantillas de la app</option></select></div>
-      <div class="campo"><label for="pOrd">Orden</label><select id="pOrd"><option value="rec">Recomendado</option><option value="dias" ${fPlan.orden==='dias'?'selected':''}>Menos días</option><option value="min" ${fPlan.orden==='min'?'selected':''}>Sesiones más cortas</option><option value="az" ${fPlan.orden==='az'?'selected':''}>A–Z</option></select></div>
-     </div></div>
-   <p class="resultados-n">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
-   <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="tarjeta plan" data-p="${p.id}">
-      <div class="plan-cab">${p.cat} · ${NIV[x.nivel]}${p.app?' · plantilla de la app':''}</div>
-      <h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
-      <div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div>
-      <div class="plan-dias">${x.r.dias.map(d=>`<span><b>${esc(d.nombre)}</b><small>${d.ejs.length} ${d.tiempos?'por tiempos':'ejercicios'}</small></span>`).join('')}</div>
-      <div class="fila-btns" style="margin-top:auto"><button class="btn btn-pri btn-peq" type="button" data-a="cargar">Usar este plan</button><button class="btn btn-sec btn-peq" type="button" data-a="ver">Ver</button><button class="btn btn-sec btn-peq" type="button" data-a="app" title="Copiar el código para importar en la app">${svg('copiar',2)}A la app</button></div>
+  const tipo=fPlan.origen?'o:'+fPlan.origen:catPlan,op=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
+  RC().innerHTML=`<div class="filtros">
+     <label class="al-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="s-salto">Buscar un plan</span><input id="pQ" type="search" value="${esc(fPlan.q)}" placeholder="Glúteo, fuerza, casa…" autocomplete="off"></label>
+     <label class="al-orden"><span class="s-salto">Tipo de plan</span><select id="pTipo">${CATS_PLAN.map(c=>op(c,c==='Todos'?'Todos los tipos':c,c===tipo)).join('')}${op('o:web','Planes de la web',tipo==='o:web')}${op('o:app','Plantillas de la app',tipo==='o:app')}</select></label>
+     <label class="al-orden"><span class="s-salto">Días</span><select id="pDias">${op(0,'Días',!fPlan.dias)}${[1,2,3,4,5,6].map(n=>op(n,n===1?'1 día':n===6?'6 días o más':n+' días',fPlan.dias===n)).join('')}</select></label>
+     <label class="al-orden"><span class="s-salto">Duración</span><select id="pDur">${op(0,'Duración',!fPlan.dur)}${[45,60,75,90].map(n=>op(n,`Hasta ${n} min`,fPlan.dur===n)).join('')}</select></label>
+     <label class="al-orden"><span class="s-salto">Orden</span><select id="pOrd">${[['rec','Recomendados'],['dias','Menos días'],['min','Más cortos'],['az','De la A a la Z']].map(([v,t])=>op(v,t,fPlan.orden===v)).join('')}</select></label>
+    </div>
+   <p class="resultados-n" style="margin-top:20px">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||fPlan.origen||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
+   <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="plan" data-p="${p.id}">
+      <div><h3><button type="button" data-a="ver">${esc(p.n)}</button></h3><p>${esc(p.d)}</p></div>
+      <div><div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div><div class="plan-cab">${p.cat} · ${NIV[x.nivel]}</div></div>
+      <button class="btn btn-sec" type="button" data-a="cargar">Usar este plan</button>
      </article>`).join('')||'<div class="tarjeta vacio"><h3>Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
   let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
-  RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pOrig')fPlan.origen=e.target.value;if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
-  RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}const c=e.target.closest('[data-cat]');if(c){maxPlan=12;catPlan=c.dataset.cat;guardarLS('catPlan',catPlan);pintarPlanes();return}
+  RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;if(id==='pTipo'){const v=e.target.value;fPlan.origen=v.startsWith('o:')?v.slice(2):'';catPlan=fPlan.origen?'Todos':v;guardarLS('catPlan',catPlan)}if(id==='pOrd')fPlan.orden=e.target.value;pintarPlanes()};
+  RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}
     const b=e.target.closest('[data-a]');if(!b)return;
     if(b.dataset.a==='limpiar'){Object.assign(fPlan,{dias:0,dur:0,origen:'',q:''});catPlan='Todos';guardarLS('catPlan',catPlan);pintarPlanes();return}
     if(b.dataset.a==='crear'){irSub('crear');return}
@@ -48,14 +45,14 @@ function cargarPlan(pl){
 }
 function verPlan(pl){
   const {r,a,dias,min,ejs}=datosPlan(pl);
-  const c=abrirDialogo({titulo:'Plan',ancho:'860px',cuerpo:`
-    <div class="plan-ficha-cab"><div><div class="fila-btns"><span class="pill ${pl.app?'opc':'acc'}">${pl.app?'Plantilla de la app':'Plan Nefralis web'}</span><span class="pill">${pl.cat}</span></div><h2>${esc(pl.n)}</h2><p class="tenue">${esc(pl.d)}</p></div></div>
+  const c=abrirDialogo({titulo:esc(pl.n),ancho:'900px',cuerpo:`
+    <p class="tenue">${esc(pl.d)}</p>
     <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><b>${dias}</b><span>${dias===1?'día':'días'}</span></div><div><b>≈ ${min}</b><span>min por sesión</span></div><div><b>${a.series}</b><span>series / semana</span></div><div><b>${ejs}</b><span>ejercicios</span></div></div>
     <div class="plan-ficha">
      <div><span class="sub">Semana sugerida</span><div class="ts-semana mini" style="margin-top:12px">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
       <span class="sub" style="margin-top:18px">Músculos que trabaja</span>${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div>
-     <div class="plan-dias-lista">${r.dias.map(d=>`<div class="tarjeta" style="padding:0;overflow:hidden"><div class="dia-cab" style="padding:10px 14px"><b style="letter-spacing:.1em;text-transform:uppercase;font-size:13px">${esc(d.nombre)}</b>${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="meta num">≈ ${minutosDia(d)} min</span></div>
-      ${d.ejs.map(x=>{const e=CATID[x.id]||{};return `<div class="ej" style="grid-template-columns:36px minmax(0,1fr);padding:8px 14px"><img src="${icono(e.m)}" alt="" style="width:36px;height:36px"><div><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button>${e.propio?' <span class="rol">Propio</span>':e.web?' <span class="rol">Extra</span>':''}<br><small class="tenue">${d.tiempos?`${x.series} × ${tDesc(x.trab)} trabajo · ${tDesc(x.desc)} descanso`:`${x.series} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir}`}</small></div></div>`}).join('')}</div>`).join('')}</div>
+     <div class="plan-dias-lista">${r.dias.map(d=>`<div class="tarjeta" ><div class="dia-cab"><b>${esc(d.nombre)}</b>${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="meta num">≈ ${minutosDia(d)} min</span></div>
+      ${d.ejs.map(x=>{const e=CATID[x.id]||{};return `<div class="ej-min"><img src="${icono(e.m)}" alt="" width="44" height="44"><div><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button>${e.propio?' <span class="rol">Propio</span>':e.web?' <span class="rol">Extra</span>':''}<br><small class="tenue">${d.tiempos?`${x.series} × ${tDesc(x.trab)} trabajo · ${tDesc(x.desc)} descanso`:`${x.series} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir}`}</small></div></div>`}).join('')}</div>`).join('')}</div>
     </div>
     ${fichaPlantilla(pl,r)}
     ${pl.app?'<p class="nota">Esta plantilla ya existe dentro de la app (Rutinas → Plantillas). Aquí puedes ajustarla antes de pasarla.</p>':''}`,
@@ -104,9 +101,9 @@ function textoSimple(d){return d.ejs.map(x=>{const e=CATID[x.id]||{};return `${e
 function pasarAApp(r){
   let modo='codigo';
   const c=abrirDialogo({titulo:'Pasar a Nefralis',ancho:'760px',cuerpo:`
-    <div class="segmento" id="paModo" style="max-width:460px"><button type="button" data-m="codigo" aria-pressed="true">Código exacto</button><button type="button" data-m="simple" aria-pressed="false">Texto simple</button></div>
+    <div class="segmento" id="paModo"><button type="button" data-m="codigo" aria-pressed="true">Código exacto</button><button type="button" data-m="simple" aria-pressed="false">Texto simple</button></div>
     <ol class="pasos-app" id="paPasos"></ol>
-    <div id="paDias" style="display:flex;flex-direction:column;gap:10px"></div>`,
+    <div class="codigo-dias" id="paDias"></div>`,
     pie:`<button class="btn btn-sec btn-peq" type="button" id="paTodo">${svg('descargar',2)}Descargar todo (.txt)</button>`});
   const pinta=()=>{
     $$('#paModo button',c).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===modo));
@@ -114,7 +111,7 @@ function pasarAApp(r){
       ?'<li>Copia el código de un día.</li><li>En la app: <b>Rutinas → Importar / Exportar</b>, pega el código e importa.</li><li>Repite con cada día: en Nefralis cada día es una rutina. Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.</li>'
       :'<li>Copia el texto de un día.</li><li>En la app: <b>Rutinas → Importar rutina</b>, pégalo y ponle el nombre del día.</li><li>Revisa las filas antes de importar. Este formato solo lleva nombre y series.</li>';
     $('#paDias',c).innerHTML=r.dias.map((d,i)=>{const t=modo==='codigo'?diaAApp(d,r):textoSimple(d);
-      return `<div class="tarjeta codigo-dia"><div class="fila-btns" style="justify-content:space-between"><span><b>${esc(d.nombre)}</b> <small class="muy-tenue">${d.ejs.length} ejercicios${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><button class="btn btn-pri btn-peq" type="button" data-copiar="${i}">${svg('copiar',2)}Copiar</button></div>
+      return `<div class="codigo-dia"><header><span><b>${esc(d.nombre)}</b> <small class="muy-tenue">${d.ejs.length} ejercicios${d.dia!=null?' · '+DIAS_LARGO[d.dia]:''}</small></span><button class="btn btn-sec btn-peq" type="button" data-copiar="${i}">${svg('copiar',2)}Copiar</button></header>
         <pre class="codigo">${esc(t)}</pre></div>`}).join('');
   };
   pinta();

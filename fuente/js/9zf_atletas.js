@@ -32,38 +32,20 @@ function planAtleta(dep,o=fAtl){
     d:T.d,src:{r:dias},atl:true};
 }
 
-function figAtl(dep,cls=''){return `<span class="atl-fig ${cls}" style="--f:url(assets/atletas/${dep.f}.webp)" aria-hidden="true"></span>`}
+const FASE_ATL={fuera:'fuera de temporada',pre:'en pretemporada',en:'en temporada'};
+const figAtl=dep=>`<span class="tallado" style="--f:url(assets/atletas/${dep.f}.webp)" aria-hidden="true"></span>`;
 
 function pintarAtletas(){
   const raiz=$('#atlRaiz');if(!raiz)return;
   {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1]))fAtl.dep=h[1];history.replaceState(null,'','#atletas')}}
   guardarLS('fAtl',fAtl);
   const dep=ATL.deportes.find(d=>d.id===fAtl.dep);
-  const chips=(g,ops,act)=>`<div class="chips atl-chips" role="group" aria-label="${g}">${ops.map(([v,n])=>`<button type="button" class="chip" data-g="${g}" data-v="${v}" aria-pressed="${String(v)===String(act)}">${n}</button>`).join('')}</div>`;
-  raiz.innerHTML=`
-  <section class="atl-hero"><div class="wrap">
-    <span class="intro-ante">Nefralis for Athletes</span>
-    <h1 class="titulo-cond"><span>Entrena para</span> <span class="clave">tu deporte.</span></h1>
-    <p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p>
-  </div></section>
-  <section class="bloque compacto"><div class="wrap">
-    <h2 class="atl-paso"><b>1</b>Tu deporte</h2>
-    <div class="atl-deportes" role="group" aria-label="Tu deporte">${ATL.deportes.map(d=>`<button type="button" class="atl-dep" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<span class="atl-dep-n">${d.n}</span></button>`).join('')}</div>
-  </div></section>
-  <section class="bloque compacto atl-ajustes" ${dep?'':'hidden'}><div class="wrap">
-    <h2 class="atl-paso"><b>2</b>Tu momento</h2>
-    <div class="atl-preguntas">
-      <div><span class="etq">Temporada</span>${chips('Temporada',Object.entries(ATL.temporadas).map(([k,v])=>[k,v.n]),fAtl.temp)}</div>
-      <div><span class="etq">Días de gimnasio por semana</span>${chips('Días',[[1,'1'],[2,'2'],[3,'3'],[4,'4']],fAtl.dias)}</div>
-      <div><span class="etq">Tu nivel en el gimnasio</span>${chips('Nivel',Object.entries(ATL_NIV),fAtl.nivel)}</div>
-    </div>
-    ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="atl-aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
-  </div></section>
-  <section class="bloque compacto" id="atlPlan" ${dep?'':'hidden'}><div class="wrap">${dep?htmlPlanAtleta(dep):''}</div></section>
-  ${dep?'':`<section class="bloque compacto"><div class="wrap atl-vacio"><p>Elige un deporte y verás tu plan aquí: qué pide tu deporte, qué lesiones prevenimos y tus días de gimnasio, ejercicio a ejercicio.</p></div></section>`}`;
-  raiz.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{const nuevo=fAtl.dep!==b.dataset.dep;fAtl.dep=b.dataset.dep;pintarAtletas();if(nuevo)setTimeout(()=>$('.atl-ajustes')?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'}),30)});
-  raiz.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;if(g==='Temporada')fAtl.temp=v;else if(g==='Días')fAtl.dias=+v;else fAtl.nivel=v;
-    const y=scrollY;pintarAtletas();scrollTo({top:y,behavior:'auto'});$(`#atlRaiz [data-g="${g}"][data-v="${v}"]`)?.focus()});
+  raiz.innerHTML=`<section class="pagina"><div class="wrap cab-dos"><h1>Nefralis for Athletes</h1><p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p></div>
+   <ul class="friso ${dep?'tira':'deportes'}" aria-label="Tu deporte">${ATL.deportes.map(d=>`<li${d.id===fAtl.dep?' class="tuyo"':''}><button type="button" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<b>${d.n}</b></button></li>`).join('')}</ul></section>
+   ${dep?`<section class="wrap atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:''}`;
+  {const s=$('.friso.tira .tuyo',raiz),f=s?.parentNode;if(f&&f.scrollWidth>f.clientWidth)f.scrollLeft=s.offsetLeft-(f.clientWidth-s.offsetWidth)/2}
+  raiz.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{fAtl.dep=b.dataset.dep;pintarAtletas();$(`#atlRaiz [data-dep="${fAtl.dep}"]`)?.focus({preventScroll:true});$('#atlPlan').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
+  raiz.querySelectorAll('select[data-g]').forEach(s=>s.onchange=()=>{const g=s.dataset.g;fAtl[g]=g==='dias'?+s.value:s.value;const y=scrollY;pintarAtletas();scrollTo({top:y,behavior:'auto'});$(`#atlRaiz [data-g="${g}"]`)?.focus({preventScroll:true})});
   const pl=dep&&planAtleta(dep);
   if(pl){
     $('#atlUsar').onclick=()=>cargarPlan(pl);
@@ -73,29 +55,19 @@ function pintarAtletas(){
   }
 }
 function htmlPlanAtleta(dep){
-  const pl=planAtleta(dep),T=ATL.temporadas[fAtl.temp];
-  const series=pl.src.r.reduce((s,d)=>s+d.ejs.reduce((a,x)=>a+x.s,0),0);
-  return `<div class="atl-plan">
-    <aside class="atl-perfil">
-      ${figAtl(dep,'grande')}
-      <span class="intro-ante">${T.n}</span>
-      <h2 class="titulo-cond atl-dep-titulo">${dep.n}</h2>
-      <div class="atl-cifras"><span><b class="num">${fAtl.dias}</b> ${fAtl.dias===1?'día':'días'}</span><span><b class="num">${series}</b> series / semana</span><span><b>${ATL_NIV[fAtl.nivel]}</b></span></div>
-      <h3>Lo que pide</h3>
-      <ul class="atl-pide">${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3>Lesiones que prevenimos</h3>
-      <div class="atl-les">${dep.lesiones.map(x=>`<span>${x}</span>`).join('')}</div>
-      <h3>Cómo encaja en tu semana</h3>
-      <p>${dep.semana}</p>
-      <p class="tenue">${dep.club}</p>
-    </aside>
-    <div class="atl-dias">
-      ${pl.src.r.map((d,i)=>`<article class="atl-dia"><header><span class="atl-dia-n num">${String(i+1).padStart(2,'0')}</span><h3>${d.n}</h3><span class="tenue num">${d.ejs.length} ejercicios</span></header>
-        <ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><span class="atl-blq">${BLOQUE_ETQ[x.blq]}</span><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span class="atl-dosis num">${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</span></li>`}).join('')}</ol></article>`).join('')}
-      <p class="atl-nota">RIR ${pl.src.r[0]?.ejs[0]?.rir}: termina cada serie con ${pl.src.r[0]?.ejs[0]?.rir} repeticiones en reserva. Calienta 10 minutos antes y haz la potencia al principio, fresco. Si tienes una lesión o dolor, consulta antes con un profesional.</p>
-      <div class="fila-btns atl-acciones"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">${svg('copiar',2)}Pasar a la app</button><button type="button" class="btn btn-sec" id="atlVer">Ver la semana y los músculos</button></div>
-    </div>
-  </div>`;
+  const pl=planAtleta(dep),rir=pl.src.r[0]?.ejs[0]?.rir;
+  const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(fAtl[g])?' selected':''}>${n}</option>`).join('')}</select>`;
+  return `<aside class="atl-perfil"><div class="tuyo">${figAtl(dep)}</div>
+      <h3>Lo que pide</h3><ul>${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3>Lesiones que prevenimos</h3><ul>${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <h3>En tu semana</h3><p>${dep.semana}</p><p>${dep.club}</p></aside>
+    <div class="atl-dias"><h2>${dep.n}</h2>
+      <p class="frase"><span>Estoy</span> ${sel('temp',Object.keys(ATL.temporadas).map(k=>[k,FASE_ATL[k]]),'Temporada')}<span>, voy al gimnasio</span> ${sel('dias',[1,2,3,4].map(n=>[n,n===1?'1 día':n+' días']),'Días de gimnasio por semana')} <span>por semana y mi nivel es</span> ${sel('nivel',Object.entries(ATL_NIV).map(([k,n])=>[k,n.toLowerCase()]),'Tu nivel en el gimnasio')}</p>
+      ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
+      ${pl.src.r.map(d=>`<article class="atl-dia"><h3>${d.n}</h3><ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${BLOQUE_ETQ[x.blq]}</span><b>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</b></li>`}).join('')}</ol></article>`).join('')}
+      <div class="fila-btns atl-acciones"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">Pasar a la app</button><button type="button" class="btn btn-ter" id="atlVer">Ver la semana y los músculos</button></div>
+      <p class="nota">Termina cada serie con ${rir} repeticiones en reserva. Calienta 10 minutos y haz la potencia al principio. Si tienes una lesión o dolor, consulta antes con un profesional.</p>
+    </div>`;
 }
 alEntrar.atletas=pintarAtletas;
 

@@ -225,13 +225,13 @@ const REVP_PREG=['¿Qué has podido completar esta semana?','¿Has tenido que ca
 function htmlPedirRevision(l,demo){
   const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   const pend=l.find(r=>!(Number(r.respondidaEn)>0)&&!(Number(r.omitidaEn)>0));
-  return `<details class="revp-pedir"${l.length?'':' open'}><summary>Pedirle una revisión de la semana</summary>
+  return `<section class="revp-pedir"><span class="sub">Pedirle una revisión de la semana</span>
     <p class="tenue">La verá la próxima vez que abra la app, donde ya te lee: no le suena ni le tapa nada. Con la versión que estamos probando, le llega con su semana precargada para corregirla y puede omitirla sin penalización.</p>
     ${pend?`<p class="revp-aviso">Tiene una sin contestar del ${esc(f(Number(pend.enviadaEn)||0))}. Si mandas otra, verá las dos.</p>`:''}
     ${REVP_PREG.map((q,i)=>`<label class="campo"><span class="etq">Pregunta ${i+1}</span><textarea class="input" rows="2" maxlength="120" data-revp-q>${esc(q)}</textarea></label>`).join('')}
     <label class="revp-esc"><input type="checkbox" data-revp-escala> Añadir una escala del 1 al 5</label>
     <label class="campo" data-revp-etq hidden><span class="etq">Qué mide la escala</span><input class="input" maxlength="120" value="¿Cómo de dura fue la semana?"></label>
-    <div class="fila-btns" style="margin-top:10px"><button class="btn btn-pri btn-peq" type="button" data-revp-enviar${demo?' disabled':''}>Enviar la revisión</button><span class="ent-com-msg" data-revp-msg aria-live="polite">${demo?'En la cuenta de prueba no se envía nada.':''}</span></div></details>`}
+    <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" data-revp-enviar${demo?' disabled':''}>Enviar la revisión</button><span class="ent-com-msg" data-revp-msg aria-live="polite">${demo?'En la cuenta de prueba no se envía nada.':''}</span></div></section>`}
 function enlazarPedirRevision(z,uid){
   const b=$('[data-revp-enviar]',z),chk=$('[data-revp-escala]',z),etq=$('[data-revp-etq]',z);
   if(chk&&etq)chk.onchange=()=>{etq.hidden=!chk.checked};

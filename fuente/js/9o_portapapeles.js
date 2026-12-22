@@ -42,26 +42,25 @@ function clipEditor(a,r,d,i,cambiado){
     const nuevos=copiaProfunda(ejs).filter(x=>CATID[x.id]||x.propio).map(x=>{nuevosIds(x);delete x.ss;
       if(d.tiempos&&!x.trab){x.trab=CATID[x.id]?.box?.tr||60;x.seg=true;x.reps=[x.trab,x.trab]}return x});
     if(!nuevos.length){toast('No hay nada que pegar');return true}
-    d.ejs.push(...nuevos);cambiado();toast(`Pegado en ${d.nombre}: ${nuevos.length} ${nuevos.length===1?'ejercicio':'ejercicios'}`);celebrar(.5,.6,.45);return true}
+    d.ejs.push(...nuevos);cambiado();toast(`Pegado en ${d.nombre}: ${nuevos.length} ${nuevos.length===1?'ejercicio':'ejercicios'}`);return true}
   if(a==='pegarDia'&&CLIP){const dias=CLIP.tipo==='dia'?[CLIP.datos]:CLIP.tipo==='rutina'?CLIP.datos.dias:[];
     const sitio=7-r.dias.length;if(sitio<=0){toast('Máximo siete días');return true}
     const nuevos=copiaProfunda(dias).slice(0,sitio).map(nuevosIds);r.dias.push(...nuevos);cambiado();
-    toast(nuevos.length===1?`Día pegado: ${nuevos[0].nombre}`:`${nuevos.length} días pegados`);celebrar(.5,.7,.5);return true}
+    toast(nuevos.length===1?`Día pegado: ${nuevos[0].nombre}`:`${nuevos.length} días pegados`);return true}
   return false;
 }
 function pegarRutinaClip(){if(!CLIP||CLIP.tipo!=='rutina')return;const r=nuevosIds(copiaProfunda(CLIP.datos));
   r.nombre=(CLIP.nombre||r.nombre||'Rutina')+(E.rutinas.some(x=>x.nombre===CLIP.nombre)?' (copia)':'');r.creada=Date.now();
-  E.rutinas.push(r);if(!E.activa)E.activa=r.id;guardar();toast('Rutina pegada en Mis rutinas');celebrar();if(subRut!=='mis')irSub('mis');else pintarMis();pintarModulos()}
+  E.rutinas.push(r);if(!E.activa)E.activa=r.id;guardar();toast('Rutina pegada en Mis rutinas');if(subRut!=='mis')irSub('mis');else pintarMis();}
 
 /* dock flotante con lo que hay copiado */
 function pintarDock(saltar){let el=$('#clipDock');
   if(!CLIP){el&&el.remove();return}
   if(!el){el=document.createElement('div');el.id='clipDock';el.className='clip-dock';el.setAttribute('role','status');document.body.appendChild(el)}
-  el.innerHTML=`<span class="ic">${svg('copiar',2)}</span><span class="txt"><small>${CLIP_TIPOS[CLIP.tipo].toUpperCase()} COPIADO</small><b>${esc(resumenClip(CLIP))}</b></span>
+  el.innerHTML=`<span class="txt"><small>Copiado: ${CLIP_TIPOS[CLIP.tipo].toLowerCase()}</small><b>${esc(resumenClip(CLIP))}</b></span>
     <button type="button" class="link-btn" data-clip="ver">Pegar</button><button type="button" class="icon-btn peq" data-clip="x" aria-label="Vaciar el portapapeles">${svg('cerrar',2)}</button>`;
   el.onclick=e=>{const b=e.target.closest('[data-clip]');if(!b)return;if(b.dataset.clip==='x'){vaciarClip();return}
     location.hash='rutinas';irSub(CLIP.tipo==='rutina'?'mis':(rutinaEnEdicion()?'crear':'pegar'));toast(CLIP.tipo==='rutina'?'Pulsa «Pegar» arriba de tus rutinas':rutinaEnEdicion()?'Usa «Pegar aquí» en el día que quieras':'Abre una rutina para pegarlo en un día')};
-  if(saltar&&!reducido){el.classList.remove('salta');void el.offsetWidth;el.classList.add('salta')}
 }
 
 /* ───────── pestaña Pegar ───────── */
@@ -101,7 +100,6 @@ function pintarPegar(){
   const ed=rutinaEnEdicion();
   RC().innerHTML=`<div class="pegar-grid">
     <div class="tarjeta pegar-zona ${textoPegar.trim()?'con-texto':''}">
-      <h2>Pega tu rutina</h2>
       <p class="tenue">Un ejercicio por línea. Las líneas que acaban en dos puntos son días. También vale el código de la app.</p>
       <label class="sr" for="pgTxt">Texto de la rutina</label>
       <textarea class="input" id="pgTxt" rows="9" spellcheck="false" placeholder="Torso:\nPress banca 4x8\nRemo con barra 4x10\nElevaciones laterales 3x15">${esc(textoPegar)}</textarea>
@@ -109,31 +107,29 @@ function pintarPegar(){
         <div class="chips">${EJEMPLOS_PEGAR.map(([n],i)=>`<button type="button" class="chip" data-ej="${i}">${n}</button>`).join('')}</div>
         ${textoPegar?'<button type="button" class="link-btn" data-a="limpiarPg">Borrar</button>':''}
       </div>
-      <p class="nota">Ctrl+V funciona en cualquier pestaña de Rutinas.</p>
+      <p class="nota"><button type="button" class="discreto" data-a="pgJson">Abrir un archivo .json</button></p>
     </div>
-    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="tarjeta pegar-vacio"><div class="pv-demo" aria-hidden="true"><span></span><span></span><span></span></div><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
+    <div class="pegar-prev" aria-live="polite">${!textoPegar.trim()?`<div class="pegar-vacio"><h3>Aquí verás tu rutina</h3><p class="tenue">Lo que está en el catálogo se marca con ✓. El resto entra como ejercicio propio.</p></div>`
       :err?`<div class="tarjeta pegar-vacio"><h3>Todavía no</h3><p class="aviso">${err}</p></div>`
-      :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue" style="font-size:13.5px">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
+      :`<div class="tarjeta pegar-res"><div class="fila-btns" style="justify-content:space-between"><span class="pill acc">${res.formato}</span><span class="tenue">${nTot} ejercicios · ${res.dias.length} ${res.dias.length===1?'día':'días'} · ${nCat} del catálogo</span></div>
         <div class="campo" style="margin-top:12px"><label for="pgNom">Nombre de la rutina</label><input id="pgNom" maxlength="60" value="${esc(res.nombre||leerLS('pgNom','')||(res.dias.length===1?res.dias[0].nombre:'Rutina pegada'))}"></div>
         <div class="pegar-dias">${res.dias.map((d,di)=>`<div class="pegar-dia" style="--i:${di}"><h4>${esc(d.nombre)}<small>${d.ejs.length} ejercicios</small></h4>${d.ejs.map((x,i)=>{const e=CATID[x.id];return `<div class="fila-imp" style="--i:${i}"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><br><small>${e.propio?'No está en el catálogo: entra como propio':esc(e.m)} · ${resumenPegado(x)}</small></span>${e.propio?'<span class="pill opc">Propio</span>':'<span class="pill local">✓</span>'}</div>`}).join('')}</div>`).join('')}</div>
         <div class="fila-btns" style="margin-top:14px;justify-content:flex-end">${ed?`<button class="btn btn-sec btn-peq" type="button" data-a="pgAnadir" ${ed.r.dias.length>=7?'disabled':''}>Añadir a “${esc(ed.r.nombre.slice(0,20))}”</button>`:''}<button class="btn btn-sec btn-peq" type="button" data-a="pgCopiar">${svg('copiar',2)}Al portapapeles</button><button class="btn btn-pri" type="button" data-a="pgCrear">${svg('check',2)}Crear rutina</button></div></div>`}
     </div></div>
-   <section class="bloques-sec"><div class="cabecera" style="margin:32px 0 12px"><h2>Bloques rápidos</h2>
-     <p>Cópialos y usa «Pegar aquí» en el día que quieras.</p></div>
-    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="tarjeta bloque-r" style="--i:${i}"><img src="assets/ilustraciones/${b.ils}.webp" alt="" aria-hidden="true"><h3>${b.n}</h3><p class="tenue">${b.d}</p>
-      <ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul>
-      <button class="btn btn-sec btn-peq" type="button" data-bloque="${i}">${svg('copiar',2)}Copiar bloque</button></article>`}).join('')}</div></section>`;
+   <section class="bloques-sec"><h2>Bloques rápidos</h2><p class="tenue">Cópialos y usa «Pegar aquí» en el día que quieras.</p>
+    <div class="bloques">${BLOQUES.map((b,i)=>{const ejs=b.ejs.map(ejDeBloque).filter(Boolean);return `<article class="bloque-r"><h3>${b.n}</h3><ul>${ejs.map(x=>`<li><span>${esc(CATID[x.id].n)}</span><b class="num">${x.series}×${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}</b></li>`).join('')}</ul><button class="link-btn" type="button" data-bloque="${i}">Copiar</button></article>`}).join('')}</div></section>`;
   const ta=$('#pgTxt');let tt=null;
   ta.oninput=()=>{textoPegar=ta.value;guardarLS('textoPegar',textoPegar);clearTimeout(tt);tt=setTimeout(()=>{const p=ta.selectionStart;pintarPegar();const n=$('#pgTxt');n.focus();n.setSelectionRange(p,p)},300)};
   const nom=$('#pgNom');if(nom)nom.oninput=()=>guardarLS('pgNom',nom.value);
   RC().onclick=e=>{const ej=e.target.closest('[data-ej]');if(ej){textoPegar=EJEMPLOS_PEGAR[+ej.dataset.ej][1];guardarLS('textoPegar',textoPegar);guardarLS('pgNom','');pintarPegar();return}
-    const bl=e.target.closest('[data-bloque]');if(bl){const b=BLOQUES[+bl.dataset.bloque];copiarAlClip('ej',b.ejs.map(ejDeBloque).filter(Boolean),b.n);bl.innerHTML=svg('check',2)+'Copiado';bl.classList.add('copiado');return}
+    const bl=e.target.closest('[data-bloque]');if(bl){const b=BLOQUES[+bl.dataset.bloque];copiarAlClip('ej',b.ejs.map(ejDeBloque).filter(Boolean),b.n);bl.textContent='Copiado';bl.classList.add('copiado');return}
     const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
     if(a==='limpiarPg'){textoPegar='';guardarLS('textoPegar','');guardarLS('pgNom','');pintarPegar();return}
+    if(a==='pgJson'){$('#fileImport').click();return}
     if(!res)return;
     const nombre=($('#pgNom')?.value||'').trim()||'Rutina pegada';
     if(a==='pgCrear'){const r={id:uid(),nombre,creada:Date.now(),cfg:Object.assign({},CFG_PLAN,{dias:res.dias.length}),dias:res.dias};
-      E.rutinas.push(r);if(!E.activa)E.activa=r.id;textoPegar='';guardarLS('textoPegar','');guardarLS('pgNom','');guardar();toast(`Rutina creada: ${nombre}`);celebrar();irSub('mis');pintarModulos()}
+      E.rutinas.push(r);if(!E.activa)E.activa=r.id;textoPegar='';guardarLS('textoPegar','');guardarLS('pgNom','');guardar();toast(`Rutina creada: ${nombre}`);irSub('mis');}
     if(a==='pgCopiar')copiarAlClip('rutina',{id:uid(),nombre,dias:res.dias,cfg:Object.assign({},CFG_PLAN,{dias:res.dias.length})},nombre);
     if(a==='pgAnadir'&&ed){const sitio=7-ed.r.dias.length;ed.r.dias.push(...res.dias.slice(0,sitio));if(ed.nueva)E.borrador=ed.r;textoPegar='';guardarLS('textoPegar','');guardar();toast('Días añadidos a tu rutina');irSub('crear')}
   };

@@ -147,7 +147,7 @@ function wNecesidades(el){
     if(!(basal>0)||!(v.peso>0)){res.innerHTML='<p class="w-ayuda">Revisa los datos.</p>';return}
     const lista=COMIDAS[v.comidas],max=Math.max(...lista.map(x=>x[1])),pp=p/lista.length;
     res.innerHTML=cifras(kcal,p,h,g)+`<p class="w-ayuda">Gasto diario <b>${n0(gasto)} kcal</b>${v.obj==='perder'?' · déficit del 15 %':v.obj==='ganar'?' · superávit del 10 %':''}. Estimación con Mifflin-St Jeor: ajústala si tu peso no cambia como esperas en 2-3 semanas.</p>
-      <details class="w-comidas"${v.verComidas?' open':''}><summary>Repartir en comidas</summary><div class="w-comidas-cab"><span>Comidas al día</span><div class="w-seg w-seg-peq" role="group" aria-label="Número de comidas">${[3,4,5].map(n=>`<button type="button" data-comidas="${n}" aria-pressed="${n===v.comidas}">${n}</button>`).join('')}</div></div>
+      <details class="w-comidas" open><summary tabindex="-1">Repartir en comidas</summary><div class="w-comidas-cab"><span>Comidas al día</span><div class="w-seg w-seg-peq" role="group" aria-label="Número de comidas">${[3,4,5].map(n=>`<button type="button" data-comidas="${n}" aria-pressed="${n===v.comidas}">${n}</button>`).join('')}</div></div>
         <div class="w-com-lista">${lista.map(([n,f])=>`<div class="w-com"><span>${n}</span><i aria-hidden="true"><em style="width:${Math.round(f/max*100)}%"></em></i><b>${n0(kcal*f)} kcal</b><small>${n0(pp)} g prot.</small></div>`).join('')}</div>
 </details>`;
     LS.guardar('necesidades',v);LS.guardar('metaKcal',Math.round(kcal));LS.guardar('metaMacros',{k:Math.round(kcal),p:Math.round(p),h:Math.round(h),g:Math.round(g)});dispatchEvent(new Event('nef-meta'));
