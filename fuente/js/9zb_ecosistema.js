@@ -19,7 +19,7 @@ function htmlPropuesta(p,h="h1"){
 alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)r.innerHTML=htmlPropuesta(PROPUESTAS.gym)};
 
 const PLANES_NEF=[
-  ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Sin pagos','#app','Conocer la app'],
+  ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Gratis','#app','Conocer la app'],
   ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes, precio previsto'],
   ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','Por anunciar','#entrenadores','Ver la propuesta'],
   ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','Por anunciar','#gimnasios','Ver la propuesta']

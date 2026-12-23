@@ -13,6 +13,15 @@ herramientas/*
 !herramientas/extraer_aprende.js
 !herramientas/extraer_catalogo.py
 !herramientas/alimentos_mas.py
+!herramientas/ampliar_platos.py
+!herramientas/alimentos_platos_1.txt
+!herramientas/alimentos_platos_2.txt
+!herramientas/alimentos_recetas.txt
+!herramientas/alimentos_ajustes.txt
+!herramientas/volcar_web.mjs
+!herramientas/frases.txt
+!herramientas/probar_frases.mjs
+!herramientas/i18n_uso.mjs
 # v9.3: idiomas (scripts y traducciones propias; lo intermedio no)
 !herramientas/i18n_recoger.py
 !herramientas/i18n_construir.py

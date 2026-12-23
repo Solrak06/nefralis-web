@@ -57,12 +57,17 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 | Calorías, alimentos, rankings | `bodegon`: ánfora, pan, pescado, uvas |
 | Ejercicios, fichas, músculos | la estatua (`assets/cuerpo/`): el músculo elegido se enciende y, si está detrás, se da la vuelta |
 | Rutinas | `rutinas` al crear, `entrenar` al entrenar, `historial` en Historial |
+| Calorías, Ejercicios, Rutinas y sus páginas sueltas | **losas**: el tipo se elige en piezas pequeñas (`losas()` en `1_core.js`) |
+| Página de un alimento o una rutina | la pieza de su grupo (`g-<pieza>`, 960 px); si el plato tiene figura propia (cuenco, taza, bocadillo, pizza, helado, tarta), la suya. Una figura que no es lo que dice el título parece un error |
 | Athletes | doce metopas (`m-<deporte>`); al elegir una, su relieve grande (`g-<deporte>`) |
 | La app | `hornacina`: un nicho de piedra con las capturas reales en el móvil |
 | Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` · `historial` · `entrenar` |
 
 - **La luz es un dato.** En la estatua, más luz es más series o más fuerza; en las metopas, la encendida es la tuya. Nunca se
   enciende algo por adorno.
+- **Las losas sustituyen a los desplegables.** Un filtro con pocas opciones que se pueden dibujar (carnes, mancuernas, yoga) se elige viendo
+  la figura, con su nombre siempre escrito. Una fila de 8 en escritorio y de 4 en el móvil; la elegida se enciende y lleva la raya cian. Es el
+  mismo gesto que las metopas de Deportes, no un estilo nuevo. Miniaturas de 300 px (`assets/luz/f/`, unos 4 KB cada una).
 - Una pieza por pantalla. La pieza nunca queda debajo de un texto largo ni de un campo; por debajo de 1.100 px se aparta y en el
   móvil va en su propia franja, bajo el título.
 - Se funde con `--bg` con máscaras, nunca con un velo encima. Misma piedra, misma luz (arriba a la izquierda) y mismo filete frío.
@@ -73,14 +78,58 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 Datos con forma: los macros son **una barra** de tres colores (`.macros`), la semana son **siete piedras** (`.semana7`) y la cifra
 que importa va grande en Jost.
 
+## Escribir primero
+Calorías, Ejercicios y Rutinas funcionan igual: **un campo, el resultado debajo y lo demás al bajar**. La pregunta es el título
+(«¿Qué has comido?», «¿Qué quieres entrenar?», «¿Qué rutina quieres?») y el campo entiende lo que se escribe tal cual.
+
+| Pantalla | Se escribe | Sale | Al bajar |
+|---|---|---|---|
+| Calorías | «200 g de pollo, 2 huevos y un plátano» | el plato sumado, línea a línea y editable | tu objetivo diario y la tabla de alimentos |
+| Ejercicios | «espalda con gomas» | la lista, y la estatua se enciende | cuánto levantas y tu perfil de fuerza |
+| Rutinas | «ganar músculo, 4 días, en casa», «empezar a correr» | la semana hecha, con una frase que se puede cambiar | rutinas parecidas, las listas y pegar la tuya |
+
+- **Una zona es una sesión**: «brazos en casa con mancuernas» da un día de brazo, no la semana. Con más días, la semana lleva esa zona delante.
+- **Quien pide poco casi siempre empieza**: hasta 3 días y sin decir nivel, «Estoy empezando». Con una molestia («cuidado con la rodilla»), lo que la
+  fuerza no sale y lo guiado va primero. Con 60 años o más, máquinas y nada de barra.
+- **Palabras de la calle**: «Deportes», no «Athletes»; «Descansa 2 min entre serie y serie», no «desc.»; «de uno en uno», no «modo foco». El RIR y el 1RM,
+  solo a quien los pide. Lo comprobaron personas simuladas que no sabían nada de gimnasio.
+- **Cada campo entiende la pregunta de al lado**: una marca en Ejercicios da el nivel (`leerMarca`), «cuántas calorías necesito» en Calorías abre la
+  calculadora con lo que se haya dicho (`leerNecesidad`), «¿cuántas calorías tiene un cachopo?» busca el cachopo (`PREGUNTA`) y «rutinas» a secas lleva a
+  su pantalla (`PANTALLA_B`). Antes de decir que no hay nada, se mira si pertenece a otra sección.
+- **Lo que duele va en la frase** («Me molesta la zona lumbar»): se quita por nombre y material (`EVITAR`, `CUIDA` en `3_generador.js`), se dice qué se
+  ha quitado (`SIN_ESO`) y tampoco se ofrece al cambiar un ejercicio.
+- **«Enviar» es un solo botón** (`9ze_enlace_rutina.js`): WhatsApp, enlace, imagen y papel, con nota y nombre opcionales. El enlace va comprimido
+  (`#ver=~…`, unas 850 letras para seis días) y los antiguos se siguen abriendo. La hoja (`#hoja`) lleva huecos para cuatro semanas.
+- **Un plato, entero; un alimento, por 100 g**: la página del cachopo dice 1071 kcal por ración y debajo las de 100 g; la del garbanzo, al revés.
+- **El tiempo pedido se cumple**: veinte minutos son tres ejercicios con descansos cortos, no los de media hora. Sin objetivo dicho y con 30 minutos o
+  menos, «estar en forma».
+- **Cada ejercicio explica cómo se hace** (preparación, ejecución y errores) con su propio material: `datos/tecnica.txt`.
+- Lo que se supone (una ración, 60 minutos, tu nivel) **se ve y se cambia en el sitio**. Nada de formularios antes del resultado.
+- **Nada con datos de otra persona**: la calculadora diaria empieza vacía (ni sexo marcado ni un peso de ejemplo) y no da cifra hasta que se rellena.
+- **Una molestia manda en Ejercicios** (`dolorEj`): «rodilla» o «me duele el hombro» no buscan la palabra, buscan qué se puede hacer. Salen fuera los de
+  `EVITAR`, delante los de `CUIDA`, y la primera fila ofrece la rutina que cuida esa zona. «Rodillas arriba» sigue encontrando el ejercicio.
+- **La ficha contesta «¿cuánto hago?»** (`paraEmpezar`): una frase con series, repeticiones y descanso, y qué hacer si molesta.
+- **Quien empieza no ve jerga**: con «Estoy empezando», el editor no enseña RIR ni las etiquetas Principal y Secundario.
+- **Un deporte también se pide**: «fuerza para correr, 2 días en casa» da la fuerza de ese deporte (`planAtleta`), con su material y sus molestias, y dice
+  qué pasa con los entrenos de siempre.
+- **«Mañana» y «hoy» son un día**: una sesión y colocada en ese día de la semana.
+- **Lo que se come junto se entiende junto**: las patatas de un kebab son fritas (`CON_FRITAS` en `sitio.js`).
+- **Un número, una fórmula**: el escalón sale de Epley en la portada, en la ficha y en la app; los récords, de la media de Epley y Brzycki.
+- Las páginas sueltas `/calorias/`, `/ejercicios/` y `/rutinas/` empiezan con el mismo campo. La de un alimento lleva «Añadir a mi comida».
+- Un tiempo se escribe como se dice: «40 s», «90 s», «5 min». Las rutinas por tiempo van por **rondas**; no enseñan series por músculo ni progresión de pesas.
+
 ## Movimiento
+- **Las gráficas se dibujan** al asomar por primera vez (`assets/sitio.js`, «Las gráficas se dibujan»): barras que crecen (800 ms), curva que se
+  traza, columnas y escalones de uno en uno (45 ms entre ellos), músculos que se encienden y cifras que corren. Si el dato cambia, van
+  del valor de antes al de ahora (350 ms). **Mientras se escribe en un campo, el resultado cambia al momento.**
+- La cifra que corre es un `::after`: el texto de verdad no cambia, así que ni el lector de pantalla ni las traducciones se enteran.
 - Una curva (`--ease: cubic-bezier(.2,.7,.2,1)`) y dos tiempos: 160 ms (respuesta) y 420 ms (cambio).
 - Una sola entrada: la luz se enciende en la portada. Nada aparece al deslizar; todo está visible desde el principio.
 - Con «reducir movimiento», nada se mueve.
 
 ## Marco
-- Cabecera: logo, 5 secciones (Calorías, Ejercicios, Rutinas, Athletes, La app), idioma, buscar y Entrar. Lo demás, en el pie.
-- La misma cabecera, la misma barra inferior y el mismo pie en la web y en las 1.138 páginas sueltas.
+- Cabecera: logo, 5 secciones (Calorías, Ejercicios, Rutinas, Deportes, La app), idioma, buscar y Entrar. Lo demás, en el pie.
+- La misma cabecera, la misma barra inferior y el mismo pie en la web y en las 1.700 páginas sueltas.
 - Nada flota encima del contenido.
 
 ## No se hace

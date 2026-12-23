@@ -1,0 +1,597 @@
+press_pecho_maquina|Asiento a una altura que deje las asas a mitad del pecho; Espalda y cabeza contra el respaldo, pies en el suelo|Empuja al frente hasta casi estirar los codos; Vuelve despacio hasta notar que el pecho se estira|Asas a la altura de los hombros; Despegar la espalda para empujar
+press_inclinado_barra|Banco a 30–45° y barra encima de los ojos; Escápulas juntas y pies firmes|Baja la barra a la parte alta del pecho, con los codos algo metidos; Empuja hasta estirar los brazos|Rebotar la barra en el pecho; Banco tan alto que trabaja sobre todo el hombro
+press_declinado_barra|Pies bien sujetos en el banco declinado; Agarre algo más ancho que los hombros|Baja la barra a la parte baja del pecho; Empuja en vertical hasta estirar los brazos|Sacar la barra del soporte sin ayuda cuando pesa mucho; Bajarla hacia el cuello
+press_declinado_mancuernas|Pies sujetos y mancuernas sobre el pecho; Palmas mirando a los pies|Baja las mancuernas a los lados de la parte baja del pecho; Empuja hacia arriba sin chocarlas|Dejarlas caer al terminar; Abrir los codos en cruz
+floor_press|Tumbado en el suelo con las rodillas dobladas; Barra sobre el pecho, agarre algo más ancho que los hombros|Baja hasta que la parte de atrás de los brazos toque el suelo; Para un instante y empuja hasta estirar los codos|Dejar caer los codos contra el suelo; Levantar la cadera
+floor_press_mancuernas|Tumbado boca arriba en el suelo, rodillas dobladas y pies apoyados; Una mancuerna en cada mano, con los brazos estirados encima del pecho|Baja las mancuernas despacio hasta que los codos toquen el suelo; Para un instante y empuja hasta estirar los brazos; Lleva los codos a unos 45° del cuerpo, no en cruz|Golpear el suelo con los codos; Levantar la cadera para ayudarte; Subir las mancuernas hacia la cara
+aperturas_inclinadas|Banco a 30° y mancuernas sobre el pecho, palmas enfrentadas; Codos un poco doblados|Abre los brazos en arco hasta la altura del pecho; Cierra por el mismo camino|Doblar y estirar los codos; Bajar más de lo que aguanta el hombro
+pec_fly_maquina|Asiento a una altura que deje las manos al nivel del pecho; Espalda contra el respaldo|Junta los brazos delante del pecho; Vuelve despacio hasta notar el estiramiento|Dejar que el peso tire de golpe; Encoger los hombros
+pec_deck|Codos a la altura del pecho, antebrazos en las almohadillas; Espalda pegada al respaldo|Cierra empujando con los codos, no con las manos; Aguanta un segundo y abre despacio|Abrir tanto que moleste el hombro; Despegar la espalda
+cruce_poleas|De pie entre las dos poleas altas, un pie adelantado; Tronco un poco inclinado y codos algo doblados|Junta las manos delante, a la altura de la cadera; Abre despacio hasta notar el pecho|Doblar los codos y convertirlo en un press; Balancear el tronco
+pull_over_mancuerna|Parte alta de la espalda sobre el banco, cadera algo más baja; Mancuerna sujeta con las dos manos encima del pecho|Lleva la mancuerna por detrás de la cabeza con los codos casi rectos; Vuelve hasta dejarla encima del pecho|Arquear mucho la espalda; Doblar los codos para acortar
+buenos_dias_barra|Barra sobre los trapecios, pies al ancho de la cadera; Rodillas un poco dobladas|Lleva la cadera atrás e inclina el tronco con la espalda recta; Sube apretando el glúteo|Redondear la espalda; Empezar con mucho peso
+close_grip_lat_pulldown|Muslos sujetos y manos juntas en el agarre; Brazos estirados y pecho alto|Baja el agarre hasta la parte alta del pecho; Sube despacio hasta estirar los brazos|Echarse muy atrás; Tirar solo con los brazos
+jalon_supino_polea|Palmas hacia ti, manos al ancho de los hombros; Muslos sujetos|Baja la barra a la parte alta del pecho con los codos pegados; Sube estirando del todo|Balancear el tronco; Quedarse a medias arriba
+jalon_brazos_rectos|De pie frente a la polea alta, tronco un poco inclinado; Brazos estirados y codos casi rectos|Baja la barra en arco hasta los muslos; Sube despacio hasta la altura de la cabeza|Doblar los codos; Mover el tronco para ayudarte
+jalon_maquina|Ajusta el asiento para llegar a las asas con los brazos estirados; Muslos sujetos|Tira llevando los codos hacia las costillas; Vuelve despacio hasta estirar los brazos|Encoger los hombros; Soltar el peso arriba
+remo_pendlay|Barra en el suelo y tronco paralelo al suelo; Agarre algo más ancho que los hombros|Tira de la barra hasta la parte baja del pecho; Déjala en el suelo y para antes de repetir|Levantar el tronco al tirar; Redondear la espalda
+remo_seal|Tumbado boca abajo en un banco alto; Barra debajo, brazos estirados|Tira de la barra hacia el banco juntando las escápulas; Baja despacio|Despegar el pecho; Dar tirones
+remo_yates|De pie, tronco inclinado unos 45°; Barra con las palmas hacia delante|Tira de la barra hacia el ombligo con los codos pegados; Baja hasta estirar los brazos|Enderezarse en cada repetición; Tirar con los bíceps
+remo_meadows|De lado al extremo de una barra anclada; Mano libre apoyada en la rodilla|Tira del extremo hacia la cadera; Baja hasta notar cómo se estira la espalda|Girar el tronco; Recorrido corto
+remo_apoyado|Pecho apoyado en el banco inclinado; Brazos colgando|Tira llevando los codos hacia atrás; Junta las escápulas y baja despacio|Despegar el pecho del banco; Encoger los hombros
+remo_apoyado_mancuernas|Banco a unos 30–45° y pecho apoyado en él; Una mancuerna en cada mano, brazos colgando|Tira de las mancuernas hacia la cadera; Junta las escápulas un segundo y baja despacio|Despegar el pecho para dar impulso; Levantar la cabeza
+remo_mancuernas_bilateral|De pie, una mancuerna en cada mano; Rodillas algo dobladas y tronco inclinado con la espalda recta|Tira de las dos mancuernas hacia la cadera; Junta las escápulas arriba y baja hasta estirar los brazos|Redondear la espalda; Subir y bajar el tronco para ayudarte
+remo_bajo_maquina|Sentado, pecho contra el apoyo si lo hay; Brazos estirados y hombros abajo|Tira de las asas hacia el abdomen; Vuelve despacio hasta estirar los brazos|Echarse atrás para mover más peso; Encoger los hombros
+remo_bajo_cable|Sentado, pies apoyados y rodillas algo dobladas; Espalda recta|Tira del triángulo hasta el abdomen con los codos pegados; Vuelve hasta estirar los brazos|Balancear el tronco; Encorvarse al volver
+press_hombro_barra|Barra apoyada en la parte alta del pecho; Pies al ancho de la cadera, abdomen y glúteo firmes|Empuja la barra por delante de la cara hasta estirar los brazos; Bájala al mismo sitio|Arquear la espalda; Empujar la barra hacia delante
+press_hombro_sentado_barra|Banco con el respaldo casi vertical; Barra a la altura de la barbilla|Empuja hasta estirar los brazos; Baja hasta la altura de la barbilla|Despegar la espalda del respaldo; Rebotar abajo
+press_hombro_sentado_mancuernas|Banco con el respaldo casi vertical; Mancuernas a la altura de las orejas|Empuja hacia arriba sin chocarlas; Baja despacio hasta la altura de las orejas|Arquear la espalda; Recorrido corto
+press_hombro_maquina|Asiento a una altura que deje las asas junto a los hombros; Espalda contra el respaldo|Empuja hacia arriba hasta casi estirar los codos; Baja despacio|Bloquear los codos de golpe; Despegar la espalda
+push_press_barra|Barra en los hombros, pies al ancho de la cadera; Tronco recto|Dobla un poco las rodillas y empuja fuerte con las piernas; Termina el movimiento con los brazos|Doblar las rodillas como en una sentadilla; Inclinar el tronco
+push_jerk|Barra en los hombros y abdomen firme; Pies al ancho de la cadera|Impulsa la barra con las piernas; Dobla otra vez las rodillas para recibirla con los brazos estirados y ponte de pie|Recibir la barra con los codos doblados; Empezar con mucho peso
+behind_the_neck_press|Barra apoyada en los trapecios; Solo si levantas los brazos sin molestias|Empuja hasta estirar los brazos; Baja hasta la altura de las orejas|Bajar hasta la nuca con poca movilidad; Adelantar la cabeza
+z_press|Sentado en el suelo con las piernas estiradas; Barra a la altura de los hombros|Empuja hacia arriba con el tronco recto; Baja despacio|Echarse atrás; Usar el peso del press de pie
+z_press_mancuernas|Sentado en el suelo con las piernas estiradas; Mancuernas a la altura de los hombros|Empuja hacia arriba con el tronco recto; Baja despacio|Echarse atrás; Doblar las rodillas
+push_press_mancuernas|De pie, mancuernas en los hombros; Pies al ancho de la cadera|Dobla un poco las rodillas y sube con fuerza; Termina empujando con los brazos|Doblar demasiado las rodillas; Arquear la espalda arriba
+thruster_mancuernas|De pie, mancuernas en los hombros; Pies algo más abiertos que la cadera|Haz una sentadilla completa; Al subir, aprovecha el impulso para empujar las mancuernas arriba|Separarlo en dos ejercicios; Despegar los talones
+clean_press_mancuernas|Mancuernas a los lados de los pies, espalda recta; Rodillas dobladas|Ponte de pie con fuerza y llévalas a los hombros; Empújalas por encima de la cabeza|Subirlas con los brazos; Redondear la espalda
+landmine_press|Un extremo de la barra anclado y el otro a la altura del hombro; Un pie adelantado|Empuja hacia arriba y al frente hasta estirar el brazo; Vuelve despacio al hombro|Arquear la espalda; Girar el tronco
+elevaciones_polea_lateral|De lado a la polea baja, asa en la mano más alejada; Codo un poco doblado|Sube el brazo hacia el lado hasta la altura del hombro; Baja despacio|Inclinar el tronco; Subir el hombro hacia la oreja
+elevaciones_laterales_maquina|Asiento a una altura que deje el hombro en el eje; Brazos contra las almohadillas|Sube los codos hasta la altura del hombro; Baja despacio|Encoger los hombros; Dejar caer el peso
+elevaciones_frontales|De pie, mancuernas delante de los muslos; Codos un poco doblados|Sube los brazos al frente hasta la altura de los hombros; Baja despacio|Balancear el tronco; Subir por encima de la cabeza
+remo_menton_barra|De pie, barra delante de los muslos; Agarre algo más ancho que los hombros|Sube la barra pegada al cuerpo hasta la mitad del pecho, con los codos por fuera; Baja despacio|Agarre muy estrecho; Subir hasta la barbilla si te molesta el hombro
+encogimientos_barra|De pie, barra delante de los muslos; Brazos estirados|Sube los hombros hacia las orejas; Aguanta un segundo y baja del todo|Girar los hombros; Doblar los codos
+press_cerrado_barra|Tumbado en el banco, manos al ancho de los hombros; Escápulas juntas|Baja la barra a la parte baja del pecho con los codos pegados; Empuja hasta estirar los brazos|Juntar tanto las manos que duelan las muñecas; Abrir los codos
+skull_crushers_mancuernas|Tumbado en un banco o en el suelo, brazos estirados hacia el techo; Palmas enfrentadas|Dobla solo los codos y baja las mancuernas a los lados de la cabeza; Estira los codos hasta arriba|Mover los brazos adelante y atrás; Abrir los codos
+dumbbell_tricep_extension|Sentado o de pie, una mancuerna sujeta con las dos manos por encima de la cabeza; Codos apuntando al frente|Baja la mancuerna por detrás de la cabeza; Estira los codos hasta arriba|Arquear la espalda; Abrir mucho los codos
+patada_triceps|Inclinado, con una mano apoyada en una silla o un banco; Codo pegado al cuerpo y doblado a 90°|Estira el codo hacia atrás hasta que el brazo quede recto; Aguanta un segundo y vuelve despacio|Balancear el brazo; Bajar el codo
+patada_polea_individual|Inclinado frente a la polea baja, asa en una mano; Codo pegado al cuerpo|Estira el codo hacia atrás; Vuelve despacio hasta los 90°|Mover el hombro; Usar demasiado peso
+zancadas_barra|Barra sobre los trapecios y tronco recto; Pies al ancho de la cadera|Da un paso largo al frente y baja hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante para volver|Paso corto; Rodilla hacia dentro
+zancadas_reversas_barra|Barra sobre los trapecios y tronco recto; Pies al ancho de la cadera|Da un paso atrás y baja hasta que la rodilla casi toque el suelo; Empuja con el pie de delante para volver|Apoyar todo el peso atrás; Inclinar el tronco
+zancadas_caminando|Una mancuerna en cada mano, o sin peso para empezar; Tronco recto|Da un paso largo y baja hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante y encadena el siguiente paso|Pasos cortos; Rodilla hacia dentro
+curl_femoral_de_pie|De pie en la máquina, muslo contra el apoyo; Almohadilla justo encima del talón|Dobla la rodilla llevando el talón al glúteo; Baja despacio|Mover la cadera; Dejar caer el peso
+gemelos_sentado|Sentado, puntas de los pies en la plataforma; Almohadilla sobre los muslos, cerca de la rodilla|Baja los talones todo lo que puedas; Sube y aguanta un segundo|Rebotar; Recorrido corto
+gemelos_barra|De pie, barra sobre los trapecios; Puntas de los pies sobre un disco o un escalón|Baja los talones; Sube hasta ponerte de puntillas|Doblar las rodillas; Perder el equilibrio por ir rápido
+gemelos_bw|De pie en un escalón, talones fuera; Una mano en la pared|Baja los talones por debajo del escalón; Sube de puntillas y aguanta un segundo|Rebotar; Doblar las rodillas
+gemelos_mancuernas|De pie en un escalón, una mancuerna en una mano; La otra mano en la pared|Baja los talones por debajo del escalón; Sube de puntillas y aguanta un segundo|Rebotar; Recorrido corto
+abducciones_maquina|Sentado, almohadillas por fuera de las rodillas; Espalda contra el respaldo|Abre las piernas todo lo que puedas; Cierra despacio|Dar tirones; Dejar que el peso cierre solo
+aducciones_maquina|Sentado, almohadillas por dentro de las rodillas; Apertura en la que no notes tirones|Junta las piernas apretando; Abre despacio|Empezar demasiado abierto; Soltar el peso
+cable_crunch_pie|De pie, de espaldas o de frente a la polea alta; Cuerda a los lados de la cabeza|Encoge el tronco llevando las costillas hacia la cadera; Vuelve despacio|Tirar con los brazos; Doblar solo la cadera
+power_clean|Barra en el suelo sobre la mitad del pie; Espalda recta y hombros por delante de la barra|Sube la barra pegada al cuerpo y acelera al pasar las rodillas; Estira cadera y rodillas de golpe; Recíbela en los hombros con los codos altos|Tirar con los brazos antes de tiempo; Redondear la espalda; Aprenderlo solo y con mucho peso
+clean|Barra en el suelo sobre la mitad del pie; Espalda recta|Sube la barra pegada al cuerpo y estira la cadera de golpe; Métete debajo en sentadilla con los codos altos; Ponte de pie|Codos bajos al recibirla; Barra lejos del cuerpo; Aprenderlo solo y con mucho peso
+clean_and_jerk|Barra en el suelo y espalda recta; Agarre al ancho de los hombros|Lleva la barra del suelo a los hombros; Respira, dobla un poco las rodillas y empújala por encima de la cabeza|Encadenar las dos partes sin colocarte; Recibirla con los codos doblados
+snatch|Barra en el suelo y agarre muy ancho; Espalda recta|Sube la barra pegada al cuerpo y estira la cadera de golpe; Recíbela en sentadilla con los brazos estirados arriba|Barra lejos del cuerpo; Aprenderlo solo y con mucho peso
+dumbbell_snatch|Mancuerna en el suelo entre los pies; Espalda recta y rodillas dobladas|Ponte de pie con fuerza y sube la mancuerna pegada al cuerpo; Termina con el brazo estirado arriba|Subirla solo con el brazo; Redondear la espalda
+wrist_curl|Sentado, antebrazos sobre los muslos o un banco; Palmas hacia arriba y muñecas fuera|Baja la barra estirando las muñecas; Súbela doblando solo las muñecas|Mover los antebrazos; Usar demasiado peso
+reverse_wrist_curl|Sentado, antebrazos sobre los muslos o un banco; Palmas hacia abajo y muñecas fuera|Sube el dorso de la mano hacia ti; Baja despacio|Mover los antebrazos; Usar demasiado peso
+wrist_curl_mancuernas|Sentado, antebrazos sobre los muslos; Palmas hacia arriba y muñecas fuera|Baja las mancuernas estirando las muñecas; Súbelas doblando solo las muñecas|Mover los antebrazos; Ir deprisa
+flexiones_diamante|Manos juntas bajo el pecho, pulgares e índices tocándose; Cuerpo en línea|Baja el pecho hacia las manos con los codos cerca del cuerpo; Empuja hasta estirar los brazos|Cadera hundida; Manos por delante de la cara
+flexiones_declinadas|Pies sobre un banco o una silla firme; Manos algo más abiertas que los hombros|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Hundir la cadera; Bajar primero la cabeza
+flexiones_inclinadas|Manos en un banco, una mesa firme o la pared; Cuerpo en línea recta|Acerca el pecho al apoyo; Empuja hasta estirar los brazos; Cuanto más alto el apoyo, más fácil|Sacar la cadera atrás; Abrir los codos en cruz
+fondos_banco|Manos en el borde de un banco o una silla firme, dedos hacia delante; Piernas dobladas o estiradas|Baja doblando los codos hasta unos 90°; Empuja hasta estirar los brazos|Bajar tanto que moleste el hombro; Alejar la cadera del banco
+hiperextensiones|Cadera apoyada en el banco y pies sujetos; Manos en el pecho|Baja el tronco con la espalda recta; Sube hasta quedar en línea con las piernas|Arquear la espalda arriba; Bajar de golpe
+crunch_abdominal|Boca arriba, rodillas dobladas y pies en el suelo; Manos a los lados de la cabeza o en el pecho|Despega los hombros del suelo acercando las costillas a la cadera; Baja despacio|Tirar del cuello; Subir todo el tronco
+sit_ups|Boca arriba, rodillas dobladas y pies en el suelo; Brazos cruzados en el pecho|Sube el tronco hasta quedar sentado; Baja vértebra a vértebra|Tirar del cuello; Dejarse caer
+burpees|De pie, pies al ancho de la cadera; Espacio libre delante y detrás|Agáchate, apoya las manos y lleva los pies atrás; Haz una flexión, vuelve a recoger los pies y salta; Sin salto ni flexión es más fácil|Hundir la cadera al apoyarte; Ir tan rápido que se pierda la postura
+mountain_climbers|Manos bajo los hombros, brazos estirados; Cuerpo en línea|Lleva una rodilla hacia el pecho y cambia de pierna; Mantén la cadera quieta|Subir la cadera; Adelantar o atrasar los hombros
+glute_ham_raise|Pies sujetos y rodillas detrás del apoyo; Cuerpo recto de las rodillas a la cabeza|Baja el tronco despacio; Sube tirando con la parte de atrás del muslo|Doblar la cadera; Empezar sin ayuda de los brazos
+press_inclinado_maquina|Asas a la altura de la parte alta del pecho; Espalda contra el respaldo|Empuja hasta casi estirar los codos; Vuelve despacio|Despegar la espalda; Encoger los hombros
+press_inclinado_multipower|Banco a 30–45°, con la barra sobre la parte alta del pecho; Ganchos de seguridad puestos|Baja la barra a la parte alta del pecho; Empuja y gira la barra al terminar para engancharla|Banco mal colocado, que obliga a mover los hombros; Rebotar en el pecho
+press_arnold|Sentado o de pie, mancuernas delante de la cara con las palmas hacia ti; Abdomen firme|Abre los codos y gira las palmas al frente mientras subes; Haz el camino contrario al bajar|Girar de golpe arriba; Arquear la espalda
+pajaros_polea|Entre dos poleas, cada mano con el cable del lado contrario; Brazos casi estirados a la altura del hombro|Abre los brazos hacia los lados y atrás; Vuelve despacio|Doblar los codos; Balancearse
+pajaros_maquina|Pecho contra el respaldo; Asas a la altura de los hombros|Abre los brazos hacia atrás; Vuelve despacio sin que choquen las placas|Encoger los hombros; Peso que obliga a dar tirones
+extension_triceps_unilateral_polea|De pie, asa de la polea alta en una mano; Codo pegado al costado|Estira el codo hacia abajo; Sube hasta los 90° sin mover el codo|Inclinar el cuerpo; Separar el codo
+step_ups|Un pie entero sobre el cajón o el escalón; Mancuernas a los lados, o sin peso para empezar|Sube empujando con la pierna de arriba; Baja despacio con la misma pierna|Impulsarse con el pie de abajo; Cajón tan alto que la espalda se dobla
+box_jumps|De pie a un paso del cajón; Empieza con uno bajo|Dobla las rodillas, balancea los brazos y salta; Aterriza suave con todo el pie y baja andando|Bajar de un salto; Caer con las rodillas hacia dentro
+wall_balls|De cara a la pared, balón a la altura del pecho; Pies algo más abiertos que la cadera|Haz una sentadilla y, al subir, lanza el balón arriba; Recógelo y baja otra vez|Lanzar solo con los brazos; Despegar los talones
+remo_alto_maquina|Pecho contra el apoyo; Brazos estirados hacia las asas|Tira llevando los codos hacia atrás y afuera; Vuelve despacio hasta estirar los brazos|Despegar el pecho; Encoger los hombros
+turkish_get_up|Tumbado, kettlebell arriba con el brazo estirado; Rodilla de ese lado doblada|Apóyate en el codo y luego en la mano; Levanta la cadera y pasa la pierna por debajo hasta quedar de rodillas; Ponte de pie y deshaz el camino; Apréndelo sin peso|Perder de vista la pesa; Doblar el brazo que la sujeta
+pike_push_ups|Manos y pies en el suelo, cadera alta en forma de V invertida; Cabeza entre los brazos|Baja la cabeza hacia el suelo, por delante de las manos; Empuja hasta estirar los brazos|Bajar la cadera; Abrir los codos en cruz
+fondos_pecho_inclinado|En las paralelas con los brazos estirados; Tronco inclinado al frente|Baja hasta notar que el pecho se estira; Empuja sin enderezarte|Bajar más de lo que aguanta el hombro; Balancear las piernas
+superman|Boca abajo, brazos estirados al frente; Mirada al suelo|Levanta a la vez brazos y piernas unos centímetros; Aguanta un segundo y baja despacio|Levantar la cabeza; Dar tirones
+paseo_granjero|Un peso en cada mano, o dos garrafas llenas; Hombros atrás y abdomen firme|Camina con pasos cortos y el tronco recto; Respira con normalidad|Encorvarse; Dejar que el peso golpee las piernas
+colgado_barra|Agárrate a la barra con las manos al ancho de los hombros; Usa un cajón para llegar|Cuélgate con los brazos estirados y los hombros activos; Aguanta y baja apoyando los pies|Soltarse de golpe; Balancearse
+zancadas_peso_corporal|De pie, pies al ancho de la cadera; Manos en la cintura, o una en la pared|Da un paso largo y baja hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante para volver|Paso corto; Rodilla hacia dentro
+remo_toalla_puerta|Pasa una toalla por el pomo de una puerta cerrada, que se cierre hacia ti; Sujeta los dos extremos y échate atrás con los pies cerca de la puerta|Tira hasta acercar el pecho a las manos; Vuelve despacio hasta estirar los brazos|Usar una puerta que pueda abrirse; Doblar la cadera
+ytw_suelo|Boca abajo, frente apoyada en una toalla; Brazos en el suelo|Levanta los brazos en forma de Y, luego de T y luego de W; Aguanta un segundo en cada una|Encoger los hombros; Levantar la cabeza
+plancha_lateral|De lado, codo debajo del hombro; Piernas estiradas, o rodillas dobladas para empezar|Levanta la cadera hasta quedar en línea recta; Aguanta respirando con normalidad|Cadera caída; Girar el pecho hacia el suelo
+hollow_hold|Boca arriba con la espalda baja pegada al suelo; Brazos y piernas estirados|Levanta un poco hombros y piernas y aguanta; Con las rodillas dobladas es más fácil|Despegar la espalda baja; Aguantar la respiración
+dead_bug|Boca arriba, brazos al techo y rodillas a 90°; Espalda baja pegada al suelo|Estira un brazo atrás y la pierna contraria a la vez; Vuelve y cambia de lado|Despegar la espalda baja; Ir deprisa
+bird_dog|A cuatro patas, manos bajo los hombros y rodillas bajo la cadera; Espalda recta|Estira un brazo al frente y la pierna contraria atrás; Aguanta un segundo y cambia de lado|Girar la cadera; Arquear la espalda
+giro_ruso|Sentado, rodillas dobladas y tronco un poco atrás; Pies en el suelo para empezar|Gira el tronco a un lado y al otro; Mueve los hombros, no solo las manos|Encorvar la espalda; Ir deprisa
+pallof_press|De lado a la polea, agarre en el centro del pecho; Pies al ancho de los hombros|Empuja el agarre al frente sin dejar que te gire; Aguanta dos segundos y vuelve|Girar hacia la polea; Encoger los hombros
+crunch_bicicleta|Boca arriba, manos a los lados de la cabeza; Piernas en el aire|Lleva un codo hacia la rodilla contraria mientras estiras la otra pierna; Cambia de lado despacio|Tirar del cuello; Pedalear deprisa
+crunch_inverso|Boca arriba, rodillas dobladas y manos a los lados; Espalda baja en el suelo|Acerca las rodillas al pecho hasta despegar la cadera; Baja despacio|Dar impulso con las piernas; Dejar caer los pies
+flexiones_cerradas|Manos bajo los hombros; Cuerpo en línea|Baja con los codos pegados al cuerpo; Empuja hasta estirar los brazos; Con las rodillas apoyadas es más fácil|Abrir los codos; Cadera hundida
+plancha_toque_hombro|Manos bajo los hombros, brazos estirados; Pies algo separados|Toca un hombro con la mano contraria; Vuelve a apoyarla y cambia|Balancear la cadera; Pies muy juntos
+zancada_lateral|De pie, pies juntos; Una mancuerna en cada mano, o sin peso|Da un paso amplio a un lado y baja sobre esa pierna; Empuja para volver al centro|Rodilla hacia dentro; Despegar el talón
+extension_tate|Tumbado, mancuernas encima del pecho; Codos abiertos hacia los lados|Baja las mancuernas hacia el centro del pecho doblando los codos; Estira los codos hasta arriba|Mover los hombros; Peso de más
+remo_ergometro|Pies sujetos y brazos estirados; Espalda recta, un poco inclinada al frente|Empuja con las piernas, luego lleva el tronco atrás y por último tira con los brazos; Vuelve en el orden contrario|Tirar con los brazos antes que las piernas; Encorvarse
+saltos_tijera|De pie, brazos a los lados; Rodillas sueltas|Salta abriendo piernas y brazos; Vuelve a cerrar con otro salto; Sin saltar, abre un pie cada vez|Caer con las piernas rígidas; Golpear el suelo con los talones
+nordic_curl_asistido|De rodillas sobre algo blando, tobillos sujetos; Cuerpo recto de las rodillas a la cabeza|Baja el tronco todo lo despacio que puedas; Apoya las manos y ayúdate para volver|Doblar la cadera; Dejarse caer
+gemelos_unilateral|De pie en un escalón sobre una pierna; Una mano en la pared y la mancuerna en la otra|Baja el talón por debajo del escalón; Sube de puntillas y aguanta un segundo|Rebotar; Doblar la rodilla
+abduccion_polea|Tobillera en la pierna más alejada de la polea baja; Una mano apoyada|Separa la pierna hacia el lado; Vuelve despacio|Inclinar el tronco; Balancear la pierna
+patada_gluteo_maquina|Pecho o antebrazos apoyados en la máquina; Un pie en la plataforma|Empuja hacia atrás hasta casi estirar la cadera; Vuelve despacio|Arquear la espalda; Dar patadas
+press_landmine_unilateral|Un extremo de la barra anclado y el otro en la mano, junto al hombro; Un pie adelantado|Empuja hacia arriba y al frente; Vuelve despacio al hombro|Girar el tronco; Arquear la espalda
+rotacion_externa_polea|De lado a la polea, codo pegado al costado y doblado a 90°; Asa en la mano más alejada|Gira el antebrazo hacia fuera; Vuelve despacio|Separar el codo; Usar mucho peso
+flexiones_arquero|Manos muy abiertas; Cuerpo en línea|Baja hacia un lado mientras el otro brazo se estira; Empuja y cambia de lado|Girar la cadera; Bajar solo un poco
+flexiones_pies_elevados|Pies sobre un banco o una silla firme; Manos algo más abiertas que los hombros|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Hundir la cadera; Adelantar la cabeza
+flexiones_palmada|Posición de flexión con el cuerpo en línea; Solo si ya haces quince flexiones seguidas|Baja y empuja con fuerza hasta despegar las manos; Da una palmada y cae con los codos doblados|Caer con los brazos rígidos; Hundir la cadera
+curl_muneca_una_mano_mancuerna|Sentado, antebrazo sobre el muslo y palma hacia arriba; Muñeca fuera de la rodilla|Baja la mancuerna estirando la muñeca; Súbela doblándola|Mover el antebrazo; Ir deprisa
+press_hombro_unilateral_mancuerna|De pie, una mancuerna a la altura del hombro; Abdomen y glúteo firmes|Empuja hasta estirar el brazo; Baja despacio al hombro|Inclinar el tronco; Arquear la espalda
+press_hombro_neutro_mancuernas|Sentado o de pie, palmas enfrentadas; Mancuernas junto a los hombros|Empuja hacia arriba hasta casi estirar los codos; Baja despacio|Arquear la espalda; Recorrido corto
+buenos_dias_mancuerna|De pie, una mancuerna contra el pecho; Rodillas un poco dobladas|Lleva la cadera atrás e inclina el tronco con la espalda recta; Sube apretando el glúteo|Redondear la espalda; Doblar más las rodillas que la cadera
+zancadas_reversas_mancuernas|Una mancuerna en cada mano; Pies al ancho de la cadera|Da un paso atrás y baja hasta que la rodilla casi toque el suelo; Empuja con el pie de delante para volver|Apoyar todo el peso atrás; Rodilla de delante hacia dentro
+swing_kettlebell_una_mano|Kettlebell un poco por delante de los pies; Espalda recta y cadera atrás|Lleva la pesa atrás entre las piernas y estira la cadera de golpe; El brazo solo acompaña: sube hasta la altura del pecho|Levantarla con el brazo; Doblar las rodillas como en una sentadilla
+press_kettlebell_una_mano|Kettlebell apoyada en el antebrazo, junto al hombro; Abdomen y glúteo firmes|Empuja hasta estirar el brazo; Baja despacio al hombro|Inclinar el tronco; Muñeca doblada hacia atrás
+remo_kettlebell_unilateral|Una mano apoyada en una silla o un banco; Espalda recta|Tira de la pesa hacia la cadera; Baja hasta estirar el brazo|Girar el tronco; Tirar hacia el hombro
+elevacion_piernas_tumbado|Boca arriba, manos a los lados; Espalda baja pegada al suelo|Sube las piernas rectas hasta la vertical; Baja despacio sin tocar el suelo; Con las rodillas dobladas es más fácil|Despegar la espalda baja; Dejar caer las piernas
+elevacion_rodillas_colgado|Colgado de la barra con los hombros activos; Piernas juntas|Sube las rodillas hacia el pecho; Baja despacio|Balancearse; Soltar las piernas de golpe
+tibial|Espalda contra la pared, talones a dos palmos; Piernas casi estiradas|Sube las puntas de los pies hacia ti; Baja despacio|Doblar las rodillas; Recorrido corto
+aperturas_declinadas|Pies sujetos en el banco declinado; Mancuernas sobre el pecho, palmas enfrentadas|Abre los brazos en arco con los codos un poco doblados; Cierra por el mismo camino|Doblar y estirar los codos; Bajar más de lo que aguanta el hombro
+split_jerk|Barra en los hombros y abdomen firme; Pies al ancho de la cadera|Impulsa la barra con las piernas; Recíbela con los brazos estirados, un pie delante y otro detrás; Junta los pies para terminar|Recibirla con los codos doblados; Empezar con mucho peso
+remo_menton_polea|De pie frente a la polea baja; Agarre algo más ancho que los hombros|Sube la barra pegada al cuerpo hasta la mitad del pecho, con los codos por fuera; Baja despacio|Agarre muy estrecho; Balancear el tronco
+encogimientos_smith=encogimientos_barra
+encogimientos_trap_bar|De pie dentro de la barra hexagonal; Brazos estirados a los lados|Sube los hombros hacia las orejas; Aguanta un segundo y baja del todo|Girar los hombros; Doblar los codos
+jm_press|Tumbado en el banco, manos al ancho de los hombros; Barra encima de la parte alta del pecho|Baja doblando los codos, con la barra hacia el cuello; Para a medio camino y estira los codos|Usar el peso del press de banca; Abrir los codos
+power_snatch|Barra en el suelo y agarre muy ancho; Espalda recta|Sube la barra pegada al cuerpo y estira la cadera de golpe; Recíbela arriba con los brazos estirados y las rodillas poco dobladas|Barra lejos del cuerpo; Aprenderlo solo y con mucho peso
+hang_clean|De pie, barra delante de los muslos; Espalda recta|Baja la barra hasta encima de las rodillas; Estira la cadera de golpe y recíbela en los hombros con los codos altos|Tirar con los brazos; Codos bajos al recibirla
+hang_snatch|De pie, barra delante de los muslos y agarre muy ancho; Espalda recta|Baja la barra hasta encima de las rodillas; Estira la cadera de golpe y recíbela arriba con los brazos estirados|Barra lejos del cuerpo; Aprenderlo con mucho peso
+muscle_snatch|Barra en el suelo y agarre muy ancho; Poco peso|Sube la barra pegada al cuerpo; Llévala arriba girando los codos, sin agacharte debajo|Barra lejos del cuerpo; Usar mucho peso
+snatch_pull|Barra en el suelo y agarre muy ancho; Espalda recta|Sube la barra pegada al cuerpo; Estira cadera, rodillas y tobillos de golpe con los brazos rectos|Doblar los codos; Redondear la espalda
+clean_pull|Barra en el suelo, manos al ancho de los hombros; Espalda recta|Sube la barra pegada al cuerpo; Estira cadera, rodillas y tobillos de golpe con los brazos rectos|Doblar los codos; Redondear la espalda
+reverse_wrist_curl_mancuernas=reverse_wrist_curl
+log_press|Tronco en el suelo entre los pies; Espalda recta|Súbelo a los muslos y rueda hasta los hombros; Empújalo por encima de la cabeza con ayuda de las piernas|Arquear la espalda al empujar; Empezar con mucho peso
+viking_press|Asas a la altura de los hombros; Pies al ancho de la cadera|Empuja hacia arriba hasta estirar los brazos; Baja despacio a los hombros|Arquear la espalda; Rebotar abajo
+remo_bajo_unilateral_maquina=remo_bajo_maquina
+remo_alto_unilateral_maquina=remo_alto_maquina
+extension_triceps_unilateral_polea_v2=extension_triceps_unilateral_polea
+press_svend|De pie, un disco ligero apretado entre las palmas; Manos a la altura del pecho|Empuja el disco al frente sin dejar de apretar; Vuelve despacio al pecho|Dejar de apretar; Bajar los brazos
+press_inclinado_polea|Banco a 30–45° entre las dos poleas bajas; Un asa en cada mano, junto al pecho|Empuja hacia arriba y junta las manos; Baja despacio hasta notar el pecho|Perder el equilibrio por un lado; Arquear la espalda
+aperturas_polea_baja|De pie entre las dos poleas bajas, un pie adelantado; Codos un poco doblados|Sube los brazos en arco hasta juntar las manos a la altura del pecho alto; Baja despacio|Balancear el tronco; Doblar los codos
+press_banca_agarre_cerrado_mancuernas|Tumbado, mancuernas juntas sobre el pecho; Palmas enfrentadas|Baja con los codos pegados al cuerpo; Empuja sin separar las mancuernas|Abrir los codos; Bajarlas hacia la cara
+jalon_unilateral_polea|Sentado o de rodillas, asa de la polea alta en una mano; Brazo estirado|Lleva el codo hacia la cadera; Sube despacio hasta estirar el brazo|Inclinar el tronco; Encoger el hombro
+pullover_polea=jalon_brazos_rectos
+remo_kroc|Mano libre apoyada en un banco; Mancuerna pesada y espalda recta|Tira hacia la cadera con un poco de impulso; Baja hasta estirar el brazo|Redondear la espalda; Usarlo antes de dominar el remo normal
+remo_maquina_hammer|Pecho contra el apoyo; Brazos estirados hacia las asas|Tira hasta juntar las escápulas; Vuelve despacio|Despegar el pecho; Encoger los hombros
+hiperextensiones_lastradas|Cadera apoyada en el banco y pies sujetos; Disco o mancuerna contra el pecho|Baja el tronco con la espalda recta; Sube hasta quedar en línea con las piernas|Arquear la espalda arriba; Poner peso antes de hacer 15 sin él
+reverse_hyper|Boca abajo, con la cadera en el borde del banco; Manos agarradas|Sube las piernas hasta quedar en línea con el tronco; Baja despacio|Dar impulso; Arquear la espalda arriba
+elevacion_lateral_tumbado|Tumbado de lado en un banco inclinado; Mancuerna ligera en la mano de arriba|Sube el brazo hasta la vertical; Baja despacio hasta notar el hombro|Usar mucho peso; Girar el cuerpo
+elevaciones_y|Pecho apoyado en un banco inclinado; Mancuernas muy ligeras y pulgares arriba|Sube los brazos formando una Y; Aguanta un segundo y baja|Encoger los hombros; Usar mucho peso
+elevacion_frontal_disco|De pie, un disco sujeto por los lados; Codos un poco doblados|Súbelo hasta la altura de los ojos; Baja despacio|Balancear el tronco; Arquear la espalda
+elevacion_frontal_polea|De espaldas a la polea baja, con el cable entre las piernas; Codos un poco doblados|Sube el agarre al frente hasta la altura de los hombros; Baja despacio|Balancear el tronco; Subir más de la cuenta
+press_bradford|Barra a la altura de los hombros, poco peso; Abdomen firme|Pásala por encima de la cabeza hasta detrás; Vuelve delante sin estirar del todo los codos|Hacerlo si te molesta el hombro; Adelantar la cabeza
+press_cubano|De pie, mancuernas muy ligeras; Tronco recto|Sube los codos hasta la altura de los hombros; Gira los antebrazos hacia arriba; Empuja sobre la cabeza y deshaz el camino|Usar peso; Hacerlo deprisa
+pajaros_banco_inclinado|Pecho apoyado en un banco inclinado; Mancuernas colgando, palmas enfrentadas|Abre los brazos en cruz con los codos un poco doblados; Baja despacio|Despegar el pecho; Usar demasiado peso
+extension_triceps_cuerda=extension_triceps_polea
+extension_triceps_polea_overhead_cuerda|De espaldas a la polea, cuerda detrás de la cabeza; Un pie adelantado y codos al frente|Estira los brazos por encima de la cabeza; Vuelve despacio hasta notar el tríceps|Arquear la espalda; Abrir los codos
+rodillo_muneca|De pie, rodillo sujeto con los brazos al frente; Peso colgando de la cuerda|Enrolla la cuerda girando las muñecas, una mano cada vez; Desenróllala despacio|Dejar caer el peso; Subir los hombros
+pinza_discos|Dos discos juntos con la cara lisa por fuera; Agárralos con los dedos y el pulgar|Levántalos y aguanta de pie; Déjalos en el suelo antes de que se caigan|Tener los pies debajo; Aguantar la respiración
+step_up_barra|Barra sobre los trapecios; Un pie entero sobre el cajón|Sube empujando con la pierna de arriba; Baja despacio con la misma pierna|Impulsarse con el pie de abajo; Cajón demasiado alto
+aductor_copenhague|De lado, codo bajo el hombro; Pierna de arriba apoyada en un banco|Levanta la cadera hasta quedar en línea; Aguanta; con la rodilla apoyada es más fácil|Dejar caer la cadera; Aguantar si duele la ingle
+trineo_empuje|Manos en el trineo, brazos firmes; Tronco inclinado y espalda recta|Empuja con pasos cortos y fuertes; Mantén el ritmo hasta el final|Encorvarse; Dar zancadas largas
+lenador_polea|De lado a la polea alta, agarre con las dos manos; Pies al ancho de los hombros|Tira en diagonal hasta la cadera contraria girando el tronco; Vuelve despacio|Tirar solo con los brazos; Girar con la espalda encorvada
+v_ups|Boca arriba, brazos y piernas estirados; Abdomen apretado|Sube a la vez tronco y piernas hasta tocar los pies; Baja despacio; Con las rodillas dobladas es más fácil|Dar impulso con los brazos; Dejarse caer
+toes_to_bar|Colgado de la barra con los hombros activos; Piernas juntas|Sube los pies hasta tocar la barra; Baja despacio|Balancearse; Soltar las piernas de golpe
+dragon_flag|Tumbado en un banco, agarrado por detrás de la cabeza; Cuerpo recto sobre los hombros|Baja despacio sin doblar la cadera; Vuelve arriba en bloque; Con una rodilla doblada es más fácil|Doblar la cadera; Arquear la espalda
+crunch_maquina|Sentado, pecho o manos en el apoyo; Pies sujetos|Lleva las costillas hacia la cadera; Vuelve despacio|Tirar con los brazos; Usar demasiado peso
+cuello_flexion_disco|Boca arriba, cabeza fuera del banco; Disco pequeño sobre la frente, con una toalla|Acerca la barbilla al pecho; Baja despacio|Dar tirones; Empezar con mucho peso
+cuello_extension_disco|Boca abajo, cabeza fuera del banco; Disco pequeño en la nuca, sujeto con las manos|Sube la cabeza hasta alinearla con la espalda; Baja despacio|Echar la cabeza muy atrás; Empezar con mucho peso
+cinta_correr|Engancha la pinza de seguridad a la ropa; Empieza andando dos o tres minutos|Sube la velocidad poco a poco, hasta un ritmo en el que puedas hablar; Termina bajando a paso suave|Agarrarse a las barras; Mirar a los pies
+bicicleta_estatica|Sillín a la altura de la cadera; Con el pedal abajo, la rodilla queda casi estirada|Pedalea a un ritmo en el que puedas hablar; Sube la resistencia poco a poco|Sillín demasiado bajo; Encorvarse
+eliptica|Pies enteros en los pedales; Tronco recto y manos en las asas|Empuja y tira con los brazos mientras pedaleas; Mantén un ritmo en el que puedas hablar|Echar el peso sobre los brazos; Ir de puntillas
+escaladora|Pies enteros en los escalones; Manos apenas apoyadas|Sube a un ritmo que puedas mantener; Empuja con el talón|Colgarse de las barras; Encorvarse
+bici_aire|Sillín a la altura de la cadera; Manos en las asas|Empuja con piernas y brazos a la vez; Más fuerte es más resistencia|Salir demasiado rápido; Encorvarse
+cuerdas_batida|Un extremo en cada mano; Rodillas algo dobladas y espalda recta|Sube y baja los brazos haciendo olas; Mantén el ritmo todo el tiempo|Ponerse de pie del todo; Encoger los hombros
+press_inclinado_pausa=press_inclinado_barra
+press_inclinado_agarre_cerrado|Banco a 30–45°; Manos al ancho de los hombros|Baja la barra al pecho alto con los codos pegados; Empuja hasta estirar los brazos|Juntar tanto las manos que duelan las muñecas; Abrir los codos
+press_declinado_multipower|Banco declinado con la barra sobre la parte baja del pecho; Pies sujetos|Baja la barra a la parte baja del pecho; Empuja y gira la barra al terminar para engancharla|Banco mal colocado; Rebotar en el pecho
+press_pecho_unilateral_maquina|Un asa a mitad del pecho; Espalda contra el respaldo|Empuja con un brazo hasta casi estirarlo; Vuelve despacio y cambia|Girar el tronco; Despegar la espalda
+press_inclinado_mancuernas_neutro|Banco a 30–45°, palmas enfrentadas; Escápulas juntas|Baja las mancuernas a los lados del pecho alto; Empuja hasta estirar los brazos|Abrir los codos; Banco demasiado alto
+press_declinado_maquina|Asas a la altura de la parte baja del pecho; Espalda contra el respaldo|Empuja hacia abajo y al frente; Vuelve despacio|Encoger los hombros; Despegar la espalda
+aperturas_polea_alta_una_mano|De lado a la polea alta, un asa en la mano; Codo un poco doblado|Cierra el brazo en arco hacia el centro del pecho; Vuelve despacio|Girar el tronco; Doblar el codo
+aperturas_inclinadas_polea|Banco a 30° entre las poleas bajas; Un asa en cada mano, codos algo doblados|Cierra los brazos en arco sobre el pecho alto; Abre despacio|Doblar y estirar los codos; Bajar demasiado
+pec_deck_unilateral|Un codo en la almohadilla, a la altura del pecho; Espalda pegada al respaldo|Cierra un brazo hasta el centro; Aguanta un segundo y abre despacio|Girar el tronco; Abrir demasiado
+flexiones_lastradas|Posición de flexión con el cuerpo en línea; Disco o mochila en la parte alta de la espalda|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Peso en la zona lumbar; Hundir la cadera
+flexiones_una_mano_asistidas|Una mano en el suelo y la otra sobre un apoyo; Pies separados|Baja cargando el brazo del suelo; Empuja y cambia de lado|Girar la cadera; Abrir el codo
+fondos_pecho_lastrados=fondos_pecho_inclinado
+pull_over_polea_tumbado|Tumbado con la cabeza hacia la polea baja; Barra sujeta con los brazos casi rectos|Lleva la barra desde detrás de la cabeza hasta las caderas; Vuelve despacio|Doblar los codos; Arquear la espalda
+jalon_agarre_ancho=jalon_pecho_polea
+jalon_neutro_polea=close_grip_lat_pulldown
+jalon_unilateral_supino|Sentado, asa de la polea alta en una mano con la palma hacia ti; Muslos sujetos|Baja la mano hasta el hombro llevando el codo abajo; Sube despacio|Inclinar el tronco; Tirar solo con el bíceps
+jalon_detras_nuca|Solo si levantas los brazos sin molestias; Tronco recto y muslos sujetos|Baja la barra por detrás hasta la altura de las orejas; Sube despacio|Adelantar la cabeza; Seguir si te molesta el hombro
+jalon_maquina_unilateral|Ajusta el asiento para llegar al asa con el brazo estirado; Muslos sujetos|Tira de un asa llevando el codo a las costillas; Vuelve despacio y cambia|Inclinar el tronco; Encoger el hombro
+jalon_brazos_rectos_cuerda=jalon_brazos_rectos
+remo_invertido_supino=remo_invertido
+remo_invertido_pies_elevados=remo_invertido
+remo_barra_t_apoyado=remo_apoyado
+remo_mancuernas_banco_inclinado=remo_apoyado_mancuernas
+remo_mancuerna_rodilla_banco=remo_mancuerna_unilateral
+remo_polea_unilateral|Sentado, un asa en la mano y pies apoyados; Espalda recta|Tira del asa hacia la cadera con el codo pegado; Vuelve hasta estirar el brazo y cambia|Girar mucho el tronco; Encoger el hombro
+remo_bajo_agarre_ancho|Sentado, manos muy separadas en la barra; Espalda recta y rodillas algo dobladas|Tira hacia la parte alta del abdomen con los codos abiertos; Vuelve despacio|Balancear el tronco; Encoger los hombros
+remo_bajo_agarre_supino|Sentado, palmas hacia arriba; Espalda recta y rodillas algo dobladas|Tira hacia el ombligo con los codos pegados; Vuelve hasta estirar los brazos|Balancear el tronco; Tirar solo con el bíceps
+remo_pendlay_mancuernas|Mancuernas en el suelo y tronco casi paralelo al suelo; Espalda recta|Tira hacia la cadera; Déjalas en el suelo y para antes de repetir|Levantar el tronco al tirar; Redondear la espalda
+remo_barra_multipower|De pie con el tronco inclinado y la espalda recta; Agarre algo más ancho que los hombros|Tira de la barra hacia el abdomen; Baja hasta estirar los brazos|Redondear la espalda; Ponerse muy lejos de la barra
+remo_maquina_pecho_apoyado=remo_maquina_hammer
+pullover_maquina|Codos en las almohadillas y cinturón puesto; Espalda contra el respaldo|Lleva los codos desde arriba hasta las caderas; Vuelve despacio|Tirar con las manos; Despegar la espalda
+pull_over_barra|Tumbado en el banco, barra sobre el pecho; Codos casi rectos|Baja la barra por detrás de la cabeza; Vuelve hasta dejarla encima del pecho|Arquear la espalda; Bajar más de lo que aguanta el hombro
+rack_pull_pausa|Barra sobre los soportes, a la altura de la rodilla; Espalda recta|Ponte de pie empujando la cadera; Aguanta dos segundos arriba y baja despacio|Echarse atrás; Redondear la espalda
+buenos_dias_sentado|Sentado en un banco con la barra en los trapecios, poco peso; Pies separados|Inclina el tronco con la espalda recta; Vuelve arriba|Redondear la espalda; Empezar con mucho peso
+press_hombro_inclinado_mancuernas=press_hombro_sentado_mancuernas
+press_hombro_multipower_sentado|Banco casi vertical, con la barra a la altura de la barbilla; Espalda contra el respaldo|Empuja hasta estirar los brazos; Baja hasta la barbilla|Banco mal colocado; Arquear la espalda
+press_hombro_maquina_unilateral|Un asa junto al hombro; Espalda contra el respaldo|Empuja con un brazo hasta casi estirarlo; Baja despacio y cambia|Inclinar el tronco; Bloquear el codo de golpe
+push_press_pausa=push_press_barra
+press_landmine_dos_manos|Un extremo de la barra anclado y el otro sujeto con las dos manos, en el pecho; Pies al ancho de los hombros|Empuja hacia arriba y al frente; Vuelve despacio al pecho|Arquear la espalda; Encoger los hombros
+press_arnold_sentado_una|Sentado, una mancuerna delante del hombro con la palma hacia ti; Espalda recta|Gira la palma al frente mientras subes; Haz el camino contrario al bajar|Inclinar el tronco; Girar de golpe
+elevaciones_laterales_unilaterales_polea=elevaciones_polea_lateral
+elevaciones_laterales_inclinado|De lado, apoyado en un banco inclinado; Mancuerna ligera en la mano libre|Sube el brazo hacia el lado hasta la altura del hombro; Baja despacio|Usar mucho peso; Girar el cuerpo
+elevaciones_laterales_sentado|Sentado en el borde de un banco; Mancuernas a los lados, codos algo doblados|Sube los brazos hacia los lados hasta la altura del hombro; Baja despacio|Encoger los hombros; Balancearse
+elevaciones_frontales_barra|De pie, barra delante de los muslos; Codos un poco doblados|Sube la barra hasta la altura de los ojos; Baja despacio|Balancear el tronco; Arquear la espalda
+pajaros_polea_cruzada=pajaros_polea
+pajaros_unilaterales_polea|De lado a la polea, cable en la mano más alejada; Brazo a la altura del hombro|Abre el brazo hacia fuera y atrás; Vuelve despacio|Girar el tronco; Doblar el codo
+face_pull_agarre_prono|Polea a la altura de la cara, palmas hacia abajo; Un paso atrás con los brazos estirados|Tira de la barra hacia la cara con los codos altos; Aguanta un segundo y vuelve|Echarse atrás; Usar demasiado peso
+remo_menton_mancuernas|De pie, mancuernas delante de los muslos; Palmas hacia ti|Súbelas pegadas al cuerpo hasta el pecho, con los codos por fuera; Baja despacio|Subir hasta la barbilla si te molesta el hombro; Balancear el tronco
+remo_menton_ez=remo_menton_barra
+encogimientos_mancuernas_inclinado|Pecho apoyado en un banco inclinado; Mancuernas colgando|Sube los hombros hacia las orejas y atrás; Aguanta un segundo y baja|Doblar los codos; Despegar el pecho
+encogimientos_polea|De pie frente a la polea baja, barra en las manos; Brazos estirados|Sube los hombros hacia las orejas; Aguanta un segundo y baja del todo|Girar los hombros; Doblar los codos
+encogimientos_barra_detras|De pie, barra por detrás de los muslos; Brazos estirados|Sube los hombros; Aguanta un segundo y baja del todo|Adelantar la cabeza; Doblar los codos
+encogimientos_maquina|De pie, un asa en cada mano; Brazos estirados|Sube los hombros hacia las orejas; Aguanta un segundo y baja del todo|Girar los hombros; Doblar los codos
+encogimientos_kettlebell=encogimientos_mancuernas
+press_cerrado_pausa=press_cerrado_barra
+press_cerrado_multipower|Banco con la barra sobre la parte baja del pecho; Manos al ancho de los hombros|Baja con los codos pegados; Empuja y gira la barra al terminar para engancharla|Manos demasiado juntas; Abrir los codos
+extension_triceps_tras_nuca_barra_z|Sentado, barra Z por encima de la cabeza; Codos apuntando al frente|Baja la barra por detrás de la cabeza; Estira los codos hasta arriba|Arquear la espalda; Abrir los codos
+extension_triceps_polea_barra_recta=extension_triceps_polea
+extension_triceps_polea_agarre_supino|De pie frente a la polea alta, palmas hacia arriba; Codos pegados al cuerpo|Estira los codos hacia abajo; Sube despacio hasta los 90°|Mover los codos; Doblar las muñecas
+patada_triceps_polea_cuerda|Inclinado frente a la polea baja, un extremo de la cuerda en cada mano; Codos pegados y doblados a 90°|Estira los codos hacia atrás; Vuelve despacio|Bajar los codos; Balancear los brazos
+fondos_banco_pies_elevados|Manos en un banco firme y pies en otro; Brazos estirados|Baja doblando los codos hasta unos 90°; Empuja hasta estirar los brazos|Bajar tanto que moleste el hombro; Alejar la cadera
+fondos_paralelas_lastrados=fondos_paralelas
+fondos_maquina_asistida|Rodillas o pies en la plataforma; Cuanto más peso pones, más te ayuda|Baja hasta que los codos queden a unos 90°; Empuja hasta estirar los brazos|Encoger los hombros; Bajar de golpe
+extension_triceps_maquina|Codos apoyados y alineados con el eje; Espalda contra el respaldo|Empuja las asas hasta estirar los codos; Vuelve despacio|Despegar los codos; Dar tirones
+extension_triceps_mancuerna_tumbado_una|Tumbado, un brazo estirado hacia el techo con la mancuerna; La otra mano sujeta el codo|Baja la mancuerna junto a la sien; Estira el codo hasta arriba|Mover el brazo; Bajar sin control
+curl_muneca_detras_espalda|De pie, barra por detrás de los muslos; Palmas hacia atrás|Deja rodar la barra hacia los dedos; Cierra la mano y dobla las muñecas|Doblar los codos; Usar demasiado peso
+curl_muneca_polea=wrist_curl
+curl_muneca_inverso_polea=reverse_wrist_curl
+curl_martillo_cuerda_antebrazo|Toalla colgada de la polea baja, un extremo en cada mano; Codos junto al cuerpo|Sube las manos hacia los hombros sin girarlas; Baja despacio|Mover los codos; Balancear el tronco
+extensiones_cuadriceps_unilateral=extensiones_cuadriceps
+extensiones_cuadriceps_pausa=extensiones_cuadriceps
+zancadas_bulgaras_pie_banco_smith|Barra guiada sobre los trapecios; Un pie delante y otro detrás|Baja en vertical hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante|Pies demasiado juntos; Rodilla hacia dentro
+zancadas_goblet_kettlebell|Kettlebell pegada al pecho; Tronco recto|Da un paso largo y baja hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante|Separar el peso del pecho; Rodilla hacia dentro
+step_up_lateral|De lado al cajón, un pie entero encima; Cajón bajo para empezar|Sube empujando con esa pierna; Baja despacio con la misma pierna|Impulsarse con el pie de abajo; Rodilla hacia dentro
+curl_femoral_unilateral=curl_femoral_maquina
+curl_femoral_sentado_unilateral=curl_femoral_sentado
+curl_femoral_pausa=curl_femoral_maquina
+curl_femoral_polea|De pie frente a la polea baja, tobillera en un pie; Manos apoyadas|Dobla la rodilla llevando el talón al glúteo; Baja despacio|Mover la cadera; Inclinar el tronco
+hiperextension_femoral_banco_45|Cadera apoyada en el banco y un solo pie sujeto; Manos en el pecho|Baja con la espalda recta; Sube apretando el glúteo de esa pierna|Girar la cadera; Arquear la espalda arriba
+abduccion_maquina_inclinado|Sentado, almohadillas por fuera de las rodillas; Tronco inclinado al frente|Abre las piernas todo lo que puedas; Cierra despacio|Dar tirones; Levantar la cadera
+abduccion_cadera_tumbado_polea|Tumbado de lado, tobillera en la pierna de arriba; Cable de la polea baja|Sube la pierna estirada; Baja despacio|Girar la cadera; Dar impulso
+aduccion_polea|De lado a la polea baja, tobillera en la pierna más cercana; Una mano apoyada|Cruza la pierna por delante de la otra; Vuelve despacio|Inclinar el tronco; Balancear la pierna
+aducciones_maquina_unilateral=aducciones_maquina
+gemelos_de_pie_pausa=gemelos_de_pie
+gemelos_sentado_unilateral=gemelos_sentado
+gemelos_multipower|Barra guiada sobre los trapecios; Puntas de los pies sobre un disco|Baja los talones; Sube de puntillas y aguanta un segundo|Rebotar; Doblar las rodillas
+gemelos_unilateral_mancuerna=gemelos_unilateral
+gemelos_burro|Tronco inclinado y manos apoyadas; Puntas de los pies en un escalón|Baja los talones todo lo que puedas; Sube de puntillas|Rebotar; Doblar las rodillas
+plancha_manos_elevadas|Manos en un banco o una mesa firme, brazos estirados; Cuerpo en línea recta|Aprieta abdomen y glúteo; Aguanta respirando con normalidad|Cadera caída; Usar un apoyo que se mueva
+plancha_pies_elevados|Antebrazos en el suelo y pies sobre un banco; Cuerpo en línea recta|Aprieta abdomen y glúteo; Aguanta respirando con normalidad|Cadera caída; Encoger los hombros
+plancha_brazos_estirados|Manos bajo los hombros, brazos estirados; Cuerpo en línea recta|Aprieta abdomen y glúteo; Aguanta respirando con normalidad|Cadera caída o muy alta; Aguantar la respiración
+plancha_una_pierna|Antebrazos bajo los hombros; Cuerpo en línea recta|Levanta un pie unos centímetros y aguanta; Cambia de pierna a mitad del tiempo|Girar la cadera; Subir demasiado la pierna
+plancha_lateral_pierna_elevada|De lado, codo debajo del hombro; Cadera arriba y cuerpo en línea|Sube la pierna de arriba y aguanta; Cambia de lado|Cadera caída; Girar el pecho hacia el suelo
+plancha_pelota|Antebrazos sobre la pelota; Pies separados para no perder el equilibrio|Aprieta abdomen y glúteo; Aguanta respirando con normalidad|Cadera caída; Dejar que la pelota ruede
+plancha_con_disco|Plancha normal con el cuerpo en línea; Otra persona te pone el disco en la parte alta de la espalda|Aprieta abdomen y glúteo; Aguanta respirando con normalidad|Disco en la zona lumbar; Cadera caída
+hollow_rock|Boca arriba, brazos y piernas estirados en el aire; Espalda baja pegada al suelo|Balancéate adelante y atrás sin cambiar la postura; Con las rodillas dobladas es más fácil|Despegar la espalda baja; Impulsarse con las piernas
+crunch_polea_unilateral|De rodillas de lado a la polea alta; Asa junto a la cabeza|Lleva las costillas hacia la cadera de ese lado; Vuelve despacio|Tirar con el brazo; Mover la cadera
+crunch_declinado|Pies sujetos en el banco declinado; Manos en el pecho|Despega los hombros acercando las costillas a la cadera; Baja despacio|Tirar del cuello; Dejarse caer
+crunch_lastrado_disco|Boca arriba, rodillas dobladas; Disco sujeto contra el pecho|Despega los hombros del suelo; Baja despacio|Tirar con el cuello; Subir todo el tronco
+sit_ups_lastrados|Boca arriba, rodillas dobladas; Disco sujeto contra el pecho|Sube el tronco hasta quedar sentado; Baja despacio|Dejarse caer; Dar tirones
+elevacion_piernas_banco|Tumbado en un banco, agarrado por detrás de la cabeza; Espalda baja pegada al banco|Sube las piernas hasta la vertical; Baja despacio|Despegar la espalda baja; Dejar caer las piernas
+elevacion_piernas_silla_romana|Antebrazos en los apoyos y espalda contra el respaldo; Piernas colgando|Sube las rodillas hacia el pecho; Baja despacio|Balancearse; Encoger los hombros
+toes_to_bar_kipping|Colgado de la barra con los hombros activos; Antes, domina la versión sin impulso|Balancea el cuerpo y aprovecha para subir los pies hasta la barra; Encadena con el siguiente balanceo|Doblar los brazos; Perder el ritmo
+rueda_abdominal_rodillas=rueda_abdominal
+rueda_abdominal_de_pie|De pie, rueda en el suelo delante de los pies; Solo si dominas la versión de rodillas|Rueda al frente con el abdomen apretado; Vuelve tirando desde el abdomen|Hundir la espalda; Ir más lejos de lo que controlas
+pallof_press_rodillas=pallof_press
+lenador_polea_baja|De lado a la polea baja, agarre con las dos manos; Pies al ancho de los hombros|Tira en diagonal hasta encima del hombro contrario girando el tronco; Vuelve despacio|Tirar solo con los brazos; Encorvarse
+giro_ruso_mancuerna|Sentado, rodillas dobladas y tronco un poco atrás; Mancuerna sujeta con las dos manos|Gira el tronco a un lado y al otro; Mueve los hombros, no solo las manos|Encorvar la espalda; Ir deprisa
+crunch_oblicuo_lateral|De lado, rodillas algo dobladas; Mano de arriba junto a la cabeza|Acerca las costillas a la cadera; Baja despacio|Tirar del cuello; Girar el cuerpo
+flexion_lateral_mancuerna|De pie, una mancuerna en una mano; La otra en la cabeza o la cintura|Inclina el tronco hacia el lado del peso; Vuelve arriba y cambia de lado|Inclinarse hacia delante; Dar tirones
+v_ups_alternos|Boca arriba, brazos y piernas estirados; Abdomen apretado|Sube una pierna y toca el pie con la mano contraria; Baja y cambia|Tirar del cuello; Dejarse caer
+dead_bug_lastrado=dead_bug
+hiperextensiones_una_pierna=hiperextension_femoral_banco_45
+hiperextension_45_grados=hiperextensiones
+hiperextension_redondeada|Cadera apoyada en el banco y pies sujetos; Sin peso para empezar|Baja redondeando la espalda poco a poco; Sube desenrollándola vértebra a vértebra|Dar tirones; Hacerlo con dolor de espalda
+extension_lumbar_maquina|Espalda contra el respaldo y cinturón puesto; Pies firmes|Empuja el respaldo hacia atrás; Vuelve despacio|Dar tirones; Arquear la espalda al final
+superman_pausa=superman
+buenos_dias_smith=buenos_dias_barra
+cuello_lateral_isometrico|Sentado con la espalda recta; Palma de la mano en un lado de la cabeza|Empuja la cabeza contra la mano sin moverla; Aguanta diez segundos y cambia|Empujar de golpe; Aguantar la respiración
+puente_cuello_isometrico|Boca arriba sobre una colchoneta, rodillas dobladas; Manos en el suelo para ayudarte|Levanta la cadera apoyando pies, manos y cabeza; Aguanta unos segundos y baja despacio|Hacerlo con molestias en el cuello; Quitar las manos al empezar
+encogimientos_cuello_tumbado|Boca arriba, brazos a los lados; Sin almohada|Levanta la cabeza llevando la barbilla al pecho; Aguanta y baja despacio|Dar tirones; Levantar los hombros
+swing_kettlebell_americano|Kettlebell un poco por delante de los pies; Espalda recta y cadera atrás|Lleva la pesa atrás entre las piernas y estira la cadera de golpe; Acompáñala hasta encima de la cabeza|Arquear la espalda arriba; Levantarla con los brazos
+press_plano_mancuernas|Tumbado en el banco, pies firmes en el suelo; Una mancuerna en cada mano, encima del pecho|Baja las mancuernas a los lados del pecho, con los codos a unos 45° del cuerpo; Empuja hasta estirar los brazos sin chocarlas|Codos en cruz; Dejarlas caer a los lados al terminar
+press_pecho_agarre_neutro_mancuernas|Tumbado en el banco, palmas enfrentadas; Una mancuerna en cada mano, encima del pecho|Baja las mancuernas a los lados del pecho con los codos pegados; Empuja hasta estirar los brazos|Abrir los codos; Arquear la espalda
+press_plano_mancuernas_una|Tumbado en el banco, una mancuerna en una mano; La otra mano en la barriga|Baja la mancuerna al lado del pecho; Empuja hasta estirar el brazo y cambia de lado|Dejar que el tronco gire; Pies sueltos
+press_banca_multipower|Banco con la barra encima de la mitad del pecho; Pies firmes en el suelo|Gira la barra para soltarla y bájala al pecho; Empuja y gírala al terminar para engancharla|Banco mal colocado; Rebotar en el pecho
+press_banca_supino|Tumbado en el banco, palmas hacia la cara; Alguien que te ayude a sacar la barra|Baja la barra a la parte baja del pecho con los codos pegados; Empuja hasta estirar los brazos|No rodear la barra con el pulgar; Empezar con mucho peso
+pin_press|Tumbado en el banco, barra apoyada en los topes de la jaula; Pies firmes en el suelo|Empuja desde parado hasta estirar los brazos; Baja a los topes y para antes de repetir|Rebotar en los topes; Topes demasiado bajos
+peso_muerto_sumo|Pies muy abiertos y puntas hacia fuera; Manos entre las piernas, espalda recta|Empuja el suelo abriendo las rodillas; Ponte de pie apretando el glúteo y baja la barra pegada a las piernas|Rodillas hacia dentro; Subir primero la cadera
+peso_muerto_deficit_sumo=peso_muerto_sumo
+peso_muerto_pierna_rigida|De pie, barra delante de los muslos; Piernas casi rectas|Lleva la cadera atrás y baja la barra pegada a las piernas; Sube apretando el glúteo|Redondear la espalda; Bajar más de lo que te deja la parte de atrás del muslo
+peso_muerto_mancuernas|De pie, pies al ancho de la cadera; Una mancuerna en cada mano, a los lados|Lleva la cadera atrás y dobla un poco las rodillas hasta bajar las mancuernas a media espinilla; Ponte de pie empujando el suelo|Redondear la espalda; Alejar las mancuernas de las piernas
+peso_muerto_rumano_mancuernas|De pie, una mancuerna en cada mano delante de los muslos; Rodillas un poco dobladas|Lleva la cadera atrás y baja las mancuernas pegadas a las piernas; Sube apretando el glúteo cuando notes tirante la parte de atrás del muslo|Redondear la espalda; Convertirlo en una sentadilla
+rack_pull|Barra sobre los soportes, a la altura de la rodilla; Espalda recta y pies al ancho de la cadera|Ponte de pie empujando la cadera al frente; Baja despacio hasta los soportes|Echarse atrás arriba; Redondear la espalda
+peso_muerto_rumano_belt|Cinturón puesto, con la carga colgando; Rodillas un poco dobladas|Lleva la cadera atrás e inclina el tronco; Sube apretando el glúteo|Redondear la espalda; Doblar mucho las rodillas
+peso_muerto_una_pierna|De pie sobre una pierna, mancuerna en la mano contraria; Una mano cerca de la pared si pierdes el equilibrio|Inclina el tronco con la espalda recta mientras la otra pierna sube por detrás; Vuelve arriba apretando el glúteo|Girar la cadera; Redondear la espalda
+peso_muerto_rumano_una_pierna_mancuerna=peso_muerto_una_pierna
+peso_muerto_rumano_una_pierna_barra|De pie sobre una pierna, barra delante de los muslos; Rodilla un poco doblada|Inclina el tronco con la espalda recta mientras la otra pierna sube por detrás; Vuelve arriba apretando el glúteo|Girar la cadera; Usar mucho peso antes de tener equilibrio
+peso_muerto_kettlebell|Kettlebell en el suelo entre los pies; Espalda recta y cadera atrás|Agárrala con las dos manos y ponte de pie empujando el suelo; Baja por el mismo camino|Redondear la espalda; Tirar con los brazos
+peso_muerto_rumano_kettlebell|De pie, kettlebell sujeta con las dos manos; Rodillas un poco dobladas|Lleva la cadera atrás y baja la pesa pegada a las piernas; Sube apretando el glúteo|Redondear la espalda; Convertirlo en una sentadilla
+peso_muerto_trap_bar_deficit|De pie sobre una plataforma baja, dentro de la barra hexagonal; Espalda recta|Empuja el suelo hasta ponerte de pie; Baja despacio hasta el suelo|Redondear la espalda; Plataforma demasiado alta
+peso_muerto_rumano_smith|De pie, barra guiada delante de los muslos; Rodillas un poco dobladas|Lleva la cadera atrás y baja la barra pegada a las piernas; Sube apretando el glúteo|Redondear la espalda; Ponerse lejos de la barra
+remo_barra_supino|De pie, tronco inclinado y espalda recta; Barra con las palmas hacia delante|Tira de la barra hacia el ombligo con los codos pegados; Baja hasta estirar los brazos|Redondear la espalda; Subir el tronco para ayudarte
+press_militar_multipower|De pie o sentado, barra a la altura de los hombros; Agarre algo más ancho que los hombros|Empuja por delante de la cara hasta estirar los brazos; Baja a los hombros|Arquear la espalda; Ponerse lejos de la barra
+press_militar_maquina=press_hombro_maquina
+curl_predicador|Brazos apoyados en el atril hasta la axila; Palmas hacia arriba|Sube la barra hasta los hombros; Baja despacio casi hasta estirar los brazos|Despegar los codos; Estirar de golpe abajo
+curl_predicador_ez_agarre_cerrado=curl_predicador
+curl_predicador_mancuerna|Un brazo apoyado en el atril hasta la axila; Palma hacia arriba|Sube la mancuerna hasta el hombro; Baja despacio casi hasta estirar el brazo|Despegar el codo; Estirar de golpe abajo
+curl_predicador_maquina|Asiento a una altura que deje los brazos apoyados enteros; Palmas hacia arriba|Sube las asas hasta los hombros; Baja despacio|Despegar los codos; Dejar caer el peso
+curl_maquina=curl_predicador_maquina
+curl_maquina_unilateral=curl_predicador_maquina
+curl_mancuernas|De pie, una mancuerna en cada mano; Codos pegados al cuerpo y palmas al frente|Sube las mancuernas hasta los hombros sin mover los codos; Baja despacio hasta estirar los brazos|Balancear el tronco; Adelantar los codos
+curl_mancuernas_alterno_sentado|Sentado con la espalda recta, una mancuerna en cada mano; Palmas hacia el cuerpo|Sube una mancuerna girando la palma hacia arriba; Baja despacio y cambia de brazo|Balancearse; Adelantar el codo
+curl_concentrado|Sentado, codo apoyado en la parte de dentro del muslo; Mancuerna en la mano y brazo estirado|Sube la mancuerna hacia el hombro; Baja despacio hasta estirar el brazo|Separar el codo del muslo; Mover el tronco
+curl_concentrado_polea|Sentado frente a la polea baja; Codo apoyado en la parte de dentro del muslo|Sube el asa hacia el hombro; Baja despacio|Separar el codo del muslo; Mover el tronco
+curl_polea_inclinado|Tumbado en un banco inclinado, de espaldas a la polea baja; Brazos colgando por detrás del cuerpo|Sube las manos sin adelantar los codos; Baja hasta estirar los brazos|Mover los codos; Despegar la espalda
+curl_inclinado_polea_dos_manos=curl_polea_inclinado
+curl_polea_overhead|De pie entre las dos poleas altas; Brazos en cruz, a la altura de los hombros|Lleva las manos hacia la cabeza doblando los codos; Vuelve despacio|Bajar los codos; Usar demasiado peso
+curl_polea_doble=curl_polea_overhead
+curl_polea_unilateral|De pie frente a la polea baja, un asa en la mano; Codo pegado al cuerpo|Sube la mano hasta el hombro; Baja despacio hasta estirar el brazo|Mover el codo; Inclinar el tronco
+curl_bayesiano|De espaldas a la polea baja, un asa en la mano; Un paso adelante, con el brazo por detrás del cuerpo|Sube la mano sin adelantar el codo; Baja despacio hasta notar el estiramiento|Adelantar el codo; Inclinar el tronco
+curl_martillo_polea|De pie frente a la polea baja, un extremo de la cuerda en cada mano; Palmas enfrentadas y codos pegados|Sube las manos hasta los hombros; Baja despacio|Mover los codos; Balancear el tronco
+curl_cuerda_polea=curl_martillo_polea
+curl_martillo_unilateral=curl_martillo
+curl_martillo_cruzado|De pie, una mancuerna en cada mano; Palmas hacia el cuerpo|Sube una mancuerna cruzándola hacia el hombro contrario; Baja despacio y cambia|Balancear el tronco; Separar el codo
+curl_martillo_banco_inclinado|Tumbado en un banco inclinado, brazos colgando; Palmas enfrentadas|Sube las mancuernas sin adelantar los codos; Baja hasta estirar los brazos|Mover los codos; Despegar la espalda
+curl_reverso|De pie, barra con las palmas hacia abajo; Codos pegados al cuerpo|Sube la barra hasta los hombros; Baja despacio|Doblar las muñecas; Usar el peso del curl normal
+curl_reverso_ez=curl_reverso
+curl_reverso_polea=curl_reverso
+curl_zottman|De pie, una mancuerna en cada mano; Palmas al frente y codos pegados|Sube las mancuernas; Arriba, gira las palmas hacia abajo; Baja despacio y vuelve a girar|Bajar deprisa; Balancear el tronco
+spider_curl|Pecho apoyado en un banco inclinado; Brazos colgando en vertical|Sube el peso sin mover los codos; Baja hasta estirar los brazos|Mover los codos; Despegar el pecho
+curl_spider_mancuernas=spider_curl
+curl_drag|De pie, barra pegada a los muslos; Palmas al frente|Sube la barra rozando el cuerpo mientras los codos van hacia atrás; Baja por el mismo camino|Adelantar los codos; Encoger los hombros
+curl_barra_pared|De pie, espalda y codos contra la pared; Pies un paso por delante|Sube la barra hasta los hombros; Baja despacio hasta estirar los brazos|Despegar la espalda; Adelantar los codos
+press_frances_mancuernas=skull_crushers_mancuernas
+press_frances_polea|Tumbado con la cabeza hacia la polea baja; Barra o cuerda con los brazos hacia el techo|Baja las manos hacia la frente doblando solo los codos; Estira hasta arriba|Abrir los codos; Mover los brazos
+sentadilla_frontal|Barra apoyada en la parte de delante de los hombros; Codos altos y pies al ancho de los hombros|Baja con el tronco recto; Sube empujando con todo el pie|Bajar los codos; Despegar los talones
+sentadilla_pausa_frontal=sentadilla_frontal
+sentadilla_safety_bar|Almohadilla sobre los hombros y manos en las asas; Pies al ancho de los hombros|Baja como si te sentaras; Sube empujando con todo el pie|Inclinarse hacia delante; Rodillas hacia dentro
+sentadilla_belt|Cinturón puesto y pies en la plataforma; Tronco recto|Baja como si te sentaras; Sube empujando con todo el pie|Despegar los talones; Rodillas hacia dentro
+sentadilla_bulgara_barra|Barra sobre los trapecios; Empeine del pie de atrás sobre un banco|Baja en vertical hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante|Pie de delante demasiado cerca; Rodilla hacia dentro
+sentadilla_bulgara_smith_pies_adelantados=sentadilla_bulgara_barra
+sentadilla_bulgara_multipower|Barra guiada sobre los trapecios; Empeine del pie de atrás sobre un banco|Baja en vertical hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante|Pie de delante demasiado cerca; Rodilla hacia dentro
+sentadilla_bulgara_kettlebell|Kettlebell contra el pecho; Empeine del pie de atrás sobre un banco|Baja en vertical hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante|Inclinarse mucho; Rodilla hacia dentro
+sentadilla_split|Un pie delante y otro detrás, separados un paso largo; Tronco recto|Baja en vertical hasta que la rodilla de atrás casi toque el suelo; Sube sin mover los pies|Pies en línea, que quita equilibrio; Rodilla hacia dentro
+sentadilla_overhead|Barra encima de la cabeza con agarre muy ancho y brazos estirados; Poco peso|Baja con el tronco recto; Sube empujando con todo el pie|Doblar los codos; Dejar que la barra se vaya hacia delante
+sentadilla_zercher|Barra en el pliegue de los codos, con una toalla o almohadilla; Pies al ancho de los hombros|Baja con el tronco recto; Sube empujando con todo el pie|Encorvarse; Separar la barra del cuerpo
+sentadilla_landmine|Extremo de la barra anclada sujeto con las dos manos, en el pecho; Pies algo más abiertos que los hombros|Baja como si te sentaras; Sube empujando con todo el pie|Encorvarse; Despegar los talones
+sentadilla_frontal_mancuernas|Mancuernas apoyadas en los hombros; Pies al ancho de los hombros|Baja con el tronco recto; Sube empujando con todo el pie|Bajar los codos; Despegar los talones
+sentadilla_mancuernas|De pie, una mancuerna en cada mano a los lados; Pies al ancho de los hombros|Baja como si te sentaras, con el pecho alto; Sube empujando con todo el pie|Rodillas hacia dentro; Despegar los talones
+sentadilla_sumo_mancuerna|Pies muy abiertos y puntas hacia fuera; Mancuerna colgando entre las piernas|Baja con el tronco recto y las rodillas hacia fuera; Sube apretando el glúteo|Rodillas hacia dentro; Inclinarse hacia delante
+sentadilla_goblet_pausa=sentadilla_goblet
+sentadilla_goblet_mancuerna=sentadilla_goblet
+sentadilla_peso_corporal|De pie, pies al ancho de los hombros y puntas un poco hacia fuera; Brazos al frente para no perder el equilibrio|Baja como si te sentaras en una silla, hasta donde estés cómodo; Sube empujando con todo el pie; Con una silla detrás es más fácil: siéntate y levántate|Rodillas hacia dentro; Despegar los talones
+sentadilla_cossack|Pies muy separados y tronco recto; Brazos al frente|Baja sobre una pierna mientras la otra se queda estirada; Vuelve al centro y cambia de lado|Despegar el talón de la pierna doblada; Encorvarse
+pistol_squat|De pie sobre una pierna, la otra estirada al frente; Brazos al frente|Baja despacio todo lo que controles; Sube empujando con todo el pie|Rodilla hacia dentro; Intentarla antes de dominar la versión con ayuda
+sentadilla_pistol_asistida|Agárrate a una banda o a un poste firme; Una pierna estirada al frente|Baja despacio sobre la otra pierna; Sube ayudándote lo justo con los brazos|Tirar solo con los brazos; Rodilla hacia dentro
+sissy_squat|Una mano apoyada y talones levantados; Cuerpo recto de las rodillas a los hombros|Lleva las rodillas al frente mientras el tronco va hacia atrás; Vuelve apretando el muslo|Doblar la cadera; Hacerla si te molestan las rodillas
+sentadilla_sissy_maquina|Pies y pantorrillas sujetos en la máquina; Tronco recto|Baja echándote hacia atrás; Sube apretando el muslo|Doblar la cadera; Hacerla si te molestan las rodillas
+sentadilla_pendular|Espalda y hombros contra las almohadillas; Pies al ancho de los hombros|Baja despacio todo lo que puedas; Sube empujando con todo el pie|Despegar la espalda; Rodillas hacia dentro
+sentadilla_hack_unilateral|Espalda contra el respaldo; Un pie en el centro de la plataforma|Baja despacio; Sube empujando con todo el pie|Rodilla hacia dentro; Estirar la rodilla de golpe
+sentadilla_smith|Barra guiada sobre los trapecios; Pies un poco por delante de la barra|Baja como si te sentaras; Sube empujando con todo el pie|Rodillas hacia dentro; Olvidar girar la barra para engancharla
+sentadilla_pies_juntos_smith=sentadilla_smith
+glute_bridge_barra|Tumbado en el suelo, rodillas dobladas; Barra sobre la cadera, con una almohadilla|Sube la cadera hasta quedar en línea; Aguanta un segundo y baja despacio|Arquear la espalda; Empujar con las puntas de los pies
+puente_gluteo|Tumbado boca arriba, rodillas dobladas y pies en el suelo; Brazos a los lados|Sube la cadera apretando el glúteo hasta quedar en línea; Aguanta un segundo y baja despacio|Arquear la espalda; Empujar con las puntas de los pies
+puente_gluteo_una_pierna|Tumbado boca arriba, un pie en el suelo y la otra pierna estirada; Brazos a los lados|Sube la cadera apretando el glúteo; Aguanta un segundo, baja despacio y cambia de pierna|Dejar caer un lado de la cadera; Arquear la espalda
+hip_thrust_mancuerna|Parte alta de la espalda en un banco o un sofá firme; Mancuerna sobre la cadera, pies en el suelo|Sube la cadera hasta quedar en línea; Aguanta un segundo y baja despacio|Arquear la espalda; Empujar con las puntas de los pies
+hip_thrust_unilateral_mancuerna|Parte alta de la espalda en un banco; Mancuerna sobre la cadera y un solo pie en el suelo|Sube la cadera hasta quedar en línea; Baja despacio y cambia de pierna|Dejar caer un lado de la cadera; Arquear la espalda
+hip_thrust_maquina|Espalda contra el respaldo y almohadilla sobre la cadera; Pies al ancho de la cadera|Empuja la cadera hasta quedar en línea; Aguanta un segundo y baja despacio|Arquear la espalda; Pies demasiado lejos
+hip_thrust_unilateral_maquina|Espalda contra el respaldo y almohadilla sobre la cadera; Un solo pie en la plataforma|Empuja la cadera hasta quedar en línea; Baja despacio y cambia de pierna|Girar la cadera; Arquear la espalda
+patada_gluteo_polea|De pie frente a la polea baja, tobillera en un pie; Manos apoyadas y tronco un poco inclinado|Lleva la pierna hacia atrás apretando el glúteo; Vuelve despacio|Arquear la espalda; Balancear la pierna
+patada_gluteo_polea_cuatro_apoyos|A cuatro patas frente a la polea baja; Tobillera en un pie|Empuja el talón hacia atrás y arriba; Vuelve despacio|Arquear la espalda; Girar la cadera
+patada_gluteo_barra_smith|A cuatro patas bajo la barra guiada, con poco peso; Planta de un pie contra la barra|Empuja la barra hacia arriba; Baja despacio|Arquear la espalda; Quitar los topes de seguridad
+gemelos_prensa|Espalda contra el respaldo; Puntas de los pies en el borde de la plataforma, rodillas casi estiradas|Deja que los talones se vayan hacia ti; Empuja con las puntas hasta el final|Doblar las rodillas; Quitar los topes de seguridad
+gemelos_prensa_unilateral=gemelos_prensa
+dominadas_neutro|Palmas enfrentadas, brazos estirados; Hombros activos|Sube llevando los codos hacia las costillas; Baja despacio hasta estirar los brazos|Balancearse; Quedarse a medias abajo
+chin_ups_supino|Palmas hacia ti, manos al ancho de los hombros; Brazos estirados|Sube hasta pasar la barbilla por encima de la barra; Baja despacio|Balancearse; Quedarse a medias abajo
+dominadas_supinas_lastradas=chin_ups_supino
+dominadas_asistidas|Rodillas o pies en la plataforma; Cuanto más peso pones, más te ayuda|Sube llevando los codos hacia las costillas; Baja despacio hasta estirar los brazos|Dejar que la máquina te suba de golpe; Encoger los hombros
+dominadas_negativas|Sube con un cajón hasta tener la barbilla por encima de la barra; Hombros activos|Baja lo más despacio que puedas, de tres a cinco segundos; Apoya los pies y vuelve a subir con el cajón|Dejarse caer al final; Balancearse
+muscle_ups|Colgado de la barra con los hombros activos; Antes, domina las dominadas y los fondos|Tira con fuerza hasta llevar el pecho a la barra; Pasa los codos por encima y empuja hasta estirar los brazos|Pasar un brazo antes que el otro; Intentarlo sin fuerza suficiente
+w_sentarse_silla|Silla firme contra la pared; Siéntate en la mitad del asiento, con los pies debajo de las rodillas|Inclínate un poco hacia delante y levántate empujando el suelo; Baja despacio, contando tres, hasta tocar el asiento|Dejarte caer al sentarte; Que las rodillas se vayan hacia dentro; Silla demasiado baja: pon un cojín si te cuesta
+w_sentadilla_pared|Espalda apoyada en la pared y pies a un paso de ella; Pies a la anchura de la cadera|Baja resbalando por la pared hasta donde aguantes sin dolor; Quédate quieto y respira|Bajar más de lo que aguanta la rodilla; Contener la respiración
+w_zancada_atras|De pie, con los pies a la anchura de la cadera; Una mano en la pared si te falta equilibrio|Da un paso atrás y baja en vertical; Empuja con el pie de delante para volver|Pasos cortos que echan la rodilla hacia delante; Caer de golpe sobre la rodilla de atrás
+w_bulgara_pc|Empeine de atrás en una silla firme o en el sofá; El pie de delante, a un paso largo|Baja en vertical hasta que el muslo de delante quede casi paralelo al suelo; Sube empujando con el pie de delante|Empujar con la pierna de atrás; Que las rodillas se vayan hacia dentro
+w_subida_silla|Silla firme contra la pared, o un escalón; Pon el pie entero encima|Sube empujando con la pierna de arriba; Baja despacio con la misma pierna|Impulsarte con el pie del suelo; Dejarte caer al bajar
+w_fondos_silla=fondos_banco
+w_sentadilla_salto|De pie, con los pies a la anchura de los hombros|Baja a media sentadilla; Salta y cae suave, con las rodillas dobladas|Que las rodillas se vayan hacia dentro; Caer con la pierna estirada
+w_puente_isometrico|Boca arriba, rodillas dobladas y pies en el suelo; Brazos a los lados|Sube la cadera hasta alinear rodillas, cadera y hombros; Aprieta el glúteo y respira mientras aguantas|Arquear la zona lumbar; Contener la respiración
+w_puente_marcha|Boca arriba, rodillas dobladas y pies en el suelo; Cadera arriba y glúteo apretado|Levanta un pie unos centímetros y vuelve a apoyarlo; Cambia de pie sin que la cadera se mueva|Dejar que la cadera baje; Ir con prisa
+w_patada_burro|A cuatro patas, manos debajo de los hombros; Abdomen firme y espalda recta|Sube una pierna con la rodilla doblada, como si pisaras el techo; Baja sin apoyar la rodilla y repite|Arquear la zona lumbar; Balancear la pierna para subir más
+w_hidrante|A cuatro patas, manos debajo de los hombros; Abdomen firme y espalda recta|Abre una rodilla hacia el lado sin estirarla; Vuelve despacio y repite|Inclinar el tronco hacia el otro lado; Ir con prisa
+w_elevacion_pierna_lateral|Tumbado de lado, con el cuerpo en línea; La cabeza apoyada en el brazo|Sube la pierna de arriba con la punta del pie hacia delante; Baja despacio sin apoyarla del todo|Girar la cadera hacia atrás; Subir tanto que se tuerza el tronco
+w_curl_femoral_toalla|Boca arriba, con los talones sobre una toalla en un suelo liso; Cadera arriba y glúteo apretado|Desliza los pies hasta estirar las piernas; Tráelos de vuelta con los talones|Dejar que la cadera baje; Soltar las piernas de golpe
+w_gemelos_escalon|Puntas de los pies en un escalón y talones en el aire; Una mano en la pared si te falta equilibrio|Sube hasta ponerte de puntillas y para un segundo; Baja los talones por debajo del escalón|Rebotar abajo; Doblar las rodillas para ayudarte
+w_gemelos_una_pierna_pc|Sobre un pie, con una mano en la pared; La otra pierna, doblada|Sube hasta ponerte de puntillas y para un segundo; Baja despacio|Rebotar abajo; Doblar las rodillas para ayudarte
+w_flexiones_pared|De pie, a un paso de la pared; Manos en la pared a la altura del pecho, algo más abiertas que los hombros|Dobla los codos y acerca el pecho a la pared; Empuja hasta estirar los brazos|Sacar la cadera hacia atrás; Abrir los codos en cruz
+w_flexiones_rodillas|Rodillas en el suelo, sobre algo blando; Manos algo más abiertas que los hombros; Cuerpo recto de la cabeza a las rodillas|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Dejar que la cadera baje; Abrir los codos en cruz
+w_flexiones_abiertas|Manos bastante más abiertas que los hombros; Cuerpo recto y abdomen firme|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Abrir los codos en cruz; Dejar que la cadera baje
+w_flexiones_lentas|Manos algo más abiertas que los hombros; Cuerpo recto y abdomen firme|Baja contando cuatro segundos; Sube en uno, hasta estirar los brazos|Ir con prisa; Dejar que la cadera baje
+w_gusano|De pie, con los pies a la anchura de la cadera|Baja las manos al suelo, doblando las rodillas lo que necesites; Camina con las manos hasta la plancha; Vuelve caminando hasta los pies y levántate|Dejar que la cadera baje; Ir con prisa
+w_remo_mesa|Una mesa que no se mueva ni se vuelque; Túmbate debajo y agarra el borde; Cuerpo recto y talones en el suelo|Lleva el pecho hacia la mesa juntando las escápulas; Baja hasta estirar los brazos|Dejar que la cadera baje; Usar una mesa ligera o de cristal
+w_angel_suelo|Boca abajo, con la frente cerca del suelo; Brazos a los lados, sin tocar el suelo|Lleva los brazos en arco hasta encima de la cabeza; Vuelve por el mismo camino|Levantar la cabeza; Apoyar los brazos
+w_crunch_talones|Boca arriba, rodillas dobladas y pies en el suelo; Hombros un poco despegados|Dobla el costado y toca un talón; Toca el otro sin bajar los hombros|Tirar del cuello; Ir con prisa
+w_tijeras|Boca arriba, con las piernas estiradas; Zona lumbar pegada al suelo|Sube una pierna mientras baja la otra; Alterna sin tocar el suelo|Despegar la zona lumbar: sube más las piernas; Contener la respiración
+w_limpiaparabrisas|Boca arriba, con los brazos en cruz; Piernas hacia el techo|Baja las piernas juntas hacia un lado; Vuelve al centro y cambia de lado|Despegar los hombros; Dejar caer las piernas: dobla las rodillas si te cuesta
+w_plancha_arriba_abajo|En plancha sobre los antebrazos; Pies algo separados para no balancearte|Apoya una mano y luego la otra hasta estirar los brazos; Baja a los antebrazos en el mismo orden|Balancear la cadera; Empezar siempre con la misma mano
+w_plancha_lateral_cadera|De lado, sobre un antebrazo, con el codo debajo del hombro; Cadera arriba y cuerpo recto|Baja la cadera hasta casi tocar el suelo; Sube apretando el costado|Echar la cadera hacia atrás; Hundir el hombro de apoyo
+w_plancha_inversa|Sentado, con las manos detrás de la cadera; Piernas estiradas y talones en el suelo|Sube la cadera hasta poner el cuerpo recto; Quédate quieto y respira|Dejar que la cadera baje; Contener la respiración
+w_marcha_sitio|De pie, con los pies a la anchura de la cadera; Una mano en la pared si te falta equilibrio|Sube una rodilla y el brazo contrario; Apoya el pie con suavidad y cambia|Echar el tronco hacia atrás; Pisar fuerte
+w_rodillas_arriba|De pie, con los pies a la anchura de la cadera; Abdomen firme y espalda recta|Corre en el sitio subiendo las rodillas hasta la cadera; Cae con la punta del pie y acompaña con los brazos|Echar el tronco hacia atrás; Pisar fuerte
+w_talones_gluteo|De pie, con los pies a la anchura de la cadera; Abdomen firme y espalda recta|Corre en el sitio llevando los talones al glúteo; Cae con la punta del pie y acompaña con los brazos|Inclinar el tronco hacia delante; Pisar fuerte
+w_patinador|Sobre una pierna, con la rodilla un poco doblada|Salta hacia el lado y cae sobre la otra pierna; Para un instante antes de volver|Que las rodillas se vayan hacia dentro; Caer con la pierna estirada
+w_escalador_cruzado|En plancha, con las manos debajo de los hombros|Lleva una rodilla hacia el codo contrario; Vuelve y cambia de pierna|Subir la cadera; Ir con prisa
+w_sprawl|De pie, con los pies a la anchura de la cadera|Baja las manos al suelo y echa los pies atrás, hasta la plancha; Vuelve a traer los pies y levántate|Dejar que la cadera baje; Ir con prisa
+w_sentadilla_banda|Pisa la goma con los dos pies; Pásala por los hombros o sujétala a esa altura|Baja con el pecho alto y el peso en todo el pie; Sube empujando el suelo|Que las rodillas se vayan hacia dentro; Goma floja: si al empezar no tira, acórtala
+w_sentadilla_miniband|Minibanda por encima de las rodillas; Pies a la anchura de los hombros|Baja empujando las rodillas hacia fuera; Sube sin perder esa tensión|Que las rodillas se vayan hacia dentro; Levantar los talones
+w_extension_cuad_banda|Sentado, con la goma en el tobillo y en la pata de la silla; Abdomen firme y espalda recta|Estira la rodilla y para un segundo; Vuelve despacio|Balancear la pierna para subir más; Soltar la goma de golpe al volver
+w_peso_muerto_banda|Pisa la goma y cógela con las dos manos; Espalda recta y cadera atrás|Sube estirando la cadera y apretando el glúteo; Baja despacio, con la goma cerca de las piernas|Redondear la espalda; Echar el tronco hacia atrás
+w_peso_muerto_rumano_banda|Pisa la goma y cógela con las dos manos; Rodillas un poco dobladas|Lleva la cadera atrás con la espalda recta; Vuelve apretando el glúteo|Redondear la espalda; Doblar mucho las rodillas
+w_curl_femoral_banda|Boca abajo, con la goma en el tobillo y sujeta a un punto fijo|Lleva el talón hacia el glúteo; Vuelve despacio hasta estirar la pierna|Levantar la cadera; Soltar la goma de golpe al volver
+w_hip_thrust_banda|Espalda alta en el sofá o en un banco; Goma sobre la cadera, sujeta al suelo con los pies|Sube la cadera hasta alinear tronco y muslos; Para un segundo arriba y baja despacio|Arquear la zona lumbar; Empujar con la punta de los pies
+w_puente_gluteo_miniband|Boca arriba, rodillas dobladas y pies en el suelo; Minibanda por encima de las rodillas|Sube la cadera apretando el glúteo; Arriba, abre un poco las rodillas y baja despacio|Arquear la zona lumbar; Dejar que la goma junte las rodillas
+w_patada_gluteo_banda|Goma sujeta abajo y al tobillo; Manos en la pared y abdomen firme|Lleva la pierna atrás sin mover el tronco; Vuelve despacio|Arquear la zona lumbar; Soltar la goma de golpe al volver
+w_monster_walk|Minibanda por encima de las rodillas; Medio agachado, con los pies a la anchura de la cadera|Camina hacia delante con las piernas abiertas; Vuelve hacia atrás igual|Que las rodillas se vayan hacia dentro; Ponerte de pie entre pasos
+w_paso_lateral_banda|Minibanda por encima de las rodillas; Medio agachado, con los pies a la anchura de la cadera|Da un paso hacia el lado; Acerca el otro pie sin que la goma se afloje|Que las rodillas se vayan hacia dentro; Ponerte de pie entre pasos
+w_almeja_banda|Tumbado de lado, con las rodillas dobladas; Minibanda por encima de las rodillas|Abre la rodilla de arriba con los pies juntos; Vuelve despacio|Girar la cadera hacia atrás; Ir con prisa
+w_press_pecho_banda|Goma por detrás de la espalda, a la altura del pecho; Un extremo en cada mano|Empuja hacia delante hasta estirar los brazos; Vuelve despacio hasta notar que el pecho se estira|Encoger los hombros; Soltar la goma de golpe al volver
+w_press_militar_banda|Pisa la goma con los dos pies; Manos a la altura de los hombros y abdomen firme|Empuja hacia arriba hasta estirar los brazos; Baja despacio a los hombros|Arquear la zona lumbar; Soltar la goma de golpe al volver
+w_elevacion_lateral_banda|Pisa la goma con los dos pies; Brazos a los lados, codos un poco doblados|Sube los brazos hasta la altura de los hombros; Baja despacio|Encoger los hombros; Balancear el cuerpo para ayudarte
+w_remo_sentado_banda|Sentado, con las piernas casi estiradas y la goma en los pies; Abdomen firme y espalda recta|Tira hacia el ombligo juntando las escápulas; Vuelve despacio hasta estirar los brazos|Echar el tronco hacia atrás; Encoger los hombros
+w_remo_inclinado_banda|Pisa la goma con los dos pies; Espalda recta y cadera atrás|Tira hacia la cadera juntando las escápulas; Vuelve despacio hasta estirar los brazos|Redondear la espalda; Encoger los hombros
+w_remo_una_mano_banda|Goma sujeta delante, a la altura del ombligo; Un pie delante del otro|Tira llevando el codo hacia atrás; Vuelve despacio hasta estirar el brazo|Girar el tronco; Encoger los hombros
+w_jalon_banda|Goma sujeta arriba, en la puerta o en una barra; De rodillas o sentado, con los brazos estirados|Baja los codos hacia los costados; Vuelve despacio hasta estirar los brazos|Echar el tronco hacia atrás; Un enganche que se pueda soltar
+w_face_pull_banda|Goma sujeta a la altura de la cara; Un paso atrás para que tire|Tira hacia la cara separando las manos; Para un segundo con los codos altos y vuelve despacio|Arquear la zona lumbar; Bajar los codos
+w_pull_apart|Goma delante del pecho, con los brazos estirados; Manos a la anchura de los hombros|Abre los brazos hasta que la goma toque el pecho; Vuelve despacio|Encoger los hombros; Arquear la zona lumbar
+w_curl_banda|Pisa la goma con los dos pies; Codos pegados al cuerpo y palmas hacia delante|Sube las manos hasta los hombros; Baja despacio hasta estirar los brazos|Mover los codos hacia delante; Balancear el cuerpo para ayudarte
+w_curl_martillo_banda|Pisa la goma con los dos pies; Codos pegados al cuerpo y palmas enfrentadas|Sube las manos hasta los hombros; Baja despacio hasta estirar los brazos|Mover los codos hacia delante; Balancear el cuerpo para ayudarte
+w_extension_triceps_banda|Goma sujeta arriba, en la puerta o en una barra; Codos pegados al cuerpo|Estira los brazos hacia abajo; Vuelve despacio hasta que las manos lleguen al pecho|Mover los codos hacia delante; Un enganche que se pueda soltar
+w_triceps_nuca_banda|Pisa la goma por detrás y sujétala detrás de la cabeza; Codos hacia el techo|Estira los brazos hacia arriba; Baja despacio detrás de la cabeza|Arquear la zona lumbar; Abrir mucho los codos
+w_pallof_banda|Goma sujeta a un lado, a la altura del pecho; Las dos manos en la goma, pegadas al pecho|Estira los brazos hacia delante y aguanta dos segundos; Vuelve al pecho sin girarte|Dejar que la goma te gire; Contener la respiración
+w_rotacion_externa_banda|Goma sujeta a un lado, a la altura del codo; Codo pegado al cuerpo y doblado a 90°|Gira el antebrazo hacia fuera; Vuelve despacio|Despegar el codo del cuerpo; Goma demasiado dura
+w_dominada_banda|Goma colgada de la barra; Un pie o una rodilla en la goma y manos algo más abiertas que los hombros|Sube llevando los codos hacia abajo; Baja despacio hasta estirar los brazos|Balancear el cuerpo para ayudarte; Soltar el pie de la goma estando arriba
+w_dominadas_escapulares|Colgado de la barra, con los brazos estirados|Baja los hombros, como si los alejaras de las orejas; Vuelve a soltarlos despacio|Doblar los codos; Balancear el cuerpo para ayudarte
+w_curl_giro|De pie, una mancuerna en cada mano y las palmas enfrentadas|Sube girando las palmas hacia arriba; Baja despacio deshaciendo el giro|Mover los codos hacia delante; Balancear el cuerpo para ayudarte
+w_sentadilla_trx|Coge las asas con los brazos casi estirados; Pies a la anchura de los hombros|Siéntate hacia atrás con el pecho alto; Sube empujando el suelo|Tirar con los brazos; Que las rodillas se vayan hacia dentro
+w_remo_trx|Inclínate hacia atrás con el cuerpo recto y los brazos estirados|Lleva el pecho hacia las manos juntando las escápulas; Baja despacio hasta estirar los brazos|Dejar que la cadera baje; Encoger los hombros
+w_flexiones_trx|Manos en las asas e inclínate hacia delante; Cuerpo recto y abdomen firme|Baja el pecho entre las manos; Empuja hasta estirar los brazos|Dejar que la cadera baje; Abrir los codos en cruz
+w_sentadilla_frontal_banda|Pisa la goma con los dos pies; Pies al ancho de los hombros|Baja como si te sentaras; Sube empujando con todo el pie|Bajar los codos; Despegar los talones
+w_bulgara_banda|Pies sobre un banco o una silla firme; Tronco recto|Baja en vertical hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante|Pie de delante demasiado cerca; Rodilla hacia dentro
+w_peso_muerto_una_pierna_banda|Una mano en la pared si te falta equilibrio; Espalda recta|Inclina el tronco con la espalda recta mientras la otra pierna sube por detrás; Vuelve arriba apretando el glúteo|Girar la cadera; Redondear la espalda
+w_abduccion_sentado_banda|Minibanda por encima de las rodillas; Espalda recta|Abre las piernas todo lo que puedas; Cierra despacio|Echarse atrás; Ir con prisa
+w_press_una_mano_banda|Un pie adelantado; Abdomen firme|Empuja con un brazo hasta casi estirarlo; Vuelve despacio y cambia|Girar el tronco; Encoger el hombro
+w_triceps_kettlebell|Abdomen firme; Codos apuntando al frente|Estira los codos hasta arriba; Baja despacio|Abrir mucho los codos; Arquear la zona lumbar
+w_triceps_disco=w_triceps_kettlebell
+w_curl_kettlebell|De pie, pies al ancho de la cadera; Codos pegados al cuerpo|Sube las manos hasta los hombros; Baja despacio hasta estirar los brazos|Mover los codos; Balancear el tronco
+w_curl_disco=w_curl_kettlebell
+w_curl_arrastre_mancuernas|De pie, una mancuerna en cada mano; Tronco recto|Sube las manos hasta los hombros; Baja por el mismo camino|Mover los codos hacia delante; Balancear el tronco
+w_curl_apoyado_pared_manc|Espalda recta; Codos pegados al cuerpo|Sube las manos hasta los hombros; Baja despacio hasta estirar los brazos|Despegar los codos; Despegar la espalda
+w_sentadilla_frontal_kettlebell|Pies al ancho de los hombros; Abdomen firme|Baja como si te sentaras; Sube empujando con todo el pie|Inclinar el tronco; Que las rodillas se vayan hacia dentro
+w_sentadilla_sumo_kettlebell|Pies muy abiertos y puntas hacia fuera; Tronco recto|Baja con el tronco recto; Sube apretando el glúteo|Que las rodillas se vayan hacia dentro; Inclinar el tronco
+w_sentadilla_sumo_pc=w_sentadilla_sumo_kettlebell
+w_peso_muerto_una_pierna_kettlebell|Una mano en la pared si te falta equilibrio; Espalda recta|Inclina el tronco con la espalda recta mientras la otra pierna sube por detrás; Vuelve arriba apretando el glúteo|Girar la cadera; Redondear la espalda
+w_peso_muerto_una_pierna_pc=w_peso_muerto_una_pierna_kettlebell
+w_yoga_guerrero_3=w_peso_muerto_una_pierna_kettlebell
+w_zancada_atras_kettlebell|De pie, con los pies a la anchura de la cadera; Tronco recto|Da un paso atrás y baja hasta que la rodilla casi toque el suelo; Empuja con el pie de delante para volver|Paso corto; Rodilla hacia dentro
+w_zancada_saco=w_zancada_atras_kettlebell
+w_zancada_trx|De pie, con los pies a la anchura de la cadera; Tronco recto|Da un paso atrás y baja hasta que la rodilla casi toque el suelo; Empuja con el pie de delante para volver|Tirar con los brazos; Rodilla hacia dentro
+w_zancada_atras_desliz=w_zancada_atras_kettlebell
+w_zancada_disco_arriba|Abdomen firme; Brazos estirados|Da un paso largo y baja hasta que la rodilla de atrás casi toque el suelo; Empuja con el pie de delante para volver|Arquear la espalda; Paso corto
+w_subida_cajon_kettlebell|Tronco recto|Sube empujando con la pierna de arriba; Baja despacio con la misma pierna|Impulsarse con el pie de abajo; Dejarse caer
+w_subida_lateral_silla=w_subida_cajon_kettlebell
+w_bajada_escalon|Una mano en la pared si te falta equilibrio; Tronco recto|Baja despacio con la misma pierna; Sube empujando con la pierna de arriba|Dejar caer un lado de la cadera; Rodilla hacia dentro
+w_press_doble_kettlebell|Pies al ancho de la cadera; Abdomen y glúteo firmes|Empuja hacia arriba hasta estirar los brazos; Baja despacio a los hombros|Arquear la zona lumbar; Doblar las muñecas
+w_press_saco=w_press_doble_kettlebell
+w_press_disco_hombro=w_press_doble_kettlebell
+w_press_w_mancuernas|De pie, mancuernas en los hombros; Abdomen firme|Empuja hacia arriba hasta estirar los brazos; Baja despacio a los hombros|Arquear la zona lumbar; Dar impulso
+w_remo_doble_kettlebell|Espalda recta y cadera atrás; Brazos estirados|Tira hacia la cadera juntando las escápulas; Baja despacio hasta estirar los brazos|Redondear la espalda; Encoger los hombros
+w_remo_saco=w_remo_doble_kettlebell
+w_remo_disco=w_remo_doble_kettlebell
+w_remo_foca_mancuernas|Pecho contra el apoyo; Brazos estirados|Tira hacia la cadera juntando las escápulas; Baja despacio hasta estirar los brazos|Despegar el pecho; Dar tirones
+w_remo_anillas|Inclínate hacia atrás con el cuerpo recto y los brazos estirados|Lleva el pecho hacia las manos juntando las escápulas; Baja despacio hasta estirar los brazos|Dejar que la cadera baje; Encoger los hombros
+w_paseo_maleta_kettlebell|Tronco recto; Hombros activos|Aguanta respirando con normalidad|Inclinar el tronco; Balancearse
+w_giro_ruso_kettlebell|Sentado, rodillas dobladas y tronco un poco atrás|Gira el tronco a un lado y al otro; Mueve los hombros, no solo las manos|Redondear la espalda; Ir deprisa
+w_giro_ruso_balon=w_giro_ruso_kettlebell
+w_arrastre_kettlebell|Posición de flexión con el cuerpo en línea; Abdomen y glúteo firmes|Vuelve al centro y cambia de lado|Girar la cadera; Dejar que la cadera baje
+w_arrastre_saco=w_arrastre_kettlebell
+w_swing_doble_kettlebell|Pies algo más abiertos que la cadera; Espalda recta y cadera atrás|Lleva la pesa atrás entre las piernas y estira la cadera de golpe|Convertirlo en una sentadilla; Tirar con los brazos
+w_swing_muerto_kettlebell|Kettlebell un poco por delante de los pies; Espalda recta y cadera atrás|Lleva la pesa atrás entre las piernas y estira la cadera de golpe|Convertirlo en una sentadilla; Redondear la espalda
+w_gemelos_kettlebell|Una mano en la pared si te falta equilibrio|Sube de puntillas y aguanta un segundo; Baja los talones por debajo del escalón|Rebotar; Recorrido corto
+w_gemelos_sentado_mancuerna|Espalda recta|Sube de puntillas y aguanta un segundo; Baja los talones por debajo del escalón|Rebotar; Recorrido corto
+w_gemelos_sentado_pc|Espalda recta|Sube de puntillas y aguanta un segundo; Baja los talones|Rebotar; Ir deprisa
+w_flexiones_kettlebell|Manos algo más abiertas que los hombros; Cuerpo en línea recta|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Dejar que la cadera baje; Doblar las muñecas
+w_flexiones_escalonadas|Cuerpo en línea recta; Abdomen y glúteo firmes|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Girar el tronco; Dejar que la cadera baje
+w_flexiones_balon=w_flexiones_escalonadas
+w_flexiones_t|Manos algo más abiertas que los hombros; Cuerpo en línea recta|Baja el pecho hasta casi tocar el suelo; Empuja y cambia de lado|Dejar que la cadera baje; Ir con prisa
+w_flexiones_toque_hombro=w_flexiones_t
+w_flexiones_nudillos=w_flexiones_kettlebell
+w_flexiones_triceps_rodillas|Cuerpo recto de las rodillas a la cabeza; Codos pegados al cuerpo|Baja con los codos pegados al cuerpo; Empuja hasta estirar los brazos|Abrir los codos; Doblar la cadera
+w_flexiones_pies_trx|Cuerpo en línea recta; Abdomen y glúteo firmes|Baja el pecho hasta casi tocar el suelo; Empuja hasta estirar los brazos|Dejar que la cadera baje; Abrir los codos en cruz
+w_flexiones_anillas=w_flexiones_pies_trx
+w_puente_talones_lejos|Boca arriba, rodillas dobladas; Abdomen firme|Sube la cadera hasta quedar en línea; Baja despacio|Arquear la espalda arriba; Dejarse caer
+w_puente_fitball|Boca arriba, brazos y piernas estirados; Abdomen firme|Sube la cadera hasta quedar en línea; Baja despacio|Arquear la espalda arriba; Dejarse caer
+w_pil_puente_articulado|Boca arriba, rodillas dobladas y pies en el suelo|Sube la cadera hasta quedar en línea; Baja despacio|Ir con prisa; Arquear la espalda arriba
+w_hip_thrust_rana_mancuerna|Boca arriba, rodillas dobladas|Sube la cadera apretando el glúteo; Baja despacio|Arquear la espalda; Recorrido corto
+w_curl_femoral_una_pierna_desliz|Cadera arriba y glúteo apretado|Vuelve despacio y cambia|Dejar que la cadera baje; Ir con prisa
+w_plancha_rodillas|Cuerpo recto de las rodillas a la cabeza; Abdomen firme|Aprieta abdomen y glúteo; Aguanta respirando con normalidad|Dejar que la cadera baje; Contener la respiración
+w_plancha_lateral_rodillas|De lado, codo debajo del hombro; Cuerpo recto de las rodillas a la cabeza|Sube la cadera hasta quedar en línea; Aguanta respirando con normalidad|Dejar que la cadera baje; Girar el pecho hacia el suelo
+w_plancha_lateral_trx|De lado, codo debajo del hombro; Cuerpo en línea|Sube la cadera hasta quedar en línea; Aguanta respirando con normalidad|Dejar que la cadera baje; Girar el pecho hacia el suelo
+w_plancha_oso|A cuatro patas, manos debajo de los hombros; Abdomen firme y espalda recta|Aguanta respirando con normalidad|Redondear la espalda; Subir la cadera
+w_plancha_saltos|Posición de flexión con el cuerpo en línea; Abdomen firme|Aprieta abdomen y glúteo|Subir la cadera; Dejar que la cadera baje
+w_escalador_trx|Posición de flexión con el cuerpo en línea|Sube las rodillas hacia el pecho|Subir la cadera; Dejar que la cadera baje
+w_escalador_desliz=w_escalador_trx
+w_rodillas_desliz=w_escalador_trx
+w_rodillas_colgado_giro|Colgado de la barra con los hombros activos|Sube las rodillas hacia el pecho; Baja despacio y cambia|Balancearse; Soltar las piernas de golpe
+w_abdominal_mancuerna|Boca arriba, rodillas dobladas y pies en el suelo; Espalda baja pegada al suelo|Aguanta un segundo y baja despacio|Tirar del cuello; Subir todo el tronco
+w_dominadas_l|Colgado de la barra con los hombros activos; Piernas juntas|Sube llevando los codos hacia las costillas; Baja despacio hasta estirar los brazos|Balancearse; Recorrido corto
+w_dominadas_explosivas|Colgado de la barra con los hombros activos|Sube llevando los codos hacia las costillas; Baja despacio hasta estirar los brazos|Balancearse; Bajar de golpe
+w_colgarse_una_mano|Hombros activos|Aguanta respirando con normalidad|Encoger el hombro; Girar el cuerpo
+w_dominada_isometrica|Hombros activos; Palmas hacia ti, manos al ancho de los hombros|Aguanta respirando con normalidad|Encoger los hombros; Balancearse
+w_sentadilla_pausa_pc|Pies al ancho de los hombros; Tronco recto|Baja como si te sentaras; Sube empujando con todo el pie|Rebotar abajo; Despegar los talones
+w_sentadilla_disco|Pies al ancho de los hombros; Disco sujeto contra el pecho|Baja como si te sentaras; Sube empujando con todo el pie|Despegar los talones; Encorvarse
+w_sentadilla_saco|Pies al ancho de los hombros; Abdomen firme y espalda recta|Baja como si te sentaras; Sube empujando con todo el pie|Encorvar la espalda; Que las rodillas se vayan hacia dentro
+w_sentadilla_saco_hombro=w_sentadilla_saco
+w_peso_muerto_saco|Pies al ancho de la cadera; Espalda recta y cadera atrás|Sube apretando el glúteo; Baja por el mismo camino|Redondear la espalda; Dar tirones
+w_equilibrio_una_pierna|Una mano en la pared si te falta equilibrio|Quédate quieto y respira|Dejar caer un lado de la cadera; Contener la respiración
+w_yoga_arbol=w_equilibrio_una_pierna
+w_press_apretado_manc|Una mancuerna en cada mano, encima del pecho; Pies firmes en el suelo|Baja despacio; Empuja hasta estirar los brazos|Abrir los codos; Arquear la espalda
+w_press_alterno_manc|Una mancuerna en cada mano, encima del pecho; Pies firmes en el suelo|Empuja con un brazo hasta casi estirarlo; Baja despacio y cambia|Girar el tronco; Arquear la espalda
+w_rotacion_externa_tumbado|Codo pegado al cuerpo y doblado a 90°; Poco peso|Gira el antebrazo hacia fuera; Vuelve despacio|Separar el codo; Usar mucho peso
+w_rotacion_interna_banda|Codo pegado al cuerpo y doblado a 90°|Vuelve despacio|Separar el codo; Girar el tronco
+w_patada_triceps_banda|Tronco inclinado al frente; Codo pegado al cuerpo|Vuelve despacio|Bajar los codos; Balancear el tronco
+w_curl_femoral_fitball|Boca arriba, brazos en el suelo y talones sobre la pelota; Cadera arriba, en línea con el cuerpo|Dobla las rodillas y acerca la pelota al glúteo; Aléjala despacio sin bajar la cadera|Dejar caer la cadera al estirar
+w_hiperextension_fitball|Boca abajo, con el abdomen sobre la pelota; Puntas de los pies en el suelo, separadas|Sube el pecho hasta quedar en línea con las piernas; Aguanta un segundo y baja despacio|Subir tanto que se arquee la espalda
+w_crunch_fitball|Siéntate en la pelota y camina hacia delante hasta apoyar en ella la parte baja de la espalda; Pies firmes, algo separados, y manos en el pecho|Sube el pecho hacia las rodillas; Baja despacio hasta notar que el abdomen se estira|Tirar del cuello con las manos
+w_pase_fitball|Boca arriba, con la pelota entre las manos, detrás de la cabeza|Sube brazos y piernas y pásate la pelota a los pies; Baja despacio y repite al revés|Separar la parte baja de la espalda del suelo
+w_remover_olla|De rodillas, antebrazos sobre la pelota; Estira las piernas hasta quedar en plancha|Dibuja círculos pequeños con los antebrazos; Cambia de sentido a la mitad|Hundir la cadera
+w_rodillas_fitball|Manos en el suelo, bajo los hombros, y espinillas sobre la pelota; Cuerpo recto, como en una plancha|Lleva las rodillas al pecho rodando la pelota; Estira las piernas despacio|Hundir la cadera
+w_sentadilla_pared_fitball|De espaldas a la pared, con la pelota a la altura de la cintura; Pies un paso por delante, al ancho de los hombros|Baja rodando la pelota hasta que los muslos queden casi horizontales; Sube empujando con los talones|Juntar las rodillas al subir
+w_flexiones_fitball|Manos en el suelo, algo más abiertas que los hombros, y empeines sobre la pelota; Cuerpo recto, como en una plancha|Baja el pecho hacia el suelo sin que la pelota se mueva; Empuja hasta estirar los brazos|Hundir la cadera
+w_hip_thrust_fitball|Hombros y cabeza sobre la pelota; Pies en el suelo y rodillas a 90°|Baja la cadera despacio, sin que ruede la pelota; Sube apretando el glúteo hasta quedar en línea|Arquear la espalda arriba
+w_bulgara_fitball|De pie, con el empeine de una pierna sobre la pelota, detrás de ti; Cerca de una pared, por si pierdes el equilibrio|Baja doblando la rodilla de delante mientras la pelota rueda hacia atrás; Sube empujando con el talón de delante|Que la rodilla de delante se vaya hacia dentro
+w_press_mancuernas_fitball|Siéntate con las mancuernas y camina hasta apoyar la espalda alta y la cabeza; Cadera arriba y pies bien separados|Empuja las mancuernas hasta estirar los brazos; Baja despacio hasta los lados del pecho|Bajar la cadera al empujar
+w_ytw_fitball|Boca abajo, con el pecho sobre la pelota y los pies en el suelo; Pulgares hacia el techo|Sube los brazos en forma de Y, luego de T y luego de W; Junta los omóplatos en cada subida|Encoger los hombros hacia las orejas
+w_rueda_fitball|De rodillas, antebrazos sobre la pelota; Abdomen y glúteo apretados|Rueda la pelota hacia delante hasta donde no se te arquee la espalda; Vuelve tirando con el abdomen|Hundir la cadera
+w_pica_fitball|Manos en el suelo, bajo los hombros, y espinillas sobre la pelota; Piernas estiradas|Sube la cadera hacia el techo mientras la pelota rueda hacia los pies; Baja despacio hasta la plancha|Doblar las rodillas
+w_bicho_muerto_fitball|Boca arriba, con la pelota entre las manos y las rodillas; Parte baja de la espalda pegada al suelo|Estira un brazo y la pierna contraria, sujetando la pelota con los otros dos; Vuelve y cambia de lado|Separar la parte baja de la espalda del suelo
+w_crunch_lateral_fitball|De lado, con la cadera sobre la pelota; Pies contra la pared, uno delante del otro|Sube el tronco de costado; Baja despacio hasta notar el estiramiento|Girar el pecho hacia el suelo
+w_hiperext_inversa_fitball|Boca abajo, con la cadera sobre la pelota y las manos en el suelo; Piernas juntas|Sube las piernas apretando el glúteo hasta quedar en línea; Baja despacio|Subir tanto que se arquee la espalda
+w_pil_cien|Boca arriba, con los brazos a los lados; Levanta la cabeza y las piernas, con las rodillas dobladas si te cuesta|Mueve los brazos arriba y abajo, corto y rápido; Toma aire en cinco movimientos y suéltalo en otros cinco|Separar la parte baja de la espalda del suelo
+w_pil_roll_up|Boca arriba, piernas juntas y brazos por detrás de la cabeza|Lleva los brazos al frente y despega la espalda poco a poco; Alarga las manos hacia los pies y baja igual de despacio|Subir de un tirón
+w_pil_circulo_pierna|Boca arriba, una pierna estirada en el suelo y la otra hacia el techo|Dibuja un círculo pequeño con la pierna de arriba; Cambia de sentido a la mitad|Mover la cadera de lado a lado
+w_pil_balon|Sentado, abraza las piernas y despega los pies del suelo; Espalda redonda y barbilla cerca del pecho|Rueda hacia atrás hasta los hombros; Vuelve y para en equilibrio, sin apoyar los pies|Rodar hasta el cuello
+w_pil_estira_una|Boca arriba, con la cabeza levantada y las rodillas al pecho|Abraza una rodilla y estira la otra pierna; Cambia de pierna sin mover el tronco|Separar la parte baja de la espalda del suelo
+w_pil_estira_dos|Boca arriba, con la cabeza levantada y las rodillas al pecho|Estira a la vez los brazos hacia atrás y las piernas hacia delante; Rodea con los brazos y vuelve a abrazar las rodillas|Bajar las piernas más de lo que aguanta la espalda
+w_pil_criss_cross|Boca arriba, manos tras la cabeza y rodillas al pecho|Estira una pierna y gira el pecho hacia la rodilla doblada; Cambia de lado despacio|Tirar del cuello con las manos
+w_pil_sierra|Sentado, con la espalda recta y las piernas abiertas; Brazos en cruz|Gira el tronco y lleva una mano hacia el pie contrario; Vuelve al centro y cambia de lado|Levantar la cadera del suelo
+w_pil_cisne|Boca abajo, con las manos bajo los hombros; Piernas estiradas|Sube el pecho con la fuerza de la espalda, casi sin empujar con las manos; Baja despacio|Echar la cabeza hacia atrás
+w_pil_patada_lateral|Tumbado de lado, con la cabeza apoyada en el brazo; Piernas estiradas, un poco por delante del cuerpo|Sube la pierna de arriba a la altura de la cadera y llévala adelante; Llévala atrás sin mover el tronco|Balancear el cuerpo
+w_pil_teaser|Boca arriba, con los brazos por detrás de la cabeza; Rodillas dobladas si estás empezando|Sube a la vez el tronco y las piernas hasta formar una V; Aguanta con los brazos al frente y baja despacio|Subir de un tirón
+w_pil_natacion|Boca abajo, con brazos y piernas estirados; Levanta un poco el pecho y las piernas|Sube y baja brazo y pierna contrarios, corto y rápido|Echar la cabeza hacia atrás
+w_pil_tijera_alta|Boca arriba, con la cabeza levantada y las piernas hacia el techo|Acerca una pierna a la cara con las manos mientras la otra baja; Cambia de pierna sin mover el tronco|Separar la parte baja de la espalda del suelo
+w_yoga_saludo_sol|De pie, pies juntos y manos en el pecho|Brazos arriba, dóblate hacia delante y pasa a la plancha; Baja al suelo, sube el pecho y lleva la cadera al techo; Camina hasta las manos y vuelve a ponerte de pie|Correr: un movimiento por respiración
+w_yoga_guerrero_1|Da un paso largo adelante, con el pie de atrás girado hacia fuera; Cadera mirando al frente|Dobla la rodilla de delante y sube los brazos; Respira y aguanta, y después cambia de lado|Que la rodilla de delante se vaya hacia dentro
+w_yoga_guerrero_2|Piernas muy abiertas, un pie hacia delante y el otro de lado; Brazos en cruz|Dobla la rodilla de delante y mira la mano de ese lado; Respira y aguanta, y después cambia de lado|Inclinar el tronco hacia delante
+w_yoga_triangulo|Piernas muy abiertas, un pie hacia delante y el otro de lado; Brazos en cruz|Baja una mano hacia el tobillo de delante y sube la otra al techo; Respira y aguanta, y después cambia de lado|Girar el pecho hacia el suelo
+w_yoga_silla|De pie, con los pies juntos o un poco separados|Lleva la cadera atrás y abajo, como para sentarte; Sube los brazos y aguanta respirando|Levantar los talones
+w_yoga_barco|Sentado, con las rodillas dobladas y la espalda recta|Inclínate un poco atrás y levanta los pies; Brazos al frente, y estira las piernas solo si la espalda sigue recta|Redondear la espalda
+w_yoga_perro_arriba|Boca abajo, con las manos bajo los hombros; Empeines apoyados en el suelo|Estira los brazos y sube el pecho y los muslos; Hombros lejos de las orejas, respira y baja despacio|Colgarse de los hombros
+w_yoga_media_luna|De pie, junto a una pared si estás empezando|Apoya una mano en el suelo o en un libro y sube la pierna contraria; Abre la cadera hacia el lado y lleva el otro brazo al techo|Bloquear la rodilla de apoyo
+w_yoga_camello|De rodillas, separadas como la cadera, y tronco recto; Manos en la parte baja de la espalda|Empuja la cadera adelante y abre el pecho hacia el techo; Lleva las manos a los talones solo si llegas sin dolor|Echar la cabeza hacia atrás
+w_yoga_piernas_pared|Siéntate de lado junto a la pared|Túmbate y sube las piernas a la pared; Brazos a los lados y respira despacio|Aguantar si se te duermen las piernas

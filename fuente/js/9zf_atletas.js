@@ -4,25 +4,28 @@
    Los datos están en datos/atletas.json. El plan tiene la misma forma que los planes de la web, así que se abre con verPlan,
    se guarda con cargarPlan (Usar este plan) y se pasa a la app con pasarAApp, sin código nuevo. */
 VISTAS.push('atletas');
-const ATL=window.__NEF_DATOS.atletas;
 const ATL_NIV={princ:'Empezando',inter:'Intermedio',avanz:'Avanzado'};
 const fAtl=Object.assign({dep:'',temp:'pre',dias:3,nivel:'inter'},leerLS('fAtl',{}));
 const BLOQUE_ETQ={pot:'Potencia',inf:'Fuerza',sup:'Tren superior',uni:'Una pierna',prev:'Prevención',core:'Core'};
 
 /** El plan de un deporte con las respuestas de fAtl: un objeto de plan como los de PLANES (src.r con sus días). */
 function planAtleta(dep,o=fAtl){
-  const T=ATL.temporadas[o.temp],plantilla=ATL.dias[String(o.dias)];
+  const T=ATL.temporadas[o.temp],plantilla=ATL.dias[String(o.dias)],vetado=new Set((o.molestias||[]).flatMap(m=>[...(EVITAR[m]||[]),...(m==='rodilla'||m==='lumbar'?ATL_SALTOS:[])])),vale=e=>!!e&&!vetado.has(e.id)&&(!o.material||MATERIALES[o.material].ok(e));
+  const yaCasa=new Set();   // para no repetir el mismo salto todos los días
   const dias=plantilla.map(dd=>{
     const usados=new Set();
     const ejs=dd.s.map(slot=>{
       const blq=slot.replace(/\d+$/,''),i=+slot.slice(blq.length);
       let id=dep[blq][i%dep[blq].length];
       if(o.nivel==='princ'&&ATL.facil[id]&&!usados.has(ATL.facil[id]))id=ATL.facil[id];
-      if(usados.has(id))return null;usados.add(id);
+      /* sin gimnasio o con una molestia: el que hace lo mismo con lo que hay */
+      if(!vale(CATID[id])||usados.has(id)&&o.material){const l=(ATL_CASA.find(x=>x[0].includes(id))||[[],[]])[1].filter(x=>vale(CATID[x])&&!usados.has(x)),f=l.filter(x=>o.nivel!=='princ'||!DIFICIL.princ.has(x));id=f.find(x=>!yaCasa.has(x))||f[0]||l[0]||'';yaCasa.add(id)}
+      if(!id||usados.has(id))return null;usados.add(id);
       const e=CATID[id];if(!e)return null;
       let [s,r1,r2]=T[blq];
       if(o.nivel==='princ')s=Math.max(2,s-1);
       if(o.nivel==='avanz'&&(blq==='inf'||blq==='pot')&&o.temp!=='en')s+=1;
+      if(o.material&&e.t==='SOLO_REPS'&&blq!=='pot')[r1,r2]=esquema(CFG_DEF,'A',e).reps;
       const iso=e.t==='ISOMETRICO';
       return E_(id,s,iso?(o.temp==='en'?[20,30]:[20,40]):[r1,r2],{rir:o.nivel==='princ'?3:T.rir,rol:blq==='pot'||blq==='inf'?'P':'A',blq});
     }).filter(Boolean);
@@ -36,14 +39,18 @@ const FASE_ATL={fuera:'fuera de temporada',pre:'en pretemporada',en:'en temporad
 /* cada deporte es una metopa del friso: apagada hasta que la señalas (m- pequeña, g- grande) */
 const figAtl=(dep,t='m')=>`<img src="assets/luz/${t}-${dep.f}.webp" alt="" width="${t==='m'?480:960}" height="${t==='m'?480:960}">`;
 
+const maxAtl=['w_dp_futbol','w_dp_correr','w_dp_padel','w_dp_senderismo','w_dp_esqui','w_dp_golf'].map(id=>PLANES.find(p=>p.id===id)).filter(Boolean);
 function pintarAtletas(){
   const raiz=$('#atlRaiz');if(!raiz)return;
   {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1]))fAtl.dep=h[1];history.replaceState(null,'','#atletas')}}
   guardarLS('fAtl',fAtl);
   const dep=ATL.deportes.find(d=>d.id===fAtl.dep);
-  raiz.innerHTML=`<section class="sala-atl${dep?' con-dep':''}"><div class="wrap"><h1>Nefralis for Athletes</h1>${dep?'':'<p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p>'}</div>
+  raiz.innerHTML=`<section class="sala-atl${dep?' con-dep':''}"><div class="wrap"><h1>¿Qué deporte haces?</h1>${dep?'':'<p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p>'}</div>
    <ul class="metopas${dep?' tira':''}" aria-label="Tu deporte">${ATL.deportes.map(d=>`<li${d.id===fAtl.dep?' class="tuyo"':''}><button type="button" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<b>${d.n}</b></button></li>`).join('')}</ul></section>
-   ${dep?`<section class="atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:''}`;
+   ${dep?`<section class="atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:`<section class="wrap baja" id="atlMas"><h2>Rutinas hechas, por deporte</h2><div class="planes">${maxAtl.map(p=>filaPlan(p,datosPlan(p),3)).join('')}</div><div class="al-pie"><span></span><button type="button" class="btn btn-sec" data-a="todas">Ver las ${PLANES.filter(p=>p.cat==='Deporte').length} rutinas</button></div></section>`}`;
+  /* las rutinas ya hechas también valen para deportes que no están en las figuras: esquí, golf, surf, montaña… */
+  {const s=$('#atlMas');if(s)s.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='todas'){catPlan='Deporte';guardarLS('catPlan',catPlan);location.hash='rutinas';setTimeout(()=>{irSub('planes');scrollTo({top:0,behavior:'auto'})},0);return}
+    const pl=PLANES.find(p=>p.id===b.closest('[data-p]').dataset.p);if(b.dataset.a==='ver')verPlan(pl);else{location.hash='rutinas';setTimeout(()=>cargarPlan(pl),0)}}}
   {const s=$('.metopas.tira .tuyo',raiz),f=s?.parentNode;if(f&&f.scrollWidth>f.clientWidth)f.scrollLeft=s.offsetLeft-(f.clientWidth-s.offsetWidth)/2}
   raiz.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{fAtl.dep=b.dataset.dep;pintarAtletas();$(`#atlRaiz [data-dep="${fAtl.dep}"]`)?.focus({preventScroll:true});$('#atlPlan').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
   raiz.querySelectorAll('select[data-g]').forEach(s=>s.onchange=()=>{const g=s.dataset.g;fAtl[g]=g==='dias'?+s.value:s.value;const y=scrollY;pintarAtletas();scrollTo({top:y,behavior:'auto'});$(`#atlRaiz [data-g="${g}"]`)?.focus({preventScroll:true})});

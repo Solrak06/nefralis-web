@@ -22,6 +22,12 @@ const CATID=Object.fromEntries(CAT.map(e=>[e.id,e]));
 /* músculos e iconos */
 const ICONO={'Pecho':'pecho','Espalda':'espalda','Dorsales':'dorsales','Hombros':'hombros','Trapecio':'trapecio','Bíceps':'biceps','Tríceps':'triceps','Antebrazos':'antebrazos','Abdominales':'abdominales','Lumbar':'lumbar','Glúteos':'gluteos','Cuádriceps':'cuadriceps','Femoral':'femoral','Gemelos':'gemelos','Abductores':'abductores','Aductores':'abductores','Cuello':'cuello','Cardio':'cuadriceps','Boxeo':'antebrazos'};
 const icono=m=>`assets/musculos/${ICONO[m]||'pecho'}.webp`;
+/* las losas: piezas de mármol para entrar por grupo de comida, material u objetivo (las mismas metopas de Deportes). l: [valor, texto, pieza] */
+const losas=(l,sel,nom,cl='')=>`<ul class="metopas losas${cl?' '+cl:''}${sel?' con':''}" aria-label="${nom}">${l.map(([v,t,f])=>`<li${v===sel?' class="tuyo"':''}><button type="button" data-fr="${v}" aria-pressed="${v===sel}"><img src="assets/luz/f/${f}.webp" alt="" width="300" height="300" loading="lazy"><b>${t}</b></button></li>`).join('')}</ul>`;
+/* al elegir solo cambian las marcas: las imágenes no se vuelven a pintar */
+const marcaLosas=(ul,sel)=>{if(!ul)return;ul.classList.toggle('con',!!sel);ul.querySelectorAll('[data-fr]').forEach(b=>{const si=b.dataset.fr===sel;b.setAttribute('aria-pressed',si);b.parentNode.classList.toggle('tuyo',si)})};
+/* un texto de la web en el idioma elegido (assets/i18n.js) */
+const enIdioma=s=>window.__nefTr?window.__nefTr(String(s)):String(s);
 const MATERIAL={BARRA:'Barra',MANCUERNAS:'Mancuernas',POLEA:'Polea',MAQUINA:'Máquina',MULTIPOWER:'Multipower',KETTLEBELL:'Kettlebell',PESO_CORPORAL:'Peso corporal',OTRO:'Otro'};
 /* v9.1 · los 12 escalones de la app (LigaNefralis.kt). Umbrales reales en __NEF_DATOS.u12, los mismos que las fichas
    sueltas: en los ejercicios con peso son veces el peso corporal; en repeticiones y segundos, el número tal cual. */
@@ -205,7 +211,7 @@ function copiarTexto(t,msg){
 /* ───────── Navegación entre vistas ───────── */
 const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad','marca'];
 /* v10: las mismas cinco que en la cabecera y en las páginas sueltas; lo demás está en el pie */
-const NAVB=[['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['atletas','Athletes','medalla'],['app','La app','movil']];
+const NAVB=[['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['atletas','Deportes','medalla'],['app','La app','movil']];
 $('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('');
 const alEntrar={};
 let vistaActual=null;
@@ -227,7 +233,10 @@ function irA(v,{scroll=true}={}){
 function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
   const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
 addEventListener('resize',()=>moverIndicador());
-function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';guardarLS('subRut','planes');return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';guardarLS('subRut','mis');return 'rutinas'}if(['origen','mentores'].includes(h))return 'marca';if(h.startsWith('atletas='))return 'atletas';return 'inicio'}
+function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';return 'rutinas'}if(['origen','mentores'].includes(h))return 'marca';if(h.startsWith('atletas='))return 'atletas';
+  /* una rutina pedida desde otra página: #rutinas=3 días en casa */
+  if(h.startsWith('rutinas=')){let t='';try{t=decodeURIComponent(h.slice(8)).slice(0,300)}catch(e){}subRut='crear';pasosAbiertos=false;if(!E.borrador){$('#rutQ').value=t;escribirPedido(t)}history.replaceState(null,'','#rutinas');return 'rutinas'}
+  return 'inicio'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=vistaDeHash();irA(v,{scroll:!['origen','mentores'].includes(h)});if(['origen','mentores'].includes(h))setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:reducido?'auto':'smooth'}),30)});
 addEventListener('resize',()=>{$('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches});
 

@@ -103,9 +103,9 @@
     if (f !== undefined) return f;
     if (/^“[^“”]+”$/.test(s) && (t = buscar(s.slice(1, -1))) !== undefined) { const [a, z] = COMILLAS[lang] || ['“', '”']; return a + t + z; }
     if (s.includes(' · ')) {
-      const p = s.split(/ · (?![^“]*”)/);
+      const p = s.split(/ · (?![^“]*”)(?![^«]*»)/);   // un « · » entre comillas es parte de un nombre
       let alguno = false;
-      const r = p.map(x => { const y = /<[A-Z]>/.test(x) ? trozos(x) : tr(x); if (y !== x) alguno = true; return y; });
+      const r = p.length < 2 ? [] : p.map(x => { const y = /<[A-Z]>/.test(x) ? trozos(x) : tr(x); if (y !== x) alguno = true; return y; });
       if (alguno) return r.join(' · ');
     }
     // plantillas con nombres dentro: «Alternativas a {x}», «Con otro material…: {x} ({x}), {x} ({x})» → cada nombre se traduce también
@@ -117,11 +117,12 @@
       let ok = true;
       for (let i = 1; i < m.length && ok; i++) {
         if (tipos[i - 1] === 'n') ns.push(m[i]);
-        else { const y = nombre(m[i]); if (y !== undefined) xs.push(y); else if (tipos[i - 1] === 'y' || /[«“„]\{x\}/.test(dest)) xs.push(m[i]); else ok = false; }   // entre comillas puede ir un nombre puesto por la persona
+        else { const y = nombre(m[i]); if (y !== undefined) xs.push(y); else if (tipos[i - 1] === 'y' || /[«“„]\s?\{x\}/.test(dest)) xs.push(m[i]); else ok = false; }   // entre comillas puede ir un nombre puesto por la persona
       }
       if (!ok) continue;
       let i = 0, j = 0;
-      return dest.replace(/\{[xy]\}/g, () => xs[i++]).replace(/\{n\}/g, () => fmt(ns[j++] || ''));
+      const r = dest.replace(/\{[xy]\}/g, () => xs[i++]).replace(/\{n\}/g, () => fmt(ns[j++] || ''));
+      return /^[A-ZÁÉÍÓÚÑ¿¡]/.test(s) && /^[a-zà-ÿ]/.test(r) ? r[0].toUpperCase() + r.slice(1) : r;   // «Técnica de press banca» → «Bench press technique»
     }
     // «Texto:» y «Texto…»: la puntuación final no forma parte de la clave
     // varias frases seguidas: cada una por su lado
@@ -283,6 +284,7 @@
     document.body.appendChild(menu);
   }
 
+  const pide = cual => fetch(base + 'i18n/' + lang + cual + '.json' + (window.__NEF_I18NV || '')).then(r => r.ok ? r.json() : Promise.reject(r.status));
   function listo() { raiz.classList.remove('i18n-espera'); }
   function arranca() {
     selector();
@@ -294,10 +296,11 @@
       return vuelca();
     }
     const espera = setTimeout(listo, 2500);   // sin diccionario en 2,5 s, se enseña en español antes que dejarla en blanco
-    fetch(base + 'i18n/' + lang + '.json' + (window.__NEF_I18NV || ''))
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(j => {
-        D = j;
+    /* en la página de un ejercicio la técnica se pide a la vez que lo demás */
+    const tec = /\/ejercicios\/[^/]+\/(index\.html)?$/.test(location.pathname) ? pide('-tecnica').catch(() => ({})) : null;
+    Promise.all([pide(''), tec])
+      .then(([j, t]) => {
+        D = t ? Object.assign(j, t) : j;
         const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const NUMS = NUM.source;
         PLANT = Object.keys(j).filter(k => /\{[xy]\}/.test(k)).sort((a, b) => b.length - a.length).map(k => {
@@ -310,6 +313,8 @@
       })
       .catch(() => { clearTimeout(espera); listo(); });
   }
+  /* la técnica de los ejercicios, aparte: la pide cargarTecnica (app.js) la primera vez que hace falta */
+  window.__nefTecnica = () => lang === 'es' || recoger ? null : pide('-tecnica').then(t => { if (D) { Object.assign(D, t); recorre(document.body); } }).catch(() => { });
   window.__nefTr = s => tr(s);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
 })();

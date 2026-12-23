@@ -73,7 +73,7 @@ def clases_de(t):
     c = re.findall(r'(?:class|id|className)\s*=\s*\\?["\'`]([^"]*?)["`]', t) + re.findall(r'className\s*=\s*\'([^\']*)\'', t) + re.findall(r'class=([\w-]+)', t)
     c += re.findall(r'classList\.\w+\(([^)]*)\)', t) + re.findall(r'class="([^>]*?)"[ >]', t)
     c += re.findall(r'["\'](s-[\w -]+)["\']', t)   # las que se pasan como argumento: cab(…, 's-al')
-    c += re.findall(r'["\'] ?([\w-]+)["\'] if ', t)          # las que dependen de una condición: {" lim" if …}
+    c += re.findall(r'["\'] ?([\w -]+)["\'] if ', t)          # las que dependen de una condición: {" lim" if …}
     return set(re.findall(r'[A-Za-z_][\w-]*', ' '.join(c)))
 
 def para_paginas():

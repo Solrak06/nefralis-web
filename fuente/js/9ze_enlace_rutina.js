@@ -23,11 +23,20 @@ function paqueteEnlace(r,autor,nota){
         if(x.rir!=null)o.ri=x.rir;if(x.desc!=null)o.de=x.desc;if(x.trab!=null)o.tr=x.trab;if(x.seg)o.sg=1;if(x.ss)o.ss=1;
         const e=CATID[x.id];if(x.propio||e?.propio)o.p={n:ENL_TXT(x.propio?.n||e?.n,60),m:ENL_TXT(x.propio?.m||e?.m,30),t:x.propio?.t||e?.t};
         return o})}))}}
-function urlEnlace(p){return location.origin+location.pathname+'#'+ENL_PREFIJO+enlB64(JSON.stringify(p))}
+/* El enlace viaja comprimido («~» delante) para que quepa bien en un mensaje: de 3.800 letras a unas 800. Los de antes, sin «~», se siguen leyendo. */
+const b64Bytes=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function urlEnlace(p){const s=JSON.stringify(p),base=location.origin+location.pathname+'#'+ENL_PREFIJO;
+  try{return base+'~'+b64Bytes(new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}catch(e){return base+enlB64(s)}}
+/* se para a los 200 KB: un enlace trucado no puede hincharse sin fin */
+async function descomprimir(code){
+  let b=code.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+  const R=new Blob([Uint8Array.from(atob(b),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),L=[];let n=0;
+  for(;;){const{done,value}=await R.read();if(done)break;n+=value.length;if(n>2e5){R.cancel();throw Error('largo')}L.push(value)}
+  return new Blob(L).text()}
 
 /* Lo que llega: se valida campo a campo. null si no se puede leer. */
-function leerPaqueteEnlace(code){
-  let j;try{j=JSON.parse(enlDeB64(code))}catch(e){return null}
+async function leerPaqueteEnlace(code){
+  let j;try{j=JSON.parse(code[0]==='~'?await descomprimir(code):enlDeB64(code))}catch(e){return null}
   if(!j||typeof j!=='object'||j.v!==1||!Array.isArray(j.d))return null;
   let fuera=0;
   const dias=j.d.slice(0,7).map(d=>{if(!d||typeof d!=='object')return null;const tiempos=!!d.t;
@@ -40,7 +49,7 @@ function leerPaqueteEnlace(code){
         propio={n:pn,m:ENL_TXT(x.p.m,30)||'Abdominales',t:['PESO_REPS','SOLO_REPS','ISOMETRICO'].includes(x.p.t)?x.p.t:'PESO_REPS'};id=idPropio(pn)}
       const it={id,rol:/^[A-Z]$/.test(x.l||'')?x.l:'A',series:ENL_NUM(x.s,1,20,3)};
       if(Array.isArray(x.r)&&x.r.length)it.reps=[ENL_NUM(x.r[0],1,900,8),ENL_NUM(x.r[1]??x.r[0],1,900,12)];
-      if(x.ri!=null)it.rir=ENL_NUM(x.ri,0,10,2);
+      if(x.ri!=null)it.rir=/^\d–\d$/.test(x.ri)?x.ri:String(ENL_NUM(x.ri,0,10,2));
       if(x.de!=null)it.desc=ENL_NUM(x.de,0,900,90);
       if(x.tr!=null)it.trab=ENL_NUM(x.tr,1,900,60);
       if(x.sg)it.seg=true;if(x.ss)it.ss=true;if(propio)it.propio=propio;
@@ -64,22 +73,31 @@ function copiaDeEnlace(o){return o?E.rutinas.filter(r=>r.enlace?.o===o).sort((a,
 /* ── Compartir ── */
 /* Dosier §14 (cambio de cuenta en el mismo dispositivo): el nombre con el que firmas un enlace es tuyo; con otra cuenta en este navegador no aparece. */
 const claveAutorEnlace=()=>'autorEnlace_'+(CUENTA.usuario&&CUENTA.usuario.uid||'local');
-function compartirPorEnlace(r){
+function enviarRutina(r){
   const autorPrevio=leerLS(claveAutorEnlace(),'')||(CUENTA.estado==='demo'?'':String((CUENTA.perfil&&CUENTA.perfil.nombre)||(CUENTA.usuario&&CUENTA.usuario.displayName)||''));
-  const {l:mat}=materialDe({},r);
-  const c=abrirDialogo({titulo:'Compartir por enlace',ancho:'560px',cuerpo:`
-    <p class="tenue">Quien abra el enlace verá «${esc(r.nombre)}» y podrá copiarla en su navegador. Solo va la rutina: días, ejercicios, series, repeticiones y descansos. Ni tus sesiones, ni tus pesos, ni tu cuenta.</p>
-    <div class="campo"><label for="enlAutor">Tu nombre, como autor</label><input id="enlAutor" maxlength="40" autocomplete="nickname" value="${esc(autorPrevio)}" placeholder="Por ejemplo, Carlos · entrenador"></div>
-    <div class="campo"><label for="enlNota">Una nota para quien la reciba (opcional)</label><textarea class="input" id="enlNota" maxlength="200" rows="2" placeholder="Por ejemplo: «Descansa 2 min en los básicos»"></textarea></div>
-    ${mat.length?`<p class="tenue enl-mat"><b>Material:</b> ${esc(mat.join(', '))}</p>`:''}
-    <p class="nota">Si cambias la rutina, comparte el enlace otra vez: quien ya la copió verá qué ha cambiado y decidirá si quiere la versión nueva.</p>`,
-    pie:`${navigator.share?`<button class="btn btn-sec btn-peq" type="button" id="enlShare">Compartir…</button>`:''}<button class="btn btn-pri btn-peq" type="button" id="enlOk">${svg('enlace',2)}Copiar enlace</button>`});
+  const c=abrirDialogo({titulo:'Compartir rutina',ancho:'520px',cuerpo:`
+    <div class="env-ops"><button class="btn btn-pri" type="button" data-e="wa">WhatsApp</button><button class="btn btn-sec" type="button" data-e="enlace">Copiar enlace</button><button class="btn btn-sec" type="button" data-e="imagen">Imagen</button><button class="btn btn-sec" type="button" data-e="papel">Imprimir</button></div>
+    <div class="campo"><label for="enlNota">Una nota para quien la reciba (opcional)</label><textarea class="input" id="enlNota" maxlength="200" rows="2" placeholder="Descansa 2 min en los básicos"></textarea></div>
+    <div class="campo"><label for="enlAutor">Tu nombre (opcional)</label><input id="enlAutor" maxlength="40" autocomplete="nickname" value="${esc(autorPrevio)}"></div>
+    <p class="nota">Quien la abra ve los ejercicios y puede copiarla. Tus pesos y tu cuenta no van.</p>`});
   const url=()=>{const a=$('#enlAutor',c).value,n=$('#enlNota',c).value;guardarLS(claveAutorEnlace(),ENL_TXT(a,40));return urlEnlace(paqueteEnlace(r,a,n))};
-  $('#enlOk',c).onclick=()=>{const u=url();
-    const ok=()=>{cerrarDialogo();toast('Enlace copiado. Quien lo abra podrá ver la rutina y copiarla')};
-    try{navigator.clipboard.writeText(u).then(ok,()=>prompt('Copia el enlace:',u))}catch(e){prompt('Copia el enlace:',u)}};
-  if(navigator.share)$('#enlShare',c).onclick=()=>{navigator.share({title:r.nombre,text:`Rutina «${r.nombre}» en Nefralis`,url:url()}).then(()=>cerrarDialogo(),()=>{})};
-  setTimeout(()=>$('#enlAutor',c)?.focus(),60);
+  c.onclick=async e=>{const k=e.target.closest('[data-e]')?.dataset.e;if(!k)return;
+    if(k==='papel'){const n=$('#enlNota',c).value;cerrarDialogo();imprimirRutina(r,ENL_TXT(n,200));return}
+    if(k==='imagen'){cerrarDialogo();toast('Preparando la imagen…');tarjetaRutina(r).then(cv=>compartirImagen(cv,'nefralis-rutina.png'));return}
+    /* la ventana se abre antes de esperar al enlace: si no, el navegador la toma por una emergente y la bloquea */
+    const v=k==='wa'?open('about:blank','_blank'):null,u=await url();
+    if(k==='wa'){const w='https://wa.me/?text='+encodeURIComponent(`${r.nombre}\n${u}`);if(v){v.opener=null;v.location.href=w}else location.href=w;cerrarDialogo();return}
+    const ok=()=>{cerrarDialogo();toast('Enlace copiado. Pégalo donde quieras')};
+    try{navigator.clipboard.writeText(u).then(ok,()=>prompt('Copia el enlace:',u))}catch(x){prompt('Copia el enlace:',u)}};
+}
+/* ── En papel: una hoja por rutina, con hueco para apuntar los pesos de cuatro semanas ── */
+function imprimirRutina(r,nota){
+  $('#hoja')?.remove();const h=document.createElement('section');h.id='hoja';
+  h.innerHTML=`<header><h1>${esc(r.nombre)}</h1><p>Nefralis</p></header>${nota?`<p>${esc(nota)}</p>`:''}${r.dias.map(d=>`<table><caption>${esc(d.nombre)}${d.dia!=null&&r.dias.length>1?` <small>${DIAS_LARGO[d.dia]}</small>`:''}</caption>
+    <thead><tr><th>Ejercicio</th><th>${d.tiempos?'Rondas':'Series'}</th><th>Descanso</th>${[1,2,3,4].map(n=>`<th>Semana ${n}</th>`).join('')}</tr></thead>
+    <tbody>${d.ejs.map(x=>`<tr><th>${esc(nombreEjEnl(x))}</th><td>${d.tiempos?rondasTxt(x):repsTxt(x)}</td><td>${x.desc?tLargo(x.desc):''}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>`).join('')}
+    <p class="pie-hoja">En cada semana, apunta el peso y las repeticiones. Cuando completes todas las series con las repeticiones más altas, sube el peso.</p>`;
+  document.body.append(h);addEventListener('afterprint',()=>h.remove(),{once:true});setTimeout(()=>print(),60);
 }
 
 /* ── Abrir un enlace ── */
@@ -88,24 +106,17 @@ function verEnlaceRutina(P){
   const previa=mia?null:copiaDeEnlace(P.o);
   const dif=previa&&Array.isArray(previa.enlace.base)?difPlantilla(previa.enlace.base,fotoPaquete(P)):null;
   const tmp={dias:P.dias.map(d=>({ejs:d.ejs}))};const {l:mat,dudas}=materialDe({},tmp);
-  const nEj=P.dias.reduce((a,d)=>a+d.ejs.length,0);
   let estado='';
   if(mia)estado=`<p class="nota enl-estado">Este enlace es de tu rutina «${esc(mia.nombre)}». Así la verá quien lo abra.</p>`;
   else if(previa&&dif.igual)estado=`<p class="nota enl-estado">Ya tienes esta versión: «${esc(previa.nombre)}», copiada el ${fechaEnl(previa.enlace.en)}.</p>`;
   else if(previa)estado=`<div class="enl-estado enl-nueva"><p><b>Ya copiaste una versión de esta rutina</b> («${esc(previa.nombre)}», del ${fechaEnl(previa.enlace.f)}). ${P.f>=previa.enlace.f?'Esta es más reciente':'Ojo: este enlace es más antiguo que tu copia'}. Lo que cambia frente a la tuya:</p>${htmlDifPlantilla(dif)}<p class="tenue">Tu copia no se toca: si la copias, entra como otra rutina.</p></div>`;
   const c=abrirDialogo({titulo:esc(P.n),ancho:'640px',cuerpo:`
-    <p class="enl-de">${svg('enlace',2)}<span>Compartida por <b>${esc(P.a||'alguien que no puso su nombre')}</b> · ${P.f?fechaEnl(P.f):'sin fecha'}</span></p>
-    <p class="tenue enl-aviso-nombre">El nombre lo escribió quien compartió el enlace: Nefralis no lo ha comprobado.</p>
+    <p class="enl-de"><span>${P.a?`De <b>${esc(P.a)}</b>`:'Sin firmar'}${P.f?` · ${fechaEnl(P.f)}`:''}</span></p>
     ${P.t?`<blockquote class="enl-nota">«${esc(P.t)}»</blockquote>`:''}
     ${estado}
-    <dl class="pl-ficha">
-      <div><dt>Qué es</dt><dd>${P.dias.length} ${P.dias.length===1?'día':'días'} · ${nEj} ejercicios</dd></div>
-      ${mat.length?`<div><dt>Material</dt><dd>${esc(mat.join(', '))}${dudas?' y lo que indique cada ejercicio':''}</dd></div>`:''}
-      <div><dt>Revisión</dt><dd>Rutina de un usuario: no la ha revisado Nefralis ni un profesional.</dd></div>
-      <div><dt>Tu copia</dt><dd>Al copiarla se crea la tuya en este navegador: lo que cambies es tuyo. El enlace no trae el historial de nadie.</dd></div>
-    </dl>
     <div class="enl-dias">${P.dias.map(d=>`<section><h4>${esc(d.n)}${d.tiempos?' <small>por tiempos</small>':''}</h4><ol>${d.ejs.map(x=>`<li><span>${esc(nombreEjEnl(x))}${x.propio?' <small>ejercicio propio</small>':''}</span><b>${repsEnl(x)?`${x.series} × ${esc(String(repsEnl(x)))}`:`${x.series} series`}</b></li>`).join('')}</ol></section>`).join('')}</div>
-    ${P.fuera?`<p class="nota">${P.fuera===1?'1 ejercicio no se reconoce':`${P.fuera} ejercicios no se reconocen`} en esta web y no se copiará${P.fuera===1?'':'n'}.</p>`:''}`,
+    ${P.fuera?`<p class="nota">${P.fuera===1?'1 ejercicio no se reconoce':`${P.fuera} ejercicios no se reconocen`} en esta web y no se copiará${P.fuera===1?'':'n'}.</p>`:''}
+    <p class="nota">${mat.length?`Hace falta: ${esc(mat.join(', ').toLowerCase())}${dudas?' y lo que indique cada ejercicio':''}. `:''}La ha hecho otra persona: Nefralis no la ha revisado.</p>`,
     pie:mia?`<button class="btn btn-sec btn-peq" type="button" data-cerrar>Cerrar</button>`
       :`<button class="btn btn-sec btn-peq" type="button" data-cerrar>Ahora no</button><button class="btn btn-pri btn-peq" type="button" id="enlCopiar">${svg('copiar',2)}${previa&&!dif.igual?'Crear una copia con esta versión':previa?'Copiar otra vez':'Copiar a mis rutinas'}</button>`});
   const b=$('#enlCopiar',c);if(b)b.onclick=()=>{const r=rutinaDePaquete(P);E.rutinas.push(r);if(!E.activa)E.activa=r.id;guardar();cerrarDialogo();
@@ -115,10 +126,10 @@ function origenEnlace(r){
   if(!r.enlace)return '';
   return `<p class="enl-origen">${svg('enlace',2)}<span>De ${esc(r.enlace.a||'un enlace')} · versión del ${fechaEnl(r.enlace.f||r.enlace.en)}</span></p>`}
 
-function abrirEnlaceDeHash(){
+async function abrirEnlaceDeHash(){
   const h=(location.hash||'').slice(1);if(!h.startsWith(ENL_PREFIJO))return;
-  const P=leerPaqueteEnlace(h.slice(ENL_PREFIJO.length));
   history.replaceState(null,'','#rutinas');
+  const P=await leerPaqueteEnlace(h.slice(ENL_PREFIJO.length));
   if(!P){toast('Ese enlace de rutina no se ha podido leer. Pide que te lo vuelvan a mandar entero');return}
   setTimeout(()=>{irSub('mis');verEnlaceRutina(P)},80);
 }

@@ -3,7 +3,6 @@
    cifras claras y una firma discreta NEFRALIS en una esquina. */
 const cargarImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
 /* el lienzo no pasa por el traductor de la página: aquí se traduce texto a texto */
-const enIdioma=s=>window.__nefTr?window.__nefTr(String(s)):String(s);
 const LET={t:'Jost, sans-serif',c:'Roboto, sans-serif'},TINTA='#E7E8EA',TENUE='#A6ABB2',FILETE='#2A2D32',BRONCE='#D9A062';
 function recorta(c,s,w){if(c.measureText(s).width<=w)return s;while(s.length>3&&c.measureText(s+'…').width>w)s=s.slice(0,-1).trimEnd();return s+'…'}
 function escribe(c,s,x,y,{f=LET.c,p=400,t=26,k=TINTA,w=0,der=false}={}){c.font=`${p} ${t}px ${f}`;c.fillStyle=k;c.textAlign=der?'right':'left';c.fillText(w?recorta(c,s,w):s,x,y);const a=c.measureText(s).width;c.textAlign='left';return a}

@@ -6,7 +6,8 @@ Lee datos/alimentos.json, datos/umbrales.json, datos/catalogo.json y datos/extra
 Si la web cambia de dirección (dominio propio), cambia BASE y vuelve a ejecutar.
 Para probar un cambio sin esperar a las 1.138: SOLO="calorias/arroz-blanco/ rutinas/" python herramientas/generar_paginas.py
 """
-import os, json, re, html, shutil, unicodedata, datetime
+import os, json, re, html, shutil, unicodedata, datetime, functools
+from urllib.parse import quote
 
 BASE = 'https://solrak06.github.io/nefralis-web/'
 RAIZ = '/' + BASE.split('/', 3)[3]   # /nefralis-web/: la 404 sale en cualquier dirección y sus enlaces no pueden ser relativos
@@ -27,11 +28,13 @@ cargar = lambda n: json.load(open(os.path.join(web, 'datos', n), encoding='utf8'
 HOY = datetime.date.today().isoformat()
 e = html.escape
 
+@functools.lru_cache(maxsize=None)
 def slug(s):
     s = unicodedata.normalize('NFD', s)
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 may = lambda s: s[:1].upper() + s[1:]
+@functools.lru_cache(maxsize=None)
 def num(x, d=1):
     x = round(float(x), d)
     t = f'{x:.{d}f}'.rstrip('0').rstrip('.') if d else f'{x:.0f}'
@@ -39,25 +42,32 @@ def num(x, d=1):
 n0 = lambda x: num(x, 0)
 
 # ─────────── datos ───────────
-AL = cargar('alimentos.json'); _X = cargar('alimentos_extra.json'); AL += _X['nuevos']; MICRO = _X['micro']; UM = cargar('umbrales.json'); CAT = cargar('catalogo.json'); EXTRA = cargar('extra.json')
+AL = cargar('alimentos.json'); _X = cargar('alimentos_extra.json'); _P = cargar('alimentos_platos.json'); AL += _X['nuevos'] + _P['nuevos']; MICRO = _X['micro'] | _P['micro']; UM = cargar('umbrales.json'); CAT = cargar('catalogo.json'); EXTRA = cargar('extra.json')
 REGRUPO = {'Huevos': 'huevo clara huevo_frito huevo_revuelto',
   'Cereales, pan y féculas': 'avena_cocida pan_centeno tortitas gofre granola tortilla_maiz patata_asada',
   'Verduras': 'coliflor zanahoria_cocida esparragos pimiento_verde espinacas_crudas lechuga_iceberg col remolacha',
   'Pescado y marisco': 'trucha tilapia calamares mejillones pulpo', 'Carnes y aves': 'carne_picada_magra pavo_picado pollo_picado',
   'Lácteos': 'yogur_desnatado kefir parmesano feta queso_cabra queso_crema',
-  'Dulces, bebidas y otros': 'chocolate_leche crema_cacao bebida_soja bebida_almendra patatas_chips salsa_tomate',
   'Frutos secos y grasas': 'anacardos pistachos chia pipas'}
 reg = {i: g for g, ids in REGRUPO.items() for i in ids.split()}
-ORDEN_G = ['Carnes y aves', 'Pescado y marisco', 'Huevos', 'Lácteos', 'Cereales, pan y féculas', 'Legumbres', 'Verduras', 'Frutas',
-           'Frutos secos y grasas', 'Dulces, bebidas y otros', 'Comida rápida y preparados', 'Platos españoles']
+ORDEN_G = ['Carnes y aves', 'Pescado y marisco', 'Huevos', 'Lácteos', 'Cereales, pan y féculas', 'Legumbres', 'Verduras', 'Frutas', 'Frutos secos y grasas',
+           'Platos caseros', 'Cocina del mundo', 'Comida rápida y preparados', 'Dulces y postres', 'Bebidas', 'Salsas, especias y otros']
 usados = set()
 for a in AL:
-    a['gr'] = reg.get(a['id'], 'Platos españoles' if a['gr'] == 'Platos' else a['gr'])
+    c = _P['cambios'].get(a['id'], {})   # retoques de herramientas/alimentos_ajustes.txt
+    a['gr'] = c.get('gr') or reg.get(a['id'], 'Platos caseros' if a['gr'] == 'Platos' else a['gr'])
+    for q in ('u', 'ra', 'fdc', 'usda', 'k', 'p', 'h', 'g'):
+        if q in c: a[q] = c[q]
+    a.setdefault('ra', 0)
+    # sin pieza ni ración propia: lo que suele servirse de ese grupo
+    if a['u'] < 20 and not a['ra'] and a['k'] < 450:
+        a['ra'] = {'Carnes y aves': 150, 'Pescado y marisco': 150, 'Verduras': 150, 'Frutas': 150, 'Legumbres': 200, 'Platos caseros': 300, 'Cocina del mundo': 300}.get(a['gr'], 0)
     assert a['gr'] in ORDEN_G, a
-    s = slug(a['n']); assert s not in usados, s; usados.add(s); a['s'] = s
-    a['mi'] = MICRO.get(a['id'], {})
-    a['es'] = a['al'] if a['id'].startswith('x_') else [x for x in a['al'] if not re.fullmatch(r"[a-z' -]+", x) or x in ('pollo','pavo','ternera','cerdo','bistec','solomillo','entrecot','hamburguesa','contramuslo','beicon','panceta','cordero','bacalao','langostinos','camarones','huevo','huevos','claras','leche','yogur','queso','arroz','espaguetis','macarrones','pan','frijoles','potaje','repollo','lombarda','quinua')]
-    a['es'] = [x for x in a['es'] if slug(x) != slug(a['n'])]
+    s = slug(a['n']); assert s not in usados, s; usados.add(s); a['s'] = s   # la dirección no cambia aunque cambie el nombre
+    if 'n' in c: a['al'] = [a['n']] + a['al']; a['n'] = c['n']
+    a['mi'] = c.get('mi') or MICRO.get(a['id'], {})
+    a['es'] = a['al'] if a['id'][:2] in ('x_', 'y_') else [x for x in a['al'] if not re.fullmatch(r"[a-z' -]+", x) or x in ('pollo','pavo','ternera','cerdo','bistec','solomillo','entrecot','hamburguesa','contramuslo','beicon','panceta','cordero','bacalao','langostinos','camarones','huevo','huevos','claras','leche','yogur','queso','arroz','espaguetis','macarrones','pan','frijoles','potaje','repollo','lombarda','quinua')]
+    a['es'] = [x for x in a['es'] if slug(x) != slug(a['n']) and x not in c.get('al-', [])] + [x for x in c.get('al+', []) if x not in a['es']]
 
 ESC, TOP = UM['esc'], UM['top']
 EQ = {'BARRA': 'Barra', 'MANCUERNAS': 'Mancuernas', 'MAQUINA': 'Máquina', 'PESO_CORPORAL': 'Peso corporal', 'POLEA': 'Polea',
@@ -72,17 +82,35 @@ for x in EJ:
     u = UM['u'][x['id']]; x['uh'], x['um'], x['t0'] = u['h'], u['m'], TIPO[x['t']]
 porId = {x['id']: x for x in EJ}
 def ficha(x):
+    if x['id'] in WEB['fi']: return WEB['fi'][x['id']]
     n = slug(x['n']).replace('-', ' ')
     k = next((k for k in CAT['fi'] if k in n), None) or (FAM_FICHA.get(x['f']) if FAM_FICHA.get(x['f']) in CAT['fi'] else None)
     return CAT['fi'][k] if k else None
 PL = EXTRA['pl']
 for p in PL: p['s'] = slug(p['n'])
+# lo que solo tiene la web (herramientas/volcar_web.mjs): ejercicios de gomas, TRX, estiramientos… y sus plantillas ya hechas
+WEB = cargar('web.json')
+EQ.update({'BANDA': 'Goma elástica', 'SUSPENSION': 'TRX o anillas', 'FITBALL': 'Fitball', 'CARDIO': 'Máquina de cardio', 'DISCO': 'Disco', 'BALON': 'Balón medicinal', 'SACO': 'Saco de arena', 'DESLIZ': 'Deslizadores', 'STEP': 'Step', 'RODILLO': 'Rodillo de espuma'})
+_sin = set(WEB['sin'])
+def pag_de(x):
+    """en qué página de material sale un ejercicio de la web"""
+    if x['id'].startswith(('w_pil_', 'w_yoga_')): return 'pilates-y-yoga'
+    if x['f'] == 'estiramiento': return 'estiramientos'
+    if x['m'] == 'Cardio' or x['eq'] == 'CARDIO': return 'cardio'
+    return {'BANDA': 'con-gomas', 'SUSPENSION': 'con-trx', 'KETTLEBELL': 'con-kettlebell', 'FITBALL': 'con-fitball', 'PESO_CORPORAL': 'sin-material', 'MANCUERNAS': 'con-mancuernas', 'BALON': 'con-balon-medicinal', 'SACO': 'con-saco-de-arena'}.get(x['eq'], 'otro-material')
+EX = WEB['ej']
+for x in EX: x['s'] = slug(x['n']); x['ruta'] = f'ejercicios/{pag_de(x)}/#{x["s"]}'
+ruta_ej = {x['id']: f'ejercicios/{x["s"]}/' for x in EJ} | {x['id']: x['ruta'] for x in EX}
+_ya = {p['s'] for p in PL}
+for p in WEB['pl']:
+    p['s'] = slug(p['n']); assert p['s'] not in _ya, p['s']; _ya.add(p['s'])
 porNombreEj = {slug(x['n']): x for x in EJ}
 # v6.5 · El mismo resolutor que la web (resolverNombre y ALIAS de fuente/js/3b_formatos.js): las plantillas
 #   dicen «Press banca» o «Sentadilla» y el catálogo «Press banca con barra». Sin esto, 70 de sus 92 nombres
 #   no enlazaban a su ficha, ni la ficha a sus rutinas. Se lee el ALIAS del propio JS para que no se separen.
 _js_fmt = open(os.path.join(web, 'fuente', 'js', '3b_formatos.js'), encoding='utf8').read()
 ALIAS_WEB = dict(re.findall(r"'([^']+)':'([^']+)'", re.search(r"const ALIAS=\{(.*?)\};", _js_fmt, re.S).group(1)))
+@functools.lru_cache(maxsize=None)
 def norm(t):
     t = unicodedata.normalize('NFD', str(t).lower())
     return ''.join(c for c in t if unicodedata.category(c) != 'Mn')
@@ -99,6 +127,7 @@ def material_por_nombre(nombre):
     # plantilla de calistenia no; su «Sentadilla copa» es con kettlebell y la de «Mancuernas en casa» no.
     x = _porNorm.get(k)
     return 'Peso corporal' if x and x['eq'] == 'PESO_CORPORAL' else None
+@functools.lru_cache(maxsize=None)   # se pregunta lo mismo miles de veces: 90 s sin esto
 def resolver_ej(nombre):
     k = re.sub(r'\s+', ' ', norm(nombre)).strip()
     if not k: return None
@@ -109,7 +138,7 @@ def resolver_ej(nombre):
 
 os.makedirs(os.path.join(web, 'assets', 'datos'), exist_ok=True)
 json.dump({'esc': ESC, 'top': TOP,
-           'al': [{k: a[k] for k in ('id', 's', 'n', 'k', 'p', 'h', 'g', 'u', 'gr')} | {'al': a['es']} for a in AL],
+           'al': [{k: a[k] for k in ('id', 's', 'n', 'k', 'p', 'h', 'g', 'u', 'gr')} | {'al': a['es']} | ({'ra': a['ra']} if a['ra'] else {}) for a in AL],
            'ej': [{'id': x['id'], 's': x['s'], 'n': x['n'], 'm': x['m'], 't': x['t0'], 'h': x['uh'], 'f': x['um']} for x in EJ]},
           open(os.path.join(web, 'assets', 'datos', 'sitio.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 
@@ -118,7 +147,7 @@ _svg = lambda d, w='1.8': f'<svg viewBox="0 0 24 24" fill="none" stroke="current
 NAV = [('calorias', 'Calorías', 'calorias/', '<path d="M12 3c1.5 4.5 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.5 2-5 3-8 .8 2 2 3 3 3-.8-3-.8-4.5.5-6.5Z"/>'),
        ('ejercicios', 'Ejercicios', 'ejercicios/', '<path d="M6 7v10M3.5 9.5v5M18 7v10M20.5 9.5v5M6 12h12"/>'),
        ('rutinas', 'Rutinas', 'rutinas/', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>'),
-       ('atletas', 'Athletes', 'atletas/', '<circle cx="12" cy="14" r="5.5"/><path d="M8.5 9.5 6 3h4l2 5 2-5h4l-2.5 6.5"/>'),
+       ('atletas', 'Deportes', 'atletas/', '<circle cx="12" cy="14" r="5.5"/><path d="M8.5 9.5 6 3h4l2 5 2-5h4l-2.5 6.5"/>'),
        ('app', 'La app', '#app', '<path d="M8 2.5h8A1.500 1.500 0 0 1 17.500 4v16a1.500 1.500 0 0 1-1.500 1.500H8A1.500 1.500 0 0 1 6.500 20V4A1.500 1.500 0 0 1 8 2.500ZM10.500 18.500h3"/>')]
 LUPA = _svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', '2')
 PIE = [('#app', 'La app'), ('aprende/', 'Aprende'), ('#taller', 'Taller'), ('#marca', 'La marca'), ('planes/', 'Precios'), ('entrenadores/', 'Entrenadores'), ('gimnasios/', 'Gimnasios'), ('#versiones', 'Versiones'), ('#privacidad', 'Privacidad')]
@@ -133,6 +162,14 @@ def pieza(f, w=1248, h=832):
     """la pieza tallada de cada sección (assets/luz), a la derecha de la cabecera"""
     dos = f' srcset="{{R}}assets/luz/{f}-m.webp 800w,{{R}}assets/luz/{f}.webp 1248w" sizes="(max-width:800px) 260px,1248px"' if w == 1248 else ''   # copia de 800 px para el móvil
     return f'<img class="pieza" src="{{R}}assets/luz/{f}.webp"{dos} alt="" width="{w}" height="{h}" fetchpriority="high">'
+# la pieza de cada grupo de alimentos (la misma de las losas de Calorías: EXPL_GRUPOS en 9y_calorias.js)
+# platos con figura propia: por cómo empieza el nombre. Los demás, la de su grupo
+PIEZA_NOMBRE = [('taza', r'(café|té|capuchino|cortado|infusi|manzanilla|chocolate caliente|leche con cacao|matcha)\b(?!.*(en polvo|instantáneo|soluble))'), ('helado', r'(helado|sorbete|polo de|granizado|cucurucho|bombón helado|yogur helado|sándwich de helado)'),
+  ('bocadillo', r'(bocadillo|s[aá]ndwich|panini|montadito|mollete|perrito|pepito|kebab en|d[uü]r[uü]m|shawarma|gyros)'), ('pizza', r'(pizza|calzone)'),
+  ('tarta', r'(tarta|bizcocho|cheesecake|brownie|tiramis|pastel de (?!carne|pollo|ternera|pescado|atún|verdura|patata|cangrejo))'),
+  ('cuenco', r'(sopa|crema de (?!cacao|cacahuete|almendra|queso|leche|licor|anacardo|avellana|sésamo|coco|orujo|whisky|cheddar)|puré|gazpacho|salmorejo|ajoblanco|vichy|caldo|consomé|arroz con leche(?! de)|natillas|flan|pud[ií]n|yogur|gelatina|mousse|cuajada|porridge|gachas|muesli|compota|crema catalana|chili\b(?! en polvo))')]
+pieza_de = lambda a: next((p for p, r in PIEZA_NOMBRE if re.match(r, a['n'].lower())), PIEZA_GR[a['gr']])
+_LOSAS_GR = {g: (c, f) for g, c, f in re.findall(r"\['([^']+)','([^']+)','(\w+)'\]", re.search(r'EXPL_GRUPOS=(.*?);\n', open(os.path.join(web, 'fuente', 'js', '9y_calorias.js'), encoding='utf8').read(), re.S)[1])}; PIEZA_GR = {g: f for g, (c, f) in _LOSAS_GR.items()}
 CUERPO = json.loads(open(os.path.join(web, 'fuente', 'js', '5c_cuerpo.js'), encoding='utf8').read().split('const CUERPO=', 1)[1].strip().rstrip(';'))
 def estatua(m=''):
     """la estatua, encuadrada en el músculo y con la luz sobre él; sin músculo, el torso apagado"""
@@ -146,10 +183,11 @@ def estatua(m=''):
     im = lambda a, x, y, w, h: f'<image href="{{R}}assets/cuerpo/g/{a}.webp" x="{x}" y="{y}" width="{w}" height="{h}"/>'
     return (f'<svg class="pieza s-est" viewBox="{512 - lado // 2} {y0} {lado} {lado}" aria-hidden="true"><g{" opacity=.5" if luz else ""}>{im(cara, 0, 0, 1024, 1536)}</g>'
             + ''.join(im(*i) for i in luz) + '</svg>')
-def cab(h1, lead='', lado='', mas='', cl='', pz='', junto=''):
-    """cabecera con su pieza (pz). Si hay herramienta (lado), va en un panel a la derecha y lo primero que se lee (junto), a su izquierda"""
-    txt = f'<h1{f" class={cl}" if cl else ""}>{h1}</h1>' + (f'<p class="s-lead">{lead}</p>' if lead else '') + mas
-    return (f'<section class="s-cab sala">{pz}<div class="wrap">{{MIGAS}}<div class="s-tit">{txt}</div></div></section>\n'
+def cab(h1, lead='', lado='', mas='', cl='', pz='', junto='', pide=''):
+    """cabecera con su pieza (pz). Si hay herramienta (lado), va en un panel a la derecha y lo primero que se lee (junto), a su izquierda.
+    pide: el campo donde se escribe, justo debajo del título; el resultado sale debajo y lo demás, al bajar"""
+    txt = f'<h1{f" class={cl}" if cl else ""}>{h1}</h1>' + (f'<p class="s-lead">{lead}</p>' if lead else '') + pide + mas
+    return (f'<section class="s-cab sala{" s-pide" if pide else ""}">{pz}<div class="wrap">{{MIGAS}}<div class="s-tit">{txt}</div></div></section>\n'
             + (f'<div class="wrap s-dos"><aside class="lado">{lado}</aside><div class="s-iz">{junto}</div></div>\n' if lado else ''))
 def sec(h2, cuerpo, intro='', ident=''):
     return (f'<section class="s-sec"{f" id={ident}" if ident else ""}><div class="wrap"><div class="s-par"><header><h2>{h2}</h2>{f"<p>{intro}</p>" if intro else ""}</header>'
@@ -161,10 +199,10 @@ def tabla(cab_, filas, atr=''):
 def filas(items):
     """filas que llevan a otra página: [(dirección, título, texto, dato)]"""
     return '<ul class="s-filas">' + ''.join(f'<li><a href="{{R}}{h}"><b>{e(t)}</b><span>{e(d)}</span>{f"<small>{m}</small>" if m else ""}</a></li>' for h, t, d, m in items) + '</ul>'
-def directorio(ident, grupos, vacio, buscar):
+def directorio(ident, grupos, vacio, buscar, piezas=None):
     """un grupo cada vez (sitio.js); al escribir en el buscador se mira en todos. grupos: [(id, título, cuántos, extra, html)]"""
-    return (f'<label class="al-busca"><span class="s-salto">{buscar[0]}</span>{LUPA}<input type="search" placeholder="{buscar[1]}" autocomplete="off" data-filtra="{ident}"></label>'
-            f'<div class="con-indice s-dir" id="{ident}"><div class="indice-t" role="tablist">' + ''.join(f'<button type="button" role="tab" aria-selected="{str(not i).lower()}" data-grupo="{g[0]}">{e(g[1])}</button>' for i, g in enumerate(grupos)) + '</div><div>'
+    return ((f'<label class="al-busca"><span class="s-salto">{buscar[0]}</span>{LUPA}<input type="search" placeholder="{buscar[1]}" autocomplete="off" data-filtra="{ident}"></label>' if buscar else '')
+            + f'<div class="con-indice s-dir{" en-losas" if piezas else ""}" id="{ident}"><div class="indice-t{" metopas losas" if piezas else ""}" role="tablist">' + ''.join(f'<button type="button" role="tab" aria-selected="{str(not i).lower()}" data-grupo="{g[0]}">' + (f'<img src="{{R}}assets/luz/f/{piezas[g[1]][1]}.webp" alt="" width="300" height="300" loading="lazy"><b>{e(piezas[g[1]][0])}</b>' if piezas else e(g[1])) + '</button>' for i, g in enumerate(grupos)) + '</div><div>'
             + ''.join(f'<section class="s-grupo" id="{i}"><h3>{e(t)} <span>{n}</span>{x}</h3><div class="s-rejilla">{h}</div></section>' for i, t, n, x, h in grupos) + f'<p class="al-vacio" hidden>{vacio}</p></div></div>')
 # ruta completa y no relativa: un url() dentro de una variable se resuelve desde la hoja de estilos (assets/), no desde la página
 macros = lambda p, h, g, nombre: (lambda t, v: f'<div class="macros" role="img" aria-label="Reparto de las calorías de {e(nombre)}: {v[0]} % proteína, {v[1]} % hidratos y {v[2]} % grasa">' + ''.join(f'<i class="{c}" style="flex-grow:{x}"></i>' for c, x in zip('phg', v) if x) + '</div>')(0, [round(x / ((p * 4 + h * 4 + g * 9) or 1) * 100) for x in (p * 4, h * 4, g * 9)])
@@ -184,6 +222,7 @@ def nombrar_tablas(h):
     return re.sub('aria-label="Tabla"', pon, h)
 def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
     """ruta: 'calorias/pollo/' (acaba en /). Escribe ruta/index.html."""
+    if SOLO and ruta not in SOLO: return
     r = '../' * ruta.count('/')
     cuerpo = nombrar_tablas(cuerpo)
     url = BASE + ruta
@@ -292,12 +331,12 @@ RANKINGS = [
   ('Magnesio', lambda a: n0(a['mi']['mg']) + ' mg'), 'Ordenados por miligramos de magnesio en 100 g de alimento.'),
  ('alimentos-con-vitamina-c', 'Alimentos con vitamina C', 'Alimentos con más vitamina C por 100 g', lambda a: -a['mi'].get('vc', 0), lambda a: a['mi'].get('vc', 0) > 0,
   ('Vitamina C', lambda a: num(a['mi']['vc']) + ' mg'), 'Ordenados por miligramos de vitamina C en 100 g de alimento.'),
- ('alimentos-con-menos-azucar', 'Dulces y bebidas: cuánto azúcar tienen', 'Azúcar de dulces, bebidas y salsas por 100 g', lambda a: -a['mi'].get('az', 0), lambda a: a['gr'] == 'Dulces, bebidas y otros' and 'az' in a['mi'],
+ ('alimentos-con-menos-azucar', 'Dulces y bebidas: cuánto azúcar tienen', 'Azúcar de dulces, bebidas y salsas por 100 g', lambda a: -a['mi'].get('az', 0), lambda a: a['gr'] in ('Dulces y postres', 'Bebidas', 'Salsas, especias y otros') and 'az' in a['mi'],
   ('Azúcares', lambda a: num(a['mi']['az']) + ' g'), 'Gramos de azúcares en 100 g de dulces, bebidas y salsas, de más a menos.'),
  ('alimentos-ricos-en-hidratos', 'Alimentos ricos en hidratos', 'Alimentos con más hidratos de carbono por cada 100 g', lambda a: -a['h'], lambda a: a['h'] > 0, None,
   'Ordenados por gramos de hidratos de carbono en 100 g.'),
 ]
-FUENTE = 'Valores por 100 g de alimento tal y como se come. Fuente: USDA FoodData Central, conjunto SR Legacy (dominio público). Los platos preparados se calculan con una receta tipo y son orientativos.'
+FUENTE = 'Valores por 100 g de alimento tal y como se come. Fuente: USDA FoodData Central, conjuntos SR Legacy y FNDDS (dominio público). Las recetas caseras se calculan con una receta tipo y son orientativas.'
 
 # % de la ingesta de referencia de un adulto (Reglamento UE 1169/2011, anexo XIII; fibra: 25 g/día, EFSA)
 VR = {'fi': 25, 'az': 90, 'sat': 20, 'pot': 2000, 'ca': 800, 'fe': 14, 'mg': 375, 'vc': 80, 'sal': 6}
@@ -316,15 +355,20 @@ def mins(kcal, met, kg=70):
     m = max(1, round(kcal / (met * 3.5 * kg / 200)))
     return f'{m} min' if m < 60 else f'{m // 60} h {m % 60:02d} min'
 CLASIF = [(f'calorias/{x[0]}/', x[1]) for x in RANKINGS]
+# el pan va en rebanadas y el queso o el jamón, en lonchas (igual que unidadDe en sitio.js)
+def unidad_de(s):
+    if re.match(r'pan-(?!de-pita|de-hamburguesa|bao|naan)', s): return 'rebanada', 'rebanadas'
+    return ('loncha', 'lonchas') if re.search(r'lonchas|^jamon-cocido', s) else ('unidad', 'unidades')
+POR_N = {a['n']: a for a in AL}
 def densidad(k): return 'muy bajo en calorías' if k < 60 else 'bajo en calorías' if k < 150 else 'de densidad calórica media' if k < 300 else 'muy denso en calorías'
 for a in AL:
-    N = may(a['n']); k, p, h, g, u = a['k'], a['p'], a['h'], a['g'], a['u']
+    N = may(a['n']); k, p, h, g, u = a['k'], a['p'], a['h'], a['g'], a['u']; U1, U2 = unidad_de(a['s'])
     tot = (p * 4 + h * 4 + g * 9) or 1
     pct = {'proteína': p * 4 / tot * 100, 'hidratos': h * 4 / tot * 100, 'grasa': g * 9 / tot * 100}
     domina = max(pct, key=pct.get)
     pk = p / k * 100 if k else 0
     prot_txt = ('es una fuente de proteína muy densa' if pk >= 10 else 'es una buena fuente de proteína' if pk >= 5 else 'aporta poca proteína para sus calorías')
-    cant = [(f'{c} g', c) for c in (50, 100, 150, 200)] + ([(f'1 unidad <small>({n0(u)} g)</small>', u), (f'2 unidades <small>({n0(u * 2)} g)</small>', u * 2)] if u else [])
+    cant = [(f'{c} g', c) for c in (50, 100, 150, 200)] + ([(f'1 {U1} <small>({n0(u)} g)</small>', u), (f'2 {U2} <small>({n0(u * 2)} g)</small>', u * 2)] if u else [(f'1 ración <small>({n0(a["ra"])} g)</small>', a['ra'])] if a['ra'] not in (0, 50, 100, 150, 200) else [])
     cant_filas = ''.join(f'<tr><td>{et}</td><td>{n0(k * c / 100)}</td><td>{num(p * c / 100)} g</td><td>{num(h * c / 100)} g</td><td>{num(g * c / 100)} g</td></tr>' for et, c in cant)
     mi = a['mi']
     FM = [('fi', 'Fibra', 'g', 1), ('az', 'Azúcares', 'g', 1), ('sat', 'Grasas saturadas', 'g', 1), ('col', 'Colesterol', 'mg', 0), ('na', 'Sodio', 'mg', 0),
@@ -335,13 +379,20 @@ for a in AL:
         fm = ''.join(f'<tr><td>{t}</td><td>{num(mi[c], d)} {un}</td>{vr(c, mi[c])}' + (f'<td>{num(mi[c] * u / 100, d)} {un}</td>' if u else '') + '</tr>' for c, t, un, d in FM if c in mi)
         if 'na' in mi: fm += f'<tr><td>Sal (equivalente)</td><td>{num(mi["na"] * 2.5 / 1000, 2)} g</td>{vr("sal", mi["na"] * 2.5 / 1000)}' + (f'<td>{num(mi["na"] * 2.5 / 1000 * u / 100, 2)} g</td>' if u else '') + '</tr>'
         if mi.get('alc'): fm += f'<tr><td>Alcohol</td><td>{num(mi["alc"])} g</td><td></td>' + ('<td></td>' if u else '') + '</tr>'
-        mas = sec(f'Fibra, azúcares, sal y minerales de {e(a["n"])}', tabla(f'<th>Nutriente</th><th>Por 100 g</th><th><abbr title="Porcentaje de la ingesta de referencia de un adulto">% VR</abbr></th>{"<th>Por unidad</th>" if u else ""}', fm) +
+        mas = sec(f'Fibra, azúcares, sal y minerales de {e(a["n"])}', tabla(f'<th>Nutriente</th><th>Por 100 g</th><th><abbr title="Porcentaje de la ingesta de referencia de un adulto">% VR</abbr></th>{"<th>Por " + U1 + "</th>" if u else ""}', fm) +
                '<p class="nota">% VR: parte de la ingesta diaria de referencia de un adulto que cubren 100 g (Reglamento UE 1169/2011; fibra, 25 g al día según la EFSA). En azúcares, grasas saturadas y sal es un máximo orientativo, no un objetivo.</p>')
+    receta = ''
+    if a.get('usda', '').startswith('receta tipo: '):
+        ing = [x.split(' ', 1) for x in a['usda'][13:].split(' + ')]
+        tot_r = sum(float(x) for x, _ in ing)
+        receta = sec('Con qué receta está calculado', tabla('<th>Ingrediente</th><th>Gramos</th><th>kcal</th>', ''.join(
+            f'<tr><td>{f"""<a href="{{R}}calorias/{POR_N[q]["s"]}/">{e(may(q))}</a>""" if q in POR_N else e(may(q))}</td><td>{num(float(gr))} g</td><td>{n0(POR_N[q]["k"] * float(gr) / 100) if q in POR_N else 0}</td></tr>' for gr, q in ing)
+            + f'<tr class="tot"><td>Total</td><td>{num(tot_r)} g</td><td>{n0(k * tot_r / 100)}</td></tr>'))
     kr = k * racion / 100
-    rtxt = f'1 unidad de {a["n"]}' if u else f'100 g de {a["n"]}'
+    rtxt = f'1 {U1} de {a["n"]}' if u else f'100 g de {a["n"]}'
     quemar = ''
     if kr >= 5:
-        quemar = sec(f'¿Cuánto ejercicio hace falta para quemar {e(rtxt)}?',
+        quemar = sec('¿Cuánto ejercicio hace falta para quemarlas?',
                   f'<div class="s-quemar" data-quemar data-k="{k}" data-u="{u}" data-n="{e(a["n"])}"><p class="s-quemar-t"><b data-q-kcal>{n0(kr)} kcal</b> <span data-q-de>tiene {e(rtxt)}{f" ({n0(u)} g)" if u else ""}. Para gastarlas hacen falta, más o menos:</span></p>'
                   '<div class="s-quemar-f">' + ''.join(f'<div class="s-quemar-a">{_svg(ic, "1.7")}<b data-met="{met}">{mins(kr, met)}</b><span>{act}</span><small>{det}</small></div>' for act, det, met, ic in ACT) + '</div></div>'
                   '<p class="nota">Estimación del gasto total para una persona de <span data-q-pc>70</span> kg, con los valores MET del Compendio de Actividades Físicas.</p>')
@@ -349,7 +400,7 @@ for a in AL:
     pos = grupo.index(a) + 1
     pares = [(f'¿Cuántas calorías tienen 100 g de {a["n"]}?', f'100 g de {a["n"]} tienen {n0(k)} kcal, con {num(p)} g de proteína, {num(h)} g de hidratos de carbono y {num(g)} g de grasa.')]
     if u:
-        pares.append((f'¿Cuántas calorías tiene 1 unidad de {a["n"]}?', f'Una unidad de {a["n"]} pesa unos {n0(u)} g y aporta {n0(k * u / 100)} kcal y {num(p * u / 100)} g de proteína. Dos unidades: {n0(k * u / 50)} kcal.'))
+        pares.append((f'¿Cuántas calorías tiene 1 {U1} de {a["n"]}?', f'Una {U1} de {a["n"]} pesa unos {n0(u)} g y aporta {n0(k * u / 100)} kcal y {num(p * u / 100)} g de proteína. Dos {U2}: {n0(k * u / 50)} kcal.'))
     pares.append((f'¿Cuánta proteína tiene {a["n"]}?', f'{N} tiene {num(p)} g de proteína por cada 100 g, es decir, {num(pk)} g de proteína por cada 100 kcal: {prot_txt}.'))
     if 'fi' in mi and 'az' in mi:
         pares.append((f'¿Cuánta fibra y cuánto azúcar tiene {a["n"]}?', f'Por cada 100 g, {a["n"]} tiene {num(mi["fi"])} g de fibra y {num(mi["az"])} g de azúcares' + (f', además de {n0(mi["na"])} mg de sodio ({num(mi["na"] * 2.5 / 1000, 2)} g de sal).' if 'na' in mi else '.')))
@@ -359,22 +410,25 @@ for a in AL:
     fq, fld = faq(pares)
     # la comparativa enseña los 11 más cercanos en calorías; el grupo entero está en el índice
     ini = max(0, min(pos - 6, len(grupo) - 11)); cerca = grupo[ini:ini + 11]
-    cuerpo = (cab(f'{e(N)}: <em class="s-kcal">{n0(k)} kcal</em>',
-                  f'Calorías y macros de <b>{e(a["n"])}</b> por 100 g: <b>{num(p)} g</b> de proteína, <b>{num(h)} g</b> de hidratos y <b>{num(g)} g</b> de grasa.',
-                  f'<div data-w="gramos" data-n="{e(a["n"])}" data-k="{k}" data-p="{p}" data-h="{h}" data-g="{g}" data-u="{u}"></div>', pz=pieza('bodegon'), cl='s-al', mas=
+    # un plato se busca entero: primero la ración y después los 100 g; un alimento suelto, al revés
+    gr1 = u if u >= 20 else a['ra']; de1 = f'por {U1 if u >= 20 else "ración"} de {n0(gr1)} g'
+    plato_ = a['gr'] in ('Platos caseros', 'Cocina del mundo', 'Comida rápida y preparados') and gr1 not in (0, 100)
+    cuerpo = (cab(f'{e(N)}: <em class="s-kcal">{n0(k * gr1 / 100)} kcal <small>{de1}</small></em>' if plato_ else f'{e(N)}: <em class="s-kcal">{n0(k)} kcal <small>por 100 g</small></em>',
+                  (f'Son <b>{n0(k)} kcal</b> por cada 100 g, con ' if plato_ else f'{"Una " + U1 if u >= 20 else "Una ración"} de {n0(gr1)} g tiene <b>{n0(k * gr1 / 100)} kcal</b>.</p><p class="s-lead">' if gr1 not in (0, 100) else '') + ('' if plato_ else f'Por 100 g de <b>{e(a["n"])}</b>: ') + f'<b>{num(p)} g</b> de proteína, <b>{num(h)} g</b> de hidratos y <b>{num(g)} g</b> de grasa.',
+                  f'<div data-w="gramos" data-id="{a["id"]}" data-s="{a["s"]}" data-n="{e(a["n"])}" data-k="{k}" data-p="{p}" data-h="{h}" data-g="{g}" data-u="{u}" data-ra="{a["ra"]}"></div>', pz=pieza('g-' + pieza_de(a), 960, 960), cl='s-al', mas=
                   ('<p class="s-alias"><span>También:</span> ' + ', '.join(f'<span>{e(x)}</span>' for x in a["es"][:5]) + '</p>') if a["es"] else '', junto=
         sec('Valor nutricional por 100 g',
             f'<div class="s-nutri">{macros(p, h, g, a["n"])}<div class="s-mac">' + ''.join(f'<div class="{c}"><b>{num(v)} g</b><span>{t}</span><small>{n0(pct[q])} % <span>de las calorías</span></small></div>' for c, v, t, q in (('p', p, 'Proteína', 'proteína'), ('h', h, 'Hidratos', 'hidratos'), ('g', g, 'Grasa', 'grasa'))) + '</div>'
             f'<div class="s-prosa"><p><b>{e(N)}</b> es {densidad(k)} y {prot_txt}: <b>{num(pk)} g de proteína por cada 100 kcal</b>. La mayor parte de su energía viene de {"la" if domina != "hidratos" else "los"} {domina} ({n0(pct[domina])} %).</p></div></div>')
       + sec(f'Calorías de {e(a["n"])} según la cantidad', tabla('<th>Cantidad</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th>', cant_filas)
-            + f'<p class="nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f"""Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> (SR Legacy, dominio público)."""}</p>'))
-      + mas + quemar + ANUNCIO
+            + f'<p class="nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f"""Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> ({"FNDDS" if a["fdc"] > 2000000 else "SR Legacy"}, dominio público)."""}</p>'))
+      + receta + mas + quemar + ANUNCIO
       + sec(f'{e(a["gr"])}: comparativa', tabla_al(cerca, yo=a) + enlaces([(f'calorias/#{slug(a["gr"])}', f'{a["gr"]} ({len(grupo)})')]),
             f'Por 100 g, de menos a más calorías. Ocupa el puesto {pos} de {len(grupo)}.')
       + fq
       + sec('Clasificaciones', enlaces(CLASIF)))
     pagina(f'calorias/{a["s"]}/', 'calorias', f'{N}: calorías y macros por 100 g | Nefralis',
-           f'{N}: {n0(k)} kcal por 100 g, {num(p)} g de proteína, {num(h)} g de hidratos y {num(g)} g de grasa. Calcula las calorías de tu ración' + (f' o por unidad ({n0(k * u / 100)} kcal).' if u else '.'),
+           f'{N}: {n0(k)} kcal por 100 g, {num(p)} g de proteína, {num(h)} g de hidratos y {num(g)} g de grasa. Calcula las calorías de tu ración' + (f' o por {U1} ({n0(k * u / 100)} kcal).' if u else '.'),
            cuerpo, [('Calorías', 'calorias/'), (N, f'calorias/{a["s"]}/')], [fld])
 
 for s, corto, titulo, clave, filtro, extra, intro in RANKINGS:
@@ -385,16 +439,15 @@ for s, corto, titulo, clave, filtro, extra, intro in RANKINGS:
            cuerpo, [('Calorías', 'calorias/'), (corto, f'calorias/{s}/')])
 
 fq, fld = faq([
- ('¿De dónde salen los datos?', 'De USDA FoodData Central (conjunto SR Legacy), una base de datos pública del Departamento de Agricultura de Estados Unidos. Son los mismos valores que usa la app de Nefralis. Los platos españoles se calculan con una receta tipo y son orientativos.'),
+ ('¿De dónde salen los datos?', 'De USDA FoodData Central (conjuntos SR Legacy y FNDDS), la base de datos pública del Departamento de Agricultura de Estados Unidos. Las recetas caseras se calculan sumando sus ingredientes y son orientativas.'),
  ('¿Los valores son en crudo o cocinado?', 'Del alimento tal y como se come: el arroz, la pasta, la carne o las legumbres aparecen ya cocinados, porque es lo que pesas en el plato.'),
  ('¿Cómo se calculan mis calorías diarias?', 'Con la fórmula de Mifflin-St Jeor para el metabolismo basal, multiplicada por tu nivel de actividad. Para perder peso se resta un 15 % y para ganar se suma un 10 %. Es una estimación de partida: ajústala según cómo cambie tu peso.'),
  ('¿Necesito cuenta?', 'No. Todo funciona sin registrarte y lo que apuntas se queda en tu navegador. Si quieres llevar tus comidas cada día, con foto y con tu historial, eso lo hace la app.')])
 pagina('calorias/', 'calorias', 'Calorías y macros de los alimentos: tabla y calculadora | Nefralis',
-       f'Tabla de calorías de {len(AL)} alimentos y platos españoles con proteína, hidratos y grasa. Suma tu comida, calcula tus calorías diarias y tus macros. Sin cuenta.',
-       cab('Calorías y macros de <em>lo que comes</em>', f'Busca un alimento, suma tu plato y compáralo con lo que necesitas. <b>{len(AL)} alimentos y platos</b>.', '<div data-w="plato"></div>',
-           enlaces([('calorias/calculadora-calorias-diarias/', 'Calculadora de calorías diarias y macros')]), pz=pieza('bodegon'), junto=
-         ancha('Tabla de calorías por alimento', '<div style="margin-top:32px">' + directorio('dirAl', [(slug(g), g, sum(1 for a in AL if a['gr'] == g), '', ''.join(fila_al(a) for a in sorted((a for a in AL if a['gr'] == g), key=lambda a: slug(a['n'])))) for g in ORDEN_G],
-               'Ningún alimento coincide.', ('Filtrar alimentos', 'Filtrar la tabla: queso, arroz, lentejas…')) + f'</div><p class="nota">{FUENTE}</p>', 'Kilocalorías por 100 g.'))
+       f'Tabla de calorías de {len(AL)} alimentos y platos con proteína, hidratos y grasa. Suma tu comida, calcula tus calorías diarias y tus macros. Sin cuenta.',
+       cab('Calorías y macros de <em>lo que comes</em>', pide='<div data-w="plato"></div>', pz=pieza('bodegon'))
+       + ancha('Tabla de calorías por alimento', '<div style="margin-top:32px">' + directorio('dirAl', [(slug(g), g, sum(1 for a in AL if a['gr'] == g), '', ''.join(fila_al(a) for a in sorted((a for a in AL if a['gr'] == g), key=lambda a: slug(a['n'])))) for g in ORDEN_G],
+               'Ningún alimento coincide.', ('Filtrar alimentos', 'Filtrar la tabla: queso, arroz, lentejas…'), _LOSAS_GR) + f'</div><p class="nota">{FUENTE}</p>', f'{len(AL)} alimentos y platos, en kilocalorías por 100 g.')
        + ANUNCIO
        + sec('Clasificaciones', '<div class="s-rejilla">' + ''.join(f'<a class="s-item" href="{{R}}{h}"><b>{e(t)}</b></a>' for h, t in CLASIF) + '</div>')
        + fq, [('Calorías', 'calorias/')], [fld])
@@ -477,16 +530,48 @@ fq, fld = faq([
  ('¿Qué son los escalones?', 'El baremo de la app Nefralis: Iniciado, Aprendiz, Discípulo, Hoplita, Legionario, Centurión, Gladiador, Espartano, Pretoriano, Héroe, Semidiós y Titán. Cada uno empieza en un top % de quienes entrenan: Hoplita es la mitad; Gladiador, el 10 %; Titán, el 0,1 %.'),
  ('¿Los niveles valen para cualquier persona?', 'Son una referencia orientativa entre gente que entrena con regularidad, separada por sexo y ajustada a tu peso corporal. No tienen en cuenta edad, altura ni años de entrenamiento.'),
  ('¿Cómo se estima el 1RM?', 'Con la fórmula de Epley: peso × (1 + repeticiones / 30). Es más fiable con series de 1 a 10 repeticiones.')])
+# cómo llama la gente a cada zona: «espalda» también son los dorsales
+ZONA_DE = {'Dorsales': 'espalda', 'Trapecio': 'espalda', 'Lumbar': 'espalda', 'Cuádriceps': 'pierna piernas', 'Femoral': 'pierna piernas isquios', 'Glúteos': 'pierna culo', 'Gemelos': 'pierna piernas gemelo', 'Aductores': 'pierna piernas',
+           'Bíceps': 'brazo brazos', 'Tríceps': 'brazo brazos', 'Antebrazos': 'brazo brazos', 'Abductores': 'pierna gluteo', 'Hombros': 'hombro deltoides', 'Pecho': 'pectoral', 'Abdominales': 'abdomen core abs'}
+EXTRA_Q = {'BANDA': ' gomas banda elastica elastico', 'SUSPENSION': ' anillas correas', 'FITBALL': ' pelota', 'PESO_CORPORAL': ' sin material casa'}
 def _grupo_m(m):
-    l = [x for x in EJ if x['m'] == m]
-    return (slug(m), m, len(l), f'<a href="{{R}}ejercicios/ejercicios-de-{slug(m)}/">Ejercicios de {e(m.lower())}</a>' if len(l) >= 3 else '',
-            ''.join(f'<a class="s-item" href="{{R}}ejercicios/{x["s"]}/" data-q="{e(x["n"] + " " + EQ[x["eq"]] + " " + m)}"><b>{e(x["n"])}</b><span>{EQ[x["eq"]]}</span></a>' for x in l))
+    l = [x for x in EJ + EX if x['m'] == m]
+    return (slug(m), m, len(l), f'<a href="{{R}}ejercicios/ejercicios-de-{slug(m)}/">Ejercicios de {e(m.lower())}</a>' if sum(x['m'] == m for x in EJ) >= 3 else '',
+            ''.join(f'<a class="s-item" href="{{R}}{ruta_ej[x["id"]]}" data-q="{e(x["n"] + " " + EQ[x["eq"]] + " " + m + " " + ZONA_DE.get(m, "") + EXTRA_Q.get(x["eq"], "") + (" estirar estiramiento movilidad" if x["f"] == "estiramiento" else ""))}"><b>{e(x["n"])}</b><span>{EQ[x["eq"]]}</span></a>' for x in l))
+# ─────────── páginas por material (los de la app enlazan a su ficha; los de la web se explican aquí) ───────────
+_mat = lambda eq: (lambda x: x['eq'] == eq and x['f'] != 'estiramiento' and x['m'] != 'Cardio')
+ORDEN_M = ['Pecho', 'Dorsales', 'Espalda', 'Hombros', 'Trapecio', 'Bíceps', 'Tríceps', 'Antebrazos', 'Abdominales', 'Lumbar', 'Glúteos', 'Cuádriceps', 'Femoral', 'Gemelos', 'Abductores', 'Aductores', 'Cuello', 'Cardio']
+MATS = [
+ ('sin-material', 'Sin material', 'Ejercicios en casa <em>sin material</em>', 'Solo tu cuerpo, el suelo y, a ratos, una silla o una pared.', lambda x: x['id'] in _sin, 'sin material'),
+ ('con-mancuernas', 'Con mancuernas', 'Ejercicios con <em>mancuernas</em>', 'Un par de mancuernas y, para algunos, un banco.', _mat('MANCUERNAS'), 'en casa con mancuernas'),
+ ('con-gomas', 'Con gomas', 'Ejercicios con <em>gomas elásticas</em>', 'Una goma larga, una minibanda y un sitio firme donde engancharla.', _mat('BANDA'), 'en casa con gomas'),
+ ('con-trx', 'Con TRX o anillas', 'Ejercicios con <em>TRX y anillas</em>', 'Cuanto más inclinado está el cuerpo, más cuesta. Tú pones la dificultad.', _mat('SUSPENSION'), 'con TRX'),
+ ('con-kettlebell', 'Con kettlebell', 'Ejercicios con <em>kettlebell</em>', 'Una sola pesa rusa da para trabajar el cuerpo entero.', _mat('KETTLEBELL'), 'con una kettlebell'),
+ ('con-fitball', 'Con fitball', 'Ejercicios con <em>fitball</em>', 'La pelota grande obliga al tronco a trabajar todo el rato.', _mat('FITBALL'), 'con fitball'),
+ ('cardio', 'Cardio', 'Ejercicios de <em>cardio</em>', 'En el gimnasio, en la calle o en el salón, con y sin saltos.', lambda x: x['m'] == 'Cardio' or x['eq'] == 'CARDIO', 'cardio'),
+ ('estiramientos', 'Estiramientos', 'Estiramientos y <em>movilidad</em>', 'Entre 30 y 60 segundos por lado, sin rebotes y sin llegar al dolor.', lambda x: x['f'] == 'estiramiento' and not x['id'].startswith(('w_pil_', 'w_yoga_')), 'estirar'),
+ ('con-balon-medicinal', 'Con balón medicinal', 'Ejercicios con <em>balón medicinal</em>', 'Lanzar, golpear y girar: fuerza rápida con poco peso.', _mat('BALON'), ''),
+ ('con-saco-de-arena', 'Con saco de arena', 'Ejercicios con <em>saco de arena</em>', 'Se mueve por dentro y te obliga a sujetarlo con todo el cuerpo.', _mat('SACO'), ''),
+ ('pilates-y-yoga', 'Pilates y yoga', 'Ejercicios de <em>pilates y yoga</em>', 'Abdomen, equilibrio y movilidad con una esterilla y sin prisa.', lambda x: x['id'].startswith(('w_pil_', 'w_yoga_')), ''),
+ ('otro-material', 'Disco, step y trineo', 'Ejercicios con <em>disco, step y trineo</em>', 'Lo que hay por las esquinas del gimnasio y casi nadie usa.', lambda x: x['eq'] in ('DISCO', 'OTRO', 'DESLIZ', 'STEP') and x['m'] != 'Cardio', '')]
+for r, corto, tit, intro, filtro, pide in MATS:
+    lista = [x for x in EJ + EX if filtro(x)]
+    porM = [(m, [x for x in lista if x['m'] == m]) for m in ORDEN_M]
+    li = lambda x: (f'<li id="{x["s"]}"><b>' + (f'<a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a>' if x['id'] in porId else e(x['n'])) + f'</b><p>{e(x["d"])}</p></li>')
+    tl = re.sub(r'</?em>', '', tit)
+    pagina(f'ejercicios/{r}/', 'ejercicios', f'{tl}: {len(lista)} ejercicios y cómo se hacen | Nefralis',
+           f'{len(lista)} ejercicios, ordenados por músculo, con una explicación corta de cómo se hace cada uno. {intro}'[:158],
+           cab(tit, intro, mas=(f'<div class="fila-btns"><a class="btn btn-pri" href="{{R}}#rutinas={quote(pide)}">Hacer una rutina así</a></div>' if pide else ''), pz=pieza('g-running', 960, 960) if r == 'cardio' else estatua() if r in ('sin-material', 'estiramientos') else pieza('entrenar'))
+           + ''.join(sec(e(m), f'<ul class="s-ejs">{"".join(li(x) for x in l)}</ul>', ident='m-' + slug(m)) for m, l in porM if l)
+           + ANUNCIO + sec('Con otro material', enlaces([(f'ejercicios/{q}/', c) for q, c, *_ in MATS], f'ejercicios/{r}/')),
+           [('Ejercicios', 'ejercicios/'), (corto, f'ejercicios/{r}/')])
 pagina('ejercicios/', 'ejercicios', 'Ejercicios de gimnasio: técnica y niveles de fuerza por peso | Nefralis',
-       f'{len(EJ)} ejercicios con sus variantes y sus niveles de fuerza. Calcula tu 1RM, descubre en qué escalón estás y a qué porcentaje de quienes entrenan superas.',
-       cab('¿Cuánto <em>deberías levantar</em>?', f'Elige un ejercicio, escribe tu marca y mira en qué escalón estás y a cuánta gente superas. <b>{len(EJ)} ejercicios.</b>', '<div data-w="fuerza"></div>',
-           enlaces([('ejercicios/calculadora-1rm/', 'Calculadora de 1RM')]), pz=estatua(), junto=
-         sec('Tus marcas, escalón a escalón', '<div data-w="perfil"></div>', 'Guarda tu marca en varios ejercicios y verás tu escalón en cada uno, tu punto fuerte y tu escalón medio. Se queda en este navegador: no hace falta cuenta.'))
-       + ancha('Todos los ejercicios, por músculo', '<div style="margin-top:32px">' + directorio('dirEj', [_grupo_m(m) for m in MUSCULOS], 'Ningún ejercicio coincide.', ('Filtrar ejercicios', 'Filtrar: press, sentadilla, mancuernas, bíceps…')) + '</div>')
+       f'{len(EJ) + len(EX)} ejercicios de gimnasio y de casa, con cómo se hacen y sus niveles de fuerza. Calcula tu 1RM, descubre en qué escalón estás y a qué porcentaje de quienes entrenan superas.',
+       cab('Ejercicios de gimnasio, <em>uno a uno</em>', pide=f'<label class="pide"><span class="s-salto">Busca un ejercicio, un músculo o un material</span>{LUPA}<input type="search" placeholder="Press, espalda, mancuernas…" autocomplete="off" autocapitalize="none" enterkeyhint="search" data-filtra="dirEj"></label>', mas=enlaces([('ejercicios/sin-material/', 'En casa'), ('ejercicios/con-mancuernas/', 'Con mancuernas'), ('ejercicios/con-gomas/', 'Con gomas')]), pz=estatua())
+       + ancha('Por músculo', '<div style="margin-top:32px">' + directorio('dirEj', [_grupo_m(m) for m in MUSCULOS], 'Ningún ejercicio coincide.', None) + '</div>', f'{len(EJ) + len(EX)} ejercicios. Entra en uno para ver cómo se hace.')
+       + sec('Por material', enlaces([(f'ejercicios/{r}/', c) for r, c, *_ in MATS]))
+       + sec('¿Cuánto deberías levantar?', '<div data-w="fuerza"></div>' + enlaces([('ejercicios/calculadora-1rm/', 'Calculadora de 1RM')]), 'Escribe tu marca y mira en qué escalón estás y a cuánta gente superas.')
+       + sec('Tus marcas, escalón a escalón', '<div data-w="perfil"></div>', 'Guarda tu marca en varios ejercicios y verás tu escalón en cada uno y tu punto fuerte. Se queda en este navegador: no hace falta cuenta.')
        + ANUNCIO + fq, [('Ejercicios', 'ejercicios/')], [fld])
 
 # ─────────── RUTINAS ───────────
@@ -532,15 +617,41 @@ for p in PL:
            f'Rutina {p["n"]}: {len(p["r"])} sesiones y {total_ej} ejercicios con sus series. {p["d"]}'[:158],
            cuerpo, [('Rutinas', 'rutinas/'), (p['n'], f'rutinas/{p["s"]}/')], [fld])
 
+# ─────────── las plantillas de la web, día a día (datos/web.json) ───────────
+NIVEL = {'princ': 'Para empezar', 'inter': 'Intermedio', 'avanz': 'Avanzado'}
+PIEZA_CAT = {'Cardio': 'running', 'Boxeo': 'boxeo', 'Fuerza': 'fuerza', 'Glúteo y pierna': 'gluteo', 'Perder grasa': 'grasa', 'Casa': 'casa', 'Gomas y TRX': 'goma', 'Kettlebell': 'kettlebell', 'Calistenia': 'anillas', 'Deporte': 'futbol', 'Pilates y yoga': 'fitball', 'Estirar': 'esterilla', 'Salud': 'salud'}
+seg_ = lambda s: f'{s} s' if s < 60 or s % 60 and s < 120 else f'{s // 60} min' + (f' {s % 60} s' if s % 60 else '')
+def dato_plan(p): return f'{len(p["r"])} {"día" if len(p["r"]) == 1 else "días"} · {p["min"]} min'
+for p in WEB['pl']:
+    dias = ''
+    for d in p['r']:
+        ej_ = lambda x: f'<td><a href="{{R}}{ruta_ej[x["id"]]}">{e(x["n"])}</a></td>' if x['id'] in ruta_ej else f'<td>{e(x["n"])}</td>'
+        if d['t']:
+            t_ = tabla('<th>Ejercicio</th><th>Rondas</th><th>Trabajo</th><th>Descanso</th>', ''.join(f'<tr>{ej_(x)}<td>{x["s"]}</td><td>{seg_(x["tr"])}</td><td>{seg_(x["de"]) if x["s"] > 1 else "—"}</td></tr>' for x in d['ejs']), ' data-dias')
+        else:
+            t_ = tabla('<th>Ejercicio</th><th>Series</th><th>Repeticiones</th><th>Descanso</th>', ''.join(f'<tr>{ej_(x)}<td>{x["s"]}</td><td>{x["r"][0] if x["r"][0] == x["r"][1] else f"{x["r"][0]}–{x["r"][1]}"}{" s" if x["seg"] else ""}</td><td>{seg_(x["de"])}</td></tr>' for x in d['ejs']), ' data-dias')
+        dias += f'<h3>{e(d["n"])} <span>{d["min"]} min</span></h3>{t_}'
+    otros = [q for q in WEB['pl'] if q['cat'] == p['cat'] and q is not p]
+    i_ = WEB['pl'].index(p); otros = sorted(otros, key=lambda q: abs(WEB['pl'].index(q) - i_))[:6]
+    cuerpo = (cab(e(p['n']), e(p['d']), mas=f'<div class="fila-btns"><a class="btn btn-pri" href="{{R}}#plan={p["id"]}">Usar esta rutina</a></div><ul class="s-datos"><li>{dato_plan(p)}</li><li>{NIVEL[p["niv"]]}</li><li>{e("Sin material" if p["mat"] in ([], ["Peso corporal"]) else ", ".join(m for m in p["mat"] if m != "Peso corporal"))}</li></ul>',
+                  pz=pieza('g-' + PIEZA_CAT[p['cat']], 960, 960) if p['cat'] in PIEZA_CAT else pieza('rutinas'))
+              + sec('Día a día', dias, 'Entra en cada ejercicio para ver cómo se hace. Al usarla puedes cambiar ejercicios, días y series.')
+              + ANUNCIO + sec('Parecidas', filas([(f'rutinas/{q["s"]}/', q['n'], q['d'], dato_plan(q)) for q in otros]), f'Más rutinas de {p["cat"].lower()}.' if p['cat'] != 'Gomas y TRX' else 'Más rutinas con gomas y TRX.'))
+    pagina(f'rutinas/{p["s"]}/', 'rutinas', f'{p["n"]}: rutina día a día | Nefralis',
+           f'{p["d"]} {len(p["r"])} {"sesión" if len(p["r"]) == 1 else "sesiones"} de unos {p["min"]} minutos, con ejercicios, series y descansos.'[:158],
+           cuerpo, [('Rutinas', 'rutinas/'), (p['n'], f'rutinas/{p["s"]}/')])
+
 fq, fld = faq([
  ('¿Qué rutina elijo si empiezo?', 'Una de cuerpo completo (full body) tres días por semana: pocos ejercicios, grandes movimientos y tiempo para recuperar. Cuando lleves unos meses, torso-pierna o push/pull/legs.'),
  ('¿Cuántos días hay que entrenar?', 'Con 3 días bien hechos se progresa. Con 4-6 puedes repartir más el volumen. Lo que cuenta es poder mantenerlo semanas seguidas.'),
  ('¿Puedo hacer mi propia rutina?', 'Sí: el generador de la web monta una rutina según tus días, tu objetivo y tu material, y la puedes editar ejercicio a ejercicio. Funciona sin cuenta.')])
+_fila_ru = lambda s, n, d, c, dato: f'<a class="s-item s-ru" href="{{R}}rutinas/{s}/" data-q="{e(n + " " + d + " " + c)}"><b>{e(n)}</b><span>{dato}</span></a>'
+_por_cat = [(c, [_fila_ru(p['s'], p['n'], p['d'], c, dato_plan(p)) for p in WEB['pl'] if p['cat'] == c]
+             + [_fila_ru(p['s'], p['n'], p['d'], c, f'{len(p["r"])} {"día" if len(p["r"]) == 1 else "días"} · {WEB["app"][p["id"]][1]} min') for p in PL if WEB['app'][p['id']][0] == c]) for c in WEB['cats']]
 pagina('rutinas/', 'rutinas', 'Rutinas de gimnasio: plantillas y generador | Nefralis',
-       f'{len(PL)} rutinas listas (push pull legs, torso-pierna, full body, 5x5, calistenia, en casa, boxeo) con ejercicios y series, y un generador según tus días y tu objetivo.',
-       cab('Tu rutina, <em>hecha en un minuto</em>', f'Dinos cuántos días entrenas, tu objetivo y el material que tienes: el generador monta la semana y puedes cambiar cada ejercicio. O empieza por una de las <b>{len(PL)} plantillas</b>.',
-           mas='<div class="fila-btns"><a class="btn btn-pri" href="{R}#rutinas">Generar mi rutina</a></div>', pz=pieza('rutinas'))
-       + ancha('Plantillas listas para entrenar', filas([(f'rutinas/{p["s"]}/', p['n'], p['d'], f'{len(p["r"])} {"sesión" if len(p["r"]) == 1 else "sesiones"} · {sum(len(d["ejs"]) for d in p["r"])} ejercicios') for p in PL]))
+       f'{len(PL) + len(WEB["pl"])} rutinas listas (gimnasio, en casa, gomas, calistenia, fuerza, correr, estirar, boxeo) con ejercicios y series, y un generador según tus días y tu objetivo.',
+       cab('Rutinas de gimnasio y en casa', pide='<div data-w="rutina"></div>', pz=pieza('rutinas'))
+       + ancha('Listas para entrenar', '<div style="margin-top:32px">' + directorio('dirRu', [(slug(c), c, len(l), '', ''.join(l)) for c, l in _por_cat], 'Ninguna rutina coincide.', ('Filtrar rutinas', 'Filtrar: glúteo, gomas, correr, 30 minutos…'), {c: ({'Casa': 'En casa'}.get(c, c), PIEZA_CAT.get(c, 'musculo')) for c, _ in _por_cat}) + '</div>', f'{len(PL) + len(WEB["pl"])} rutinas hechas, día a día.')
        + ANUNCIO + fq, [('Rutinas', 'rutinas/')], [fld])
 
 # ─────────── páginas por músculo ───────────
@@ -669,18 +780,18 @@ pagina('gimnasios/', 'gimnasios', 'Nefralis for Gyms: la propuesta para gimnasio
 
 # ─────────── /planes/: lo mismo que #precios (PLANES_NEF en 9zb_ecosistema.js) ───────────
 # Solo información: nada está a la venta. Sin schema Product/Offer, que haría creer que se puede comprar.
-PLANES_S = [('Nefralis', 'La app de hoy', 'Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.', 'Sin pagos', '', '#app', 'Conocer la app'),
+PLANES_S = [('Nefralis', 'La app de hoy', 'Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.', 'Gratis', '', '#app', 'Conocer la app'),
             ('Nefralis Pro', 'En diseño', 'Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.', '4,99 €', 'al mes, precio previsto', '', ''),
             ('Nefralis for Trainers', 'Propuesta', 'Para quien lleva a varios alumnos.', 'Por anunciar', '', 'entrenadores/', 'Ver la propuesta'),
             ('Nefralis for Gyms', 'Propuesta', 'Para quien lleva una sala.', 'Por anunciar', '', 'gimnasios/', 'Ver la propuesta')]
 h_pla, ld_pla = faq([
-    ('¿Cuánto cuesta Nefralis?', 'Lo que la app hace hoy no tiene ningún pago: registro de sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad. Nefralis Pro tendrá un precio previsto de 4,99 € al mes.'),
+    ('¿Cuánto cuesta Nefralis?', 'La app es gratis, con todo lo que hace hoy: registro de sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad. Si más adelante hay planes de pago, lo diremos antes.'),
     ('¿Qué incluirá Nefralis Pro?', 'El modo gymbro para entrenar a la vez con un amigo, el análisis de las fotos de tus comidas con IA, subir tus propias rutinas y planes personalizados ampliados. Está en diseño.'),
     ('¿Ya se puede contratar Nefralis Pro?', 'Todavía no. Ningún plan de pago está a la venta. Lo anunciaremos en esta página antes de que salga.'),
     ('Si termino una suscripción, ¿pierdo mis registros?', 'No. Tu historial es tuyo: si terminas una suscripción, dejas a tu entrenador o cambias de gimnasio, tus registros siguen contigo.'),
     ('¿Cuánto cuesta el plan para entrenadores o para gimnasios?', 'Aún no tienen precio. Los publicaremos antes de que salgan.')])
 pagina('planes/', 'planes', 'Planes y precios: Nefralis y Nefralis Pro | Nefralis',
-       'Lo que la app de Nefralis hace hoy no tiene ningún pago. Nefralis Pro, en diseño, tendrá un precio previsto de 4,99 € al mes. Y planes para entrenadores y gimnasios.',
+       'La app de Nefralis es gratis. Nefralis Pro, en diseño, tiene un precio previsto de 4,99 € al mes. Y propuestas para entrenadores y gimnasios.',
        cab('Planes', 'Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.', pz=pieza('historial'))
        + '<section class="wrap"><div class="pre-planes">' + ''.join(f'<article><div><h2>{n}</h2><span>{es_}</span></div><p>{d}</p><div class="pre-precio"><b>{p}</b>{f"<span>{per}</span>" if per else ""}</div>' + (f'<a class="enlace" href="{{R}}{u}">{t}</a>' if t else '<span></span>') + '</article>' for n, es_, d, p, per, u, t in PLANES_S)
        + '</div></section>' + h_pla, [('Planes', 'planes/')], ld=[ld_pla])
@@ -720,12 +831,12 @@ for dep in ATL['deportes']:
               f'<aside class="lado atl-perfil"><h2>Lo que pide tu deporte</h2>{li(dep["pide"])}<h2>Lesiones que prevenimos</h2>{li(dep["lesiones"])}<h2>Cómo encaja en tu semana</h2><p>{e(dep["semana"])}</p></aside></div>\n' + ANUNCIO + fq)
     pagina(f'atletas/{dep["id"]}/', 'atletas', f'Rutina de gimnasio para {nl}: fuerza, potencia y prevención | Nefralis',
            f'Plan de gimnasio para {nl}: lo que pide tu deporte, las lesiones típicas que prevenimos y 3 días de ejercicios con sus series. Ajústalo a tu temporada y nivel.'[:158],
-           cuerpo, [('Athletes', 'atletas/'), (dep['n'], f'atletas/{dep["id"]}/')], [fld])
+           cuerpo, [('Deportes', 'atletas/'), (dep['n'], f'atletas/{dep["id"]}/')], [fld])
 pagina('atletas/', 'atletas', 'Nefralis for Athletes: rutinas de gimnasio para tu deporte | Nefralis',
        f'Planes de gimnasio para {len(ATL["deportes"])} deportes: boxeo, running, fútbol, baloncesto, natación, escalada y más. Fuerza, potencia y prevención de lesiones según tu temporada.',
-       '<section class="sala-atl"><div class="wrap">{MIGAS}<h1>Entrena para <em>tu deporte</em></h1><p>Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p></div>'
+       '<section class="sala-atl"><div class="wrap">{MIGAS}<h1>¿Qué deporte haces?</h1><p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p></div>'
        + '<ul class="metopas">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/"><img src="{{R}}assets/luz/m-{d["f"]}.webp" alt="" width="480" height="480"{" loading=lazy" if i > 5 else ""}><b>{e(d["n"])}</b></a></li>' for i, d in enumerate(ATL['deportes'])) + '</ul></section>',
-       [('Athletes', 'atletas/')])
+       [('Deportes', 'atletas/')])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────
 if SOLO: print('hechas', SITEMAP); raise SystemExit
@@ -745,4 +856,4 @@ open(os.path.join(web, 'sitemap.xml'), 'w', encoding='utf8', newline='\n').write
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'<url><loc>{u}</loc><lastmod>{HOY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(web, 'robots.txt'), 'w', encoding='utf8', newline='\n').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
-print(len(urls), 'direcciones:', len(AL), 'alimentos,', len(RANKINGS), 'clasificaciones,', len(EJ), 'ejercicios,', len(PL), 'rutinas')
+print(len(urls), 'direcciones:', len(AL), 'alimentos,', len(RANKINGS), 'clasificaciones,', len(EJ), 'ejercicios con página y', len(EX), 'en las de material,', len(PL) + len(WEB['pl']), 'rutinas')

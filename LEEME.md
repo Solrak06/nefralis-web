@@ -12,7 +12,7 @@ El diseño y sus porqués están en `DESIGN.md`. El historial de cambios, en la 
 | `fuente/sitio.css` | Lo que solo usan las páginas sueltas. | Sí |
 | `fuente/js/` | La lógica, un archivo por tema; se juntan en orden alfabético. | Sí |
 | `assets/sitio.js`, `assets/i18n.js`, `assets/idioma.js` | Calculadoras compartidas y traductor. | Sí |
-| `datos/` | Ejercicios, alimentos, umbrales, boxeo, frases, Aprende y Athletes, sacados de la app. | Con sus extractores |
+| `datos/` | Ejercicios, alimentos, umbrales, boxeo, frases, Aprende y Athletes, sacados de la app; y lo que solo tiene la web (`alimentos_platos.json`, `web.json`). | Con sus extractores |
 | `assets/luz/`, `assets/cuerpo/` | Las piezas de mármol de cada sección y la estatua de los músculos (qué va en cada pantalla: `DESIGN.md`). Se hacen con los guiones de `Recursos/gpt_web_v11_2026-12-22/` (`luz_piezas.py`, `tallar.py`, `hornacina.py`) y con `herramientas/cuerpo.py`. | No |
 | `index.html`, `assets/app.js`, `assets/sitio.css` | Los escribe `construir.py`. | No |
 | `calorias/ ejercicios/ rutinas/ atletas/ aprende/ entrenadores/ gimnasios/ planes/ 404.html sitemap.xml` | Las escribe `generar_paginas.py`. | No |
@@ -21,10 +21,12 @@ El diseño y sus porqués están en `DESIGN.md`. El historial de cambios, en la 
 
 1. Edita `fuente/`, `assets/sitio.js` o `datos/`.
 2. Añade una entrada arriba del todo en `VERSIONES_WEB` (`fuente/js/9b_paginas.js`): sin prefijo es algo nuevo, `M:` mejora, `A:` arreglo.
-3. `python herramientas/construir.py` y **después** `python herramientas/generar_paginas.py` (unos dos minutos y medio; las páginas llevan la huella de los
+3. `python herramientas/construir.py` y **después** `python herramientas/generar_paginas.py` (medio minuto; las páginas llevan la huella de los
    archivos que escribe el primero). Para probar unas pocas: `SOLO="calorias/arroz-blanco/ rutinas/" python herramientas/generar_paginas.py`.
 4. Míralo en local: `node herramientas/servir.mjs 8791` → `http://127.0.0.1:8791/nefralis-web/`.
-5. `python herramientas/probar.py`: monta la web en Edge y recorre rutinas, sesiones, fichas, Aprende y Athletes. Tiene que salir sin errores.
+5. `python herramientas/probar.py`: monta la web en Edge y recorre rutinas, sesiones, fichas, Aprende y Deportes. Tiene que salir sin errores.
+   `node herramientas/probar_frases.mjs` escribe las 125 frases de `herramientas/frases.txt` (lo que pidieron las personas simuladas) y comprueba qué sale;
+   añade ahí cada frase que falle. También recarga la web con un pedido guardado.
 6. Commit y push a `main`. GitHub Pages publica en un par de minutos. Si añades una carpeta de páginas, ponla también en
    `.github/workflows/`: solo se publica lo que está en esa lista.
 
@@ -45,6 +47,20 @@ Si la web cambia de dirección, cambia `BASE` en `generar_paginas.py` y en `cons
 
 - Catálogo: `extraer_catalogo.py`. Alimentos y umbrales: `extraer_nutricion.py`, `ampliar_alimentos.py`, `alimentos_mas.py` (USDA SR Legacy).
   Boxeo, plantillas y novedades: `extraer_app.py datos/extra.json`. Todos leen el proyecto Android sin tocarlo.
+- **Platos y alimentos de la web** (de 562 a 2.118): `herramientas/alimentos_platos_*.txt` (alimentos del USDA con su nombre exacto),
+  `alimentos_familias.txt` (familias enteras: crudo, asado, frito… El formato lo explica `alimentos_familias.py`),
+  `alimentos_recetas.txt` (platos calculados con una receta tipo) y `alimentos_ajustes.txt` (retoques). `ampliar_platos.py` los convierte en
+  `datos/alimentos_platos.json`; necesita los CSV del USDA (SR Legacy y FNDDS, dominio público).
+  **Ojo con el portugués:** las columnas `pt` de esos `.txt` están en portugués europeo y `herramientas/i18n/nombres_platos.json` ya está pasado a
+  brasileño a mano. Si se regenera, hay que volver a pasarlo. Para un nombre suelto es mejor tocar `datos/alimentos_platos.json` y apuntarlo en `alimentos_ajustes.txt`.
+- **Ejercicios de la web** (gomas, TRX, fitball, en casa, cardio, estiramientos): una línea cada uno en `fuente/js/3a1_catalogo_web.js`.
+  **Técnica de los ejercicios de la app**: `datos/tecnica.txt` (una línea por ejercicio; el formato está en su cabecera).
+  **Zonas y molestias** del generador: `FOCOS`, `EVITAR` y `CUIDA` en `3_generador.js`.
+  **Plantillas de la web**: `fuente/js/3b1_plantillas.js`. **Losas** (qué tipos hay y con qué figura): `EXPL_GRUPOS` en `9y_calorias.js`,
+  `MAT_EJ` en `6_ejercicios.js` y `LOSAS_PLAN` en `4c_planes.js`. Las figuras se hacen con Blender en `Recursos/relieves_2026-12-23/`
+  (`escenas.py` y después `tallar3d.py`): `p-*.webp` a 480 px, `g-*.webp` a 960 y `f/*.webp` a 300.
+  Qué platos llevan figura propia: `PIEZA_NOMBRE` en `generar_paginas.py`. Al cambiarlos: `construir.py`, después `node herramientas/volcar_web.mjs`
+  (los deja resueltos en `datos/web.json`) y por último `generar_paginas.py`. Los temas que entiende el campo de Rutinas, en `PIDE_TEMA` (`4b_pedir.js`).
 - La web exporta cada día con el formato de `RutinasViewModel.exportarRutinaComoTexto` (`NEFRALIS_RUTINA_V1/Rutina_Name="…"/…`; lunes = 1; el boxeo
   lleva `Rutina_Dinamica=1` y `Rutina_PorTiempos=1`). Si cambia en la app, cambia `diaAApp` y `appADia` en `fuente/js/3b_formatos.js`.
 - Los textos de Trainers y Gyms (`9zb_ecosistema.js` y `generar_paginas.py`) son los de `PropuestaScreen.kt`. Son propuestas: no se presentan como hechas.
@@ -72,11 +88,20 @@ La web se escribe en español y `assets/i18n.js` la traduce al enseñarla con `a
 
 1. `python herramientas/i18n_recoger.py` y, con la web servida, `python herramientas/i18n_recoger_paginas.py`: apuntan todos los textos que se ven.
 2. `python herramientas/i18n_construir.py`: los cruza con `herramientas/i18n/traducciones/<idioma>.json` y con el diccionario de la app (solo lectura). Lo que
-   falta queda en `herramientas/i18n/pendiente_<idioma>.json`; tradúcelo, añádelo a `traducciones/` y repite.
+   falta queda en `herramientas/i18n/pendiente_<idioma>.json`; tradúcelo, añádelo a `traducciones/partes/<idioma>_NN.json`, pasa `i18n_juntar.py` y repite.
+   Con un idioma como argumento hace solo ese: se pueden lanzar los cinco a la vez. Quita los textos que ya no están en el código y deja la técnica
+   de los ejercicios en `<idioma>-tecnica.json`, que se baja al abrir uno.
 3. `construir.py` y `generar_paginas.py`.
-4. `python herramientas/i18n_comprobar.py <idioma> <n.º>` abre páginas al azar y lista lo que sigue en español.
+4. `python herramientas/i18n_comprobar.py <idioma> <n.º>` abre páginas al azar y lista lo que sigue en español;
+   `node herramientas/i18n_estados.mjs <salida.json> --lang de` lo hace pulsándolo todo, y `node herramientas/i18n_uso.mjs de` usa cada pantalla (escribe,
+   abre fichas, entrena, envía…) y dice qué textos no ha encontrado el traductor: es el que saca los avisos y las frases que se arman por trozos.
+   Lo que se traduzca a mano va en `herramientas/i18n/traducciones/partes/<idioma>_14.json` (de la 11 a la 19 no se podan) y luego `i18n_juntar.py`.
 
 El idioma se decide antes de pintar: `?lang=xx`, el elegido (`nef_idioma`) o el del navegador. Las direcciones y el SEO siguen en español.
+
+## Dónde se descarga la app
+
+La web todavía no lo dice: falta la dirección. Se pega en `DESCARGA` (final de `fuente/js/9_app.js`), se construye y sale el botón en «La app».
 
 ## Nefralis for Athletes
 

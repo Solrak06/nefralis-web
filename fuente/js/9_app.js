@@ -20,7 +20,7 @@ function verZona(i,foco){
   $$('#tabsApp .fila-app').forEach((b,k)=>{const on=k===zonaApp;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&foco)b.focus()});
   $$('#pantalla .cap').forEach((im,k)=>{im.classList.toggle('on',k===zonaApp);if(k===zonaApp)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true')});
   $('#pantalla').setAttribute('aria-labelledby','tab-'+z.id);
-  $('#appPie').innerHTML=capHTML(z);
+  $('#appPie').innerHTML=capHTML(z);const im=$('#pantalla .cap.on[data-src]');if(im&&vistaActual==='app')ponCap(im);
   const l=$('#tabsApp'),b=l.children[zonaApp];if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:reducido?'auto':'smooth'});
 }
 $('#tabsApp').onclick=e=>{const b=e.target.closest('.fila-app');if(b)verZona([...b.parentNode.children].indexOf(b))};
@@ -28,7 +28,10 @@ $('#tabsApp').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLe
 {let x0=null;const t=$('#pantalla');t.addEventListener('pointerdown',e=>{x0=e.clientX},{passive:true});
  t.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)verZona(zonaApp+(dx<0?1:-1))},{passive:true});}
 verZona(0);
-alEntrar.app=()=>{$$('#pantalla img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
+/* la que se ve, la primera y con prioridad; las demás, cuando ya está: con mala conexión el móvil no se queda vacío */
+const ponCap=im=>{im.src=im.dataset.src;im.removeAttribute('data-src')};
+alEntrar.app=()=>{const l=$$('#pantalla img[data-src]');if(!l.length)return;
+  const a=l.find(x=>x.classList.contains('on'))||l[0],resto=()=>$$('#pantalla img[data-src]').forEach(ponCap);a.fetchPriority='high';a.onload=a.onerror=resto;ponCap(a)};
 
 /* insignias de la app (data/Insignia.kt) */
 const RANGOS_M={bronce:['#C98A55','#7A4A26','Bronce'],plata:['#E3E6EA','#8E959E','Plata'],oro:['#E6C77A','#9A7428','Oro'],platino:['#DDEFF5','#6FA3B5','Platino']};
@@ -40,3 +43,6 @@ $('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],o
     <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
     <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
     <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p></div>`}).join('');
+/* La dirección para descargar la app. Vacía, el botón no sale: basta con pegarla aquí y construir. */
+const DESCARGA='';
+if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}

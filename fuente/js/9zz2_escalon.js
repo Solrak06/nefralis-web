@@ -1,5 +1,5 @@
 /* ═════════════ v10 · ¿En qué escalón estás? ═════════════
-   Con la misma fórmula (media de Epley y Brzycki) y los mismos umbrales que la app: enciende tu escalón en el friso. */
+   Con la misma fórmula (Epley, la de los niveles) y los mismos umbrales que la app y que la ficha de cada ejercicio. */
 (function(){
   const f=$('#escFrase'),friso=$('#esc12'),res=$('#escRes');if(!f||!friso)return;
   // en el móvil se desliza: que también se pueda con el teclado
@@ -9,7 +9,7 @@
   const ancho=()=>CSS.supports('field-sizing','content')||[I.w,I.k,I.r].forEach(i=>i.style.width=Math.max(2,i.value.length+.6)+'ch');
   let antes=-1;
   function pinta(mueve){
-    ancho();const w=+I.w.value,k=+I.k.value,r=+I.r.value,u=umbrales12({id:I.e.value,u:'RATIO_PESO_CORPORAL'},I.s.value,w),max=w>=35&&w<=220&&k>0&&k<=500?rm(k,r):null;
+    ancho();const w=+I.w.value,k=+I.k.value,r=+I.r.value,u=umbrales12({id:I.e.value,u:'RATIO_PESO_CORPORAL'},I.s.value,w),max=w>=35&&w<=220&&k>0&&k<=500&&r>=1&&r<=12?r===1?k:k*(1+r/30):null;
     if(!u||!max){friso.querySelectorAll('.tuyo').forEach(x=>{x.classList.remove('tuyo');x.removeAttribute('aria-current')});antes=-1;res.innerHTML='<span>Escribe tu peso, los kilos y de 1 a 12 repeticiones.</span>';return}
     const n=u.filter(x=>max>=x).length-1,li=friso.children[n];
     if(n!==antes){friso.querySelectorAll('.tuyo').forEach(x=>{x.classList.remove('tuyo');x.removeAttribute('aria-current')});li.classList.add('tuyo');li.setAttribute('aria-current','true');
@@ -20,5 +20,3 @@
   const _i=alEntrar.inicio;alEntrar.inicio=()=>{_i&&_i();antes=-1;pinta(false)};
   document.querySelector('.pie').addEventListener('click',e=>{const b=e.target.closest('[data-mas]');if(b)accionMas(b.dataset.mas)});
 })();
-/* elegir un ejercicio en «Tu perfil» lleva a «Tu fuerza» con él puesto */
-addEventListener('nef-elige',()=>irPestana('pestEj','fuerza'),true);

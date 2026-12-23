@@ -51,7 +51,10 @@ umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 
 UMBRAL = ('<div id="umbral"><div class="umbral-brasa" aria-hidden="true"><i></i><i></i></div><div class="umbral-obra" aria-hidden="true"></div>'
           '<button type="button" class="umbral-salta">Saltar</button></div>\n')
 
-js = '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'js', '*.js'))))
+# la técnica de los ejercicios va aparte: solo se pide al entrar en Ejercicios o Rutinas
+tec = '\n'.join(l for l in leer(os.path.join(web, 'datos', 'tecnica.txt')).split('\n') if l.strip() and l[0] != '#') + '\n'
+escribe(os.path.join('datos', 'tecnica.txt'), tec)
+js = '\n'.join(leer(f) for f in sorted(glob.glob(os.path.join(fuente, 'js', '*.js')))).replace('%TECV%', '?v=' + hashlib.sha1(tec.encode('utf8')).hexdigest()[:8]).replace('%TECN%', str(sum(l.startswith('w_') for l in tec.split('\n'))))
 # Datos estructurados de la portada: qué es el sitio y de quién. Solo lo que se ve en la página
 # (sin precio ni valoraciones de la app: no hay dato). Las redes son las de fuente/js/9q_epico.js.
 import json

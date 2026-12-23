@@ -1,0 +1,135 @@
+# nombre | otros nombres (,) | fila exacta del USDA | unidad | en | pt | fr | it | de
+# unidad: «u» = se cuenta por piezas (la primera ración con pieza del USDA) · número = gramos de una pieza · r300 = ración de 300 g · vacío = ración habitual del USDA
+## Bebidas
+café con leche | cafe latte,latte,cafelito con leche | Coffee, Latte | r240 | latte | café com leite | café au lait | caffellatte | Milchkaffee
+agua | agua mineral,agua con gas,vaso de agua | Water, tap | r250 | water | água | eau | acqua | Wasser
+cortado | café cortado,macchiato | Coffee, macchiato | r80 | macchiato | café pingado | noisette | caffè macchiato | Espresso macchiato
+capuchino | cappuccino | Coffee, Cappuccino | r240 | cappuccino | cappuccino | cappuccino | cappuccino | Cappuccino
+café moca | moca,mocaccino | Coffee, Cafe Mocha | r360 | caffè mocha | café mocha | café moka | caffè mocha | Mokka-Kaffee
+café con hielo y leche | iced latte,latte con hielo | Coffee, Iced Latte | r360 | iced latte | latte gelado | latte glacé | latte macchiato freddo | Eis-Latte
+café expreso | espresso,café solo corto | Coffee, espresso | r30 | espresso | café expresso | expresso | espresso | Espresso
+frappé de café | frappuccino,granizado de café | Frozen coffee drink | r360 | frozen coffee drink | frappé de café | café frappé | frappè al caffè | Kaffee-Frappé
+chocolate a la taza | chocolate caliente,colacao caliente | Hot chocolate / cocoa, NFS | r240 | hot chocolate | chocolate quente | chocolat chaud | cioccolata calda | heiße Schokolade
+leche con cacao | leche con colacao,leche con nesquik,vaso de colacao,batido de cacao | Chocolate milk, NFS | r240 | chocolate milk | leite com chocolate | lait au chocolat | latte al cioccolato | Kakao
+cacao soluble | cola cao,colacao,nesquik | Beverages, chocolate-flavor beverage mix for milk, powder, with added nutrients | r15 | chocolate drink powder | chocolate em pó | poudre chocolatée | cacao solubile | Kakaopulver mit Zucker
+leche sin lactosa | | Milk, lactose free, whole | r240 | lactose-free milk | leite sem lactose | lait sans lactose | latte senza lattosio | laktosefreie Milch
+bebida de avena | leche de avena | Oat milk | r240 | oat milk | bebida de aveia | boisson à l'avoine | bevanda di avena | Haferdrink
+bebida de arroz | leche de arroz | Rice milk | r240 | rice milk | bebida de arroz | boisson au riz | bevanda di riso | Reisdrink
+batido de fresa | malteada de fresa | Strawberry milk, NFS | r240 | strawberry milk | batido de morango | lait à la fraise | latte alla fragola | Erdbeermilch
+batido de helado | milkshake,malteada | Milk shake with malt | r300 | milkshake | milkshake | milkshake | milkshake | Milchshake
+batido de frutas | smoothie,licuado de frutas | Fruit smoothie, NFS | r300 | fruit smoothie | smoothie de frutas | smoothie aux fruits | frullato di frutta | Fruchtsmoothie
+zumo de tomate y verduras | jugo de verduras | Mixed vegetable juice | r240 | vegetable juice | sumo de legumes | jus de légumes | succo di verdure | Gemüsesaft
+zumo de zanahoria | jugo de zanahoria | Carrot juice, 100% | r240 | carrot juice | sumo de cenoura | jus de carotte | succo di carota | Karottensaft
+zumo de granada | jugo de granada | Pomegranate juice, 100% | r240 | pomegranate juice | sumo de romã | jus de grenade | succo di melograno | Granatapfelsaft
+néctar de melocotón | zumo de melocotón,jugo de durazno | Peach nectar | r240 | peach nectar | néctar de pêssego | nectar de pêche | nettare di pesca | Pfirsichnektar
+néctar de mango | zumo de mango,jugo de mango | Mango nectar | r240 | mango nectar | néctar de manga | nectar de mangue | nettare di mango | Mangonektar
+néctar de pera | zumo de pera,jugo de pera | Pear nectar | r240 | pear nectar | néctar de pera | nectar de poire | nettare di pera | Birnennektar
+bebida isotónica | aquarius,gatorade,powerade,isotónico | Sports drink, NFS | r330 | sports drink | bebida isotónica | boisson isotonique | bevanda isotonica | isotonisches Getränk
+té helado | nestea,té frío,iced tea | Tea, iced, bottled, black | r330 | iced tea | chá gelado | thé glacé | tè freddo | Eistee
+refresco de naranja | fanta de naranja,kas de naranja,fanta | Soft drink, fruit flavored, caffeine free | r330 | orange soda | refrigerante de laranja | soda à l'orange | aranciata | Orangenlimonade
+cerveza sin alcohol | cerveza 0,0,cerveza cero | Beer, nonalcoholic | r330 | non-alcoholic beer | cerveja sem álcool | bière sans alcool | birra analcolica | alkoholfreies Bier
+sidra | | Hard cider | r250 | hard cider | sidra | cidre | sidro | Apfelwein
+sangría | | Sangria, red | r200 | sangria | sangria | sangria | sangria | Sangria
+gin-tonic | gin tonic,gintonic,ginebra con tónica | Gin and tonic | r220 | gin and tonic | gin tónico | gin tonic | gin tonic | Gin Tonic
+mojito | | Mojito | r240 | mojito | mojito | mojito | mojito | Mojito
+margarita | cóctel margarita | Margarita | r150 | margarita | margarita | margarita | margarita | Margarita
+piña colada | | Pina Colada | r200 | piña colada | piña colada | piña colada | piña colada | Piña Colada
+ron con cola | cubata,cubalibre,ron cola | Rum and cola | r240 | rum and coke | rum com cola | rhum-coca | rum e cola | Rum-Cola
+daiquiri | | Daiquiri | r120 | daiquiri | daiquiri | daïquiri | daiquiri | Daiquiri
+bloody mary | | Bloody Mary | r240 | bloody mary | bloody mary | bloody mary | bloody mary | Bloody Mary
+martini | | Martini | r90 | martini | martini | martini | martini | Martini
+brandy | coñac | Brandy | r45 | brandy | brandy | cognac | brandy | Weinbrand
+licor de crema | baileys,crema de orujo | Liqueur, cream | r45 | cream liqueur | licor de creme | liqueur à la crème | liquore alla crema | Sahnelikör
+## Dulces y postres
+churros | churro | Churros | u | churros | churros | churros | churros | Churros
+napolitana de chocolate | pan de chocolate,caña de chocolate | Croissant, chocolate | u | chocolate croissant | croissant de chocolate | pain au chocolat | cornetto al cioccolato | Schokocroissant
+brioche | bollo de leche,pan de leche | Brioche | u | brioche | brioche | brioche | brioche | Brioche
+rollo de canela | cinnamon roll,caracola de canela | Sweet rolls, cinnamon, refrigerated dough with frosting, baked | u | cinnamon roll | rolo de canela | roulé à la cannelle | girella alla cannella | Zimtschnecke
+dónut de chocolate | donut de chocolate,rosquilla de chocolate | Doughnut, chocolate | u | chocolate doughnut | donut de chocolate | donut au chocolat | donut al cioccolato | Schokodonut
+berlina rellena | bomba de crema,berlina,donut relleno | Doughnut, custard-filled | u | custard-filled doughnut | bola de Berlim | beignet à la crème | bombolone alla crema | Berliner mit Vanillecreme
+buñuelo | buñuelos | Beignet | 45 | beignet | bolinho frito | beignet | frittella dolce | Krapfen
+magdalena de chocolate | muffin de chocolate | Muffin, chocolate | u | chocolate muffin | muffin de chocolate | muffin au chocolat | muffin al cioccolato | Schokomuffin
+magdalena de arándanos | muffin de arándanos,muffin de frutas | Muffin, fruit | u | blueberry muffin | muffin de mirtilo | muffin aux myrtilles | muffin ai mirtilli | Blaubeermuffin
+crepe | crêpe,creps,filloa | Crepe, plain | u | crêpe | crepe | crêpe | crêpe | Crêpe
+torrijas | torrija,tostadas francesas,pan francés | French toast, plain | u | French toast | rabanadas | pain perdu | French toast | Arme Ritter
+tiramisú | | Tiramisu | r145 | tiramisu | tiramisù | tiramisu | tiramisù | Tiramisu
+flan | flan de huevo,flan casero | Flan | r130 | crème caramel | pudim flan | crème caramel | crème caramel | Karamellpudding
+crema catalana | creme brulee,crema quemada | Creme brulee | r120 | crème brûlée | leite-creme | crème brûlée | crème brûlée | Crème brûlée
+mousse de chocolate | mus de chocolate | Mousse | r100 | chocolate mousse | mousse de chocolate | mousse au chocolat | mousse al cioccolato | Schokoladenmousse
+pudin de chocolate | natillas de chocolate,pudding | Pudding, chocolate, NFS | r125 | chocolate pudding | pudim de chocolate | crème dessert au chocolat | budino al cioccolato | Schokopudding
+tarta tres leches | pastel de tres leches | Cake, tres leche | r120 | tres leches cake | bolo três leites | gâteau tres leches | torta tres leches | Tres-Leches-Kuchen
+tarta de zanahoria | carrot cake,pastel de zanahoria | Cake or cupcake, carrot | r110 | carrot cake | bolo de cenoura | carrot cake | torta di carote | Karottenkuchen
+tarta red velvet | red velvet,pastel terciopelo rojo | Cake or cupcake, red velvet | r110 | red velvet cake | bolo red velvet | gâteau red velvet | torta red velvet | Red-Velvet-Kuchen
+tarta de fresas y nata | tarta de fresa,pastel de fresa | Cake, strawberry shortcake | r130 | strawberry shortcake | bolo de morango | fraisier | torta di fragole e panna | Erdbeertorte
+tarta de limón | pastel de limón,lemon pie | Pie, lemon meringue | r130 | lemon meringue pie | tarte de limão merengada | tarte au citron meringuée | crostata al limone | Zitronenbaiser-Torte
+tarta de cerezas | pastel de cereza | Pie, cherry | r130 | cherry pie | tarte de cereja | tarte aux cerises | crostata di ciliegie | Kirschkuchen
+tarta de calabaza | pastel de calabaza,pumpkin pie | Pie, pumpkin | r130 | pumpkin pie | tarte de abóbora | tarte à la citrouille | torta di zucca | Kürbiskuchen
+tarta de nueces pecanas | pecan pie | Pie, pecan | r110 | pecan pie | tarte de noz-pecã | tarte aux noix de pécan | torta di noci pecan | Pekannusskuchen
+tarta helada | pastel de helado | Ice cream cake | r100 | ice cream cake | bolo de gelado | gâteau glacé | torta gelato | Eistorte
+baklava | | Baklava | u | baklava | baklava | baklava | baklava | Baklava
+panettone | | Pannetone | r80 | panettone | panetone | panettone | panettone | Panettone
+merengue | merengues,suspiros | Meringues | 22 | meringue | suspiro | meringue | meringa | Baiser
+helado de chocolate | | Ice cream, chocolate | r100 | chocolate ice cream | gelado de chocolate | glace au chocolat | gelato al cioccolato | Schokoladeneis
+helado de cucurucho | cono de helado,cucurucho,cornete | Ice cream cone, scooped, vanilla | u | ice cream cone | cone de gelado | cornet de glace | cono gelato | Eis in der Waffel
+bombón helado | magnum,polo de chocolate,paleta de helado | Ice cream bar, vanilla, chocolate coated | u | chocolate-coated ice cream bar | gelado de pau com chocolate | bâtonnet glacé au chocolat | gelato ricoperto al cioccolato | Eis am Stiel mit Schokolade
+sándwich de helado | | Ice cream sandwich, vanilla | u | ice cream sandwich | sanduíche de gelado | sandwich glacé | biscotto gelato | Eissandwich
+polo de hielo | polo de fruta,paleta de hielo | Popsicle, NFS | 50 | popsicle | picolé de gelo | glace à l'eau | ghiacciolo | Wassereis
+banana split |  | Banana split | r490 | banana split | banana split | banana split | banana split | Bananensplit
+cocadas | galletas de coco,macaroons de coco | Cookie, macaroon | 24 | coconut macaroons | cocadas | rochers à la noix de coco | dolcetti al cocco | Kokosmakronen
+galletas de mantequilla | shortbread,galletas danesas | Cookie, shortbread | u | shortbread | biscoitos de manteiga | sablés au beurre | biscotti al burro | Butterkekse
+galletas oreo | oreo,oreos,galletas rellenas de crema | Cookie, chocolate sandwich | u | chocolate sandwich cookie | bolacha recheada de chocolate | biscuit fourré au chocolat | biscotto al cacao farcito | Schoko-Doppelkeks
+galletas maría | galleta maría,marías | Marie biscuit | u | Marie biscuit | bolacha Maria | biscuit Maria | biscotto Marie | Marienkeks
+galletas integrales tipo digestive | digestive,galletas digestivas,galletas integrales | Graham crackers | 15 | digestive biscuits | bolacha digestiva | biscuits digestifs | biscotti digestive | Vollkornkekse
+barquillos | barquillo,oblea,galletas wafer | Cookie, sugar wafer | u | wafer cookie | bolacha wafer | gaufrette | wafer | Waffelkeks
+bizcochos de soletilla | soletillas,savoiardi | Cookie, ladyfinger | u | ladyfinger | palito la reine | biscuit à la cuillère | savoiardo | Löffelbiskuit
+galletas de jengibre | gingersnaps | Cookie, gingersnaps | u | gingersnaps | bolachas de gengibre | biscuits au gingembre | biscotti allo zenzero | Ingwerkekse
+bombones | bombón,trufas de chocolate | Chocolate candy | 10 | filled chocolates | bombons | chocolats fourrés | cioccolatini | Pralinen
+m&m's | lacasitos,conguitos,m&m,chocolate con cobertura | Chocolate candy, candy shell | r40 | candy-coated chocolate | confeitos de chocolate | dragées au chocolat | confetti al cioccolato | Schokolinsen
+chocolatina de caramelo | twix,snickers,mars,chocolatina | Chocolate candy, caramel filled | r45 | caramel chocolate bar | chocolate com caramelo | barre chocolatée au caramel | barretta al cioccolato e caramello | Schokoriegel mit Karamell
+chocolate con almendras | chocolate con avellanas,chocolate con frutos secos | Chocolate candy with nuts | r40 | chocolate with nuts | chocolate com frutos secos | chocolat aux noisettes | cioccolato alle nocciole | Nussschokolade
+algodón de azúcar | | Candy, cotton | r30 | cotton candy | algodão-doce | barbe à papa | zucchero filato | Zuckerwatte
+turrón | turrón de almendras,nougat | Candy, nougat with nuts | r30 | almond nougat | nogado de amêndoa | nougat aux amandes | torrone | Nougat mit Mandeln
+regaliz | | Candy, licorice | r30 | liquorice | alcaçuz | réglisse | liquirizia | Lakritz
+piruleta | chupachups,chupa chups,paleta | Candy, lollipop | u | lollipop | chupa-chupa | sucette | lecca-lecca | Lutscher
+gelatina con fruta | | Gelatin dessert with fruit | r120 | gelatin with fruit | gelatina com fruta | gelée aux fruits | gelatina con frutta | Götterspeise mit Früchten
+manzana asada |  | Apple, baked | 210 | baked apple | maçã assada | pomme au four | mela al forno | Bratapfel
+## Comida rápida y preparados
+palomitas con mantequilla | palomitas de microondas,palomitas de cine,cotufas,pochoclo | Popcorn, microwave, NFS | r30 | buttered popcorn | pipocas com manteiga | pop-corn au beurre | popcorn al burro | Butterpopcorn
+nachos de maíz | doritos,totopos,tortilla chips | Tortilla chips, plain | r30 | tortilla chips | tortilhas de milho | chips de maïs | tortilla chips | Tortillachips
+ganchitos | cheetos,gusanitos,cheetos de queso | Cheese flavored corn snacks | r30 | cheese puffs | snacks de queijo | biscuits soufflés au fromage | snack al formaggio | Käseflips
+cortezas de cerdo | chicharrones,torreznos | Pork skin rinds | r20 | pork rinds | torresmos | couennes de porc soufflées | ciccioli soffiati | Schweinekrusten
+pretzels | lacitos salados,pretzel | Pretzels, NFS | r30 | pretzels | pretzels | bretzels | pretzel | Salzbrezeln
+kikos | maíz tostado,maíz frito | Corn nuts | r30 | corn nuts | milho torrado | maïs grillé | mais tostato | geröstete Maiskörner
+chips de plátano | plátano frito en chips,mariquitas | Plantain chips | r30 | plantain chips | chips de banana | chips de banane plantain | chips di platano | Kochbananenchips
+chips de verduras | chips de boniato | Vegetable chips | r30 | vegetable chips | chips de legumes | chips de légumes | chips di verdure | Gemüsechips
+colines | picos,palitos de pan,grissini,regañás | Breadsticks, hard, NFS | r20 | breadsticks | grissinos | gressins | grissini | Grissini
+picatostes | crutones | Croutons | r15 | croutons | croutons | croûtons | crostini | Croûtons
+perrito caliente | hot dog,pancho,completo,perro caliente | Hot dog sandwich, NFS, on white bun | u | hot dog | cachorro-quente | hot-dog | hot dog | Hotdog
+patatas con queso | cheese fries,patatas con cheddar | Potato, french fries, with cheese | r200 | cheese fries | batatas fritas com queijo | frites au fromage | patatine con formaggio | Pommes mit Käse
+hash browns | patatas paja,tortitas de patata | Potato, hash brown, NFS | r100 | hash browns | hash browns | galette de pommes de terre | hash browns | Kartoffelrösti
+hamburguesa pequeña | mini hamburguesa,slider | Hamburger slider | u | hamburger slider | mini-hambúrguer | mini-burger | mini hamburger | Mini-Hamburger
+hamburguesa doble con queso | doble cheeseburger,hamburguesa doble,big mac,whopper | Fast foods, cheeseburger; double, regular patty; double decker bun with condiments and special sauce | 219 | double cheeseburger | hambúrguer duplo com queijo | double cheeseburger | doppio cheeseburger | doppelter Cheeseburger
+hamburguesa vegetal sin pan | hamburguesa vegana,veggie burger | Veggie burger patty, no bun | u | veggie burger patty | hambúrguer vegetal | steak végétal | burger vegetale | Gemüse-Burger
+pizza margarita | pizza de queso,pizza casera | Pizza, cheese, from restaurant or fast food, NS as to type of crust | r200 | Margherita pizza | pizza margherita | pizza margherita | pizza margherita | Pizza Margherita
+pizza de carne | pizza barbacoa,pizza de carne picada | Pizza with extra meat, thin crust | r200 | meat pizza | pizza de carne | pizza à la viande | pizza con carne | Pizza mit Fleisch
+pizza cuatro quesos | pizza de cuatro quesos | Pizza, extra cheese, thin crust | r200 | four-cheese pizza | pizza quatro queijos | pizza quatre fromages | pizza quattro formaggi | Vier-Käse-Pizza
+quiche | quiche lorraine | Cheese quiche, meatless | r150 | cheese quiche | quiche de queijo | quiche au fromage | quiche al formaggio | Käsequiche
+fingers de queso | palitos de mozzarella,mozzarella sticks | Mozzarella sticks, breaded, baked, or fried | u | mozzarella sticks | palitos de mozzarella | bâtonnets de mozzarella | bastoncini di mozzarella | Mozzarella-Sticks
+fingers de pollo | tiras de pollo,chicken tenders | Chicken tenders or strips, NFS | 50 | chicken tenders | tiras de frango panadas | filets de poulet panés | strisce di pollo impanate | Hähnchenstreifen
+alitas de pollo picantes | alitas buffalo,alitas barbacoa | Chicken "wings" with hot sauce, from other sources | r150 | buffalo wings | asas de frango picantes | ailes de poulet épicées | alette di pollo piccanti | Buffalo Wings
+sándwich mixto | sándwich de jamón y queso,bikini,mixto | Ham sandwich on white, with cheese | u | ham and cheese sandwich | sanduíche misto | sandwich jambon-fromage | toast prosciutto e formaggio | Schinken-Käse-Sandwich
+sándwich de queso | grilled cheese,sándwich de queso fundido | Grilled cheese sandwich, NFS | u | grilled cheese sandwich | tosta de queijo | sandwich au fromage grillé | toast al formaggio | Käsetoast
+sándwich club | club sandwich | Club sandwich on white | u | club sandwich | club sandwich | club-sandwich | club sandwich | Club-Sandwich
+sándwich de atún | bocadillo de atún | Tuna salad sandwich on white | u | tuna sandwich | sanduíche de atum | sandwich au thon | sandwich al tonno | Thunfischsandwich
+sándwich de pavo | bocadillo de pavo | Turkey sandwich on wheat | u | turkey sandwich | sanduíche de peru | sandwich à la dinde | sandwich al tacchino | Putensandwich
+sándwich de huevo | sándwich de ensaladilla de huevo | Egg salad sandwich on white | u | egg salad sandwich | sanduíche de ovo | sandwich aux œufs | sandwich all'uovo | Eiersandwich
+sándwich de jamón | bocadillo de jamón york | Ham sandwich on white | u | ham sandwich | sanduíche de fiambre | sandwich au jambon | panino al prosciutto cotto | Schinkensandwich
+sándwich de crema de cacahuete | sándwich de mantequilla de maní | Peanut butter sandwich, NFS | u | peanut butter sandwich | sanduíche de manteiga de amendoim | sandwich au beurre de cacahuète | sandwich al burro di arachidi | Erdnussbutter-Sandwich
+sándwich cubano | | Cuban sandwich | u | Cuban sandwich | sanduíche cubano | sandwich cubain | sandwich cubano | kubanisches Sandwich
+bocadillo de pollo a la plancha | sándwich de pollo a la plancha | Chicken fillet sandwich, grilled, on white bun | u | grilled chicken sandwich | sanduíche de frango grelhado | sandwich au poulet grillé | panino con pollo alla griglia | Sandwich mit gegrilltem Hähnchen
+sándwich de pescado | hamburguesa de pescado,filete de pescado mcdonald's | Fish sandwich, NFS | u | fish sandwich | sanduíche de peixe | burger au poisson | panino con pesce | Fischburger
+pan de ajo | | Garlic bread, NFS | r50 | garlic bread | pão de alho | pain à l'ail | pane all'aglio | Knoblauchbrot
+ensalada de col | coleslaw,ensalada de repollo | Coleslaw | r130 | coleslaw | salada de couve | coleslaw | insalata di cavolo | Krautsalat
+ensalada de patata | ensalada alemana | Potato salad, German style | r200 | potato salad | salada de batata | salade de pommes de terre | insalata di patate | Kartoffelsalat
+ensalada de pasta | | Macaroni or pasta salad, made with mayonnaise | r200 | pasta salad | salada de massa | salade de pâtes | insalata di pasta | Nudelsalat
+ensalada de cangrejo | ensalada de surimi | Crab salad | r150 | crab salad | salada de caranguejo | salade de crabe | insalata di granchio | Krabbensalat

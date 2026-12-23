@@ -10,7 +10,7 @@ const MESO=[
 ];
 function semanaMeso(r){if(!r?.meso?.inicio)return null;const s=Math.floor((Date.now()-r.meso.inicio)/(7*864e5));return s>=0&&s<5?s:s>=5?5:null}
 function tarjetaMeso(r){
-  const s=semanaMeso(r);
+  const s=semanaMeso(r);if(s==null&&r.cfg?.nivel==='princ')return'';   /* bloques y RIR, cuando ya se entrena */
   return `<div class="an-parte"><span class="sub">Progresión de 5 semanas</span>
     <div class="meso">${MESO.map((m,i)=>`<div class="${s===i?'actual':s!=null&&i<s?'hecha':''}"><b>S${i+1}</b><span>${m.n}</span><small>RIR ${m.rir}</small></div>`).join('')}</div>
     <p class="nota">${s==null?'Entrenar ajusta series y RIR cada semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
@@ -64,7 +64,7 @@ function pintarTuSemana(){
       <p class="tenue">${enCurso?'Sigue donde lo dejaste.':deHoy?`${deHoy.ejs.length} ejercicios · ≈ ${minutosDia(deHoy)} min${sm!=null&&sm<5?' · semana '+(sm+1)+' del bloque: '+MESO[sm].n.toLowerCase():''}`:hechos.has(hoy)?'Ya has entrenado hoy. Descansar también cuenta.':r?'Hoy no tienes nada asignado. Puedes entrenar cualquier día de tu rutina o descansar.':'Crea una rutina para ver aquí lo que toca cada día.'}</p>
       <div class="fila-btns">${enCurso?'<button class="btn btn-pri" type="button" data-ts="seguir">Continuar</button>':deHoy&&!hechos.has(hoy)?`<button class="btn btn-pri" type="button" data-ts="hoy">${svg('play',2)}Empezar</button>`:''}<a class="btn btn-sec" href="#rutinas">Mis rutinas</a></div></div>
     <div class="ts-semana">${DIAS_SEM.map((d,i)=>{const p=plan.find(x=>x.dia===i);return `<div class="${hechos.has(i)?'d-hecho':''} ${i===hoy?'d-hoy':''} ${p?'d-plan':''}"><span>${d}</span><i>${hechos.has(i)?'✓':''}</i><small>${p?esc(p.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
-    <div class="ts-ult"><span class="etq">Constancia</span><b>${(n=>n===1?'1 semana seguida':n+' semanas seguidas')(semanasSeguidas())}</b><span class="tenue">con al menos una sesión. Descansar unos días no la rompe.</span>${ult?`<span class="etq" style="margin-top:8px">Última sesión</span><b>${esc(ult.diaNombre)}</b><span class="tenue">${new Date(ult.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})} · ${Math.round(ult.volumen||0).toLocaleString('es-ES')} kg</span>`:''}</div>
+    ${ult?`<div class="ts-ult"><span class="etq">Constancia</span><b>${(n=>n===1?'1 semana seguida':n+' semanas seguidas')(semanasSeguidas())}</b><span class="tenue">con al menos una sesión. Descansar unos días no la rompe.</span><span class="etq" style="margin-top:8px">Última sesión</span><b>${esc(ult.diaNombre)}</b><span class="tenue">${new Date(ult.fin).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})} · ${Math.round(ult.volumen||0).toLocaleString('es-ES')} kg</span></div>`:''}
    </div>${tarjetaObjetivos()}`;
   cont.onclick=e=>{const b=e.target.closest('[data-ts]');if(!b)return;if(b.dataset.ts==='hoy'&&deHoy)empezarSesion(r,deHoy.id);if(b.dataset.ts==='seguir'){location.hash='rutinas';setTimeout(()=>irSub('entrenar'),0)}};
 }

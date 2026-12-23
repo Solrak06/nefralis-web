@@ -10,11 +10,11 @@ Traducciones, por orden de preferencia:
   2. el diccionario de la app (AndroidStudioProjects/Nefralis/app/src/main/assets/i18n/datos_<idioma>.tsv), solo lectura.
 Lo que falta queda en herramientas/i18n/pendiente_<idioma>.json para traducirlo.
 """
-import os, json, re, glob
+import os, json, re, glob, sys
 d = os.path.dirname(os.path.abspath(__file__))
 web = os.path.dirname(d)
 APP = r'C:/Users/lanza/AndroidStudioProjects/Nefralis/app/src/main/assets/i18n/datos_{}.tsv'
-IDIOMAS = ['en', 'pt', 'fr', 'it', 'de']
+IDIOMAS = [x for x in sys.argv[1:] if len(x) == 2] or ['en', 'pt', 'fr', 'it', 'de']   # con argumentos, solo esos (se pueden lanzar a la vez)
 NUM = re.compile(r'\d+(?:[.,]\d+)*')
 LETRA = re.compile(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]')
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
@@ -47,6 +47,7 @@ for _c in _fr['f']: pon(_c[0]); pon(_c[2] if len(_c) > 2 else None)
 # alimentos: nombre y grupo, tal cual y con mayúscula (la web los enseña de las dos formas)
 al = json.load(open(os.path.join(web, 'datos', 'alimentos.json'), encoding='utf8'))
 ax = json.load(open(os.path.join(web, 'datos', 'alimentos_extra.json'), encoding='utf8'))
+ax['nuevos'] = ax.get('nuevos', []) + json.load(open(os.path.join(web, 'datos', 'alimentos_platos.json'), encoding='utf8'))['nuevos']
 USDA = {}
 for a in al + ax.get('nuevos', []):
     for n in (a['n'], a['n'][:1].upper() + a['n'][1:]): pon(n)
@@ -65,7 +66,23 @@ for e in cat['e']:
 for a in al + ax.get('nuevos', []): ENTIDADES.update((a['n'], a['n'][:1].upper() + a['n'][1:]))
 for a in al + ax.get('nuevos', []):
     if a.get('gr'): ENTIDADES.update((a['gr'], a['gr'][:1].upper() + a['gr'][1:], a['gr'].lower()))   # grupos («Dentro de huevos…»)
-ENTIDADES.update(['Barra', 'Mancuernas', 'Máquina', 'Polea', 'Kettlebell', 'Peso corporal', 'Multipower', 'Banda elástica', 'Disco', 'Otro'])
+# lo que solo tiene la web (volcar_web.mjs): ejercicios con su indicación, plantillas y sus días
+wb = json.load(open(os.path.join(web, 'datos', 'web.json'), encoding='utf8'))
+for e in wb['ej']: pon(e['n']); pon(e['d']); ENTIDADES.add(e['n'])
+for p in wb['pl']:
+    pon(p['n']); pon(p['d'])
+    for x in p['r']: pon(x['n'])
+for c in wb['cats']: pon(c)
+# la técnica de cada ejercicio (datos/tecnica.txt): cada frase acaba en punto, como la escribe fichaTecnica en 6_ejercicios.js
+TECNICA, _antes = set(), set(claves)   # solo salen al abrir un ejercicio: van en <idioma>-tecnica.json, que se baja entonces
+for _l in open(os.path.join(web, 'datos', 'tecnica.txt'), encoding='utf8'):
+    if '|' in _l and not _l.startswith('#'):
+        for _f in re.split(r'[|;]', _l.split('|', 1)[1]):
+            _f = _f.strip()
+            if _f:
+                _f = norm(_f if _f[-1] in '.!?' else _f + '.'); pon(_f)
+                TECNICA |= {_f, NUM.sub('{n}', _f)}
+ENTIDADES.update(['Goma elástica', 'TRX o anillas', 'Fitball', 'Barra', 'Mancuernas', 'Máquina', 'Polea', 'Kettlebell', 'Peso corporal', 'Multipower', 'Banda elástica', 'Disco', 'Otro'])
 for dd in json.load(open(os.path.join(web, 'datos', 'atletas.json'), encoding='utf8'))['deportes']: ENTIDADES.add(dd['n'])
 # frases de las fichas de alimentos que combinan partes (generar_paginas.py): todas las combinaciones, aunque la muestra no las vea
 for _d in ('muy bajo en calorías', 'bajo en calorías', 'de densidad calórica media', 'muy denso en calorías'):
@@ -76,6 +93,7 @@ for _d in ('muy bajo en calorías', 'bajo en calorías', 'de densidad calórica 
 ENTIDADES.update(m['n'] for m in _fr['m'])   # mentores: «Mentor: Nietzsche. …» también cuando el nombre no cambia
 ENTIDADES.update('Iniciado Aprendiz Discípulo Hoplita Legionario Centurión Gladiador Espartano Pretoriano Héroe Semidiós Titán'.split())
 
+ENTIDADES -= {'pasas', 'Pasas'}   # «si pasas el día sentado» no habla de uvas
 for _k in EXTRA_CLAVES: claves.setdefault(_k, 1)
 
 def tsv(lang):
@@ -112,11 +130,31 @@ def cambia(v, de, a, gen):
 def americano(v):   # y el inglés, el de Estados Unidos (como las fechas)
     for de, a in (('favourites', 'favorites'), ('favourite', 'favorite'), ('favourable', 'favorable'), ('colours', 'colors'), ('colour', 'color'), ('analyse', 'analyze'), ('analysed', 'analyzed'), ('analysing', 'analyzing'), ('programmes', 'programs'), ('programme', 'program'), ('centre', 'center'), ('practising', 'practicing'), ('prioritise', 'prioritize'), ('prioritises', 'prioritizes'), ('specialisation', 'specialization')): v = cambia(v, de, a, {})
     return v
-def brasil(v):
+def brasil(v, k=''):
+    # nombres de ejercicios que la app tiene en portugués europeo
+    if re.search('agarre|empuñadura', k, re.I): v = cambia(v, 'pega', 'pegada', {})
+    if re.search('dominada', k, re.I):
+        v = re.sub(r'\b(das |as |a )?eleva(?:ções|ção)( negativas| assistidas| supinadas| em supinação| explosiva)?\b', lambda m: {'das ': 'da ', 'as ': 'a ', 'a ': 'a '}.get((m.group(1) or '').lower(), '') + ('Barra fixa' if m.group(0)[0].isupper() else 'barra fixa') + {' negativas': ' negativa', ' assistidas': ' assistida', ' supinadas': ' supinada', ' em supinação': ' supinada', ' explosiva': ' explosiva'}.get(m.group(2) or '', ''), v, flags=re.I)
+    v = re.sub(r'Elevações de gémeos', 'Elevação de panturrilha', v)
+    v = re.sub(r'^Gémeos(?= )', 'Panturrilha', v)
+    for de, a, g in (('peso morto', 'levantamento terra', {}), ('gémeos', 'panturrilhas', FEM), ('gémeo', 'panturrilha', FEM), ('em défice', 'com déficit', {}), ('défice', 'déficit', {}), ('intermédio', 'intermediário', {}), ('intermédia', 'intermediária', {}), ('até aos', 'até os', {}), ('até ao', 'até o', {}), ('até às', 'até as', {}), ('até à', 'até a', {})): v = cambia(v, de, a, g)
     for de, a, g in (('app', 'app', MASC), ('ecrã', 'tela', FEM), ('anca', 'quadril', MASC), ('ancas', 'quadris', MASC), ('ginásio', 'academia', FEM), ('ginásios', 'academias', FEM)): v = cambia(v, de, a, g)
     for de, a in (('telemóvel', 'celular'), ('ficheiro', 'arquivo'), ('utilizador', 'usuário'), ('controlo', 'controle'), ('registo', 'registro'), ('registos', 'registros'), ('definições', 'configurações'), ('planeamento', 'planejamento'), ('equipa', 'equipe'), ('descarregar', 'baixar')): v = cambia(v, de, a, {})
     return v.replace('quadril elevada', 'quadril elevado').replace('como se te fosses sentar', 'como se fosse sentar')
 os.makedirs(os.path.join(d, 'i18n', 'traducciones'), exist_ok=True)
+_claves_ui = {k for k in _antes if len(k) < 40} | {e['d'] for e in wb['ej']}   # indicaciones cortas de las tarjetas: se quedan en el principal
+# poda: textos de versiones anteriores que ya no están en ningún sitio (ni recogidos ni en el código) no se mandan
+_vivos = ' '
+for _f in glob.glob(os.path.join(web, 'fuente', '**', '*.*'), recursive=True) + glob.glob(os.path.join(web, 'datos', '*.*')) + glob.glob(os.path.join(web, 'assets', 'datos', '*.json')) + [os.path.join(web, *p.split('/')) for p in ('herramientas/generar_paginas.py', 'assets/sitio.js', 'assets/app.js', '404.html')]:
+    try: _vivos += open(_f, encoding='utf8').read() + '\n'
+    except (UnicodeDecodeError, OSError): pass
+_vivos = (norm(re.sub(r'</?[a-z][^<>\n]{0,300}>|\\n', '', _vivos)) + ' ' + norm(_vivos)).lower()   # sin etiquetas (frases partidas) y con ellas (textos en atributos)
+_mano = {norm(k) for f in glob.glob(os.path.join(d, 'i18n', 'traducciones', 'partes', '*_1[1-9].json')) for k in json.load(open(f, encoding='utf8'))}   # escritos a mano para lo que se arma por trozos
+def muerta(k):
+    if k in claves or k in _mano: return False
+    ps = [t.strip(' .,;%¿?¡!()') for t in re.split(r'\{[nxy]\}|<[^>]*>|[«»“”·:|]|\d+', k)]
+    ps = [norm(t).lower() for t in ps if len(t) >= 6]
+    return bool(ps) and not any(p in _vivos for p in ps)
 for lang in IDIOMAS:
     app = tsv(lang)
     pt = os.path.join(d, 'i18n', 'traducciones', lang + '.json')
@@ -171,10 +209,12 @@ for lang in IDIOMAS:
         else: falta[t] = ''
     # las traducciones propias que no salieron en el recorrido también van (textos de estados raros)
     for k, v in propia.items():
-        if k not in out and (v != k or '{x}' in k or '{y}' in k): out[k] = v
-    if lang == 'pt': out = {k: brasil(v) for k, v in out.items()}
+        if k not in out and (v != k or '{x}' in k or '{y}' in k) and not muerta(k): out[k] = v
+    if lang == 'pt': out = {k: brasil(v, k) for k, v in out.items()}
     if lang == 'en': out = {k: americano(v) for k, v in out.items()}
+    tec = {k: out.pop(k) for k in list(out) if k in TECNICA and k not in _claves_ui}
+    json.dump(tec, open(os.path.join(web, 'assets', 'i18n', lang + '-tecnica.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(out, open(os.path.join(web, 'assets', 'i18n', lang + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(falta, open(os.path.join(d, 'i18n', 'pendiente_' + lang + '.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=0)
     tam = os.path.getsize(os.path.join(web, 'assets', 'i18n', lang + '.json')) // 1024
-    print(f'{lang}: {len(out)} traducidos, {len(falta)} pendientes ({sum(len(k) for k in falta)} caracteres), {tam} KB')
+    print(f'{lang}: {len(out)} + {len(tec)} de técnica traducidos, {len(falta)} pendientes ({sum(len(k) for k in falta)} caracteres), {tam} KB')

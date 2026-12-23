@@ -8,7 +8,7 @@ function compararEjercicios(idA,idB){
       <dl><dt>Músculo</dt><dd>${esc(e.m)}</dd><dt>Trabaja</dt><dd>${Object.entries(cred).map(([g,w])=>`${g}${w<1?' (ayuda)':''}`).join(', ')||'—'}</dd>
       <dt>Material</dt><dd>${MATERIAL[e.eq]||'—'}</dd><dt>Tipo</dt><dd>${TIPO_TXT[e.t]||'—'}</dd>
       <dt>Movimiento</dt><dd>${FAMILIA_TXT[e.f]||'—'}</dd>
-      <dt>Ficha técnica</dt><dd>${fichaTecnica(e)?'Sí':'No'}</dd>
+      <dt>Ficha técnica</dt><dd>${!e.web&&!e.propio?'Sí':'No'}</dd>
       ${u&&conPeso(e)?`<dt>Hoplita con tu peso</dt><dd class="num">${fmt(u[3],0)} kg</dd><dt>Gladiador con tu peso</dt><dd class="num">${fmt(u[6],0)} kg</dd>`:''}
       <dt>Tu mejor 1RM</dt><dd class="num">${m?fmt(m)+' kg':'Sin registros'}</dd>${nv>=0?`<dt>Tu escalón</dt><dd>${ESC12[nv]}</dd>`:''}</dl>
       <button class="link-btn" type="button" data-cmp-ficha="${e.id}">Ver ficha</button></div>`};

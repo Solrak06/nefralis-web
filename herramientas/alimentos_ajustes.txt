@@ -1,0 +1,237 @@
+# Retoques sobre los alimentos que ya había (y los nuevos): qué | valor | nombres
+# n = nombre nuevo (la dirección y el nombre viejo siguen valiendo) · u = gramos de una pieza (USDA) · ra = ración habitual en gramos · gr = grupo · al+ / al- = otros nombres que se añaden o se quitan
+u | 50 | huevo crudo, huevo poché
+u | 17 | yema de huevo
+u | 9 | huevo de codorniz
+u | 70 | huevo de pato
+u | 8 | bacon, bacon de pavo
+u | 28 | jamón cocido
+u | 10 | salami
+u | 16 | pechuga de pavo en lonchas, nuggets de pollo, níspero
+u | 34 | alitas de pollo
+u | 100 | hamburguesa de ternera
+u | 12 | sardinas, champiñones
+u | 28 | palitos de pescado, pan sin gluten
+u | 3 | ajo
+u | 40 | apio
+u | 21 | coles de Bruselas, barrita de cereales, queso en lonchas light
+u | 4.5 | rábano
+u | 35 | pepinillos, albaricoque
+u | 15 | cebolleta
+u | 186 | pimiento amarillo
+u | 73 | pimiento asado
+u | 14 | jalapeño
+u | 2 | tomate seco, pepperoni
+u | 58 | limón
+u | 66 | ciruela
+u | 142 | nectarina
+u | 50 | higos
+u | 157 | papaya
+u | 168 | caqui
+u | 18 | maracuyá
+u | 235 | chirimoya
+u | 8.4 | higos secos, castañas
+u | 246 | pomelo
+u | 8 | cerezas
+u | 282 | granada
+u | 336 | mango
+u | 67 | lima
+u | 19 | kumquat
+u | 9.6 | lichi
+u | 55 | guayaba
+u | 91 | carambola
+u | 92 | membrillo
+u | 103 | higo chumbo
+u | 81 | kiwi amarillo
+u | 1.4 | avellanas
+u | 5 | nueces de Brasil
+u | 60 | donut, pan de pita
+u | 57 | magdalenas, muffin inglés
+u | 25 | galletas de avena
+u | 12 | galletas con pepitas de chocolate
+u | 6 | caramelos
+u | 105 | bagel
+u | 44 | pan de hamburguesa
+u | 27 | pan de avena
+u | 26 | pan multicereales
+u | 17 | falafel
+u | 171 | hamburguesa completa
+u | 182 | hamburguesa con queso
+u | 187 | sándwich de pollo
+u | 203 | quesadilla
+u | 69 | tacos
+u | 9 | tortitas de arroz
+u | 9.5 | ciruelas pasas
+u | 85 | croquetas de patata
+ra | 200 | pasta, pasta integral, fideos de arroz, fideos de huevo, fideos chinos, soba, pasta fresca, puré de patatas, yuca, ñame, taro
+ra | 180 | arroz blanco, arroz integral, arroz salvaje, arroz vaporizado, arroz glutinoso, quinoa, cuscús, bulgur, cebada, mijo, trigo sarraceno, polenta, espelta, amaranto, teff, kamut, sémola
+ra | 60 | arroz crudo, pasta cruda, granola
+ra | 40 | avena, cereales
+ra | 240 | avena cocida
+ra | 150 | patatas fritas, patatas fritas de horno, patata cruda, pizza
+ra | 15 | salvado de avena, salvado de trigo, germen de trigo, maicena
+ra | 30 | harina de trigo, harina integral, harina de garbanzo, harina de soja, palomitas
+ra | 200 | pizza, pizza de pepperoni
+ra | 330 | cerveza, cerveza light, refresco, refresco de cola light, gaseosa de limón, tónica, limonada, agua de coco
+ra | 250 | bebida energética, horchata
+ra | 150 | vino, vino blanco
+ra | 45 | whisky, ron, vodka, ginebra, licor de café
+ra | 100 | café solo
+ra | 5 | café instantáneo
+ra | 240 | té, té verde, manzanilla, leche entera, leche desnatada, leche de cabra, leche de oveja, suero de leche, batido de chocolate, bebida de soja, bebida de almendra, zumo de naranja, zumo de manzana, zumo de uva, zumo de piña, zumo de pomelo, zumo de tomate, kéfir, caldo de pollo, caldo de verduras, sopa de fideos, sopa de tomate, crema de champiñones
+ra | 30 | zumo de limón, leche en polvo
+ra | 60 | leche de coco, leche condensada, leche evaporada
+ra | 40 | jamón serrano, chorizo, morcilla, mortadela, pastrami, cecina, carne en conserva, paté, foie gras, fiambre de pollo
+ra | 10 | mantequilla, mantequilla sin sal, ghee, margarina, manteca de cerdo
+ra | 30 | nata, nata montada, nata para cocinar, crema agria, queso crema, queso crema light, queso curado, queso azul, queso brie, queso camembert, queso gouda, queso emmental, queso edam, queso cheddar, queso provolone, queso roquefort, queso gruyère, queso fontina, queso de cabra, queso feta
+ra | 10 | parmesano
+ra | 100 | queso fresco, ricotta, queso cottage, queso cottage desnatado, mozzarella, mozzarella light
+ra | 125 | yogur de frutas, yogur griego desnatado, yogur helado, natillas, arroz con leche, gelatina
+ra | 60 | hummus, natto, falafel, atún en lata, atún en aceite, salmón en lata, bonito en lata, salmón ahumado
+ra | 20 | anchoas, caviar, miso
+ra | 100 | aceitunas, edamame, tofu, tempeh, altramuces, caracoles, mollejas de pollo
+ra | 60 | alcaparras, rúcula, berros, canónigos, espinacas crudas, brotes de soja, pepinillos, chucrut
+ra | 100 | lechuga, lechuga iceberg
+ra | 5 | jengibre, perejil, cilantro, albahaca, menta, alga nori, alga wakame, espirulina, diente de león
+ra | 2 | pimentón, canela, orégano, comino, pimienta negra, cúrcuma
+ra | 1 | sal
+ra | 15 | concentrado de tomate, chalota
+ra | 30 | puerro
+ra | 300 | sandía
+ra | 200 | melón
+ra | 165 | piña, papaya
+ra | 40 | coco, dátiles, pasas, orejones, ciruelas pasas, arándanos rojos secos, manzana deshidratada, plátano deshidratado
+ra | 10 | coco rallado, semillas de sésamo, semillas de lino, semillas de chía, semillas de cáñamo, semillas de amapola, cacao en polvo
+ra | 15 | tahini, crema de cacahuete, crema de almendras, crema de anacardo, crema de cacao, piñones
+ra | 30 | cacahuetes, anacardos, pistachos, nueces de macadamia, nueces pecanas, semillas de calabaza, pipas, almendras tostadas, frutos secos variados, chocolate negro, chocolate con leche, chocolate blanco, gominolas, nachos, galletas saladas, patatas chips, proteína en polvo, nubes
+ra | 100 | helado, sorbete, bizcocho, brownie, nachos con queso, aros de cebolla
+ra | 120 | tarta de queso, tarta de manzana, tarta de chocolate
+ra | 20 | miel, mermelada, sirope de arce, sirope de agave, dulce de leche, sirope de chocolate, melaza, galletas saladas
+ra | 8 | azúcar, azúcar moreno
+ra | 3 | chicle
+ra | 15 | mayonesa, kétchup, salsa de soja, mostaza, vinagre balsámico, salsa barbacoa, vinagreta, salsa césar, salsa ranch, salsa rosa, vinagre, salsa teriyaki, salsa worcestershire
+ra | 30 | pesto
+ra | 2 | tabasco
+ra | 100 | salsa de tomate, bechamel, tomate triturado, guacamole
+ra | 250 | lasaña, macarrones con queso, arroz frito, pollo agridulce, lentejas guisadas, gazpacho, salmorejo, tortilla de patatas
+ra | 200 | tortilla de patatas, ensaladilla rusa, patatas bravas, pisto, migas, pulpo a la gallega, calamares a la romana, flamenquín
+ra | 300 | paella, espaguetis a la boloñesa, macarrones con tomate, arroz a la cubana, pollo al curry, cocido madrileño, fabada, huevos rotos, arroz con pollo, garbanzos con espinacas
+ra | 200 | bocadillo de jamón, bocadillo de tortilla, bocadillo de calamares
+ra | 130 | empanada gallega
+ra | 100 | pan con tomate
+gr | Huevos | huevo frito, huevos revueltos, huevo cocido, clara de huevo, tortilla francesa, tortilla francesa con queso, tortilla francesa con jamón, tortilla de claras, tortilla de calabacín, revuelto de champiñones, revuelto de gambas y espárragos, huevos rellenos, huevos benedictinos
+gr | Bebidas | zumo de naranja, refresco, cerveza, vino, café solo, tónica, bebida energética, té, agua de coco, vino blanco, whisky, ron, vodka, café instantáneo, té verde, manzanilla, refresco de cola light, gaseosa de limón, limonada, horchata, cerveza light, ginebra, licor de café, bebida de soja, bebida de almendra, batido de chocolate, zumo de manzana, zumo de uva, zumo de piña, zumo de pomelo, zumo de limón, zumo de tomate, batido de proteínas con leche, batido de proteínas con agua, batido de proteínas preparado, batido sustitutivo, batido de plátano y leche, batido de avena, plátano y proteína, café con leche y azúcar, tinto de verano, calimocho, clara
+gr | Dulces y postres | chocolate negro, galletas, miel, azúcar, mermelada, helado, croissant, donut, bizcocho, brownie, tarta de queso, chocolate blanco, cacao en polvo, gominolas, caramelos, barrita de cereales, sirope de arce, sirope de agave, azúcar moreno, chicle, nubes, dulce de leche, sirope de chocolate, melaza, tarta de manzana, tarta de chocolate, magdalenas, galletas con pepitas de chocolate, galletas de avena, natillas, arroz con leche, gelatina, sorbete, yogur helado, chocolate con leche, crema de cacao, barrita de proteínas, barrita energética de frutos secos, churros con chocolate, crepe con crema de cacao, fruta con chocolate, fresas con nata, queso fresco con miel
+gr | Comida rápida y preparados | nachos, galletas saladas, patatas chips, palomitas, pizza
+gr | Cereales, pan y féculas | hojaldre
+gr | Platos caseros | caldo de pollo, caldo de verduras, sopa de fideos, sopa de tomate, crema de champiñones
+gr | Salsas, especias y otros | proteína en polvo, mayonesa, kétchup, leche de coco, salsa de soja, mostaza, vinagre balsámico, salsa barbacoa, pesto, vinagreta, salsa césar, salsa ranch, salsa rosa, vinagre, tabasco, salsa teriyaki, salsa worcestershire, bechamel, sal, salsa de tomate, jengibre, perejil, cilantro, albahaca, menta, pimentón, canela, orégano, comino, pimienta negra, cúrcuma, alioli
+al+ | palta, avocado | aguacate
+al+ | papas, papa | patata cocida
+al+ | papas fritas, patatas fritas de hamburguesería, patatas fritas caseras | patatas fritas
+al+ | frutilla, frutillas | fresas
+al+ | durazno | melocotón
+al+ | porotos, habichuelas | alubias
+al+ | choclo, elote | maíz
+al+ | camote | boniato
+al+ | jitomate | tomate
+al+ | arvejas, chícharos | guisantes
+al+ | ejotes, chauchas, vainitas | judías verdes
+al+ | zapallo, auyama | calabaza
+al+ | zapallito italiano | calabacín
+al+ | banana, guineo, cambur | plátano
+al+ | ananá | piña
+al+ | damasco | albaricoque
+al+ | toronja | pomelo
+al+ | parchita | maracuyá
+al+ | betabel | remolacha
+al+ | medialuna, cuerno | croissant
+al+ | camarones, langostinos | gambas
+al+ | panqueques, hotcakes | tortitas
+al+ | pancho, completo | perrito caliente
+al+ | palomitas de maíz, pochoclo, crispetas | palomitas
+al+ | gaseosa | refresco
+n | refresco de cola | refresco
+al+ | yerba mate, mate | té
+al+ | batido de proteínas | batido de proteínas con agua
+al+ | carne molida | carne picada
+al+ | torta de chocolate, pastel de chocolate | tarta de chocolate
+al+ | patatas alioli | bravas con alioli
+al- | bacalao | merluza
+al- | panga | tilapia
+al- | fajita, burrito | tortilla de trigo
+al- | guacamole | aguacate
+al- | hot dog | salchicha
+al- | perrito | salchichas de Frankfurt
+al- | corn flakes | cereales
+al- | batido de proteínas | proteína en polvo
+al- | tortilla francesa | huevos revueltos
+al- | crepes, crepe | tortitas
+al- | magdalena, muffin, bollería | croissant
+al- | san jacobo | flamenquín
+al- | ratatouille | pisto
+al- | paella de marisco, seafood paella | paella
+al- | lentejas con chorizo | lentejas guisadas
+al- | potaje de garbanzos, potaje | garbanzos con espinacas
+u | 11 | galletas oreo
+u | 75 | dónut de chocolate
+u | 60 | rollo de canela
+u | 15 | jamón serrano
+u | 400 | pizza, pizza de pepperoni, pizza margarita, pizza de carne, pizza cuatro quesos
+ra | 240 | sushi, sushi de salmón, sushi de atún, california roll
+ra | 150 | gyozas, gyozas fritas, alitas de pollo, fingers de pollo, fingers de queso
+ra | 96 | nuggets de pollo
+ra | 140 | croquetas, tacos, pierogi
+ra | 180 | albóndigas
+ra | 30 | galletas, galletas oreo, galletas maría, galletas de mantequilla, galletas integrales tipo digestive, bombones, colines
+ra | 135 | churros
+ra | 60 | bizcochos de soletilla, cocadas
+al+ | manteca de maní, mantequilla de maní | crema de cacahuete
+al+ | croissant de chocolate, pan de chocolate | napolitana de chocolate
+al+ | cocacola, coca cola, pepsi, fanta, sprite | refresco
+al+ | coca cola zero, cocacola zero, coca cola light, pepsi max, refresco zero, refresco light | refresco de cola light
+al+ | monster, red bull, redbull | bebida energética
+al+ | birra, tercio, botellín | cerveza
+al+ | empanada, empanada de atún | empanada gallega
+al+ | bravas | patatas bravas
+al+ | puchero | cocido madrileño
+al+ | espresso | café expreso
+al- | empanadas | empanada de carne
+al+ | proteína de suero, whey, proteína, batido de proteína | proteína en polvo
+# fase 3: el mismo «otro nombre» en dos alimentos; se queda en el que la gente busca
+al- | pechuga de pavo | pavo
+al- | entrecot | filete de ternera
+al- | baguette | pan blanco
+al- | soda | agua con gas
+al- | whey | proteína de suero en polvo
+al- | oatmeal | avena instantánea
+al- | semillas de girasol | pipas
+al- | lemon pie | tarta de limón
+al- | shawarma, durum | kebab en pan
+al- | sopa minestrone | sopa de verduras
+al- | tallarines con pollo | chow mein de pollo
+al- | tallarines con gambas | chow mein de gambas
+al- | chicken tenders | tiras de pollo de restaurante
+al- | puré de calabaza | calabaza en lata
+al- | huevas | caviar
+al- | costillar de ternera | costillas de ternera asadas
+al- | pastel de papa | pastel de carne
+al- | callos con garbanzos | callos a la madrileña
+al- | verduras asadas | escalivada
+al- | verduras a la plancha | verduras salteadas
+al- | tajadas | plátano macho frito
+al- | potaje de vigilia | potaje de garbanzos
+al- | burrito de carne | burrito
+al- | tortilla integral, fajita integral | wrap integral
+al- | slider | hamburguesa pequeña
+al- | hamburguesa vegana | hamburguesa vegetal de soja, hamburguesa vegetal sin pan
+al- | langostinos, camarones | gambas a la plancha
+al- | guindilla | jalapeño
+al- | galletas wafer | barquillos
+al- | cono de helado | cucurucho de helado cremoso
+al- | dorada a la espalda | dorada al horno con patatas
+al- | chuleta de ternera | bistec de ternera
+al- | langostinos rebozados | gambas empanadas fritas
+al- | zamburiñas | vieiras al vapor
+al- | higado encebollado | hígado de cerdo
+al+ | kebab de pollo | shawarma de pollo

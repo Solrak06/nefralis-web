@@ -1,0 +1,132 @@
+# Lo que la gente escribe y lo que tiene que salir. Lo comprueba  node herramientas/probar_frases.mjs
+#   comida  | frase | alimento gramos + alimento gramos      (lo que se suma en Calorías)
+#   buscar  | frase | tipo:lo primero que sale               (buscador de la portada; al, ej, plato, rutina, marca, meta, pantalla; «nada» si no sale nada)
+#   rutina  | frase | palabras que tienen que estar en: objetivo nivel zona|- material díasd minutosm molestias | plan:nombre
+#   marca   | frase | ejercicio kg x reps                     (nivel de fuerza en Ejercicios)
+#   dia     | frase | datos que pasan a la calculadora diaria (peso alto edad sexo obj)
+comida | 2 huevos | huevo cocido 100
+comida | 200 g de pollo y 150 g de arroz | pechuga de pollo 200 + arroz blanco 150
+comida | 2 huevos y pan | huevo cocido 100 + pan blanco 30
+comida | un plato de lentejas | lentejas 200
+comida | un bol de avena | avena 40
+comida | media barra de pan | pan blanco 125
+comida | una caña | cerveza 200
+comida | caña | cerveza 200
+comida | dos cañas y una tarta de queso | cerveza 400 + tarta de queso 120
+comida | vaso de leche | leche entera 200
+comida | copa de vino | vino 150
+comida | una pizza entera | pizza 400
+comida | bolsa de patatas | patatas chips 30
+comida | cucharada de aceite | aceite de oliva 10
+comida | pan con tomate | pan con tomate 100
+comida | 1,5 l de leche | leche entera 1500
+comida | papas fritas | patatas fritas 150
+comida | jugo de naranja | zumo de naranja 240
+comida | platno | plátano 120
+comida | ¿cuántas calorías tiene un cachopo? | cachopo 400
+comida | calorias de 2 huevos | huevo cocido 100
+comida | proteina de suero | proteína en polvo 30
+comida | un kebab con patatas y una coca cola | kebab en pan 350 + patatas fritas 150 + refresco de cola 330
+comida | hamburguesa con patatas y cerveza | hamburguesa completa 171 + patatas fritas 150 + cerveza 330
+comida | una patata | patata cocida 150
+buscar | cachopo | al:cachopo
+buscar | cuantas calorias tiene un cachopo | al:cachopo
+buscar | how many calories in a banana | al:plátano
+buscar | pollo | al:pechuga de pollo
+buscar | remo | ej:remo con barra
+buscar | remo con barra | ej:remo con barra
+buscar | plancha | ej:plancha
+buscar | dominadas | ej:dominadas
+buscar | press banca | ej:press banca con barra
+buscar | sentadila | ej:sentadilla con barra
+buscar | como se hace la sentadilla | ej:sentadilla con barra
+buscar | que musculos trabaja el remo | ej:remo con barra
+buscar | espalda en casa | rutina:
+buscar | rutina para principiantes | rutina:
+buscar | 2 huevos y pan | plato:
+buscar | press banca 100 x 5 | marca:press banca con barra
+buscar | cuanto levanto en press banca | marca:press banca con barra
+buscar | cuantas calorias necesito al dia | meta:
+buscar | dieta | meta:
+buscar | calorias | pantalla:
+buscar | rutinas | pantalla:
+rutina | ganar músculo, 4 días en el gimnasio | hipertrofia inter - gym 4d
+rutina | 3 dias en casa | princ - nada 3d
+rutina | en casa con mancuernas 3 dias | princ msb 3d
+rutina | 20 minutos en casa sin aparatos | salud princ nada 3d 20m
+rutina | rutina de brazos en casa con mancuernas | brazos msb 1d
+rutina | rutina de gemelos | gemelos 1d
+rutina | en casa, con cuidado de la rodilla | nada rodilla
+rutina | tengo mal la rodilla y quiero ejercicio en casa | nada rodilla
+rutina | me duele la espalda, 2 dias | 2d lumbar
+rutina | tengo 67 años y me han operado de menisco | salud princ rodilla
+rutina | push pull legs 6 días | hipertrofia inter gym 6d
+rutina | gluteo y pierna 2 dias molestias lumbares | gluteo princ 2d lumbar
+rutina | quiero correr 5 km | plan:
+rutina | mi primera dominada | plan:
+rutina | estirar la espalda | plan:
+marca | press banca 100 x 5 | press_banca_barra 100 x 5
+marca | 100 kg x 5 press banca | press_banca_barra 100 x 5
+marca | press militar 60,5 kg a 4 reps | press_militar_barra 60.5 x 4
+marca | sentadilla 120 kg | sentadilla_barra 120 x 1
+marca | dominadas 12 | dominadas - x 12
+marca | press banca 3x10 | nada
+marca | espalda en casa | nada
+dia | cuantas calorias necesito al dia, peso 110 kilos y mido 1,78 | 110 178
+dia | calorias diarias mujer 34 años 62 kg 165 cm | 62 165 34 m
+dia | quiero perder peso | perder
+dia | 2 huevos | nada
+dia | 110 kg | nada
+dia | cuantas calorias tiene un cachopo | nada
+buscar | soy entrenadora | pantalla:
+buscar | para gimnasios | pantalla:
+buscar | gimnasio | rutina:
+rutina | gluteo y pierna, 2 dias, me molesta la zona lumbar | gluteo 2d lumbar princ
+rutina | brazos en casa con cuidado del hombro | brazos hombro
+rutina | me duele la espalda y el hombro, 3 dias | 3d lumbar hombro -
+comida | curry de tofu con arroz | curry de tofu con arroz 508
+comida | a pint of beer | cerveza 568
+buscar | proteina en polvo | al:proteína en polvo
+rutina | fuerza para corredores 2 dias en casa con mancuernas | princ msb 2d deporte:running
+rutina | gimnasio para jugar al futbol, me duele la rodilla | gym 2d rodilla deporte:futbol
+rutina | ganar musculo 4 dias, juego al tenis | hipertrofia 4d
+rutina | arme zuhause mit kurzhanteln | msb 1d 45m
+rutina | brazos en casa con mancuernas | msb 1d 45m
+ejercicio | rodilla | cuida rodilla: w_sentarse_silla
+ejercicio | silla, estoy operado de la rodilla | cuida rodilla: w_sentarse_silla
+ejercicio | knieschmerzen | cuida rodilla: w_sentarse_silla
+ejercicio | rodillas arriba | w_rodillas_arriba
+ejercicio | hombro | press_militar_barra
+ejercicio | en casa | flexiones
+rutina | knieschmerzen, zu hause | rodilla
+comida | 200 g caña, 240 g café con leche | cerveza 200 + café con leche 240
+comida | 1 cachopo, 1 caña, 1 café con leche | cachopo 400 + cerveza 200 + café con leche 240
+# catálogos ampliados: platos, latas, material y disciplinas
+comida | dos arepas de queso | arepa con queso 340
+comida | un poke de salmón | poke de salmón 408
+comida | una lata de sardinas | sardinas en lata 85
+comida | dos latas de atún | atún en lata 120
+comida | a can of tuna | atún en lata 60
+comida | una lata de cerveza | cerveza 330
+comida | kebab de pollo | shawarma de pollo 300
+comida | medio aguacate y una tostada | aguacate 75 + tostada 25
+comida | hummus con pan de pita | hummus 60 + pan de pita 60
+comida | jugo de naranja | zumo de naranja 240
+ejercicio | pilates | w_pil_
+ejercicio | yoga | w_yoga_
+ejercicio | saco de arena | w_giro_saco
+ejercicio | foam roller | w_rodillo_
+ejercicio | gemelos sin material | w_gemelos_
+ejercicio | suelo pélvico | w_suelo_pelvico
+rutina | yoga | plan:Yoga para empezar
+rutina | yoga para dormir | plan:Yoga antes de dormir
+rutina | pilates en casa | plan:Pilates para empezar
+rutina | esquí | plan:A punto para esquiar
+rutina | camino de santiago | plan:Preparar una ruta de montaña
+rutina | bici de montaña | plan:Fuerza para la bici
+rutina | posparto | plan:Suelo pélvico y abdomen
+rutina | osteoporosis | plan:Huesos fuertes
+rutina | embarazada | salud princ 2d 30m
+rutina | mayores de 65 | salud princ
+rutina | 10 minutos | plan:Siete minutos, sin excusas
+rutina | 10 minutos de abdominales | plan:Abdominales en diez minutos

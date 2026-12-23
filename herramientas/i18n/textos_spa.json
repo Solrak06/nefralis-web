@@ -1,99 +1,119 @@
 [
 [
+"Pecho",
+15420
+],
+[
 "RIR",
-865
+783
 ],
 [
 "Superserie con el siguiente",
-852
+768
 ],
 [
 "Descanso",
-520
+486
 ],
 [
 "{n} s",
-487
+465
 ],
 [
 "Copiar",
-485
+437
 ],
 [
 "Repeticiones",
-442
+403
 ],
 [
 "Cambiar",
-442
+400
 ],
 [
 "Subir",
-436
+394
 ],
 [
 "Bajar",
-436
+394
 ],
 [
 "Cambiar ejercicio",
-436
+394
 ],
 [
 "Copiar ejercicio",
-436
+394
 ],
 [
 "Quitar",
-436
+394
 ],
 [
 "Quitar ejercicio",
-436
+394
 ],
 [
 "series",
-433
+391
 ],
 [
 "Series",
-429
+387
 ],
 [
 "Quitar una serie",
-426
+384
 ],
 [
 "Añadir una serie",
-426
+384
 ],
 [
 "desc.",
-426
+384
 ],
 [
 "Indicación",
-426
+384
 ],
 [
 "Añadir nota: agarre, tempo, pausa…",
-426
+384
 ],
 [
 "reps",
-424
-],
-[
-"Peso corporal",
-375
+382
 ],
 [
 "Elegir",
-348
+372
 ],
 [
 "Boxeo",
-260
+370
+],
+[
+"Peso corporal",
+356
+],
+[
+"Barra",
+282
+],
+[
+"Hombros",
+259
+],
+[
+"Torso",
+227
+],
+[
+"Kilos, serie {n}",
+211
 ],
 [
 "Repeticiones, serie {n}",
@@ -104,143 +124,167 @@
 211
 ],
 [
-"Pecho",
-209
-],
-[
-"{n} kg",
-202
-],
-[
-"Accesorio",
-198
-],
-[
-"Kilos, serie {n}",
-195
-],
-[
-"Barra",
-191
-],
-[
-"Ganar músculo",
-189
-],
-[
 "kg",
-183
-],
-[
-"Nota del día",
-152
-],
-[
-"Abdominales",
-149
-],
-[
-"Entrenar",
-142
-],
-[
-"Tirón",
-141
-],
-[
-"Torso",
-140
-],
-[
-"Secundario",
-140
-],
-[
-"Pierna",
-138
-],
-[
-"Pierna + Empuje",
-136
-],
-[
-"Comparar",
-131
+210
 ],
 [
 "Bíceps",
-125
-],
-[
-"Mancuernas",
-124
-],
-[
-"RIR {n}–{n}",
-123
-],
-[
-"D",
-122
-],
-[
-"S",
-121
+203
 ],
 [
 "Cuádriceps",
-116
-],
-[
-"Torso A",
-108
-],
-[
-"M",
-107
-],
-[
-"J",
-106
-],
-[
-"L",
-104
-],
-[
-"X",
-104
-],
-[
-"V",
-104
-],
-[
-"VS",
-102
-],
-[
-"Abdominales · Peso corporal",
-95
-],
-[
-"v{n}",
-95
+197
 ],
 [
 "Femoral",
-94
+197
+],
+[
+"Ganar músculo",
+186
+],
+[
+"Abdominales",
+186
+],
+[
+"Glúteos",
+178
+],
+[
+"Mancuernas",
+172
+],
+[
+"Dorsales",
+172
+],
+[
+"Accesorio",
+168
+],
+[
+"D",
+166
+],
+[
+"S",
+165
+],
+[
+"Tirón",
+165
+],
+[
+"{n} kg",
+159
+],
+[
+"X",
+154
+],
+[
+"Comparar",
+154
+],
+[
+"<A>{n}</A> días",
+153
+],
+[
+"<A>≈ {n}</A> min",
+153
+],
+[
+"Espalda",
+152
+],
+[
+"M",
+151
+],
+[
+"J",
+150
+],
+[
+"L",
+148
+],
+[
+"V",
+148
+],
+[
+"Cardio",
+145
+],
+[
+"Entrenar",
+143
+],
+[
+"Nota del día",
+140
+],
+[
+"extra web",
+136
+],
+[
+"Pierna",
+132
+],
+[
+"Pierna + Empuje",
+130
+],
+[
+"Secundario",
+128
+],
+[
+"Polea",
+125
+],
+[
+"VS",
+125
 ],
 [
 "Máquina",
-89
+124
 ],
 [
-"{n} series",
-89
+"Gemelos",
+115
+],
+[
+"{n} días",
+114
+],
+[
+"Tríceps",
+114
+],
+[
+"v{n}",
+100
+],
+[
+"Goma elástica",
+91
+],
+[
+"Usar este plan",
+91
 ],
 [
 "Reps",
+89
+],
+[
+"Empezar",
 89
 ],
 [
@@ -252,15 +296,11 @@
 88
 ],
 [
-"≈ {n} min",
-86
+"<A>{n}</A> series/sem",
+87
 ],
 [
-"descanso {n}:{n}",
-86
-],
-[
-"{n} × {n}–{n} · RIR {n}–{n} · descanso {n}:{n}",
+"Calentar",
 86
 ],
 [
@@ -276,164 +316,164 @@
 86
 ],
 [
-"Usar este plan",
-86
-],
-[
 "− Serie",
 85
 ],
 [
+"Saco",
+82
+],
+[
+"Lumbar",
+81
+],
+[
+"≈ {n} min",
+80
+],
+[
+"{n} series",
+80
+],
+[
 "Mapa muscular",
-84
-],
-[
-"<A>{n}</A> días",
-82
-],
-[
-"<A>≈ {n}</A> min",
-82
-],
-[
-"<A>{n}</A> series/sem",
-82
-],
-[
-"S{n}",
-80
-],
-[
-"Hombros",
-80
-],
-[
-"Calentar",
-80
-],
-[
-"Empezar",
-79
-],
-[
-"{n} días",
-78
-],
-[
-"Añadir ejercicio",
 77
 ],
 [
-"Nombre del día",
-76
+"Antebrazos",
+77
 ],
 [
-"Día de la semana",
-76
+"S{n}",
+75
 ],
 [
-"Sin día",
-76
-],
-[
-"Subir el día",
-76
-],
-[
-"Bajar el día",
-76
-],
-[
-"Copiar día",
-76
-],
-[
-"Duplicar día",
-76
-],
-[
-"Quitar día",
-76
-],
-[
-"Saco",
-76
-],
-[
-"Primera vez: elige un peso con el que llegues al rango dejando el RIR previsto.",
+"Primera vez: elige un peso con el que llegues a las repeticiones y aún pudieras hacer una o dos más.",
 74
 ],
 [
-"Tríceps",
-73
+"Añadir ejercicio",
+71
 ],
 [
-"Cambia cada ejercicio por otro del mismo patrón",
+"Intermedio",
 70
 ],
 [
-"Variar ejercicios",
+"{n} min",
+70
+],
+[
+"Nombre del día",
+70
+],
+[
+"Día de la semana",
+70
+],
+[
+"Sin día",
+70
+],
+[
+"Subir el día",
+70
+],
+[
+"Bajar el día",
+70
+],
+[
+"Quitar el día",
+70
+],
+[
+"Copiar día",
+70
+],
+[
+"Duplicar día",
 70
 ],
 [
 "Técnica en el saco",
-70
-],
-[
-"Polea",
 69
 ],
 [
-"Glúteos",
-67
+"Cambia cada ejercicio por otro del mismo patrón",
+64
 ],
 [
-"Intermedio",
-66
+"Variar ejercicios",
+64
 ],
 [
 "Tren superior",
 64
 ],
 [
-"Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
-63
-],
-[
-"Pecho · Barra",
-62
-],
-[
-"Pasar a la app",
+"Press banca con barra",
 60
 ],
 [
-"Comba",
-58
-],
-[
 "Pierna A",
-58
-],
-[
-"Imagen",
-58
-],
-[
-"Gemelos",
-56
+60
 ],
 [
 "Boxeo · Saco",
+59
+],
+[
+"Press banca agarre ancho",
+57
+],
+[
+"Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
+57
+],
+[
+"Aductores",
+57
+],
+[
+"Comba",
+56
+],
+[
+"≈ {n} reps",
+56
+],
+[
+"Abductores",
+55
+],
+[
+"Cuello",
+54
+],
+[
+"Pasar a la app",
+54
+],
+[
+"Trapecio",
 53
 ],
 [
-"Press de pecho en máquina",
+"Dominadas",
 52
 ],
 [
 "Pierna B",
+52
+],
+[
+"Press militar con barra",
 51
+],
+[
+"Pecho · Barra",
+50
 ],
 [
 "Imagen para compartir",
@@ -444,23 +484,23 @@
 50
 ],
 [
+"Sentadilla",
+50
+],
+[
+"Fuerza",
+50
+],
+[
+"Kettlebell",
+49
+],
+[
 "Descartar",
 49
 ],
 [
-"Fuerza",
-49
-],
-[
-"Empuje B",
-48
-],
-[
-"Tirón B",
-48
-],
-[
-"Dorsales",
+"RIR {n}–{n}",
 48
 ],
 [
@@ -468,43 +508,19 @@
 48
 ],
 [
-"Dorsales · Peso corporal",
+"Enviar",
+47
+],
+[
+"TRX o anillas",
 46
 ],
 [
-"Espalda",
-45
+"Abdominal",
+46
 ],
 [
-"Pecho · Peso corporal",
-45
-],
-[
-"Editar",
-45
-],
-[
-"Enlace",
-45
-],
-[
-"Exportar",
-45
-],
-[
-"Duplicar",
-45
-],
-[
-"Eliminar",
-45
-],
-[
-"<A>{n}</A> series por semana",
-45
-],
-[
-"<A>≈ {n}</A> min por sesión",
+"Jalón al pecho en polea",
 45
 ],
 [
@@ -520,23 +536,59 @@
 45
 ],
 [
-"Gimnasio",
+"Brazos",
+44
+],
+[
+"Abdomen",
+44
+],
+[
+"Piernas",
+44
+],
+[
+"En casa",
+44
+],
+[
+"Sin material",
 43
 ],
 [
 "Saco: combinaciones",
-41
+43
 ],
 [
-"Saco de boxeo",
-40
+"Flexiones",
+42
+],
+[
+"Elevaciones laterales",
+42
+],
+[
+"Curl de bíceps",
+42
 ],
 [
 "Cerrar",
+41
+],
+[
+"Sentadilla búlgara",
+41
+],
+[
+"Sentadilla con barra",
 40
 ],
 [
-"Dominadas",
+"Usar",
+40
+],
+[
+"Terminar",
 40
 ],
 [
@@ -544,11 +596,43 @@
 40
 ],
 [
-"≈ {n} reps",
+"Tracción horizontal",
 40
 ],
 [
-"Cuello",
+"Sombra",
+40
+],
+[
+"Saco: ganchos",
+40
+],
+[
+"Editar",
+39
+],
+[
+"Exportar",
+39
+],
+[
+"Duplicar",
+39
+],
+[
+"Eliminar",
+39
+],
+[
+"<A>{n}</A> series por semana",
+39
+],
+[
+"<A>≈ {n}</A> min por sesión",
+39
+],
+[
+"Gimnasio",
 39
 ],
 [
@@ -556,43 +640,43 @@
 38
 ],
 [
-"Saco: ganchos",
-38
-],
-[
 "Saco: entrar y salir",
 38
 ],
 [
-"Peso muerto rumano",
+"Empuje vertical",
 37
 ],
 [
-"Elevaciones laterales",
+"Estiramientos y movilidad",
 37
 ],
 [
-"Antebrazos",
+"Tracción vertical",
 36
 ],
 [
-"Guardado en este navegador",
+"Hasta {n} min",
 36
+],
+[
+"Remo bajo en polea",
+35
+],
+[
+"Empuje",
+35
 ],
 [
 "martes, {n} de diciembre · Ganar músculo · Torso · Pierna + Empuje · Tirón · Pierna",
 35
 ],
 [
-"Sombra",
-35
-],
-[
-"Sentadilla búlgara",
+"Guardado en este navegador",
 34
 ],
 [
-"Sin material",
+"Historial",
 32
 ],
 [
@@ -600,55 +684,55 @@
 32
 ],
 [
-"Jalón al pecho en polea",
+"{n}RM",
 32
 ],
 [
-"Remo bajo en polea",
+"Bisagra de cadera",
 32
-],
-[
-"Press militar con barra",
-32
-],
-[
-"RIR =",
-32
-],
-[
-"Bíceps · Mancuernas",
-32
-],
-[
-"Hasta {n} min",
-32
-],
-[
-"Cuádriceps · Barra",
-31
-],
-[
-"Press banca con barra",
-30
 ],
 [
 "Curl femoral tumbado",
-30
+32
 ],
 [
-"Curl {n}",
-30
+"Curl femoral sentado",
+32
 ],
 [
-"extra web",
-30
+"descanso {n} s",
+32
 ],
 [
-"Última: mar, {n} dic",
-30
+"lado: {n}",
+32
+],
+[
+"Ronda {n} de {n}",
+32
+],
+[
+"Peso muerto rumano",
+31
 ],
 [
 "Sesión libre",
+31
+],
+[
+"RIR =",
+30
+],
+[
+"Nefralis para Android",
+30
+],
+[
+"Entrena. Comparte. Progresa.",
+30
+],
+[
+"Favoritos",
 30
 ],
 [
@@ -656,19 +740,11 @@
 30
 ],
 [
-"Curl femoral sentado",
+"Curl {n}",
 29
 ],
 [
-"Nefralis para Android",
-29
-],
-[
-"Entrena. Comparte. Progresa.",
-29
-],
-[
-"Intervalos en el saco",
+"{n} reps",
 29
 ],
 [
@@ -676,39 +752,51 @@
 29
 ],
 [
-"min por sesión",
-28
-],
-[
-"{n} ejercicios",
-28
-],
-[
-"Marcar activa",
-28
-],
-[
 "Descarga",
+28
+],
+[
+"{n} día",
+28
+],
+[
+"descanso {n} min {n} s",
+28
+],
+[
+"{n} × {n}–{n} · descanso {n} s",
+28
+],
+[
+"Intervalos en el saco",
+28
+],
+[
+"Saltar",
 27
 ],
 [
-"series / semana",
+"Press banca con mancuernas",
 27
 ],
 [
-"Ejercicio",
+"Remo con barra",
+27
+],
+[
+"min por sesión",
+27
+],
+[
+"Acondicionamiento",
+27
+],
+[
+"Peso muerto con barra",
 26
 ],
 [
-"Curl de bíceps en polea",
-26
-],
-[
-"Bíceps · Barra",
-26
-],
-[
-"Bíceps · Polea",
+"descanso {n} min",
 26
 ],
 [
@@ -720,95 +808,11 @@
 26
 ],
 [
-"Todos<A>{n}</A>",
+"Última: mar, {n} dic",
 26
 ],
 [
-"Cuello<A>{n}</A>",
-26
-],
-[
-"Trapecio<A>{n}</A>",
-26
-],
-[
-"Hombros<A>{n}</A>",
-26
-],
-[
-"Pecho<A>{n}</A>",
-26
-],
-[
-"Bíceps<A>{n}</A>",
-26
-],
-[
-"Antebrazos<A>{n}</A>",
-26
-],
-[
-"Abdominales<A>{n}</A>",
-26
-],
-[
-"Abductores<A>{n}</A>",
-26
-],
-[
-"Aductores<A>{n}</A>",
-26
-],
-[
-"Cuádriceps<A>{n}</A>",
-26
-],
-[
-"Espalda<A>{n}</A>",
-26
-],
-[
-"Dorsales<A>{n}</A>",
-26
-],
-[
-"Tríceps<A>{n}</A>",
-26
-],
-[
-"Lumbar<A>{n}</A>",
-26
-],
-[
-"Glúteos<A>{n}</A>",
-26
-],
-[
-"Femoral<A>{n}</A>",
-26
-],
-[
-"Gemelos<A>{n}</A>",
-26
-],
-[
-"Cardio<A>{n}</A>",
-26
-],
-[
-"Boxeo<A>{n}</A>",
-26
-],
-[
-"Favoritos<A>{n}</A>",
-26
-],
-[
-"Extra web<A>{n}</A>",
-26
-],
-[
-"{n} de {n} asaltos",
+"{n} de {n} rondas",
 26
 ],
 [
@@ -820,11 +824,7 @@
 25
 ],
 [
-"Sentadilla hack",
-25
-],
-[
-"Extensión de cuádriceps",
+"{n} minutos",
 25
 ],
 [
@@ -832,15 +832,19 @@
 25
 ],
 [
+"series / semana",
+25
+],
+[
+"Bíceps · Barra",
+25
+],
+[
 "Terminar sesión",
 25
 ],
 [
-"{n} reps",
-25
-],
-[
-"Asalto {n} de {n}",
+"{n} ejercicios",
 25
 ],
 [
@@ -848,27 +852,59 @@
 25
 ],
 [
-"{n}:{n} de trabajo",
+"{n} min de trabajo",
 25
 ],
 [
-"{n}:{n} de descanso",
+"{n} min de descanso",
 25
 ],
 [
-"{n}:{n} de trabajo · {n}:{n} de descanso",
+"{n} min de trabajo · {n} min de descanso",
 25
 ],
 [
-"Balanceo con kettlebell",
+"Rutina importada",
+25
+],
+[
+"Saco de boxeo",
 24
 ],
 [
-"Femoral · Máquina",
+"Constancia",
 24
 ],
 [
-"Saltar fase",
+"Sentadilla hack",
+24
+],
+[
+"Gemelos de pie en máquina",
+24
+],
+[
+"Gemelos sentado",
+24
+],
+[
+"Torso A",
+24
+],
+[
+"Torso B",
+24
+],
+[
+"{n} × {n}–{n} · descanso {n} min {n} s",
+24
+],
+[
+"Extensión de tríceps",
+24
+],
+[
+"Marcar activa",
 24
 ],
 [
@@ -880,43 +916,51 @@
 23
 ],
 [
-"Press banca con mancuernas",
+"Glúteo y pierna",
 23
 ],
 [
-"Flexiones",
+"Press inclinado con barra",
 23
 ],
 [
-"Curl nórdico",
+"Press cerrado con barra",
 23
 ],
 [
-"Press de hombro con mancuernas",
+"Extensión de cuádriceps",
 23
 ],
 [
-"Cuádriceps · Peso corporal",
+"Zancadas con mancuernas",
 23
 ],
 [
-"{n} día",
+"Balanceo con kettlebell",
 23
 ],
 [
-"Historial",
+"Pecho · Peso corporal",
+23
+],
+[
+"Empuje horizontal",
+23
+],
+[
+"Multipower",
 22
 ],
 [
-"Constancia",
+"Cuerpo completo",
 22
 ],
 [
-"Lumbar",
+"Peso muerto con barra hexagonal",
 22
 ],
 [
-"Gimnasio · Intermedio",
+"{n} × {n}–{n} · descanso {n} min",
 22
 ],
 [
@@ -924,19 +968,11 @@
 22
 ],
 [
-"Rutina importada",
-22
-],
-[
-"Sentadilla con barra",
-21
-],
-[
 "días",
 21
 ],
 [
-"Hombros · Mancuernas",
+"Mis rutinas",
 21
 ],
 [
@@ -952,6 +988,22 @@
 21
 ],
 [
+"Olímpico / potencia",
+21
+],
+[
+"Zancada",
+21
+],
+[
+"Empuje de cadera",
+21
+],
+[
+"Para <A>{n} repeticiones dejando {n}</A> en reserva: <B>{n} kg</B>",
+21
+],
+[
 "{n} × {n}–{n} · RIR {n}–{n}",
 21
 ],
@@ -960,7 +1012,27 @@
 20
 ],
 [
-"Cuerpo completo",
+"Press inclinado con mancuernas",
+20
+],
+[
+"Remo apoyado con mancuernas",
+20
+],
+[
+"Curl nórdico",
+20
+],
+[
+"Press de hombro con mancuernas",
+20
+],
+[
+"Curl de bíceps en polea",
+20
+],
+[
+"Saltos al cajón",
 20
 ],
 [
@@ -968,11 +1040,11 @@
 20
 ],
 [
-"Cardio",
+"Pecho · Mancuernas",
 20
 ],
 [
-"Cuello · Peso corporal",
+"Bíceps · Mancuernas",
 20
 ],
 [
@@ -980,7 +1052,7 @@
 20
 ],
 [
-"Modo foco",
+"De uno en uno",
 20
 ],
 [
@@ -988,7 +1060,7 @@
 20
 ],
 [
-"RIR por serie",
+"Anotar esfuerzo",
 20
 ],
 [
@@ -1008,10 +1080,6 @@
 20
 ],
 [
-"Terminar",
-20
-],
-[
 "Esta sesión",
 20
 ],
@@ -1020,11 +1088,19 @@
 20
 ],
 [
+"Cuádriceps · Barra",
+20
+],
+[
+"Isométrico de core",
+20
+],
+[
 "Casa",
 20
 ],
 [
-"Asaltos",
+"Salud",
 20
 ],
 [
@@ -1064,35 +1140,15 @@
 19
 ],
 [
-"Pera de doble elástico",
+"Remo con mancuerna a una mano",
 19
 ],
 [
-"Saltos al cajón",
+"Primeros pasos",
 19
 ],
 [
-"Gemelos de pie en máquina",
-19
-],
-[
-"Gemelos sentado",
-19
-],
-[
-"Series por músculo",
-19
-],
-[
-"Lumbar · Peso corporal",
-19
-],
-[
-"Elevación de tibial",
-19
-],
-[
-"Salud",
+"{n} aciertos",
 19
 ],
 [
@@ -1100,23 +1156,23 @@
 19
 ],
 [
-"Importar",
+"Ejercicio",
 18
 ],
 [
-"Peso muerto con barra hexagonal",
+"¿Qué deporte haces?",
 18
 ],
 [
-"Pájaros en máquina",
+"Curl con barra",
 18
 ],
 [
-"Press cerrado con barra",
+"Pierna ×{n}",
 18
 ],
 [
-"Zancadas con mancuernas",
+"≈ {n} min. <A>Entre serie y serie, descansa {n}:{n} min en los {n} primeros ejercicios y {n}:{n} min en los demás.</A>",
 18
 ],
 [
@@ -1124,11 +1180,43 @@
 18
 ],
 [
-"{n} aciertos",
+"Series por músculo",
 18
 ],
 [
-"{n} × {n}:{n} trabajo",
+"mismo movimiento",
+18
+],
+[
+"Bíceps · Polea",
+18
+],
+[
+"Femoral · Máquina",
+18
+],
+[
+"Dorsales · Peso corporal",
+18
+],
+[
+"Puente de glúteo",
+18
+],
+[
+"Plancha lateral",
+18
+],
+[
+"Días",
+18
+],
+[
+"Duración",
+18
+],
+[
+"Gimnasio · Intermedio",
 18
 ],
 [
@@ -1140,15 +1228,11 @@
 17
 ],
 [
-"Todos los ejercicios",
+"Fitball",
 17
 ],
 [
-"{n}RM",
-17
-],
-[
-"Press inclinado con barra",
+"Guardar rutina",
 17
 ],
 [
@@ -1156,43 +1240,11 @@
 17
 ],
 [
-"Abducción con banda",
+"<A>{n}</A> kg",
 17
 ],
 [
-"Nueva rutina",
-17
-],
-[
-"Activa",
-17
-],
-[
-"Torso A<A>Lunes, {n} ejercicios</A>",
-17
-],
-[
-"Pierna A<A>Martes, {n} ejercicios</A>",
-17
-],
-[
-"Empuje B<A>Miércoles, {n} ejercicios</A>",
-17
-],
-[
-"Tirón B<A>Jueves, {n} ejercicios</A>",
-17
-],
-[
-"Pierna B<A>Viernes, {n} ejercicios</A>",
-17
-],
-[
-"Plancha lateral",
-17
-],
-[
-"Nefralis for Athletes",
+"Press Pallof",
 17
 ],
 [
@@ -1200,23 +1252,83 @@
 17
 ],
 [
-"Hoplita",
+"Torso / Pierna",
 16
 ],
 [
-"Pec deck",
+"Pájaros en máquina",
 16
 ],
 [
-"Remo con barra",
+"Prensa de piernas",
 16
 ],
 [
-"Curl predicador con barra",
+"Empuje de cadera con barra",
 16
 ],
 [
-"Siguiente",
+"Iniciado: {n} kg",
+16
+],
+[
+"Aprendiz: {n} kg",
+16
+],
+[
+"Discípulo: {n} kg",
+16
+],
+[
+"Hoplita: {n} kg",
+16
+],
+[
+"Legionario: {n} kg",
+16
+],
+[
+"Centurión: {n} kg",
+16
+],
+[
+"Gladiador: {n} kg",
+16
+],
+[
+"Espartano: {n} kg",
+16
+],
+[
+"Pretoriano: {n} kg",
+16
+],
+[
+"Héroe: {n} kg",
+16
+],
+[
+"Semidiós: {n} kg",
+16
+],
+[
+"Titán: {n} kg",
+16
+],
+[
+"Superas al",
+16
+],
+[
+"de quienes entrenan",
+16
+],
+[
+"Superas al <A>{n} %</A> de quienes entrenan · {n}RM <B>{n} kg</B>",
+16
+],
+[
+"Te faltan <A>{n} kg</A>",
 16
 ],
 [
@@ -1240,87 +1352,11 @@
 16
 ],
 [
-"Arrastra para reordenar, también entre días. El eslabón une dos ejercicios en superserie.",
-16
-],
-[
 "Análisis de la rutina",
 16
 ],
 [
-"Progresión de {n} semanas",
-16
-],
-[
-"Adaptación",
-16
-],
-[
-"RIR +{n}",
-16
-],
-[
-"Carga",
-16
-],
-[
-"Carga +",
-16
-],
-[
-"Semana fuerte",
-16
-],
-[
-"RIR −{n}",
-16
-],
-[
-"rango",
-16
-],
-[
-"bajo",
-16
-],
-[
-"en rango",
-16
-],
-[
-"alto",
-16
-],
-[
-"Equilibrio",
-16
-],
-[
-"Empuje {n}",
-16
-],
-[
-"Tirón {n}",
-16
-],
-[
-"Tren superior {n}",
-16
-],
-[
-"Pierna {n}",
-16
-],
-[
-"Progresa así: cuando completes todas las series en lo alto del rango con el RIR previsto, sube el peso la próxima vez.",
-16
-],
-[
-"mismo movimiento",
-16
-],
-[
-"Bicho muerto",
+"Abdominales · Peso corporal",
 16
 ],
 [
@@ -1332,23 +1368,27 @@
 16
 ],
 [
-"Días",
+"Deltoides posterior",
 16
 ],
 [
-"Duración",
+"Peso (kg)",
 16
 ],
 [
-"Titán",
-15
+"Por lado: {n} + {n}",
+16
+],
+[
+"{n} × {n} min",
+16
 ],
 [
 "Empezar de nuevo",
 15
 ],
 [
-"Remo alto en máquina",
+"Jalón a la cara en polea",
 15
 ],
 [
@@ -1356,59 +1396,127 @@
 15
 ],
 [
-"Empuje de cadera en máquina",
+"Siguiente",
 15
 ],
 [
-"Cardio · Máquina",
+"Arrastra para reordenar, también entre días. RIR son las repeticiones que te guardas antes de no poder más. El eslabón une dos ejercicios seguidos, sin descanso (superserie).",
 15
 ],
 [
-"Femoral · Peso corporal",
+"Progresión de {n} semanas",
 15
 ],
 [
-"Empuje de trineo",
+"Adaptación",
 15
 ],
 [
-"Tríceps · Peso corporal",
+"RIR +{n}",
 15
 ],
 [
-"Sin estrenar todavía",
+"Carga",
 15
 ],
 [
-"<A>{n}</A> sesión hecha",
+"Carga +",
 15
 ],
 [
-"Para <A>{n} repeticiones dejando {n}</A> en reserva: <B>{n} kg</B>",
+"Semana fuerte",
 15
 ],
 [
-"{n} × {n} kg",
+"RIR −{n}",
 15
 ],
 [
-"<A>{n}</A> sesiones hechas",
+"rango",
 15
 ],
 [
-"Lunes, {n} ejercicios",
+"bajo",
 15
 ],
 [
-"Boxeo · Técnica en el saco<A>Lunes, {n} ejercicios</A>",
+"en rango",
 15
 ],
 [
-"Jueves, {n} ejercicios",
+"alto",
 15
 ],
 [
-"Boxeo · Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
+"Equilibrio",
+15
+],
+[
+"Empuje {n}",
+15
+],
+[
+"Tirón {n}",
+15
+],
+[
+"Tren superior {n}",
+15
+],
+[
+"Pierna {n}",
+15
+],
+[
+"Progresa así: cuando completes todas las series en lo alto del rango con el RIR previsto, sube el peso la próxima vez.",
+15
+],
+[
+"Bicho muerto",
+15
+],
+[
+"Importar",
+15
+],
+[
+"Nueva rutina",
+15
+],
+[
+"Activa",
+15
+],
+[
+"Torso<A>Lunes, {n} ejercicios</A>",
+15
+],
+[
+"Pierna A<A>Martes, {n} ejercicios</A>",
+15
+],
+[
+"Empuje<A>Miércoles, {n} ejercicios</A>",
+15
+],
+[
+"Tirón<A>Jueves, {n} ejercicios</A>",
+15
+],
+[
+"Pierna B<A>Viernes, {n} ejercicios</A>",
+15
+],
+[
+"Aperturas",
+15
+],
+[
+"Flexión de rodilla",
+15
+],
+[
+"Cadera",
 15
 ],
 [
@@ -1492,19 +1600,19 @@
 15
 ],
 [
-"Espartano",
+"Pec deck",
 14
 ],
 [
-"Aperturas con mancuernas",
+"Curl predicador con barra",
 14
 ],
 [
-"Avanzado",
+"Sentadilla trasera con barra",
 14
 ],
 [
-"{n} min",
+"Perder grasa",
 14
 ],
 [
@@ -1516,14 +1624,6 @@
 14
 ],
 [
-"Subir «Torso A»",
-14
-],
-[
-"Bajar «Torso A»",
-14
-],
-[
 "Subir «Pierna A»",
 14
 ],
@@ -1532,19 +1632,7 @@
 14
 ],
 [
-"Subir «Empuje B»",
-14
-],
-[
-"Bajar «Empuje B»",
-14
-],
-[
-"Subir «Tirón B»",
-14
-],
-[
-"Bajar «Tirón B»",
+"Quitar «Pierna A»",
 14
 ],
 [
@@ -1556,19 +1644,11 @@
 14
 ],
 [
-"Entrenar ajusta series y RIR cada semana.",
-14
-],
-[
-"Empezar bloque hoy",
+"Quitar «Pierna B»",
 14
 ],
 [
 "Recortado para que quepa en {n} minutos. Quitados {n} ejercicios. Si prefieres otro recorte, cámbialo en el asistente («No cabe todo… ¿Qué prefieres reducir?»).",
-14
-],
-[
-"Tienes tres días seguidos. Si la tercera sesión llega cansada, mueve un día.",
 14
 ],
 [
@@ -1580,19 +1660,7 @@
 14
 ],
 [
-"X<A>Empuje</A>",
-14
-],
-[
-"J<A>Tirón</A>",
-14
-],
-[
 "V<A>Pierna</A>",
-14
-],
-[
-"Pecho · Mancuernas",
 14
 ],
 [
@@ -1600,7 +1668,7 @@
 14
 ],
 [
-"Peso (kg)",
+"{n}<A>kg</A>",
 14
 ],
 [
@@ -1608,15 +1676,23 @@
 14
 ],
 [
-"Glúteos · Peso corporal",
+"Hoy, martes",
 14
 ],
 [
-"Press Pallof",
-14
+"Iniciado",
+13
 ],
 [
-"Kettlebell",
+"Hoplita",
+13
+],
+[
+"Titán",
+13
+],
+[
+"Aperturas con mancuernas",
 13
 ],
 [
@@ -1624,39 +1700,39 @@
 13
 ],
 [
-"Remo con mancuerna a una mano",
+"Cruce de poleas",
 13
 ],
 [
-"Curl martillo",
+"Remo alto en máquina",
 13
 ],
 [
-"Empuje de cadera con barra",
+"Buenos días con barra",
 13
 ],
 [
-"Crunch abdominal en polea",
+"Empuje de cadera en máquina",
 13
 ],
 [
-"Guardar rutina",
+"Entrenar ajusta series y RIR cada semana.",
 13
 ],
 [
-"Por debajo del rango orientativo: Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
+"Empezar bloque hoy",
 13
 ],
 [
-"Aductores",
+"Hombros · Mancuernas",
 13
 ],
 [
-"Antebrazos · Peso corporal",
+"Espalda · Barra",
 13
 ],
 [
-"Tríceps · Mancuernas",
+"Sin estrenar todavía",
 13
 ],
 [
@@ -1669,10 +1745,6 @@
 ],
 [
 "de volumen total",
-13
-],
-[
-"récords batidos",
 13
 ],
 [
@@ -1700,23 +1772,47 @@
 13
 ],
 [
+"Media de las fórmulas de Epley y Brzycki, como en la app.",
+13
+],
+[
 "Tendencia",
 13
 ],
 [
-"<A>Press de pecho en máquina</A>: {n}×{n}, {n}",
+"<A>Press banca agarre ancho</A>: {n}×{n}, {n}",
 13
 ],
 [
-"<A>{n}</A> kg",
+"<A>{n}</A> sesión hecha",
 13
 ],
 [
-"<A>Press de pecho en máquina</A>: {n}×{n}",
+"<A>Press banca agarre ancho</A>: {n}×{n}",
 13
 ],
 [
-"Primeros pasos",
+"Gemelos a una pierna",
+13
+],
+[
+"<A>{n}</A> sesiones hechas",
+13
+],
+[
+"Lunes, {n} ejercicios",
+13
+],
+[
+"Boxeo · Técnica en el saco<A>Lunes, {n} ejercicios</A>",
+13
+],
+[
+"Jueves, {n} ejercicios",
+13
+],
+[
+"Boxeo · Intervalos en el saco<A>Jueves, {n} ejercicios</A>",
 13
 ],
 [
@@ -1724,19 +1820,7 @@
 13
 ],
 [
-"Pierna<A>{n} ejercicios</A>",
-13
-],
-[
-"Torso<A>{n} ejercicios</A>",
-13
-],
-[
-"Hoy, martes",
-13
-],
-[
-"Iniciado",
+"Sexo",
 12
 ],
 [
@@ -1744,47 +1828,35 @@
 12
 ],
 [
-"Banda elástica",
+"Cargada de potencia",
 12
 ],
 [
-"Dominada con fondo",
+"Curl martillo",
 12
 ],
 [
-"Jalón a la cara en polea",
+"Crunch abdominal en polea",
 12
 ],
 [
-"Curl con barra",
+"Mancuernas: tres días",
 12
 ],
 [
-"Curl con mancuernas",
+"Avanzado",
 12
 ],
 [
-"Curl concentrado",
+"Femoral · Peso corporal",
 12
 ],
 [
-"Curl martillo en polea",
+"Mejor {n}RM est.: {n} kg",
 12
 ],
 [
-"Extensión de tríceps en polea",
-12
-],
-[
-"Sentadilla trasera con barra",
-12
-],
-[
-"Elevación de piernas colgado",
-12
-],
-[
-"Abductores",
+"récord batido",
 12
 ],
 [
@@ -1792,15 +1864,23 @@
 12
 ],
 [
-"{n}:{n} descanso",
+"Calistenia",
 12
 ],
 [
-"{n} × {n}:{n} trabajo · {n}:{n} descanso",
+"Boxeo · Intermedio",
 12
 ],
 [
-"Plancha Copenhague",
+"{n} min de pausa",
+12
+],
+[
+"{n} × {n} min · {n} min de pausa",
+12
+],
+[
+"Rondas",
 12
 ],
 [
@@ -1808,7 +1888,7 @@
 12
 ],
 [
-"Añadir al plato",
+"Añadir a tu comida",
 12
 ],
 [
@@ -1816,27 +1896,71 @@
 12
 ],
 [
-"Máquina de cardio",
+"Hombre",
 11
 ],
 [
-"Disco",
+"Mujer",
 11
 ],
 [
-"Encogimientos con mancuernas",
+"Tu perfil de fuerza",
 11
 ],
 [
-"Extensión tríceps overhead",
+"Press de pecho en máquina",
 11
 ],
 [
-"Mejor {n}RM est.: {n} kg",
+"Aperturas en máquina",
 11
 ],
 [
-"Calistenia",
+"Curl con mancuernas",
+11
+],
+[
+"Curl concentrado",
+11
+],
+[
+"Curl martillo en polea",
+11
+],
+[
+"Sentadilla frontal",
+11
+],
+[
+"Subidas al cajón con mancuernas",
+11
+],
+[
+"Curl de muñeca",
+11
+],
+[
+"Curl de muñeca inverso",
+11
+],
+[
+"Tres días de cuerpo completo con máquinas y básicos para aprender los movimientos sin prisas.",
+11
+],
+[
+"Cuatro días, todo dos veces por semana. El reparto más equilibrado para ganar músculo.",
+11
+],
+[
+"Ganar músculo · Torso · Pierna ×{n}",
+11
+],
+[
+"Imagen",
+11
+],
+[
+"Puente de glúteo a una pierna",
 11
 ],
 [
@@ -1868,16 +1992,16 @@
 11
 ],
 [
-"Tipo",
+"Pierna<A>{n} ejercicios</A>",
 11
 ],
 [
-"Aprendiz",
-10
+"Torso<A>{n} ejercicios</A>",
+11
 ],
 [
-"Hombre",
-10
+"Tipo",
+11
 ],
 [
 "Cómo aplicarlo",
@@ -1888,27 +2012,39 @@
 10
 ],
 [
-"Press banca agarre ancho",
+"Volver tras un parón",
 10
 ],
 [
-"Press banca Spoto",
+"Calentamiento",
 10
 ],
 [
-"Press banca con pausa",
+"{n}RM y carga de hoy",
 10
 ],
 [
-"Press banca desde pines",
+"Cargada",
 10
 ],
 [
-"Press banca agarre supino",
+"Cargada y press con mancuernas",
 10
 ],
 [
-"Remo apoyado con mancuernas",
+"Arrancada",
+10
+],
+[
+"Arrancada con mancuerna",
+10
+],
+[
+"Abducciones de cadera en máquina",
+10
+],
+[
+"Aducciones de cadera en máquina",
 10
 ],
 [
@@ -1920,15 +2056,59 @@
 10
 ],
 [
-"Trapecio",
+"Cuerpo completo con mancuernas, ideal para casa.",
 10
 ],
 [
-"{n}<A>kg</A>",
+"Hombros · Barra",
 10
 ],
 [
-"Olímpica {n} kg",
+"Dorsales · Peso corporal · extra web",
+10
+],
+[
+"Femoral · Barra",
+10
+],
+[
+"Curl femoral con goma",
+10
+],
+[
+"Curl femoral deslizante",
+10
+],
+[
+"Curl femoral en TRX",
+10
+],
+[
+"Encogimientos",
+10
+],
+[
+"Prensa",
+10
+],
+[
+"Antebrazo",
+10
+],
+[
+"Zancada lateral con mancuernas",
+10
+],
+[
+"Empuje de trineo",
+10
+],
+[
+"Usar mi mejor marca",
+10
+],
+[
+"Press banca agarre ancho · {n}×{n}",
 10
 ],
 [
@@ -1936,15 +2116,15 @@
 10
 ],
 [
-"Quitar un asalto",
+"Quitar una ronda",
 10
 ],
 [
-"Añadir un asalto",
+"Añadir una ronda",
 10
 ],
 [
-"asaltos",
+"{n} min {n} s",
 10
 ],
 [
@@ -1960,11 +2140,15 @@
 10
 ],
 [
-"Gemelos · Peso corporal",
+"Boxeo · Saco de boxeo",
 10
 ],
 [
-"Aductores · Peso corporal",
+"favorito",
+10
+],
+[
+"Press banca con barra<A>★</A>",
 10
 ],
 [
@@ -1976,87 +2160,91 @@
 10
 ],
 [
-"Gemelos a una pierna",
-10
-],
-[
 "Buscar",
 9
 ],
 [
-"Discípulo",
+"Espartano",
 9
 ],
 [
-"Centurión",
+"Pera rápida",
 9
 ],
 [
-"Gladiador",
+"Manoplas",
 9
 ],
 [
-"Pretoriano",
+"Superserie",
 9
 ],
 [
-"Héroe",
+"Press banca Spoto",
 9
 ],
 [
-"Semidiós",
+"Press banca con pausa",
 9
 ],
 [
-"Multipower",
+"Press banca desde pines",
 9
 ],
 [
-"Orden",
+"Press banca agarre supino",
 9
 ],
 [
-"De la A a la Z",
+"Dominadas agarre neutro",
 9
 ],
 [
-"Volver tras un parón",
+"Sentadilla copa",
 9
 ],
 [
-"Aperturas en máquina",
+"Guardar en mi perfil",
 9
 ],
 [
-"Cruce de poleas",
+"Guarda una marca y verás aquí tu escalón en cada ejercicio.",
 9
 ],
 [
-"Cargada de potencia",
+"Empieza por",
 9
 ],
 [
-"Buenos días con barra",
+"Plantillas",
 9
 ],
 [
-"Sentadilla frontal",
+"Iniciación",
 9
 ],
 [
-"Por encima del rango: Espalda, Hombros. Puede funcionar, pero vigila si recuperas entre sesiones.",
+"Boxeo · Iniciación",
 9
 ],
 [
-"Press banca con déficit",
+"Aperturas en TRX",
 9
 ],
 [
-"Press banca con tempo lento",
+"Hombros · Peso corporal · extra web",
 9
 ],
 [
-"Colgarse de la barra",
+"Hombros · Kettlebell · extra web",
+9
+],
+[
+"Cardio · Máquina",
+9
+],
+[
+"Buenos días con goma",
 9
 ],
 [
@@ -2072,7 +2260,79 @@
 9
 ],
 [
-"Por lado: {n} + {n}",
+"Press inclinado",
+9
+],
+[
+"Plancha Copenhague",
+9
+],
+[
+"{n} × {n} kg",
+9
+],
+[
+"Por lado: {n}",
+9
+],
+[
+"Buscar un plan",
+9
+],
+[
+"Glúteo, fuerza, casa…",
+9
+],
+[
+"Tipo de plan",
+9
+],
+[
+"Todos los tipos",
+9
+],
+[
+"Gomas y TRX",
+9
+],
+[
+"Estirar",
+9
+],
+[
+"Planes de la web",
+9
+],
+[
+"Plantillas de la app",
+9
+],
+[
+"{n} días o más",
+9
+],
+[
+"Orden",
+9
+],
+[
+"Recomendados",
+9
+],
+[
+"Menos días",
+9
+],
+[
+"Más cortos",
+9
+],
+[
+"De la A a la Z",
+9
+],
+[
+"rondas",
 9
 ],
 [
@@ -2112,11 +2372,19 @@
 9
 ],
 [
-"Bloque: semana {n}",
+"Escribe y te sale",
 9
 ],
 [
-"<A>Press de pecho en máquina</A>: {n}×{n} <B>· Hombro algo cargado</B>",
+"Las patatas fritas marcaban {n} kcal por {n} g, que es el dato de las de horno. Fritas en aceite son {n}.",
+9
+],
+[
+"Femoral · Goma elástica",
+9
+],
+[
+"<A>Press banca agarre ancho</A>: {n}×{n} <B>· Hombro algo cargado</B>",
 9
 ],
 [
@@ -2128,31 +2396,55 @@
 8
 ],
 [
-"Material",
+"Ejercicios",
 8
 ],
 [
-"Ver más",
+"La app",
 8
 ],
 [
-"Press inclinado con mancuernas",
+"Cargando…",
 8
 ],
 [
-"Dominadas agarre neutro",
+"Intervalos",
 8
 ],
 [
-"Remo invertido",
+"Press declinado con mancuernas",
 8
 ],
 [
-"Peso muerto con barra",
+"Pull-over con mancuerna",
 8
 ],
 [
-"Subidas al cajón con mancuernas",
+"Jalón brazos rectos",
+8
+],
+[
+"Dominada con fondo",
+8
+],
+[
+"Cargada colgante",
+8
+],
+[
+"Press de hombro en máquina",
+8
+],
+[
+"Press de empuje con barra",
+8
+],
+[
+"Encogimientos con mancuernas",
+8
+],
+[
+"Extensión de tríceps en polea",
 8
 ],
 [
@@ -2164,15 +2456,63 @@
 8
 ],
 [
-"Curl de muñeca",
+"Curl muñeca inverso mancuernas",
 8
 ],
 [
-"Curl de muñeca inverso",
+"Híbrido de cinco días",
 8
 ],
 [
-"Pierna ×{n}",
+"Subir «Torso»",
+8
+],
+[
+"Bajar «Torso»",
+8
+],
+[
+"Quitar «Torso»",
+8
+],
+[
+"Subir «Empuje»",
+8
+],
+[
+"Bajar «Empuje»",
+8
+],
+[
+"Quitar «Empuje»",
+8
+],
+[
+"Subir «Tirón»",
+8
+],
+[
+"Bajar «Tirón»",
+8
+],
+[
+"Quitar «Tirón»",
+8
+],
+[
+"Por debajo del rango orientativo: Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
+8
+],
+[
+"Tienes tres días seguidos. Si la tercera sesión llega cansada, mueve un día.",
+8
+],
+[
+"X<A>Empuje</A>",
+8
+],
+[
+"J<A>Tirón</A>",
 8
 ],
 [
@@ -2180,15 +2520,15 @@
 8
 ],
 [
+"Press banca con déficit",
+8
+],
+[
+"Press banca con tempo lento",
+8
+],
+[
 "Pecho · Máquina",
-8
-],
-[
-"Abdominales · Mancuernas",
-8
-],
-[
-"Bicicleta estática",
 8
 ],
 [
@@ -2196,79 +2536,15 @@
 8
 ],
 [
-"Colgado de la barra",
+"Bíceps · Goma elástica · extra web",
 8
 ],
 [
-"Cuello lateral isométrico",
+"Elevación lateral",
 8
 ],
 [
-"Extensión de cuello con disco",
-8
-],
-[
-"Flexión de cuello con disco",
-8
-],
-[
-"Usar mi mejor marca",
-8
-],
-[
-"Press de pecho en máquina · {n}×{n}",
-8
-],
-[
-"Buscar un plan",
-8
-],
-[
-"Glúteo, fuerza, casa…",
-8
-],
-[
-"Tipo de plan",
-8
-],
-[
-"Todos los tipos",
-8
-],
-[
-"Planes de la web",
-8
-],
-[
-"Plantillas de la app",
-8
-],
-[
-"{n} días o más",
-8
-],
-[
-"Recomendados",
-8
-],
-[
-"Menos días",
-8
-],
-[
-"Más cortos",
-8
-],
-[
-"Boxeo · Intermedio",
-8
-],
-[
-"{n} s descanso",
-8
-],
-[
-"Prepárate",
+"Rotación externa en polea",
 8
 ],
 [
@@ -2276,7 +2552,103 @@
 8
 ],
 [
+"Leñador en polea",
+8
+],
+[
+"Saco: ráfagas",
+8
+],
+[
+"Peso y repeticiones",
+8
+],
+[
+"Escalón {n} de {n}: Legionario",
+8
+],
+[
+"Siguiente: <A>Centurión</A>, a {n} kg de {n}RM",
+8
+],
+[
+"Torso con brazos prioritarios",
+8
+],
+[
+"Pierna y glúteo prioritarios",
+8
+],
+[
+"Fuerza en tres días",
+8
+],
+[
+"Salud en {n} minutos",
+8
+],
+[
+"Prepárate",
+8
+],
+[
+"Bloque: semana {n}",
+8
+],
+[
 "EMOM",
+8
+],
+[
+"{n} ejercicios, ≈ {n} min",
+8
+],
+[
+"Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.",
+8
+],
+[
+"Lunes, última vez el {n} dic",
+8
+],
+[
+"Boxeo · Técnica en el saco<A>Lunes, última vez el {n} dic</A>",
+8
+],
+[
+"Jueves, sin registrar todavía",
+8
+],
+[
+"Boxeo · Intervalos en el saco<A>Jueves, sin registrar todavía</A>",
+8
+],
+[
+"Torso<A>Lunes, última vez el {n} dic</A>",
+8
+],
+[
+"Pierna A<A>Martes, sin registrar todavía</A>",
+8
+],
+[
+"Empuje<A>Miércoles, sin registrar todavía</A>",
+8
+],
+[
+"Tirón<A>Jueves, sin registrar todavía</A>",
+8
+],
+[
+"Pierna B<A>Viernes, sin registrar todavía</A>",
+8
+],
+[
+"Pierna<A>sin registrar todavía</A>",
+8
+],
+[
+"Torso<A>sin registrar todavía</A>",
 8
 ],
 [
@@ -2284,11 +2656,15 @@
 8
 ],
 [
-"No exactamente.",
-8
+"Calorías",
+7
 ],
 [
-"Calorías",
+"Nefralis for Gyms",
+7
+],
+[
+"Nefralis for Trainers",
 7
 ],
 [
@@ -2296,15 +2672,43 @@
 7
 ],
 [
-"Pera rápida",
+"Material",
 7
 ],
 [
-"Manoplas",
+"Pera de doble elástico",
 7
 ],
 [
-"Superserie",
+"Ver más",
+7
+],
+[
+"¿Cuánto levantas?",
+7
+],
+[
+"¿Qué nivel tienes?",
+7
+],
+[
+"Aprende",
+7
+],
+[
+"Sobrecarga progresiva",
+7
+],
+[
+"Volumen",
+7
+],
+[
+"Frecuencia",
+7
+],
+[
+"Descanso entre series",
 7
 ],
 [
@@ -2312,11 +2716,39 @@
 7
 ],
 [
-"Cargada",
+"Tu nivel de fuerza",
 7
 ],
 [
-"Cargada y press con mancuernas",
+"Jalón agarre cerrado",
+7
+],
+[
+"Jalón agarre supino",
+7
+],
+[
+"Jalón en máquina",
+7
+],
+[
+"Remo con barra T",
+7
+],
+[
+"Remo bajo en máquina",
+7
+],
+[
+"Tirón de arrancada",
+7
+],
+[
+"Tirón de cargada",
+7
+],
+[
+"Thruster con mancuernas",
 7
 ],
 [
@@ -2324,15 +2756,27 @@
 7
 ],
 [
+"Remo al mentón con barra",
+7
+],
+[
 "Dos tiempos",
 7
 ],
 [
-"Arrancada",
+"Press Arnold",
 7
 ],
 [
-"Arrancada con mancuerna",
+"Pájaros con mancuernas",
+7
+],
+[
+"Pájaros en polea",
+7
+],
+[
+"Levantamiento turco",
 7
 ],
 [
@@ -2340,87 +2784,131 @@
 7
 ],
 [
+"Press francés con barra",
+7
+],
+[
+"Rompecráneos con mancuernas",
+7
+],
+[
 "Extensión tríceps con mancuerna",
 7
 ],
 [
-"Abducciones de cadera en máquina",
+"Patada de tríceps con mancuerna",
 7
 ],
 [
-"Aducciones de cadera en máquina",
+"Patada de tríceps en polea",
 7
 ],
 [
-"<A>{n}</A>Objetivo",
+"Extensión tríceps overhead",
 7
 ],
 [
-"<A>{n}</A>Semana",
+"Zancadas con barra",
 7
 ],
 [
-"<A>{n}</A>Material",
+"Sentadilla a una pierna",
 7
 ],
 [
-"<A>{n}</A>Cuidados",
+"Patada de glúteo en polea",
 7
 ],
 [
-"<A>{n}</A>Reparto",
+"Gemelos con barra",
 7
 ],
 [
-"Crear ya",
+"Gemelos peso corporal",
 7
 ],
 [
-"Vista previa",
+"Gemelos con mancuernas",
 7
 ],
 [
-"Fondos de pecho lastrados",
+"Tu peso",
 7
 ],
 [
-"Glúteos · Kettlebell",
+"Tu peso · kg",
 7
 ],
 [
-"Bandera del dragón",
+"Levantas",
 7
 ],
 [
-"Femoral · Barra",
+"Levantas · kg",
 7
 ],
 [
-"Abdominales · Polea",
+"Glúteo y pierna · {n} días",
 7
 ],
 [
-"Glúteos · Barra",
+"Solo peso corporal",
 7
 ],
 [
-"Trapecio · Mancuernas",
+"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
 7
 ],
 [
-"Cuádriceps · Máquina",
+"Aperturas con goma",
 7
 ],
 [
-"Tríceps · Polea",
+"Pecho · Peso corporal · extra web",
 7
 ],
 [
-"Flexión de cuello tumbado",
+"Back lever",
 7
 ],
 [
-"Hombros · Peso corporal",
+"Femoral · Peso corporal · extra web",
+7
+],
+[
+"Femoral · Goma elástica · extra web",
+7
+],
+[
+"Colgado de la barra",
+7
+],
+[
+"Cuello lateral isométrico",
+7
+],
+[
+"Curl con giro",
+7
+],
+[
+"Curl de bíceps con goma",
+7
+],
+[
+"Curl de bíceps en TRX",
+7
+],
+[
+"Curl femoral con fitball",
+7
+],
+[
+"Curl martillo con goma",
+7
+],
+[
+"Curl martillo con toalla",
 7
 ],
 [
@@ -2432,15 +2920,67 @@
 7
 ],
 [
-"Peso y repeticiones",
+"Dorsales · Barra",
 7
 ],
 [
-"Tres días de cuerpo completo con máquinas y básicos para aprender los movimientos sin prisas.",
+"Glúteos · Barra",
+7
+],
+[
+"Dorsales · Polea",
+7
+],
+[
+"Press landmine a una mano",
+7
+],
+[
+"Fijar objetivo",
+7
+],
+[
+"Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre {n} y {n} repeticiones.",
+7
+],
+[
+"Con {n} kg × {n}. Es una estimación: no equivale a una prueba máxima real.",
+7
+],
+[
+"Carga para hoy",
+7
+],
+[
+"Repeticiones objetivo",
+7
+],
+[
+"Dejando en reserva (RIR)",
+7
+],
+[
+"{n} repeticiones dejando {n}",
 7
 ],
 [
 "Gimnasio · Empezando",
+7
+],
+[
+"Empuje · Tirón · Pierna ×{n}",
+7
+],
+[
+"Fuerza en cuatro días",
+7
+],
+[
+"Mancuernas: torso / pierna",
+7
+],
+[
+"Ver {n} más",
 7
 ],
 [
@@ -2460,63 +3000,7 @@
 7
 ],
 [
-"Ronda {n} de {n}",
-7
-],
-[
 "Duración total: {n}:{n}",
-7
-],
-[
-"{n} ejercicios, ≈ {n} min",
-7
-],
-[
-"Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.",
-7
-],
-[
-"Lunes, última vez el {n} dic",
-7
-],
-[
-"Boxeo · Técnica en el saco<A>Lunes, última vez el {n} dic</A>",
-7
-],
-[
-"Jueves, sin registrar todavía",
-7
-],
-[
-"Boxeo · Intervalos en el saco<A>Jueves, sin registrar todavía</A>",
-7
-],
-[
-"Torso A<A>Lunes, última vez el {n} dic</A>",
-7
-],
-[
-"Pierna A<A>Martes, sin registrar todavía</A>",
-7
-],
-[
-"Empuje B<A>Miércoles, sin registrar todavía</A>",
-7
-],
-[
-"Tirón B<A>Jueves, sin registrar todavía</A>",
-7
-],
-[
-"Pierna B<A>Viernes, sin registrar todavía</A>",
-7
-],
-[
-"Pierna<A>sin registrar todavía</A>",
-7
-],
-[
-"Torso<A>sin registrar todavía</A>",
 7
 ],
 [
@@ -2528,23 +3012,11 @@
 7
 ],
 [
-"Zancada lateral con mancuernas",
-7
-],
-[
 "Los entrenamientos con el equipo siguen igual. Esto va aparte, en el gimnasio.",
 7
 ],
 [
-"Rutinas",
-6
-],
-[
-"La app",
-6
-],
-[
-"Sexo",
+"Aprendiz",
 6
 ],
 [
@@ -2556,23 +3028,31 @@
 6
 ],
 [
+"¿Qué rutina quieres?",
+6
+],
+[
 "{n} pasos",
 6
 ],
 [
-"Torso / Pierna",
+"Taller",
 6
 ],
 [
-"Calentamiento",
+"Cargas por RIR",
 6
 ],
 [
-"{n}RM y carga de hoy",
+"Nivel de fuerza",
 6
 ],
 [
-"Intervalos",
+"Total y DOTS",
+6
+],
+[
+"Calorías y proteína",
 6
 ],
 [
@@ -2580,35 +3060,19 @@
 6
 ],
 [
-"Press declinado con mancuernas",
+"Press de suelo con mancuernas",
 6
 ],
 [
-"Pull-over con mancuerna",
+"Remo invertido",
 6
 ],
 [
-"Elevación glúteo-isquio",
+"Peso muerto rumano mancuernas",
 6
 ],
 [
-"Flexiones en pica",
-6
-],
-[
-"Fondos en banco",
-6
-],
-[
-"Fondos en paralelas",
-6
-],
-[
-"Sentadilla copa",
-6
-],
-[
-"Gemelos peso corporal",
+"Curl en banco inclinado",
 6
 ],
 [
@@ -2616,15 +3080,199 @@
 6
 ],
 [
+"Qué buscas",
+6
+],
+[
+"Dónde y con qué",
+6
+],
+[
+"Días por semana",
+6
+],
+[
+"Minutos por sesión",
+6
+],
+[
+"Cuánto llevas entrenando",
+6
+],
+[
+"Si te molesta algo",
+6
+],
+[
+"≈ {n} min. <A>Descansa {n}:{n} min entre serie y serie.</A>",
+6
+],
+[
+"<A>{n}</A>Objetivo",
+6
+],
+[
+"<A>{n}</A>Semana",
+6
+],
+[
+"<A>{n}</A>Material",
+6
+],
+[
+"<A>{n}</A>Cuidados",
+6
+],
+[
+"<A>{n}</A>Reparto",
+6
+],
+[
+"Ver la rutina",
+6
+],
+[
+"Vista previa",
+6
+],
+[
+"Torso y pierna al principio de la semana, empuje, tirón y pierna al final.",
+6
+],
+[
 "Grupo",
 6
 ],
 [
-"Hombros · Barra",
+"Press de pecho con goma",
 6
 ],
 [
-"Espalda · Barra",
+"Pecho · Goma elástica · extra web",
+6
+],
+[
+"Pecho · TRX o anillas · extra web",
+6
+],
+[
+"Flexiones en TRX",
+6
+],
+[
+"Flexiones lentas",
+6
+],
+[
+"Fondos en anillas",
+6
+],
+[
+"Press Svend",
+6
+],
+[
+"Abducción con goma",
+6
+],
+[
+"Abductores · Goma elástica · extra web",
+6
+],
+[
+"Aducción de cadera con goma",
+6
+],
+[
+"Almeja con minibanda",
+6
+],
+[
+"Ángel de nieve boca abajo",
+6
+],
+[
+"Ángel en la pared",
+6
+],
+[
+"Arrancada con kettlebell",
+6
+],
+[
+"Arrastre de trineo de espaldas",
+6
+],
+[
+"Balanceo de piernas",
+6
+],
+[
+"Bandera del dragón",
+6
+],
+[
+"Bicho muerto con peso",
+6
+],
+[
+"Bicicleta de aire",
+6
+],
+[
+"Bicicleta estática",
+6
+],
+[
+"Lumbar · Peso corporal",
+6
+],
+[
+"Burpee con mancuernas",
+6
+],
+[
+"Cadera {n}/{n}",
+6
+],
+[
+"Glúteos · Peso corporal · extra web",
+6
+],
+[
+"Caminar deprisa",
+6
+],
+[
+"Cardio · Peso corporal · extra web",
+6
+],
+[
+"Caminar en cinta inclinada",
+6
+],
+[
+"Cargada con kettlebell",
+6
+],
+[
+"Cargada y press con kettlebell",
+6
+],
+[
+"Cinta de correr",
+6
+],
+[
+"Círculos de brazos",
+6
+],
+[
+"Círculos de cadera",
+6
+],
+[
+"Cobra",
 6
 ],
 [
@@ -2632,19 +3280,43 @@
 6
 ],
 [
+"Correr",
+6
+],
+[
+"Crunch de rodillas con goma",
+6
+],
+[
+"Crunch en fitball",
+6
+],
+[
+"Cuclillas profundas aguantadas",
+6
+],
+[
+"Cuerdas de batida",
+6
+],
+[
 "Antebrazos · Polea",
 6
 ],
 [
-"Esquivas y bloqueos",
+"Dominada asistida con goma",
 6
 ],
 [
-"Cuello · Sin material",
+"Dominadas arquero",
 6
 ],
 [
-"Cuello · Disco · extra web",
+"Dominadas comando",
+6
+],
+[
+"Dominadas en anillas",
 6
 ],
 [
@@ -2656,7 +3328,55 @@
 6
 ],
 [
+"Press declinado",
+6
+],
+[
+"Fondos",
+6
+],
+[
+"Elevación de tibial",
+6
+],
+[
+"Core contra el giro",
+6
+],
+[
+"Zancadas hacia atrás con mancuernas",
+6
+],
+[
+"Subida lateral al cajón con mancuernas",
+6
+],
+[
+"Peso muerto con goma",
+6
+],
+[
+"Volteo de neumático",
+6
+],
+[
+"Saco al hombro",
+6
+],
+[
+"Saco: golpes al cuerpo",
+6
+],
+[
+"Pecho · TRX o anillas",
+6
+],
+[
 "Ver la técnica en vídeo",
+6
+],
+[
+"Calcular mi nivel",
 6
 ],
 [
@@ -2668,11 +3388,15 @@
 6
 ],
 [
-"Fijar objetivo",
+"Por si no tienes barra o no está libre. El gesto es el mismo; el peso cambia según el material.",
 6
 ],
 [
-"☆ Favorito",
+"Variantes con barra",
+6
+],
+[
+"Cambian el patrón: trabajan el mismo músculo con otro gesto, así que su peso no se compara con este.",
 6
 ],
 [
@@ -2680,47 +3404,19 @@
 6
 ],
 [
-"Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.",
+"Olímpica {n} kg",
 6
 ],
 [
-"Unidad",
+"Cuatro días de torso y pierna con un ejercicio extra de bíceps y tríceps.",
 6
 ],
 [
-"lb",
+"Cuatro días con más trabajo de glúteo y femoral.",
 6
 ],
 [
-"Peso total",
-6
-],
-[
-"Cierres (cada uno)",
-6
-],
-[
-"Sin cierres",
-6
-],
-[
-"{n} kg (competición)",
-6
-],
-[
-"Discos disponibles",
-6
-],
-[
-"Por lado: {n}",
-6
-],
-[
-"Gimnasio · Avanzado",
-6
-],
-[
-"Fuerza en tres días",
+"Glúteo y pierna · Intermedio",
 6
 ],
 [
@@ -2732,10 +3428,6 @@
 6
 ],
 [
-"Salud en {n} minutos",
-6
-],
-[
 "Tres sesiones cortas y completas, con margen. Para estar en forma sin vivir en el gimnasio.",
 6
 ],
@@ -2744,35 +3436,11 @@
 6
 ],
 [
-"Casa · Intermedio",
-6
-],
-[
-"Mancuernas: tres días",
-6
-],
-[
-"Cuerpo completo con mancuernas, ideal para casa.",
-6
-],
-[
 "Casa · Empezando",
 6
 ],
 [
-"Ver {n} más",
-6
-],
-[
-"{n} × {n}:{n} trabajo · {n} s descanso",
-6
-],
-[
-"Saco: ráfagas",
-6
-],
-[
-"Saco: golpes al cuerpo",
+"{n} s de pausa",
 6
 ],
 [
@@ -2784,19 +3452,11 @@
 6
 ],
 [
-"Giro ruso",
+"Boxeo · Peso corporal",
 6
 ],
 [
-"Puente de glúteo",
-6
-],
-[
-"favorito",
-6
-],
-[
-"Abductores · Banda elástica<A>★</A>",
+"Femoral · Sin material",
 6
 ],
 [
@@ -2805,10 +3465,6 @@
 ],
 [
 "Ya has entrenado hoy. Descansar también cuenta.",
-6
-],
-[
-"Mis rutinas",
 6
 ],
 [
@@ -2876,11 +3532,35 @@
 6
 ],
 [
-"A{n}",
+"Subir «Torso A»",
 6
 ],
 [
-"Sentadilla",
+"Bajar «Torso A»",
+6
+],
+[
+"Quitar «Torso A»",
+6
+],
+[
+"Subir «Torso B»",
+6
+],
+[
+"Bajar «Torso B»",
+6
+],
+[
+"Quitar «Torso B»",
+6
+],
+[
+"J<A>Torso</A>",
+6
+],
+[
+"A{n}",
 6
 ],
 [
@@ -2888,19 +3568,7 @@
 6
 ],
 [
-"Ejercicios",
-5
-],
-[
-"Nefralis for Gyms",
-5
-],
-[
-"Nefralis for Trainers",
-5
-],
-[
-"Mujer",
+"Rutinas",
 5
 ],
 [
@@ -2908,15 +3576,11 @@
 5
 ],
 [
-"Todos",
+"Máquina de cardio",
 5
 ],
 [
-"Aprende",
-5
-],
-[
-"Descanso entre series",
+"Disco",
 5
 ],
 [
@@ -2980,27 +3644,151 @@
 5
 ],
 [
+"La marca",
+5
+],
+[
+"Versiones",
+5
+],
+[
+"Privacidad",
+5
+],
+[
+"Press banca en multipower",
+5
+],
+[
+"Press declinado con barra",
+5
+],
+[
+"Press de suelo con barra",
+5
+],
+[
+"Aperturas inclinadas con mancuernas",
+5
+],
+[
+"Aperturas declinadas con mancuernas",
+5
+],
+[
+"Flexiones diamante",
+5
+],
+[
+"Flexiones declinadas",
+5
+],
+[
+"Flexiones inclinadas",
+5
+],
+[
+"Press inclinado en máquina",
+5
+],
+[
+"Press inclinado en multipower",
+5
+],
+[
 "Fondos para pecho",
 5
 ],
 [
-"Jalón brazos rectos",
+"Peso muerto con mancuernas",
 5
 ],
 [
-"Cargada colgante",
+"Curl femoral de pie",
 5
 ],
 [
-"Press de empuje con barra",
+"Curl con barra EZ",
 5
 ],
 [
-"Prensa de piernas",
+"Curl inclinado en polea",
 5
 ],
 [
-"Sentadilla a una pierna",
+"Curl en polea por encima de la cabeza",
+5
+],
+[
+"Curl de bíceps en máquina",
+5
+],
+[
+"Curl reverso",
+5
+],
+[
+"Curl Zottman",
+5
+],
+[
+"Curl araña",
+5
+],
+[
+"Curl predicador con mancuerna",
+5
+],
+[
+"Curl bíceps en poleas dobles",
+5
+],
+[
+"Fondos en paralelas",
+5
+],
+[
+"Sentadilla con barra de seguridad",
+5
+],
+[
+"Sentadilla en Smith",
+5
+],
+[
+"Sentadilla búlgara con barra",
+5
+],
+[
+"Sentadilla en tijera",
+5
+],
+[
+"Sentadilla al cajón",
+5
+],
+[
+"Sentadilla con pausa",
+5
+],
+[
+"Sentadilla overhead",
+5
+],
+[
+"Sentadilla Zercher",
+5
+],
+[
+"Sentadilla con barra anclada",
+5
+],
+[
+"Sentadilla frontal mancuernas",
+5
+],
+[
+"Sentadilla con mancuernas",
 5
 ],
 [
@@ -3008,31 +3796,43 @@
 5
 ],
 [
-"Curl muñeca inverso mancuernas",
+"Mountain climbers",
+5
+],
+[
+"Curl de muñeca mancuernas",
+5
+],
+[
+"Hiperextensiones",
+5
+],
+[
+"Tres días con el glúteo como protagonista: empuje de cadera, bisagra y trabajo unilateral, más un poco de torso.",
+5
+],
+[
+"Tres días con flexiones, dominadas, sentadillas a una pierna y core.",
+5
+],
+[
+"Ver las {n} plantillas",
+5
+],
+[
+"¿Ya tienes una rutina?",
+5
+],
+[
+"Pégala como la tengas escrita y la convertimos en días y ejercicios.",
+5
+],
+[
+"Pegar mi rutina",
 5
 ],
 [
 "Pecho · Mancuernas · mismo movimiento",
-5
-],
-[
-"Caminar en cinta inclinada",
-5
-],
-[
-"Cuerdas de batalla",
-5
-],
-[
-"Elevación en Y",
-5
-],
-[
-"Cuádriceps · Sin material",
-5
-],
-[
-"Curl nórdico asistido",
 5
 ],
 [
@@ -3044,87 +3844,71 @@
 5
 ],
 [
-"Técnica",
+"Mantén {n} kg e intenta una repetición más en alguna serie (última vez: {n}).",
 5
 ],
 [
-"Preparación",
+"Elevación frontal",
 5
 ],
 [
-"Ejecución",
+"Pliometría",
 5
 ],
 [
-"Errores frecuentes",
+"Paseo del granjero",
 5
 ],
 [
-"Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.",
+"Sentadilla cosaca",
 5
 ],
 [
-"Niveles de fuerza",
+"Y-T-W en el suelo",
 5
 ],
 [
-"cambiar",
+"Rueda abdominal de rodillas",
 5
 ],
 [
-"Hombre · {n} kg · cambiar",
+"Puente de cuello",
 5
 ],
 [
-"Los {n} escalones de Nefralis. {n}RM necesario para cada uno con tu peso corporal.",
+"Press de hombro con kettlebell",
 5
 ],
 [
-"Tu mejor peso (kg)",
+"Paseos con peso",
 5
 ],
 [
-"Escribe tu mejor marca para ver tu escalón.",
+"Pull-over en puente de glúteo",
 5
 ],
 [
-"Cambian el patrón: trabajan el mismo músculo con otro gesto, así que su peso no se compara con este.",
+"Trabajo de pies",
+5
+],
+[
+"Esquivas y bloqueos",
+5
+],
+[
+"Saco: jab",
+5
+],
+[
+"Saco: asalto libre",
+5
+],
+[
+"Guanteo técnico",
 5
 ],
 [
 "Añadir",
-5
-],
-[
-"Media de Epley y Brzycki, la fórmula de la app. Solo es fiable entre {n} y {n} repeticiones.",
-5
-],
-[
-"Con {n} kg × {n}. Es una estimación: no equivale a una prueba máxima real.",
-5
-],
-[
-"Carga para hoy",
-5
-],
-[
-"Repeticiones objetivo",
-5
-],
-[
-"Dejando en reserva (RIR)",
-5
-],
-[
-"{n} repeticiones dejando {n}",
-5
-],
-[
-"Técnica {n} kg",
-5
-],
-[
-"Por lado: {n} kg. Equivale a {n} lb.",
 5
 ],
 [
@@ -3136,47 +3920,11 @@
 5
 ],
 [
-"Cuatro días, todo dos veces por semana. El reparto más equilibrado para ganar músculo.",
-5
-],
-[
-"Empuje",
-5
-],
-[
-"Empuje · Tirón · Pierna ×{n}",
-5
-],
-[
 "Seis días con volumen alto. Para quien recupera bien y tiene tiempo.",
 5
 ],
 [
-"Híbrido de cinco días",
-5
-],
-[
-"Torso y pierna al principio de la semana, empuje, tirón y pierna al final.",
-5
-],
-[
-"Torso con brazos prioritarios",
-5
-],
-[
-"Cuatro días de torso y pierna con un ejercicio extra de bíceps y tríceps.",
-5
-],
-[
-"Pierna y glúteo prioritarios",
-5
-],
-[
-"Cuatro días con más trabajo de glúteo y femoral.",
-5
-],
-[
-"Fuerza en cuatro días",
+"Gimnasio · Avanzado",
 5
 ],
 [
@@ -3196,19 +3944,95 @@
 5
 ],
 [
-"Mancuernas: torso / pierna",
-5
-],
-[
 "Cuatro días con mancuernas y banco.",
 5
 ],
 [
-"“Saltos cortos, sobre la punta de los pies, y las muñecas haciendo el giro.”",
+"Casa · Intermedio",
 5
 ],
 [
-"Guanteo técnico",
+"Una sesión de saco con asaltos de {n} minutos y {n} de descanso, como en el boxeo profesional. Corre sola y un narrador te va guiando.",
+5
+],
+[
+"Pera y doble elástico",
+5
+],
+[
+"Boxeo · Pera y doble elástico",
+5
+],
+[
+"Boxeo · Acondicionamiento",
+5
+],
+[
+"Con compañero",
+5
+],
+[
+"Boxeo · Con compañero",
+5
+],
+[
+"Saltos cortos, sobre la punta de los pies, y las muñecas haciendo el giro.",
+5
+],
+[
+"Calorías: escribe lo que has comido como lo dirías («{n} g de pollo, {n} huevos y un plátano») y sale sumado.",
+5
+],
+[
+"Rutinas: di qué buscas («{n} días en casa», «empezar a correr», «mi primera dominada») y te la da hecha.",
+5
+],
+[
+"También por zonas («brazos en casa con mancuernas») y con cuidado de lo que te duele: dilo o elígelo en la frase, y lo que molesta no sale.",
+5
+],
+[
+"Envía una rutina por WhatsApp, con un enlace, como imagen o en papel, con huecos para apuntar cuatro semanas.",
+5
+],
+[
+"Ejercicios: un solo buscador que entiende músculo, material y lugar («espalda con gomas»).",
+5
+],
+[
+"Escribe tu marca («press banca {n} x {n}») y sale tu nivel. Y si preguntas «cuántas calorías necesito, peso {n} kg y mido {n}», la calculadora se abre con tus datos.",
+5
+],
+[
+"Los {n} ejercicios de la app explican ya cómo se hacen: preparación, ejecución y errores, cada uno con su material.",
+5
+],
+[
+"{n} alimentos y platos, casi el doble: cachopo, ramen, tortilla con cebolla, café con leche… Los platos caseros enseñan la receta con la que están calculados.",
+5
+],
+[
+"Casi {n} ejercicios más: gomas, TRX, fitball, kettlebell, en casa sin material, cardio y estiramientos, todos con cómo se hacen.",
+5
+],
+[
+"{n} rutinas listas (antes {n}), cada una con su página, día a día.",
+5
+],
+[
+"Las gráficas se dibujan y las cifras corren hasta su valor.",
+5
+],
+[
+"Desde la página de un alimento puedes añadirlo a tu comida.",
+5
+],
+[
+"Las rutinas por tiempos dicen cuánto se trabaja y cuánto se descansa.",
+5
+],
+[
+"En el editor, quitar un día está junto a su nombre.",
 5
 ],
 [
@@ -3332,19 +4156,15 @@
 5
 ],
 [
-"La app, de verdad",
-5
-],
-[
-"La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.",
-5
-],
-[
-"Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.",
+"Planes",
 5
 ],
 [
 "+{n} más",
+5
+],
+[
+"Por debajo del rango orientativo: Bíceps, Tríceps, Femoral, Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
 5
 ],
 [
@@ -3404,15 +4224,15 @@
 5
 ],
 [
-"Insignias reales, objetivos y constancia por semanas",
+"Repetir «Sesión libre»",
 5
 ],
 [
-"El diálogo de calentamiento seguía calculando al abrir otro diálogo y daba un error al escribir.",
+"No exactamente.",
 5
 ],
 [
-"Sentadilla cosaca",
+"Correcto.",
 5
 ],
 [
@@ -3420,16 +4240,32 @@
 5
 ],
 [
-"Leñador en polea",
-5
-],
-[
 "Espalda baja",
 5
 ],
 [
-"Rotación externa en polea",
-5
+"Discípulo",
+4
+],
+[
+"Centurión",
+4
+],
+[
+"Gladiador",
+4
+],
+[
+"Pretoriano",
+4
+],
+[
+"Héroe",
+4
+],
+[
+"Semidiós",
+4
 ],
 [
 "Ver la propuesta",
@@ -3472,71 +4308,99 @@
 4
 ],
 [
-"Taller",
+"Esfuerzo y RIR",
 4
 ],
 [
-"Cargas por RIR",
+"Repeticiones y carga",
 4
 ],
 [
-"Nivel de fuerza",
+"Selección de ejercicios",
 4
 ],
 [
-"Total y DOTS",
+"Técnica y rango de movimiento",
 4
 ],
 [
-"Calorías y proteína",
+"Recuperación",
 4
 ],
 [
-"Flexiones diamante",
+"PR",
 4
 ],
 [
-"Flexiones declinadas",
+"Remo Pendlay",
 4
 ],
 [
-"Flexiones inclinadas",
+"Remo foca en banco",
 4
 ],
 [
-"Jalón agarre cerrado",
+"Remo Yates",
 4
 ],
 [
-"Jalón agarre supino",
+"Remo Meadows",
 4
 ],
 [
-"Jalón en máquina",
+"Remo con pecho apoyado",
 4
 ],
 [
-"Remo con barra T",
+"Remo bilateral con mancuernas",
 4
 ],
 [
-"Remo bajo en máquina",
+"Remo en polea baja con triángulo",
 4
 ],
 [
-"Tirón de arrancada",
+"Dominadas lastradas",
 4
 ],
 [
-"Tirón de cargada",
+"Dominadas supinas",
 4
 ],
 [
-"Peso muerto rumano mancuernas",
+"Remo bajo unilateral en máquina",
 4
 ],
 [
-"Curl femoral de pie",
+"Remo alto unilateral en máquina",
+4
+],
+[
+"Peso muerto sumo",
+4
+],
+[
+"Peso muerto con déficit",
+4
+],
+[
+"Peso muerto con agarre de arrancada",
+4
+],
+[
+"Peso muerto desde soportes",
+4
+],
+[
+"Peso muerto de arrancada",
+4
+],
+[
+"Peso muerto pierna rígida",
+4
+],
+[
+"Elevación glúteo-isquio",
 4
 ],
 [
@@ -3544,67 +4408,307 @@
 4
 ],
 [
-"Press de hombro en máquina",
+"Press hombro con barra",
 4
 ],
 [
-"Thruster con mancuernas",
+"Press hombro sentado con barra",
 4
 ],
 [
-"Remo al mentón con barra",
+"Press hombro sentado mancuernas",
 4
 ],
 [
-"Press Arnold",
+"Envión de empuje",
 4
 ],
 [
-"Pájaros con mancuernas",
+"Envión en tijera",
 4
 ],
 [
-"Pájaros en polea",
+"Press tras nuca",
 4
 ],
 [
-"Levantamiento turco",
+"Press Z con barra",
 4
 ],
 [
-"Press francés con barra",
+"Press Z con mancuernas",
 4
 ],
 [
-"Rompecráneos con mancuernas",
+"Press de empuje con mancuernas",
 4
 ],
 [
-"Patada de tríceps con mancuerna",
+"Press con barra anclada",
 4
 ],
 [
-"Patada de tríceps en polea",
+"Elevaciones laterales en máquina",
 4
 ],
 [
-"Zancadas con barra",
+"Remo al mentón en polea",
 4
 ],
 [
-"Patada de glúteo en polea",
+"Arrancada de potencia",
 4
 ],
 [
-"Gemelos con barra",
+"Arrancada colgante",
 4
 ],
 [
-"Gemelos con mancuernas",
+"Arrancada muscular",
 4
 ],
 [
-"Hiperextensiones",
+"Press de tronco",
+4
+],
+[
+"Press vikingo",
+4
+],
+[
+"Press militar en multipower",
+4
+],
+[
+"Press militar en máquina",
+4
+],
+[
+"Flexiones en pica",
+4
+],
+[
+"Encogimientos en multipower",
+4
+],
+[
+"Encogimientos con barra hexagonal",
+4
+],
+[
+"Press JM",
+4
+],
+[
+"Fondos en banco",
+4
+],
+[
+"Extensión tríceps unilateral polea",
+4
+],
+[
+"Extensión de tríceps unilateral en polea",
+4
+],
+[
+"Sentadilla en máquina Belt",
+4
+],
+[
+"Prensa horizontal",
+4
+],
+[
+"Prensa vertical",
+4
+],
+[
+"Prensa unilateral",
+4
+],
+[
+"Zancadas reversas barra",
+4
+],
+[
+"Zancadas caminando",
+4
+],
+[
+"Sentadilla pendular",
+4
+],
+[
+"Sentadilla búlgara en multipower",
+4
+],
+[
+"Wall balls",
+4
+],
+[
+"Puente de glúteo con barra",
+4
+],
+[
+"Empuje de cadera a una pierna",
+4
+],
+[
+"Empuje de cadera unilateral en máquina",
+4
+],
+[
+"Crunch en polea de pie",
+4
+],
+[
+"Sit-ups",
+4
+],
+[
+"Rueda abdominal",
+4
+],
+[
+"Elevación de piernas colgado",
+4
+],
+[
+"Escalón {n} de {n}: Aprendiz",
+4
+],
+[
+"Siguiente: <A>Discípulo</A>, a {n} kg de {n}RM",
+4
+],
+[
+"Quiero",
+4
+],
+[
+"ganar músculo",
+4
+],
+[
+"ganar fuerza",
+4
+],
+[
+"perder grasa",
+4
+],
+[
+"estar en forma",
+4
+],
+[
+"volver tras un parón",
+4
+],
+[
+"en un gimnasio",
+4
+],
+[
+"en casa, con barra y mancuernas",
+4
+],
+[
+"en casa, con mancuernas",
+4
+],
+[
+"en casa, con mancuernas y banco",
+4
+],
+[
+"en casa, con una kettlebell",
+4
+],
+[
+"en casa, con gomas",
+4
+],
+[
+"con TRX o anillas",
+4
+],
+[
+"con una barra de dominadas",
+4
+],
+[
+"en casa, sin material",
+4
+],
+[
+"a la semana,",
+4
+],
+[
+"cada día.",
+4
+],
+[
+"Estoy empezando",
+4
+],
+[
+"Llevo menos de {n} años",
+4
+],
+[
+"Llevo más de {n} años",
+4
+],
+[
+"No me duele nada",
+4
+],
+[
+"Me molesta el hombro",
+4
+],
+[
+"Me molesta la rodilla",
+4
+],
+[
+"Me molesta la zona lumbar",
+4
+],
+[
+"Me molesta el codo",
+4
+],
+[
+"Me molesta la muñeca",
+4
+],
+[
+"Cambiar ejercicios",
+4
+],
+[
+"Otra versión",
+4
+],
+[
+"Más ajustes",
+4
+],
+[
+"{n} × {n}–{n} son {n} series de {n} a {n} repeticiones, parando {n}–{n} antes de no poder más (RIR {n}–{n}).",
+4
+],
+[
+"Si algo te duele, para y consúltalo con tu médico o fisio. <A>Calienta cinco minutos</A> antes. Cuando completes todas las series con las repeticiones más altas, sube el peso.",
+4
+],
+[
+"Plantillas parecidas",
 4
 ],
 [
@@ -3612,31 +4716,15 @@
 4
 ],
 [
-"Qué reducir para que quepa",
+"Día de «Pierna A»",
 4
 ],
 [
-"Menos ejercicios",
+"Día de «Pierna B»",
 4
 ],
 [
-"Menos series",
-4
-],
-[
-"Descansos más cortos",
-4
-],
-[
-"Mejor {n} min",
-4
-],
-[
-"Recortado para que quepa en {n} minutos. Quitados {n} ejercicios.",
-4
-],
-[
-"<A>No cabe todo en {n} minutos.</A> ¿Qué prefieres reducir?",
+"Tu rutina",
 4
 ],
 [
@@ -3644,11 +4732,551 @@
 4
 ],
 [
-"Curl martillo con toalla",
+"Todos",
 4
 ],
 [
-"Mantén {n} kg e intenta una repetición más en alguna serie (última vez: {n}).",
+"Press de disco apretado",
+4
+],
+[
+"Press banca con mancuernas agarre neutro",
+4
+],
+[
+"Press banca con una mancuerna",
+4
+],
+[
+"Press cerrado con mancuernas",
+4
+],
+[
+"Press de pecho unilateral en máquina",
+4
+],
+[
+"Press inclinado agarre cerrado",
+4
+],
+[
+"Press inclinado con pausa",
+4
+],
+[
+"Estiramiento de pecho en la puerta",
+4
+],
+[
+"Flexiones abiertas",
+4
+],
+[
+"Flexiones con goma",
+4
+],
+[
+"Flexiones con pies en fitball",
+4
+],
+[
+"Flexiones de rodillas",
+4
+],
+[
+"Flexiones en la pared",
+4
+],
+[
+"Flexiones seudo-planche",
+4
+],
+[
+"Flexiones spiderman",
+4
+],
+[
+"Fondos de pecho lastrados",
+4
+],
+[
+"Press inclinado con goma",
+4
+],
+[
+"Aperturas en polea alta a una mano",
+4
+],
+[
+"Aperturas en polea baja",
+4
+],
+[
+"Aperturas inclinadas en polea",
+4
+],
+[
+"Flexiones a una mano asistidas",
+4
+],
+[
+"Flexiones arquero",
+4
+],
+[
+"Flexiones con pies elevados",
+4
+],
+[
+"Flexiones lastradas",
+4
+],
+[
+"Pec deck a un brazo",
+4
+],
+[
+"Press declinado en máquina",
+4
+],
+[
+"Press declinado en multipower",
+4
+],
+[
+"Press inclinado con mancuernas agarre neutro",
+4
+],
+[
+"Press inclinado en polea",
+4
+],
+[
+"Pull-over en polea tumbado",
+4
+],
+[
+"Flexiones con palmada",
+4
+],
+[
+"Bíceps · Mancuernas · extra web",
+4
+],
+[
+"Bíceps · TRX o anillas · extra web",
+4
+],
+[
+"Femoral · Fitball · extra web",
+4
+],
+[
+"Femoral · TRX o anillas · extra web",
+4
+],
+[
+"Dominadas escapulares",
+4
+],
+[
+"Curl alterno sentado con mancuernas",
+4
+],
+[
+"Curl arrastrado",
+4
+],
+[
+"Curl bayesiano en polea",
+4
+],
+[
+"Curl con barra agarre ancho",
+4
+],
+[
+"Curl con barra agarre cerrado",
+4
+],
+[
+"Curl con barra apoyado en la pared",
+4
+],
+[
+"Curl con cuerda en polea",
+4
+],
+[
+"Curl concentrado en polea",
+4
+],
+[
+"Curl de bíceps unilateral en máquina",
+4
+],
+[
+"Curl de muñeca a una mano",
+4
+],
+[
+"Curl de muñeca con barra por detrás",
+4
+],
+[
+"Curl de muñeca en polea",
+4
+],
+[
+"Curl de muñeca inverso en polea",
+4
+],
+[
+"Curl en banco Scott en máquina",
+4
+],
+[
+"Curl en polea a una mano",
+4
+],
+[
+"Curl en polea baja con barra",
+4
+],
+[
+"Curl femoral a una pierna",
+4
+],
+[
+"Curl femoral con pausa",
+4
+],
+[
+"Curl femoral en polea",
+4
+],
+[
+"Curl femoral sentado a una pierna",
+4
+],
+[
+"Curl inclinado a dos poleas",
+4
+],
+[
+"Curl inverso con barra Z",
+4
+],
+[
+"Curl inverso en polea",
+4
+],
+[
+"Curl martillo a una mano",
+4
+],
+[
+"Curl martillo cruzado",
+4
+],
+[
+"Curl martillo en banco inclinado",
+4
+],
+[
+"Curl nórdico asistido",
+4
+],
+[
+"Curl Scott con barra Z agarre cerrado",
+4
+],
+[
+"Spider curl con mancuernas",
+4
+],
+[
+"Remo al mentón",
+4
+],
+[
+"Press de tríceps",
+4
+],
+[
+"Extensión de rodilla",
+4
+],
+[
+"Superman",
+4
+],
+[
+"Manguito rotador",
+4
+],
+[
+"Saltos de tijera",
+4
+],
+[
+"Peso muerto rumano a una pierna con mancuerna",
+4
+],
+[
+"Sentadilla búlgara con barra y pausa",
+4
+],
+[
+"Elevación de rodillas colgado",
+4
+],
+[
+"Giro ruso con mancuerna",
+4
+],
+[
+"Swing con kettlebell a una mano",
+4
+],
+[
+"Remo sentado con goma",
+4
+],
+[
+"Remo en TRX",
+4
+],
+[
+"Front lever",
+4
+],
+[
+"L-sit",
+4
+],
+[
+"Nadador",
+4
+],
+[
+"Tumbado en banco plano, baja la barra al esternón con escápulas pegadas.",
+4
+],
+[
+"Tríceps (ayuda)",
+4
+],
+[
+"Hombros (ayuda)",
+4
+],
+[
+"Comparar con Press banca con mancuernas",
+4
+],
+[
+"Comparar con Press de pecho en máquina",
+4
+],
+[
+"Comparar con Press banca en multipower",
+4
+],
+[
+"Comparar con Press de suelo con mancuernas",
+4
+],
+[
+"Comparar con Press cerrado con mancuernas",
+4
+],
+[
+"Comparar con Press de pecho unilateral en máquina",
+4
+],
+[
+"Comparar con Press banca con mancuernas agarre neutro",
+4
+],
+[
+"Comparar con Press banca con una mancuerna",
+4
+],
+[
+"Comparar con Press banca agarre ancho",
+4
+],
+[
+"Comparar con Press banca Spoto",
+4
+],
+[
+"Comparar con Press banca con pausa",
+4
+],
+[
+"Comparar con Press banca desde pines",
+4
+],
+[
+"Comparar con Press banca agarre supino",
+4
+],
+[
+"Comparar con Press de suelo con barra",
+4
+],
+[
+"Comparar con Press banca con tempo lento",
+4
+],
+[
+"Comparar con Press banca con déficit",
+4
+],
+[
+"Para pecho, con otro movimiento",
+4
+],
+[
+"Comparar con Press inclinado con barra",
+4
+],
+[
+"Comparar con Press declinado con barra",
+4
+],
+[
+"Comparar con Aperturas con mancuernas",
+4
+],
+[
+"Comparar con Flexiones",
+4
+],
+[
+"Comparar con Fondos en anillas",
+4
+],
+[
+"Press banca con mancuernas<A>Mancuernas</A>",
+4
+],
+[
+"Press de pecho en máquina<A>Máquina</A>",
+4
+],
+[
+"Press banca en multipower<A>Multipower</A>",
+4
+],
+[
+"Press de suelo con mancuernas<A>Mancuernas</A>",
+4
+],
+[
+"Press cerrado con mancuernas<A>Mancuernas</A>",
+4
+],
+[
+"Press de pecho unilateral en máquina<A>Máquina</A>",
+4
+],
+[
+"Press banca con mancuernas agarre neutro<A>Mancuernas</A>",
+4
+],
+[
+"Press banca con una mancuerna<A>Mancuernas</A>",
+4
+],
+[
+"Press banca agarre ancho<A>Barra</A>",
+4
+],
+[
+"Press banca Spoto<A>Barra</A>",
+4
+],
+[
+"Press banca con pausa<A>Barra</A>",
+4
+],
+[
+"Press banca desde pines<A>Barra</A>",
+4
+],
+[
+"Press banca agarre supino<A>Barra</A>",
+4
+],
+[
+"Press de suelo con barra<A>Barra</A>",
+4
+],
+[
+"Press banca con tempo lento<A>Barra</A>",
+4
+],
+[
+"Press banca con déficit<A>Barra</A>",
+4
+],
+[
+"Press inclinado con barra<A>Barra</A>",
+4
+],
+[
+"Press declinado con barra<A>Barra</A>",
+4
+],
+[
+"Aperturas con mancuernas<A>Mancuernas</A>",
+4
+],
+[
+"Flexiones<A>Peso corporal</A>",
+4
+],
+[
+"Fondos en anillas<A>TRX o anillas</A>",
+4
+],
+[
+"☆ Favorito",
+4
+],
+[
+"Escribe el peso total y te dibujo la barra cargada. Marca solo los discos que hay en tu gimnasio.",
+4
+],
+[
+"Unidad",
+4
+],
+[
+"lb",
+4
+],
+[
+"Peso total",
+4
+],
+[
+"Cierres (cada uno)",
+4
+],
+[
+"Sin cierres",
+4
+],
+[
+"{n} kg (competición)",
+4
+],
+[
+"Discos disponibles",
 4
 ],
 [
@@ -3656,11 +5284,19 @@
 4
 ],
 [
+"Barra (kg)",
+4
+],
+[
 "Calculadas con tus sesiones de esta web. En la app, además, cuentan las de nutrición y alguna más.",
 4
 ],
 [
-"Una sesión de saco con asaltos de {n} minutos y {n} de descanso, como en el boxeo profesional. Corre sola y un narrador te va guiando.",
+"{n} planes ·",
+4
+],
+[
+"Quitar filtros",
 4
 ],
 [
@@ -3669,6 +5305,10 @@
 ],
 [
 "Músculos que trabaja",
+4
+],
+[
+"{n} × {n} min · {n} s de pausa",
 4
 ],
 [
@@ -3692,51 +5332,47 @@
 4
 ],
 [
-"“Manos arriba, barbilla abajo. Muévete y no dejes de lanzar.”",
+"Manos arriba, barbilla abajo. Muévete y no dejes de lanzar.",
 4
 ],
 [
-"“En el directo gira la cadera y el pie de atrás, como apagando una colilla.”",
+"En el directo gira la cadera y el pie de atrás, como apagando una colilla.",
 4
 ],
 [
-"“Codo a la altura del puño y gira el pie del mismo lado.”",
+"Codo a la altura del puño y gira el pie del mismo lado.",
 4
 ],
 [
-"“Entra, combina y sal de la distancia antes de que vuelva el saco.”",
+"Entra, combina y sal de la distancia antes de que vuelva el saco.",
 4
 ],
 [
-"“Combina y vuelve a la guardia. Cada golpe sale de la posición del anterior.”",
+"Combina y vuelve a la guardia. Cada golpe sale de la posición del anterior.",
 4
 ],
 [
-"Crear rutina",
+"Precios y planes",
 4
 ],
 [
-"Cuello · Disco",
+"Mi cuenta",
 4
 ],
 [
-"Frog pump",
+"Inicio",
 4
 ],
 [
-"Isométrico de cuello con la mano",
+"Crear una rutina",
 4
 ],
 [
-"Peso muerto rumano a una pierna con mancuerna",
+"Escalón {n} de {n}: Hoplita",
 4
 ],
 [
-"Por si no tienes barra o no está libre. El gesto es el mismo; el peso cambia según el material.",
-4
-],
-[
-"Variantes con barra",
+"Siguiente: <A>Legionario</A>, a {n} kg de {n}RM",
 4
 ],
 [
@@ -3764,11 +5400,7 @@
 4
 ],
 [
-"<A>Abducción con banda</A>: {n}",
-4
-],
-[
-"Repetir «Sesión libre»",
+"<A>Press banca con barra</A>: {n}×{n}",
 4
 ],
 [
@@ -3776,15 +5408,15 @@
 4
 ],
 [
-"Sin registros todavía",
+"{n} de {n} kg",
 4
 ],
 [
-"objetivo {n} kg",
+"sigue sumando sesiones para estimar el plazo",
 4
 ],
 [
-"Sin registros todavía · objetivo {n} kg",
+"{n} de {n} kg · sigue sumando sesiones para estimar el plazo",
 4
 ],
 [
@@ -3792,15 +5424,15 @@
 4
 ],
 [
-"Puente de glúteo a una pierna",
+"{n} × {n}–{n} · RIR {n}–{n} · descanso {n} min {n} s",
 4
 ],
 [
-"Puente de cuello",
+"{n} × {n}–{n} · RIR {n}–{n} · descanso {n} min",
 4
 ],
 [
-"Y-T-W en el suelo",
+"{n} × {n}–{n} · RIR {n}–{n} · descanso {n} s",
 4
 ],
 [
@@ -3828,10 +5460,6 @@
 4
 ],
 [
-"Press landmine a una mano",
-4
-],
-[
 "Calorías, ejercicios y rutinas de gimnasio",
 3
 ],
@@ -3840,23 +5468,11 @@
 3
 ],
 [
-"Saltar",
-3
-],
-[
 "Entrar",
 3
 ],
 [
-"Tu plato",
-3
-],
-[
-"Músculo",
-3
-],
-[
-"Tu perfil de fuerza",
+"Borrar",
 3
 ],
 [
@@ -3864,23 +5480,63 @@
 3
 ],
 [
-"Glosario",
+"RPE",
 3
 ],
 [
-"Sobrecarga progresiva",
+"Serie efectiva",
 3
 ],
 [
-"Volumen",
+"Tonelaje",
 3
 ],
 [
-"Frecuencia",
+"Doble progresión",
 3
 ],
 [
-"Bisagra de cadera",
+"Split",
+3
+],
+[
+"Empuje / Tirón / Pierna",
+3
+],
+[
+"Compuesto",
+3
+],
+[
+"Aislamiento",
+3
+],
+[
+"Fallo muscular",
+3
+],
+[
+"Rango de movimiento",
+3
+],
+[
+"Excéntrica",
+3
+],
+[
+"Concéntrica",
+3
+],
+[
+"Racha",
+3
+],
+[
+"Gymbro",
+3
+],
+[
+"Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.",
 3
 ],
 [
@@ -3908,223 +5564,79 @@
 3
 ],
 [
-"La marca",
-3
-],
-[
-"Versiones",
-3
-],
-[
-"Privacidad",
-3
-],
-[
 "Apariencia",
 3
 ],
 [
-"Press banca en multipower",
+"Naranja",
 3
 ],
 [
-"Aperturas declinadas con mancuernas",
+"Mostaza",
 3
 ],
 [
-"Dominadas lastradas",
+"Pechuga de pollo",
 3
 ],
 [
-"Dominadas supinas",
+"Cuerpo completo A",
 3
 ],
 [
-"Peso muerto pierna rígida",
+"Cuerpo completo B",
 3
 ],
 [
-"Elevaciones laterales en máquina",
+"Cuerpo completo C",
 3
 ],
 [
-"Curl en banco inclinado",
+"Con cuidado del hombro",
 3
 ],
 [
-"Sentadilla con barra de seguridad",
+"Subir el press banca",
 3
 ],
 [
-"Sentadilla búlgara con barra",
+"Volumen, ligero e intenso",
 3
 ],
 [
-"Sentadilla en tijera",
+"Subir la sentadilla",
 3
 ],
 [
-"Sentadilla al cajón",
+"Perder grasa con mancuernas",
 3
 ],
 [
-"Sentadilla con pausa",
+"Glúteo en casa con mancuernas",
 3
 ],
 [
-"Sentadilla overhead",
+"Mancuernas en media hora",
 3
 ],
 [
-"Sentadilla Zercher",
+"Mancuernas: empuje, tirón y pierna",
 3
 ],
 [
-"Sentadilla con barra anclada",
+"Un músculo al día",
 3
 ],
 [
-"Sit-ups",
+"Torso tres veces, pierna dos",
 3
 ],
 [
-"Mountain climbers",
+"Por encima del rango: Espalda, Hombros. Puede funcionar, pero vigila si recuperas entre sesiones.",
 3
 ],
 [
-"Iniciado: {n} kg",
-3
-],
-[
-"Aprendiz: {n} kg",
-3
-],
-[
-"Discípulo: {n} kg",
-3
-],
-[
-"Hoplita: {n} kg",
-3
-],
-[
-"Legionario: {n} kg",
-3
-],
-[
-"Centurión: {n} kg",
-3
-],
-[
-"Gladiador: {n} kg",
-3
-],
-[
-"Espartano: {n} kg",
-3
-],
-[
-"Pretoriano: {n} kg",
-3
-],
-[
-"Héroe: {n} kg",
-3
-],
-[
-"Semidiós: {n} kg",
-3
-],
-[
-"Titán: {n} kg",
-3
-],
-[
-"Superas al",
-3
-],
-[
-"de quienes entrenan",
-3
-],
-[
-"Superas al <A>{n} %</A> de quienes entrenan · {n}RM <B>{n} kg</B>",
-3
-],
-[
-"Te faltan <A>{n} kg</A>",
-3
-],
-[
-"¿Qué buscas ahora mismo?",
-3
-],
-[
-"Hipertrofia: series moderadas, cerca del fallo.",
-3
-],
-[
-"Ganar fuerza",
-3
-],
-[
-"Básicos pesados con más descanso.",
-3
-],
-[
-"Salud y forma",
-3
-],
-[
-"Entrenar bien, sin agotarte. Sostenible.",
-3
-],
-[
-"Retomar con margen y sin castigo.",
-3
-],
-[
-"¿Cuánto llevas entrenando?",
-3
-],
-[
-"Menos de {n} meses entrenando con constancia.",
-3
-],
-[
-"Entre {n} meses y {n} años.",
-3
-],
-[
-"Más de {n} años con progresión.",
-3
-],
-[
-"Ganar músculo · Torso · Pierna ×{n}",
-3
-],
-[
-"Torso B",
-3
-],
-[
-"Flexiones a una mano asistidas",
-3
-],
-[
-"Flexiones arquero",
-3
-],
-[
-"Flexiones con palmada",
-3
-],
-[
-"Flexiones con pies elevados",
-3
-],
-[
-"Flexiones lastradas",
+"Pecho · Sin material",
 3
 ],
 [
@@ -4132,59 +5644,11 @@
 3
 ],
 [
+"Aductores · Goma elástica · extra web",
+3
+],
+[
 "Aductores · Máquina",
-3
-],
-[
-"Bicho muerto con peso",
-3
-],
-[
-"Bicicleta de aire",
-3
-],
-[
-"Cuádriceps · Máquina de cardio · extra web",
-3
-],
-[
-"Gemelos · Máquina de cardio · extra web",
-3
-],
-[
-"Cinta de correr",
-3
-],
-[
-"Antebrazos · Peso corporal · extra web",
-3
-],
-[
-"Hombros · Sin material · extra web",
-3
-],
-[
-"Cuerdas de batida",
-3
-],
-[
-"Cardio · Sin material",
-3
-],
-[
-"Gemelos · Peso corporal · extra web",
-3
-],
-[
-"Hombros · Mancuernas · extra web",
-3
-],
-[
-"Elevaciones en Y",
-3
-],
-[
-"Elíptica",
 3
 ],
 [
@@ -4192,31 +5656,59 @@
 3
 ],
 [
-"Trapecio · Barra",
+"Glúteos · Kettlebell",
 3
 ],
 [
-"Escaladora",
+"Abdominales · Mancuernas",
 3
 ],
 [
-"Boxeo · Peso corporal",
+"Cuádriceps · Mancuernas · extra web",
 3
 ],
 [
-"Extensión lumbar en máquina",
+"Gemelos · Máquina de cardio · extra web",
 3
 ],
 [
-"Lumbar · Máquina",
+"Abdominales · Peso corporal · extra web",
 3
 ],
 [
-"Extensión Tate",
+"Antebrazos · Peso corporal",
 3
 ],
 [
-"Flexión lateral con mancuerna",
+"Abdominales · Polea",
+3
+],
+[
+"Abdominales · Goma elástica · extra web",
+3
+],
+[
+"Abdominales · Fitball · extra web",
+3
+],
+[
+"Aductores · Peso corporal · extra web",
+3
+],
+[
+"Cuello · Peso corporal",
+3
+],
+[
+"Cardio · Sin material",
+3
+],
+[
+"Dorsales · Goma elástica · extra web",
+3
+],
+[
+"Dorsales · TRX o anillas · extra web",
 3
 ],
 [
@@ -4228,47 +5720,1339 @@
 3
 ],
 [
-"Curl femoral a una pierna",
+"Jalón unilateral en polea",
 3
 ],
 [
-"Curl femoral con pausa",
+"Pull-over en polea",
 3
 ],
 [
-"Curl femoral en polea",
+"Remo Kroc",
 3
 ],
 [
-"Curl femoral sentado a una pierna",
+"Remo en máquina Hammer",
 3
 ],
 [
-"Para pecho, con otro movimiento",
+"Dominadas negativas",
 3
 ],
 [
-"Comparar con Press inclinado con barra",
+"Hiperextensiones con peso",
 3
 ],
 [
-"Comparar con Press declinado con barra",
+"Hiperextensión inversa",
 3
 ],
 [
-"Comparar con Flexiones",
+"Elevación lateral tumbado",
 3
 ],
 [
-"Press inclinado con barra<A>Barra</A>",
+"Elevaciones en Y",
 3
 ],
 [
-"Press declinado con barra<A>Barra</A>",
+"Elevación frontal con disco",
 3
 ],
 [
-"Flexiones<A>Peso corporal</A>",
+"Elevación frontal en polea",
+3
+],
+[
+"Press Bradford",
+3
+],
+[
+"Press cubano",
+3
+],
+[
+"Pájaros en banco inclinado",
+3
+],
+[
+"Extensión de tríceps con cuerda",
+3
+],
+[
+"Extensión de tríceps tras la cabeza en polea",
+3
+],
+[
+"Press francés con mancuernas",
+3
+],
+[
+"Extensión Tate",
+3
+],
+[
+"Flexiones cerradas",
+3
+],
+[
+"Agarre",
+3
+],
+[
+"Rodillo de muñeca",
+3
+],
+[
+"Pinza de discos",
+3
+],
+[
+"Subidas al cajón con barra",
+3
+],
+[
+"Peso muerto a una pierna",
+3
+],
+[
+"Peso muerto con kettlebell",
+3
+],
+[
+"Sentadilla sumo con mancuerna",
+3
+],
+[
+"Empuje de cadera con mancuerna",
+3
+],
+[
+"Patada de glúteo en máquina",
+3
+],
+[
+"Glúteo aislado",
+3
+],
+[
+"Abducción de cadera en polea",
+3
+],
+[
+"Gemelos en prensa",
+3
+],
+[
+"Giro ruso",
+3
+],
+[
+"Elevación de piernas tumbado",
+3
+],
+[
+"Crunch bicicleta",
+3
+],
+[
+"V-ups",
+3
+],
+[
+"Pies a la barra",
+3
+],
+[
+"Crunch en máquina",
+3
+],
+[
+"Flexión de cuello con disco",
+3
+],
+[
+"Extensión de cuello con disco",
+3
+],
+[
+"Remo ergómetro",
+3
+],
+[
+"Elíptica",
+3
+],
+[
+"Escaladora",
+3
+],
+[
+"Sentadilla sin peso",
+3
+],
+[
+"Zancadas sin peso",
+3
+],
+[
+"Remo con toalla en la puerta",
+3
+],
+[
+"Jalón al pecho agarre ancho",
+3
+],
+[
+"Jalón agarre neutro",
+3
+],
+[
+"Jalón a una mano agarre supino",
+3
+],
+[
+"Jalón tras nuca",
+3
+],
+[
+"Jalón unilateral en máquina",
+3
+],
+[
+"Jalón brazos rectos con cuerda",
+3
+],
+[
+"Dominadas agarre ancho",
+3
+],
+[
+"Dominadas con pausa arriba",
+3
+],
+[
+"Dominadas asistidas en máquina",
+3
+],
+[
+"Dominadas supinas lastradas",
+3
+],
+[
+"Remo invertido agarre supino",
+3
+],
+[
+"Remo invertido con pies elevados",
+3
+],
+[
+"Remo con barra agarre supino",
+3
+],
+[
+"Remo en T con pecho apoyado",
+3
+],
+[
+"Remo con mancuernas en banco inclinado",
+3
+],
+[
+"Remo a una mano con rodilla en banco",
+3
+],
+[
+"Remo en polea baja a una mano",
+3
+],
+[
+"Remo en polea agarre ancho",
+3
+],
+[
+"Remo en polea agarre supino",
+3
+],
+[
+"Remo Pendlay con mancuernas",
+3
+],
+[
+"Remo en multipower",
+3
+],
+[
+"Remo con pecho apoyado en máquina",
+3
+],
+[
+"Pull-over en máquina",
+3
+],
+[
+"Pull-over con barra",
+3
+],
+[
+"Peso muerto sumo con déficit",
+3
+],
+[
+"Peso muerto con pausa",
+3
+],
+[
+"Rack pull con pausa",
+3
+],
+[
+"Peso muerto hexagonal con déficit",
+3
+],
+[
+"Peso muerto rumano a una pierna con barra",
+3
+],
+[
+"Buenos días sentado",
+3
+],
+[
+"Press militar con pausa",
+3
+],
+[
+"Press de hombro a una mano con mancuerna",
+3
+],
+[
+"Press de hombro con mancuernas agarre neutro",
+3
+],
+[
+"Press de hombro en banco inclinado {n}",
+3
+],
+[
+"Press de hombro sentado en multipower",
+3
+],
+[
+"Press de hombro unilateral en máquina",
+3
+],
+[
+"Push press con pausa",
+3
+],
+[
+"Press landmine a dos manos",
+3
+],
+[
+"Press Arnold a una mano",
+3
+],
+[
+"Elevación lateral a una mano en polea",
+3
+],
+[
+"Elevación lateral inclinado de lado",
+3
+],
+[
+"Elevaciones laterales sentado",
+3
+],
+[
+"Elevación frontal con barra",
+3
+],
+[
+"Pájaros en polea cruzada",
+3
+],
+[
+"Pájaros a una mano en polea",
+3
+],
+[
+"Face pull con barra recta",
+3
+],
+[
+"Remo al mentón con mancuernas",
+3
+],
+[
+"Remo al mentón con barra Z",
+3
+],
+[
+"Encogimientos en banco inclinado",
+3
+],
+[
+"Encogimientos en polea",
+3
+],
+[
+"Encogimientos con barra por detrás",
+3
+],
+[
+"Encogimientos en máquina",
+3
+],
+[
+"Encogimientos con kettlebell",
+3
+],
+[
+"Press cerrado con pausa",
+3
+],
+[
+"Press cerrado en multipower",
+3
+],
+[
+"Press francés en banco inclinado",
+3
+],
+[
+"Press francés en polea",
+3
+],
+[
+"Extensión de tríceps tras nuca con barra Z",
+3
+],
+[
+"Extensión de tríceps con barra recta",
+3
+],
+[
+"Extensión de tríceps en polea agarre supino",
+3
+],
+[
+"Patada de tríceps en polea con cuerda",
+3
+],
+[
+"Fondos en banco con pies elevados",
+3
+],
+[
+"Fondos en paralelas lastrados",
+3
+],
+[
+"Fondos en máquina asistida",
+3
+],
+[
+"Extensión de tríceps en máquina",
+3
+],
+[
+"Extensión de tríceps tumbado a una mano",
+3
+],
+[
+"Sentadilla frontal con pausa",
+3
+],
+[
+"Sentadilla con tempo lento",
+3
+],
+[
+"Sentadilla con talones elevados",
+3
+],
+[
+"Sentadilla en multipower pies adelantados",
+3
+],
+[
+"Sentadilla hack a una pierna",
+3
+],
+[
+"Sentadilla búlgara con kettlebell",
+3
+],
+[
+"Sentadilla goblet con pausa",
+3
+],
+[
+"Sentadilla goblet con mancuerna",
+3
+],
+[
+"Prensa con pies altos",
+3
+],
+[
+"Prensa con pies bajos",
+3
+],
+[
+"Prensa con pies anchos",
+3
+],
+[
+"Prensa horizontal a una pierna",
+3
+],
+[
+"Prensa con pausa abajo",
+3
+],
+[
+"Extensión de cuádriceps a una pierna",
+3
+],
+[
+"Extensión de cuádriceps con pausa",
+3
+],
+[
+"Zancada en multipower",
+3
+],
+[
+"Zancadas con kettlebell al pecho",
+3
+],
+[
+"Sentadilla pistol asistida",
+3
+],
+[
+"Sentadilla sissy en máquina",
+3
+],
+[
+"Buenos días con mancuerna",
+3
+],
+[
+"Peso muerto rumano en multipower",
+3
+],
+[
+"Peso muerto rumano con kettlebell",
+3
+],
+[
+"Glute-ham raise a una pierna",
+3
+],
+[
+"Hip thrust con pausa",
+3
+],
+[
+"Hip thrust en multipower",
+3
+],
+[
+"Hip thrust con pies elevados",
+3
+],
+[
+"Hip thrust a una pierna con mancuerna",
+3
+],
+[
+"Patada de glúteo en polea a cuatro apoyos",
+3
+],
+[
+"Patada de glúteo en multipower",
+3
+],
+[
+"Abducción en máquina inclinado hacia delante",
+3
+],
+[
+"Abducción tumbado en polea",
+3
+],
+[
+"Aducción de cadera en polea",
+3
+],
+[
+"Aducción en máquina a una pierna",
+3
+],
+[
+"Gemelos de pie con pausa",
+3
+],
+[
+"Gemelos sentado a una pierna",
+3
+],
+[
+"Gemelos en multipower",
+3
+],
+[
+"Gemelos a una pierna con mancuerna",
+3
+],
+[
+"Gemelos en burro",
+3
+],
+[
+"Gemelos en prensa a una pierna",
+3
+],
+[
+"Plancha con manos elevadas",
+3
+],
+[
+"Plancha con pies elevados",
+3
+],
+[
+"Plancha con brazos estirados",
+3
+],
+[
+"Plancha a una pierna",
+3
+],
+[
+"Plancha lateral con pierna elevada",
+3
+],
+[
+"Plancha sobre fitball",
+3
+],
+[
+"Plancha con disco en la espalda",
+3
+],
+[
+"Plancha con toque de hombro",
+3
+],
+[
+"Balanceo hollow",
+3
+],
+[
+"Crunch en polea a un lado",
+3
+],
+[
+"Crunch en banco declinado",
+3
+],
+[
+"Crunch inverso",
+3
+],
+[
+"Crunch con disco en el pecho",
+3
+],
+[
+"Abdominales lastrados",
+3
+],
+[
+"Elevación de piernas en banco",
+3
+],
+[
+"Elevación de piernas en silla romana",
+3
+],
+[
+"Pies a la barra con kipping",
+3
+],
+[
+"Rueda abdominal de pie",
+3
+],
+[
+"Press Pallof de rodillas",
+3
+],
+[
+"Leñador en polea de abajo arriba",
+3
+],
+[
+"Crunch oblicuo lateral",
+3
+],
+[
+"Flexión lateral con mancuerna",
+3
+],
+[
+"V-ups alternos",
+3
+],
+[
+"Hiperextensiones a una pierna",
+3
+],
+[
+"Hiperextensión en banco a {n} grados",
+3
+],
+[
+"Hiperextensión con espalda redondeada",
+3
+],
+[
+"Extensión lumbar en máquina",
+3
+],
+[
+"Superman con pausa",
+3
+],
+[
+"Buenos días en multipower",
+3
+],
+[
+"Peso muerto rumano con pausa",
+3
+],
+[
+"Flexión de cuello tumbado",
+3
+],
+[
+"Swing americano con kettlebell",
+3
+],
+[
+"Remo con kettlebell a una mano",
+3
+],
+[
+"Paseo con maleta",
+3
+],
+[
+"Isométrico de cuello con la mano",
+3
+],
+[
+"Frog pump",
+3
+],
+[
+"Sentadilla con goma",
+3
+],
+[
+"Sentadilla con minibanda",
+3
+],
+[
+"Prensa de piernas con goma",
+3
+],
+[
+"Zancada con goma",
+3
+],
+[
+"Extensión de cuádriceps con goma",
+3
+],
+[
+"Peso muerto rumano con goma",
+3
+],
+[
+"Empuje de cadera con goma",
+3
+],
+[
+"Puente de glúteo con minibanda",
+3
+],
+[
+"Patada de glúteo con goma",
+3
+],
+[
+"Paso de monstruo con minibanda",
+3
+],
+[
+"Paso lateral con minibanda",
+3
+],
+[
+"Gemelos con goma",
+3
+],
+[
+"Remo inclinado con goma",
+3
+],
+[
+"Remo a una mano con goma",
+3
+],
+[
+"Jalón con goma",
+3
+],
+[
+"Jalón de brazos rectos con goma",
+3
+],
+[
+"Face pull con goma",
+3
+],
+[
+"Separación de goma al frente",
+3
+],
+[
+"Press militar con goma",
+3
+],
+[
+"Elevaciones laterales con goma",
+3
+],
+[
+"Rotación externa con goma",
+3
+],
+[
+"Extensión de tríceps con goma",
+3
+],
+[
+"Extensión tras nuca con goma",
+3
+],
+[
+"Encogimientos con goma",
+3
+],
+[
+"Press Pallof con goma",
+3
+],
+[
+"Leñador con goma",
+3
+],
+[
+"Sentadilla en TRX",
+3
+],
+[
+"Sentadilla a una pierna en TRX",
+3
+],
+[
+"Sentadilla búlgara en TRX",
+3
+],
+[
+"Puente de glúteo en TRX",
+3
+],
+[
+"Remo a una mano en TRX",
+3
+],
+[
+"Elevación en Y en TRX",
+3
+],
+[
+"Face pull en TRX",
+3
+],
+[
+"Extensión de tríceps en TRX",
+3
+],
+[
+"Rodillas al pecho en TRX",
+3
+],
+[
+"Pica en TRX",
+3
+],
+[
+"Plancha en TRX",
+3
+],
+[
+"Thruster con kettlebell",
+3
+],
+[
+"Molino con kettlebell",
+3
+],
+[
+"Halo con kettlebell",
+3
+],
+[
+"Sentadilla con dos kettlebells",
+3
+],
+[
+"Peso muerto sumo con kettlebell",
+3
+],
+[
+"Zancada con pase de kettlebell",
+3
+],
+[
+"Remo gorila",
+3
+],
+[
+"Paseo con kettlebell al pecho",
+3
+],
+[
+"Paseo del camarero",
+3
+],
+[
+"Ocho entre las piernas",
+3
+],
+[
+"Remo renegado",
+3
+],
+[
+"Extensión lumbar en fitball",
+3
+],
+[
+"Pase de fitball manos a pies",
+3
+],
+[
+"Remover la olla en fitball",
+3
+],
+[
+"Rodillas al pecho en fitball",
+3
+],
+[
+"Sentadilla con fitball en la pared",
+3
+],
+[
+"Sentadilla isométrica en la pared",
+3
+],
+[
+"Sentadilla con salto",
+3
+],
+[
+"Zancadas con salto",
+3
+],
+[
+"Zancada hacia atrás",
+3
+],
+[
+"Zancadas caminando sin peso",
+3
+],
+[
+"Sentadilla búlgara sin peso",
+3
+],
+[
+"Subidas a la silla",
+3
+],
+[
+"Sentarse y levantarse de una silla",
+3
+],
+[
+"Sentadilla camarón",
+3
+],
+[
+"Puente de glúteo aguantado",
+3
+],
+[
+"Patada de burro",
+3
+],
+[
+"Elevación lateral a cuatro patas",
+3
+],
+[
+"Elevación lateral de pierna tumbado",
+3
+],
+[
+"Puente de glúteo con marcha",
+3
+],
+[
+"Gemelos en escalón",
+3
+],
+[
+"Gemelos a una pierna sin peso",
+3
+],
+[
+"Flexiones hindúes",
+3
+],
+[
+"Flexiones haciendo el pino",
+3
+],
+[
+"Pino en la pared",
+3
+],
+[
+"Paseo del oso",
+3
+],
+[
+"Paseo del cangrejo",
+3
+],
+[
+"Gusano",
+3
+],
+[
+"Planche",
+3
+],
+[
+"Remo bajo la mesa",
+3
+],
+[
+"Toque de talones",
+3
+],
+[
+"Tijeras",
+3
+],
+[
+"Plancha arriba y abajo",
+3
+],
+[
+"Plancha inversa",
+3
+],
+[
+"Plancha lateral con bajada de cadera",
+3
+],
+[
+"Vacío abdominal",
+3
+],
+[
+"Limpiaparabrisas",
+3
+],
+[
+"Levantarse y press con mancuernas",
+3
+],
+[
+"Remo renegado con mancuernas",
+3
+],
+[
+"Paseo con mancuernas arriba",
+3
+],
+[
+"Zancada cruzada con mancuernas",
+3
+],
+[
+"Elevación en W con mancuernas",
+3
+],
+[
+"Volante con disco",
+3
+],
+[
+"Giro ruso con disco",
+3
+],
+[
+"Lanzamiento de balón al suelo",
+3
+],
+[
+"Lanzamiento de balón con giro",
+3
+],
+[
+"Paseo con yugo",
+3
+],
+[
+"Sprints",
+3
+],
+[
+"Subir escaleras",
+3
+],
+[
+"Rodillas arriba",
+3
+],
+[
+"Talones al glúteo",
+3
+],
+[
+"Saltos de patinador",
+3
+],
+[
+"Sprawl",
+3
+],
+[
+"Escalador cruzado",
+3
+],
+[
+"Paso de boxeador",
+3
+],
+[
+"Salto de rana",
+3
+],
+[
+"Salto en estrella",
+3
+],
+[
+"Marcha en el sitio",
+3
+],
+[
+"Nadar",
+3
+],
+[
+"Estiramiento de isquios sentado",
+3
+],
+[
+"Estiramiento de isquios tumbado",
+3
+],
+[
+"Estiramiento de cuádriceps de pie",
+3
+],
+[
+"Estiramiento del flexor de cadera",
+3
+],
+[
+"Estiramiento del sofá",
+3
+],
+[
+"Postura de la paloma",
+3
+],
+[
+"Estiramiento de glúteo en cuatro",
+3
+],
+[
+"Mariposa",
+3
+],
+[
+"Rana",
+3
+],
+[
+"Estiramiento de gemelo en la pared",
+3
+],
+[
+"Estiramiento de sóleo",
+3
+],
+[
+"Movilidad de tobillo con rodilla a la pared",
+3
+],
+[
+"Estiramiento de dorsal en banco",
+3
+],
+[
+"Postura del niño",
+3
+],
+[
+"Estiramiento de hombro cruzado",
+3
+],
+[
+"Estiramiento de tríceps",
+3
+],
+[
+"Estiramiento de bíceps en la pared",
+3
+],
+[
+"Estiramiento de antebrazo",
+3
+],
+[
+"Estiramiento de cuello lateral",
+3
+],
+[
+"Estiramiento de trapecio",
+3
+],
+[
+"Rodillas al pecho",
+3
+],
+[
+"Giro de columna tumbado",
+3
+],
+[
+"Gato y vaca",
+3
+],
+[
+"Rotación torácica a cuatro patas",
+3
+],
+[
+"Libro abierto",
+3
+],
+[
+"El mejor estiramiento del mundo",
+3
+],
+[
+"Pase de hombros con palo o toalla",
+3
+],
+[
+"Perro boca abajo",
+3
+],
+[
+"Movilidad de muñecas",
+3
+],
+[
+"Saco: ganchos ascendentes",
+3
+],
+[
+"Saco: ángulos y pivotes",
+3
+],
+[
+"Saco: golpes de potencia",
+3
+],
+[
+"Saco: trabajo en corto",
+3
+],
+[
+"Saco: esquiva y contraataque",
+3
+],
+[
+"Saco de doble elástico",
+3
+],
+[
+"Pera de doble elástico: jab",
+3
+],
+[
+"Pera de doble elástico: {n}-{n}",
+3
+],
+[
+"Pera de doble elástico: golpear y esquivar",
+3
+],
+[
+"Pera de doble elástico: ganchos",
+3
+],
+[
+"Pera de doble elástico: ritmo continuo",
+3
+],
+[
+"Técnica {n} kg",
+3
+],
+[
+"Por lado: {n} kg. Equivale a {n} lb.",
 3
 ],
 [
@@ -4285,10 +7069,6 @@
 ],
 [
 "Series de aproximación hasta tu peso de trabajo, redondeadas a {n} kg, con los discos de cada lado. No cuentan como volumen.",
-3
-],
-[
-"Barra (kg)",
 3
 ],
 [
@@ -4336,10 +7116,6 @@
 3
 ],
 [
-"Perder grasa",
-3
-],
-[
 "Calorías al día",
 3
 ],
@@ -4376,87 +7152,75 @@
 3
 ],
 [
-"{n} planes ·",
+"Boxeo · Empezando",
 3
 ],
 [
-"Quitar filtros",
+"Precisión, ritmo y reflejos: la pera rápida y la de doble elástico, de lo más sencillo (solo jab) a golpear y esquivar.",
 3
 ],
 [
-"Pera de doble elástico: {n}-{n}",
+"Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
 3
 ],
 [
-"Pera de doble elástico: ganchos",
+"Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
 3
 ],
 [
-"Pera de doble elástico: golpear y esquivar",
+"Técnica en el saco»",
 3
 ],
 [
-"Pera de doble elástico: jab",
+"Intervalos en el saco»",
 3
 ],
 [
-"Pera de doble elástico: ritmo continuo",
+"★ En favoritos",
 3
 ],
 [
-"Saco de doble elástico",
+"Femoral · TRX o anillas",
 3
 ],
 [
-"Saco: ángulos y pivotes",
+"Calistenia empuje",
 3
 ],
 [
-"Saco: asalto libre",
+"tirón",
 3
 ],
 [
-"Saco: esquiva y contraataque",
+"pierna",
 3
 ],
 [
-"Saco: ganchos ascendentes",
+"Calistenia empuje · tirón · pierna",
 3
 ],
 [
-"Saco: golpes de potencia",
+"Calistenia progresiva",
 3
 ],
 [
-"Saco: jab",
+"Torso, pierna y un día completo",
 3
 ],
 [
-"Saco: trabajo en corto",
+"Empuje, tirón y pierna en tres días",
 3
 ],
 [
-"Extra de la web",
+"Solo máquinas, tres días",
 3
 ],
 [
-"Peso muerto rumano a una pierna con barra",
+"Media hora, tres días",
 3
 ],
 [
-"Peso muerto rumano con kettlebell",
-3
-],
-[
-"Peso muerto rumano con pausa",
-3
-],
-[
-"Peso muerto rumano en multipower",
-3
-],
-[
-"Planes",
+"Sin cargar la zona lumbar",
 3
 ],
 [
@@ -4588,6 +7352,30 @@
 3
 ],
 [
+"Insignias reales, objetivos y constancia por semanas",
+3
+],
+[
+"El diálogo de calentamiento seguía calculando al abrir otro diálogo y daba un error al escribir.",
+3
+],
+[
+"Sesión libre y guías paso a paso",
+3
+],
+[
+"Primeros pasos no se actualizaba al volver a Inicio; el mes del calendario salía con «De» en mayúscula.",
+3
+],
+[
+"Guía de paso a la app y métricas explicadas",
+3
+],
+[
+"El aviso flotante vacío asomaba sobre la barra inferior y algunas etiquetas verdes se deformaban.",
+3
+],
+[
 "Semana",
 3
 ],
@@ -4688,7 +7476,7 @@
 3
 ],
 [
-"Repetir «Torso A»",
+"Repetir «Torso»",
 3
 ],
 [
@@ -4700,15 +7488,7 @@
 3
 ],
 [
-"Elevación de rodillas colgado",
-3
-],
-[
-"Zancadas hacia atrás con mancuernas",
-3
-],
-[
-"Subida lateral al cajón con mancuernas",
+"Press banca con barra · {n}×{n}",
 3
 ],
 [
@@ -4720,7 +7500,7 @@
 2
 ],
 [
-"Athletes",
+"Deportes",
 2
 ],
 [
@@ -4756,11 +7536,11 @@
 2
 ],
 [
-"Tabla de alimentos",
+"Busca un alimento",
 2
 ],
 [
-"Tu objetivo diario",
+"Todos los alimentos",
 2
 ],
 [
@@ -4769,22 +7549,6 @@
 ],
 [
 "Grasa",
-2
-],
-[
-"Busca un alimento",
-2
-],
-[
-"Tu perfil",
-2
-],
-[
-"Tu nivel de fuerza",
-2
-],
-[
-"Cargando…",
 2
 ],
 [
@@ -4800,23 +7564,7 @@
 2
 ],
 [
-"Esfuerzo y RIR",
-2
-],
-[
-"Repeticiones y carga",
-2
-],
-[
-"Selección de ejercicios",
-2
-],
-[
-"Técnica y rango de movimiento",
-2
-],
-[
-"Recuperación",
+"Glosario",
 2
 ],
 [
@@ -4825,14 +7573,6 @@
 ],
 [
 "Qué hacer cuando todo es nuevo.",
-2
-],
-[
-"Patrón de flexionar la cadera con la espalda neutra: peso muerto, rumano, hip thrust.",
-2
-],
-[
-"PR",
 2
 ],
 [
@@ -4857,14 +7597,6 @@
 ],
 [
 "Granate",
-2
-],
-[
-"Naranja",
-2
-],
-[
-"Mostaza",
 2
 ],
 [
@@ -4896,99 +7628,99 @@
 2
 ],
 [
-"Pechuga de pollo",
+"Huevo cocido",
 2
 ],
 [
-"Press declinado con barra",
+"Arroz blanco",
 2
 ],
 [
-"Press de suelo con barra",
+"Plátano",
 2
 ],
 [
-"Press de suelo con mancuernas",
+"Avena",
 2
 ],
 [
-"Aperturas inclinadas con mancuernas",
+"Yogur natural",
 2
 ],
 [
-"Press inclinado en máquina",
+"Pan integral",
 2
 ],
 [
-"Press inclinado en multipower",
+"Aceite de oliva",
 2
 ],
 [
-"Curl con barra EZ",
+"Sin press militar con barra, fondos ni remo al mentón.",
 2
 ],
 [
-"Curl inclinado en polea",
+"Día de «Cuerpo completo A»",
 2
 ],
 [
-"Curl en polea por encima de la cabeza",
+"Día de «Cuerpo completo B»",
 2
 ],
 [
-"Curl de bíceps en máquina",
+"Día de «Cuerpo completo C»",
 2
 ],
 [
-"Curl reverso",
+"Tu rutina, paso a paso",
 2
 ],
 [
-"Curl Zottman",
+"¿Qué buscas ahora mismo?",
 2
 ],
 [
-"Curl araña",
+"Series de {n} a {n} repeticiones, casi hasta no poder más.",
 2
 ],
 [
-"Curl predicador con mancuerna",
+"Ganar fuerza",
 2
 ],
 [
-"Curl bíceps en poleas dobles",
+"Mucho peso, pocas repeticiones y más descanso.",
 2
 ],
 [
-"Sentadilla en Smith",
+"Pesas para conservar el músculo y unos minutos de cardio al final.",
 2
 ],
 [
-"Curl de muñeca mancuernas",
+"Salud y forma",
 2
 ],
 [
-"Escalón {n} de {n}: Aprendiz",
+"Entrenar bien, sin agotarte. Sostenible.",
 2
 ],
 [
-"Guardar en mi perfil",
+"Retomar con margen y sin castigo.",
 2
 ],
 [
-"Ver la ficha",
+"¿Cuánto llevas entrenando?",
 2
 ],
 [
-"Siguiente: <A>Discípulo</A>, a {n} kg de {n}RM",
+"Menos de {n} meses entrenando con constancia.",
 2
 ],
 [
-"Guarda una marca y verás aquí tu escalón en cada ejercicio.",
+"Entre {n} meses y {n} años.",
 2
 ],
 [
-"Empieza por",
+"Más de {n} años con progresión.",
 2
 ],
 [
@@ -5024,7 +7756,19 @@
 2
 ],
 [
-"Rutina creada. Ajústala a tu gusto",
+"Día de «Torso»",
+2
+],
+[
+"Día de «Empuje»",
+2
+],
+[
+"Día de «Tirón»",
+2
+],
+[
+"<A>Calienta cinco minutos</A> antes. Cuando completes todas las series con las repeticiones más altas, sube el peso.",
 2
 ],
 [
@@ -5032,23 +7776,11 @@
 2
 ],
 [
-"Press banca con mancuernas agarre neutro",
-2
-],
-[
-"Press banca con una mancuerna",
-2
-],
-[
-"Press Svend",
-2
-],
-[
 "Pecho · Multipower",
 2
 ],
 [
-"Rutina guardada",
+"Rutina guardada. Pulsa «Entrenar» en el día que toque",
 2
 ],
 [
@@ -5056,15 +7788,7 @@
 2
 ],
 [
-"Tu escalón:",
-2
-],
-[
-"el más alto",
-2
-],
-[
-"Tu escalón: <A>Titán</A> · el más alto",
+"Pecho · Goma elástica",
 2
 ],
 [
@@ -5156,63 +7880,11 @@
 2
 ],
 [
-"Iniciación",
+"{n} × {n} s",
 2
 ],
 [
-"Boxeo · Iniciación",
-2
-],
-[
-"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa. Asaltos cortos para aprender la técnica antes que la fuerza.",
-2
-],
-[
-"Boxeo · Empezando",
-2
-],
-[
-"Pera y doble elástico",
-2
-],
-[
-"Boxeo · Pera y doble elástico",
-2
-],
-[
-"Precisión, ritmo y reflejos: la pera rápida y la de doble elástico, de lo más sencillo (solo jab) a golpear y esquivar.",
-2
-],
-[
-"Acondicionamiento",
-2
-],
-[
-"Boxeo · Acondicionamiento",
-2
-],
-[
-"Ponerse en forma como un boxeador: comba, ráfagas y golpes de potencia en el saco. Exigente; mejor con la técnica ya aprendida.",
-2
-],
-[
-"Con compañero",
-2
-],
-[
-"Boxeo · Con compañero",
-2
-],
-[
-"Manoplas y guanteo ligero, siempre con protección. Lo más parecido a un combate sin recibir golpes de verdad.",
-2
-],
-[
-"{n} × {n} s trabajo",
-2
-],
-[
-"{n} × {n} s trabajo · {n} s descanso",
+"{n} × {n} s · {n} s de pausa",
 2
 ],
 [
@@ -5248,15 +7920,11 @@
 2
 ],
 [
-"Técnica en el saco»",
-2
-],
-[
 "Bajar «Boxeo",
 2
 ],
 [
-"Intervalos en el saco»",
+"Quitar «Boxeo",
 2
 ],
 [
@@ -5292,6 +7960,10 @@
 2
 ],
 [
+"Crear rutina",
+2
+],
+[
 "{n} reconocidos en el catálogo.",
 2
 ],
@@ -5308,51 +7980,499 @@
 2
 ],
 [
-"Abductores · Banda elástica",
+"Boxeo · Manoplas",
 2
 ],
 [
-"Cuádriceps · Máquina de cardio",
+"Boxeo · Pera rápida",
 2
 ],
 [
-"Gemelos · Máquina de cardio",
+"Boxeo · Sin material",
 2
 ],
 [
-"Hombros · Sin material",
+"PHUL",
 2
 ],
 [
-"Paseo con maleta",
+"Fuerza e hipertrofia",
 2
 ],
 [
-"Rodillo de muñeca",
+"PHUL · Fuerza e hipertrofia",
 2
 ],
 [
-"Antebrazos · Sin material",
+"Cuatro básicos, cuatro días",
 2
 ],
 [
-"Peso muerto a una pierna",
+"Especialización de brazos",
 2
 ],
 [
-"Peso muerto con kettlebell",
+"Core y estabilidad",
 2
 ],
 [
-"Buenos días con mancuerna",
+"Acondicionamiento por tiempos",
 2
 ],
 [
-"Glute-ham raise a una pierna",
+"Cuello, agarre y antebrazo",
 2
 ],
 [
-"Precios y planes",
+"Cuerpo completo en {n} × {n} min",
+2
+],
+[
+"Dos días para todo",
+2
+],
+[
+"Torso y pierna en dos días",
+2
+],
+[
+"Empezar con dos días",
+2
+],
+[
+"Primeros meses, cuatro días",
+2
+],
+[
+"Cuerpo completo, cuatro días",
+2
+],
+[
+"Empuje, tirón, pierna y completo",
+2
+],
+[
+"Por parejas de músculos",
+2
+],
+[
+"Torso y pierna, seis días",
+2
+],
+[
+"Pecho con espalda, hombro con brazo",
+2
+],
+[
+"Máquinas y poleas, cuatro días",
+2
+],
+[
+"Barras y mancuernas, cuatro días",
+2
+],
+[
+"{n} minutos, cuatro días",
+2
+],
+[
+"Más pecho",
+2
+],
+[
+"Más espalda",
+2
+],
+[
+"Hombros más anchos",
+2
+],
+[
+"Más brazo en tres días",
+2
+],
+[
+"Más abdomen",
+2
+],
+[
+"Gemelos que no crecen",
+2
+],
+[
+"Con cuidado de las rodillas",
+2
+],
+[
+"Fuerza desde cero",
+2
+],
+[
+"Fuerza en dos días",
+2
+],
+[
+"Fuerza en cinco días",
+2
+],
+[
+"Fuerza en el garaje",
+2
+],
+[
+"Perder grasa en tres días",
+2
+],
+[
+"Perder grasa desde cero",
+2
+],
+[
+"Perder grasa en cuatro días",
+2
+],
+[
+"Perder grasa en casa sin material",
+2
+],
+[
+"Perder grasa con una kettlebell",
+2
+],
+[
+"Glúteo y pierna, tres días",
+2
+],
+[
+"Glúteo y pierna, cuatro días",
+2
+],
+[
+"Glúteo con gomas",
+2
+],
+[
+"Más cuádriceps",
+2
+],
+[
+"Más femoral",
+2
+],
+[
+"Mancuernas: dos días",
+2
+],
+[
+"Mancuernas: cinco días",
+2
+],
+[
+"Barra en casa: tres días",
+2
+],
+[
+"Barra en casa: cuatro días",
+2
+],
+[
+"Sin material, tres días",
+2
+],
+[
+"Sin material, cuatro días",
+2
+],
+[
+"Sin material, cinco días",
+2
+],
+[
+"Sin material, tres días más largos",
+2
+],
+[
+"Gomas: cuerpo completo",
+2
+],
+[
+"Gomas: torso y pierna",
+2
+],
+[
+"Gomas: dos días",
+2
+],
+[
+"Gomas en media hora",
+2
+],
+[
+"TRX: cuerpo completo",
+2
+],
+[
+"TRX: torso y pierna",
+2
+],
+[
+"TRX para empezar",
+2
+],
+[
+"Kettlebell: dos días",
+2
+],
+[
+"Kettlebell: tres días",
+2
+],
+[
+"Kettlebell: torso y pierna",
+2
+],
+[
+"Calistenia: torso y pierna",
+2
+],
+[
+"Calistenia: seis días",
+2
+],
+[
+"Calistenia: dos días",
+2
+],
+[
+"Media hora, dos días",
+2
+],
+[
+"En forma en cuatro días",
+2
+],
+[
+"Fuerza a partir de los {n}",
+2
+],
+[
+"Volver al gimnasio en tres días",
+2
+],
+[
+"Volver a moverse en casa",
+2
+],
+[
+"Subir el peso muerto",
+2
+],
+[
+"Arrancada y dos tiempos",
+2
+],
+[
+"Estilo strongman",
+2
+],
+[
+"Circuito de {n} minutos",
+2
+],
+[
+"Tabata, {n} y {n}",
+2
+],
+[
+"Abdominales en diez minutos",
+2
+],
+[
+"Intervalos sin saltos",
+2
+],
+[
+"Intervalos con mancuernas",
+2
+],
+[
+"Glúteo en casa sin material",
+2
+],
+[
+"Con una silla, para mayores",
+2
+],
+[
+"Diez minutos por la mañana",
+2
+],
+[
+"Pausa en la oficina",
+2
+],
+[
+"De viaje, en el hotel",
+2
+],
+[
+"Fitball: tronco y pierna",
+2
+],
+[
+"Anillas: torso",
+2
+],
+[
+"Swing y levantamiento turco",
+2
+],
+[
+"Complejo con una pesa",
+2
+],
+[
+"Tu primera dominada",
+2
+],
+[
+"Tu primera flexión",
+2
+],
+[
+"Aprender el pino",
+2
+],
+[
+"Camino al front lever",
+2
+],
+[
+"Camino al muscle-up",
+2
+],
+[
+"Tronco firme",
+2
+],
+[
+"Hombros y espalda alta",
+2
+],
+[
+"De cero a correr",
+2
+],
+[
+"Correr más rápido",
+2
+],
+[
+"Cuestas y sprints",
+2
+],
+[
+"Cinta inclinada, media hora",
+2
+],
+[
+"Bici: base e intervalos",
+2
+],
+[
+"Remo: tres sesiones",
+2
+],
+[
+"Comba en {n} minutos",
+2
+],
+[
+"Correr y fuerza, estilo Hyrox",
+2
+],
+[
+"Nadar tres días",
+2
+],
+[
+"Estirar todo el cuerpo",
+2
+],
+[
+"Después de correr",
+2
+],
+[
+"Si pasas el día sentado",
+2
+],
+[
+"Caderas más sueltas",
+2
+],
+[
+"Hacia el espagat",
+2
+],
+[
+"Calentar antes de las pesas",
+2
+],
+[
+"Antes de dormir",
+2
+],
+[
+"Hombros y espalda sueltos",
+2
+],
+[
+"Muñecas y antebrazos",
+2
+],
+[
+"Push / Pull / Legs",
+2
+],
+[
+"Upper / Lower",
+2
+],
+[
+"Full Body",
+2
+],
+[
+"Stronglifts {n}x{n}",
+2
+],
+[
+"Calistenia — Iniciación",
+2
+],
+[
+"Calistenia — Avanzado",
+2
+],
+[
+"Mancuernas en casa — Full Body",
+2
+],
+[
+"Bandas elásticas en casa",
+2
+],
+[
+"Glúteo focus",
+2
+],
+[
+"Cardio + Funcional",
+2
+],
+[
+"Powerlifting — Los {n} grandes",
 2
 ],
 [
@@ -5372,15 +8492,7 @@
 2
 ],
 [
-"Mi cuenta",
-2
-],
-[
 "Entra con tu cuenta de la app y mira tus sesiones",
-2
-],
-[
-"Inicio",
 2
 ],
 [
@@ -5392,7 +8504,7 @@
 2
 ],
 [
-"Constructor de rutinas",
+"Di qué buscas y sale hecha",
 2
 ],
 [
@@ -5400,11 +8512,7 @@
 2
 ],
 [
-"Biblioteca de ejercicios",
-2
-],
-[
-"Catálogo completo",
+"Busca por músculo, nombre o material",
 2
 ],
 [
@@ -5424,7 +8532,47 @@
 2
 ],
 [
-"Femoral · Mancuernas",
+"Pavo",
+2
+],
+[
+"Filete de ternera",
+2
+],
+[
+"Bacon",
+2
+],
+[
+"Cordero",
+2
+],
+[
+"Proteína en polvo",
+2
+],
+[
+"Pulpo",
+2
+],
+[
+"Hígado de ternera",
+2
+],
+[
+"Atún fresco",
+2
+],
+[
+"Atún en aceite",
+2
+],
+[
+"Sepia",
+2
+],
+[
+"Semillas de calabaza",
 2
 ],
 [
@@ -5432,7 +8580,79 @@
 2
 ],
 [
+"Técnica",
+2
+],
+[
+"Preparación",
+2
+],
+[
+"Barra en las manos, de pie, rodillas ligeramente dobladas.",
+2
+],
+[
+"Escápulas atrás y abdomen firme.",
+2
+],
+[
+"Ejecución",
+2
+],
+[
+"Lleva la cadera atrás mientras la barra baja rozando los muslos.",
+2
+],
+[
+"Baja hasta notar el estiramiento del femoral, sin redondear la espalda.",
+2
+],
+[
+"Sube empujando la cadera al frente.",
+2
+],
+[
+"Errores frecuentes",
+2
+],
+[
+"Doblar las rodillas como en una sentadilla.",
+2
+],
+[
+"Separar la barra de las piernas.",
+2
+],
+[
+"Bajar más de lo que permite una espalda neutra.",
+2
+],
+[
+"Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.",
+2
+],
+[
+"Editar rutina",
+2
+],
+[
 "Quitar el bloque",
+2
+],
+[
+"barra vacía",
+2
+],
+[
+"{n} reps · barra vacía",
+2
+],
+[
+"Solo la barra",
+2
+],
+[
+"Tus rutinas",
 2
 ],
 [
@@ -5460,6 +8680,14 @@
 2
 ],
 [
+"Día de «Torso A»",
+2
+],
+[
+"Día de «Torso B»",
+2
+],
+[
 "Calistenia · Intermedio",
 2
 ],
@@ -5480,10 +8708,6 @@
 2
 ],
 [
-"Rondas",
-2
-],
-[
 "{n} × {n} s / {n} s",
 2
 ],
@@ -5501,22 +8725,6 @@
 ],
 [
 "Parar",
-2
-],
-[
-"Sesión libre y guías paso a paso",
-2
-],
-[
-"Primeros pasos no se actualizaba al volver a Inicio; el mes del calendario salía con «De» en mayúscula.",
-2
-],
-[
-"Guía de paso a la app y métricas explicadas",
-2
-],
-[
-"El aviso flotante vacío asomaba sobre la barra inferior y algunas etiquetas verdes se deformaban.",
 2
 ],
 [
@@ -5548,7 +8756,7 @@
 2
 ],
 [
-"Press de pecho en máquina {n}×{n}",
+"Press banca agarre ancho {n}×{n}",
 2
 ],
 [
@@ -5556,219 +8764,23 @@
 2
 ],
 [
-"★ Abductores",
+"★ Pecho",
 2
 ],
 [
-"★ Abductores · Banda elástica · extra web",
+"★ Pecho · Barra",
 2
 ],
 [
-"Añadido: Abducción con banda",
+"Añadido: Press banca con barra",
 2
 ],
 [
-"Tumbado en banco plano, baja la barra al esternón con escápulas pegadas.",
+"Tu historial",
 2
 ],
 [
-"Empuje horizontal",
-2
-],
-[
-"Tríceps (ayuda)",
-2
-],
-[
-"Hombros (ayuda)",
-2
-],
-[
-"Ojos bajo la barra, pies firmes en el suelo.",
-2
-],
-[
-"Escápulas juntas y hundidas hacia la cadera; el pecho queda alto.",
-2
-],
-[
-"Agarre algo más ancho que los hombros, muñeca alineada con el antebrazo.",
-2
-],
-[
-"Baja controlado hasta tocar el pecho a la altura del esternón bajo.",
-2
-],
-[
-"Los codos van hacia dentro, no abiertos del todo en cruz.",
-2
-],
-[
-"Empuja manteniendo las escápulas fijas; no pierdas el arco al subir.",
-2
-],
-[
-"Rebotar la barra en el pecho.",
-2
-],
-[
-"Despegar los glúteos del banco para sacar el peso.",
-2
-],
-[
-"Abrir los codos a {n}° respecto al tronco: castiga el hombro.",
-2
-],
-[
-"Comparar con Press banca con mancuernas",
-2
-],
-[
-"Comparar con Press de pecho en máquina",
-2
-],
-[
-"Comparar con Press banca en multipower",
-2
-],
-[
-"Comparar con Press de suelo con mancuernas",
-2
-],
-[
-"Comparar con Press cerrado con mancuernas",
-2
-],
-[
-"Comparar con Press de pecho unilateral en máquina",
-2
-],
-[
-"Comparar con Press banca con mancuernas agarre neutro",
-2
-],
-[
-"Comparar con Press banca con una mancuerna",
-2
-],
-[
-"Comparar con Press banca agarre ancho",
-2
-],
-[
-"Comparar con Press banca Spoto",
-2
-],
-[
-"Comparar con Press banca con pausa",
-2
-],
-[
-"Comparar con Press banca desde pines",
-2
-],
-[
-"Comparar con Press banca agarre supino",
-2
-],
-[
-"Comparar con Press de suelo con barra",
-2
-],
-[
-"Comparar con Press banca con tempo lento",
-2
-],
-[
-"Comparar con Press banca con déficit",
-2
-],
-[
-"Comparar con Aperturas con mancuernas",
-2
-],
-[
-"Press banca con mancuernas<A>Mancuernas</A>",
-2
-],
-[
-"Press de pecho en máquina<A>Máquina</A>",
-2
-],
-[
-"Press banca en multipower<A>Multipower</A>",
-2
-],
-[
-"Press de suelo con mancuernas<A>Mancuernas</A>",
-2
-],
-[
-"Press cerrado con mancuernas<A>Mancuernas</A>",
-2
-],
-[
-"Press de pecho unilateral en máquina<A>Máquina</A>",
-2
-],
-[
-"Press banca con mancuernas agarre neutro<A>Mancuernas</A>",
-2
-],
-[
-"Press banca con una mancuerna<A>Mancuernas</A>",
-2
-],
-[
-"Press banca agarre ancho<A>Barra</A>",
-2
-],
-[
-"Press banca Spoto<A>Barra</A>",
-2
-],
-[
-"Press banca con pausa<A>Barra</A>",
-2
-],
-[
-"Press banca desde pines<A>Barra</A>",
-2
-],
-[
-"Press banca agarre supino<A>Barra</A>",
-2
-],
-[
-"Press de suelo con barra<A>Barra</A>",
-2
-],
-[
-"Press banca con tempo lento<A>Barra</A>",
-2
-],
-[
-"Press banca con déficit<A>Barra</A>",
-2
-],
-[
-"Aperturas con mancuernas<A>Mancuernas</A>",
-2
-],
-[
-"Sentadilla búlgara con barra y pausa",
-2
-],
-[
-"Sentadilla con talones elevados",
-2
-],
-[
-"Sentadilla con tempo lento",
-2
-],
-[
-"Sentadilla frontal con pausa",
+"Músculo",
 2
 ],
 [
@@ -5816,7 +8828,7 @@
 2
 ],
 [
-"Press de pecho en máquina<A>{n} series en el año</A>",
+"Press banca agarre ancho<A>{n} series en el año</A>",
 2
 ],
 [
@@ -5828,251 +8840,19 @@
 2
 ],
 [
-"por la mañana<A>la franja en la que más sesiones has hecho</A>",
+"por la noche<A>la franja en la que más sesiones has hecho</A>",
 2
 ],
 [
-"Press de pecho en máquina<A>de {n} a {n} kg, +{n} %</A>",
+"Press banca agarre ancho<A>de {n} a {n} kg, +{n} %</A>",
 2
 ],
 [
-"Pies a la barra con kipping",
+"Glúteos · Peso corporal",
 2
 ],
 [
-"V-ups",
-2
-],
-[
-"Balanceo hollow",
-2
-],
-[
-"Crunch bicicleta",
-2
-],
-[
-"Crunch en banco declinado",
-2
-],
-[
-"Crunch inverso",
-2
-],
-[
-"Crunch oblicuo lateral",
-2
-],
-[
-"Elevación de piernas en banco",
-2
-],
-[
-"Elevación de piernas tumbado",
-2
-],
-[
-"Pies a la barra",
-2
-],
-[
-"Plancha con toque de hombro",
-2
-],
-[
-"V-ups alternos",
-2
-],
-[
-"Abdominal <A>{n}</A>",
-2
-],
-[
-"Plancha a una pierna",
-2
-],
-[
-"Plancha con brazos estirados",
-2
-],
-[
-"Plancha con disco en la espalda",
-2
-],
-[
-"Plancha con manos elevadas",
-2
-],
-[
-"Plancha con pies elevados",
-2
-],
-[
-"Plancha lateral con pierna elevada",
-2
-],
-[
-"Isométrico de core <A>{n}</A>",
-2
-],
-[
-"Flexiones cerradas",
-2
-],
-[
-"Flexiones <A>{n}</A>",
-2
-],
-[
-"Dominadas agarre ancho",
-2
-],
-[
-"Dominadas con pausa arriba",
-2
-],
-[
-"Dominadas negativas",
-2
-],
-[
-"Dominadas supinas lastradas",
-2
-],
-[
-"Tracción vertical <A>{n}</A>",
-2
-],
-[
-"Superman",
-2
-],
-[
-"Superman con pausa",
-2
-],
-[
-"Hiperextensión con espalda redondeada",
-2
-],
-[
-"Hiperextensión en banco a {n} grados",
-2
-],
-[
-"Hiperextensiones a una pierna",
-2
-],
-[
-"Lumbar <A>{n}</A>",
-2
-],
-[
-"Fondos en banco con pies elevados",
-2
-],
-[
-"Fondos en paralelas lastrados",
-2
-],
-[
-"Fondos <A>{n}</A>",
-2
-],
-[
-"Empuje de cadera <A>{n}</A>",
-2
-],
-[
-"Remo con toalla en la puerta",
-2
-],
-[
-"Remo invertido agarre supino",
-2
-],
-[
-"Remo invertido con pies elevados",
-2
-],
-[
-"Tracción horizontal <A>{n}</A>",
-2
-],
-[
-"Sentadilla pistol asistida",
-2
-],
-[
-"Sentadilla sin peso",
-2
-],
-[
-"Sentadilla <A>{n}</A>",
-2
-],
-[
-"Gemelos en burro",
-2
-],
-[
-"Gemelos <A>{n}</A>",
-2
-],
-[
-"Cadera <A>{n}</A>",
-2
-],
-[
-"Flexión de rodilla <A>{n}</A>",
-2
-],
-[
-"Zancadas sin peso",
-2
-],
-[
-"Zancada <A>{n}</A>",
-2
-],
-[
-"Press declinado <A>{n}</A>",
-2
-],
-[
-"Acondicionamiento <A>{n}</A>",
-2
-],
-[
-"Empuje vertical <A>{n}</A>",
-2
-],
-[
-"Pliometría <A>{n}</A>",
-2
-],
-[
-"Deltoides posterior <A>{n}</A>",
-2
-],
-[
-"Saltos de tijera",
-2
-],
-[
-"Cardio · Peso corporal",
-2
-],
-[
-"Otros <A>{n}</A>",
-2
-],
-[
-"Boxeo · Sin material",
-2
-],
-[
-"Boxeo <A>{n}</A>",
+"Cuádriceps · Peso corporal",
 2
 ],
 [
@@ -6084,19 +8864,7 @@
 2
 ],
 [
-"{n} acierto",
-2
-],
-[
-"Correcto.",
-2
-],
-[
 "{n} g por kilo",
-2
-],
-[
-"Elige tu deporte y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.",
 2
 ],
 [
@@ -6125,14 +8893,6 @@
 ],
 [
 "Por anunciar",
-2
-],
-[
-"Rueda abdominal de rodillas",
-2
-],
-[
-"Paseo del granjero",
 2
 ],
 [
@@ -6280,7 +9040,7 @@
 1
 ],
 [
-"Abrir Nefralis for Athletes",
+"Elegir mi deporte",
 1
 ],
 [
@@ -6524,19 +9284,19 @@
 1
 ],
 [
-"Buscar un alimento",
+"¿Qué has comido?",
 1
 ],
 [
-"Pollo, arroz, tortilla…",
+"Tu plato",
 1
 ],
 [
-"Alimentos",
+"¿Cuánto necesitas al día?",
 1
 ],
 [
-"Tu objetivo",
+"Tu objetivo diario",
 1
 ],
 [
@@ -6608,27 +9368,43 @@
 1
 ],
 [
-"Valores por {n} g.",
-1
-],
-[
-"Fuente: USDA FoodData Central, la misma tabla que usa la app.",
-1
-],
-[
-"Valores por {n} g. Fuente: USDA FoodData Central, la misma tabla que usa la app.",
-1
-],
-[
 "Crear",
 1
 ],
 [
-"Plantillas",
+"Describe la rutina que quieres",
 1
 ],
 [
-"Tu fuerza",
+"Ganar músculo, {n} días…",
+1
+],
+[
+"Ejemplos",
+1
+],
+[
+"Ganar músculo, {n} días en el gimnasio",
+1
+],
+[
+"Empezar de cero",
+1
+],
+[
+"Brazos en casa con mancuernas",
+1
+],
+[
+"En casa, con cuidado de la rodilla",
+1
+],
+[
+"Prefiero que me preguntes",
+1
+],
+[
+"¿Qué quieres entrenar?",
 1
 ],
 [
@@ -6636,7 +9412,11 @@
 1
 ],
 [
-"Press banca, espalda en casa…",
+"Pecho, press banca {n} x {n}…",
+1
+],
+[
+"Zonas del cuerpo",
 1
 ],
 [
@@ -6648,27 +9428,15 @@
 1
 ],
 [
-"En casa: mancuernas y banco",
+"Cualquier material",
+1
+],
+[
+"En casa: con mancuernas",
 1
 ],
 [
 "En casa: solo mi cuerpo",
-1
-],
-[
-"Básicos primero",
-1
-],
-[
-"Por movimiento",
-1
-],
-[
-"Con ficha técnica",
-1
-],
-[
-"¿Qué nivel tienes?",
 1
 ],
 [
@@ -7124,10 +9892,6 @@
 1
 ],
 [
-"RPE",
-1
-],
-[
 "Esfuerzo percibido del {n} al {n}.",
 1
 ],
@@ -7137,10 +9901,6 @@
 ],
 [
 "Esfuerzo percibido del {n} al {n}. Un RPE {n} equivale aproximadamente a RIR {n}.",
-1
-],
-[
-"Serie efectiva",
 1
 ],
 [
@@ -7168,10 +9928,6 @@
 1
 ],
 [
-"Tonelaje",
-1
-],
-[
 "Suma de kilos por repeticiones en una sesión o semana.",
 1
 ],
@@ -7184,10 +9940,6 @@
 1
 ],
 [
-"Doble progresión",
-1
-],
-[
 "Primero subes repeticiones dentro de un rango; cuando llegas arriba en todas las series, subes peso y vuelves abajo.",
 1
 ],
@@ -7197,10 +9949,6 @@
 ],
 [
 "Veces por semana que trabajas un músculo o un movimiento.",
-1
-],
-[
-"Split",
 1
 ],
 [
@@ -7232,10 +9980,6 @@
 1
 ],
 [
-"Empuje / Tirón / Pierna",
-1
-],
-[
 "Pecho, hombro y tríceps; espalda y bíceps; piernas.",
 1
 ],
@@ -7248,15 +9992,7 @@
 1
 ],
 [
-"Compuesto",
-1
-],
-[
 "Ejercicio que mueve varias articulaciones: sentadilla, press, remo, peso muerto.",
-1
-],
-[
-"Aislamiento",
 1
 ],
 [
@@ -7264,7 +10000,7 @@
 1
 ],
 [
-"Fallo muscular",
+"Patrón de flexionar la cadera con la espalda neutra: peso muerto, rumano, hip thrust.",
 1
 ],
 [
@@ -7300,10 +10036,6 @@
 1
 ],
 [
-"Rango de movimiento",
-1
-],
-[
 "El recorrido de la repetición.",
 1
 ],
@@ -7316,10 +10048,6 @@
 1
 ],
 [
-"Excéntrica",
-1
-],
-[
 "La fase de bajada o de alargamiento del músculo.",
 1
 ],
@@ -7329,10 +10057,6 @@
 ],
 [
 "La fase de bajada o de alargamiento del músculo. Conviene controlarla.",
-1
-],
-[
-"Concéntrica",
 1
 ],
 [
@@ -7352,10 +10076,6 @@
 1
 ],
 [
-"Racha",
-1
-],
-[
 "Días o semanas seguidas entrenando.",
 1
 ],
@@ -7365,10 +10085,6 @@
 ],
 [
 "Días o semanas seguidas entrenando. En Nefralis celebra la continuidad sin castigar el descanso.",
-1
-],
-[
-"Gymbro",
 1
 ],
 [
@@ -7692,7 +10408,15 @@
 1
 ],
 [
-"Capturas reales de Nefralis para Android.",
+"Apuntas tus entrenos y lo que comes, y ves cuánto avanzas.",
+1
+],
+[
+"Capturas reales.",
+1
+],
+[
+"Apuntas tus entrenos y lo que comes, y ves cuánto avanzas. Capturas reales.",
 1
 ],
 [
@@ -8208,10 +10932,6 @@
 1
 ],
 [
-"Enviar",
-1
-],
-[
 "Orientativo.",
 1
 ],
@@ -8244,7 +10964,15 @@
 1
 ],
 [
-"La tuya en cinco preguntas, o uno de los <A>{n}</A> planes hechos.",
+"Escribe qué buscas y sale hecha.",
+1
+],
+[
+"O elige una de las <A>{n}</A> listas.",
+1
+],
+[
+"Escribe qué buscas y sale hecha. O elige una de las <A>{n}</A> listas.",
 1
 ],
 [
@@ -8284,267 +11012,67 @@
 1
 ],
 [
-"Huevo cocido",
+"Ver la ficha",
 1
 ],
 [
-"Arroz blanco",
+"Cuatro días, todo dos veces por semana.",
 1
 ],
 [
-"Plátano",
+"El reparto más equilibrado para ganar músculo.",
 1
 ],
 [
-"Avena",
+"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa.",
 1
 ],
 [
-"Yogur natural",
-1
-],
-[
-"Pan integral",
-1
-],
-[
-"Aceite de oliva",
-1
-],
-[
-"Remo Pendlay",
-1
-],
-[
-"Remo foca en banco",
-1
-],
-[
-"Remo Yates",
-1
-],
-[
-"Remo Meadows",
-1
-],
-[
-"Remo con pecho apoyado",
-1
-],
-[
-"Remo bilateral con mancuernas",
-1
-],
-[
-"Remo en polea baja con triángulo",
-1
-],
-[
-"Remo bajo unilateral en máquina",
-1
-],
-[
-"Remo alto unilateral en máquina",
-1
-],
-[
-"Peso muerto sumo",
-1
-],
-[
-"Peso muerto con déficit",
-1
-],
-[
-"Peso muerto con agarre de arrancada",
-1
-],
-[
-"Peso muerto con mancuernas",
-1
-],
-[
-"Peso muerto desde soportes",
-1
-],
-[
-"Peso muerto de arrancada",
-1
-],
-[
-"Press hombro con barra",
-1
-],
-[
-"Press hombro sentado con barra",
-1
-],
-[
-"Press hombro sentado mancuernas",
-1
-],
-[
-"Envión de empuje",
-1
-],
-[
-"Envión en tijera",
-1
-],
-[
-"Press tras nuca",
-1
-],
-[
-"Press Z con barra",
-1
-],
-[
-"Press Z con mancuernas",
-1
-],
-[
-"Press de empuje con mancuernas",
-1
-],
-[
-"Press con barra anclada",
-1
-],
-[
-"Remo al mentón en polea",
-1
-],
-[
-"Arrancada de potencia",
-1
-],
-[
-"Arrancada colgante",
-1
-],
-[
-"Arrancada muscular",
-1
-],
-[
-"Press de tronco",
-1
-],
-[
-"Press vikingo",
-1
-],
-[
-"Press militar en multipower",
-1
-],
-[
-"Press militar en máquina",
-1
-],
-[
-"Encogimientos en multipower",
-1
-],
-[
-"Encogimientos con barra hexagonal",
-1
-],
-[
-"Press JM",
-1
-],
-[
-"Extensión tríceps unilateral polea",
-1
-],
-[
-"Extensión de tríceps unilateral en polea",
-1
-],
-[
-"Sentadilla en máquina Belt",
-1
-],
-[
-"Sentadilla frontal mancuernas",
-1
-],
-[
-"Sentadilla con mancuernas",
-1
-],
-[
-"Prensa horizontal",
-1
-],
-[
-"Prensa vertical",
-1
-],
-[
-"Prensa unilateral",
-1
-],
-[
-"Zancadas reversas barra",
-1
-],
-[
-"Zancadas caminando",
-1
-],
-[
-"Sentadilla pendular",
-1
-],
-[
-"Sentadilla búlgara en multipower",
-1
-],
-[
-"Wall balls",
-1
-],
-[
-"Puente de glúteo con barra",
-1
-],
-[
-"Empuje de cadera a una pierna",
-1
-],
-[
-"Empuje de cadera unilateral en máquina",
-1
-],
-[
-"Crunch en polea de pie",
-1
-],
-[
-"Rueda abdominal",
-1
-],
-[
-"Tu peso",
-1
-],
-[
-"Tu peso · kg",
-1
-],
-[
-"Levantas",
-1
-],
-[
-"Levantas · kg",
+"Asaltos cortos para aprender la técnica antes que la fuerza.",
 1
 ],
 [
 "La felicidad es un buen fluir de la vida.",
+1
+],
+[
+"Si algo te duele, para y consúltalo con tu médico o fisio. <A>Calienta cinco minutos</A> antes.",
+1
+],
+[
+"Cuando completes todas las series con las repeticiones más altas, sube el peso.",
+1
+],
+[
+"Tres días sin fondos ni press militar con barra.",
+1
+],
+[
+"Tres días para añadir a tu semana: pesado, técnica y volumen.",
+1
+],
+[
+"Tres días: uno de muchas series, uno suave y uno para subir el peso.",
+1
+],
+[
+"Dos días de sentadilla: uno pesado y otro con pausa.",
+1
+],
+[
+"Tres días de cuerpo completo y un final de cardio.",
+1
+],
+[
+"Tres días con un par de mancuernas y un banco.",
+1
+],
+[
+"Tres días cortos de cuerpo completo.",
+1
+],
+[
+"Tres días con más series por músculo.",
 1
 ],
 [
@@ -8560,14 +11088,6 @@
 1
 ],
 [
-"Recortado para que quepa en {n} minutos.",
-1
-],
-[
-"Quitados {n} ejercicios.",
-1
-],
-[
 "Tienes tres días seguidos: si puedes, separa uno.",
 1
 ],
@@ -8576,11 +11096,43 @@
 1
 ],
 [
+"<A>Calienta cinco minutos</A> antes.",
+1
+],
+[
+"Pecho, espalda, pierna, hombro y brazo.",
+1
+],
+[
+"El clásico de cinco días.",
+1
+],
+[
+"Pecho, espalda, pierna, hombro y brazo. El clásico de cinco días.",
+1
+],
+[
+"Cinco días con más trabajo arriba.",
+1
+],
+[
 "Arrastra para reordenar, también entre días.",
 1
 ],
 [
-"El eslabón une dos ejercicios en superserie.",
+"RIR son las repeticiones que te guardas antes de no poder más.",
+1
+],
+[
+"El eslabón une dos ejercicios seguidos, sin descanso (superserie).",
+1
+],
+[
+"Recortado para que quepa en {n} minutos.",
+1
+],
+[
+"Quitados {n} ejercicios.",
 1
 ],
 [
@@ -8612,14 +11164,6 @@
 1
 ],
 [
-"Rutina creada.",
-1
-],
-[
-"Ajústala a tu gusto",
-1
-],
-[
 "Cambiar Press banca con barra",
 1
 ],
@@ -8628,171 +11172,27 @@
 1
 ],
 [
+"Pecho · Disco · mismo movimiento · extra web",
+1
+],
+[
+"Pecho · Goma elástica · mismo movimiento · extra web",
+1
+],
+[
 "Pecho · Multipower · mismo movimiento",
 1
 ],
 [
-"Press cerrado con mancuernas",
+"Pecho · Fitball · extra web",
 1
 ],
 [
-"Press de pecho unilateral en máquina",
-1
-],
-[
-"Pecho · Sin material",
-1
-],
-[
-"Aperturas en polea alta a una mano",
-1
-],
-[
-"Aperturas en polea baja",
-1
-],
-[
-"Aperturas inclinadas en polea",
-1
-],
-[
-"Pec deck a un brazo",
-1
-],
-[
-"Press declinado en máquina",
-1
-],
-[
-"Press declinado en multipower",
-1
-],
-[
-"Press inclinado agarre cerrado",
-1
-],
-[
-"Press inclinado con mancuernas agarre neutro",
-1
-],
-[
-"Press inclinado con pausa",
-1
-],
-[
-"Press inclinado en polea",
-1
-],
-[
-"Pull-over en polea tumbado",
-1
-],
-[
-"Cambiado por Press de pecho en máquina",
-1
-],
-[
-"Abductores · Banda elástica · extra web",
-1
-],
-[
-"Curl alterno sentado con mancuernas",
-1
-],
-[
-"Curl arrastrado",
-1
-],
-[
-"Curl bayesiano en polea",
-1
-],
-[
-"Curl con barra agarre ancho",
-1
-],
-[
-"Curl con barra agarre cerrado",
-1
-],
-[
-"Curl con barra apoyado en la pared",
-1
-],
-[
-"Curl con cuerda en polea",
-1
-],
-[
-"Curl concentrado en polea",
-1
-],
-[
-"Curl de bíceps unilateral en máquina",
-1
-],
-[
-"Curl de muñeca a una mano",
-1
-],
-[
-"Curl de muñeca con barra por detrás",
-1
-],
-[
-"Curl de muñeca en polea",
-1
-],
-[
-"Curl de muñeca inverso en polea",
-1
-],
-[
-"Curl en banco Scott en máquina",
-1
-],
-[
-"Curl en polea a una mano",
-1
-],
-[
-"Curl en polea baja con barra",
+"Cambiado por Press banca agarre ancho",
 1
 ],
 [
 "Femoral · Polea",
-1
-],
-[
-"Curl inclinado a dos poleas",
-1
-],
-[
-"Curl inverso con barra Z",
-1
-],
-[
-"Curl inverso en polea",
-1
-],
-[
-"Curl martillo a una mano",
-1
-],
-[
-"Curl martillo cruzado",
-1
-],
-[
-"Curl martillo en banco inclinado",
-1
-],
-[
-"Curl Scott con barra Z agarre cerrado",
-1
-],
-[
-"Spider curl con mancuernas",
 1
 ],
 [
@@ -8804,6 +11204,14 @@
 1
 ],
 [
+"Rutina guardada.",
+1
+],
+[
+"Pulsa «Entrenar» en el día que toque",
+1
+],
+[
 "Al marcar una serie arranca el descanso.",
 1
 ],
@@ -8812,7 +11220,11 @@
 1
 ],
 [
-"“Es mejor conocer algunas preguntas que todas las respuestas.”<A>Séneca</A>",
+"“Despiértate al amanecer con la voluntad de labrar tu día.”<A>Marco Aurelio</A>",
+1
+],
+[
+"récords batidos",
 1
 ],
 [
@@ -8828,19 +11240,11 @@
 1
 ],
 [
-"Press de pecho en máquina: {n} → <A>{n}</A> kg de {n}RM estimado",
+"Press banca agarre ancho: {n} → <A>{n}</A> kg de {n}RM estimado",
 1
 ],
 [
-"“El universo es cambio.",
-1
-],
-[
-"La vida es lo que nuestros pensamientos hacen de ella.”<A>Marco Aurelio</A>",
-1
-],
-[
-"“El universo es cambio. La vida es lo que nuestros pensamientos hacen de ella.”<A>Marco Aurelio</A>",
+"“Mejor tropezar con los pies que con la lengua.”<A>Zenón de Citio</A>",
 1
 ],
 [
@@ -8860,59 +11264,23 @@
 1
 ],
 [
-"Tumbado, brazos semiflexionados.",
+"Dorsales · Mancuernas",
 1
 ],
 [
-"Abre en arco.",
+"Dorsales · Goma elástica",
 1
 ],
 [
-"Tumbado, brazos semiflexionados. Abre en arco.",
+"Dorsales · TRX o anillas",
 1
 ],
 [
-"Aperturas",
+"Trapecio · Mancuernas",
 1
 ],
 [
-"Tumbado en banco plano, mancuernas sobre el pecho.",
-1
-],
-[
-"Codos ligeramente doblados y fijos.",
-1
-],
-[
-"Abre los brazos en arco hasta notar el estiramiento.",
-1
-],
-[
-"Cierra como si abrazaras un barril.",
-1
-],
-[
-"Doblar y estirar los codos: se convierte en un press.",
-1
-],
-[
-"Bajar demasiado con mucho peso.",
-1
-],
-[
-"Chocar las mancuernas arriba.",
-1
-],
-[
-"Los {n} escalones de Nefralis.",
-1
-],
-[
-"{n}RM necesario para cada uno con tu peso corporal.",
-1
-],
-[
-"Por si no tienes mancuernas o no está libre.",
+"Por si no tienes barra o no está libre.",
 1
 ],
 [
@@ -8920,103 +11288,7 @@
 1
 ],
 [
-"Por si no tienes mancuernas o no está libre. El gesto es el mismo; el peso cambia según el material.",
-1
-],
-[
-"Comparar con Aperturas en máquina",
-1
-],
-[
-"Comparar con Pec deck",
-1
-],
-[
-"Comparar con Aperturas en polea",
-1
-],
-[
-"Comparar con Cruce de poleas",
-1
-],
-[
-"Comparar con Press Svend",
-1
-],
-[
-"Comparar con Aperturas en polea baja",
-1
-],
-[
-"Comparar con Aperturas en polea alta a una mano",
-1
-],
-[
-"Comparar con Aperturas inclinadas en polea",
-1
-],
-[
-"Variantes con mancuernas",
-1
-],
-[
-"Comparar con Aperturas inclinadas con mancuernas",
-1
-],
-[
-"Comparar con Aperturas declinadas con mancuernas",
-1
-],
-[
-"Comparar con Press banca con barra",
-1
-],
-[
-"Aperturas en máquina<A>Máquina</A>",
-1
-],
-[
-"Pec deck<A>Máquina</A>",
-1
-],
-[
-"Aperturas en polea<A>Polea</A>",
-1
-],
-[
-"Cruce de poleas<A>Polea</A>",
-1
-],
-[
-"Press Svend<A>Sin material</A>",
-1
-],
-[
-"Aperturas en polea baja<A>Polea</A>",
-1
-],
-[
-"Aperturas en polea alta a una mano<A>Polea</A>",
-1
-],
-[
-"Aperturas inclinadas en polea<A>Polea</A>",
-1
-],
-[
-"Aperturas inclinadas con mancuernas<A>Mancuernas</A>",
-1
-],
-[
-"Aperturas declinadas con mancuernas<A>Mancuernas</A>",
-1
-],
-[
-"Press banca con barra<A>Barra</A>",
-1
-],
-[
-"Añadir Aperturas con mancuernas",
+"Añadir Press banca con barra",
 1
 ],
 [
@@ -9128,23 +11400,23 @@
 1
 ],
 [
-"¿Qué ha encontrado una revisión sobre entrenar al fallo frente a quedarse cerca?",
+"Con la doble progresión, ¿cuándo subes el peso?",
 1
 ],
 [
-"Que no hay diferencias globales significativas, y el fallo cuesta más recuperarse",
+"Cuando cambias de rutina",
 1
 ],
 [
-"Que el fallo da el doble de músculo",
+"Cuando completas todas las series en lo alto del rango",
 1
 ],
 [
-"Que quedarse lejos del fallo es mejor",
+"Cada sesión, pase lo que pase",
 1
 ],
 [
-"Que el fallo es peligroso siempre",
+"Cuando tienes agujetas",
 1
 ],
 [
@@ -9161,14 +11433,6 @@
 ],
 [
 "Y tu racha.",
-1
-],
-[
-"Cuatro días, todo dos veces por semana.",
-1
-],
-[
-"El reparto más equilibrado para ganar músculo.",
 1
 ],
 [
@@ -9193,14 +11457,6 @@
 ],
 [
 "Corre sola y un narrador te va guiando.",
-1
-],
-[
-"Para empezar sin saco ni material: guardia, pies, golpes al aire y defensa.",
-1
-],
-[
-"Asaltos cortos para aprender la técnica antes que la fuerza.",
 1
 ],
 [
@@ -9260,11 +11516,15 @@
 1
 ],
 [
-"Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.",
+"Se conservan series, descansos, día de la semana y los tiempos de cada ronda.",
 1
 ],
 [
-"Repite con cada día: en Nefralis cada día es una rutina. Se conservan series, descansos, día de la semana y, en boxeo, los tiempos de cada asalto.",
+"Los ejercicios que la app no tenga se crean como tuyos.",
+1
+],
+[
+"Repite con cada día: en Nefralis cada día es una rutina. Se conservan series, descansos, día de la semana y los tiempos de cada ronda. Los ejercicios que la app no tenga se crean como tuyos.",
 1
 ],
 [
@@ -9300,6 +11560,10 @@
 1
 ],
 [
+"Quitar «Boxeo · Técnica en el saco»",
+1
+],
+[
 "Subir «Boxeo · Intervalos en el saco»",
 1
 ],
@@ -9308,23 +11572,11 @@
 1
 ],
 [
-"Por debajo del rango orientativo: Pecho, Espalda, Hombros, Bíceps, Tríceps, Cuádriceps, Femoral, Glúteos, Gemelos, Abdominales.",
+"Quitar «Boxeo · Intervalos en el saco»",
 1
 ],
 [
-"Por debajo del rango orientativo: Pecho, Espalda, Hombros, Bíceps, Tríceps, Cuádriceps, Femoral, Glúteos, Gemelos, Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
-1
-],
-[
-"No hay ningún ejercicio de bisagra de cadera (peso muerto, hip thrust).",
-1
-],
-[
-"La cadena posterior lo agradecerá.",
-1
-],
-[
-"No hay ningún ejercicio de bisagra de cadera (peso muerto, hip thrust). La cadena posterior lo agradecerá.",
+"ronda",
 1
 ],
 [
@@ -9352,27 +11604,11 @@
 1
 ],
 [
-"“Manos arriba, barbilla abajo.",
-1
-],
-[
-"Muévete y no dejes de lanzar.”",
-1
-],
-[
 "Combina y vuelve a la guardia.",
 1
 ],
 [
 "Cada golpe sale de la posición del anterior.",
-1
-],
-[
-"“Combina y vuelve a la guardia.",
-1
-],
-[
-"Cada golpe sale de la posición del anterior.”",
 1
 ],
 [
@@ -9384,7 +11620,7 @@
 1
 ],
 [
-"Has completado todos los asaltos.",
+"Has completado todas las rondas.",
 1
 ],
 [
@@ -9392,7 +11628,7 @@
 1
 ],
 [
-"Has completado todos los asaltos. Guarda la sesión para que cuente en tu historial.",
+"Has completado todas las rondas. Guarda la sesión para que cuente en tu historial.",
 1
 ],
 [
@@ -9412,7 +11648,7 @@
 1
 ],
 [
-"“El obstáculo en el camino se convierte en el camino.”<A>Marco Aurelio</A>",
+"“Ningún viento es favorable para el que no sabe a qué puerto se dirige.”<A>Séneca</A>",
 1
 ],
 [
@@ -9484,7 +11720,7 @@
 1
 ],
 [
-"asaltos sugeridos",
+"rondas sugeridas",
 1
 ],
 [
@@ -9516,6 +11752,22 @@
 1
 ],
 [
+"Escribe tu marca («press banca {n} x {n}») y sale tu nivel.",
+1
+],
+[
+"Y si preguntas «cuántas calorías necesito, peso {n} kg y mido {n}», la calculadora se abre con tus datos.",
+1
+],
+[
+"Las patatas fritas marcaban {n} kcal por {n} g, que es el dato de las de horno.",
+1
+],
+[
+"Fritas en aceite son {n}.",
+1
+],
+[
 "En Ejercicios, la luz cae en el músculo que eliges.",
 1
 ],
@@ -9540,111 +11792,11 @@
 1
 ],
 [
-"Con una banda sobre las rodillas, ábrelas contra la resistencia, de pie, sentado o tumbado.",
-1
-],
-[
-"al pasarlo a la app se crea como ejercicio propio",
-1
-],
-[
-"Extra de la web · al pasarlo a la app se crea como ejercicio propio",
-1
-],
-[
-"Cadera",
-1
-],
-[
-"Solo repeticiones",
-1
-],
-[
-"Por si no tienes banda elástica o no está libre.",
-1
-],
-[
-"Por si no tienes banda elástica o no está libre. El gesto es el mismo; el peso cambia según el material.",
-1
-],
-[
-"Comparar con Abducciones de cadera en máquina",
-1
-],
-[
-"Comparar con Aducciones de cadera en máquina",
-1
-],
-[
-"Comparar con Abducción de cadera en polea",
-1
-],
-[
-"Comparar con Plancha Copenhague",
-1
-],
-[
-"Comparar con Abducción en máquina inclinado hacia delante",
-1
-],
-[
-"Comparar con Abducción tumbado en polea",
-1
-],
-[
-"Comparar con Aducción de cadera en polea",
-1
-],
-[
-"Comparar con Aducción en máquina a una pierna",
-1
-],
-[
-"Abducciones de cadera en máquina<A>Máquina</A>",
-1
-],
-[
-"Aducciones de cadera en máquina<A>Máquina</A>",
-1
-],
-[
-"Abducción de cadera en polea<A>Polea</A>",
-1
-],
-[
-"Plancha Copenhague<A>Peso corporal</A>",
-1
-],
-[
-"Abducción en máquina inclinado hacia delante<A>Máquina</A>",
-1
-],
-[
-"Abducción tumbado en polea<A>Polea</A>",
-1
-],
-[
-"Aducción de cadera en polea<A>Polea</A>",
-1
-],
-[
-"Aducción en máquina a una pierna<A>Máquina</A>",
-1
-],
-[
 "Añadido a favoritos",
 1
 ],
 [
-"★ En favoritos",
-1
-],
-[
-"Favoritos",
-1
-],
-[
-"{n} favorito",
+"{n} ejercicio",
 1
 ],
 [
@@ -9652,11 +11804,1163 @@
 1
 ],
 [
-"Femoral · Multipower",
+"Muslo de pollo",
 1
 ],
 [
-"Femoral · Kettlebell",
+"Carne picada",
+1
+],
+[
+"Lomo de cerdo",
+1
+],
+[
+"Jamón cocido",
+1
+],
+[
+"Jamón serrano",
+1
+],
+[
+"Chorizo",
+1
+],
+[
+"Salchicha",
+1
+],
+[
+"Salmón",
+1
+],
+[
+"Atún en lata",
+1
+],
+[
+"Merluza",
+1
+],
+[
+"Gambas",
+1
+],
+[
+"Sardinas",
+1
+],
+[
+"Clara de huevo",
+1
+],
+[
+"Leche entera",
+1
+],
+[
+"Leche desnatada",
+1
+],
+[
+"Yogur griego",
+1
+],
+[
+"Queso fresco",
+1
+],
+[
+"Queso curado",
+1
+],
+[
+"Mozzarella",
+1
+],
+[
+"Mantequilla",
+1
+],
+[
+"Nata",
+1
+],
+[
+"Arroz integral",
+1
+],
+[
+"Pasta",
+1
+],
+[
+"Pan blanco",
+1
+],
+[
+"Tostada",
+1
+],
+[
+"Cereales",
+1
+],
+[
+"Patata cocida",
+1
+],
+[
+"Patatas fritas",
+1
+],
+[
+"Boniato",
+1
+],
+[
+"Quinoa",
+1
+],
+[
+"Cuscús",
+1
+],
+[
+"Tortilla de trigo",
+1
+],
+[
+"Pizza",
+1
+],
+[
+"Lentejas",
+1
+],
+[
+"Garbanzos",
+1
+],
+[
+"Alubias",
+1
+],
+[
+"Hummus",
+1
+],
+[
+"Tofu",
+1
+],
+[
+"Lechuga",
+1
+],
+[
+"Tomate",
+1
+],
+[
+"Pepino",
+1
+],
+[
+"Zanahoria",
+1
+],
+[
+"Brócoli",
+1
+],
+[
+"Espinacas",
+1
+],
+[
+"Judías verdes",
+1
+],
+[
+"Calabacín",
+1
+],
+[
+"Pimiento",
+1
+],
+[
+"Cebolla",
+1
+],
+[
+"Champiñones",
+1
+],
+[
+"Berenjena",
+1
+],
+[
+"Aguacate",
+1
+],
+[
+"Maíz",
+1
+],
+[
+"Guisantes",
+1
+],
+[
+"Manzana",
+1
+],
+[
+"Mandarina",
+1
+],
+[
+"Fresas",
+1
+],
+[
+"Uvas",
+1
+],
+[
+"Pera",
+1
+],
+[
+"Melocotón",
+1
+],
+[
+"Sandía",
+1
+],
+[
+"Melón",
+1
+],
+[
+"Piña",
+1
+],
+[
+"Kiwi",
+1
+],
+[
+"Arándanos",
+1
+],
+[
+"Mango",
+1
+],
+[
+"Dátiles",
+1
+],
+[
+"Pasas",
+1
+],
+[
+"Almendras",
+1
+],
+[
+"Nueces",
+1
+],
+[
+"Cacahuetes",
+1
+],
+[
+"Crema de cacahuete",
+1
+],
+[
+"Aceitunas",
+1
+],
+[
+"Chocolate negro",
+1
+],
+[
+"Galletas",
+1
+],
+[
+"Miel",
+1
+],
+[
+"Azúcar",
+1
+],
+[
+"Mermelada",
+1
+],
+[
+"Helado",
+1
+],
+[
+"Croissant",
+1
+],
+[
+"Zumo de naranja",
+1
+],
+[
+"Refresco",
+1
+],
+[
+"Cerveza",
+1
+],
+[
+"Vino",
+1
+],
+[
+"Café solo",
+1
+],
+[
+"Mayonesa",
+1
+],
+[
+"Kétchup",
+1
+],
+[
+"Huevo frito",
+1
+],
+[
+"Huevos revueltos",
+1
+],
+[
+"Avena cocida",
+1
+],
+[
+"Coliflor",
+1
+],
+[
+"Patatas asadas",
+1
+],
+[
+"Salsa de tomate",
+1
+],
+[
+"Zanahoria cocida",
+1
+],
+[
+"Espárragos",
+1
+],
+[
+"Pimiento verde",
+1
+],
+[
+"Espinacas crudas",
+1
+],
+[
+"Lechuga iceberg",
+1
+],
+[
+"Col",
+1
+],
+[
+"Remolacha",
+1
+],
+[
+"Trucha",
+1
+],
+[
+"Tilapia",
+1
+],
+[
+"Calamares",
+1
+],
+[
+"Mejillones",
+1
+],
+[
+"Carne picada magra",
+1
+],
+[
+"Pavo picado",
+1
+],
+[
+"Pollo picado",
+1
+],
+[
+"Pan de centeno",
+1
+],
+[
+"Tortitas",
+1
+],
+[
+"Gofre",
+1
+],
+[
+"Yogur desnatado",
+1
+],
+[
+"Kéfir",
+1
+],
+[
+"Parmesano",
+1
+],
+[
+"Queso feta",
+1
+],
+[
+"Queso de cabra",
+1
+],
+[
+"Queso crema",
+1
+],
+[
+"Chocolate con leche",
+1
+],
+[
+"Crema de cacao",
+1
+],
+[
+"Granola",
+1
+],
+[
+"Bebida de soja",
+1
+],
+[
+"Bebida de almendra",
+1
+],
+[
+"Tortilla de maíz",
+1
+],
+[
+"Patatas chips",
+1
+],
+[
+"Anacardos",
+1
+],
+[
+"Pistachos",
+1
+],
+[
+"Semillas de chía",
+1
+],
+[
+"Pipas",
+1
+],
+[
+"Tortilla de patatas",
+1
+],
+[
+"Paella",
+1
+],
+[
+"Lentejas guisadas",
+1
+],
+[
+"Gazpacho",
+1
+],
+[
+"Ensaladilla rusa",
+1
+],
+[
+"Espaguetis a la boloñesa",
+1
+],
+[
+"Macarrones con tomate",
+1
+],
+[
+"Arroz a la cubana",
+1
+],
+[
+"Pollo al curry",
+1
+],
+[
+"Bocadillo de jamón",
+1
+],
+[
+"Bocadillo de tortilla",
+1
+],
+[
+"Croquetas",
+1
+],
+[
+"Salmorejo",
+1
+],
+[
+"Cocido madrileño",
+1
+],
+[
+"Fabada",
+1
+],
+[
+"Pisto",
+1
+],
+[
+"Patatas bravas",
+1
+],
+[
+"Huevos rotos",
+1
+],
+[
+"Albóndigas",
+1
+],
+[
+"Pulpo a la gallega",
+1
+],
+[
+"Calamares a la romana",
+1
+],
+[
+"Bocadillo de calamares",
+1
+],
+[
+"Migas",
+1
+],
+[
+"Arroz con pollo",
+1
+],
+[
+"Garbanzos con espinacas",
+1
+],
+[
+"Empanada gallega",
+1
+],
+[
+"Pan con tomate",
+1
+],
+[
+"Flamenquín",
+1
+],
+[
+"Alitas de pollo",
+1
+],
+[
+"Pollo asado con piel",
+1
+],
+[
+"Conejo",
+1
+],
+[
+"Pato",
+1
+],
+[
+"Costillas de cerdo",
+1
+],
+[
+"Solomillo de cerdo",
+1
+],
+[
+"Salami",
+1
+],
+[
+"Mortadela",
+1
+],
+[
+"Pechuga de pavo en lonchas",
+1
+],
+[
+"Morcilla",
+1
+],
+[
+"Lubina",
+1
+],
+[
+"Caballa",
+1
+],
+[
+"Anchoas",
+1
+],
+[
+"Lenguado",
+1
+],
+[
+"Pez espada",
+1
+],
+[
+"Salmón ahumado",
+1
+],
+[
+"Rape",
+1
+],
+[
+"Almejas",
+1
+],
+[
+"Surimi",
+1
+],
+[
+"Ricotta",
+1
+],
+[
+"Queso azul",
+1
+],
+[
+"Queso brie",
+1
+],
+[
+"Queso camembert",
+1
+],
+[
+"Queso gouda",
+1
+],
+[
+"Queso emmental",
+1
+],
+[
+"Queso edam",
+1
+],
+[
+"Leche condensada",
+1
+],
+[
+"Leche evaporada",
+1
+],
+[
+"Batido de chocolate",
+1
+],
+[
+"Nata montada",
+1
+],
+[
+"Pan de pita",
+1
+],
+[
+"Bagel",
+1
+],
+[
+"Pan de hamburguesa",
+1
+],
+[
+"Harina de trigo",
+1
+],
+[
+"Maicena",
+1
+],
+[
+"Bulgur",
+1
+],
+[
+"Cebada",
+1
+],
+[
+"Mijo",
+1
+],
+[
+"Palomitas",
+1
+],
+[
+"Fideos de arroz",
+1
+],
+[
+"Pasta integral",
+1
+],
+[
+"Arroz salvaje",
+1
+],
+[
+"Puré de patatas",
+1
+],
+[
+"Yuca",
+1
+],
+[
+"Soja cocida",
+1
+],
+[
+"Edamame",
+1
+],
+[
+"Habas",
+1
+],
+[
+"Alubias negras",
+1
+],
+[
+"Alubias pintas",
+1
+],
+[
+"Tempeh",
+1
+],
+[
+"Altramuces",
+1
+],
+[
+"Ajo",
+1
+],
+[
+"Puerro",
+1
+],
+[
+"Apio",
+1
+],
+[
+"Alcachofa",
+1
+],
+[
+"Calabaza",
+1
+],
+[
+"Rúcula",
+1
+],
+[
+"Kale",
+1
+],
+[
+"Acelgas",
+1
+],
+[
+"Coles de Bruselas",
+1
+],
+[
+"Rábano",
+1
+],
+[
+"Nabo",
+1
+],
+[
+"Endibia",
+1
+],
+[
+"Pepinillos",
+1
+],
+[
+"Chucrut",
+1
+],
+[
+"Brotes de soja",
+1
+],
+[
+"Hinojo",
+1
+],
+[
+"Limón",
+1
+],
+[
+"Pomelo",
+1
+],
+[
+"Cerezas",
+1
+],
+[
+"Ciruela",
+1
+],
+[
+"Albaricoque",
+1
+],
+[
+"Nectarina",
+1
+],
+[
+"Higos",
+1
+],
+[
+"Granada",
+1
+],
+[
+"Papaya",
+1
+],
+[
+"Frambuesas",
+1
+],
+[
+"Moras",
+1
+],
+[
+"Coco",
+1
+],
+[
+"Caqui",
+1
+],
+[
+"Maracuyá",
+1
+],
+[
+"Chirimoya",
+1
+],
+[
+"Higos secos",
+1
+],
+[
+"Orejones",
+1
+],
+[
+"Ciruelas pasas",
+1
+],
+[
+"Arándanos rojos secos",
+1
+],
+[
+"Zumo de manzana",
+1
+],
+[
+"Compota de manzana",
+1
+],
+[
+"Avellanas",
+1
+],
+[
+"Nueces de macadamia",
+1
+],
+[
+"Nueces de Brasil",
+1
+],
+[
+"Nueces pecanas",
+1
+],
+[
+"Piñones",
+1
+],
+[
+"Castañas",
+1
+],
+[
+"Semillas de sésamo",
+1
+],
+[
+"Tahini",
+1
+],
+[
+"Semillas de lino",
+1
+],
+[
+"Aceite de girasol",
+1
+],
+[
+"Aceite de coco",
+1
+],
+[
+"Margarina",
+1
+],
+[
+"Manteca de cerdo",
+1
+],
+[
+"Crema de almendras",
+1
+],
+[
+"Coco rallado",
+1
+],
+[
+"Donut",
+1
+],
+[
+"Bizcocho",
+1
+],
+[
+"Brownie",
+1
+],
+[
+"Tarta de queso",
+1
+],
+[
+"Chocolate blanco",
+1
+],
+[
+"Cacao en polvo",
+1
+],
+[
+"Gominolas",
+1
+],
+[
+"Caramelos",
+1
+],
+[
+"Barrita de cereales",
+1
+],
+[
+"Nachos",
+1
+],
+[
+"Galletas saladas",
+1
+],
+[
+"Tónica",
+1
+],
+[
+"Bebida energética",
+1
+],
+[
+"Té",
+1
+],
+[
+"Leche de coco",
+1
+],
+[
+"Agua de coco",
+1
+],
+[
+"Vino blanco",
+1
+],
+[
+"Whisky",
+1
+],
+[
+"Ron",
+1
+],
+[
+"Vodka",
+1
+],
+[
+"Salsa de soja",
+1
+],
+[
+"Vinagre balsámico",
+1
+],
+[
+"Salsa barbacoa",
+1
+],
+[
+"Pesto",
+1
+],
+[
+"Sirope de arce",
+1
+],
+[
+"Sirope de agave",
+1
+],
+[
+"Azúcar moreno",
+1
+],
+[
+"Hamburguesa completa",
+1
+],
+[
+"Nuggets de pollo",
+1
+],
+[
+"Lasaña",
+1
+],
+[
+"Nachos con queso",
+1
+],
+[
+"Aros de cebolla",
+1
+],
+[
+"Tacos",
 1
 ],
 [
@@ -9665,46 +12969,6 @@
 ],
 [
 "Espalda (ayuda)",
-1
-],
-[
-"Barra en las manos, de pie, rodillas ligeramente dobladas.",
-1
-],
-[
-"Escápulas atrás y abdomen firme.",
-1
-],
-[
-"Lleva la cadera atrás mientras la barra baja rozando los muslos.",
-1
-],
-[
-"Baja hasta notar el estiramiento del femoral, sin redondear la espalda.",
-1
-],
-[
-"Sube empujando la cadera al frente.",
-1
-],
-[
-"Doblar las rodillas como en una sentadilla.",
-1
-],
-[
-"Separar la barra de las piernas.",
-1
-],
-[
-"Bajar más de lo que permite una espalda neutra.",
-1
-],
-[
-"Por si no tienes barra o no está libre.",
-1
-],
-[
-"Comparar con Peso muerto con mancuernas",
 1
 ],
 [
@@ -9736,15 +13000,31 @@
 1
 ],
 [
+"Comparar con Peso muerto rumano con kettlebell",
+1
+],
+[
+"Comparar con Peso muerto pierna rígida",
+1
+],
+[
+"Comparar con Buenos días con barra",
+1
+],
+[
+"Comparar con Peso muerto rumano a una pierna con barra",
+1
+],
+[
+"Comparar con Peso muerto rumano con pausa",
+1
+],
+[
 "Comparar con Peso muerto con barra",
 1
 ],
 [
 "Comparar con Peso muerto sumo",
-1
-],
-[
-"Comparar con Peso muerto pierna rígida",
 1
 ],
 [
@@ -9756,18 +13036,6 @@
 1
 ],
 [
-"Comparar con Peso muerto con agarre de arrancada",
-1
-],
-[
-"Comparar con Peso muerto desde soportes",
-1
-],
-[
-"Comparar con Buenos días con barra",
-1
-],
-[
 "Para femoral, con otro movimiento",
 1
 ],
@@ -9776,7 +13044,7 @@
 1
 ],
 [
-"Peso muerto con mancuernas<A>Mancuernas</A>",
+"Comparar con Volteo de neumático",
 1
 ],
 [
@@ -9808,15 +13076,31 @@
 1
 ],
 [
+"Peso muerto rumano con kettlebell<A>Kettlebell</A>",
+1
+],
+[
+"Peso muerto pierna rígida<A>Barra</A>",
+1
+],
+[
+"Buenos días con barra<A>Barra</A>",
+1
+],
+[
+"Peso muerto rumano a una pierna con barra<A>Barra</A>",
+1
+],
+[
+"Peso muerto rumano con pausa<A>Barra</A>",
+1
+],
+[
 "Peso muerto con barra<A>Barra</A>",
 1
 ],
 [
 "Peso muerto sumo<A>Barra</A>",
-1
-],
-[
-"Peso muerto pierna rígida<A>Barra</A>",
 1
 ],
 [
@@ -9828,19 +13112,47 @@
 1
 ],
 [
-"Peso muerto con agarre de arrancada<A>Barra</A>",
-1
-],
-[
-"Peso muerto desde soportes<A>Barra</A>",
-1
-],
-[
-"Buenos días con barra<A>Barra</A>",
-1
-],
-[
 "Curl femoral tumbado<A>Máquina</A>",
+1
+],
+[
+"Volteo de neumático<A>Sin material</A>",
+1
+],
+[
+"Enviar rutina",
+1
+],
+[
+"WhatsApp",
+1
+],
+[
+"Copiar enlace",
+1
+],
+[
+"Imprimir",
+1
+],
+[
+"Una nota para quien la reciba (opcional)",
+1
+],
+[
+"Tu nombre (opcional)",
+1
+],
+[
+"Quien la abra ve los ejercicios y puede copiarla.",
+1
+],
+[
+"Tus pesos y tu cuenta no van.",
+1
+],
+[
+"Quien la abra ve los ejercicios y puede copiarla. Tus pesos y tu cuenta no van.",
 1
 ],
 [
@@ -9880,7 +13192,7 @@
 1
 ],
 [
-"Calentamiento · Press de pecho en máquina",
+"Calentamiento · Press banca agarre ancho",
 1
 ],
 [
@@ -9900,7 +13212,7 @@
 1
 ],
 [
-"“El presente es lo único de lo que un hombre puede ser privado, porque es lo único que tiene.”<A>Marco Aurelio</A>",
+"“El hombre conquista al mundo conquistándose a sí mismo.”<A>Zenón de Citio</A>",
 1
 ],
 [
@@ -9936,11 +13248,23 @@
 1
 ],
 [
-"Por debajo del rango orientativo: Tríceps, Abdominales.",
+"Sin peso muerto, remo con barra ni sentadilla con barra.",
 1
 ],
 [
-"Por debajo del rango orientativo: Tríceps, Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
+"Tres días sin peso muerto pesado, remo con barra ni sentadilla con barra.",
+1
+],
+[
+"Por debajo del rango orientativo: Bíceps, Tríceps, Femoral, Abdominales.",
+1
+],
+[
+"Por debajo del rango orientativo: Pecho, Bíceps, Tríceps, Femoral, Abdominales.",
+1
+],
+[
+"Por debajo del rango orientativo: Pecho, Bíceps, Tríceps, Femoral, Abdominales. Suma una serie aquí y allá o añade un ejercicio.",
 1
 ],
 [
@@ -9972,6 +13296,10 @@
 1
 ],
 [
+"Quitar «Intervalos»",
+1
+],
+[
 "Sin ejercicios.",
 1
 ],
@@ -9984,31 +13312,7 @@
 1
 ],
 [
-"Solo peso corporal",
-1
-],
-[
-"Tres días con flexiones, dominadas, sentadillas a una pierna y core.",
-1
-],
-[
 "Calistenia · Empezando",
-1
-],
-[
-"Calistenia empuje",
-1
-],
-[
-"tirón",
-1
-],
-[
-"pierna",
-1
-],
-[
-"Calistenia empuje · tirón · pierna",
 1
 ],
 [
@@ -10016,99 +13320,23 @@
 1
 ],
 [
-"Glúteo y pierna",
-1
-],
-[
-"Glúteo y pierna · {n} días",
-1
-],
-[
-"Tres días con el glúteo como protagonista: empuje de cadera, bisagra y trabajo unilateral, más un poco de torso.",
-1
-],
-[
-"Calistenia progresiva",
-1
-],
-[
 "Tres días con tu peso corporal, con progresiones claras: de flexiones a fondos, de remo invertido a dominadas, de sentadilla a pistol.",
 1
 ],
 [
-"Push / Pull / Legs",
+"Tres días: dos centrados y uno que lo repasa todo.",
 1
 ],
 [
-"División clásica en empuje, tirón y pierna.",
+"Cada músculo una vez por semana, en sesiones largas.",
 1
 ],
 [
-"{n}-{n} días por semana.",
+"Todo guiado: te sientas, ajustas el peso y a entrenar.",
 1
 ],
 [
-"División clásica en empuje, tirón y pierna. {n}-{n} días por semana.",
-1
-],
-[
-"Calistenia — Iniciación",
-1
-],
-[
-"Sin material.",
-1
-],
-[
-"Ideal para empezar usando peso corporal.",
-1
-],
-[
-"Sin material. Ideal para empezar usando peso corporal.",
-1
-],
-[
-"Calistenia — Avanzado",
-1
-],
-[
-"Variaciones más exigentes con peso corporal.",
-1
-],
-[
-"Requiere base previa.",
-1
-],
-[
-"Variaciones más exigentes con peso corporal. Requiere base previa.",
-1
-],
-[
-"Mancuernas en casa — Full Body",
-1
-],
-[
-"Rutina completa con un par de mancuernas.",
-1
-],
-[
-"{n} días/semana.",
-1
-],
-[
-"Rutina completa con un par de mancuernas. {n} días/semana.",
-1
-],
-[
-"Cuerpo completo A",
-1
-],
-[
-"Cuerpo completo B",
-1
-],
-[
-"Cuerpo completo C",
+"Lo que más cunde cuando no hay tiempo.",
 1
 ],
 [
@@ -10185,6 +13413,18 @@
 ],
 [
 "Ya funcionan.",
+1
+],
+[
+"La app, de verdad",
+1
+],
+[
+"La sección La app enseña capturas reales de Nefralis dentro de un móvil, en vez de una recreación.",
+1
+],
+[
+"Las funciones van en un índice numerado: eliges una y el móvil cambia de pantalla; en el teléfono también puedes deslizar.",
 1
 ],
 [
@@ -11912,11 +15152,7 @@
 1
 ],
 [
-"Borrar",
-1
-],
-[
-"Press de pecho en máquina {n}×{n}, {n}",
+"Press banca agarre ancho {n}×{n}, {n}",
 1
 ],
 [
@@ -12036,31 +15272,11 @@
 1
 ],
 [
-"Escalón {n} de {n}: Iniciado",
-1
-],
-[
-"Siguiente: <A>Aprendiz</A>, a {n} kg de {n}RM",
-1
-],
-[
-"“Es preferible saber alguna cosa perfectamente que saber muchas superficialmente.”<A>Séneca</A>",
+"“Los buenos hombres son mejores que los grandes.”<A>Catón el Joven</A>",
 1
 ],
 [
 "Repetición",
-1
-],
-[
-"La última vez: {n} repeticiones.",
-1
-],
-[
-"Busca una más en alguna serie.",
-1
-],
-[
-"La última vez: {n} repeticiones. Busca una más en alguna serie.",
 1
 ],
 [
@@ -12088,11 +15304,11 @@
 1
 ],
 [
-"Tu mejor {n}RM estimado: <A>sin registros todavía</A>.",
+"Tu mejor {n}RM estimado: <A>{n} kg</A>.",
 1
 ],
 [
-"Press banca con barra. Tu mejor {n}RM estimado: <A>sin registros todavía</A>.",
+"Press banca con barra. Tu mejor {n}RM estimado: <A>{n} kg</A>.",
 1
 ],
 [
@@ -12109,42 +15325,6 @@
 ],
 [
 "Barra en trapecio. Baja hasta cadera bajo rodilla.",
-1
-],
-[
-"Barra apoyada en el trapecio, no en el cuello.",
-1
-],
-[
-"Pies a la anchura de los hombros, puntas ligeramente hacia fuera.",
-1
-],
-[
-"Coge aire y aprieta el abdomen antes de bajar.",
-1
-],
-[
-"Baja rompiendo cadera y rodilla a la vez, el peso repartido en todo el pie.",
-1
-],
-[
-"Rodillas siguiendo la dirección de las puntas de los pies.",
-1
-],
-[
-"Sube empujando el suelo, sin adelantar la cadera antes que el pecho.",
-1
-],
-[
-"Que las rodillas se metan hacia dentro al subir.",
-1
-],
-[
-"Levantarse primero de cadera y dejar el pecho abajo.",
-1
-],
-[
-"Perder la tensión abdominal a mitad de la subida.",
 1
 ],
 [
@@ -12436,6 +15616,14 @@
 1
 ],
 [
+"Cardio · Peso corporal",
+1
+],
+[
+"Aductores · Peso corporal",
+1
+],
+[
 "Semana {n}: Mitad de series y RIR {n}–{n}.",
 1
 ],
@@ -12452,207 +15640,7 @@
 1
 ],
 [
-"<A>Correcto.</A> Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso entre estímulo y recuperación.",
-1
-],
-[
-"¿En qué consiste una semana de descarga?",
-1
-],
-[
-"No entrenar nada",
-1
-],
-[
-"Mitad de series y RIR {n}–{n}, con los mismos ejercicios",
-1
-],
-[
-"El doble de series",
-1
-],
-[
-"Cambiar todos los ejercicios",
-1
-],
-[
-"<A>No exactamente.</A> Bajas para volver a subir: muchas veces la semana siguiente trae marcas nuevas.",
-1
-],
-[
-"¿Cuánto descansar entre series de un básico pesado?",
-1
-],
-[
-"{n}–{n} minutos",
-1
-],
-[
-"{n} minutos",
-1
-],
-[
-"{n} segundos",
-1
-],
-[
-"No hace falta descansar",
-1
-],
-[
-"<A>Correcto.</A> Descansar poco reduce las repeticiones de la siguiente serie.",
-1
-],
-[
-"En básicos pesados, {n}–{n} minutos es lo habitual.",
-1
-],
-[
-"<A>Correcto.</A> Descansar poco reduce las repeticiones de la siguiente serie. En básicos pesados, {n}–{n} minutos es lo habitual.",
-1
-],
-[
-"¿Qué frecuencia por músculo es un buen punto de partida?",
-1
-],
-[
-"Todos los días",
-1
-],
-[
-"Una vez cada dos semanas",
-1
-],
-[
-"Dos veces por semana",
-1
-],
-[
-"Una vez al mes",
-1
-],
-[
-"<A>No exactamente.</A> Con el mismo volumen, repartirlo en dos o más sesiones ayuda a que cada sesión sea de calidad.",
-1
-],
-[
-"¿Qué significa terminar una serie con RIR {n}?",
-1
-],
-[
-"Que has llegado al fallo dos veces",
-1
-],
-[
-"Que has descansado dos minutos",
-1
-],
-[
-"Que te quedaban unas dos repeticiones con buena técnica",
-1
-],
-[
-"Que has hecho dos series",
-1
-],
-[
-"<A>No exactamente.</A> RIR son las repeticiones en reserva: las que podrías haber hecho con buena técnica al terminar la serie.",
-1
-],
-[
-"¿A partir de qué cantidad de proteína al día suele estabilizarse el beneficio para ganar músculo?",
-1
-],
-[
-"No importa la proteína",
-1
-],
-[
-"Alrededor de {n} g por kilo, con margen hasta unos {n}",
-1
-],
-[
-"<A>No exactamente.</A> Repartida en tres o cuatro comidas.",
-1
-],
-[
-"No sustituye el consejo de un dietista-nutricionista.",
-1
-],
-[
-"<A>No exactamente.</A> Repartida en tres o cuatro comidas. No sustituye el consejo de un dietista-nutricionista.",
-1
-],
-[
-"Con la doble progresión, ¿cuándo subes el peso?",
-1
-],
-[
-"Cada sesión, pase lo que pase",
-1
-],
-[
-"Cuando cambias de rutina",
-1
-],
-[
-"Cuando tienes agujetas",
-1
-],
-[
-"Cuando completas todas las series en lo alto del rango",
-1
-],
-[
 "<A>No exactamente.</A> Primero subes repeticiones dentro del rango; al llegar arriba en todas las series, subes el peso y vuelves abajo.",
-1
-],
-[
-"¿Cómo calcula Nefralis el {n}RM estimado?",
-1
-],
-[
-"Con una prueba máxima obligatoria",
-1
-],
-[
-"Con la media de Epley y Brzycki, solo con series de {n} a {n} repeticiones",
-1
-],
-[
-"Con la serie más larga",
-1
-],
-[
-"Con el peso corporal",
-1
-],
-[
-"<A>No exactamente.</A> Por eso una serie de {n} kg × {n} puede ser récord aunque tengas {n} kg × {n}.",
-1
-],
-[
-"¿Las agujetas demuestran que el entrenamiento ha funcionado?",
-1
-],
-[
-"Sí, siempre",
-1
-],
-[
-"No: pueden aparecer con un estímulo nuevo y su ausencia no significa que no haya servido",
-1
-],
-[
-"Solo si duran tres días",
-1
-],
-[
-"Solo en pierna",
-1
-],
-[
-"<A>No exactamente.</A> El progreso se ve en rendimiento, carga, técnica y tendencia durante semanas, no en el dolor del día siguiente.",
 1
 ],
 [
@@ -12668,10 +15656,6 @@
 1
 ],
 [
-"Ver resultado",
-1
-],
-[
 "<A>No exactamente.</A> Más series tienden a dar más hipertrofia, con rendimientos decrecientes.",
 1
 ],
@@ -12681,6 +15665,210 @@
 ],
 [
 "<A>No exactamente.</A> Más series tienden a dar más hipertrofia, con rendimientos decrecientes. Los principiantes progresan con bastante menos.",
+1
+],
+[
+"¿Cómo calcula Nefralis el {n}RM estimado?",
+1
+],
+[
+"Con la media de Epley y Brzycki, solo con series de {n} a {n} repeticiones",
+1
+],
+[
+"Con el peso corporal",
+1
+],
+[
+"Con la serie más larga",
+1
+],
+[
+"Con una prueba máxima obligatoria",
+1
+],
+[
+"{n} acierto",
+1
+],
+[
+"<A>Correcto.</A> Por eso una serie de {n} kg × {n} puede ser récord aunque tengas {n} kg × {n}.",
+1
+],
+[
+"¿En qué consiste una semana de descarga?",
+1
+],
+[
+"Mitad de series y RIR {n}–{n}, con los mismos ejercicios",
+1
+],
+[
+"Cambiar todos los ejercicios",
+1
+],
+[
+"No entrenar nada",
+1
+],
+[
+"El doble de series",
+1
+],
+[
+"<A>Correcto.</A> Bajas para volver a subir: muchas veces la semana siguiente trae marcas nuevas.",
+1
+],
+[
+"¿Qué significa terminar una serie con RIR {n}?",
+1
+],
+[
+"Que has descansado dos minutos",
+1
+],
+[
+"Que has llegado al fallo dos veces",
+1
+],
+[
+"Que has hecho dos series",
+1
+],
+[
+"Que te quedaban unas dos repeticiones con buena técnica",
+1
+],
+[
+"<A>No exactamente.</A> RIR son las repeticiones en reserva: las que podrías haber hecho con buena técnica al terminar la serie.",
+1
+],
+[
+"¿Qué ha encontrado una revisión sobre entrenar al fallo frente a quedarse cerca?",
+1
+],
+[
+"Que no hay diferencias globales significativas, y el fallo cuesta más recuperarse",
+1
+],
+[
+"Que el fallo es peligroso siempre",
+1
+],
+[
+"Que el fallo da el doble de músculo",
+1
+],
+[
+"Que quedarse lejos del fallo es mejor",
+1
+],
+[
+"<A>Correcto.</A> Quedarse a {n}–{n} repeticiones del fallo suele ser un buen compromiso entre estímulo y recuperación.",
+1
+],
+[
+"¿Las agujetas demuestran que el entrenamiento ha funcionado?",
+1
+],
+[
+"Solo si duran tres días",
+1
+],
+[
+"No: pueden aparecer con un estímulo nuevo y su ausencia no significa que no haya servido",
+1
+],
+[
+"Sí, siempre",
+1
+],
+[
+"Solo en pierna",
+1
+],
+[
+"<A>No exactamente.</A> El progreso se ve en rendimiento, carga, técnica y tendencia durante semanas, no en el dolor del día siguiente.",
+1
+],
+[
+"¿Cuánto descansar entre series de un básico pesado?",
+1
+],
+[
+"{n} segundos",
+1
+],
+[
+"{n}–{n} minutos",
+1
+],
+[
+"No hace falta descansar",
+1
+],
+[
+"<A>No exactamente.</A> Descansar poco reduce las repeticiones de la siguiente serie.",
+1
+],
+[
+"En básicos pesados, {n}–{n} minutos es lo habitual.",
+1
+],
+[
+"<A>No exactamente.</A> Descansar poco reduce las repeticiones de la siguiente serie. En básicos pesados, {n}–{n} minutos es lo habitual.",
+1
+],
+[
+"¿Qué frecuencia por músculo es un buen punto de partida?",
+1
+],
+[
+"Dos veces por semana",
+1
+],
+[
+"Todos los días",
+1
+],
+[
+"Una vez cada dos semanas",
+1
+],
+[
+"Una vez al mes",
+1
+],
+[
+"<A>Correcto.</A> Con el mismo volumen, repartirlo en dos o más sesiones ayuda a que cada sesión sea de calidad.",
+1
+],
+[
+"¿A partir de qué cantidad de proteína al día suele estabilizarse el beneficio para ganar músculo?",
+1
+],
+[
+"Alrededor de {n} g por kilo, con margen hasta unos {n}",
+1
+],
+[
+"No importa la proteína",
+1
+],
+[
+"Ver resultado",
+1
+],
+[
+"<A>Correcto.</A> Repartida en tres o cuatro comidas.",
+1
+],
+[
+"No sustituye el consejo de un dietista-nutricionista.",
+1
+],
+[
+"<A>Correcto.</A> Repartida en tres o cuatro comidas. No sustituye el consejo de un dietista-nutricionista.",
 1
 ],
 [
@@ -12700,7 +15888,7 @@
 1
 ],
 [
-"“Al nacer empezamos a morir, y el final depende del principio.”<A>Marco Manilio</A>",
+"“Es preferible saber alguna cosa perfectamente que saber muchas superficialmente.”<A>Séneca</A>",
 1
 ],
 [
@@ -12940,15 +16128,27 @@
 1
 ],
 [
-"Dulces, bebidas y otros",
+"Platos caseros",
 1
 ],
 [
-"Platos españoles",
+"Cocina del mundo",
 1
 ],
 [
 "Comida rápida y preparados",
+1
+],
+[
+"Dulces y postres",
+1
+],
+[
+"Bebidas",
+1
+],
+[
+"Salsas, especias y otros",
 1
 ],
 [
@@ -12964,99 +16164,59 @@
 1
 ],
 [
+"· Fuente: USDA FoodData Central",
+1
+],
+[
 "{n} alimentos",
 1
 ],
 [
-"Proteína en polvo",
+"Añadir proteína en polvo",
 1
 ],
 [
-"Añadir proteína en polvo al plato",
+"Añadir bacon",
 1
 ],
 [
-"Bacon",
+"Añadir sepia",
 1
 ],
 [
-"Añadir bacon al plato",
+"Añadir pechuga de pollo",
 1
 ],
 [
-"Sepia",
+"Añadir semillas de calabaza",
 1
 ],
 [
-"Añadir sepia al plato",
+"Añadir pavo",
 1
 ],
 [
-"Añadir pechuga de pollo al plato",
+"Añadir cordero",
 1
 ],
 [
-"Semillas de calabaza",
+"Añadir atún fresco",
 1
 ],
 [
-"Añadir semillas de calabaza al plato",
+"Añadir pulpo",
 1
 ],
 [
-"Pavo",
+"Añadir filete de ternera",
 1
 ],
 [
-"Añadir pavo al plato",
+"Añadir atún en aceite",
 1
 ],
 [
-"Cordero",
-1
-],
-[
-"Añadir cordero al plato",
-1
-],
-[
-"Atún fresco",
-1
-],
-[
-"Añadir atún fresco al plato",
-1
-],
-[
-"Pulpo",
-1
-],
-[
-"Añadir pulpo al plato",
-1
-],
-[
-"Filete de ternera",
-1
-],
-[
-"Añadir filete de ternera al plato",
-1
-],
-[
-"Atún en aceite",
-1
-],
-[
-"Añadir atún en aceite al plato",
-1
-],
-[
-"Hígado de ternera",
-1
-],
-[
-"Añadir hígado de ternera al plato",
+"Añadir hígado de ternera",
 1
 ],
 [
@@ -13072,6 +16232,10 @@
 1
 ],
 [
+"Quitar «Pierna y potencia»",
+1
+],
+[
 "Subir «Tren superior»",
 1
 ],
@@ -13080,11 +16244,19 @@
 1
 ],
 [
+"Quitar «Tren superior»",
+1
+],
+[
 "Subir «Cuerpo completo»",
 1
 ],
 [
 "Bajar «Cuerpo completo»",
+1
+],
+[
+"Quitar «Cuerpo completo»",
 1
 ],
 [
@@ -13456,10 +16628,6 @@
 1
 ],
 [
-"Swing con kettlebell a una mano",
-1
-],
-[
 "Una zancada elástica que gasta menos",
 1
 ],
@@ -13569,10 +16737,6 @@
 ],
 [
 "Fuerza al menos dos días antes del partido y lejos de los entrenamientos más duros de salto.",
-1
-],
-[
-"Giro ruso con mancuerna",
 1
 ],
 [

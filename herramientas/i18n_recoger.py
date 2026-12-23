@@ -15,7 +15,7 @@ i18n = open(os.path.join(web, 'assets', 'i18n.js'), encoding='utf8').read()
 s = s.replace('window.__NEF_LANG=l;', 'window.__NEF_LANG="xx";', 1)   # como otro idioma: los títulos no se trocean por palabras
 s = re.sub(r'<script src="assets/i18n\.js[^"]*" defer></script>', lambda m: '<script>' + i18n + '</script>', s, count=1)
 s = re.sub(r'<script src="assets/app\.js[^"]*" defer></script>', lambda m: '<script>' + app + '</script>', s, count=1)
-s = s.replace('/* ═════════════ Arranque', 'window.__gen=generarRutina;window.__appADia=appADia;window.__PL=PLANES;window.__E=()=>E;window.__guardar=guardar;window.__rdp=rutinaDePlan;window.__CATID=CATID;window.__ATL=ATL;window.__planAtleta=planAtleta;window.__pintarAtletas=pintarAtletas;window.SPLITS_T=d=>(SPLITS[d]||[]).map(x=>x.id);try{localStorage.clear()}catch(e){}\n/* ═════════════ Arranque', 1)
+s = s.replace('/* ═════════════ Arranque', 'window.__gen=generarRutina;window.__irSub=irSub;window.__cfgPedido=cfgPedido;window.__appADia=appADia;window.__PL=PLANES;window.__E=()=>E;window.__guardar=guardar;window.__rdp=rutinaDePlan;window.__CATID=CATID;window.__ATL=ATL;window.__planAtleta=planAtleta;window.__pintarAtletas=pintarAtletas;window.SPLITS_T=d=>(SPLITS[d]||[]).map(x=>x.id);try{localStorage.clear()}catch(e){}\n/* ═════════════ Arranque', 1)
 pre = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.__err=[];addEventListener("error",e=>__err.push(e.message));history.pushState=function(){};history.back=function(){}</script></head><body>'
 t = open(os.path.join(d, 'test_flujo.js'), encoding='utf8').read()
 extra = r'''

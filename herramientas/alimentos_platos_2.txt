@@ -1,0 +1,201 @@
+# mismo formato que alimentos_platos_1.txt
+## Cocina del mundo
+sushi | nigiri,piezas de sushi | Sushi, NFS | 30 | sushi | sushi | sushi | sushi | Sushi
+sushi de salmón | maki de salmón,nigiri de salmón | Sushi roll, salmon | 30 | salmon sushi | sushi de salmão | sushi au saumon | sushi al salmone | Lachs-Sushi
+sushi de atún | maki de atún | Sushi roll tuna | 30 | tuna sushi | sushi de atum | sushi au thon | sushi al tonno | Thunfisch-Sushi
+california roll | uramaki,rollo california | Sushi roll, California | 30 | California roll | california roll | california roll | california roll | California Roll
+ramen | sopa ramen | Ramen bowl, NFS | r500 | ramen | ramen | ramen | ramen | Ramen
+ramen de pollo | | Ramen bowl with chicken | r500 | chicken ramen | ramen de frango | ramen au poulet | ramen di pollo | Hähnchen-Ramen
+fideos instantáneos | noodles instantáneos,yatekomo,sopa maruchan | Soup, ramen noodles, water added | r300 | instant noodles | noodles instantâneos | nouilles instantanées | noodles istantanei | Instantnudeln
+sopa miso | sopa de miso | Soup, miso or tofu | r240 | miso soup | sopa de miso | soupe miso | zuppa di miso | Misosuppe
+gyozas | gyoza,empanadillas chinas,dumplings,jiaozi | Wonton, dumpling or pot sticker, steamed | 30 | gyoza | gyoza | gyoza | gyoza | Gyoza
+gyozas fritas | wonton frito,empanadillas chinas fritas | Wonton, dumpling or pot sticker, fried | 20 | fried dumplings | gyoza fritos | raviolis chinois frits | ravioli cinesi fritti | gebratene Teigtaschen
+tempura de verduras | tempura | Vegetable tempura | r150 | vegetable tempura | tempura de legumes | tempura de légumes | tempura di verdure | Gemüse-Tempura
+pollo teriyaki | | Chicken or turkey with teriyaki | r200 | teriyaki chicken | frango teriyaki | poulet teriyaki | pollo teriyaki | Teriyaki-Hähnchen
+rollito de primavera | rollitos de primavera,spring roll,lumpia | Egg roll, meatless | u | spring roll | rolinho primavera | rouleau de printemps | involtino primavera | Frühlingsrolle
+fideos chinos salteados | tallarines chinos,chow mein,lo mein,noodles | Lo mein, NFS | r250 | stir-fried noodles | noodles salteados | nouilles sautées | noodles saltati | gebratene Nudeln
+fideos con pollo | tallarines con pollo,noodles con pollo | Lo mein, with chicken | r300 | chicken noodles | noodles com frango | nouilles au poulet | noodles con pollo | Nudeln mit Hähnchen
+fideos con gambas | tallarines con gambas | Lo mein, with shrimp | r300 | shrimp noodles | noodles com camarão | nouilles aux crevettes | noodles con gamberi | Nudeln mit Garnelen
+pollo kung pao | pollo picante chino | Kung pao chicken | r250 | kung pao chicken | frango kung pao | poulet kung pao | pollo kung pao | Kung-Pao-Hähnchen
+pollo con almendras | pollo a las almendras | Almond chicken | r250 | almond chicken | frango com amêndoas | poulet aux amandes | pollo alle mandorle | Mandelhähnchen
+pollo a la naranja | | Orange chicken | r250 | orange chicken | frango com laranja | poulet à l'orange | pollo all'arancia | Orangen-Hähnchen
+ternera con brócoli | | Beef and broccoli | r250 | beef and broccoli | carne com brócolos | bœuf aux brocolis | manzo con broccoli | Rindfleisch mit Brokkoli
+pan bao | bao | Bao bun | u | bao bun | pão bao | bao | bao | Bao-Brötchen
+pad thai | | Pad Thai, NFS | r300 | pad thai | pad thai | pad thaï | pad thai | Pad Thai
+pad thai con pollo | pad thai de pollo | Pad Thai with chicken | r300 | chicken pad thai | pad thai de frango | pad thaï au poulet | pad thai con pollo | Pad Thai mit Hähnchen
+bibimbap | | Bibimbap, Korean | r400 | bibimbap | bibimbap | bibimbap | bibimbap | Bibimbap
+kimchi | | Kimchi | r75 | kimchi | kimchi | kimchi | kimchi | Kimchi
+curry de ternera | | Beef curry | r250 | beef curry | caril de carne | curry de bœuf | curry di manzo | Rindercurry
+curry de verduras | curry vegetal | Vegetable curry | r250 | vegetable curry | caril de legumes | curry de légumes | curry di verdure | Gemüsecurry
+curry de lentejas | dal con curry | Lentil curry | r250 | lentil curry | caril de lentilhas | curry de lentilles | curry di lenticchie | Linsencurry
+pollo al curry con arroz | arroz con pollo al curry,chicken curry con arroz | Chicken curry with rice | r350 | chicken curry with rice | caril de frango com arroz | curry de poulet au riz | pollo al curry con riso | Hähnchencurry mit Reis
+curry de garbanzos | chana masala,garbanzos al curry | Channa Saag | r250 | chickpea curry | caril de grão-de-bico | curry de pois chiches | curry di ceci | Kichererbsencurry
+palak paneer | espinacas con queso indio | Palak Paneer | r250 | palak paneer | palak paneer | palak paneer | palak paneer | Palak Paneer
+dal | dhal,lentejas indias | Dal | r200 | dal | dal | dal | dal | Dal
+biryani de pollo | arroz biryani | Biryani with chicken | r300 | chicken biryani | biryani de frango | biryani au poulet | biryani di pollo | Hähnchen-Biryani
+samosa | samosas | Samosa | u | samosa | chamuça | samoussa | samosa | Samosa
+pan naan | naan | Bread, naan | u | naan bread | pão naan | pain naan | pane naan | Naan-Brot
+kebab en pan | kebab,döner,doner kebab,dürüm,shawarma,durum | Gyro sandwich | r350 | doner kebab | kebab no pão | kebab | kebab nel pane | Döner Kebab
+bocadillo de falafel | falafel en pita,pita de falafel | Falafel sandwich | u | falafel sandwich | sanduíche de falafel | sandwich aux falafels | panino con falafel | Falafel-Sandwich
+tabulé | tabbouleh,taboulé,ensalada de cuscús | Tabbouleh | r160 | tabbouleh | tabule | taboulé | tabbouleh | Taboulé
+hojas de parra rellenas | dolmas,dolmades | Grape leaves stuffed with rice | u | stuffed grape leaves | folhas de videira recheadas | feuilles de vigne farcies | foglie di vite ripiene | gefüllte Weinblätter
+baba ganoush | paté de berenjena,crema de berenjena | Eggplant dip | r60 | baba ganoush | baba ganoush | caviar d'aubergine | baba ganoush | Auberginencreme
+tzatziki | salsa de yogur y pepino | Tzatziki dip | r60 | tzatziki | tzatziki | tzatziki | tzatziki | Tsatsiki
+ensalada griega | | Greek Salad, no dressing | r250 | Greek salad | salada grega | salade grecque | insalata greca | griechischer Salat
+burrito | burrito de carne | Burrito, beef, cheese | u | burrito | burrito | burrito | burrito | Burrito
+burrito de pollo | | Burrito, chicken, cheese | u | chicken burrito | burrito de frango | burrito au poulet | burrito di pollo | Hähnchen-Burrito
+bol de burrito | burrito bowl,bowl mexicano,poke mexicano | Burrito bowl, NFS | r400 | burrito bowl | burrito bowl | burrito bowl | burrito bowl | Burrito-Bowl
+fajitas de pollo | fajita,fajitas | Fajita, chicken | 95 | chicken fajita | fajita de frango | fajita au poulet | fajita di pollo | Hähnchen-Fajita
+enchiladas | enchilada | Enchilada, NFS | u | enchilada | enchilada | enchilada | enchilada | Enchilada
+taco de pescado | tacos de pescado | Taco, fish | u | fish taco | taco de peixe | taco au poisson | taco di pesce | Fisch-Taco
+chilaquiles | | Chilaquiles | r230 | chilaquiles | chilaquiles | chilaquiles | chilaquiles | Chilaquiles
+huevos rancheros | | Huevos rancheros | r200 | huevos rancheros | ovos rancheiros | huevos rancheros | uova alla ranchera | Huevos rancheros
+tamales | tamal | Tamale, NFS | u | tamale | tamale | tamale | tamale | Tamale
+guacamole | | Guacamole, NFS | r60 | guacamole | guacamole | guacamole | guacamole | Guacamole
+chili con carne | chile con carne,chili | Chili with meat and beans | r250 | chilli con carne | chili com carne | chili con carne | chili con carne | Chili con Carne
+arepa | arepas | Restaurant, Latino, arepa (unleavened cornmeal bread) | u | arepa | arepa | arepa | arepa | Arepa
+pupusa | pupusas | Pupusa, with beans | u | pupusa | pupusa | pupusa | pupusa | Pupusa
+ceviche | cebiche | Ceviche | r200 | ceviche | ceviche | ceviche | ceviche | Ceviche
+empanada de carne | empanadas,empanadillas,empanada argentina,empanada criolla | Empanada, beef | u | beef empanada | empanada de carne | empanada à la viande | empanada di carne | Empanada mit Fleisch
+empanada de pollo | | Empanada, chicken | u | chicken empanada | empanada de frango | empanada au poulet | empanada di pollo | Empanada mit Hähnchen
+arroz con frijoles negros | moros y cristianos,gallo pinto,arroz con judías | Black beans and white rice | r250 | black beans and rice | arroz com feijão preto | riz aux haricots noirs | riso e fagioli neri | Reis mit schwarzen Bohnen
+arroz con frijoles rojos | arroz con porotos | Kidney beans and white rice | r250 | red beans and rice | arroz com feijão | riz aux haricots rouges | riso e fagioli rossi | Reis mit Kidneybohnen
+jambalaya | arroz cajún | Jambalaya with meat and rice | r250 | jambalaya | jambalaya | jambalaya | jambalaya | Jambalaya
+tostones | patacones,plátano frito | Plantains, green, fried | r100 | fried plantain | banana-da-terra frita | banane plantain frite | platano fritto | gebratene Kochbanane
+espaguetis con tomate | pasta con tomate,espaguetis al pomodoro | Pasta with tomato-based sauce, home recipe | r250 | spaghetti with tomato sauce | esparguete com tomate | spaghettis sauce tomate | spaghetti al pomodoro | Spaghetti mit Tomatensauce
+pasta con carne y tomate | espaguetis con albóndigas,pasta con albóndigas | Pasta with tomato-based sauce and meat, home recipe | r300 | pasta with meat sauce | massa com carne | pâtes à la viande | pasta con carne | Nudeln mit Fleischsauce
+pasta con nata | pasta alfredo,fettuccine alfredo,espaguetis con nata | Pasta with cream sauce, home recipe | r250 | pasta Alfredo | massa com natas | pâtes à la crème | pasta alla panna | Nudeln in Sahnesauce
+pasta con pollo y nata | pasta alfredo con pollo | Pasta with cream sauce and poultry, home recipe | r300 | creamy chicken pasta | massa com frango e natas | pâtes au poulet et à la crème | pasta con pollo e panna | Nudeln mit Hähnchen-Sahnesauce
+pasta con marisco y nata | pasta con gambas y nata | Pasta with cream sauce and seafood, home recipe | r300 | creamy seafood pasta | massa com marisco | pâtes aux fruits de mer | pasta ai frutti di mare | Nudeln mit Meeresfrüchten
+lasaña vegetal | lasaña de verduras,lasaña de espinacas | Lasagna, meatless, with vegetables | r250 | vegetable lasagne | lasanha de legumes | lasagnes aux légumes | lasagne alle verdure | Gemüselasagne
+raviolis de carne con tomate | ravioli,raviolis | Ravioli, NS as to filling, with tomato sauce | r250 | ravioli with tomato sauce | ravioli com tomate | raviolis à la tomate | ravioli al pomodoro | Ravioli mit Tomatensauce
+tortellini de queso | tortellini,tortelini | Tortellini, cheese-filled, no sauce | r200 | cheese tortellini | tortellini de queijo | tortellinis au fromage | tortellini al formaggio | Käse-Tortellini
+ñoquis | gnocchi,ñoquis de patata | Gnocchi, potato | r200 | gnocchi | nhoque | gnocchis | gnocchi | Gnocchi
+focaccia | | Focaccia, Italian, plain | r80 | focaccia | focaccia | focaccia | focaccia | Focaccia
+bruschetta | | Bruschetta | u | bruschetta | bruschetta | bruschetta | bruschetta | Bruschetta
+ratatouille | | Ratatouille | r200 | ratatouille | ratatouille | ratatouille | ratatouille | Ratatouille
+fondue de queso | | Cheese fondue | r100 | cheese fondue | fondue de queijo | fondue savoyarde | fonduta di formaggio | Käsefondue
+strogonoff de ternera | stroganoff,ternera strogonoff | Beef stroganoff | r250 | beef stroganoff | estrogonofe de carne | bœuf Stroganoff | manzo alla Stroganoff | Boeuf Stroganoff
+pastel de carne | shepherd's pie,cottage pie,pastel de papa | Shepherd's pie | r250 | shepherd's pie | empadão de carne | hachis parmentier | tortino di carne e patate | Shepherd's Pie
+steak tartar | tartar de ternera | Steak tartare | r120 | steak tartare | bife tártaro | steak tartare | tartare di manzo | Tatar
+pierogi | | Pierogi | u | pierogi | pierogi | pierogi | pierogi | Pierogi
+pastel de pollo | pot pie | Pot pie, chicken | r250 | chicken pot pie | empada de frango | tourte au poulet | pasticcio di pollo | Hähnchenpastete
+## Platos caseros
+sopa de pollo | caldo con pollo,sopa de pollo con arroz | Soup, chicken | r240 | chicken soup | canja de galinha | soupe de poulet | zuppa di pollo | Hühnersuppe
+sopa de verduras | sopa minestrone,minestrone | Soup, vegetable | r240 | vegetable soup | sopa de legumes | soupe de légumes | minestrone | Gemüsesuppe
+sopa de lentejas | crema de lentejas | Soup, lentil | r240 | lentil soup | sopa de lentilhas | soupe de lentilles | zuppa di lenticchie | Linsensuppe
+sopa de cebolla |  | Soup, French onion | r240 | onion soup | sopa de cebola | soupe à l'oignon | zuppa di cipolle | Zwiebelsuppe
+crema de patata | vichyssoise,crema de puerros | Soup, potato | r240 | potato soup | creme de batata | velouté de pommes de terre | crema di patate | Kartoffelsuppe
+crema de brócoli con queso | crema de brócoli | Soup, broccoli cheese | r240 | broccoli cheese soup | creme de brócolos com queijo | velouté de brocoli au fromage | crema di broccoli al formaggio | Brokkoli-Käse-Suppe
+paella de marisco | arroz con marisco | Paella with seafood | r300 | seafood paella | paelha de marisco | paella aux fruits de mer | paella di pesce | Paella mit Meeresfrüchten
+pimientos rellenos de carne | pimientos rellenos | Stuffed pepper, with rice and meat | 149 | stuffed peppers | pimentos recheados | poivrons farcis | peperoni ripieni | gefüllte Paprika
+huevos rellenos | huevo relleno | Egg, deviled | u | devilled eggs | ovos recheados | œufs mimosa | uova ripiene | gefüllte Eier
+huevos benedictinos | huevos benedict | Egg, Benedict | u | eggs Benedict | ovos Benedict | œufs Bénédicte | uova alla Benedict | Eier Benedict
+pastel de cangrejo | croqueta de cangrejo | Crab, cake | u | crab cake | bolinho de caranguejo | galette de crabe | tortino di granchio | Krabbenküchlein
+## Carnes y aves
+pechuga de pollo empanada | milanesa de pollo,filete de pollo empanado | Chicken breast, baked, coated, skin / coating eaten | r130 | breaded chicken breast | peito de frango panado | escalope de poulet panée | petto di pollo impanato | panierte Hähnchenbrust
+pollo asado sin piel | pollo a l'ast sin piel | Chicken breast, rotisserie, skin not eaten | r130 | roast chicken without skin | frango assado sem pele | poulet rôti sans peau | pollo arrosto senza pelle | Brathähnchen ohne Haut
+contramuslo de pollo | contramuslos de pollo | Chicken thigh, baked, broiled, or roasted, skin not eaten, from raw | u | chicken thigh, skinless | sobrecoxa de frango | haut de cuisse de poulet | sovracoscia di pollo | Hähnchenoberkeule
+bistec de ternera | bistec,churrasco,chuleta de ternera,bife | Beef, steak, NFS | r170 | beef steak | bife de vaca | steak de bœuf | bistecca di manzo | Rindersteak
+panceta cruda | tocino,panceta de cerdo | Pork, fresh, belly, raw | r100 | pork belly | barriga de porco | poitrine de porc | pancetta fresca | Schweinebauch
+panceta cocinada | panceta frita,panceta a la plancha,beicon frito | Pork, cured, bacon, cooked, baked | r40 | cooked pork belly | bacon cozinhado | poitrine de porc cuite | pancetta cotta | gebratener Bauchspeck
+costillas de ternera con salsa | costillar de ternera | Beef, shortribs | r150 | beef short ribs in sauce | costela de vaca com molho | plat de côtes de bœuf en sauce | costine di manzo in salsa | Rinderrippen in Sauce
+albóndigas en salsa | albóndigas con tomate | Meatballs, NS as to type of meat, with sauce | r200 | meatballs in sauce | almôndegas com molho | boulettes en sauce | polpette al sugo | Fleischbällchen in Sauce
+chicharrones de cerdo | torrezno | Pork, cracklings | r30 | pork crackling | torresmo | grattons | ciccioli | Grieben
+salchicha fresca de cerdo | butifarra,longaniza,salchicha criolla | Italian sausage | u | fresh pork sausage | salsicha fresca | saucisse fraîche | salsiccia | frische Bratwurst
+aguja de cerdo | cabezada de cerdo,cabeza de lomo | Pork, fresh, shoulder, blade, boston (steaks), separable lean and fat, cooked, broiled | r150 | pork shoulder steak | cachaço de porco | échine de porc grillée | capocollo di maiale | Schweinenackensteak
+bratwurst | salchicha alemana | Bratwurst | u | bratwurst | bratwurst | bratwurst | bratwurst | Bratwurst
+beef jerky | tasajo,charqui | Beef jerky | r30 | beef jerky | carne-seca | bœuf séché | carne secca | Trockenfleisch
+## Pescado y marisco
+salmón al horno | salmón a la plancha,salmón cocinado | Fish, salmon, Atlantic, farmed, cooked, dry heat | r150 | baked salmon | salmão no forno | saumon au four | salmone al forno | gebackener Lachs
+bacalao fresco | bacalao | Fish, cod, Atlantic, cooked, dry heat | r150 | cod | bacalhau fresco | cabillaud | merluzzo | Kabeljau
+corvina frita | corvina | Fish, croaker, Atlantic, cooked, breaded and fried | r150 | fried croaker | corvina frita | maigre frit | ombrina fritta | gebratener Umberfisch
+pargo | huachinango | Fish, snapper, mixed species, cooked, dry heat | r150 | snapper | pargo | vivaneau | dentice | Schnapper
+dorada | besugo,dorada a la espalda,dorada a la sal | Fish, scup, cooked, dry heat | r150 | sea bream | dourada | dorade | orata | Dorade
+halibut | fletán | Fish, halibut, Atlantic and Pacific, cooked, dry heat | r150 | halibut | alabote | flétan | halibut | Heilbutt
+gambas rebozadas | langostinos rebozados,gambas a la gabardina | Shrimp, baked or broiled, coated | r100 | breaded shrimp | camarões panados | crevettes panées | gamberi impanati | panierte Garnelen
+calamares fritos | rabas,chipirones fritos | Calamari, fried | r130 | fried calamari | lulas fritas | calamars frits | calamari fritti | frittierte Calamari
+ensalada de atún | atún con mayonesa | Tuna salad, made with mayonnaise | r150 | tuna salad | salada de atum | salade de thon | insalata di tonno | Thunfischsalat
+almejas fritas | | Clams, fried | r100 | fried clams | amêijoas fritas | palourdes frites | vongole fritte | frittierte Venusmuscheln
+## Lácteos
+yogur griego con frutas | yogur griego de fresa,yogur griego de sabores | Yogurt, Greek, whole milk, fruit | r125 | Greek yoghurt with fruit | iogurte grego com fruta | yaourt grec aux fruits | yogurt greco alla frutta | griechischer Joghurt mit Früchten
+yogur líquido | actimel,yogur bebible,danonino bebible | Yogurt, liquid | r100 | drinking yoghurt | iogurte líquido | yaourt à boire | yogurt da bere | Trinkjoghurt
+yogur de soja | yogur vegetal | Yogurt, soy | r125 | soy yoghurt | iogurte de soja | yaourt au soja | yogurt di soia | Sojajoghurt
+yogur de coco | | Yogurt, coconut milk | r125 | coconut yoghurt | iogurte de coco | yaourt à la noix de coco | yogurt al cocco | Kokosjoghurt
+queso en lonchas | tranchetes,queso sandwich,queso fundido | Cheese, American | 20 | processed cheese slices | queijo fundido em fatias | fromage fondu en tranches | sottilette | Schmelzkäsescheiben
+queso para untar | quesitos,la vaca que ríe | Cheese spread, Swiss cheese base | 17 | cheese spread | queijo para barrar | fromage à tartiner | formaggio spalmabile | Streichkäse
+queso rallado | mezcla de quesos rallados,queso rallado para gratinar | Cheese, Mexican blend | r30 | grated cheese blend | mistura de queijos ralados | mélange de fromages râpés | misto di formaggi grattugiati | Reibekäse-Mischung
+nata para montar | crema de leche,nata líquida | Cream, heavy | r15 | whipping cream | natas para bater | crème entière | panna da montare | Schlagsahne
+## Cereales, pan y féculas
+pan rallado | empanizador,pan molido | Bread, crumbs, dry, grated, plain | r20 | breadcrumbs | pão ralado | chapelure | pangrattato | Paniermehl
+copos de maíz | corn flakes,cereales de maíz | Cereal, corn flakes, plain | r30 | corn flakes | flocos de milho | corn flakes | corn flakes | Cornflakes
+cereales de chocolate | chocapic,choco krispies,cereales chocolateados | Cereal, chocolate puffs | r30 | chocolate cereal | cereais de chocolate | céréales au chocolat | cereali al cioccolato | Schokomüsli
+arroz inflado | rice krispies,arroz inflado tostado | Cereal, rice crispy, plain | r30 | puffed rice cereal | arroz tufado | riz soufflé | riso soffiato | Puffreis
+cereales con miel | cereales azucarados,cheerios | Cereal, O's, honey nut | r30 | honey nut cereal | cereais com mel | céréales au miel | cereali al miele | Honig-Nuss-Cerealien
+gachas de avena con leche | porridge,papilla de avena,avena con leche | Oatmeal, regular or quick, made with milk, no added fat | r250 | porridge with milk | papas de aveia com leite | porridge au lait | porridge con latte | Haferbrei mit Milch
+pan de molde blanco | pan bimbo,pan lactal,pan de caja | Bread, white | 28 | sliced white bread | pão de forma branco | pain de mie | pane in cassetta | Toastbrot
+pan de masa madre | pan sourdough | Bread, sour dough | 50 | sourdough bread | pão de massa-mãe | pain au levain | pane a lievitazione naturale | Sauerteigbrot
+pan de pasas | | Bread, raisin | 30 | raisin bread | pão com passas | pain aux raisins | pane all'uvetta | Rosinenbrot
+biscotes | tostadas de pan,pan tostado,biscottes | Melba toast | 5 | melba toast | tostas | biscottes | fette biscottate | Zwieback
+pan crujiente de centeno | wasa,crackers de centeno | Crackers, crispbread | 10 | crispbread | pão crocante de centeio | pain croustillant | pane croccante di segale | Knäckebrot
+galletas de agua | crackers,cream crackers | Crackers, water | 4 | water crackers | bolachas de água e sal | crackers | cracker | Cracker
+wrap integral | tortilla integral,fajita integral | Tortilla, whole wheat | u | wholewheat wrap | wrap integral | wrap complet | piadina integrale | Vollkorn-Wrap
+croquetas de patata | tater tots,patatas dauphine | Potato tots, NFS | r100 | potato croquettes | croquetes de batata | croquettes de pommes de terre | crocchette di patate | Kartoffelkroketten
+patata asada con piel | patata al microondas,papa asada | Potato, baked, peel eaten | u | baked potato with skin | batata assada com casca | pomme de terre au four | patata al forno con buccia | Ofenkartoffel mit Schale
+patatas gratinadas | gratén de patatas,patatas panaderas con nata | Potato, scalloped, NFS | r200 | scalloped potatoes | batatas gratinadas | gratin dauphinois | patate gratinate | Kartoffelgratin
+boniato frito | batatas fritas de boniato,camote frito | Sweet potato fries, NFS | r100 | sweet potato fries | batata-doce frita | frites de patate douce | patate dolci fritte | Süßkartoffelpommes
+## Legumbres
+tofu frito | | Soybean curd, breaded, fried | r100 | fried tofu | tofu frito | tofu frit | tofu fritto | gebratener Tofu
+salchicha vegetal | salchicha vegana | Hot dog, vegetarian | u | vegetarian sausage | salsicha vegetal | saucisse végétale | salsiccia vegetale | vegetarische Wurst
+chips de legumbres | chips de garbanzo,snack de garbanzos | Bean chips | r30 | bean crisps | chips de leguminosas | chips de légumineuses | chips di legumi | Bohnenchips
+## Verduras
+ensalada mixta | ensalada,ensalada verde,ensalada de lechuga y tomate | Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing | r200 | mixed salad | salada mista | salade composée | insalata mista | gemischter Salat
+ensalada con aguacate | | Lettuce, salad with avocado, tomato, and/or carrots, with or without other vegetables, no dressing | r200 | salad with avocado | salada com abacate | salade à l'avocat | insalata con avocado | Salat mit Avocado
+verduras salteadas | wok de verduras,verduras a la plancha,verduras al wok | Asian stir fry vegetables, cooked, fat added | r200 | stir-fried vegetables | legumes salteados | légumes sautés | verdure saltate | gebratenes Gemüse
+champiñones salteados | setas salteadas,champiñones al ajillo | Mushrooms, fresh, cooked with oil | r150 | sautéed mushrooms | cogumelos salteados | champignons sautés | funghi trifolati | gebratene Champignons
+berenjena frita | berenjenas fritas,berenjenas con miel | Fried eggplant | r120 | fried aubergine | beringela frita | aubergine frite | melanzane fritte | gebratene Aubergine
+champiñones rellenos |  | Mushrooms, stuffed | 25 | stuffed mushrooms | cogumelos recheados | champignons farcis | funghi ripieni | gefüllte Champignons
+mazorca de maíz | maíz a la plancha,elote,choclo | Corn, fresh, cooked with butter or margarine | r120 | corn on the cob with butter | espiga de milho com manteiga | épi de maïs au beurre | pannocchia al burro | Maiskolben mit Butter
+tomates cherry | tomate cherry,tomatitos | Tomatoes, raw | 17 | cherry tomatoes | tomate cereja | tomates cerises | pomodorini | Kirschtomaten
+col lombarda | lombarda,repollo morado | Cabbage, red, raw | r90 | red cabbage | couve-roxa | chou rouge | cavolo rosso | Rotkohl
+romanesco | brócoli romanesco | Cauliflower, green, cooked, no salt added | r150 | romanesco | romanesco | chou romanesco | broccolo romanesco | Romanesco
+rábano daikon | daikon,rábano blanco | Radishes, oriental, raw | r90 | daikon radish | nabo daikon | radis daikon | daikon | Daikon-Rettich
+cebolla pochada | cebolla frita,cebolla sofrita,cebolla caramelizada | Onions, cooked, fat added | r50 | fried onions | cebola refogada | oignons revenus | cipolle stufate | gedünstete Zwiebeln
+pepinillos dulces | encurtidos dulces | Pickles, sweet | r30 | sweet pickles | pickles doces | cornichons doux | cetriolini agrodolci | süße Essiggurken
+## Frutas
+pitahaya | fruta del dragón,pitaya | Dragon fruit | r100 | dragon fruit | pitaia | fruit du dragon | pitaya | Drachenfrucht
+melón verde | melón galia,melón piel de sapo | Melons, honeydew, raw | r180 | honeydew melon | melão verde | melon vert | melone verde | Honigmelone
+frutos rojos congelados | frutos del bosque,bayas congeladas | Berries, frozen | r100 | frozen berries | frutos vermelhos congelados | fruits rouges surgelés | frutti di bosco surgelati | gefrorene Beeren
+mango deshidratado | mango seco | Mango, dried | r40 | dried mango | manga desidratada | mangue séchée | mango essiccato | getrocknete Mango
+piña deshidratada | | Pineapple, dried | r40 | dried pineapple | ananás desidratado | ananas séché | ananas essiccato | getrocknete Ananas
+arándanos deshidratados | arándanos azules secos | Blueberries, dried | r40 | dried blueberries | mirtilos desidratados | myrtilles séchées | mirtilli essiccati | getrocknete Heidelbeeren
+macedonia de frutas | ensalada de fruta,ensalada de frutas | Fruit salad, fresh or raw, excluding citrus fruits, no dressing | r180 | fruit salad | salada de fruta | salade de fruits | macedonia di frutta | Obstsalat
+plátano frito dulce | maduros,tajadas | Plantain, cooked with oil | r100 | fried ripe plantain | banana madura frita | banane plantain mûre frite | platano maturo fritto | gebratene reife Kochbanane
+jaca | yaca,jackfruit | Jackfruit, raw | r150 | jackfruit | jaca | jacquier | jackfruit | Jackfrucht
+rambután | | Rambutan, canned, syrup pack | r100 | rambutan in syrup | rambutão em calda | ramboutan au sirop | rambutan sciroppato | Rambutan in Sirup
+feijoa | guayaba piña | Feijoa, raw | 42 | feijoa | feijoa | feijoa | feijoa | Feijoa
+## Frutos secos y grasas
+cacahuetes fritos con miel | cacahuetes garrapiñados,maní garrapiñado | Peanuts, honey roasted | r30 | honey-roasted peanuts | amendoins com mel | cacahuètes au miel | arachidi al miele | Honig-Erdnüsse
+cacahuetes con chocolate | conguitos,maní con chocolate | Peanuts, chocolate covered candy | r30 | chocolate-covered peanuts | amendoins com chocolate | cacahuètes enrobées de chocolat | arachidi al cioccolato | Schoko-Erdnüsse
+cacahuetes salados | cacahuetes fritos,maní salado | Peanuts, roasted, salted | r30 | salted peanuts | amendoins salgados | cacahuètes salées | arachidi salate | gesalzene Erdnüsse
+anacardos salados | | Cashews, salted | r30 | salted cashews | cajus salgados | noix de cajou salées | anacardi salati | gesalzene Cashews
+pipas saladas | pipas con sal,pipas tijuana | Sunflower seeds, plain, salted | r30 | salted sunflower seeds | sementes de girassol salgadas | graines de tournesol salées | semi di girasole salati | gesalzene Sonnenblumenkerne
+mezcla de frutos secos y pasas | trail mix,cóctel de frutos secos | Trail mix with nuts and fruit | r40 | trail mix with fruit | mistura de frutos secos e passas | mélange de fruits secs et raisins | mix di frutta secca e uvetta | Studentenfutter
+tapenade | paté de aceitunas,olivada | Olive tapenade | r20 | olive tapenade | pasta de azeitona | tapenade | patè di olive | Olivenpaste
+aceitunas rellenas | aceitunas rellenas de anchoa | Olives, stuffed | 4 | stuffed olives | azeitonas recheadas | olives farcies | olive farcite | gefüllte Oliven
+## Salsas, especias y otros
+barrita de proteínas | barra de proteína,protein bar | Nutrition bar (South Beach Living High Protein Bar) | u | protein bar | barra de proteína | barre protéinée | barretta proteica | Proteinriegel
+batido de proteínas preparado | batido proteico,protein shake | Nutritional drink or shake, high protein, ready-to-drink, NFS | r330 | protein shake | batido de proteína | shake protéiné | frullato proteico | Proteinshake
+batido sustitutivo | ensure,batido de comida | Nutritional drink or shake, ready-to-drink, NFS | r240 | meal replacement shake | batido substituto de refeição | substitut de repas | frullato sostitutivo | Mahlzeitenersatz-Shake
+barrita energética de frutos secos | barrita de frutos secos,barrita de almendras | Cereal or granola bar, fruit and nut | u | nut bar | barra de frutos secos | barre aux noix | barretta di frutta secca | Nussriegel
+salsa tártara | | Tartar sauce | r15 | tartare sauce | molho tártaro | sauce tartare | salsa tartara | Remoulade
+salsa de queso | salsa cheddar,cheese sauce | Cheese sauce | r60 | cheese sauce | molho de queijo | sauce au fromage | salsa al formaggio | Käsesauce
+salsa boloñesa | boloñesa,ragú | Spaghetti sauce with meat | r125 | Bolognese sauce | molho à bolonhesa | sauce bolognaise | ragù alla bolognese | Bolognesesauce
+salsa holandesa | | Hollandaise sauce | r30 | hollandaise sauce | molho holandês | sauce hollandaise | salsa olandese | Sauce hollandaise
+salsa hoisin | | Hoisin sauce | r15 | hoisin sauce | molho hoisin | sauce hoisin | salsa hoisin | Hoisin-Sauce
+salsa de ostras | | Oyster sauce | r15 | oyster sauce | molho de ostras | sauce d'huître | salsa di ostriche | Austernsauce
+salsa de cacahuete | salsa satay | Peanut sauce | r30 | peanut sauce | molho de amendoim | sauce cacahuète | salsa di arachidi | Erdnusssauce
+salsa agridulce | | Sweet and sour sauce | r30 | sweet and sour sauce | molho agridoce | sauce aigre-douce | salsa agrodolce | süßsaure Sauce
+salsa mexicana | pico de gallo,salsa de tomate picante,salsa para nachos | Salsa, NFS | r30 | salsa | molho mexicano | salsa mexicaine | salsa messicana | Salsa
+salsa de mostaza y miel | mostaza y miel | Honey mustard dressing | r15 | honey mustard sauce | molho de mostarda e mel | sauce miel-moutarde | salsa miele e senape | Honig-Senf-Sauce
+wasabi | | Wasabi paste | r5 | wasabi | wasabi | wasabi | wasabi | Wasabi

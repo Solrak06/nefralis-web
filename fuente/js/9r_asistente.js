@@ -32,7 +32,7 @@ const ASIS=(function(){
     'Nefralis está disponible para <b>Android</b>. El enlace de descarga está en la bio de nuestras redes.',['tiktok','youtube','app']],
    [/iphone|ios\b|apple|ipad/,'Por ahora Nefralis es una app nativa solo para <b>Android</b>. Esta web sí funciona en cualquier móvil u ordenador: puedes crear rutinas, consultar ejercicios y ver tu cuenta.',['rutina','cuenta']],
    [/precio|cuanto (cuesta|vale)|gratis|de pago|suscripcion|premium|coste|pagar/,
-    'Hoy la app no tiene ningún pago. Estamos diseñando <b>Nefralis Pro</b>, con un precio previsto de 4,99 € al mes: modo gymbro, fotos de tus comidas analizadas con IA, subir tus propias rutinas y planes personalizados ampliados. Los planes para entrenadores y para gimnasios son una propuesta y aún no tienen precio.',['precios','app']],
+    'La app es <b>gratis</b>. Si más adelante hay planes de pago, lo diremos antes en la página de planes.',['precios','app']],
    [/iniciar sesion|inicio de sesion|entrar con|login|loguear|acceder|mi cuenta|registr|crear( una)? cuenta|contrasena|clave olvid|no puedo entrar/,
     'Puedes entrar en la web con <b>la misma cuenta de la app</b> (correo y contraseña, o Google). Verás tu perfil, tus sesiones, tu volumen por semana, tus mejores marcas y tu constancia.\n\nLa web solo <b>lee</b> tus datos: no cambia nada de tu cuenta. Las cuentas nuevas se crean desde la app, y si olvidaste la contraseña puedes pedir un correo para cambiarla.',['cuenta']],
    [/pasar .*(a la app|al movil)|importar|exportar|codigo|nefralis_rutina|llevar.*rutina.*app|de la web a/,

@@ -18,9 +18,11 @@ const CAPTURAS = !args.includes('--sin-capturas'), CON_AXE = !args.includes('--s
 const S = (h) => '?sinintro#' + h;
 // [nombre, ruta, acción opcional en la página antes de medir]
 const clic = (sel) => async (p) => { await p.evaluate((s) => document.querySelector(s)?.click(), sel); await espera(700); };
+const escribe = (sel, x, intro) => async (p) => { await p.focus(sel); await p.keyboard.type(x); if (intro) await p.keyboard.press('Enter'); await espera(900); };
 let VISTAS = [
   ['inicio', S('inicio')], ['calorias', S('calorias')], ['ejercicios', S('ejercicios')],
-  ['rutinas-crear', S('rutinas')], ['rutinas-importar', S('rutinas'), clic('#subRut [data-s=pegar]')], ['rutinas-planes', S('rutinas'), clic('#subRut [data-s=planes]')],
+  ['rutinas-crear', S('rutinas')], ['rutinas-importar', S('rutinas'), clic('#rutContenido [data-a=pegar]')], ['rutinas-planes', S('rutinas'), clic('#rutContenido [data-a=planes]')],
+  ['rutinas-pedida', S('rutinas'), escribe('#rutQ', 'ganar músculo, 4 días, en casa, más glúteo')], ['rutinas-pasos', S('rutinas'), clic('#rutPasos')], ['rutinas-enviar', S('rutinas'), async (p) => { await escribe('#rutQ', 'glúteo y pierna 2 días, me molesta la zona lumbar')(p); await clic('[data-a=enviar]')(p); }], ['ejercicios-busca', S('ejercicios'), escribe('#buscaEj', 'espalda en casa')], ['calorias-plato', S('calorias'), escribe('#wpB', '200 g de pollo, 2 huevos y una manzana', true)],
   ['rutinas-mis', S('rutinas'), clic('#subRut [data-s=mis]')], ['rutinas-entrenar', S('rutinas'), clic('#subRut [data-s=entrenar]')], ['rutinas-historial', S('rutinas'), clic('#subRut [data-s=historial]')],
   ['atletas', S('atletas')], ['atletas-boxeo', S('atletas=boxeo')], ['app', S('app')], ['aprende', S('aprende')], ['taller', S('taller')],
   ['entrenadores', S('entrenadores')], ['gimnasios', S('gimnasios')], ['precios', S('precios')], ['cuenta', S('cuenta')], ['marca', S('marca')], ['versiones', S('versiones')], ['privacidad', S('privacidad')],
