@@ -41,7 +41,7 @@ IDIOMA_JS = ('(()=>{const L=["es","en","pt","fr","it","de"],h=document.documentE
              'window.__NEF_LANG=l;window.__NEF_I18NV="' + _huella_dic() + '";h.lang=l;if(l!=="es")h.classList.add("i18n-espera")})()')
 # La pieza de la sección por la que se entra (y no el busto siempre): se pide ya, antes de que llegue app.js.
 PRECARGA = ('(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px)").matches?"luz/busto-m":"luz/busto",'
-            'm=b.slice(9),p={inicio:b,calorias:"luz/bodegon"+m,ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas"+m,planes:"luz/rutinas"+m,app:"luz/hornacina",aprende:"luz/aprende"+m,'
+            'm=b.slice(9),p={inicio:b,calorias:"luz/bodegon-c"+m,ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas-c"+m,planes:"luz/rutinas-c"+m,app:"luz/hornacina",aprende:"luz/aprende"+m,'
             'taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m"}[v];if(p){const l=document.createElement("link");'
             'l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l)}'
             # Athletes con un deporte ya elegido tiene otra cabecera: la del HTML no se enseña

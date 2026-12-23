@@ -146,10 +146,11 @@ _claves_ui = {k for k in _antes if len(k) < 40} | {e['d'] for e in wb['ej']}   #
 # poda: textos de versiones anteriores que ya no están en ningún sitio (ni recogidos ni en el código) no se mandan
 _vivos = ' '
 for _f in glob.glob(os.path.join(web, 'fuente', '**', '*.*'), recursive=True) + glob.glob(os.path.join(web, 'datos', '*.*')) + glob.glob(os.path.join(web, 'assets', 'datos', '*.json')) + [os.path.join(web, *p.split('/')) for p in ('herramientas/generar_paginas.py', 'assets/sitio.js', 'assets/app.js', '404.html')]:
+    if re.search(r'(super2?|cadenas)\.json$', _f): continue   # 8 MB de nombres de producto, que no se traducen
     try: _vivos += open(_f, encoding='utf8').read() + '\n'
     except (UnicodeDecodeError, OSError): pass
 _vivos = (norm(re.sub(r'</?[a-z][^<>\n]{0,300}>|\\n', '', _vivos)) + ' ' + norm(_vivos)).lower()   # sin etiquetas (frases partidas) y con ellas (textos en atributos)
-_mano = {norm(k) for f in glob.glob(os.path.join(d, 'i18n', 'traducciones', 'partes', '*_1[1-9].json')) for k in json.load(open(f, encoding='utf8'))}   # escritos a mano para lo que se arma por trozos
+_mano = {norm(k) for f in glob.glob(os.path.join(d, 'i18n', 'traducciones', 'partes', '*_[12][0-9].json')) for k in json.load(open(f, encoding='utf8'))}   # escritos a mano para lo que se arma por trozos
 def muerta(k):
     if k in claves or k in _mano: return False
     ps = [t.strip(' .,;%¿?¡!()') for t in re.split(r'\{[nxy]\}|<[^>]*>|[«»“”·:|]|\d+', k)]

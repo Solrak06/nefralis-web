@@ -3,8 +3,8 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { WEB, servir, abrir, cerrar, espera } from './servir.mjs';
 const solo = process.argv[2], L = fs.readFileSync(path.join(WEB, 'herramientas/frases.txt'), 'utf8').split(/\r?\n/).filter((l) => l && l[0] !== '#').map((l) => l.split(' | ').map((x) => x.trim())).filter((l) => !solo || l[0] === solo);
-const DENTRO = `cargarSitioB().then(()=>{const S=NefralisSitio,D=SITIO_B.d,F={
-  comida:t=>S.leerComida(t,D.D).map(x=>x.l?x.l[0].n+' '+S.gramosDe(x.l[0],x.n,x.f):'¿'+x.nada+'?').join(' + '),
+const DENTRO = `cargarSitioB().then(()=>NefralisSitio.marcas('cadenas')).then(()=>NefralisSitio.marcas('super')).then(()=>{const S=NefralisSitio,D=SITIO_B.d,F={
+  comida:t=>S.leerComida(t,D.D).map(x=>x.l?x.l[0].n+(x.l[0].ma?' ('+x.l[0].ma+')':'')+' '+S.gramosDe(x.l[0],x.n,x.f):'¿'+x.nada+'?').join(' + '),
   buscar:t=>{const r=buscarSitio(t)[0];return r?r.tipo+':'+(r.x?r.x.n.toLowerCase():r.M?r.M.e.n.toLowerCase():''):'nada'},
   rutina:t=>{pedidoAntes=leerPedido(t);aMano={};pedido=t;const {c,pl}=rutinaPedida();return pl?'plan:'+pl.n:[c.objetivo,c.nivel,c.foco||'-',c.material,c.dias+'d',c.minutos+'m',...(c.molestias||[]),c.deporte&&'deporte:'+c.deporte].filter(Boolean).join(' ')},
   marca:t=>{const M=leerMarca(t);return M?M.e.id+' '+(M.kg??'-')+' x '+M.reps:'nada'},

@@ -20,7 +20,7 @@ alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)r.innerHTML=htmlPropuesta(PRO
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas, planes personalizados ampliados y Nefralis for Athletes: el gimnasio pensado para tu deporte.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
   ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','14,99 €','#entrenadores','Ver la propuesta','al mes, precio previsto'],
   ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','59 €','#gimnasios','Ver la propuesta','al mes por sala, precio previsto']
 ];

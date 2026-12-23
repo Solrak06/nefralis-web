@@ -25,8 +25,9 @@ El diseño y sus porqués están en `DESIGN.md`. El historial de cambios, en la 
    archivos que escribe el primero). Para probar unas pocas: `SOLO="calorias/arroz-blanco/ rutinas/" python herramientas/generar_paginas.py`.
 4. Míralo en local: `node herramientas/servir.mjs 8791` → `http://127.0.0.1:8791/nefralis-web/`.
 5. `python herramientas/probar.py`: monta la web en Edge y recorre rutinas, sesiones, fichas, Aprende y Deportes. Tiene que salir sin errores.
-   `node herramientas/probar_frases.mjs` escribe las 125 frases de `herramientas/frases.txt` (lo que pidieron las personas simuladas) y comprueba qué sale;
+   `node herramientas/probar_frases.mjs` escribe las frases de `herramientas/frases.txt` (lo que pidieron las personas simuladas) y comprueba qué sale;
    añade ahí cada frase que falle. También recarga la web con un pedido guardado.
+   `node herramientas/probar_idioma.mjs` cambia de idioma pulsando el globo; con la dirección pública detrás, prueba la web publicada.
 6. Commit y push a `main`. GitHub Pages publica en un par de minutos. Si añades una carpeta de páginas, ponla también en
    `.github/workflows/`: solo se publica lo que está en esa lista.
 
@@ -53,6 +54,16 @@ Si la web cambia de dirección, cambia `BASE` en `generar_paginas.py` y en `cons
   `datos/alimentos_platos.json`; necesita los CSV del USDA (SR Legacy y FNDDS, dominio público).
   **Ojo con el portugués:** las columnas `pt` de esos `.txt` están en portugués europeo y `herramientas/i18n/nombres_platos.json` ya está pasado a
   brasileño a mano. Si se regenera, hay que volver a pasarlo. Para un nombre suelto es mejor tocar `datos/alimentos_platos.json` y apuntarlo en `alimentos_ajustes.txt`.
+- **Restaurantes y supermercado** (Calorías): tres pasos, siempre en este orden.
+  1. `leer_cadenas.py` lee la información nutricional que publica cada cadena (los PDF se bajan a una carpeta aparte y no se suben) → `datos/cadenas.json`.
+     `super.py` filtra la descarga de Open Food Facts (España, con las cuatro cifras y que cuadren) → `datos/super.json`.
+  2. `marcas.py` los convierte en lo que carga la web: `assets/datos/cadenas.json`, `super.json` (los 20.000 más escaneados) y `super2.json` (el resto).
+     Quita cifras imposibles y pone delante lo más pedido (`ICONOS`). Lo llama también `generar_paginas.py`.
+  3. `generar_paginas.py` hace una página por cadena (`/calorias/mcdonalds/`).
+  `sitio.js` los busca (`marcas()`, `buscaMarca()`, `DE_MARCA`) y los pide solo cuando alguien escribe. Los nombres de producto no se traducen (`translate="no"`).
+  Licencia: Open Food Facts es ODbL; hay que citarlo donde salgan sus datos, y `datos/super.json`, `assets/datos/super.json` y `super2.json` se comparten con
+  esa misma licencia (https://opendatacommons.org/licenses/odbl/1-0/). Las marcas son de sus dueños y la web dice que no tiene relación con ellas.
+  Domino's, Pizza Hut, Papa John's, Little Caesars, Wendy's, Chick-fil-A y TGI Friday's usan datos del USDA (recetas de Estados Unidos), y su página lo dice.
 - **Ejercicios de la web** (gomas, TRX, fitball, en casa, cardio, estiramientos): una línea cada uno en `fuente/js/3a1_catalogo_web.js`.
   **Técnica de los ejercicios de la app**: `datos/tecnica.txt` (una línea por ejercicio; el formato está en su cabecera).
   **Zonas y molestias** del generador: `FOCOS`, `EVITAR` y `CUIDA` en `3_generador.js`.

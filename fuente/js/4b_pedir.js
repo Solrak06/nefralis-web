@@ -228,7 +228,7 @@ const filaPlan=(p,x,h)=>`<article class="plan" data-p="${p.id}"><div><h${h}><but
 let rutPedida=null;
 function pintarPedido(){
   const caja=$('#rtRes');if(!caja)return;const hay=hayPedido(),q=pedido.trim();
-  $('#salaRut').classList.toggle('con-pedido',hay);$('#rutEj').hidden=$('#rutPasos').hidden=hay;$('#rutX').hidden=!q;
+  $('#salaRut').classList.toggle('con',hay);$('#rutEj').hidden=$('#rutPasos').hidden=hay;$('#rutX').hidden=!q;
   if(!hay){rutPedida=null;caja.innerHTML=q.length>3?`<p class="rt-nada"><b>Todavía no sé qué quieres.</b> Dime qué buscas, cuántos días o dónde entrenas: «ganar fuerza», «3 días», «en casa».</p>`:'';pintarParecidas();return}
   const {r,pl,c,dep}=rutinaPedida(),a=analizar(r);rutPedida=r;
   const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(c[g])?' selected':''}>${n}</option>`).join('')}</select>`;
@@ -292,5 +292,5 @@ function pintarPide(){
   i.addEventListener('paste',e=>{const x=e.clipboardData?.getData('text')||'';if(x.trim().split(/\n/).length>2||x.includes('NEFRALIS_RUTINA_V1/')){e.preventDefault();textoPegar=x;guardarLS('textoPegar',x);irSub('pegar')}});
   $('#rutX').onclick=()=>{i.value='';lee();i.focus()};
   $('#rutPasos').onclick=abrirPasos;
-  $('#rutEj').innerHTML=PIDE_EJ.map(x=>`<button type="button">${x}</button>`).join('');
+  $('#rutEj').innerHTML=PIDE_EJ.slice(0,3).map(x=>`<button type="button">${x}</button>`).join('');
   $('#rutEj').onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=b.textContent;lee()}}

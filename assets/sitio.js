@@ -47,7 +47,7 @@ const barraObj=(n,v,obj,u)=>`<div class="w-ob"><div class="w-ob-t"><span>${n}</s
    Los nombres valen en español y en el idioma de la página (los traduce i18n.js). Cada palabra se compara por su raíz: «huevos» = «huevo». */
 const enIdioma=s=>window.__nefTr?window.__nefTr(s):s;
 const raiz=p=>p.length>3?p.replace(/s$/,'').replace(/e$/,''):p;
-const plano=s=>norm(s).replace(/ß/g,'ss').replace(/œ/g,'oe').replace(/[yj]og?h?ourt|yoghurt|joghurt/g,'yogurt');
+const plano=s=>norm(s).replace(/([a-z])['’`]s\b/g,'$1s').replace(/\bmc ?donalds?\b/g,'mcdonalds').replace(/\bburguer\b/g,'burger').replace(/\b(burger|taco)(king|bell)\b/g,'$1 $2').replace(/ß/g,'ss').replace(/œ/g,'oe').replace(/[yj]og?h?ourt|yoghurt|joghurt/g,'yogurt');
 const raices=s=>plano(s).split(/[^a-z0-9.]+/).filter(Boolean).map(raiz);
 const NUMERO={};
 [[.5,'medio media meio meia half demi mezzo mezza halbe halber halbes'],[1,'un una uno um uma a an one une ein eine einen'],[2,'dos dois duas two deux due zwei'],[3,'tres three trois tre drei'],[4,'cuatro quatro four quatre quattro vier'],[5,'cinco five cinq cinque funf'],
@@ -58,6 +58,43 @@ const MEDIDA={};
  [5,'cucharadita cucharaditas teaspoon teaspoons tsp'],[10,'cucharada cucharadas tablespoon tablespoons tbsp colher colheres cuillere cuilleres cucchiaio cucchiai essloffel el'],[250,'plato platos prato pratos plate plates bowl bowls bol assiette assiettes piatto piatti teller'],[200,'vaso vasos taza tazas glass glasses cup cups copo copos xicara xicaras verre verres tasse tasses tassen bicchiere bicchieri tazza tazze glas cana canas'],[20,'loncha lonchas rodaja rodajas feta fetas slice slices fatia fatias tranche tranches fetta fette scheibe scheiben'],
  [30,'punado punados handful poignee manciata handvoll punhado cazo cazos cacito cacitos scoop scoops'],[150,'copa copas'],[568,'pint pints pinta pintas pinte pintes'],[40,'chupito chupitos shot shots'],[110,'porcion porciones porcao porcoes portion portions porzione porzioni portionen'],[500,'botella botellas jarra jarras bottle bottles garrafa bouteille bottiglia flasche'],[10,'onza onzas'],[250,'barrapan']].forEach(([n,l])=>l.split(' ').forEach(p=>MEDIDA[p]=n));
 const NEXO=new Set('de del d di da do du des of von el la los las lo le les il i gli the der die das l x unidad unidades racion raciones rebanada rebanadas trozo trozos pieza piezas lata latas can cans tin tins dose dosen canette canettes lattina lattine'.split(' '));
+/* ───────── marcas: cadenas de comida rápida (cadenas.json) y supermercado (super.json y super2.json) ─────────
+   Van aparte y se piden cuando hacen falta: las cadenas con el buscador; el supermercado, al ponerse a escribir; su segunda mitad,
+   solo si con la primera no basta. Cada archivo se busca sobre un único texto llano por producto: « nombre | marca ». */
+const MK={F:[],p:{}};
+const llano=s=>plano(s).replace(/[^a-z0-9\n|]+/g,' ');
+const slugM=s=>llano(s).trim().replace(/[ |]+/g,'-');
+function marcas(que){
+  return MK.p[que]||(MK.p[que]=fetch(RAIZ+'assets/datos/'+que+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(J=>{
+    const ma=J.cad?r=>J.cad[r[0]][1]:r=>J.marcas[r[1]],n=J.cad?r=>r[1]:r=>r[0],de=m=>m==='Hacendado'?m+' mercadona':m==='Burger King'?m+' bk':m;
+    MK.F.push({que,J,al:J.al,o:[],T:llano(J.al.map(r=>n(r)+'|'+de(ma(r))).join('\n')).split('\n').map(t=>' '+t.trim().replace(/ ?\| ?/,' | ')+' ')});
+    MK.F.sort((a,b)=>a.que<b.que?-1:1);dispatchEvent(new CustomEvent('nef-catalogo',{detail:que}));return J}).catch(e=>{delete MK.p[que];throw e}));
+}
+/* x = la cadena no dice cuánto pesa: se cuenta por unidades (100 = una). cu = cuántas piezas trae: «McNuggets (6 unidades)» */
+function deMarca(f,i){
+  if(f.o[i])return f.o[i];const r=f.al[i],J=f.J;let a;   // a.de: su fila, para la tabla de Calorías
+  if(J.cad){const c=J.cad[r[0]];a={id:`c_${c[0]}_${slugM(r[1])}`,n:r[1],ma:c[1],c:c[0],cs:c[4],k:r[2],p:r[3],h:r[4],g:r[5],ra:r[6],u:0,x:r[8]||0,sec:J.sec[r[7]]}}
+  else a={id:'m_'+slugM(J.marcas[r[1]]+' '+r[0]),n:r[0],ma:J.marcas[r[1]],k:r[2],p:r[3],h:r[4],g:r[5],ra:r[6],u:0,gr:J.gr[r[7]]};
+  const m=a.n.match(/^(\d+) (?!%|quesos|cereales|chocolates)|\((\d+) (?:unidad|uds|pieza|tira|alita)/i);a.cu=m?+(m[1]||m[2]):0;a.de=f.que+i;
+  return f.o[i]=a;
+}
+/* [parecido, producto]: .2 = se llama así; 1 = tiene todas las palabras; 2 = empiezan así. A igual parecido, los más consultados */
+function buscaMarca(q,max=60,solo){
+  const w=q.filter(x=>!NEXO.has(x)&&!/^(s|a|al|la|en|y|con)$/.test(x)).map(x=>DICHO[x]&&OTRO.has(x)?DICHO[x]:x),wl=[...w].sort((a,b)=>b.length-a.length).map(x=>' '+x),talla=w.some(x=>/^(pequen|median|grand|gigant|xxl|s|m|l)/.test(x)),out=[];if(!w.length)return out;
+  const mira=pega=>{for(const f of MK.F){if(solo&&!solo(f))continue;const S=f.J.cad?0:.35,T=f.T,N=T.length;
+    for(let i=0;i<N;i++){const t=T[i];let si=true;for(const x of wl)if(!t.includes(pega&&x.length>5?x.slice(1):x)){si=false;break}if(!si)continue;
+      const c=t.indexOf(' | '),ns=t.slice(1,c).split(' '),bs=t.slice(c+3,-1).split(' '),en=(l,x)=>l.some(y=>raiz(y)===x),deN=w.filter(x=>ns.some(y=>pega?y.includes(x):y.startsWith(x))),bien=w.every(x=>en(ns,x)||en(bs,x));
+      const extra=deN.length?llano(f.al[i][f.J.cad?1:0].replace(/\(.*/,'')).trim().split(' ').filter(y=>!/^\d+$|^(cm|de|con|y)$/.test(y)&&!deN.some(x=>pega?y.includes(x):y.startsWith(x))).length:0;
+      out.push([(bien?extra<=0?.2:1:2)+S+Math.min(6,extra)*.1+(!deN.length?.5:0)-(!talla&&deN.length&&t.includes(' median')?.03:0)+i/N*.3*(S?1:.05),f,i])}}};
+  mira();if(!out.length&&w.some(x=>x.length>4))mira(true);   // «nuggets» también es «McNuggets»
+  return out.sort((a,b)=>a[0]-b[0]).slice(0,max).map(([m,f,i])=>[m,deMarca(f,i)]);
+}
+/* «kfc» a secas no es un plato: es la cadena, con todo lo que sirve */
+function cadenaDe(t){const h=' '+llano(t).trim()+' ',q=h.replace(/ (?:mas|menos|menor|mayor|mejor|alt[oa]|que|hay|tiene|con|en|de|del|la|el|los|las|lo|todo|toda|carta|menu|productos?|comida|restaurante|proteinas?|protein|calorias?|calories|kcal|grasas?)(?= )/g,'').replace(/ +/g,' ').trim(),f=MK.F.find(x=>x.J.cad),c=f&&q&&f.J.cad.find(x=>q===llano(x[1]).trim()||q===x[4].replace(/-/g,' ')||q===x[0]&&q.length<4&&q!=='tim'&&q!=='sub'&&q!=='dom');
+  return c?{id:c[0],n:c[1],s:c[4],hay:f.al.filter(r=>f.J.cad[r[0]]===c).length,or:/ prote/.test(h)?'prot':/ menos| gras/.test(h)?'menos':'comun'}:null}
+/* lo escrito nombra una marca o un producto que solo es de una */
+const DE_MARCA=/\b(mcdonalds?|mc[a-z]{4,}|big mac|big king|whopper|burger king|bk|kfc|telepizza|taco bell|starbucks|frappuccino|five guys|tim hortons|popeyes|subway|dominos|pizza hut|papa johns|little caesars|wendys|chick fil a|tgi fridays|hacendado|mercadona|carrefour|lidl|milbona|aldi|milsani|eroski|consum|auchan|alcampo|bonarea|alipende|alteza|eliges|hiperdino|supermercado|nestle|danone|activia|actimel|alpro|el ?pozo|campofrio|argal|gullon|cuetara|dulcesol|bimbo|pascual|asturiana|kaiku|puleva|danonino|kelloggs?|nutella|ferrero|nocilla|milka|lindt|oreo|kit ?kat|pringles|doritos|lays|cheetos|heinz|hellmanns?|litoral|carretilla|findus|pescanova|tarradellas|buitoni|barilla|gallina blanca|hsn|prozis|myprotein|philadelphia|monster|red bull|aquarius|nestea)\b/;
+const ECLIPSA=new Set(['y_big_mac','y_whopper','y_whopper_con_queso','x_big_mac','x_whopper']);
 const COCINADO=new Set('a la al en con sin plancha horno vapor hervido hervida asado asada cocido cocida cocinado cocinada crudo cruda natural grilled baked boiled roasted steamed cooked raw plain entera entero enteras enteros grande grandes mediana mediano pequena pequeno whole large small'.split(' ').map(raiz));
 const NEXO_FIN=new Set('y e and und et ed mas plus con com with mit avec de of di on'.split(' '));
 const PARTE_Y=/\s+(?:y|e|and|und|et|ed|mas|plus|\+|&)\s+/i,PARTE_CON=/\s+(?:con|com|with|mit|avec|on|auf|sur)\s+/i;
@@ -117,9 +154,11 @@ function puntua(q,D){
 /* ración de partida cuando no se dice cuánto: una unidad si se conoce; una cucharada de lo que es casi todo grasa; un puñado de lo muy calórico */
 /* cómo se llama una unidad: el pan va en rebanadas y el queso o el jamón, en lonchas */
 const unidadDe=a=>/^pan-(?!de-pita|de-hamburguesa|bao|naan)/.test(a.s)?['rebanada','rebanadas']:/lonchas|^jamon-cocido/.test(a.s)?['loncha','lonchas']:['unidad','unidades'];
-const racion=a=>a.ra||(a.u>=20?a.u:a.k>=700?10:a.k>=450?30:100);
+const racion=a=>a.x?100:a.ra||(a.u>=20?a.u:a.k>=700?10:a.k>=450?30:100);
 /* «un plato» o «una porción» pesan lo que la ración de ese alimento, si se conoce */
-const gramosDe=(a,n,f)=>(f===250&&a.ra>=25?f=a.ra:f===110&&(a.ra||a.u)>=20&&(f=a.ra||a.u),gramos_(a,n,f));
+const gramosDe=(a,n,f)=>a.ma?deLaMarca(a,n,f):(f===250&&a.ra>=25?f=a.ra:f===110&&(a.ra||a.u)>=20&&(f=a.ra||a.u),gramos_(a,n,f));
+/* «6 nuggets» del envase de 9 son dos tercios; «2 whopper», dos; «200 g de…», 200 g */
+const deLaMarca=(a,n,f)=>Math.round(10*(f&&!a.x&&!((f===110||f===250||f===200)&&a.ra)?n*f:n==null||n===a.cu?racion(a):n>=20&&!f&&!a.x?n:a.cu>1?n*racion(a)/a.cu:n*racion(a)))/10;
 const gramos_=(a,n,f)=>Math.round(10*(f?n*f:n==null?racion(a):a.u?(n>=20&&a.u>=20?n:n*a.u):n>=20?n:n*racion(a)))/10;
 /* «¿cuántas calorías tiene un cachopo?» → «un cachopo» */
 const PREGUNTA=/^\s*(?:(?:cuant[ao]s?|how (?:many|much)|quant[aoei]s?|combien de|wie ?viele?) (?:calori[ae]s?|kcal|kalorien|proteinas?|protein|macros|hidratos|grasas?|proteines?)|(?:las )?(?:calorias?|kcal|calories|calorie|kalorien)(?= [a-z])|(?:proteinas?|proteines?|proteine?|protein|hidratos|carbs|macros|grasas?|fat|fibra|fibre)(?= (?:in|im|dans|del|de (?:la|las|los|un|una|unos|unas|\d)|nel|nell|nella|nelle|nei|no|na|nos|nas) )|cuanto engordan?|engordan?)(?: (?:hay en|tienen?|llevan?|aportan?|son|are (?:there )?in|in|im|nel|nell|nella|nelle|nei|no|na|nos|nas|does|do|has|tem|a|dans|contient|ha|hanno|contiene|hat|haben|de|del|di|von|of))?\b/;
@@ -145,21 +184,38 @@ function trozosDe(t){
     s.w.push(s.f&&!s.w.length&&p[i+1]!=='de'&&SOLA[x]||x)}   // «200 ml de caña» también es cerveza
   cierra();return out;
 }
+/* lo que se pide al lado: «un whopper con patatas» son dos cosas, «una pizza con queso» es una */
+const ACOMPANA=/^(?:(?:unas?|un|el|la|los|las|sus?|some) )?(?:patat|papas|frit|fries|pommes|batata|coca|cola|pepsi|fanta|refresc|bebida|cervez|beer|bier|agua|water|nugget|alitas|aros|ensalad|salad|helado|sundae|batido|cafe|coffee)/;
 const CON_FRITAS=/\b(kebab|durum|hamburguesa|perrito|nuggets?|alitas|empanad[oa]s?|milanesa|escalope|san jacobo|huevos? fritos?|filete|lomo|pollo frito|calamares|sandwich|bocadillo)\b/;
-function leerComida(texto,D){
+function leerComida(texto,D,deC){   // deC: en la página de una cadena, sus productos van primero
   const out=[];
   const uno=s=>{
     const txt=s.w.join(' '),q=raices(txt);if(!q.length)return;
-    const pt=puntua(q,D);let l=pt.map(x=>x[2]);
+    /* «menú Big Mac»: la hamburguesa, las patatas y el refresco medianos de esa cadena */
+    if(q[0]==='menu'&&q.length>1&&MK.F.length){const m=buscaMarca(q.slice(1),1,f=>f.J.cad)[0];if(m&&m[0]<2){uno({n:s.n,f:s.f,w:s.w.slice(1)});const c=m[1].c;[['patata','frita','median'],['coca','cola','median']].forEach(w=>{const x=buscaMarca(w,40,f=>f.J.cad).find(y=>y[1].c===c);if(x)out.push({n:s.n,f:0,l:[x[1]],t:w[0]==='coca'?'refresco':'patatas'})});return}}
+    const pt=puntua(q,D);let l=pt.map(x=>x[2]);const nombra=DE_MARCA.test(q.join(' '))||DE_MARCA.test(plano(txt));let ma=MK.F.length?buscaMarca(q):[];
+    if(!ma.length&&nombra&&q[0]!=='menu'&&PARTE_CON.test(txt)){const p=txt.split(PARTE_CON).filter(x=>x.trim());if(p.length>1&&p.slice(1).every(x=>ACOMPANA.test(x.trim()))){uno({n:s.n,f:s.f,w:p[0].split(' ')});p.slice(1).forEach(x=>trozosDe(x).forEach(uno));return}}
+    /* «cubo de pollo kfc»: si una palabra sobra, se busca sin ella */
+    if(!ma.length&&nombra&&q.length>2&&!PARTE_Y.test(txt))for(let i=0;i<q.length&&!ma.length;i++){const r=q.filter((_,j)=>j!==i);if(DE_MARCA.test(r.join(' ')))ma=buscaMarca(r)}
+    const mas=ma.map(x=>x[1]);
+    /* con la cantidad justa, delante: «6 mcnuggets» es la caja de 6 */
+    if(s.n!=null&&mas.some(a=>a.cu===s.n))mas.sort((a,b)=>(b.cu===s.n)-(a.cu===s.n));
+    if(ma.length&&!(ma[0][0]>.4&&PARTE_Y.test(txt)&&llano(mas[0].n).trim()!==plano(txt).trim())&&(nombra||ma[0][0]<.3&&(!l.length||pt[0][0]>.5))){out.push({n:s.n,f:s.f,l:[...mas,...l.filter(a=>!ECLIPSA.has(a.id))],t:txt});return}
     /* «pollo y arroz» son dos cosas, salvo que el nombre entero exista tal cual */
     if(l.length&&pt[0][0]>.5&&PARTE_Y.test(txt))l=[];
     /* el nombre entero primero («pan con tomate»); si no existe, por partes: la cantidad es de la primera */
     if(!l.length)for(const re of [PARTE_Y,PARTE_CON]){const p=txt.split(re).filter(x=>x.trim());if(p.length>1){uno({n:s.n,f:s.f,w:p[0].split(' ')});p.slice(1).forEach(x=>trozosDe(x).forEach(uno));return}}
     if(!l.length){const c=q.filter(w=>!COCINADO.has(w));if(c.length&&c.length<q.length){l=buscaAl(c,D);if(s.n==null&&/\b(enter[ao]|whole)\b/.test(txt))s.n=1}}
+    if(!l.length&&ma.length&&ma[0][0]<2)l=mas;
     if(!l.length){VOC=VOC||new Set(D.al.flatMap(a=>nombresDe(a).flatMap(n=>n[0])));const c=q.map(w=>VOC.has(w)?w:parecida(w,VOC));if(c.join()!==q.join())l=buscaAl(c,D)}
+    if(l.length&&ECLIPSA.has(l[0].id)&&MK.F.length)l=[...buscaMarca(raices(l[0].n)).map(x=>x[1]),...l.filter(a=>!ECLIPSA.has(a.id))];   // «whoper»
+    if(!l.length)l=mas;else if(!l[0].ma)l=l.concat(mas);
     out.push(l.length?{n:s.n,f:s.f,l,t:txt}:{nada:txt});
   };
   texto.replace(/(\d),(\d)/g,'$1.$2').split(/[,;\n]+/).forEach(x=>trozosDe(x).forEach(uno));
+  /* «un whopper y patatas»: las patatas, el refresco o la salsa son de la misma cadena */
+  const cad=out.map(x=>x.l&&DE_MARCA.test(plano(x.t))&&x.l[0].c).find(Boolean)||deC;
+  if(cad)out.forEach(x=>{if(x.nada&&deC){x.t=x.nada;x.l=[]}if(!x.l||x.l[0]&&x.l[0].c===cad)return;const de=buscaMarca(raices(x.t),40,f=>f.J.cad).filter(y=>y[0]<2&&y[1].c===cad).map(y=>y[1]);if(de.length){x.l=[...de,...x.l.filter(a=>!de.includes(a))];delete x.nada}else if(x.nada)delete x.l});
   /* «un kebab con patatas»: ahí las patatas son fritas, no cocidas */
   if(out.some(x=>x.l&&CON_FRITAS.test(plano(x.l[0].n))))out.forEach(x=>{if(x.l&&/^(patatas|papas|patatitas)$/.test(plano(x.t))){const f=D.al.find(a=>a.id==='patatas_fritas');if(f)x.l=[f,...x.l.filter(a=>a!==f)]}});
   return out;
@@ -185,92 +241,115 @@ function guardaNecesidad(n){const {pide,...d}=n;if(!Object.keys(d).length)return
 const EJEMPLOS=['2 huevos','200 g de pollo y 150 g de arroz','Un plátano'];
 const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
 async function wPlato(el){
+  /* en la página de una cadena, sus productos: de ejemplo y los primeros al buscar */
+  const deC=el.dataset.cadena||'',EJ=deC?el.dataset.ej.split('|'):EJEMPLOS,PIDE=deC?EJ.slice(0,2).join(', ')+'…':'200 g de pollo, 2 huevos…';
   el.classList.add('cm');el.classList.toggle('con',LS.leer('plato',[]).length>0);
-  el.innerHTML=`<div class="pide"><label class="s-salto" for="wpB">Qué has comido</label>${LUPA}<input id="wpB" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" placeholder="200 g de pollo, 2 huevos…" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div>
-    <div class="pide-ej" id="wpQ"><span>Prueba con</span>${EJEMPLOS.map(t=>`<button type="button" data-ej="${t}">${t}</button>`).join('')}</div>
-    ${document.getElementById('calMeta')?'<button type="button" class="cm-meta cm-nada" data-ac="meta">¿Cuánto necesitas al día?</button>':''}
-    <div class="cm-res" id="wpR" aria-live="polite"></div><div class="w-plato" id="wpL"></div>
-    <div class="cm-pie" id="wpA"><button type="button" data-ac="copiar">Copiar</button><button type="button" data-ac="vaciar">Vaciar</button><span>Datos oficiales de Estados Unidos (USDA). Se guarda en este navegador, sin cuenta.</span></div>`;
-  let D;try{D=await cargar()}catch(e){el.innerHTML='<p class="w-hueco">No se han podido cargar los alimentos. Recarga la página.</p>';return}
+  /* el campo ya viene en la página, para que se pueda escribir antes de que llegue este archivo; aquí se le añade el resto */
+  const CAMPO=`<div class="pide"><label class="s-salto" for="wpB">Qué has comido</label>${LUPA}<input id="wpB" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" placeholder="${esc(PIDE)}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div>
+    <div class="pide-ej" id="wpQ"><span>Prueba con</span>${EJ.map(t=>`<button type="button"${deC?' translate="no"':''} data-ej="${esc(t)}">${esc(t)}</button>`).join('')}</div>`,RESTO=`<div class="cm-res" id="wpR" aria-live="polite"></div><div class="w-plato" id="wpL"></div>
+    <div class="cm-pie" id="wpA"><button type="button" data-ac="copiar">Copiar</button><button type="button" data-ac="vaciar">Vaciar</button><span>Datos del USDA, de cada cadena y de Open Food Facts. Se guarda en este navegador, sin cuenta.</span></div>`;
+  if($('#wpB',el))el.insertAdjacentHTML('beforeend',RESTO);else el.innerHTML=CAMPO+RESTO;
+  /* quien escribe antes de que lleguen los datos (red lenta) ve que se están cargando, y su Intro se cumple al llegar */
+  let D,yaIntro=false;{const b=$('#wpB',el),s=$('#wpS',el),A=new AbortController(),o={signal:A.signal},di=()=>{if(b.value.trim()){s.innerHTML='<p>Cargando…</p>';s.hidden=false}else s.hidden=true};
+    b.addEventListener('input',()=>{yaIntro=false;di()},o);b.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();yaIntro=!!b.value.trim()}},o);cargar().catch(()=>{}).then(()=>A.abort());if(b.value.trim())di()}
+  try{D=await cargar()}catch(e){el.innerHTML='<p class="w-hueco">No se han podido cargar los alimentos. Recarga la página.</p>';return}
   const porId=Object.fromEntries(D.al.map(a=>[a.id,a]));
-  let plato=LS.leer('plato',[]).filter(x=>porId[x.id]);
+  /* lo de marca se guarda entero en el plato: así sale al volver, sin esperar a su catálogo */
+  let plato=LS.leer('plato',[]).filter(x=>x&&(porId[x.id]||x.a&&x.a.n&&['k','p','h','g'].every(c=>x.a[c]>=0)));plato.forEach(x=>{if(!porId[x.id])porId[x.id]=x.a});
+  const pesa=a=>a.x?100:1,ud=a=>a.x?'ud.':'g';
   const b=$('#wpB',el),s=$('#wpS',el),X=$('.pide-x',el),L=$('#wpL',el),R=$('#wpR',el),A=$('#wpA',el);let act=-1,ops=[];
   /* el objetivo solo cuenta si la persona ha puesto sus datos: con los de partida sería una cifra ajena */
   const objetivo=()=>{if(!LS.leer('necesidades',{}).mio)return null;const M=LS.leer('metaMacros',null);return M&&M.k>0?M:null};
   const total=()=>plato.reduce((t,x)=>{const a=porId[x.id],f=x.g/100;t.k+=a.k*f;t.p+=a.p*f;t.h+=a.h*f;t.g+=a.g*f;return t},{k:0,p:0,h:0,g:0});
   const pintaTotal=()=>{
     const t=total();dispatchEvent(new CustomEvent('nef-plato-total',{detail:{n:plato.length,k:t.k}}));
-    el.classList.toggle('con',!!plato.length);b.placeholder=enIdioma(plato.length?'Añade algo más…':'200 g de pollo, 2 huevos…');
+    el.classList.toggle('con',!!plato.length);b.placeholder=plato.length||!deC?enIdioma(plato.length?'Añade algo más…':PIDE):PIDE;
     if(!plato.length){R.innerHTML='';return}
     const pc=pcts(t.p,t.h,t.g),M=objetivo(),aqui=document.getElementById('calMeta');
     R.innerHTML=`<p class="w-kc"><b>${n0(t.k)}</b> kcal</p><div class="macros" role="img" aria-label="${pc[0]} % proteína, ${pc[1]} % hidratos, ${pc[2]} % grasa">${pc.map((p,i)=>p?`<i class="${'phg'[i]}" style="flex-grow:${p}"></i>`:'').join('')}</div><div class="w-macros">${[['p','Proteína',t.p],['h','Hidratos',t.h],['g','Grasa',t.g]].map(([c,n,gr])=>`<div class="w-mac ${c}"><b>${n1(gr)} g</b><span>${n}</span></div>`).join('')}</div>`+
       (M?`<div class="w-obj">${barraObj('Calorías',t.k,M.k,'kcal')}${barraObj('Proteína',t.p,M.p,'g')}</div>`:aqui?'<button type="button" class="cm-meta" data-ac="meta">¿Cuánto necesitas al día?</button>':`<a class="cm-meta" href="${RAIZ}calorias/calculadora-calorias-diarias/">¿Cuánto necesitas al día?</a>`);
   };
   /* los gramos, dichos como los ve la persona: «1 ración», «2 unidades» */
-  const medida=(a,g)=>{const n=a.u>=20?g/a.u:a.ra?g/a.ra:0,q=a.u>=20?unidadDe(a):['ración','raciones'];return n===.5?'media '+q[0]:n>0&&n===Math.round(n)&&n<=20?`${n} ${n===1?q[0]:q[1]}`:''};
-  const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n);return `<div class="w-linea" data-i="${i}"><a class="w-n" href="${RAIZ}calorias/${a.s}/">${esc(mayus(a.n))}</a>
-      <div class="w-cant"><small class="w-que">${medida(a,x.g)}</small><button type="button" class="w-paso" data-d="-1" aria-label="Menos ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" value="${x.g}" aria-label="Gramos de ${nom}"><span class="w-g" aria-hidden="true">g</span><button type="button" class="w-paso" data-d="1" aria-label="Más ${nom}">+</button></div>
-      <output>${n0(a.k*x.g/100)} <small>kcal</small></output><button class="w-x" type="button" aria-label="Quitar ${nom}">×</button></div>`};
+  const medida=(a,g)=>{if(a.ma)return a.ma;const n=a.u>=20?g/a.u:a.ra?g/a.ra:0,q=a.u>=20?unidadDe(a):['ración','raciones'];return n===.5?'media '+q[0]:n>0&&n===Math.round(n)&&n<=20?`${n} ${n===1?q[0]:q[1]}`:''};
+  /* los nombres de marca no se traducen; lo que los acompaña, sí */
+  const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n),no=a.ma?' translate="no"':'',di=t=>a.ma?enIdioma(t):t;return `<div class="w-linea" data-i="${i}">${a.s||a.cs?`<a class="w-n"${no} href="${RAIZ}calorias/${a.s||a.cs}/">${esc(mayus(a.n))}</a>`:`<span class="w-n"${no}>${esc(mayus(a.n))}</span>`}
+      <div class="w-cant"><small class="w-que${a.ma?' notranslate':''}">${esc(medida(a,x.g))}</small><button type="button" class="w-paso" data-d="-1"${no} aria-label="${di('Menos')} ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" value="${String(x.g/pesa(a)).replace('.',n1(.5)[1])}" ${no} aria-label="${di(a.x?'Unidades de':'Gramos de')} ${nom}"><span class="w-g" aria-hidden="true">${ud(a)}</span><button type="button" class="w-paso" data-d="1"${no} aria-label="${di('Más')} ${nom}">+</button></div>
+      <output>${n0(a.k*x.g/100)} <small>kcal</small></output><button class="w-x" type="button"${no} aria-label="${di('Quitar')} ${nom}">×</button></div>`};
   const pinta=()=>{L.innerHTML=plato.map(linea).join('');pintaTotal()};
   const guarda=()=>LS.guardar('plato',plato);
   const cierra=()=>{s.hidden=true;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-activedescendant');act=-1};
   const kc=(a,g)=>n0(a.k*g/100);
   /* «caña» sale como «Cerveza»: se repite lo que ha escrito la persona para que lo reconozca */
   const dicho=({a,t})=>{if(!t||t.length>24||/^\d+([.,]\d+)? ?g\b/.test(t))return '';const q=raices(t);return [a.n,enIdioma(a.n)].some(n=>raices(n).some(w=>q.includes(w)))?'':esc(t)+' · '};
+  /* lo genérico y lo de marca, a la vista a la vez */
+  const variadas=l=>{const a=l.filter(x=>!x.ma),m=l.filter(x=>x.ma);return l[0].ma?[...m.slice(0,a.length?5:7),...a].slice(0,7):[...a.slice(0,m.length?4:7),...m].slice(0,7)};
   /* una cosa: las opciones que encajan, ya con su cantidad. Varias: primero «añadir todo» y debajo qué se ha entendido */
   const sugiere=()=>{
-    X.hidden=!b.value;const it=leerComida(b.value,D),si=it.filter(x=>x.l),no=it.filter(x=>x.nada).map(x=>x.nada);
+    X.hidden=!b.value;const it=leerComida(b.value,D,deC),si=it.filter(x=>x.l),no=it.filter(x=>x.nada).map(x=>x.nada);
     if(!it.length){cierra();return}
     const nec=leerNecesidad(b.value);if(nec){ops=[{nec}];s.dataset.no='';act=-1;s.innerHTML=`<button type="button" role="option" id="wpO0" tabindex="-1" data-i="0" class="todo"><b>Cuánto necesitas al día</b><span>${necTxt(nec)}</span></button>`;s.hidden=false;b.setAttribute('aria-expanded','true');return}
-    const fila=(o,i)=>`<button type="button" role="option" id="wpO${i}" tabindex="-1" data-i="${i}"${o.todo?' class="todo"':''}>${o.todo?'<b>Añadir todo</b>':`<b>${esc(mayus(o.a.n))}</b><small>${dicho(o)}${n1(o.g)} g</small>`}<span>${n0(o.todo?o.todo.reduce((t,x)=>t+x.a.k*x.g/100,0):o.a.k*o.g/100)} kcal</span></button>`;
+    const fila=(o,i)=>o.cad?`<button type="button" role="option" id="wpO${i}" tabindex="-1" data-i="${i}" class="todo"><b>Toda la carta</b><small class="notranslate">${esc(o.cad.n)}</small><span>${o.cad.hay} productos</span></button>`:`<button type="button" role="option" id="wpO${i}" tabindex="-1" data-i="${i}"${o.todo?' class="todo"':''}>${o.todo?'<b>Añadir todo</b>':`<b${o.a.ma?' translate="no"':''}>${esc(mayus(o.a.n))}</b><small>${o.a.ma?`<i class="notranslate">${esc(o.a.ma)}</i> · `:dicho(o)}${n1(o.g/pesa(o.a))} ${ud(o.a)}${ops.length&&ops[0].todo?'':` · <span>${n0(o.a.p*o.g/100)} g de proteína</span>`}</small>`}<span>${n0(o.todo?o.todo.reduce((t,x)=>t+x.a.k*x.g/100,0):o.a.k*o.g/100)} kcal</span></button>`;
     /* cada cosa, con las palabras de quien la escribe, si los trozos cuadran con lo entendido */
     const tr=[/[,;\n]+/,/[,;\n]+|\s(?:y|e|and|et|und)\s/i].map(re=>b.value.split(re).map(x=>x.trim()).filter(Boolean)).find(l=>l.length===it.length);
     const uno=it.map((x,i)=>x.l&&{a:x.l[0],g:gramosDe(x.l[0],x.n,x.f),t:tr?tr[i]:`${n1(gramosDe(x.l[0],x.n,x.f))} g ${x.t}`}).filter(Boolean);
-    ops=si.length>1?[{todo:uno},...uno]:si.length?si[0].l.slice(0,6).map(a=>({a,g:gramosDe(a,si[0].n,si[0].f)})):[];
-    const mas=si.length===1&&si[0].l.length>6&&document.getElementById('explAl');
-    s.innerHTML=ops.map(fila).join('')+(no.length?`<p>${no.map(x=>`No encuentro «${esc(x)}».`).join(' ')} Prueba con otro nombre o con sus ingredientes.</p>`:'')+(mas?`<button type="button" class="ver" tabindex="-1" data-ver>Ver los ${si[0].l.length} en la tabla</button>`:'');
+    ops=si.length>1?[{todo:uno},...uno]:si.length?variadas(si[0].l).map(a=>({a,g:gramosDe(a,si[0].n,si[0].f)})):[];
+    const cd=cadenaDe(b.value);if(cd&&cd.id!==deC)ops.unshift({cad:cd});
+    const mas=!ops[0]?.cad&&si.length===1&&si[0].l.length>6&&document.getElementById('explAl');
+    s.innerHTML=ops.map(fila).join('')+(no.length&&!ops[0]?.cad?`<p>${no.map(x=>`No encuentro «${esc(x)}».`).join(' ')} Prueba con otro nombre o con sus ingredientes.</p>`:'')+(mas?`<button type="button" class="ver" tabindex="-1" data-ver>${si[0].l.some(a=>a.ma)?'Ver todos en la tabla':`Ver los ${si[0].l.length} en la tabla`}</button>`:'');
     s.dataset.no=no.join(', ');s.hidden=false;b.setAttribute('aria-expanded','true');act=-1;b.removeAttribute('aria-activedescendant');
   };
   /* si el alimento ya está, se suma a esa línea en lugar de repetirlo */
   const anade=lista=>{
-    const tocadas=new Set();lista.forEach(({a,g})=>{const ya=plato.findIndex(x=>x.id===a.id);if(ya>=0)plato[ya].g=Math.round((plato[ya].g+g)*10)/10;else plato.push({id:a.id,g});tocadas.add(a.id)});
+    const tocadas=new Set();lista.forEach(({a,g})=>{const ya=plato.findIndex(x=>x.id===a.id);if(ya>=0)plato[ya].g=Math.round((plato[ya].g+g)*10)/10;else plato.push(a.ma?{id:a.id,g,a:{n:a.n,ma:a.ma,c:a.c,cs:a.cs,k:a.k,p:a.p,h:a.h,g:a.g,ra:a.ra,u:0,x:a.x,cu:a.cu}}:{id:a.id,g});if(!porId[a.id])porId[a.id]=a;tocadas.add(a.id)});
     guarda();pinta();$$('.w-linea',L).forEach(l=>l.classList.toggle('nueva',tocadas.has(plato[+l.dataset.i].id)))};
   const irMeta=()=>{const m=document.getElementById('calMeta');if(m)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});else location.href=RAIZ+'calorias/calculadora-calorias-diarias/'};
-  const elige=o=>{if(!o)return;if(o.nec){guardaNecesidad(o.nec);b.value='';X.hidden=true;cierra();b.blur();irMeta();return}/* de varias cosas toca una: las demás siguen escritas, para no perderlas sin avisar */
+  const elige=o=>{if(!o)return;if(o.cad){if(document.getElementById('explAl')){b.value='';X.hidden=true;cierra();b.blur();dispatchEvent(new CustomEvent('nef-cadena',{detail:o.cad}))}else location.href=RAIZ+'calorias/'+o.cad.s+'/';return}
+    if(o.nec){guardaNecesidad(o.nec);b.value='';X.hidden=true;cierra();b.blur();irMeta();return}/* de varias cosas toca una: las demás siguen escritas, para no perderlas sin avisar */
     const queda=o.todo?s.dataset.no:ops[0]&&ops[0].todo?[...ops.slice(1).filter(x=>x!==o).map(x=>x.t),s.dataset.no].filter(Boolean).join(', '):'';anade(o.todo||[o]);b.value=queda||'';X.hidden=!b.value;
     if(queda)sugiere();else cierra();
     /* con teclado en pantalla, se cierra para que se vea el resultado */
     if(matchMedia('(pointer:coarse)').matches)b.blur();else b.focus()};
-  b.addEventListener('input',sugiere);b.addEventListener('focus',()=>{if(b.value)sugiere()});
+  b.addEventListener('input',()=>{pideMarcas();sugiere()});b.addEventListener('focus',()=>{marcas('cadenas').then(()=>marcas('super')).catch(()=>{});if(b.value)sugiere()});
+  /* la segunda mitad del supermercado, solo si lo escrito no sale con la primera */
+  const pideMarcas=()=>{if(MK.p.super2||b.value.trim().length<4||!MK.F.some(f=>f.que==='super'))return;const it=leerComida(b.value,D,deC);if(it.some(x=>x.nada||x.l.filter(a=>a.ma).length<4&&(x.l[0].ma||x.l.length<4)))marcas('super2').catch(()=>{})};
+  addEventListener('nef-catalogo',()=>{if(document.activeElement===b&&b.value){pideMarcas();if(!s.hidden)sugiere()}});
+  (window.requestIdleCallback||setTimeout)(()=>marcas('cadenas').catch(()=>{}));
+  /* Intro con una marca escrita («big mac») y su catálogo aún en camino: se espera por él, que si no se suma el genérico */
+  const leido=()=>{const it=leerComida(b.value,D,deC);return !it.some(x=>x.nada)&&(!DE_MARCA.test(plano(b.value))||it.some(x=>x.l&&x.l[0].ma))},hayCat=()=>MK.F.some(f=>f.que==='cadenas')&&MK.F.some(f=>f.que==='super');
+  const conIntro=async()=>{const t=b.value;if(!leido())marcas('super').catch(()=>{});for(const q of ['cadenas','super'])if(!leido()&&!MK.F.some(f=>f.que===q)){s.innerHTML='<p>Cargando…</p>';s.hidden=false;await marcas(q).catch(()=>{})}
+    if(b.value===t){sugiere();if(ops.length)elige(ops[0])}};
   b.addEventListener('keydown',e=>{
     if(e.key==='Escape'){if(!s.hidden)cierra();else{b.value='';X.hidden=true}return}
+    if(e.key==='Enter'&&act<0&&b.value.trim()&&!hayCat()&&!leido()){e.preventDefault();conIntro();return}
     if(s.hidden||!ops.length)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+ops.length+(act<0&&e.key==='ArrowUp'?1:0))%ops.length;$$('[role=option]',s).forEach((x,i)=>{x.classList.toggle('activa',i===act);x.setAttribute('aria-selected',i===act)});b.setAttribute('aria-activedescendant','wpO'+act)}
     else if(e.key==='Enter'){e.preventDefault();elige(ops[Math.max(act,0)])}
   });
+  if(b.value.trim()){pideMarcas();if(yaIntro)conIntro();else sugiere()}
   X.addEventListener('click',()=>{b.value='';X.hidden=true;cierra();b.focus()});
   s.addEventListener('mousedown',e=>e.preventDefault());
   s.addEventListener('click',e=>{if(e.target.closest('[data-ver]')){const q=trozosDe(b.value).map(x=>x.w.join(' ')).join(' ');b.value='';X.hidden=true;cierra();b.blur();dispatchEvent(new CustomEvent('nef-plato-busca',{detail:q}));return}
     const x=e.target.closest('[data-i]');if(x)elige(ops[+x.dataset.i])});
-  $('#wpQ',el).addEventListener('click',e=>{const x=e.target.closest('[data-ej]');if(x)anade(leerComida(x.dataset.ej,D).filter(i=>i.l).map(i=>({a:i.l[0],g:gramosDe(i.l[0],i.n,i.f)})))});
+  $('#wpQ',el).addEventListener('click',e=>{const x=e.target.closest('[data-ej]');if(x)(deC?marcas('cadenas').catch(()=>{}):Promise.resolve()).then(()=>anade(leerComida(x.dataset.ej,D,deC).filter(i=>i.l).map(i=>({a:i.l[0],g:gramosDe(i.l[0],i.n,i.f)}))))});
   document.addEventListener('click',e=>{if(!e.composedPath().includes(el))cierra()});
-  const ponGramos=(l,g)=>{const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*10)/10);guarda();$('output',l).innerHTML=`${kc(porId[x.id],x.g)} <small>kcal</small>`;$('.w-que',l).textContent=medida(porId[x.id],x.g);pintaTotal()};
+  const ponGramos=(l,g)=>{const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*pesa(porId[x.id])*10)/10);guarda();$('output',l).innerHTML=`${kc(porId[x.id],x.g)} <small>kcal</small>`;$('.w-que',l).textContent=medida(porId[x.id],x.g);pintaTotal()};
   L.addEventListener('input',e=>{const l=e.target.closest('.w-linea');if(l&&e.target.matches('input'))ponGramos(l,num(e.target.value))});
   L.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
   L.addEventListener('click',e=>{
     const p=e.target.closest('.w-paso');
-    if(p){const l=p.closest('.w-linea'),x=plato[+l.dataset.i],a=porId[x.id],paso=a.u>=20?a.u:x.g>=100?25:x.g>=30?10:5,g=Math.max(0,x.g+(+p.dataset.d)*paso);$('input',l).value=Math.round(g*10)/10;ponGramos(l,g);return}
+    if(p){const l=p.closest('.w-linea'),x=plato[+l.dataset.i],a=porId[x.id],paso=a.x?1:a.u>=20?a.u:a.c&&a.ra?a.ra:x.g>=100?25:x.g>=30?10:5,g=Math.max(0,x.g/pesa(a)+(+p.dataset.d)*paso);$('input',l).value=String(Math.round(g*10)/10).replace('.',n1(.5)[1]);ponGramos(l,g);return}
     const q=e.target.closest('.w-x');if(!q)return;const i=+q.closest('.w-linea').dataset.i;plato.splice(i,1);guarda();pinta();($(`.w-linea[data-i="${Math.min(i,plato.length-1)}"] .w-x`,L)||b).focus({preventScroll:true})});
   el.addEventListener('click',e=>{const a=e.target.closest('[data-ac]');if(!a)return;
     if(a.dataset.ac==='vaciar'){plato=[];guarda();pinta();b.focus({preventScroll:true})}
     else if(a.dataset.ac==='meta')irMeta();
-    else{const t=total(),txt=plato.map(x=>`${enIdioma(mayus(porId[x.id].n))} · ${n1(x.g)} g · ${kc(porId[x.id],x.g)} kcal`).join('\n')+`\n${n0(t.k)} kcal · P ${n1(t.p)} g · H ${n1(t.h)} g · G ${n1(t.g)} g\n(nefralis)`;
+    else{const t=total(),txt=plato.map(x=>`${enIdioma(mayus(porId[x.id].n))}${porId[x.id].ma?` (${porId[x.id].ma})`:''} · ${n1(x.g/pesa(porId[x.id]))} ${ud(porId[x.id])} · ${kc(porId[x.id],x.g)} kcal`).join('\n')+`\n${n0(t.k)} kcal · P ${n1(t.p)} g · H ${n1(t.h)} g · G ${n1(t.g)} g\n(nefralis)`;
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{a.textContent='Copiado'},()=>{a.textContent='No se ha podido copiar'});setTimeout(()=>{a.textContent='Copiar'},1600)}});
   addEventListener('nef-meta',pintaTotal);
   /* otras partes de la página (la tabla de alimentos) añaden con este evento */
   /* un plato escrito en el buscador de la portada entra tal cual, esté ya esta pantalla abierta o no */
-  const llega=()=>{const S=window.NefralisSitio,t=S&&S.pendiente;if(!t)return;S.pendiente='';anade(leerComida(t,D).filter(x=>x.l).map(x=>({a:x.l[0],g:gramosDe(x.l[0],x.n,x.f)})))};addEventListener('nef-plato-texto',llega);
-  addEventListener('nef-plato',e=>{const a=porId[e.detail&&e.detail.id];if(a)anade([{a,g:e.detail.g||racion(a)}])});
+  const llega=async()=>{const S=window.NefralisSitio,t=S&&S.pendiente;if(!t)return;S.pendiente='';if(t.ma){anade([{a:t,g:racion(t)}]);return}
+    await marcas('cadenas').catch(()=>{});const it=leerComida(t,D);if(it.some(x=>x.nada)||DE_MARCA.test(plano(t)))await marcas('super').catch(()=>{});anade(leerComida(t,D).filter(x=>x.l).map(x=>({a:x.l[0],g:gramosDe(x.l[0],x.n,x.f)})))};addEventListener('nef-plato-texto',llega);
+  addEventListener('nef-plato',e=>{const a=e.detail&&(e.detail.a||porId[e.detail.id]);if(a)anade([{a,g:e.detail.g||racion(a)}])});
   pinta();llega();
 }
 
@@ -467,7 +546,7 @@ function quemar(){
 
 /* ───────── la rutina se pide aquí y se abre hecha en la aplicación ───────── */
 function wRutina(el){
-  const EJ=['Ganar músculo, 4 días en el gimnasio','Empezar de cero','En casa con mancuernas, 3 días','Sin material, 30 minutos','Glúteo y pierna','Boxeo'];
+  const EJ=['Ganar músculo, 4 días en el gimnasio','Empezar de cero','En casa con mancuernas, 3 días'];
   el.classList.remove('w');
   el.innerHTML=`<form class="pide"><label class="s-salto" for="wrQ">Describe la rutina que quieres</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><input id="wrQ" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="Ganar músculo, 4 días…"></form>
     <div class="pide-ej" role="group" aria-label="Ejemplos">${EJ.map(t=>`<button type="button">${t}</button>`).join('')}</div><button type="button" class="btn btn-pri wr-ok">Ver mi rutina</button>`;
@@ -480,7 +559,7 @@ function montar(raiz=document){
   $$('[data-w]',raiz).forEach(el=>{if(el.dataset.listo)return;el.dataset.listo='1';el.classList.add('w');W[el.dataset.w]&&W[el.dataset.w](el)});
   $$('[data-filtra]',raiz).forEach(i=>{if(i.dataset.listo)return;i.dataset.listo='1';wFiltro(i)});
 }
-window.NefralisSitio={leerNecesidad,necTxt,guardaNecesidad,montar,datos:cargar,nivelDe,leerComida,parecida,buscaAl,esComida,raices,gramosDe,racion,unidadDe};
+window.NefralisSitio={cadenaDe,marcas,buscaMarca,deMarca,MK,DE_MARCA,plano,leerNecesidad,necTxt,guardaNecesidad,montar,datos:cargar,nivelDe,leerComida,parecida,buscaAl,esComida,raices,gramosDe,racion,unidadDe};
 
 /* ───────── anuncios ───────── */
 function anuncios(){

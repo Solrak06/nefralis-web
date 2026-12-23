@@ -78,6 +78,15 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 Datos con forma: los macros son **una barra** de tres colores (`.macros`), la semana son **siete piedras** (`.semana7`) y la cifra
 que importa va grande en Jost.
 
+## La primera pantalla de cada sección
+Calorías, Ejercicios y Rutinas se abren con lo mínimo (`.hall`; en las páginas sueltas, `hall()`): **el título, un campo, tres ejemplos y su pieza,
+centrados**, y abajo un enlace a lo que hay debajo. Es la estructura de la web de ImpactWere que pidió el usuario, con nuestra piedra.
+- Al escribir, la pieza deja su sitio al resultado, en la misma pantalla. En Ejercicios la estatua se queda al lado: enciende el músculo.
+- Al bajar está el catálogo entero con sus filtros. En Calorías, tres pestañas: Alimentos, Restaurantes y Supermercado, con el mismo orden en las tres
+  (más habituales, más proteína, más proteína por caloría…).
+- Las piezas de esta pantalla (`bodegon-c`, `rutinas-c` y su copia `-m`) salen de `Recursos/relieves_2026-12-23/centra.py`: la pared se funde en óvalo con `--bg`.
+- La sala (abajo) sigue en las demás pantallas y en las fichas.
+
 ## Escribir primero
 Calorías, Ejercicios y Rutinas funcionan igual: **un campo, el resultado debajo y lo demás al bajar**. La pregunta es el título
 («¿Qué has comido?», «¿Qué quieres entrenar?», «¿Qué rutina quieres?») y el campo entiende lo que se escribe tal cual.

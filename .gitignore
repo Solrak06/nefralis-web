@@ -19,6 +19,10 @@ herramientas/*
 !herramientas/alimentos_recetas.txt
 !herramientas/alimentos_ajustes.txt
 !herramientas/volcar_web.mjs
+!herramientas/leer_cadenas.py
+!herramientas/super.py
+!herramientas/marcas.py
+!herramientas/probar_idioma.mjs
 !herramientas/frases.txt
 !herramientas/probar_frases.mjs
 !herramientas/i18n_uso.mjs

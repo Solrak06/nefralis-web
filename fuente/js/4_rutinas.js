@@ -16,7 +16,9 @@ function pintarRutinas(){
   asegurarPropios();
   const ed=subRut==='crear'&&rutinaEnEdicion(),pide=subRut==='crear'&&!ed&&!pasosAbiertos;
   $('#v-rutinas').classList.toggle('en-sesion',subRut==='entrenar'&&!!E.enCurso);
-  $('#salaRut').classList.toggle('abre',pide);$('#rutPide').hidden=!pide;if(!pide)$('#salaRut').classList.remove('con-pedido');
+  $('#salaRut').className=(pide?'hall':'sala')+' sala-rut';$('#rutPide').hidden=!pide;
+  /* las pestañas aparecen cuando hay algo que ver en ellas: la primera vez solo se pregunta qué rutina quieres */
+  $('#subRut').hidden=pide&&!E.rutinas.length&&!E.sesiones.length&&!E.enCurso;
   $('#h-rut').textContent=ed?(ed.nueva?'Tu rutina':'Editar rutina'):pasosAbiertos?'Tu rutina, paso a paso':TIT_RUT[subRut]||'¿Qué rutina quieres?';
   /* cada pestaña tiene su pieza: el hierro para crear, las manos para entrenar y el laurel para lo que ya has hecho */
   $$('#salaRut .pieza').forEach(i=>{const ve=i.dataset.de.split(' ').includes(subRut)&&!ed&&!(pasosAbiertos&&subRut==='crear');if(ve&&i.dataset.src){i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.removeAttribute('data-src')}i.classList.toggle('ve',ve)});

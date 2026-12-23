@@ -130,3 +130,55 @@ rutina | embarazada | salud princ 2d 30m
 rutina | mayores de 65 | salud princ
 rutina | 10 minutos | plan:Siete minutos, sin excusas
 rutina | 10 minutos de abdominales | plan:Abdominales en diez minutos
+# marcas: cadenas y supermercado
+comida | big mac | Big Mac (McDonald's) 233.8
+comida | 2 whopper y patatas medianas | Whopper (Burger King) 578 + Patatas Fritas Medianas (Burger King) 159
+comida | whopper | Whopper (Burger King) 289
+comida | menú big mac | Big Mac (McDonald's) 233.8 + Patatas Fritas Medianas (McDonald's) 114 + Coca-Cola Mediana (McDonald's) 401.2
+comida | un menu whopper | Whopper (Burger King) 289 + Patatas Fritas Medianas (Burger King) 159 + Coca-Cola Mediana (Burger King) 400
+comida | 6 mcnuggets | McNuggets de pollo (6 unidades) (McDonald's) 108.6
+comida | 9 nuggets mcdonalds | McNuggets de pollo (9 unidades) (McDonald's) 163
+comida | mcdonalds | Big Mac (McDonald's) 233.8
+comida | hamburguesa mc donalds | Hamburguesa (McDonald's) 106.7
+comida | mcflurry oreo | McFlurry Oreo (McDonald's) 200.1
+comida | cheeseburger | hamburguesa con queso 182
+comida | crunchywrap supreme | Crunchywrap supreme (carne picada) (Taco Bell) 278
+comida | burger king patatas grandes | Patatas Fritas Grandes (Burger King) 218
+comida | pizza dominos pepperoni | Pizza pepperoni, masa clásica (porción) (Domino's) 113
+comida | 3 porciones de pizza pizza hut de queso | Pizza de queso, masa clásica (porción) (Pizza Hut) 315
+comida | pizza barbacoa telepizza | Pizza barbacoa (Telepizza) 100
+comida | starbucks brownie | Brownie sin azúcar sin gluten (Starbucks) 100
+comida | tostada con aguacate starbucks | Tostada blanca aguacate (Starbucks) 100
+comida | sub de pollo teriyaki subway | Sub Pollo Teriyaki (15 cm) (Subway) 231.8
+comida | yogur griego hacendado | Yogures griego avellana cacao (Hacendado) 100
+comida | 200 g de hummus hacendado | Hummus classic (Hacendado) 200
+comida | nutella | Nutella (Ferrero) 15
+comida | 30 g de nutella y pan | Nutella (Ferrero) 30 + pan blanco 30
+comida | doritos | Doritos (Doritos) 30
+comida | kit kat | Kit kat (KitKat) 42
+comida | coca cola zero | refresco de cola light 330
+comida | una lata de coca cola | refresco de cola 330
+comida | monster | Monster (Monster) 500
+comida | donuts | donut 60
+comida | tortitas de maiz bicentury | Tortitas de maíz (Bicentury) 8
+comida | leche pascual | Leche (Pascual) 100
+comida | gazpacho mercadona | Gazpacho (Hacendado) 100
+comida | pizza casa tarradellas | Pizza familiar (Casa Tarradellas) 100
+comida | litoral fabada | Fabada (Litoral) 100
+comida | whoper | Whopper (Burger King) 289
+comida | kfc | 3 piezas pollo receta original (KFC) 291
+comida | alitas kfc | 5 alitas picantes (KFC) 140
+comida | frappuccino | frappé de café 360
+comida | tim hortons latte m | Café con Leche (M) (Tim Hortons) 470
+comida | patatas five guys | Patatas medianas (Five Guys) 395.9
+comida | whopper y patatas | Whopper (Burger King) 289 + Patatas Fritas Medianas (Burger King) 159
+comida | big mac y una coca cola | Big Mac (McDonald's) 233.8 + Coca-Cola Mediana (McDonald's) 401.2
+buscar | big mac | deMarca:big mac
+buscar | whopper | deMarca:whopper
+buscar | nutella | deMarca:nutella
+buscar | press banca | ej:
+comida | whopper con patatas | Whopper (Burger King) 289 + Patatas Fritas Medianas (Burger King) 159
+comida | big mac con patatas y una coca cola | Big Mac (McDonald's) 233.8 + Patatas Deluxe Medianas (McDonald's) 110 + Coca-Cola Mediana (McDonald's) 401.2
+buscar | kfc | cadena:
+buscar | proteina en kfc | cadena:
+buscar | hip thrust | ej:empuje de cadera con barra

@@ -13,7 +13,7 @@ function indiceBusqueda(){
 }
 function abrirBuscador(){
   /* cada cosa se busca por su nombre en español y en el idioma de la web */
-  const listo=l=>l.map(x=>({...x,q:norm(x.t),q2:norm(enIdioma(x.t)),d2:norm(x.d)})),casa=(x,q)=>Math.min(...[x.q,x.q2].map(n=>n===q?0:n.startsWith(q)?1:n.includes(q)?2:9),x.d2.includes(q)?3:9);
+  const listo=l=>l.map(x=>({...x,q:norm(x.t),q2:norm(x.tipo==='Restaurante'?x.t:enIdioma(x.t)),d2:norm(x.d)})),casa=(x,q)=>Math.min(...[x.q,x.q2].map(n=>n===q?0:n.startsWith(q)?1:n.includes(q)?2:9),x.d2.includes(q)?3:9);
   let idx=listo(indiceBusqueda()),sel=0,res=[],voc=null;
   const c=abrirDialogo({titulo:'Buscar',ancho:'640px',cuerpo:`<div class="campo busca"><label for="gq" class="sr">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="gq" class="input" type="search" placeholder="Alimento, ejercicio, plan, término…" autocomplete="off"></div><div class="res-busca" id="gRes" role="listbox"></div>`});
@@ -23,17 +23,18 @@ function abrirBuscador(){
     if(q&&window.NefralisSitio){
       /* sin nada: se corrige la errata; y un plato entero o una rutina descrita van directos a su pantalla */
       if(!res.length){voc=voc||new Set(idx.flatMap(x=>(x.q+' '+x.q2).split(/[^a-z0-9]+/)).filter(w=>w.length>3));const c=q.split(' ').map(w=>voc.has(w)?w:NefralisSitio.parecida(w,voc)).join(' ');if(c!==q)res=da(c)}
-      const t=$('#gq',c).value,x=buscarSitio(t,7).filter(r=>/^(plato|rutina|marca|meta)$/.test(r.tipo))[0],F={plato:['Calorías','Sumar este plato',x=>`≈ ${Math.round(x.k)} kcal · ${x.n.join(' · ')}`],rutina:['Rutina','Crear esta rutina',x=>resumenPedido(x.c)||t],marca:['Tu nivel','Ver qué nivel es',x=>x.M.e.n],meta:['Calorías','Cuánto necesitas al día',x=>NefralisSitio.necTxt(x.nec)||'Según tu peso, tu altura y tu actividad']};
+      const t=$('#gq',c).value,x=buscarSitio(t,7).filter(r=>/^(plato|rutina|marca|meta|cadena)$/.test(r.tipo))[0],F={cadena:['Restaurante','Toda la carta',x=>`${x.cd.n} · ${x.cd.hay} productos`],plato:['Calorías','Sumar este plato',x=>`≈ ${Math.round(x.k)} kcal · ${x.n.join(' · ')}`],rutina:['Rutina','Crear esta rutina',x=>resumenPedido(x.c)||t],marca:['Tu nivel','Ver qué nivel es',x=>x.M.e.n],meta:['Calorías','Cuánto necesitas al día',x=>NefralisSitio.necTxt(x.nec)||'Según tu peso, tu altura y tu actividad']};
       if(x)res=[{tipo:F[x.tipo][0],t:F[x.tipo][1],d:F[x.tipo][2](x),ir:()=>llevarPedido(x.tipo,t)},...res].slice(0,24)}
     sel=Math.min(sel,Math.max(0,res.length-1));
-    $('#gRes',c).innerHTML=res.map((x,i)=>`<button type="button" role="option" aria-selected="${i===sel}" data-i="${i}">${x.img?`<img src="${x.img}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${x.tipo==='Sección'?'':`<span class="pill">${x.tipo}</span>`}</button>`).join('')||'<p class="tenue">Nada coincide.</p>'};
+    $('#gRes',c).innerHTML=res.map((x,i)=>`<button type="button" role="option" aria-selected="${i===sel}" data-i="${i}">${x.img?`<img src="${x.img}" alt="">`:''}<span><b${x.tipo==='Restaurante'?' translate="no"':''}>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${x.tipo==='Sección'?'':`<span class="pill">${x.tipo}</span>`}</button>`).join('')||'<p class="tenue">Nada coincide.</p>'};
   const abrir=i=>{const x=res[i];if(!x)return;cerrarDialogo();x.ir()};
   $('#gq',c).oninput=()=>{sel=0;pinta()};
   $('#gq',c).onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(res.length-1,sel+1);pinta();e.preventDefault()}if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);pinta();e.preventDefault()}if(e.key==='Enter'){e.preventDefault();abrir(sel)}};
   $('#gRes',c).onclick=e=>{const b=e.target.closest('[data-i]');if(b)abrir(+b.dataset.i)};
   pinta();setTimeout(()=>$('#gq',c).focus(),50);
   /* los alimentos llegan de un archivo aparte: cuando están, se rehace el índice sin cerrar el diálogo */
-  if(!SITIO_B.d)cargarSitioB().then(()=>{if($('#gq',c)){idx=listo(indiceBusqueda());voc=null;pinta()}}).catch(()=>{});
+  const rehace=()=>{if($('#gq',c)){idx=listo(indiceBusqueda());voc=null;pinta()}};
+  const con=!!SITIO_B.d&&NefralisSitio.MK.F.some(f=>f.J.cad);if(!con)cargarSitioB().then(()=>{rehace();return cadenasB()}).then(rehace).catch(()=>{});
 }
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();abrirBuscador()}else if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!dlg.open){e.preventDefault();abrirBuscador()}});
 /* las páginas sueltas enlazan a #buscar: se abre el buscador sobre la portada */

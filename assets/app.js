@@ -339,7 +339,10 @@ function copiarTexto(t,msg){
 const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad','marca'];
 /* v10: las mismas cinco que en la cabecera y en las páginas sueltas; lo demás está en el pie */
 const NAVB=[['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['atletas','Deportes','medalla'],['app','La app','movil']];
+/* «Todos los alimentos», «Plantillas»: de la primera pantalla a lo que hay debajo */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-baja]');if(b)$(b.dataset.baja)?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
 $('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('');
+$('#menuMas').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.hidePopover?.()});
 const alEntrar={};
 let vistaActual=null;
 function irA(v,{scroll=true}={}){
@@ -2372,7 +2375,9 @@ function pintarRutinas(){
   asegurarPropios();
   const ed=subRut==='crear'&&rutinaEnEdicion(),pide=subRut==='crear'&&!ed&&!pasosAbiertos;
   $('#v-rutinas').classList.toggle('en-sesion',subRut==='entrenar'&&!!E.enCurso);
-  $('#salaRut').classList.toggle('abre',pide);$('#rutPide').hidden=!pide;if(!pide)$('#salaRut').classList.remove('con-pedido');
+  $('#salaRut').className=(pide?'hall':'sala')+' sala-rut';$('#rutPide').hidden=!pide;
+  /* las pestañas aparecen cuando hay algo que ver en ellas: la primera vez solo se pregunta qué rutina quieres */
+  $('#subRut').hidden=pide&&!E.rutinas.length&&!E.sesiones.length&&!E.enCurso;
   $('#h-rut').textContent=ed?(ed.nueva?'Tu rutina':'Editar rutina'):pasosAbiertos?'Tu rutina, paso a paso':TIT_RUT[subRut]||'¿Qué rutina quieres?';
   /* cada pestaña tiene su pieza: el hierro para crear, las manos para entrenar y el laurel para lo que ya has hecho */
   $$('#salaRut .pieza').forEach(i=>{const ve=i.dataset.de.split(' ').includes(subRut)&&!ed&&!(pasosAbiertos&&subRut==='crear');if(ve&&i.dataset.src){i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.removeAttribute('data-src')}i.classList.toggle('ve',ve)});
@@ -2974,7 +2979,7 @@ const filaPlan=(p,x,h)=>`<article class="plan" data-p="${p.id}"><div><h${h}><but
 let rutPedida=null;
 function pintarPedido(){
   const caja=$('#rtRes');if(!caja)return;const hay=hayPedido(),q=pedido.trim();
-  $('#salaRut').classList.toggle('con-pedido',hay);$('#rutEj').hidden=$('#rutPasos').hidden=hay;$('#rutX').hidden=!q;
+  $('#salaRut').classList.toggle('con',hay);$('#rutEj').hidden=$('#rutPasos').hidden=hay;$('#rutX').hidden=!q;
   if(!hay){rutPedida=null;caja.innerHTML=q.length>3?`<p class="rt-nada"><b>Todavía no sé qué quieres.</b> Dime qué buscas, cuántos días o dónde entrenas: «ganar fuerza», «3 días», «en casa».</p>`:'';pintarParecidas();return}
   const {r,pl,c,dep}=rutinaPedida(),a=analizar(r);rutPedida=r;
   const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(c[g])?' selected':''}>${n}</option>`).join('')}</select>`;
@@ -3038,7 +3043,7 @@ function pintarPide(){
   i.addEventListener('paste',e=>{const x=e.clipboardData?.getData('text')||'';if(x.trim().split(/\n/).length>2||x.includes('NEFRALIS_RUTINA_V1/')){e.preventDefault();textoPegar=x;guardarLS('textoPegar',x);irSub('pegar')}});
   $('#rutX').onclick=()=>{i.value='';lee();i.focus()};
   $('#rutPasos').onclick=abrirPasos;
-  $('#rutEj').innerHTML=PIDE_EJ.map(x=>`<button type="button">${x}</button>`).join('');
+  $('#rutEj').innerHTML=PIDE_EJ.slice(0,3).map(x=>`<button type="button">${x}</button>`).join('');
   $('#rutEj').onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=b.textContent;lee()}}
 
 /* ═════════════ Planes, pasar a la app e importar texto ═════════════ */
@@ -3480,7 +3485,7 @@ const TIPO_TXT={PESO_REPS:'Peso y repeticiones',SOLO_REPS:'Solo repeticiones',IS
 /* otros nombres corrientes de un ejercicio, para encontrarlo */
 const ALIAS_EJ={plancha:'plank',fondos_paralelas:'dips'};
 /* cómo los busca la gente cuando el nombre no lo dice */
-CAT.forEach(e=>{const a=[[/^w_pil_|^w_puente_marcha|^w_nadador/,'pilates'],[/^w_yoga_|^w_est_(cobra|nino|paloma)|^w_mov_(perro|gato_vaca)|^w_cuervo|^w_puente_completo/,'yoga postura asana'],[/^w_rodillo_/,'foam roller masaje automasaje'],[/^w_silla_|sentarse_silla/,'silla mayores sentado chair'],[/^w_suelo_pelvico/,'kegel periné posparto'],[/_desliz$/,'sliders toalla']].filter(([re])=>re.test(e.id)).map(x=>x[1]);if(e.f==='explosivo_piernas')a.push('pliometria pliometricos plyometrics explosivo');if(a.length)ALIAS_EJ[e.id]=[ALIAS_EJ[e.id]||'',...a].join(' ')});
+CAT.forEach(e=>{const a=[[/^(w_)?hip_thrust/,'hip thrust empuje de cadera'],[/^w_pil_|^w_puente_marcha|^w_nadador/,'pilates'],[/^w_yoga_|^w_est_(cobra|nino|paloma)|^w_mov_(perro|gato_vaca)|^w_cuervo|^w_puente_completo/,'yoga postura asana'],[/^w_rodillo_/,'foam roller masaje automasaje'],[/^w_silla_|sentarse_silla/,'silla mayores sentado chair'],[/^w_suelo_pelvico/,'kegel periné posparto'],[/_desliz$/,'sliders toalla']].filter(([re])=>re.test(e.id)).map(x=>x[1]);if(e.f==='explosivo_piernas')a.push('pliometria pliometricos plyometrics explosivo');if(a.length)ALIAS_EJ[e.id]=[ALIAS_EJ[e.id]||'',...a].join(' ')});
 const FAM_FICHA={curl_biceps:'curl de biceps',hip_thrust_familia:'hip thrust',dominada:'dominadas'};
 function fichaBase(e){if(FICHAS_WEB[e.id])return FICHAS_WEB[e.id];if(e.web||e.propio)return null;const n=norm(e.n);const k=Object.keys(CATD.fi||{}).find(k=>n.includes(norm(k)))||(FAM_FICHA[e.f]&&CATD.fi[FAM_FICHA[e.f]]?FAM_FICHA[e.f]:null);return k?CATD.fi[k]:null}
 const conFicha=new Set(CAT.filter(e=>fichaBase(e)).map(e=>e.id));
@@ -3500,7 +3505,7 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
    pantallas escriben en el campo; el material y el orden solo afinan. */
 const fEj={q:'',eq:'',mat:'',max:12};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
-let caraMapa='';
+let caraMapa='',luzEj={};
 /* la estatua de la sala: v = {músculo: 0..1}. Se da la vuelta si lo que más brilla está detrás */
 function pintarEstatua(cara,v={}){
   const caja=$('#mapaFiltroSvg'),alto=Object.keys(v).sort((a,b)=>v[b]-v[a])[0];cara=cara||CARA_DE(alto)||caraMapa||'frente';
@@ -3514,24 +3519,58 @@ function pintarEstatua(cara,v={}){
 }
 const MAT_EJ=[['bw','Sin material','esterilla'],['MANCUERNAS','Mancuernas','mancuernas'],['BARRA','Barra','barra'],['MAQUINA','Máquina','maquina'],['POLEA','Polea','polea'],['BANDA','Gomas','goma'],['KETTLEBELL','Kettlebell','kettlebell'],['SUSPENSION','TRX','trx'],['FITBALL','Fitball','fitball'],['BALON','Balón','balon'],['SACO','Saco','saco'],['DISCO','Discos','fuerza']];
 $('#ejMat').innerHTML=losas(MAT_EJ,'','Material','tira')+['‹','›'].map((f,i)=>`<button type="button" class="pasa" data-pasa="${i?1:-1}" aria-label="${i?'Más materiales':'Materiales anteriores'}">${f}</button>`).join('');
-$('#giraMapa').onclick=e=>{const b=e.target.closest('[data-cara]');if(b){caraMapa=b.dataset.cara;$('#mapaFiltroSvg').querySelectorAll('.estatua').forEach(s=>s.classList.toggle('ve',s.dataset.cara===b.dataset.cara));if(!$('#mapaFiltroSvg .ve'))pintarEstatua(b.dataset.cara,luzAhora());$$('#giraMapa button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+$('#giraMapa').onclick=e=>{const b=e.target.closest('[data-cara]');if(b){caraMapa=b.dataset.cara;$('#mapaFiltroSvg').querySelectorAll('.estatua').forEach(s=>s.classList.toggle('ve',s.dataset.cara===b.dataset.cara));if(!$('#mapaFiltroSvg .ve'))pintarEstatua(b.dataset.cara,luzEj);$$('#giraMapa button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 {const caja=$('#mapaFiltroSvg'),listo=()=>encenderMapa(caja);caja.addEventListener('pointerenter',listo);caja.addEventListener('focusin',listo)}
 {const u=$('#ejMat .losas'),ve=()=>{$('#ejMat').classList.toggle('ini',u.scrollLeft<8);$('#ejMat').classList.toggle('fin',u.scrollLeft+u.clientWidth>u.scrollWidth-8)};u.addEventListener('scroll',ve,{passive:true});ve()}
 $('#ejMat').onclick=e=>{const p=e.target.closest('[data-pasa]');if(p){$('#ejMat .losas').scrollBy({left:p.dataset.pasa*408,behavior:reducido?'auto':'smooth'});return}const v=e.target.closest('[data-fr]')?.dataset.fr;if(!v)return;const ya=(fEj.mat||fEj.eq)===v;fEj.mat=!ya&&v==='bw'?v:'';fEj.eq=!ya&&v!=='bw'?v:'';fEj.max=12;pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=24;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const h=e.target.closest('[data-rutina]');if(h){location.hash='rutinas='+encodeURIComponent(h.dataset.rutina);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-/* al pasar por un ejercicio se ve qué trabaja: su músculo encendido y los que ayudan, a media luz */
-{const l=$('#rejillaEj');let hace;l.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const e2=CATID[e.target.closest('[data-id]')?.dataset.id];clearTimeout(hace);if(e2)hace=setTimeout(()=>pintarEstatua('',luzDe(e2)),70)});
-  l.addEventListener('pointerleave',()=>{clearTimeout(hace);hace=setTimeout(()=>pintarEstatua('',luzAhora()),70)})}
-{const i=$('#buscaEj');let t;i.addEventListener('input',()=>{$('#ejX').hidden=!i.value;clearTimeout(t);t=setTimeout(()=>buscarEj(i.value,false),60)});
-  i.addEventListener('keydown',e=>{if(e.key==='Escape'&&i.value){e.preventDefault();buscarEj('')}else if(e.key==='Enter'&&matchMedia('(pointer:coarse)').matches)i.blur()});
-  $('#ejX').onclick=()=>{buscarEj('');i.focus()}}
+/* ───────── buscar un ejercicio: se escribe, salen los que encajan y al elegir uno queda su ficha debajo del campo ─────────
+   La lista de «Todos los ejercicios», más abajo, se va filtrando con lo mismo; al elegir vuelve a estar entera. */
+let ejUno='',ejOps=[],ejAct=-1;
+const quitaSugEj=()=>{const s=$('#ejSug'),i=$('#buscaEj');s.hidden=true;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant');ejAct=-1};
+/* «pecho», «espalda en casa», «mancuernas», «me duele la rodilla»: no es un ejercicio, son muchos */
+let matPal=null;
+const sonMuchos=l=>{const b=l.leido;matPal=matPal||new Set(MAT_EJ.flatMap(([,n])=>norm(n).split(' ').map(raizBusca)));return !!b&&(!!b.duele||!!b.solo||b.pal.every(p=>p.g||matPal.has(p.r||raizBusca(p.w))))};
+function sugiereEj(){
+  const s=$('#ejSug'),q=fEj.q.trim();if(!q||leerMarca(q)){quitaSugEj();return}
+  const l=ordenarEj(filtrarEj(fEj)),muchos=l.length>1&&sonMuchos(l);ejAct=-1;
+  const todos={ver:true},uno=l.slice(0,muchos?5:6).map(e=>({e}));ejOps=!l.length?[]:muchos?[todos,...uno]:l.length>6?[...uno,todos]:uno;
+  s.innerHTML=ejOps.map((o,i)=>`<button type="button" role="option" id="ejO${i}" tabindex="-1" data-i="${i}"${o.ver?' class="todo"':''}>${o.ver?`<b>Ver los ${l.length} ejercicios</b>`:`<b>${esc(o.e.n)}</b><small>${/hip.?thrust/i.test(q)&&!/hip thrust/i.test(o.e.n)?'<span class="notranslate">Hip thrust</span> · ':''}<span>${esc(o.e.m)}</span></small>`}</button>`).join('')||`<p>No encuentro «${esc(q)}». Prueba con un músculo o con otro nombre.</p>`;
+  s.hidden=false;$('#buscaEj').setAttribute('aria-expanded','true')}
+const irListaEj=()=>{quitaSugEj();$('#buscaEj').blur();$('#ejTodos').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})};
+function eligeEj(o){if(!o)return;if(o.ver){irListaEj();return}
+  const i=$('#buscaEj');ejUno=o.e.id;i.value=enIdioma(o.e.n);$('#ejX').hidden=false;fEj.q='';fEj.max=12;quitaSugEj();if(matchMedia('(pointer:coarse)').matches)i.blur();pintarBiblioteca()}
+function pintarEjUno(){
+  const c=$('#ejUno'),e=CATID[ejUno];$('#salaEj').classList.toggle('con',!!(e||marcaEj));if(!e){c.innerHTML='';return}
+  const b=e.box,otros=b?[]:Object.entries(credito(e)).filter(([,w])=>w<1).map(([g])=>g),conNivel=!b&&!!umbrales12(e,E.perfil.sexo,E.perfil.peso);
+  c.innerHTML=`<h2>${esc(e.n)}</h2><p class="eu-m"><span>${b?'Boxeo':esc(e.m)}</span>${otros.map(g=>`<span>También ${g.toLowerCase()}</span>`).join('')}<span>${b?esc(b.mat):MATERIAL[e.eq]||''}</span></p>
+    <p class="eu-d">${esc(b?b.d:e.d)}</p>${b?`<p class="nota">“${esc(b.c)}”</p>`:htmlTecnica(fichaTecnica(e))+`<p class="f-empieza">${paraEmpezar(e)}</p>`}
+    <div class="eu-acc"><button type="button" class="btn btn-pri" data-eu="anadir">Añadir a una rutina</button><button type="button" class="btn btn-sec" data-eu="ficha">${conNivel?'Mi nivel y alternativas':'Ver la ficha'}</button>${b?'':`<a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a>`}</div>`;
+  if(!TECNICA&&!e.propio&&!b)cargarTecnica().then(()=>{if(ejUno===e.id&&TECNICA)pintarEjUno()})}
+$('#ejUno').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(a)a.dataset.eu==='ficha'?abrirFicha(ejUno):anadirARutina(CATID[ejUno])};
+{const i=$('#buscaEj'),s=$('#ejSug');let t;
+  const lee=()=>{clearTimeout(t);buscarEj(i.value,false);sugiereEj()};
+  i.addEventListener('input',()=>{$('#ejX').hidden=!i.value;clearTimeout(t);t=setTimeout(lee,60)});
+  i.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){if(!s.hidden)quitaSugEj();else if(i.value){e.preventDefault();ejUno='';buscarEj('')}return}
+    if(e.key==='Enter'){e.preventDefault();if(ejAct>=0&&!s.hidden){eligeEj(ejOps[ejAct]);return}
+      if(ejUno&&norm(i.value)===norm(enIdioma(CATID[ejUno].n)))return;lee();if(leerMarca(i.value)){if(matchMedia('(pointer:coarse)').matches)i.blur()}else eligeEj(ejOps[0]);return}
+    if(s.hidden||!ejOps.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ejAct=(ejAct+(e.key==='ArrowDown'?1:-1)+ejOps.length+(ejAct<0&&e.key==='ArrowUp'?1:0))%ejOps.length;
+      s.querySelectorAll('[role=option]').forEach((x,k)=>{x.classList.toggle('activa',k===ejAct);x.setAttribute('aria-selected',k===ejAct)});i.setAttribute('aria-activedescendant','ejO'+ejAct)}});
+  i.addEventListener('focus',()=>{if(ejUno)i.select();else if(i.value)sugiereEj()});
+  s.addEventListener('mousedown',e=>e.preventDefault());
+  s.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)eligeEj(ejOps[+b.dataset.i])});
+  document.addEventListener('click',e=>{if(!e.target.closest('#salaEj .pide'))quitaSugEj()});
+  $('#ejEj').onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=enIdioma(b.textContent);lee();eligeEj(ejOps[0])};
+  $('#ejX').onclick=()=>{ejUno='';buscarEj('');quitaSugEj();i.focus()}}
 /* escribe en el campo (salvo que ya lo esté haciendo la persona) y enseña el resultado */
 function buscarEj(q,escribe=true){
-  fEj.q=q;fEj.max=12;const i=$('#buscaEj');if(escribe)i.value=q;$('#ejX').hidden=!i.value;pintarBiblioteca()}
+  fEj.q=q;fEj.max=12;const i=$('#buscaEj');if(escribe){i.value=q;ejUno=''}$('#ejX').hidden=!i.value;pintarBiblioteca()}
 /* otras pantallas (el asistente, el editor de rutinas) piden un músculo por su nombre */
 function filtrarMusculo(m){fEj.eq=fEj.mat='';buscarEj(m?enIdioma(m):'');if(vistaActual!=='ejercicios')location.hash='ejercicios'}
-enlazarMapa($('#mapaFiltroSvg'),m=>{buscarEj(leerBusqueda(fEj.q).solo===m?'':enIdioma(m));$('#salaEj').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
+enlazarMapa($('#mapaFiltroSvg'),m=>{const ya=leerBusqueda(fEj.q).solo===m;buscarEj(ya?'':enIdioma(m));if(ya)quitaSugEj();else sugiereEj()});
 
 /* ───────── entender lo que se busca ─────────
    Cada palabra tiene que encajar en el nombre, el músculo, el movimiento o el material (en español o en el idioma de la web).
@@ -3615,7 +3654,7 @@ const PRIMEROS=['press_banca_barra','sentadilla_barra','peso_muerto_barra','domi
 /* al pedir una zona, primero lo que la entrena; estirar, el yoga y el cardio, detrás */
 const flojo=e=>+(['estiramiento','conditioning'].includes(e.f)||/^w_(yoga_|andar_|saltos?_)/.test(e.id));
 function ordenarEj(l,texto=fEj.q){
-  const q=norm(texto).trim(),b=l.leido,pal=(b?b.pal:[]).filter(p=>!p.g),zon=(b?b.pal:[]).filter(p=>p.g),otro=enIdioma('Pecho')!=='Pecho',pts=e=>{const n=norm(e.n),m=otro?norm(enIdioma(e.n)):n;if(q&&(n===q||m===q))return -1;if(zon.some(p=>!p.g.includes(e.m)))return 4;if(!pal.length)return 0;return m.startsWith(q)?1:otro&&pal.every(p=>tieneEj(m,p.r||p.w))?1.5:n.startsWith(q)?1.7:pal.every(p=>tieneEj(n,p.r||p.w))?2:3},p1=e=>{const i=PRIMEROS.indexOf(e.id);return i<0?99:i};
+  const q=norm(texto).trim(),b=l.leido,pal=(b?b.pal:[]).filter(p=>!p.g),zon=(b?b.pal:[]).filter(p=>p.g),otro=enIdioma('Pecho')!=='Pecho',pts=e=>{const n=/hip thrust/.test(q)?norm(e.n).replace('empuje de cadera','hip thrust'):norm(e.n),m=otro?norm(enIdioma(e.n)):n;if(q&&(n===q||m===q))return -1;if(zon.some(p=>!p.g.includes(e.m)))return 4;if(!pal.length)return 0;return m.startsWith(q)?1:otro&&pal.every(p=>tieneEj(m,p.r||p.w))?1.5:n.startsWith(q)?1.7:pal.every(p=>tieneEj(n,p.r||p.w))?2:3},p1=e=>{const i=PRIMEROS.indexOf(e.id);return i<0?99:i};
   const bien=e=>b&&b.duele&&b.duele.some(m=>CUIDA[m]?.has(e.id))?0:1;
   return l.sort((a,z)=>(b&&b.duele?bien(a)-bien(z)||blando(a)-blando(z):0)||pts(a)-pts(z)||(b&&b.casa?!soloCuerpo(a)-!soloCuerpo(z):0)||(b&&b.suave?blando(a)-blando(z):0)||(zon.length&&!pal.length?flojo(a)-flojo(z):(a.f==='estiramiento')-(z.f==='estiramiento'))||p1(a)-p1(z)||(!!a.box-!!z.box)||((!z.b)-(!a.b))||(conFicha.has(z.id)-conFicha.has(a.id))||a.n.length-z.n.length||a.n.localeCompare(z.n,'es'))}
 /* si no sale nada, se dice qué lo limita y se deja quitar */
@@ -3632,19 +3671,18 @@ function htmlSinResultadosEj(){
 }
 function quitarFiltroEj(k){fEj[k]='';fEj.max=12;pintarBiblioteca()}
 const ZONAS_EJ=['En casa','Pecho','Espalda','Hombros','Brazos','Abdomen','Glúteos','Piernas','Cardio','Boxeo'];
-/* una marca escrita sube la herramienta de fuerza a la primera fila, ya calculada; sin marca vuelve a su sitio, más abajo */
+/* una marca escrita («press banca 100 x 5») trae la herramienta de fuerza, ya calculada, debajo del campo; sin marca vuelve a su sitio */
 let marcaEj='';
 function ponerMarca(M){
-  const s=$('#ejFuerza'),r=$('.ej-res'),k=M?[M.e.id,M.kg,M.reps].join():'';$('#salaEj').classList.toggle('con-marca',!!M);$('#salaEj').classList.toggle('con-ej',!!M?.resto);
-  if(M){if(r.previousElementSibling!==s)r.before(s);if(k!==marcaEj)dispatchEvent(new CustomEvent('nef-marca',{detail:{id:M.e.id,kg:M.kg,reps:M.reps}}))}
-  else if(r.nextElementSibling!==s)r.after(s);
-  marcaEj=k}
+  const s=$('#ejFuerza'),k=M?[M.e.id,M.kg,M.reps].join():'',sala=$('#salaEj');sala.classList.toggle('con-marca',!!M);sala.classList.toggle('con-ej',!!M?.resto);
+  const sitio=$(M?'#ejMarca':'#ejFuerzaSitio');if(s.parentNode!==sitio)sitio.append(s);$('#ejFuerzaSitio').hidden=!!M;
+  if(M&&k!==marcaEj)dispatchEvent(new CustomEvent('nef-marca',{detail:{id:M.e.id,kg:M.kg,reps:M.reps}}));
+  if(M)ejUno=M.resto?M.e.id:'';else if(marcaEj)ejUno='';marcaEj=k}
 function pintarBiblioteca(){
   marcaLosas($('#ejMat .losas'),fEj.mat||fEj.eq);
   const M=leerMarca(fEj.q);ponerMarca(M);
   const l=M?ordenarEj(filtrarEj({...fEj,q:M.resto}),M.resto):ordenarEj(filtrarEj(fEj)),q=norm(fEj.q).trim(),favs=(E.fav||[]).length;
   $('#ejZonas').innerHTML=[...ZONAS_EJ,...(favs?['Favoritos']:[])].map(z=>`<button type="button" data-z="${z}" aria-pressed="${q===norm(z)||q===norm(enIdioma(z))}">${z}</button>`).join('');
-  $('#salaEj').classList.toggle('buscando',!!q);
   $('#resN').textContent=`${l.length} ${l.length===1?'ejercicio':'ejercicios'}`+(l.length&&l.leido?.sobra?` (no entiendo «${l.leido.sobra}»)`:'');
   const tarj=e=>`<button type="button" class="ej-card" data-id="${e.id}"><img src="${e.box?'assets/luz/f/boxeo.webp':e.m==='Cardio'?'assets/luz/f/running.webp':icono(e.m)}" alt="" width="56" height="56" loading="lazy"><b>${esc(e.n)}${esFav(e.id)?'<span class="fav" aria-label="favorito">★</span>':''}</b><small>${esc(e.m)} · ${MATERIAL[e.eq]||(e.box?esc(e.box.mat):'')}</small></button>`,caja=$('#rejillaEj');
   const du=l.leido?.duele,pideR=du?`me duele ${du.map(m=>QUE_DUELE[m]).join(' y ')}${l.leido.casa?', en casa':''}`:l.leido?.casa&&!l.leido.pal.length?'en casa':'';
@@ -3653,21 +3691,14 @@ function pintarBiblioteca(){
   const hecha=pt?`<button type="button" class="ej-card ej-hecha" data-rutina="${esc(fEj.q)}"><b>${esc(pt.n)}</b><small>Rutina hecha, día a día</small></button>`:pideR?`<button type="button" class="ej-card ej-hecha" data-rutina="${esc(pideR)}"><b>${du?(du.length===1?`Hazme una rutina que cuide ${QUE_DUELE[du[0]]}`:'Hazme una rutina que lo cuide'):'Hazme una rutina para casa'}</b><small>${du?du.map(m=>SIN_ESO[m]).join(' '):''}</small></button>`:'';
   caja.innerHTML=(hecha&&l.length?hecha:'')+l.slice(0,fEj.max).map(tarj).join('')||htmlSinResultadosEj();
   $('#btnMasEj').hidden=l.length<=fEj.max;
-  luzBusca=q?luzDeBusca(l):{};if(!seccionEj)pintarEstatua('',luzBusca);
+  pintarEjUno();luzEj=q&&!M?luzDeBusca(l):ejUno?luzDe(CATID[ejUno]):M?luzDe(M.e):{};pintarEstatua('',luzEj);
 }
 $('#ejZonas').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z,ya=b.getAttribute('aria-pressed')==='true';buscarEj(ya?'':enIdioma(z));$(`#ejZonas [data-z="${z}"]`)?.focus({preventScroll:true})};
 
-/* ───────── la luz de la estatua: lo buscado; al bajar, tu fuerza y tu perfil ───────── */
-let luzBusca={},seccionEj='';
-const luzFuerza={uno:{},todos:{}};
+/* ───────── la luz de la estatua: lo que se está buscando o el ejercicio elegido ───────── */
 /* el músculo del ejercicio, encendido; los que ayudan, a media luz */
 const luzDe=e=>Object.assign(Object.fromEntries(e.box?[]:Object.entries(credito(e)).flatMap(([g,w])=>(ZONAS_DE_GRUPO[g]||[]).filter(z=>w<1&&!ZONAS_DE_GRUPO[g].includes(e.m)).map(z=>[z,.45]))),{[e.m]:1});
 function luzDeBusca(l){const b=l.leido,g=b&&[...new Set(b.pal.flatMap(p=>p.g||[]))];if(g&&g.length)return Object.fromEntries(g.map(m=>[m,1]));return l[0]?luzDe(l[0]):{}}
-const luzAhora=()=>{const v=seccionEj==='ejFuerza'?luzFuerza.uno:seccionEj==='ejPerfil'?luzFuerza.todos:null;return v?Object.fromEntries(Object.entries(v).map(([m,x])=>[m,.3+.7*x])):luzBusca};
-document.addEventListener('nef-fuerza',e=>{const x=CATID[e.detail.id];luzFuerza.uno=x?{[x.m]:(e.detail.i+1)/12}:{};if(seccionEj==='ejFuerza')pintarEstatua('',luzAhora())});
-addEventListener('nef-perfil-total',e=>{const v={};(e.detail.l||[]).forEach(([id,i])=>{const x=CATID[id];if(x)v[x.m]=Math.max(v[x.m]||0,(i+1)/12)});luzFuerza.todos=v;if(seccionEj==='ejPerfil')pintarEstatua('',luzAhora())});
-{const o=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)seccionEj=x.target.id;else if(seccionEj===x.target.id)seccionEj=''});if(vistaActual==='ejercicios')pintarEstatua('',luzAhora())},{rootMargin:'-45% 0px -45% 0px'});
-  o.observe($('#ejFuerza'));o.observe($('#ejPerfil'))}
 alEntrar.ejercicios=pintarBiblioteca;
 
 /* nivel en 10 escalones con el peso corporal del perfil */
@@ -4101,6 +4132,7 @@ if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'10.2',f:'23 de diciembre de 2026',t:'También lo que comes fuera',p:['Calorías busca ya 1.264 productos de 17 cadenas, como McDonald’s, Burger King o KFC, y más de 77.000 de supermercado.','Cada cadena tiene su página, con calorías y macros por unidad.','La tabla de alimentos se ordena por proteína, por calorías o por la proteína que da cada caloría.','M:Calorías, Ejercicios y Rutinas empiezan con un buscador y nada más. Todo lo demás está al bajar.','M:Entrenadores y Gimnasios están en el menú.','A:El idioma no cambiaba en algunas pantallas.']},
  {v:'10.1',f:'22 de diciembre de 2026',t:'Escribe y te sale',p:['Calorías: escribe lo que has comido como lo dirías («200 g de pollo, 2 huevos y un plátano») y sale sumado.','Rutinas: di qué buscas («3 días en casa», «empezar a correr», «mi primera dominada») y te la da hecha.','También por zonas («brazos en casa con mancuernas») y con cuidado de lo que te duele: dilo o elígelo en la frase, y lo que molesta no sale.','Envía una rutina por WhatsApp, con un enlace, como imagen o en papel, con huecos para apuntar cuatro semanas.','Ejercicios: un solo buscador que entiende músculo, material y lugar («espalda con gomas»).','Escribe tu marca («press banca 100 x 5») y sale tu nivel. Y si preguntas «cuántas calorías necesito, peso 80 kg y mido 1,75», la calculadora se abre con tus datos.','Los 489 ejercicios de la app explican ya cómo se hacen: preparación, ejecución y errores, cada uno con su material.','2.118 alimentos y platos, casi cuatro veces los que había: cachopo, pad thai, tortilla con cebolla, curry de tofu, café con leche… Los platos caseros enseñan la receta con la que están calculados.','Casi 500 ejercicios más: gomas, TRX, fitball, kettlebell, balón medicinal, saco, pilates, en casa sin material, cardio y estiramientos, todos con cómo se hacen.','Los grupos de alimentos, el material y los tipos de rutina se eligen en losas de mármol, en lugar de en desplegables.','415 rutinas listas (antes 39), cada una con su página, día a día.','Si haces un deporte, pídele su fuerza («fuerza para correr, 2 días en casa»): se ajusta a tu material y a lo que te molesta.','M:Las gráficas se dibujan y las cifras corren hasta su valor.','M:La calculadora diaria empieza vacía: no enseña calorías hasta que pones tus datos.','M:Desde la página de un alimento puedes añadirlo a tu comida.','M:Las rutinas por tiempos dicen cuánto se trabaja y cuánto se descansa.','M:En el editor, quitar un día está junto a su nombre.','A:Las patatas fritas marcaban 158 kcal por 100 g, que es el dato de las de horno. Fritas en aceite son 312.']},
  {v:'10.0',f:'22 de diciembre de 2026',t:'Luz rasante',p:['La web entera, rediseñada: figuras talladas en piedra, una luz que las recorre y los colores de la app.','Cada sección tiene su propia pieza de mármol y la herramienta trabaja sobre ella.','En Ejercicios, la luz cae en el músculo que eliges. En «Tu fuerza», cuanto más fuerte eres, más se enciende.','M:Cada alimento enseña su reparto de proteína, hidratos y grasa en una barra.','M:Una pantalla por herramienta. Pestañas e índices en lugar de secciones plegadas.','Nefralis for Trainers y Nefralis for Gyms tienen su página, presentadas como lo que son: propuestas.','M:Las páginas de alimentos, ejercicios y rutinas comparten diseño con el resto y son mucho más cortas en el móvil.']},
  {v:'9.3',f:'21 de diciembre de 2026',t:'Seis idiomas y Nefralis for Athletes',p:['La web habla los mismos idiomas que la app: español, inglés, portugués, francés, italiano y alemán. Se elige con el globo de la cabecera.','Nefralis for Athletes: elige tu deporte, tu temporada, tus días y tu nivel, y te da el trabajo de gimnasio que le falta, con prevención de lesiones.','Doce deportes, del boxeo al voleibol, cada uno con su página y su plan para pasar a la app.']},
@@ -4543,7 +4575,7 @@ function indiceBusqueda(){
 }
 function abrirBuscador(){
   /* cada cosa se busca por su nombre en español y en el idioma de la web */
-  const listo=l=>l.map(x=>({...x,q:norm(x.t),q2:norm(enIdioma(x.t)),d2:norm(x.d)})),casa=(x,q)=>Math.min(...[x.q,x.q2].map(n=>n===q?0:n.startsWith(q)?1:n.includes(q)?2:9),x.d2.includes(q)?3:9);
+  const listo=l=>l.map(x=>({...x,q:norm(x.t),q2:norm(x.tipo==='Restaurante'?x.t:enIdioma(x.t)),d2:norm(x.d)})),casa=(x,q)=>Math.min(...[x.q,x.q2].map(n=>n===q?0:n.startsWith(q)?1:n.includes(q)?2:9),x.d2.includes(q)?3:9);
   let idx=listo(indiceBusqueda()),sel=0,res=[],voc=null;
   const c=abrirDialogo({titulo:'Buscar',ancho:'640px',cuerpo:`<div class="campo busca"><label for="gq" class="sr">Buscar</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="gq" class="input" type="search" placeholder="Alimento, ejercicio, plan, término…" autocomplete="off"></div><div class="res-busca" id="gRes" role="listbox"></div>`});
@@ -4553,17 +4585,18 @@ function abrirBuscador(){
     if(q&&window.NefralisSitio){
       /* sin nada: se corrige la errata; y un plato entero o una rutina descrita van directos a su pantalla */
       if(!res.length){voc=voc||new Set(idx.flatMap(x=>(x.q+' '+x.q2).split(/[^a-z0-9]+/)).filter(w=>w.length>3));const c=q.split(' ').map(w=>voc.has(w)?w:NefralisSitio.parecida(w,voc)).join(' ');if(c!==q)res=da(c)}
-      const t=$('#gq',c).value,x=buscarSitio(t,7).filter(r=>/^(plato|rutina|marca|meta)$/.test(r.tipo))[0],F={plato:['Calorías','Sumar este plato',x=>`≈ ${Math.round(x.k)} kcal · ${x.n.join(' · ')}`],rutina:['Rutina','Crear esta rutina',x=>resumenPedido(x.c)||t],marca:['Tu nivel','Ver qué nivel es',x=>x.M.e.n],meta:['Calorías','Cuánto necesitas al día',x=>NefralisSitio.necTxt(x.nec)||'Según tu peso, tu altura y tu actividad']};
+      const t=$('#gq',c).value,x=buscarSitio(t,7).filter(r=>/^(plato|rutina|marca|meta|cadena)$/.test(r.tipo))[0],F={cadena:['Restaurante','Toda la carta',x=>`${x.cd.n} · ${x.cd.hay} productos`],plato:['Calorías','Sumar este plato',x=>`≈ ${Math.round(x.k)} kcal · ${x.n.join(' · ')}`],rutina:['Rutina','Crear esta rutina',x=>resumenPedido(x.c)||t],marca:['Tu nivel','Ver qué nivel es',x=>x.M.e.n],meta:['Calorías','Cuánto necesitas al día',x=>NefralisSitio.necTxt(x.nec)||'Según tu peso, tu altura y tu actividad']};
       if(x)res=[{tipo:F[x.tipo][0],t:F[x.tipo][1],d:F[x.tipo][2](x),ir:()=>llevarPedido(x.tipo,t)},...res].slice(0,24)}
     sel=Math.min(sel,Math.max(0,res.length-1));
-    $('#gRes',c).innerHTML=res.map((x,i)=>`<button type="button" role="option" aria-selected="${i===sel}" data-i="${i}">${x.img?`<img loading="lazy" src="${x.img}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${x.tipo==='Sección'?'':`<span class="pill">${x.tipo}</span>`}</button>`).join('')||'<p class="tenue">Nada coincide.</p>'};
+    $('#gRes',c).innerHTML=res.map((x,i)=>`<button type="button" role="option" aria-selected="${i===sel}" data-i="${i}">${x.img?`<img loading="lazy" src="${x.img}" alt="">`:''}<span><b${x.tipo==='Restaurante'?' translate="no"':''}>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${x.tipo==='Sección'?'':`<span class="pill">${x.tipo}</span>`}</button>`).join('')||'<p class="tenue">Nada coincide.</p>'};
   const abrir=i=>{const x=res[i];if(!x)return;cerrarDialogo();x.ir()};
   $('#gq',c).oninput=()=>{sel=0;pinta()};
   $('#gq',c).onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(res.length-1,sel+1);pinta();e.preventDefault()}if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);pinta();e.preventDefault()}if(e.key==='Enter'){e.preventDefault();abrir(sel)}};
   $('#gRes',c).onclick=e=>{const b=e.target.closest('[data-i]');if(b)abrir(+b.dataset.i)};
   pinta();setTimeout(()=>$('#gq',c).focus(),50);
   /* los alimentos llegan de un archivo aparte: cuando están, se rehace el índice sin cerrar el diálogo */
-  if(!SITIO_B.d)cargarSitioB().then(()=>{if($('#gq',c)){idx=listo(indiceBusqueda());voc=null;pinta()}}).catch(()=>{});
+  const rehace=()=>{if($('#gq',c)){idx=listo(indiceBusqueda());voc=null;pinta()}};
+  const con=!!SITIO_B.d&&NefralisSitio.MK.F.some(f=>f.J.cad);if(!con)cargarSitioB().then(()=>{rehace();return cadenasB()}).then(rehace).catch(()=>{});
 }
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();abrirBuscador()}else if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!dlg.open){e.preventDefault();abrirBuscador()}});
 /* las páginas sueltas enlazan a #buscar: se abre el buscador sobre la portada */
@@ -6169,13 +6202,16 @@ async function pintarProponerRutina(z,uid){
 
 /* ═════════════ v6.1 · Buscador de la portada y alimentos en el buscador global ═════════════
    Los alimentos (2.118) y los ejercicios con baremo viven en assets/datos/sitio.json, el mismo archivo que
-   usan las páginas de consulta. Se pide la primera vez que alguien va a buscar, no al cargar la portada. */
-const SITIO_B={d:null,p:null};
+   usan las páginas de consulta. Se pide la primera vez que alguien va a buscar, no al cargar la portada. Después llegan las
+   cadenas de restaurantes, y el supermercado solo si se escribe algo que no sale o que nombra una marca. */
+const SITIO_B={d:null,p:null,ma:{}};
+const cadenasB=()=>NefralisSitio.marcas('cadenas').catch(()=>{});
+const superB=(t,l)=>{if(t.trim().length>3&&!NefralisSitio.MK.p.super&&(NefralisSitio.DE_MARCA.test(NefralisSitio.plano(t))||!l.length))NefralisSitio.marcas('super').catch(()=>{})};
 function cargarSitioB(){
   if(SITIO_B.d)return Promise.resolve(SITIO_B.d);
   if(!window.NefralisSitio)return Promise.reject(new Error('sin datos'));
   return SITIO_B.p||(SITIO_B.p=NefralisSitio.datos().then(D=>{
-    SITIO_B.d={D,al:D.al.map(a=>({s:a.s,n:a.n[0].toUpperCase()+a.n.slice(1),k:a.k,p:a.p,gr:a.gr,o:a})),ej:D.ej,pag:new Map(D.ej.map(e=>[e.id,e.s]))};return SITIO_B.d}).catch(e=>{SITIO_B.p=null;throw e}));
+    cadenasB();SITIO_B.d={D,al:D.al.map(a=>({s:a.s,n:a.n[0].toUpperCase()+a.n.slice(1),k:a.k,p:a.p,gr:a.gr,o:a})),ej:D.ej,pag:new Map(D.ej.map(e=>[e.id,e.s]))};return SITIO_B.d}).catch(e=>{SITIO_B.p=null;throw e}));
 }
 /* La portada entiende lo mismo que las tres pantallas: un alimento, un ejercicio, un plato entero («200 g de pollo y arroz»)
    o una rutina («3 días en casa»). Cada cosa con el buscador de su pantalla, en los seis idiomas. */
@@ -6191,6 +6227,7 @@ function buscarSitio(texto,max=7){
   /* «remo con barra» es un ejercicio, no remolacha con una barrita */
   const esEj=(l=>l[0]&&!l.leido?.sobra&&l.leido?.pal.length&&deEj(l.leido.pal.map(x=>x.w).join(' '),l[0]))(ordenarEj(filtrarEj({q:t}),t));
   if(si.length>1&&si.length>=comida.length-1&&!(esEj&&!/\d/.test(t)))return[{tipo:'plato',t,k:si.reduce((a,x)=>a+x.l[0].k*S.gramosDe(x.l[0],x.n,x.f)/100,0),n:si.map(x=>x.l[0].n)}];
+  const cd=S.cadenaDe(t);if(cd)return[{tipo:'cadena',cd},...si.flatMap(x=>x.l).filter(x=>x.ma).slice(0,max-1).map(x=>(SITIO_B.ma[x.id]=x,{tipo:'deMarca',x}))];
   const p=leerPedido(t),claves=Object.keys(p).length;
   const rut=claves>1||claves&&(p.dias||p.tema||p.deporte||/^((en|mi|un|el|at) )?(casa|gimnasio|gym|home)$/.test(q)||/\b(rutinas?|plan|planes|entrenamiento|routine|workout|programa?|programme|treino|entrainement|scheda|trainingsplan)\b/.test(q));
   if(rut)out.push({tipo:'rutina',t,c:p});if(meta)out.push(meta);
@@ -6200,7 +6237,7 @@ function buscarSitio(texto,max=7){
   /* algo de comer que no está con ese nombre: se enseña lo que se le parece, no un ejercicio que suena igual */
   let ejs=ej;if(!rut&&(b.sobra||!deEj(q,ej[0]))&&!b.pal.some(x=>x.g)){const w=S.raices(t).filter(x=>x.length>3&&S.esComida(x,D.D));if(w.length){if(!al.length)al=[...new Set(w.flatMap(x=>S.buscaAl([x],D.D).slice(0,4)))].slice(0,6);ejs=[]}}
   const fuerte=l=>l.length&&[l[0].n,enIdioma(l[0].n[0].toUpperCase()+l[0].n.slice(1))].some(n=>norm(n).startsWith(q)||(l[0].al||[]).some(x=>norm(x)===q));
-  const A=al.map(x=>({tipo:'al',x:{s:x.s,n:x.n[0].toUpperCase()+x.n.slice(1),k:x.k,p:x.p,gr:x.gr,o:x}})),J=ejs.map(x=>({tipo:'ej',x:{s:D.pag.get(x.id),id:x.id,n:x.n,m:x.m}})),sitio=max-out.length;
+  const A=al.map(x=>x.ma?(SITIO_B.ma[x.id]=x,{tipo:'deMarca',x}):({tipo:'al',x:{s:x.s,n:x.n[0].toUpperCase()+x.n.slice(1),k:x.k,p:x.p,gr:x.gr,o:x}})),J=ejs.map(x=>({tipo:'ej',x:{s:D.pag.get(x.id),id:x.id,n:x.n,m:x.m}})),sitio=max-out.length;
   const primero=(b.pal.some(x=>x.g)||fuerte(ej)&&!fuerte(al))?[J,A]:[A,J],n1=Math.min(primero[0].length,Math.max(sitio-3,sitio-primero[1].length));
   /* quien busca un plato suele haber comido algo más: la última fila lo lleva a Calorías, donde se suma */
   const l=[...out,...primero[0].slice(0,n1),...primero[1].slice(0,sitio-n1)];if(A.length&&primero[0]===A&&!rut)l.splice(max-1,9,{tipo:'suma',t});
@@ -6212,7 +6249,9 @@ const resumenPedido=c=>c.tema?PLANES.find(p=>p.id===c.tema[0])?.n||'':[c.deporte
 const porcion=x=>{const o=x.o||x,g=o.u>=20?o.u:o.ra||100;return{k:x.k*g/100,t:o.u>=20?`1 ${NefralisSitio.unidadDe(o)[0]} · ${g} g`:o.ra?`1 ración · ${g} g`:'100 g'}};
 const filaB=r=>r.tipo==='al'
   ?`<a class="ib-f" href="calorias/${r.x.s}/"><span class="ib-k"><b>${Math.round(porcion(r.x).k)}</b>kcal</span><span class="ib-n"><b>${esc(r.x.n)}</b><small>${porcion(r.x).t}</small></span><span class="ib-t">Alimento</span></a>`
+  :r.tipo==='deMarca'?(g=>`<a class="ib-f" href="#calorias" data-pide="deMarca" data-id="${r.x.id}"><span class="ib-k"><b>${Math.round(r.x.k*g/100)}</b>kcal</span><span class="ib-n"><b translate="no">${esc(r.x.n[0].toUpperCase()+r.x.n.slice(1))}</b><small translate="no">${esc(r.x.ma)}${r.x.x?'':` · ${fx1(g)} g`}</small></span><span class="ib-t">${r.x.c?'Restaurante':'Supermercado'}</span></a>`)(NefralisSitio.racion(r.x))
   :r.tipo==='plato'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k"><b>${Math.round(r.k)}</b>kcal</span><span class="ib-n"><b>Sumar este plato</b><small>${r.n.map(esc).join(' · ')}</small></span><span class="ib-t">Calorías</span></a>`
+  :r.tipo==='cadena'?`<a class="ib-f" href="#calorias" data-pide="cadena" data-id="${r.cd.id}"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Toda la carta</b><small><span class="notranslate">${esc(r.cd.n)}</span> · <span>${r.cd.hay} productos</span></small></span><span class="ib-t">Restaurante</span></a>`
   :r.tipo==='suma'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Súmalo a tu comida</b><small>Con lo demás que comiste</small></span><span class="ib-t">Calorías</span></a>`
   :r.tipo==='pantalla'?`<a class="ib-f" href="#${r.h}"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>${r.t}</b><small>${r.d}</small></span></a>`
   :r.tipo==='marca'&&!r.M.n?`<a class="ib-f" href="#ejercicios" data-pide="marca"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>¿Cuánto levantas?</b><small>${r.M.resto?esc(r.M.e.n):'Tu nivel según tu peso'}</small></span><span class="ib-t">Ejercicios</span></a>`
@@ -6225,6 +6264,8 @@ function llevarPedido(tipo,texto,id){
   if(tipo==='rutina'){const go=()=>{E.editandoId=null;E.borrador=null;subRut='crear';pasosAbiertos=false;$('#rutQ').value=texto;escribirPedido(texto);if(vistaActual==='rutinas')pintarRutinas();else location.hash='rutinas'};
     if(E.borrador)confirmar('Tienes una rutina sin guardar','Si haces otra, esa se pierde.',go,'Hacer otra');else go()}
   else if(tipo==='plato'){window.NefralisSitio.pendiente=texto;location.hash='calorias';dispatchEvent(new Event('nef-plato-texto'))}
+  else if(tipo==='deMarca'){window.NefralisSitio.pendiente=SITIO_B.ma[id];location.hash='calorias';dispatchEvent(new Event('nef-plato-texto'))}
+  else if(tipo==='cadena'){location.hash='calorias';setTimeout(()=>dispatchEvent(new CustomEvent('nef-cadena',{detail:NefralisSitio.cadenaDe(texto)})),350)}
   else if(tipo==='meta'){const n=NefralisSitio.leerNecesidad(texto);if(n)NefralisSitio.guardaNecesidad(n);location.hash='calorias';setTimeout(()=>$('#calMeta').scrollIntoView({behavior:'auto',block:'start'}),350)}
   else if(tipo==='marca'){location.hash='ejercicios';setTimeout(()=>buscarEj(texto),60)}
   else if(tipo==='ficha'){location.hash='ejercicios';setTimeout(()=>abrirFicha(id),60)}
@@ -6243,7 +6284,7 @@ function llevarPedido(tipo,texto,id){
       const l=PRUEBA.map(([tipo,s])=>({tipo,x:(tipo==='al'?D.al:D.ej).find(x=>x.s===s)})).filter(r=>r.x);
       res.innerHTML=`<p class="ib-nota">Un alimento, un ejercicio, tu plato o la rutina que buscas</p><div class="ib-chips">${l.map(r=>`<a href="${r.tipo==='al'?'calorias':'ejercicios'}/${r.x.s}/">${esc(r.x.n)}</a>`).join('')}</div>`;
       estado.textContent='';abre(true);return}
-    const l=buscarSitio(t,7);
+    const l=buscarSitio(t,7);superB(t,l);
     res.innerHTML=l.length?l.map(filaB).join('')
       :`<p class="ib-nota">Nada coincide con «${esc(t)}». Mira la <a href="calorias/">tabla de calorías</a> o la <a href="ejercicios/">lista de ejercicios</a>.</p>`;
     estado.textContent=l.length?`${l.length} resultado${l.length>1?'s':''}`:'Sin resultados';abre(true)};
@@ -6254,6 +6295,7 @@ function llevarPedido(tipo,texto,id){
   const sitio=()=>{if(innerHeight-caja.getBoundingClientRect().bottom<340)caja.scrollIntoView({behavior:sinMovimiento()?'auto':'smooth',block:'start'})};
   inp.addEventListener('focus',()=>{carga();sitio()});
   inp.addEventListener('input',()=>{if(SITIO_B.d)pinta();else carga()});
+  addEventListener('nef-catalogo',()=>{if(document.activeElement===inp&&inp.value.trim()&&!res.hidden)pinta()});
   const enlaces=()=>$$('a',res);
   inp.addEventListener('keydown',e=>{
     if(e.key==='ArrowDown'){const a=enlaces()[0];if(a){e.preventDefault();a.focus()}}
@@ -6274,22 +6316,27 @@ function llevarPedido(tipo,texto,id){
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();
   l.splice(1,0,{tipo:'Sección',t:'Calorías',d:'Tabla de calorías, tu plato y lo que necesitas al día',ir:()=>{location.hash='calorias'}});
   if(SITIO_B.d)SITIO_B.d.al.forEach(a=>l.push({tipo:'Alimento',t:a.n,d:`${Math.round(a.k)} kcal por 100 g · ${a.gr}`,ir:()=>{location.href='calorias/'+a.s+'/'}}));
+  /* los productos de las cadenas, y cada cadena con su página */
+  const C=window.NefralisSitio&&NefralisSitio.MK.F.find(f=>f.J.cad);
+  if(C){C.J.cad.forEach(c=>l.push({tipo:'Restaurante',t:c[1],d:'Sus productos, con calorías y macros',ir:()=>{location.href='calorias/'+c[4]+'/'}}));
+    C.al.forEach((r,i)=>{const a=NefralisSitio.deMarca(C,i);l.push({tipo:'Restaurante',t:a.n,d:`${Math.round(a.k*NefralisSitio.racion(a)/100)} kcal · ${a.ma}`,ir:()=>{SITIO_B.ma[a.id]=a;llevarPedido('deMarca','',a.id)}})})}
   return l}}
 
-/* ═════════════ Tabla de alimentos de la pantalla de Calorías (v8.0) ═════════════
-   Va debajo de «¿Qué has comido?»: se recorre, se ordena o se filtra por grupo (assets/datos/sitio.json).
+/* ═════════════ Tabla de alimentos de la pantalla de Calorías (v11) ═════════════
+   Va debajo de «¿Qué has comido?». Tres catálogos: los alimentos de siempre (assets/datos/sitio.json), lo que publican las cadenas
+   de comida rápida (cadenas.json) y el supermercado (super.json y super2.json); los dos últimos los carga sitio.js cuando se abren.
+   Se filtra por grupo o por cadena, se ordena por lo que se busque y tiene su propio campo.
    El botón + lo añade a la comida (evento nef-plato, lo escucha sitio.js); «Ver los N en la tabla» llega con nef-plato-busca. */
-const EXPL={d:null,q:'',gr:'',orden:'comun',ver:12,montado:false};
-/* [clave, texto, orden, filtro, columna que destaca] */
+const EXPL={d:null,fu:'al',q:'',gr:'',orden:'comun',ver:12,montado:false,ma:{}};
+const EXPL_FU=[['al','Alimentos'],['cad','Restaurantes'],['super','Supermercado']];
+/* [clave, texto, orden, filtro, columna que destaca]; v = {k,p,h,g} de lo que enseña la fila */
 const EXPL_ORDEN=[
-  ['comun','Más habituales',a=>a.i,()=>true,''],
-  ['prot','Más proteína',a=>-a.p,()=>true,'p'],
-  ['ppk','Más proteína por caloría',a=>-a.p/a.k,a=>a.k>=20&&a.p>=3,'p'],
-  ['menos','Menos calorías',a=>a.k,()=>true,'k'],
-  ['mas','Más calorías',a=>-a.k,()=>true,'k'],
-  ['hid','Más hidratos',a=>-a.h,()=>true,'h'],
-  ['grasa','Menos grasa',a=>a.g,()=>true,'g'],
-  ['az','Alfabético',null,()=>true,'']
+  ['comun','Más habituales',null,()=>true,''],
+  ['prot','Más proteína',v=>-v.p,()=>true,'p'],
+  ['ppk','Más proteína por caloría',v=>-v.p/v.k,v=>v.k>=20&&v.p>=3,'p'],
+  ['menos','Menos calorías',v=>v.k,()=>true,'k'],
+  ['grasa','Menos grasa',v=>v.g,()=>true,'g'],
+  ['hid','Más hidratos',v=>-v.h,()=>true,'h']
 ];
 /* [grupo, texto corto, pieza] en el orden de un día: lo que más se come, delante */
 const EXPL_GRUPOS=[['Carnes y aves','Carnes','carnes'],['Pescado y marisco','Pescado','pescado'],['Huevos','Huevos','huevos'],['Lácteos','Lácteos','lacteos'],['Cereales, pan y féculas','Pan y cereales','cereales'],['Legumbres','Legumbres','legumbres'],['Verduras','Verduras','verduras'],['Frutas','Frutas','frutas'],['Frutos secos y grasas','Frutos secos','secos'],['Platos caseros','Platos caseros','caseros'],['Cocina del mundo','Cocina del mundo','mundo'],['Comida rápida y preparados','Comida rápida','rapida'],['Dulces y postres','Dulces','dulces'],['Bebidas','Bebidas','bebidas'],['Salsas, especias y otros','Salsas','salsas'],['','Todos','todos']];
@@ -6298,56 +6345,94 @@ const fx1=n=>(Math.round(n*10)/10).toLocaleString('es-ES',{maximumFractionDigits
 const f0=n=>Math.round(n).toLocaleString("es-ES");
 const mayus1=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
+const deMarcas=()=>EXPL.fu!=='al',catExpl=()=>EXPL.fu==='cad'?'cadenas':'super';
+/* las filas de una marca, sin fabricar el producto entero hasta que se enseña: el supermercado tiene decenas de miles.
+   En las cadenas las cifras son de la unidad que sirven; en el supermercado, de 100 g */
+function filasMarca(){
+  const F=NefralisSitio.MK.F.filter(f=>f.que.startsWith(catExpl())).sort((a,b)=>a.que<b.que?-1:1),k=EXPL.fu+F.length;if(EXPL.ma.k===k)return EXPL.ma.l;
+  const n={},l=F.flatMap(f=>f.al.map((r,i)=>{const x=f.J.cad?(r[8]?1:(r[6]||100)/100):1;return {f,i:f.J.cad?(n[r[0]]=(n[r[0]]||0)+1)*50+r[0]:0,j:i,gr:f.J.cad?f.J.cad[r[0]][0]:f.J.gr[r[7]],k:r[2]*x,p:r[3]*x,h:r[4]*x,g:r[5]*x}}));
+  EXPL.ma={k,l:EXPL.fu==='cad'?l.sort((a,b)=>a.i-b.i):l,pos:new Map(l.map(x=>[x.f.que+x.j,x]))};return EXPL.ma.l}
 function listaExpl(){
-  const o=EXPL_ORDEN.find(x=>x[0]===EXPL.orden)||EXPL_ORDEN[0],q=EXPL.q.trim(),vale=a=>(!EXPL.gr||a.gr===EXPL.gr)&&o[3](a);
-  /* buscando manda el parecido con lo escrito; si no, el orden elegido */
-  if(q)return {l:NefralisSitio.buscaAl(NefralisSitio.raices(q),{al:EXPL.d}).filter(vale),o};
-  const l=EXPL.d.filter(vale);
-  return {l:o[2]?l.sort((x,y)=>o[2](x)-o[2](y)||x.n.length-y.n.length):l.sort((x,y)=>x.n.localeCompare(y.n,'es')),o};
+  const o=EXPL_ORDEN.find(x=>x[0]===EXPL.orden)||EXPL_ORDEN[0],q=EXPL.q.trim(),vale=a=>(!EXPL.gr||a.gr===EXPL.gr)&&o[3](a);let l;
+  /* buscando, sin otro orden elegido, manda el parecido con lo escrito */
+  if(deMarcas()){filasMarca();l=q?NefralisSitio.buscaMarca(NefralisSitio.raices(q),600,f=>f.que.startsWith(catExpl())).map(([,a])=>EXPL.ma.pos.get(a.de)).filter(Boolean):EXPL.ma.l}
+  else l=q?NefralisSitio.buscaAl(NefralisSitio.raices(q),{al:EXPL.d}):EXPL.d;
+  l=l.filter(vale);
+  if(o[2])l.sort((x,y)=>o[2](x)-o[2](y));else if(!q&&!deMarcas())l.sort((x,y)=>x.i-y.i);
+  return {l,o};
 }
 /* las calorías repartidas entre proteína, hidratos y grasa: una barra de tres piedras */
 const barraMacros=(p,h,g)=>{const v=[p*4,h*4,g*9],t=v[0]+v[1]+v[2]||1;return `<span class="macros" aria-hidden="true">${v.map((x,i)=>x/t>.004?`<i class="${'phg'[i]}" style="flex-grow:${(x/t*100).toFixed(1)}"></i>`:'').join('')}</span>`};
-function filaExpl(a){
-  const nom=esc(mayus1(a.n));
-  return `<li class="al-f"><img class="al-i" src="assets/luz/f/${EXPL_PIEZA[a.gr]}.webp" alt="" width="52" height="52" loading="lazy"><a class="al-n" href="calorias/${a.s}/">${nom}</a>
-    <div class="al-m">${barraMacros(a.p,a.h,a.g)}<span class="al-v" data-c="p">${fx1(a.p)}</span><span class="al-v" data-c="h">${fx1(a.h)}</span><span class="al-v" data-c="g">${fx1(a.g)}</span></div>
-    <span class="al-k" data-c="k"><b>${f0(a.k)}</b> kcal</span>
-    <button type="button" class="al-add" data-add="${a.id}" aria-label="Añadir ${esc(a.n)}" title="Añadir a tu comida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></li>`;
+const BOTON_MAS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function filaExpl(v){
+  const ma=!!v.f,a=ma?NefralisSitio.deMarca(v.f,v.j):v,nom=esc(mayus1(a.n));
+  const n=ma?`<div class="al-n notranslate"><span>${nom}</span><small>${esc(a.ma)}${a.c&&!a.x?` · ${fx1(a.ra)} g`:''}</small></div>`:`<img class="al-i" src="assets/luz/f/${EXPL_PIEZA[a.gr]}.webp" alt="" width="52" height="52" loading="lazy"><a class="al-n" href="calorias/${a.s}/">${nom}</a>`;
+  return `<li class="al-f${ma?' al-ma':''}">${n}
+    <div class="al-m">${barraMacros(v.p,v.h,v.g)}<span class="al-v" data-c="p">${fx1(v.p)}</span><span class="al-v" data-c="h">${fx1(v.h)}</span><span class="al-v" data-c="g">${fx1(v.g)}</span></div>
+    <span class="al-k" data-c="k"><b>${f0(v.k)}</b> kcal</span>
+    <button type="button" class="al-add" data-add="${ma?v.f.que+v.j:a.id}" aria-label="${ma?enIdioma('Añadir'):'Añadir'} ${esc(a.n)}" title="Añadir a tu comida"${ma?' translate="no"':''}>${BOTON_MAS}</button></li>`;
 }
+const chipExpl=(at,v,t,si,cl='')=>`<button type="button" ${at}="${esc(v)}" aria-pressed="${si}"${cl?` class="${cl}"`:''}>${esc(t)}</button>`;
+/* los grupos del catálogo abierto: losas para los alimentos, nombres para las cadenas y el supermercado */
+function pintarGrupos(){
+  const c=$('#exGr'),F=NefralisSitio.MK.F.find(f=>f.que==='cadenas');
+  if(EXPL.fu==='al'){if(!c.querySelector('.losas'))c.innerHTML=losas(EXPL_GRUPOS,EXPL.gr,'Grupos de alimentos');marcaLosas(c.querySelector('.losas'),EXPL.gr);return}
+  const l=EXPL.fu==='cad'?(F?F.J.cad.map(x=>[x[0],x[1]]):[]):EXPL_GRUPOS.filter(g=>g[0]).map(g=>[g[0],g[1]]);
+  c.innerHTML=`<div class="pide-ej" role="group" aria-label="${EXPL.fu==='cad'?'Cadenas':'Grupos de alimentos'}">${l.map(([v,t])=>chipExpl('data-fr',v,t,v===EXPL.gr,EXPL.fu==='cad'?'notranslate':'')).join('')}</div>`;
+}
+const PIE_EXPL={al:()=>'Fuente: USDA FoodData Central',
+  cad:()=>{const F=NefralisSitio.MK.F.find(f=>f.que==='cadenas'),c=F&&F.J.cad.find(x=>x[0]===EXPL.gr);return c?`<a href="calorias/${c[4]}/">${c[3]?'La carta completa, con datos de Estados Unidos':'La carta completa y su fuente'}</a>`:'<span>Datos publicados por cada cadena.</span> <span>Nefralis no tiene relación con ellas.</span>'},
+  super:()=>'<span>Fuente:</span> <a href="https://es.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> <span>(licencia ODbL). Compruébalo en el envase.</span>'};
 function pintarExpl(){
-  const caja=$('#explAl');if(!caja||!EXPL.d)return;
+  const caja=$('#explAl');if(!caja||!EXPL.montado)return;const ma=deMarcas(),listo=ma?NefralisSitio.MK.F.some(f=>f.que===catExpl()):EXPL.d;
+  $$('#exFu button').forEach(b=>b.setAttribute('aria-selected',b.dataset.fu===EXPL.fu));pintarGrupos();
+  $$('#exOrden button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===EXPL.orden));$('#exPie').innerHTML=PIE_EXPL[EXPL.fu]();$('#exPor').textContent=EXPL.fu==='cad'?'Por unidad':'Por 100 g';
+  if(!listo){$('#exN').textContent='Cargando…';$('#exL').innerHTML='<li class="al-carga"><div class="esqueleto" style="height:420px"></div></li>';$('#exMas').hidden=true;return}
   const {l,o}=listaExpl(),q=EXPL.q.trim();
-  $('#exTabla').dataset.orden=o[4];$('#exTabla').classList.toggle('mezcla',!EXPL.gr);marcaLosas($('.losas',caja),EXPL.gr);
-  $('#exN').textContent=l.length===1?'1 alimento':`${f0(l.length)} alimentos`;
+  $('#exTabla').dataset.orden=o[4];$('#exTabla').classList.toggle('mezcla',!ma&&!EXPL.gr);
+  $('#exN').textContent=ma?(l.length===1?'1 producto':`${f0(l.length)} productos`):l.length===1?'1 alimento':`${f0(l.length)} alimentos`;
   $('#exL').innerHTML=l.length?l.slice(0,EXPL.ver).map(filaExpl).join(''):
-    `<li class="al-vacio">${q?`Nada con «${esc(q)}»`:'Ningún alimento'}${o[0]==='ppk'&&q?' entre los que tienen proteína':''}. <button type="button" data-limpia>${EXPL.gr||o[0]==='ppk'?'Buscar en todos':'Borrar la búsqueda'}</button></li>`;
+    `<li class="al-vacio">${q?`Nada con «${esc(q)}»`:'Ningún alimento'}. <button type="button" data-limpia>${EXPL.gr||o[0]==='ppk'?'Buscar en todos':'Borrar la búsqueda'}</button></li>`;
   const resto=l.length-EXPL.ver,mas=$('#exMas');mas.hidden=resto<=0;if(resto>0)mas.textContent=`Ver ${Math.min(24,resto)} más`;
-  const b=$('#exBusca');b.hidden=!q;b.innerHTML=q?`<span>«${esc(q)}»</span><button type="button" class="link-btn" data-limpia>Ver todos</button>`:'';
 }
+function abrirCatalogo(fu){
+  EXPL.fu=fu;EXPL.gr='';EXPL.ver=12;pintarExpl();if(fu==='al')return;
+  const S=NefralisSitio,falla=()=>{if(EXPL.fu===fu)$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los productos. Recarga la página.</li>'};
+  if(fu==='cad')S.marcas('cadenas').then(pintarExpl).catch(falla);else S.marcas('super').then(()=>{pintarExpl();return S.marcas('super2')}).then(pintarExpl).catch(falla)}
 function montarExpl(){
   const caja=$('#explAl');if(!caja||EXPL.montado||!window.NefralisSitio)return;EXPL.montado=true;
-  caja.innerHTML=`<h2 id="h-expl">Todos los alimentos</h2>${losas(EXPL_GRUPOS,EXPL.gr,'Grupos de alimentos')}
-    <div class="filtros"><p class="ex-n"><span id="exN" aria-live="polite"></span></p>
-      <label class="al-orden"><span class="s-salto">Ordenar por</span><select id="exOrden">${EXPL_ORDEN.map(([v,t])=>`<option value="${v}"${v===EXPL.orden?' selected':''}>${t}</option>`).join('')}</select></label><p class="ex-busca" id="exBusca" hidden></p></div>
+  caja.innerHTML=`<h2 id="h-expl">Todos los alimentos</h2>
+    <div class="subtabs" role="tablist" aria-label="Catálogo" id="exFu">${EXPL_FU.map(([v,t])=>`<button type="button" role="tab" data-fu="${v}" aria-selected="${v===EXPL.fu}">${t}</button>`).join('')}</div>
+    <div id="exGr"></div>
+    <div class="filtros"><label class="al-busca"><span class="s-salto">Buscar en la tabla</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="exQ" type="search" autocomplete="off" placeholder="Buscar en la tabla"></label>
+      <div class="pide-ej ex-orden" id="exOrden" role="group" aria-label="Ordenar por">${EXPL_ORDEN.map(([v,t])=>chipExpl('data-o',v,t,v===EXPL.orden)).join('')}</div></div>
     <div class="al-tabla" id="exTabla" data-orden="p">
-      <div class="al-cab" aria-hidden="true"><span>Por 100 g</span><div class="al-m"><span class="p" data-c="p">Prot.</span><span class="h" data-c="h">Hidr.</span><span class="g" data-c="g">Grasa</span></div><span class="al-k">kcal</span></div>
-      <ol class="al-lista" id="exL"><li class="al-carga"><div class="esqueleto" style="height:420px"></div></li></ol>
+      <p class="ex-n" id="exN" role="status"></p>
+      <div class="al-cab" aria-hidden="true"><span id="exPor">Por 100 g</span><div class="al-m"><span class="p" data-c="p">Prot.</span><span class="h" data-c="h">Hidr.</span><span class="g" data-c="g">Grasa</span></div><span class="al-k">kcal</span></div>
+      <ol class="al-lista" id="exL"></ol>
     </div>
-    <div class="al-pie"><span>Fuente: USDA FoodData Central</span><button type="button" class="btn btn-sec" id="exMas" hidden></button></div>`;
+    <div class="al-pie"><p id="exPie"></p><button type="button" class="btn btn-sec" id="exMas" hidden></button></div>`;
+  pintarExpl();
   NefralisSitio.datos().then(D=>{/* sin grupo elegido, lo más corriente de cada uno por turnos: pollo, salmón, huevo, leche, arroz… */const n={};EXPL.d=D.al.map(a=>({...a,i:(n[a.gr]=(n[a.gr]||0)+1)*20+EXPL_GRUPOS.findIndex(g=>g[0]===a.gr)}));pintarExpl()})
     .catch(()=>{$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
-  $('#exOrden').addEventListener('change',e=>{EXPL.orden=e.target.value;EXPL.ver=12;pintarExpl()});
+  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>{EXPL.q=v;EXPL.ver=12;pintarExpl()},EXPL.fu==='super'?180:60)});
   $('#exMas').addEventListener('click',()=>{EXPL.ver+=24;pintarExpl()});
   let kcal=0;addEventListener('nef-plato-total',e=>{kcal=e.detail.k});
   caja.addEventListener('click',e=>{
-    if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';if(EXPL.orden==='ppk'){EXPL.orden='comun';$('#exOrden').value='comun'}EXPL.ver=12;pintarExpl();return}
-    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.q='';EXPL.ver=12;pintarExpl();return}
-    const b=e.target.closest('[data-add]');if(!b)return;const a=EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
-    dispatchEvent(new CustomEvent('nef-plato',{detail:{id:a.id}}));
+    if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';$('#exQ').value='';if(EXPL.orden==='ppk')EXPL.orden='comun';EXPL.ver=12;pintarExpl();return}
+    const fu=e.target.closest('[data-fu]');if(fu){if(fu.dataset.fu!==EXPL.fu)abrirCatalogo(fu.dataset.fu);return}
+    const o=e.target.closest('[data-o]');if(o){EXPL.orden=EXPL.orden===o.dataset.o?'comun':o.dataset.o;EXPL.ver=12;pintarExpl();return}
+    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=12;pintarExpl();c0(g.dataset.fr);return}
+    const b=e.target.closest('[data-add]');if(!b)return;const v=deMarcas()&&EXPL.ma.pos.get(b.dataset.add),a=v?NefralisSitio.deMarca(v.f,v.j):EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
+    dispatchEvent(new CustomEvent('nef-plato',{detail:v?{a}:{id:a.id}}));
     b.classList.add('hecho');setTimeout(()=>b.classList.remove('hecho'),900);
     toast(`${mayus1(a.n)}: añadido. Llevas ${f0(kcal)} kcal`);
   });
-  addEventListener('nef-plato-busca',e=>{EXPL.q=e.detail;EXPL.gr='';EXPL.ver=12;pintarExpl();caja.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
+  /* al repintar los nombres el foco se queda donde estaba */
+  const c0=v=>{const b=[...$('#exGr').querySelectorAll('[data-fr]')].find(x=>x.dataset.fr===v);if(b&&document.activeElement!==b)b.focus({preventScroll:true})};
+  addEventListener('nef-cadena',e=>{EXPL.q=$('#exQ').value='';EXPL.orden=e.detail.or;abrirCatalogo('cad');EXPL.gr=e.detail.id;pintarExpl();caja.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
+  addEventListener('nef-plato-busca',e=>{const S=NefralisSitio,q=e.detail,r=S.raices(q),al=S.buscaAl(r,{al:EXPL.d||[]}),m=S.buscaMarca(r,1)[0];
+    EXPL.q=q;$('#exQ').value=q;EXPL.orden='comun';abrirCatalogo(m&&(!al.length||S.DE_MARCA.test(S.plano(q)))?(m[1].c?'cad':'super'):'al');caja.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
 }
 /* sitio.js (que trae los datos) se carga con defer, después de este script: si aún no está, se espera a load */
 const entrarCalorias=()=>{if(window.NefralisSitio)montarExpl();else addEventListener('load',montarExpl,{once:true})};
@@ -6397,7 +6482,7 @@ alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)r.innerHTML=htmlPropuesta(PRO
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas, planes personalizados ampliados y Nefralis for Athletes: el gimnasio pensado para tu deporte.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
   ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','14,99 €','#entrenadores','Ver la propuesta','al mes, precio previsto'],
   ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','59 €','#gimnasios','Ver la propuesta','al mes por sala, precio previsto']
 ];
@@ -6977,7 +7062,7 @@ function pintarAtletas(){
   {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1]))fAtl.dep=h[1];history.replaceState(null,'','#atletas')}}
   guardarLS('fAtl',fAtl);
   const dep=ATL.deportes.find(d=>d.id===fAtl.dep);
-  raiz.innerHTML=`<section class="sala-atl${dep?' con-dep':''}"><div class="wrap"><h1>¿Qué deporte haces?</h1>${dep?'':'<p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p>'}</div>
+  raiz.innerHTML=`<section class="sala-atl${dep?' con-dep':''}"><div class="wrap"><h1>¿Qué deporte haces?</h1>${dep?'':'<p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p><p class="sala-nota">Gratis en la web. Formará parte de <a href="#precios">Nefralis Pro</a>.</p>'}</div>
    <ul class="metopas${dep?' tira':''}" aria-label="Tu deporte">${ATL.deportes.map(d=>`<li${d.id===fAtl.dep?' class="tuyo"':''}><button type="button" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<b>${d.n}</b></button></li>`).join('')}</ul></section>
    ${dep?`<section class="atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:`<section class="wrap baja" id="atlMas"><h2>Rutinas hechas, por deporte</h2><div class="planes">${maxAtl.map(p=>filaPlan(p,datosPlan(p),3)).join('')}</div><div class="al-pie"><span></span><button type="button" class="btn btn-sec" data-a="todas">Ver las ${PLANES.filter(p=>p.cat==='Deporte').length} rutinas</button></div></section>`}`;
   /* las rutinas ya hechas también valen para deportes que no están en las figuras: esquí, golf, surf, montaña… */
