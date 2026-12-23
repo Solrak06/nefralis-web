@@ -26,56 +26,98 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 const fEj={q:'',eq:'',mat:'',max:12};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
 let caraMapa='',luzEj={};
-/* la estatua de la sala: v = {músculo: 0..1}. Se da la vuelta si lo que más brilla está detrás */
-function pintarEstatua(cara,v={}){
-  const caja=$('#mapaFiltroSvg'),alto=Object.keys(v).sort((a,b)=>v[b]-v[a])[0];cara=cara||CARA_DE(alto)||caraMapa||'frente';
+/* sin nada escrito, el pecho y la espalda encendidos: se entiende que la estatua contesta */
+const LUZ_INI={'Pecho':1,'Dorsales':1,'Espalda':1};
+/* v = {músculo: 0..1}. En ancho se ven las dos caras; en el móvil, la de lo que más brilla */
+const PIERNAS=/Cuádriceps|Femoral|Gemelos|Glúteos|Aductores|Abductores|Tibial/;   // en el móvil se enseña de la cintura abajo
+function pintarEstatua(v={}){
+  const caja=$('#mapaFiltroSvg'),alto=Object.keys(v).sort((a,b)=>v[b]-v[a])[0],cara=CARA_DE(alto)||caraMapa||'frente';
   if(!caja.querySelector('svg'))caja.innerHTML=estatua('frente',{t:'g'});   // hasta aquí se ve la misma imagen, puesta en el HTML
-  if((cara==='espalda'||Object.keys(v).some(m=>CARA_DE(m)==='espalda'))&&!caja.querySelector('[data-cara="espalda"]'))caja.insertAdjacentHTML('beforeend',estatua('espalda',{t:'g'}));
+  if((innerWidth>800||cara==='espalda')&&!caja.querySelector('svg[data-cara="espalda"]'))caja.insertAdjacentHTML('beforeend',estatua('espalda',{t:'g'}));
   caja.querySelectorAll('.mu').forEach(g=>{if(v[g.dataset.musculo])encenderMapa(g)});
+  caja.parentNode.classList.toggle('piernas',PIERNAS.test(alto||''));
   requestAnimationFrame(()=>{
     caja.querySelectorAll('.estatua').forEach(s=>s.classList.toggle('ve',s.dataset.cara===cara));
-    caja.querySelectorAll('.mu').forEach(g=>{const x=v[g.dataset.musculo]||0;g.classList.toggle('on',x>=1);g.style.setProperty('--v',x.toFixed(2));g.setAttribute('aria-pressed',x>=1)})});
-  caraMapa=cara;$$('#giraMapa button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cara===cara));
+    caja.querySelectorAll('.mu').forEach(g=>{const x=v[g.dataset.musculo]||0;g.classList.toggle('on',x>=1);g.style.setProperty('--v',x.toFixed(2));g.setAttribute('aria-pressed',x>=1&&v!==LUZ_INI)})});
+  caraMapa=cara;
 }
 const MAT_EJ=[['bw','Sin material','esterilla'],['MANCUERNAS','Mancuernas','mancuernas'],['BARRA','Barra','barra'],['MAQUINA','Máquina','maquina'],['POLEA','Polea','polea'],['BANDA','Gomas','goma'],['KETTLEBELL','Kettlebell','kettlebell'],['SUSPENSION','TRX','trx'],['FITBALL','Fitball','fitball'],['BALON','Balón','balon'],['SACO','Saco','saco'],['DISCO','Discos','fuerza']];
 $('#ejMat').innerHTML=losas(MAT_EJ,'','Material','tira')+['‹','›'].map((f,i)=>`<button type="button" class="pasa" data-pasa="${i?1:-1}" aria-label="${i?'Más materiales':'Materiales anteriores'}">${f}</button>`).join('');
-$('#giraMapa').onclick=e=>{const b=e.target.closest('[data-cara]');if(b){caraMapa=b.dataset.cara;$('#mapaFiltroSvg').querySelectorAll('.estatua').forEach(s=>s.classList.toggle('ve',s.dataset.cara===b.dataset.cara));if(!$('#mapaFiltroSvg .ve'))pintarEstatua(b.dataset.cara,luzEj);$$('#giraMapa button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 {const caja=$('#mapaFiltroSvg'),listo=()=>encenderMapa(caja);caja.addEventListener('pointerenter',listo);caja.addEventListener('focusin',listo)}
 {const u=$('#ejMat .losas'),ve=()=>{$('#ejMat').classList.toggle('ini',u.scrollLeft<8);$('#ejMat').classList.toggle('fin',u.scrollLeft+u.clientWidth>u.scrollWidth-8)};u.addEventListener('scroll',ve,{passive:true});ve()}
 $('#ejMat').onclick=e=>{const p=e.target.closest('[data-pasa]');if(p){$('#ejMat .losas').scrollBy({left:p.dataset.pasa*408,behavior:reducido?'auto':'smooth'});return}const v=e.target.closest('[data-fr]')?.dataset.fr;if(!v)return;const ya=(fEj.mat||fEj.eq)===v;fEj.mat=!ya&&v==='bw'?v:'';fEj.eq=!ya&&v!=='bw'?v:'';fEj.max=12;pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=24;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const h=e.target.closest('[data-rutina]');if(h){location.hash='rutinas='+encodeURIComponent(h.dataset.rutina);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-/* ───────── buscar un ejercicio: se escribe, salen los que encajan y al elegir uno queda su ficha debajo del campo ─────────
-   La lista de «Todos los ejercicios», más abajo, se va filtrando con lo mismo; al elegir vuelve a estar entera. */
+/* ───────── buscar un ejercicio: se escribe, se elige (o Intro) y la página baja sola a su detalle ─────────
+   La primera pantalla no cambia. Debajo quedan, en este orden: el ejercicio, cuánto levantas en él, con qué se puede cambiar y
+   la lista de «Todos los ejercicios», que se filtra con lo que se escribe y vuelve a estar entera al elegir uno. */
 let ejUno='',ejOps=[],ejAct=-1;
 const quitaSugEj=()=>{const s=$('#ejSug'),i=$('#buscaEj');s.hidden=true;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant');ejAct=-1};
 /* «pecho», «espalda en casa», «mancuernas», «me duele la rodilla»: no es un ejercicio, son muchos */
 let matPal=null;
 const sonMuchos=l=>{const b=l.leido;matPal=matPal||new Set(MAT_EJ.flatMap(([,n])=>norm(n).split(' ').map(raizBusca)));return !!b&&(!!b.duele||!!b.solo||b.pal.every(p=>p.g||matPal.has(p.r||raizBusca(p.w))))};
+const marcaTxt=M=>M.n?(M.kg?`${fmtKg(M.kg)} kg × ${M.reps}`:M.e.u==='SEGUNDOS'?`${M.reps} s`:`${M.reps} reps`):'';
 function sugiereEj(){
-  const s=$('#ejSug'),q=fEj.q.trim();if(!q||leerMarca(q)){quitaSugEj();return}
+  const s=$('#ejSug'),q=fEj.q.trim();if(!q){quitaSugEj();return}
+  const M=leerMarca(q);if(M){ejAct=-1;ejOps=[{marca:M}];s.innerHTML=`<button type="button" role="option" id="ejO0" tabindex="-1" data-i="0" class="todo"><b>${M.n?'Ver mi nivel':'¿Cuánto levantas?'}</b><small>${M.resto||M.n?`<span>${esc(M.e.n)}</span>`:''}${M.n?` · <span class="notranslate">${marcaTxt(M)}</span>`:''}</small></button>`;s.hidden=false;$('#buscaEj').setAttribute('aria-expanded','true');return}
   const l=ordenarEj(filtrarEj(fEj)),muchos=l.length>1&&sonMuchos(l);ejAct=-1;
   const todos={ver:true},uno=l.slice(0,muchos?5:6).map(e=>({e}));ejOps=!l.length?[]:muchos?[todos,...uno]:l.length>6?[...uno,todos]:uno;
   s.innerHTML=ejOps.map((o,i)=>`<button type="button" role="option" id="ejO${i}" tabindex="-1" data-i="${i}"${o.ver?' class="todo"':''}>${o.ver?`<b>Ver los ${l.length} ejercicios</b>`:`<b>${esc(o.e.n)}</b><small>${/hip.?thrust/i.test(q)&&!/hip thrust/i.test(o.e.n)?'<span class="notranslate">Hip thrust</span> · ':''}<span>${esc(o.e.m)}</span></small>`}</button>`).join('')||`<p>No encuentro «${esc(q)}». Prueba con un músculo o con otro nombre.</p>`;
   s.hidden=false;$('#buscaEj').setAttribute('aria-expanded','true')}
-const irListaEj=()=>{quitaSugEj();$('#buscaEj').blur();$('#ejTodos').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})};
+/* con teclado en pantalla se espera a que se cierre: si no, la página baja a donde ya no toca */
+const bajaEj=s=>{const i=$('#buscaEj');quitaSugEj();i.blur();setTimeout(()=>bajarA(s),matchMedia('(pointer:coarse)').matches?160:40)};
+const irListaEj=()=>bajaEj('#ejTodos');
 function eligeEj(o){if(!o)return;if(o.ver){irListaEj();return}
-  const i=$('#buscaEj');ejUno=o.e.id;i.value=enIdioma(o.e.n);$('#ejX').hidden=false;fEj.q='';fEj.max=12;quitaSugEj();if(matchMedia('(pointer:coarse)').matches)i.blur();pintarBiblioteca()}
-function pintarEjUno(){
-  const c=$('#ejUno'),e=CATID[ejUno];$('#salaEj').classList.toggle('con',!!(e||marcaEj));if(!e){c.innerHTML='';return}
-  const b=e.box,otros=b?[]:Object.entries(credito(e)).filter(([,w])=>w<1).map(([g])=>g),conNivel=!b&&!!umbrales12(e,E.perfil.sexo,E.perfil.peso);
-  c.innerHTML=`<h2>${esc(e.n)}</h2><p class="eu-m"><span>${b?'Boxeo':esc(e.m)}</span>${otros.map(g=>`<span>También ${g.toLowerCase()}</span>`).join('')}<span>${b?esc(b.mat):MATERIAL[e.eq]||''}</span></p>
-    <p class="eu-d">${esc(b?b.d:e.d)}</p>${b?`<p class="nota">“${esc(b.c)}”</p>`:htmlTecnica(fichaTecnica(e))+`<p class="f-empieza">${paraEmpezar(e)}</p>`}
-    <div class="eu-acc"><button type="button" class="btn btn-pri" data-eu="anadir">Añadir a una rutina</button><button type="button" class="btn btn-sec" data-eu="ficha">${conNivel?'Mi nivel y alternativas':'Ver la ficha'}</button>${b?'':`<a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a>`}</div>`;
-  if(!TECNICA&&!e.propio&&!b)cargarTecnica().then(()=>{if(ejUno===e.id&&TECNICA)pintarEjUno()})}
-$('#ejUno').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(a)a.dataset.eu==='ficha'?abrirFicha(ejUno):anadirARutina(CATID[ejUno])};
+  const i=$('#buscaEj'),M=o.marca,e=M?M.e:o.e;ejUno=M&&!M.resto?'':e.id;if(!M)i.value=enIdioma(e.n);ponIr();fEj.q='';fEj.max=12;pintarBiblioteca();
+  if(M||nivelable(e))dispatchEvent(new CustomEvent('nef-marca',{detail:M?{id:e.id,kg:M.kg,reps:M.reps}:{id:e.id}}));
+  bajaEj(M?'#ejFuerzaSitio':'#ejDet')}
+const ponIr=()=>{const i=$('#buscaEj');$('#ejX').hidden=!i.value;$('#ejIr').hidden=!i.value.trim()};
+const nivelable=e=>!e.box&&!!umbrales12(e,E.perfil.sexo,E.perfil.peso);
+/* ───────── el detalle: la estatua con sus músculos encendidos se queda a la izquierda mientras se lee cómo se hace ───────── */
+const piezaMat=e=>e.box?({SACO_BOXEO:'saco',MANOPLAS:'boxeo',COMBA:'boxeo'}[e.eq]||'boxeo'):e.m==='Cardio'&&e.eq!=='MANCUERNAS'&&e.eq!=='KETTLEBELL'?(/bici|ciclo|spinning/.test(e.id)?'ciclismo':/nadar|aquagym/.test(e.id)?'natacion':'running'):(MAT_EJ.find(x=>x[0]===e.eq)||[])[2]||{MULTIPOWER:'maquina',TRINEO:'fuerza',OTRO:'fuerza'}[e.eq]||'esterilla';
+const figEj=e=>e.box||!CARA_DE(e.m)?`<img class="relieve" src="assets/luz/g-${piezaMat(e)}.webp" alt="" width="960" height="960">`:estatua(CARA_DE(e.m),{valores:luzDe(e),sel:e.m,t:'g',toca:false});
+const htmlPasos=fi=>fi?`<div class="pasos">${[['Preparación',fi[0],'ol'],['Ejecución',fi[1],'ol'],['Errores frecuentes',fi[2],'ul']].map(([n,l,q])=>`<section><h3>${n}</h3><${q}>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</${q}></section>`).join('')}</div><p class="nota">Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.</p>`:'';
+let detDe='';
+function pintarEjDet(){
+  const c=$('#ejDet'),alt=$('#ejAlt'),F=$('#ejFuerzaSitio'),e=CATID[ejUno],k=e?[e.id,!!TECNICA,esFav(e.id)].join():'';
+  /* «¿Cuánto levantas?» es de este ejercicio cuando hay uno elegido: va justo debajo; sin él, vuelve al final */
+  const sin=e&&!nivelable(e);F.hidden=!!sin;if(e&&!sin){if(alt.previousElementSibling!==F)alt.before(F)}else if($('#ejTodos').nextElementSibling!==F)$('#ejTodos').after(F);
+  const tit=e&&!sin&&!conPeso(e)?(e.u==='SEGUNDOS'?'¿Cuánto aguantas?':'¿Cuántas haces?'):'¿Cuánto levantas?';if(F.dataset.guia!==tit){F.dataset.guia=tit;$('#h-fuerza').textContent=tit}
+  if(k===detDe)return;const otro=!e||e.id!==detDe.split(',')[0];detDe=k;c.hidden=alt.hidden=!e;if(!e){c.innerHTML=alt.innerHTML='';return}
+  const b=e.box,fi=b?null:fichaTecnica(e),otros=b?[]:Object.entries(credito(e)).filter(([,w])=>w<1).map(([g])=>g),ojo=b?[]:Object.keys(QUE_DUELE).filter(m=>EVITAR[m].includes(e.id)).slice(0,2);
+  const dato=(n,v)=>v?`<div><dt>${n}</dt><dd>${v}</dd></div>`:'';
+  if(otro)c.innerHTML=`<div class="wrap det-par"><div class="det-fig${PIERNAS.test(e.m)?' piernas':''}" aria-hidden="true">${figEj(e)}</div><div class="det-txt"></div></div>`;
+  $('.det-txt',c).innerHTML=`<h2 tabindex="-1">${esc(e.n)}</h2><p class="det-d">${esc(b?b.d:e.d)}</p>
+    <dl class="det-datos">${b?dato('Rondas',b.a)+dato('Trabajo',tLargo(b.tr))+dato('Descanso',tLargo(b.de))+dato('Material',esc(b.mat)):dato('Trabaja',esc(e.m))+dato('Ayudan',otros.map(g=>`<span>${g}</span>`).join(''))+dato('Material',MATERIAL[e.eq]||'')}</dl>
+    ${b?`<p class="f-empieza">“${esc(b.c)}”</p>`:`<p class="f-empieza">${paraEmpezar(e)}${ojo.map(m=>` <span>Si te molesta ${QUE_DUELE[m]}, elige otro.</span>`).join('')}</p>`}
+    <div class="eu-acc"><button type="button" class="btn btn-pri" data-eu="anadir">Añadir a una rutina</button><button type="button" class="btn btn-sec" data-eu="fav" aria-pressed="${esFav(e.id)}">${esFav(e.id)?'★ En favoritos':'☆ Favorito'}</button>${b?'':`<a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a>`}</div>${htmlPasos(fi)}`;
+  c.dataset.guia=fi?'Cómo se hace':'El ejercicio';
+  if(otro)pintarEjAlt(e);
+  if(!TECNICA&&!e.propio&&!b)cargarTecnica().then(()=>{if(ejUno===e.id&&TECNICA)pintarEjDet()})}
+/* con qué se puede cambiar: el mismo gesto con otro material, otro gesto para el mismo músculo, y las rutinas que lo llevan */
+function pintarEjAlt(e){
+  const s=$('#ejAlt'),fila=x=>`<button type="button" class="fila-r" data-ej="${x.id}"><img src="assets/luz/f/${piezaMat(x)}.webp" alt="" width="72" height="72" loading="lazy"><b>${esc(x.n)}</b><small>${esc(x.box?x.box.mat:MATERIAL[x.eq]||'')}</small></button>`;
+  let g;if(e.box)g=[['Con el mismo material',TODOS_EJ.filter(x=>x.box&&x.eq===e.eq&&x.id!==e.id)]];
+  else{const fam=CAT.filter(x=>e.f&&x.f===e.f&&x.id!==e.id).sort((a,b)=>(a.m!==e.m)-(b.m!==e.m)||DIFICIL.princ.has(a.id)-DIFICIL.princ.has(b.id)||(PRIMEROS.indexOf(a.id)<0)-(PRIMEROS.indexOf(b.id)<0)),eqs=new Set(),fs=new Set([e.f]),otroMat=[],otroMov=[];
+    fam.forEach(x=>{if(x.eq!==e.eq&&!eqs.has(x.eq)){eqs.add(x.eq);otroMat.push(x)}});fam.forEach(x=>{if(otroMat.length<5&&x.eq!==e.eq&&!otroMat.includes(x))otroMat.push(x)});
+    if(e.f!=='estiramiento')ordenarEj(CAT.filter(x=>x.m===e.m&&x.f&&x.f!=='estiramiento'),'').forEach(x=>{if(!fs.has(x.f)){fs.add(x.f);otroMov.push(x)}});
+    g=[['Con otro material',otroMat],['Para el mismo músculo',otroMov]];if(!otroMat.length)g[0]=['Variantes',fam]}
+  g=g.filter(([,l])=>l.length).map(([n,l])=>[n,l.slice(0,5)]);s.dataset.guia='Alternativas';
+  s.innerHTML=`<h2>Alternativas</h2><div class="alt-par">${g.map(([n,l])=>`<section><h3>${n}</h3>${l.map(fila).join('')}</section>`).join('')}</div><div class="alt-rut" hidden><h3>Rutinas que lo llevan</h3><div class="planes"></div></div>`;
+  if(!g.length)$('.alt-par',s).remove();
+  /* mirar todas las plantillas cuesta un momento: se hace cuando el navegador está libre */
+  (window.requestIdleCallback||setTimeout)(()=>{if(ejUno!==e.id)return;const l=[];for(const p of PLANES){if(vistaPlan(p).dias.some(d=>d.ejs.some(x=>x.id===e.id)))l.push(p);if(l.length===3)break}
+    const r=$('.alt-rut',s);if(l.length&&r){$('.planes',r).innerHTML=l.map(p=>filaPlan(p,datosPlan(p),4)).join('');r.hidden=false}else if(!g.length)s.hidden=true})}
+$('#ejAlt').onclick=ev=>{const a=ev.target.closest('[data-ej]');if(a){eligeEj({e:CATID[a.dataset.ej]});return}
+  const b=ev.target.closest('[data-a]'),p=b&&PLANES.find(x=>x.id===b.closest('[data-p]').dataset.p);if(p){if(b.dataset.a==='ver')verPlan(p);else{location.hash='rutinas';setTimeout(()=>cargarPlan(p),0)}}};
+$('#ejDet').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(!a)return;if(a.dataset.eu==='anadir')anadirARutina(CATID[ejUno]);else{alternarFav(ejUno);$('#ejDet [data-eu="fav"]')?.focus({preventScroll:true})}};
 {const i=$('#buscaEj'),s=$('#ejSug');let t;
   const lee=()=>{clearTimeout(t);buscarEj(i.value,false);sugiereEj()};
-  i.addEventListener('input',()=>{$('#ejX').hidden=!i.value;clearTimeout(t);t=setTimeout(lee,60)});
+  i.addEventListener('input',()=>{ponIr();clearTimeout(t);t=setTimeout(lee,60)});
   i.addEventListener('keydown',e=>{
     if(e.key==='Escape'){if(!s.hidden)quitaSugEj();else if(i.value){e.preventDefault();ejUno='';buscarEj('')}return}
     if(e.key==='Enter'){e.preventDefault();if(ejAct>=0&&!s.hidden){eligeEj(ejOps[ejAct]);return}
-      if(ejUno&&norm(i.value)===norm(enIdioma(CATID[ejUno].n)))return;lee();if(leerMarca(i.value)){if(matchMedia('(pointer:coarse)').matches)i.blur()}else eligeEj(ejOps[0]);return}
+      if(!i.value.trim())return;if(ejUno&&norm(i.value)===norm(enIdioma(CATID[ejUno].n))){bajaEj('#ejDet');return}lee();eligeEj(ejOps[0]);return}
     if(s.hidden||!ejOps.length)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ejAct=(ejAct+(e.key==='ArrowDown'?1:-1)+ejOps.length+(ejAct<0&&e.key==='ArrowUp'?1:0))%ejOps.length;
       s.querySelectorAll('[role=option]').forEach((x,k)=>{x.classList.toggle('activa',k===ejAct);x.setAttribute('aria-selected',k===ejAct)});i.setAttribute('aria-activedescendant','ejO'+ejAct)}});
@@ -83,11 +125,13 @@ $('#ejUno').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(a)a.dataset.e
   s.addEventListener('mousedown',e=>e.preventDefault());
   s.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)eligeEj(ejOps[+b.dataset.i])});
   document.addEventListener('click',e=>{if(!e.target.closest('#salaEj .pide'))quitaSugEj()});
-  $('#ejEj').onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=enIdioma(b.textContent);lee();eligeEj(ejOps[0])};
+  $('#ejIr').onclick=()=>{if(ejUno&&norm(i.value)===norm(enIdioma(CATID[ejUno].n))){bajaEj('#ejDet');return}lee();if(ejOps.length)eligeEj(ejOps[Math.max(ejAct,0)]);else i.focus()};
+  /* mientras el campo enseña sus ejemplos, la estatua contesta a cada uno */
+  addEventListener('nef-ejemplo',e=>{if(vistaActual!=='ejercicios'||i.value)return;const q=e.detail;pintarEstatua(q?luzDeBusca(ordenarEj(filtrarEj({q}),q)):LUZ_INI)});
   $('#ejX').onclick=()=>{ejUno='';buscarEj('');quitaSugEj();i.focus()}}
 /* escribe en el campo (salvo que ya lo esté haciendo la persona) y enseña el resultado */
 function buscarEj(q,escribe=true){
-  fEj.q=q;fEj.max=12;const i=$('#buscaEj');if(escribe){i.value=q;ejUno=''}$('#ejX').hidden=!i.value;pintarBiblioteca()}
+  fEj.q=q;fEj.max=12;const i=$('#buscaEj');if(escribe)i.value=q;ejUno='';ponIr();pintarBiblioteca()}
 /* otras pantallas (el asistente, el editor de rutinas) piden un músculo por su nombre */
 function filtrarMusculo(m){fEj.eq=fEj.mat='';buscarEj(m?enIdioma(m):'');if(vistaActual!=='ejercicios')location.hash='ejercicios'}
 enlazarMapa($('#mapaFiltroSvg'),m=>{const ya=leerBusqueda(fEj.q).solo===m;buscarEj(ya?'':enIdioma(m));if(ya)quitaSugEj();else sugiereEj()});
@@ -191,16 +235,9 @@ function htmlSinResultadosEj(){
 }
 function quitarFiltroEj(k){fEj[k]='';fEj.max=12;pintarBiblioteca()}
 const ZONAS_EJ=['En casa','Pecho','Espalda','Hombros','Brazos','Abdomen','Glúteos','Piernas','Cardio','Boxeo'];
-/* una marca escrita («press banca 100 x 5») trae la herramienta de fuerza, ya calculada, debajo del campo; sin marca vuelve a su sitio */
-let marcaEj='';
-function ponerMarca(M){
-  const s=$('#ejFuerza'),k=M?[M.e.id,M.kg,M.reps].join():'',sala=$('#salaEj');sala.classList.toggle('con-marca',!!M);sala.classList.toggle('con-ej',!!M?.resto);
-  const sitio=$(M?'#ejMarca':'#ejFuerzaSitio');if(s.parentNode!==sitio)sitio.append(s);$('#ejFuerzaSitio').hidden=!!M;
-  if(M&&k!==marcaEj)dispatchEvent(new CustomEvent('nef-marca',{detail:{id:M.e.id,kg:M.kg,reps:M.reps}}));
-  if(M)ejUno=M.resto?M.e.id:'';else if(marcaEj)ejUno='';marcaEj=k}
 function pintarBiblioteca(){
   marcaLosas($('#ejMat .losas'),fEj.mat||fEj.eq);
-  const M=leerMarca(fEj.q);ponerMarca(M);
+  const M=leerMarca(fEj.q);
   const l=M?ordenarEj(filtrarEj({...fEj,q:M.resto}),M.resto):ordenarEj(filtrarEj(fEj)),q=norm(fEj.q).trim(),favs=(E.fav||[]).length;
   $('#ejZonas').innerHTML=[...ZONAS_EJ,...(favs?['Favoritos']:[])].map(z=>`<button type="button" data-z="${z}" aria-pressed="${q===norm(z)||q===norm(enIdioma(z))}">${z}</button>`).join('');
   $('#resN').textContent=`${l.length} ${l.length===1?'ejercicio':'ejercicios'}`+(l.length&&l.leido?.sobra?` (no entiendo «${l.leido.sobra}»)`:'');
@@ -211,7 +248,7 @@ function pintarBiblioteca(){
   const hecha=pt?`<button type="button" class="ej-card ej-hecha" data-rutina="${esc(fEj.q)}"><b>${esc(pt.n)}</b><small>Rutina hecha, día a día</small></button>`:pideR?`<button type="button" class="ej-card ej-hecha" data-rutina="${esc(pideR)}"><b>${du?(du.length===1?`Hazme una rutina que cuide ${QUE_DUELE[du[0]]}`:'Hazme una rutina que lo cuide'):'Hazme una rutina para casa'}</b><small>${du?du.map(m=>SIN_ESO[m]).join(' '):''}</small></button>`:'';
   caja.innerHTML=(hecha&&l.length?hecha:'')+l.slice(0,fEj.max).map(tarj).join('')||htmlSinResultadosEj();
   $('#btnMasEj').hidden=l.length<=fEj.max;
-  pintarEjUno();luzEj=q&&!M?luzDeBusca(l):ejUno?luzDe(CATID[ejUno]):M?luzDe(M.e):{};pintarEstatua('',luzEj);
+  pintarEjDet();luzEj=q&&!M?luzDeBusca(l):ejUno?luzDe(CATID[ejUno]):M?luzDe(M.e):LUZ_INI;pintarEstatua(luzEj);
 }
 $('#ejZonas').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z,ya=b.getAttribute('aria-pressed')==='true';buscarEj(ya?'':enIdioma(z));$(`#ejZonas [data-z="${z}"]`)?.focus({preventScroll:true})};
 

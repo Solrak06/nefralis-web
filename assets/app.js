@@ -351,8 +351,7 @@ function irA(v,{scroll=true}={}){
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
     const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios','marca'].includes(v);
-    $$('#navTop a,#navBajo a,.nf-sec').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
+    $$('#navTop a,.acc-app,#navBajo a,.nf-sec').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});
     alEntrar[v]&&alEntrar[v]();
     moverIndicador();
@@ -363,12 +362,12 @@ function irA(v,{scroll=true}={}){
 function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
   const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
 addEventListener('resize',()=>moverIndicador());
+let rutBaja=false;   /* se llega con la rutina ya pedida: al pintarla se baja a ella */
 function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';return 'rutinas'}if(['origen','mentores'].includes(h))return 'marca';if(h.startsWith('atletas='))return 'atletas';
   /* una rutina pedida desde otra página: #rutinas=3 días en casa */
-  if(h.startsWith('rutinas=')){let t='';try{t=decodeURIComponent(h.slice(8)).slice(0,300)}catch(e){}subRut='crear';pasosAbiertos=false;if(!E.borrador){$('#rutQ').value=t;escribirPedido(t)}history.replaceState(null,'','#rutinas');return 'rutinas'}
+  if(h.startsWith('rutinas=')){let t='';try{t=decodeURIComponent(h.slice(8)).slice(0,300)}catch(e){}subRut='crear';pasosAbiertos=false;if(!E.borrador){$('#rutQ').value=t;escribirPedido(t);rutBaja=true}history.replaceState(null,'','#rutinas');return 'rutinas'}
   return 'inicio'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=vistaDeHash();irA(v,{scroll:!['origen','mentores'].includes(h)});if(['origen','mentores'].includes(h))setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:reducido?'auto':'smooth'}),30)});
-addEventListener('resize',()=>{$('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches});
 
 /* ───────── Perfil ───────── */
 function abrirPerfil(despues){
@@ -2368,7 +2367,7 @@ function marcarSub(){const s=TIT_RUT[subRut]&&!['planes','pegar'].includes(subRu
 function irSub(s){subRut=s;pasosAbiertos=false;try{sessionStorage.subRut=s}catch(e){}marcarSub();pintarRutinas();alaVista($('#subRut'))}
 $('#subRut').onclick=e=>{const b=e.target.closest('button');if(b)irSub(b.dataset.s)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#rutinas"]');if(!a)return;subRut=E.enCurso?'entrenar':'crear';pasosAbiertos=false;try{sessionStorage.subRut=subRut}catch(e){}if(vistaActual==='rutinas'){marcarSub();pintarRutinas()}},true);
-alEntrar.rutinas=()=>{marcarSub();pintarRutinas();alaVista($('#subRut'))};
+alEntrar.rutinas=()=>{marcarSub();pintarRutinas();alaVista($('#subRut'));if(rutBaja){rutBaja=false;setTimeout(()=>{if(hayPedido())bajarA('#rtRes')},120)}};
 function pintarRutinas(){
   $('#cuentaRut').textContent=E.rutinas.length;$('#cuentaRut').hidden=!E.rutinas.length;
   if(vistaActual!=='rutinas')return;
@@ -2971,16 +2970,30 @@ function descansoTxt(d){
   const r=tLargo;
   if(b-a<=30)return`Descansa ${r(b)} entre serie y serie.`;
   return`Entre serie y serie, descansa ${n>0?`${r(b)} en ${n===1?'el primer ejercicio':`los ${n} primeros ejercicios`} y ${r(a)} en los demás`:`de ${r(a)} a ${r(b)}`}.`}
+/* la estatua de un día: encendido lo que trabaja, por la cara donde más trabaja. Un día por tiempos lleva su relieve */
+function figDia(d){
+  if(d.tiempos&&d.ejs.every(x=>{const e=CATID[x.id];return!e||e.box||!CARA_DE(e.m)}))return`<img loading="lazy" class="relieve" src="assets/luz/m-${d.ejs.some(x=>CATID[x.id]?.box)?'boxeo':'running'}.webp" alt="" width="480" height="480" loading="lazy">`;
+  const vol=analizar({dias:[d]}).vol,v=valoresDeGrupos(vol,Math.max(3,...Object.values(vol))),suma=cara=>Object.keys(CUERPO[cara]).reduce((s,m)=>s+(v[m]||0),0);
+  return estatua(suma('espalda')>suma('frente')*1.05?'espalda':'frente',{valores:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,x>.12?.35+.65*x:0])),t:'p',toca:false})}
 function htmlDiasRutina(r,editable,nivel=3){
-  return`<div class="rt-dias" style="--n:${Math.min(r.dias.length,4)}">${r.dias.map((d,i)=>`<article class="rt-dia" style="--i:${i}"><header>${editable&&d.dia!=null?`<select data-dia-sem="${i}" aria-label="Día de «${esc(d.nombre)}»">${DIAS_LARGO.map((n,k)=>`<option value="${k}"${k===d.dia?' selected':''}>${n}</option>`).join('')}</select>`:d.dia!=null&&r.dias.length>1?`<span>${DIAS_LARGO[d.dia]}</span>`:''}<h3 aria-level="${nivel}">${esc(d.nombre)}</h3></header>
+  return`<div class="rt-dias" style="--n:${Math.min(r.dias.length,4)}">${r.dias.map((d,i)=>`<article class="rt-dia" style="--i:${i}"><div class="rt-fig" aria-hidden="true">${figDia(d)}</div><header>${editable&&d.dia!=null?`<select data-dia-sem="${i}" aria-label="Día de «${esc(d.nombre)}»">${DIAS_LARGO.map((n,k)=>`<option value="${k}"${k===d.dia?' selected':''}>${n}</option>`).join('')}</select>`:d.dia!=null&&r.dias.length>1?`<span>${DIAS_LARGO[d.dia]}</span>`:''}<h3 aria-level="${nivel}">${esc(d.nombre)}</h3></header>
     <ol>${d.ejs.map(x=>{const e=CATID[x.id]||{n:x.id};return`<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${d.tiempos?rondasTxt(x)+(x.series>1&&x.desc>=15?`<small>${tLargo(x.desc)} de pausa</small>`:''):repsTxt(x)}</span></li>`}).join('')}</ol><p>≈ ${minutosDia(d)} min${d.tiempos?'':`. <span>${descansoTxt(d)}</span>`}</p></article>`).join('')}</div>`}
 const filaPlan=(p,x,h)=>`<article class="plan" data-p="${p.id}"><div><h${h}><button type="button" data-a="ver">${esc(p.n)}</button></h${h}><p>${esc(p.d)}</p></div>
   <div>${semanaPlan(x.r)}<div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span></div></div><button class="btn btn-sec" type="button" data-a="cargar">Usar</button></article>`;
+/* las series de cada músculo a la semana, sobre la franja recomendada para quien entrena así (la misma cuenta que el editor) */
+const barrasVol=(cfg,a)=>GRUPOS.map(g=>{const v=a.vol[g],[lo,hi]=rangoGrupo(cfg,g),max=Math.max(hi*1.4,24),est=v<lo?'bajo':v>hi?'alto':'';
+  return `<div class="vol"><span>${g}</span><span class="pista"><span class="rango" style="left:${lo/max*100}%;width:${(hi-lo)/max*100}%"></span><span class="relleno ${est}" style="width:${Math.min(v/max,1)*100}%"></span></span><b>${fmt(v,v%1?1:0)}</b></div>`}).join('');
+/* subir de repeticiones y, al llegar arriba, de peso: con los números del primer ejercicio de la rutina */
+function htmlProgreso(r,pe){
+  const e=CATID[pe.id],[lo,hi]=pe.reps,n=Math.min(5,hi-lo+1),l=Array.from({length:n},(_,i)=>Math.round(lo+(hi-lo)*i/(n-1))),con=conPeso(e);
+  return `<section class="baja det-prog" data-guia="Cómo progresar"><div class="det-par"><div><h2>Cómo progresar</h2><p class="det-d">${con?'Empieza con un peso que te cueste en las últimas repeticiones. Suma una más cuando puedas y, al llegar arriba en todas las series, sube el peso.':'Suma una repetición cuando puedas y, al llegar arriba en todas las series, pasa a una variante más difícil.'}</p></div>
+    <figure class="prog"><figcaption>${esc(e.n)}</figcaption><ol>${l.map(x=>`<li style="--h:${(x/hi).toFixed(3)}"><b>${pe.series} × ${x}</b><i></i></li>`).join('')}<li class="sube" style="--h:${(lo/hi).toFixed(3)}"><b>${con?'Más peso':'Más difícil'}</b><i></i></li></ol></figure></div></section>`}
 let rutPedida=null;
 function pintarPedido(){
   const caja=$('#rtRes');if(!caja)return;const hay=hayPedido(),q=pedido.trim();
-  $('#salaRut').classList.toggle('con',hay);$('#rutEj').hidden=$('#rutPasos').hidden=hay;$('#rutX').hidden=!q;
-  if(!hay){rutPedida=null;caja.innerHTML=q.length>3?`<p class="rt-nada"><b>Todavía no sé qué quieres.</b> Dime qué buscas, cuántos días o dónde entrenas: «ganar fuerza», «3 días», «en casa».</p>`:'';pintarParecidas();return}
+  ponRutIr();caja.hidden=!hay;$('#rutNo').textContent='';
+  {const b=$('#salaRut .mas-abajo'),n=b.firstChild,x=hay?'Tu rutina':'Plantillas';b.dataset.baja=hay?'#rtRes':'#rtPlan';if(b.dataset.va!==x){b.dataset.va=x;n.data=x}}
+  if(!hay){rutPedida=null;caja.innerHTML='';pintarParecidas();return}
   const {r,pl,c,dep}=rutinaPedida(),a=analizar(r);rutPedida=r;
   const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(c[g])?' selected':''}>${n}</option>`).join('')}</select>`;
   const quita=(g,v,t)=>`<button type="button" data-quita="${g}" data-v="${v}">${t}<i aria-hidden="true">×</i></button>`;
@@ -2988,14 +3001,16 @@ function pintarPedido(){
   const extra=[...c.prioridad.map(g=>quita('prioridad',g,`Más ${g.toLowerCase()}`))].join('');
   const diasSel=sel('dias',(dep?[1,2,3,4]:[1,2,3,4,5,6]).map(n=>[n,n===1?'1 día':n+' días']),'Días por semana'),varias=c.molestias.length>1;
   const mol=`<span class="fj"><select data-g="molestias" aria-label="Si te molesta algo">${varias?`<option value="varias" selected>Me molesta: ${c.molestias.map(m=>MOLESTIAS[m].toLowerCase()).join(', ')}</option>`:''}${Object.entries(FRASE_MOL).map(([v,n])=>`<option value="${v}"${!varias&&v===(c.molestias[0]||'')?' selected':''}>${n}</option>`).join('')}</select>.</span>`;
-  caja.innerHTML=(pl?`<h2 class="rt-nom">${esc(pl.n)}</h2><p class="rt-sub">${esc(pl.d)}</p>`:dep?`<p class="frase"><span>Quiero fuerza para</span> <span class="fj">${sel('deporte',ATL.deportes.map(d=>[d.id,d.n]),'Tu deporte')},</span> <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:F?`<p class="frase"><span>Quiero entrenar</span> ${sel('foco',Object.entries(FOCOS).map(([k,f])=>[k,minusIdioma(f.n)]),'Qué zona')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:`<p class="frase"><span>Quiero</span> ${sel('objetivo',Object.entries(FRASE_OBJ),'Qué buscas')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`)+
+  caja.innerHTML=`<h2 class="rt-nom" id="h-rt" tabindex="-1">${pl?esc(pl.n):dep?`Fuerza para ${nomDep(dep.id)}`:'Tu rutina'}</h2>`+(pl?`<p class="rt-sub">${esc(pl.d)}</p>`:dep?`<p class="frase"><span>Quiero fuerza para</span> <span class="fj">${sel('deporte',ATL.deportes.map(d=>[d.id,d.n]),'Tu deporte')},</span> <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:F?`<p class="frase"><span>Quiero entrenar</span> ${sel('foco',Object.entries(FOCOS).map(([k,f])=>[k,minusIdioma(f.n)]),'Qué zona')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:`<p class="frase"><span>Quiero</span> ${sel('objetivo',Object.entries(FRASE_OBJ),'Qué buscas')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`)+
     (c.embarazo?'<p class="rt-ojo">En el embarazo, enséñasela antes a tu matrona o a tu ginecólogo.</p>':'')+(extra&&!pl?`<div class="rt-extra">${extra}</div>`:'')+
     `<div class="rt-acc"><button type="button" class="btn btn-pri" data-a="guardar">Guardar rutina</button><button type="button" class="btn btn-sec" data-a="editar">Cambiar ejercicios</button><button type="button" class="discreto" data-a="enviar">Compartir</button>${pl||dep?'':`<button type="button" class="discreto" data-a="otra">Otra versión</button><button type="button" class="discreto" data-a="pasos">Más ajustes</button>`}</div>
     ${pe?`<p class="nota rt-lee">${repsTxt(pe)} son ${pe.series} series de ${pe.reps[0]} a ${pe.reps[1]} repeticiones${!c.embarazo&&r.dias.some(d=>d.ejs.some(x=>conPeso(CATID[x.id])))?c.nivel==='princ'||pl?'. Elige un peso con el que te cuesten las últimas repeticiones':`, parando ${pe.rir===1?'una':pe.rir||2} antes de no poder más (RIR ${pe.rir||2})`:''}.</p>`:''}
     ${dep?`<p class="nota rt-lee">${dep.club} ${dep.semana}</p>`:''}
     ${c.molestias.length&&!pl?`<p class="nota rt-lee">${c.molestias.map(m=>SIN_ESO[m]).join(' ')}</p>`:''}
     ${htmlDiasRutina(r,!pl&&!(F&&c.dias===1),pl?3:2)}
-    <p class="nota">${r.dias.every(d=>d.tiempos)?'Al entrenar, la web lleva el reloj y te avisa de cuándo empezar y cuándo parar.':`${(c.molestias.length||c.embarazo)&&!pl?'Si algo te duele, para y consúltalo con tu médico o fisio. ':''}<a href="aprende/calentamiento-general/">Calienta cinco minutos</a> antes.${c.embarazo?'':` Cuando completes todas las series con las repeticiones más altas, ${r.dias.some(d=>d.ejs.some(x=>conPeso(CATID[x.id])))?'sube el peso':'pasa a una variante más difícil'}.`}`}</p>`;
+    <p class="nota rt-ojo2">${r.dias.every(d=>d.tiempos)?'Al entrenar, la web lleva el reloj y te avisa de cuándo empezar y cuándo parar.':`${(c.molestias.length||c.embarazo)&&!pl?'Si algo te duele, para y consúltalo con tu médico o fisio. ':''}<a href="aprende/calentamiento-general/">Calienta cinco minutos</a> antes.${c.embarazo?'':` Cuando completes todas las series con las repeticiones más altas, ${r.dias.some(d=>d.ejs.some(x=>conPeso(CATID[x.id])))?'sube el peso':'pasa a una variante más difícil'}.`}`}</p>`+
+    (a.series>0&&!r.dias.every(d=>d.tiempos)&&!F?`<section class="baja det-vol" data-guia="Por músculo"><div class="det-par"><div class="det-fig2">${mapaSVG({valores:valoresDeGrupos(a.vol,rangoGrupo(r.cfg||c,'Pecho')[1]||16),titulo:'Músculos que trabaja la semana'})}</div><div><h2>Series por músculo</h2><p class="det-d">En una semana. La franja marca lo recomendable para tu nivel.</p><div class="vol-lista">${barrasVol(r.cfg||c,a)}</div></div></div></section>`:'')+
+    (pe&&!c.embarazo?htmlProgreso(r,pe):'');
   pintarParecidas();
 }
 /* quien no sabe qué escribir contesta cinco preguntas y llega al mismo sitio */
@@ -3011,10 +3026,10 @@ function pintarParecidas(){
 }
 function pintarPide(){
   const mias=E.rutinas.slice(-3).reverse();
-  RC().innerHTML=`<div id="rtRes" class="rt" aria-live="polite"></div>
-    ${mias.length?`<section class="baja" id="rtMias"><h2>Tus rutinas</h2><div class="rt-filas">${mias.map(r=>`<button type="button" data-mia="${r.id}"><b>${esc(r.nombre)}</b><span>${r.dias.length} ${r.dias.length===1?'día':'días'}</span><em>Entrenar</em></button>`).join('')}</div></section>`:''}
-    <section class="baja" id="rtPlan" aria-labelledby="h-plan"><h2 id="h-plan">Plantillas</h2>${losas(LOSAS_PLAN,catIni,'Tipo de rutina')}<div class="planes"></div><div class="al-pie"><span></span><button type="button" class="btn btn-sec" data-a="planes">Ver las ${PLANES.length} plantillas</button></div></section>
-    <section class="baja rt-pega"><h2>¿Ya tienes una rutina?</h2><p>Pégala como la tengas escrita y la convertimos en días y ejercicios.</p><button type="button" class="btn btn-sec" data-a="pegar">Pegar mi rutina</button></section>`;
+  RC().innerHTML=`<section id="rtRes" class="rt baja det det-rut" data-guia="Tu rutina" aria-labelledby="h-rt" hidden></section>
+    ${mias.length?`<section class="baja" id="rtMias" data-guia="Mis rutinas"><h2>Tus rutinas</h2><div class="rt-filas">${mias.map(r=>`<button type="button" data-mia="${r.id}"><b>${esc(r.nombre)}</b><span>${r.dias.length} ${r.dias.length===1?'día':'días'}</span><em>Entrenar</em></button>`).join('')}</div></section>`:''}
+    <section class="baja" id="rtPlan" data-guia="Plantillas" aria-labelledby="h-plan"><h2 id="h-plan">Plantillas</h2>${losas(LOSAS_PLAN,catIni,'Tipo de rutina')}<div class="planes"></div><div class="al-pie"><span></span><button type="button" class="btn btn-sec" data-a="planes">Ver las ${PLANES.length} plantillas</button></div></section>
+    <section class="baja rt-otra" data-guia="Otras formas"><div><h2>¿Ya tienes una rutina?</h2><p>Pégala como la tengas escrita y la convertimos en días y ejercicios.</p><button type="button" class="btn btn-sec" data-a="pegar">Pegar mi rutina</button></div><div><h2>¿No sabes qué pedir?</h2><p>Cinco preguntas cortas y te la hacemos.</p><button type="button" class="btn btn-sec" data-a="pasos">Prefiero que me preguntes</button></div></section>`;
   pintarPedido();
   RC().onchange=e=>{const s=e.target;if(s.dataset.g){const v=s.value;if(v==='varias')return;ponerPedido(s.dataset.g,s.dataset.g==='molestias'?(v?[v]:[]):/dias|minutos/.test(s.dataset.g)?+v:v);$(`#rtRes [data-g="${s.dataset.g}"]`)?.focus({preventScroll:true})}
     else if(s.dataset.diaSem){const c=cfgPedido(),d=[...c.diasSel].sort((a,b)=>a-b),i=+s.dataset.diaSem,v=+s.value,j=d.indexOf(v);if(j>=0)d[j]=d[i];d[i]=v;aMano.dias=c.dias;aMano.diasSel=[...new Set(d)].sort((a,b)=>a-b);guardarLS('pedidoMano',aMano);pintarPedido()}};
@@ -3035,16 +3050,23 @@ function pintarPide(){
     if(a==='planes'||a==='pegar'){irSub(a);scrollTo({top:0,behavior:'auto'})}
   };
 }
+const ponRutIr=()=>{const v=$('#rutQ').value;$('#rutX').hidden=!v;$('#rutIr').hidden=!v.trim()};
+/* Intro o la flecha: si se entiende, la página baja a la rutina; si no, se dice aquí mismo qué falta */
+function bajaRut(){
+  const i=$('#rutQ');if(!i.value.trim())return;
+  if(!hayPedido()){$('#rutNo').innerHTML='<b>Todavía no sé qué quieres.</b> <span>Dime qué buscas, cuántos días o dónde entrenas: «ganar fuerza», «3 días», «en casa».</span> <button type="button" class="discreto">Prefiero que me preguntes</button>';return}
+  i.blur();setTimeout(()=>bajarA('#rtRes'),matchMedia('(pointer:coarse)').matches?160:40)}
+$('#rutNo').onclick=e=>{if(e.target.closest('button'))abrirPasos()};
 {const i=$('#rutQ');i.value=pedido;let t;
-  const lee=()=>{escribirPedido(i.value);pintarPedido()};
-  i.addEventListener('input',()=>{$('#rutX').hidden=!i.value;clearTimeout(t);t=setTimeout(lee,140)});
-  i.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(t);lee();if(matchMedia('(pointer:coarse)').matches)i.blur()}else if(e.key==='Escape'&&i.value){e.preventDefault();i.value='';lee()}});
+  i.addEventListener('focus',()=>['frente','espalda'].forEach(c=>{new Image().src=`assets/cuerpo/p/${c}.webp`}),{once:true});   // las estatuas de cada día, antes de que hagan falta
+  const lee=()=>{clearTimeout(t);escribirPedido(i.value);pintarPedido()};
+  i.addEventListener('input',()=>{ponRutIr();$('#rutNo').textContent='';clearTimeout(t);t=setTimeout(lee,140)});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lee();bajaRut()}else if(e.key==='Escape'&&i.value){e.preventDefault();i.value='';lee()}});
+  $('#rutIr').onclick=()=>{lee();bajaRut()};
   /* una rutina entera pegada en el campo (varias líneas) va a «Pegar mi rutina», ya leída */
   i.addEventListener('paste',e=>{const x=e.clipboardData?.getData('text')||'';if(x.trim().split(/\n/).length>2||x.includes('NEFRALIS_RUTINA_V1/')){e.preventDefault();textoPegar=x;guardarLS('textoPegar',x);irSub('pegar')}});
   $('#rutX').onclick=()=>{i.value='';lee();i.focus()};
-  $('#rutPasos').onclick=abrirPasos;
-  $('#rutEj').innerHTML=PIDE_EJ.slice(0,3).map(x=>`<button type="button">${x}</button>`).join('');
-  $('#rutEj').onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=b.textContent;lee()}}
+}
 
 /* ═════════════ Planes, pasar a la app e importar texto ═════════════ */
 /* [valor, texto, pieza]: por dónde se entra a las plantillas. «Empezar» y «De la app» no son categorías: salen del nivel y del origen */
@@ -3506,56 +3528,98 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 const fEj={q:'',eq:'',mat:'',max:12};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
 let caraMapa='',luzEj={};
-/* la estatua de la sala: v = {músculo: 0..1}. Se da la vuelta si lo que más brilla está detrás */
-function pintarEstatua(cara,v={}){
-  const caja=$('#mapaFiltroSvg'),alto=Object.keys(v).sort((a,b)=>v[b]-v[a])[0];cara=cara||CARA_DE(alto)||caraMapa||'frente';
+/* sin nada escrito, el pecho y la espalda encendidos: se entiende que la estatua contesta */
+const LUZ_INI={'Pecho':1,'Dorsales':1,'Espalda':1};
+/* v = {músculo: 0..1}. En ancho se ven las dos caras; en el móvil, la de lo que más brilla */
+const PIERNAS=/Cuádriceps|Femoral|Gemelos|Glúteos|Aductores|Abductores|Tibial/;   // en el móvil se enseña de la cintura abajo
+function pintarEstatua(v={}){
+  const caja=$('#mapaFiltroSvg'),alto=Object.keys(v).sort((a,b)=>v[b]-v[a])[0],cara=CARA_DE(alto)||caraMapa||'frente';
   if(!caja.querySelector('svg'))caja.innerHTML=estatua('frente',{t:'g'});   // hasta aquí se ve la misma imagen, puesta en el HTML
-  if((cara==='espalda'||Object.keys(v).some(m=>CARA_DE(m)==='espalda'))&&!caja.querySelector('[data-cara="espalda"]'))caja.insertAdjacentHTML('beforeend',estatua('espalda',{t:'g'}));
+  if((innerWidth>800||cara==='espalda')&&!caja.querySelector('svg[data-cara="espalda"]'))caja.insertAdjacentHTML('beforeend',estatua('espalda',{t:'g'}));
   caja.querySelectorAll('.mu').forEach(g=>{if(v[g.dataset.musculo])encenderMapa(g)});
+  caja.parentNode.classList.toggle('piernas',PIERNAS.test(alto||''));
   requestAnimationFrame(()=>{
     caja.querySelectorAll('.estatua').forEach(s=>s.classList.toggle('ve',s.dataset.cara===cara));
-    caja.querySelectorAll('.mu').forEach(g=>{const x=v[g.dataset.musculo]||0;g.classList.toggle('on',x>=1);g.style.setProperty('--v',x.toFixed(2));g.setAttribute('aria-pressed',x>=1)})});
-  caraMapa=cara;$$('#giraMapa button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cara===cara));
+    caja.querySelectorAll('.mu').forEach(g=>{const x=v[g.dataset.musculo]||0;g.classList.toggle('on',x>=1);g.style.setProperty('--v',x.toFixed(2));g.setAttribute('aria-pressed',x>=1&&v!==LUZ_INI)})});
+  caraMapa=cara;
 }
 const MAT_EJ=[['bw','Sin material','esterilla'],['MANCUERNAS','Mancuernas','mancuernas'],['BARRA','Barra','barra'],['MAQUINA','Máquina','maquina'],['POLEA','Polea','polea'],['BANDA','Gomas','goma'],['KETTLEBELL','Kettlebell','kettlebell'],['SUSPENSION','TRX','trx'],['FITBALL','Fitball','fitball'],['BALON','Balón','balon'],['SACO','Saco','saco'],['DISCO','Discos','fuerza']];
 $('#ejMat').innerHTML=losas(MAT_EJ,'','Material','tira')+['‹','›'].map((f,i)=>`<button type="button" class="pasa" data-pasa="${i?1:-1}" aria-label="${i?'Más materiales':'Materiales anteriores'}">${f}</button>`).join('');
-$('#giraMapa').onclick=e=>{const b=e.target.closest('[data-cara]');if(b){caraMapa=b.dataset.cara;$('#mapaFiltroSvg').querySelectorAll('.estatua').forEach(s=>s.classList.toggle('ve',s.dataset.cara===b.dataset.cara));if(!$('#mapaFiltroSvg .ve'))pintarEstatua(b.dataset.cara,luzEj);$$('#giraMapa button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 {const caja=$('#mapaFiltroSvg'),listo=()=>encenderMapa(caja);caja.addEventListener('pointerenter',listo);caja.addEventListener('focusin',listo)}
 {const u=$('#ejMat .losas'),ve=()=>{$('#ejMat').classList.toggle('ini',u.scrollLeft<8);$('#ejMat').classList.toggle('fin',u.scrollLeft+u.clientWidth>u.scrollWidth-8)};u.addEventListener('scroll',ve,{passive:true});ve()}
 $('#ejMat').onclick=e=>{const p=e.target.closest('[data-pasa]');if(p){$('#ejMat .losas').scrollBy({left:p.dataset.pasa*408,behavior:reducido?'auto':'smooth'});return}const v=e.target.closest('[data-fr]')?.dataset.fr;if(!v)return;const ya=(fEj.mat||fEj.eq)===v;fEj.mat=!ya&&v==='bw'?v:'';fEj.eq=!ya&&v!=='bw'?v:'';fEj.max=12;pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=24;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const h=e.target.closest('[data-rutina]');if(h){location.hash='rutinas='+encodeURIComponent(h.dataset.rutina);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
-/* ───────── buscar un ejercicio: se escribe, salen los que encajan y al elegir uno queda su ficha debajo del campo ─────────
-   La lista de «Todos los ejercicios», más abajo, se va filtrando con lo mismo; al elegir vuelve a estar entera. */
+/* ───────── buscar un ejercicio: se escribe, se elige (o Intro) y la página baja sola a su detalle ─────────
+   La primera pantalla no cambia. Debajo quedan, en este orden: el ejercicio, cuánto levantas en él, con qué se puede cambiar y
+   la lista de «Todos los ejercicios», que se filtra con lo que se escribe y vuelve a estar entera al elegir uno. */
 let ejUno='',ejOps=[],ejAct=-1;
 const quitaSugEj=()=>{const s=$('#ejSug'),i=$('#buscaEj');s.hidden=true;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant');ejAct=-1};
 /* «pecho», «espalda en casa», «mancuernas», «me duele la rodilla»: no es un ejercicio, son muchos */
 let matPal=null;
 const sonMuchos=l=>{const b=l.leido;matPal=matPal||new Set(MAT_EJ.flatMap(([,n])=>norm(n).split(' ').map(raizBusca)));return !!b&&(!!b.duele||!!b.solo||b.pal.every(p=>p.g||matPal.has(p.r||raizBusca(p.w))))};
+const marcaTxt=M=>M.n?(M.kg?`${fmtKg(M.kg)} kg × ${M.reps}`:M.e.u==='SEGUNDOS'?`${M.reps} s`:`${M.reps} reps`):'';
 function sugiereEj(){
-  const s=$('#ejSug'),q=fEj.q.trim();if(!q||leerMarca(q)){quitaSugEj();return}
+  const s=$('#ejSug'),q=fEj.q.trim();if(!q){quitaSugEj();return}
+  const M=leerMarca(q);if(M){ejAct=-1;ejOps=[{marca:M}];s.innerHTML=`<button type="button" role="option" id="ejO0" tabindex="-1" data-i="0" class="todo"><b>${M.n?'Ver mi nivel':'¿Cuánto levantas?'}</b><small>${M.resto||M.n?`<span>${esc(M.e.n)}</span>`:''}${M.n?` · <span class="notranslate">${marcaTxt(M)}</span>`:''}</small></button>`;s.hidden=false;$('#buscaEj').setAttribute('aria-expanded','true');return}
   const l=ordenarEj(filtrarEj(fEj)),muchos=l.length>1&&sonMuchos(l);ejAct=-1;
   const todos={ver:true},uno=l.slice(0,muchos?5:6).map(e=>({e}));ejOps=!l.length?[]:muchos?[todos,...uno]:l.length>6?[...uno,todos]:uno;
   s.innerHTML=ejOps.map((o,i)=>`<button type="button" role="option" id="ejO${i}" tabindex="-1" data-i="${i}"${o.ver?' class="todo"':''}>${o.ver?`<b>Ver los ${l.length} ejercicios</b>`:`<b>${esc(o.e.n)}</b><small>${/hip.?thrust/i.test(q)&&!/hip thrust/i.test(o.e.n)?'<span class="notranslate">Hip thrust</span> · ':''}<span>${esc(o.e.m)}</span></small>`}</button>`).join('')||`<p>No encuentro «${esc(q)}». Prueba con un músculo o con otro nombre.</p>`;
   s.hidden=false;$('#buscaEj').setAttribute('aria-expanded','true')}
-const irListaEj=()=>{quitaSugEj();$('#buscaEj').blur();$('#ejTodos').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})};
+/* con teclado en pantalla se espera a que se cierre: si no, la página baja a donde ya no toca */
+const bajaEj=s=>{const i=$('#buscaEj');quitaSugEj();i.blur();setTimeout(()=>bajarA(s),matchMedia('(pointer:coarse)').matches?160:40)};
+const irListaEj=()=>bajaEj('#ejTodos');
 function eligeEj(o){if(!o)return;if(o.ver){irListaEj();return}
-  const i=$('#buscaEj');ejUno=o.e.id;i.value=enIdioma(o.e.n);$('#ejX').hidden=false;fEj.q='';fEj.max=12;quitaSugEj();if(matchMedia('(pointer:coarse)').matches)i.blur();pintarBiblioteca()}
-function pintarEjUno(){
-  const c=$('#ejUno'),e=CATID[ejUno];$('#salaEj').classList.toggle('con',!!(e||marcaEj));if(!e){c.innerHTML='';return}
-  const b=e.box,otros=b?[]:Object.entries(credito(e)).filter(([,w])=>w<1).map(([g])=>g),conNivel=!b&&!!umbrales12(e,E.perfil.sexo,E.perfil.peso);
-  c.innerHTML=`<h2>${esc(e.n)}</h2><p class="eu-m"><span>${b?'Boxeo':esc(e.m)}</span>${otros.map(g=>`<span>También ${g.toLowerCase()}</span>`).join('')}<span>${b?esc(b.mat):MATERIAL[e.eq]||''}</span></p>
-    <p class="eu-d">${esc(b?b.d:e.d)}</p>${b?`<p class="nota">“${esc(b.c)}”</p>`:htmlTecnica(fichaTecnica(e))+`<p class="f-empieza">${paraEmpezar(e)}</p>`}
-    <div class="eu-acc"><button type="button" class="btn btn-pri" data-eu="anadir">Añadir a una rutina</button><button type="button" class="btn btn-sec" data-eu="ficha">${conNivel?'Mi nivel y alternativas':'Ver la ficha'}</button>${b?'':`<a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a>`}</div>`;
-  if(!TECNICA&&!e.propio&&!b)cargarTecnica().then(()=>{if(ejUno===e.id&&TECNICA)pintarEjUno()})}
-$('#ejUno').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(a)a.dataset.eu==='ficha'?abrirFicha(ejUno):anadirARutina(CATID[ejUno])};
+  const i=$('#buscaEj'),M=o.marca,e=M?M.e:o.e;ejUno=M&&!M.resto?'':e.id;if(!M)i.value=enIdioma(e.n);ponIr();fEj.q='';fEj.max=12;pintarBiblioteca();
+  if(M||nivelable(e))dispatchEvent(new CustomEvent('nef-marca',{detail:M?{id:e.id,kg:M.kg,reps:M.reps}:{id:e.id}}));
+  bajaEj(M?'#ejFuerzaSitio':'#ejDet')}
+const ponIr=()=>{const i=$('#buscaEj');$('#ejX').hidden=!i.value;$('#ejIr').hidden=!i.value.trim()};
+const nivelable=e=>!e.box&&!!umbrales12(e,E.perfil.sexo,E.perfil.peso);
+/* ───────── el detalle: la estatua con sus músculos encendidos se queda a la izquierda mientras se lee cómo se hace ───────── */
+const piezaMat=e=>e.box?({SACO_BOXEO:'saco',MANOPLAS:'boxeo',COMBA:'boxeo'}[e.eq]||'boxeo'):e.m==='Cardio'&&e.eq!=='MANCUERNAS'&&e.eq!=='KETTLEBELL'?(/bici|ciclo|spinning/.test(e.id)?'ciclismo':/nadar|aquagym/.test(e.id)?'natacion':'running'):(MAT_EJ.find(x=>x[0]===e.eq)||[])[2]||{MULTIPOWER:'maquina',TRINEO:'fuerza',OTRO:'fuerza'}[e.eq]||'esterilla';
+const figEj=e=>e.box||!CARA_DE(e.m)?`<img loading="lazy" class="relieve" src="assets/luz/g-${piezaMat(e)}.webp" alt="" width="960" height="960">`:estatua(CARA_DE(e.m),{valores:luzDe(e),sel:e.m,t:'g',toca:false});
+const htmlPasos=fi=>fi?`<div class="pasos">${[['Preparación',fi[0],'ol'],['Ejecución',fi[1],'ol'],['Errores frecuentes',fi[2],'ul']].map(([n,l,q])=>`<section><h3>${n}</h3><${q}>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</${q}></section>`).join('')}</div><p class="nota">Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.</p>`:'';
+let detDe='';
+function pintarEjDet(){
+  const c=$('#ejDet'),alt=$('#ejAlt'),F=$('#ejFuerzaSitio'),e=CATID[ejUno],k=e?[e.id,!!TECNICA,esFav(e.id)].join():'';
+  /* «¿Cuánto levantas?» es de este ejercicio cuando hay uno elegido: va justo debajo; sin él, vuelve al final */
+  const sin=e&&!nivelable(e);F.hidden=!!sin;if(e&&!sin){if(alt.previousElementSibling!==F)alt.before(F)}else if($('#ejTodos').nextElementSibling!==F)$('#ejTodos').after(F);
+  const tit=e&&!sin&&!conPeso(e)?(e.u==='SEGUNDOS'?'¿Cuánto aguantas?':'¿Cuántas haces?'):'¿Cuánto levantas?';if(F.dataset.guia!==tit){F.dataset.guia=tit;$('#h-fuerza').textContent=tit}
+  if(k===detDe)return;const otro=!e||e.id!==detDe.split(',')[0];detDe=k;c.hidden=alt.hidden=!e;if(!e){c.innerHTML=alt.innerHTML='';return}
+  const b=e.box,fi=b?null:fichaTecnica(e),otros=b?[]:Object.entries(credito(e)).filter(([,w])=>w<1).map(([g])=>g),ojo=b?[]:Object.keys(QUE_DUELE).filter(m=>EVITAR[m].includes(e.id)).slice(0,2);
+  const dato=(n,v)=>v?`<div><dt>${n}</dt><dd>${v}</dd></div>`:'';
+  if(otro)c.innerHTML=`<div class="wrap det-par"><div class="det-fig${PIERNAS.test(e.m)?' piernas':''}" aria-hidden="true">${figEj(e)}</div><div class="det-txt"></div></div>`;
+  $('.det-txt',c).innerHTML=`<h2 tabindex="-1">${esc(e.n)}</h2><p class="det-d">${esc(b?b.d:e.d)}</p>
+    <dl class="det-datos">${b?dato('Rondas',b.a)+dato('Trabajo',tLargo(b.tr))+dato('Descanso',tLargo(b.de))+dato('Material',esc(b.mat)):dato('Trabaja',esc(e.m))+dato('Ayudan',otros.map(g=>`<span>${g}</span>`).join(''))+dato('Material',MATERIAL[e.eq]||'')}</dl>
+    ${b?`<p class="f-empieza">“${esc(b.c)}”</p>`:`<p class="f-empieza">${paraEmpezar(e)}${ojo.map(m=>` <span>Si te molesta ${QUE_DUELE[m]}, elige otro.</span>`).join('')}</p>`}
+    <div class="eu-acc"><button type="button" class="btn btn-pri" data-eu="anadir">Añadir a una rutina</button><button type="button" class="btn btn-sec" data-eu="fav" aria-pressed="${esFav(e.id)}">${esFav(e.id)?'★ En favoritos':'☆ Favorito'}</button>${b?'':`<a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n+' técnica')}" target="_blank" rel="noopener">Ver la técnica en vídeo</a>`}</div>${htmlPasos(fi)}`;
+  c.dataset.guia=fi?'Cómo se hace':'El ejercicio';
+  if(otro)pintarEjAlt(e);
+  if(!TECNICA&&!e.propio&&!b)cargarTecnica().then(()=>{if(ejUno===e.id&&TECNICA)pintarEjDet()})}
+/* con qué se puede cambiar: el mismo gesto con otro material, otro gesto para el mismo músculo, y las rutinas que lo llevan */
+function pintarEjAlt(e){
+  const s=$('#ejAlt'),fila=x=>`<button type="button" class="fila-r" data-ej="${x.id}"><img src="assets/luz/f/${piezaMat(x)}.webp" alt="" width="72" height="72" loading="lazy"><b>${esc(x.n)}</b><small>${esc(x.box?x.box.mat:MATERIAL[x.eq]||'')}</small></button>`;
+  let g;if(e.box)g=[['Con el mismo material',TODOS_EJ.filter(x=>x.box&&x.eq===e.eq&&x.id!==e.id)]];
+  else{const fam=CAT.filter(x=>e.f&&x.f===e.f&&x.id!==e.id).sort((a,b)=>(a.m!==e.m)-(b.m!==e.m)||DIFICIL.princ.has(a.id)-DIFICIL.princ.has(b.id)||(PRIMEROS.indexOf(a.id)<0)-(PRIMEROS.indexOf(b.id)<0)),eqs=new Set(),fs=new Set([e.f]),otroMat=[],otroMov=[];
+    fam.forEach(x=>{if(x.eq!==e.eq&&!eqs.has(x.eq)){eqs.add(x.eq);otroMat.push(x)}});fam.forEach(x=>{if(otroMat.length<5&&x.eq!==e.eq&&!otroMat.includes(x))otroMat.push(x)});
+    if(e.f!=='estiramiento')ordenarEj(CAT.filter(x=>x.m===e.m&&x.f&&x.f!=='estiramiento'),'').forEach(x=>{if(!fs.has(x.f)){fs.add(x.f);otroMov.push(x)}});
+    g=[['Con otro material',otroMat],['Para el mismo músculo',otroMov]];if(!otroMat.length)g[0]=['Variantes',fam]}
+  g=g.filter(([,l])=>l.length).map(([n,l])=>[n,l.slice(0,5)]);s.dataset.guia='Alternativas';
+  s.innerHTML=`<h2>Alternativas</h2><div class="alt-par">${g.map(([n,l])=>`<section><h3>${n}</h3>${l.map(fila).join('')}</section>`).join('')}</div><div class="alt-rut" hidden><h3>Rutinas que lo llevan</h3><div class="planes"></div></div>`;
+  if(!g.length)$('.alt-par',s).remove();
+  /* mirar todas las plantillas cuesta un momento: se hace cuando el navegador está libre */
+  (window.requestIdleCallback||setTimeout)(()=>{if(ejUno!==e.id)return;const l=[];for(const p of PLANES){if(vistaPlan(p).dias.some(d=>d.ejs.some(x=>x.id===e.id)))l.push(p);if(l.length===3)break}
+    const r=$('.alt-rut',s);if(l.length&&r){$('.planes',r).innerHTML=l.map(p=>filaPlan(p,datosPlan(p),4)).join('');r.hidden=false}else if(!g.length)s.hidden=true})}
+$('#ejAlt').onclick=ev=>{const a=ev.target.closest('[data-ej]');if(a){eligeEj({e:CATID[a.dataset.ej]});return}
+  const b=ev.target.closest('[data-a]'),p=b&&PLANES.find(x=>x.id===b.closest('[data-p]').dataset.p);if(p){if(b.dataset.a==='ver')verPlan(p);else{location.hash='rutinas';setTimeout(()=>cargarPlan(p),0)}}};
+$('#ejDet').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(!a)return;if(a.dataset.eu==='anadir')anadirARutina(CATID[ejUno]);else{alternarFav(ejUno);$('#ejDet [data-eu="fav"]')?.focus({preventScroll:true})}};
 {const i=$('#buscaEj'),s=$('#ejSug');let t;
   const lee=()=>{clearTimeout(t);buscarEj(i.value,false);sugiereEj()};
-  i.addEventListener('input',()=>{$('#ejX').hidden=!i.value;clearTimeout(t);t=setTimeout(lee,60)});
+  i.addEventListener('input',()=>{ponIr();clearTimeout(t);t=setTimeout(lee,60)});
   i.addEventListener('keydown',e=>{
     if(e.key==='Escape'){if(!s.hidden)quitaSugEj();else if(i.value){e.preventDefault();ejUno='';buscarEj('')}return}
     if(e.key==='Enter'){e.preventDefault();if(ejAct>=0&&!s.hidden){eligeEj(ejOps[ejAct]);return}
-      if(ejUno&&norm(i.value)===norm(enIdioma(CATID[ejUno].n)))return;lee();if(leerMarca(i.value)){if(matchMedia('(pointer:coarse)').matches)i.blur()}else eligeEj(ejOps[0]);return}
+      if(!i.value.trim())return;if(ejUno&&norm(i.value)===norm(enIdioma(CATID[ejUno].n))){bajaEj('#ejDet');return}lee();eligeEj(ejOps[0]);return}
     if(s.hidden||!ejOps.length)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ejAct=(ejAct+(e.key==='ArrowDown'?1:-1)+ejOps.length+(ejAct<0&&e.key==='ArrowUp'?1:0))%ejOps.length;
       s.querySelectorAll('[role=option]').forEach((x,k)=>{x.classList.toggle('activa',k===ejAct);x.setAttribute('aria-selected',k===ejAct)});i.setAttribute('aria-activedescendant','ejO'+ejAct)}});
@@ -3563,11 +3627,13 @@ $('#ejUno').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(a)a.dataset.e
   s.addEventListener('mousedown',e=>e.preventDefault());
   s.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)eligeEj(ejOps[+b.dataset.i])});
   document.addEventListener('click',e=>{if(!e.target.closest('#salaEj .pide'))quitaSugEj()});
-  $('#ejEj').onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=enIdioma(b.textContent);lee();eligeEj(ejOps[0])};
+  $('#ejIr').onclick=()=>{if(ejUno&&norm(i.value)===norm(enIdioma(CATID[ejUno].n))){bajaEj('#ejDet');return}lee();if(ejOps.length)eligeEj(ejOps[Math.max(ejAct,0)]);else i.focus()};
+  /* mientras el campo enseña sus ejemplos, la estatua contesta a cada uno */
+  addEventListener('nef-ejemplo',e=>{if(vistaActual!=='ejercicios'||i.value)return;const q=e.detail;pintarEstatua(q?luzDeBusca(ordenarEj(filtrarEj({q}),q)):LUZ_INI)});
   $('#ejX').onclick=()=>{ejUno='';buscarEj('');quitaSugEj();i.focus()}}
 /* escribe en el campo (salvo que ya lo esté haciendo la persona) y enseña el resultado */
 function buscarEj(q,escribe=true){
-  fEj.q=q;fEj.max=12;const i=$('#buscaEj');if(escribe){i.value=q;ejUno=''}$('#ejX').hidden=!i.value;pintarBiblioteca()}
+  fEj.q=q;fEj.max=12;const i=$('#buscaEj');if(escribe)i.value=q;ejUno='';ponIr();pintarBiblioteca()}
 /* otras pantallas (el asistente, el editor de rutinas) piden un músculo por su nombre */
 function filtrarMusculo(m){fEj.eq=fEj.mat='';buscarEj(m?enIdioma(m):'');if(vistaActual!=='ejercicios')location.hash='ejercicios'}
 enlazarMapa($('#mapaFiltroSvg'),m=>{const ya=leerBusqueda(fEj.q).solo===m;buscarEj(ya?'':enIdioma(m));if(ya)quitaSugEj();else sugiereEj()});
@@ -3671,16 +3737,9 @@ function htmlSinResultadosEj(){
 }
 function quitarFiltroEj(k){fEj[k]='';fEj.max=12;pintarBiblioteca()}
 const ZONAS_EJ=['En casa','Pecho','Espalda','Hombros','Brazos','Abdomen','Glúteos','Piernas','Cardio','Boxeo'];
-/* una marca escrita («press banca 100 x 5») trae la herramienta de fuerza, ya calculada, debajo del campo; sin marca vuelve a su sitio */
-let marcaEj='';
-function ponerMarca(M){
-  const s=$('#ejFuerza'),k=M?[M.e.id,M.kg,M.reps].join():'',sala=$('#salaEj');sala.classList.toggle('con-marca',!!M);sala.classList.toggle('con-ej',!!M?.resto);
-  const sitio=$(M?'#ejMarca':'#ejFuerzaSitio');if(s.parentNode!==sitio)sitio.append(s);$('#ejFuerzaSitio').hidden=!!M;
-  if(M&&k!==marcaEj)dispatchEvent(new CustomEvent('nef-marca',{detail:{id:M.e.id,kg:M.kg,reps:M.reps}}));
-  if(M)ejUno=M.resto?M.e.id:'';else if(marcaEj)ejUno='';marcaEj=k}
 function pintarBiblioteca(){
   marcaLosas($('#ejMat .losas'),fEj.mat||fEj.eq);
-  const M=leerMarca(fEj.q);ponerMarca(M);
+  const M=leerMarca(fEj.q);
   const l=M?ordenarEj(filtrarEj({...fEj,q:M.resto}),M.resto):ordenarEj(filtrarEj(fEj)),q=norm(fEj.q).trim(),favs=(E.fav||[]).length;
   $('#ejZonas').innerHTML=[...ZONAS_EJ,...(favs?['Favoritos']:[])].map(z=>`<button type="button" data-z="${z}" aria-pressed="${q===norm(z)||q===norm(enIdioma(z))}">${z}</button>`).join('');
   $('#resN').textContent=`${l.length} ${l.length===1?'ejercicio':'ejercicios'}`+(l.length&&l.leido?.sobra?` (no entiendo «${l.leido.sobra}»)`:'');
@@ -3691,7 +3750,7 @@ function pintarBiblioteca(){
   const hecha=pt?`<button type="button" class="ej-card ej-hecha" data-rutina="${esc(fEj.q)}"><b>${esc(pt.n)}</b><small>Rutina hecha, día a día</small></button>`:pideR?`<button type="button" class="ej-card ej-hecha" data-rutina="${esc(pideR)}"><b>${du?(du.length===1?`Hazme una rutina que cuide ${QUE_DUELE[du[0]]}`:'Hazme una rutina que lo cuide'):'Hazme una rutina para casa'}</b><small>${du?du.map(m=>SIN_ESO[m]).join(' '):''}</small></button>`:'';
   caja.innerHTML=(hecha&&l.length?hecha:'')+l.slice(0,fEj.max).map(tarj).join('')||htmlSinResultadosEj();
   $('#btnMasEj').hidden=l.length<=fEj.max;
-  pintarEjUno();luzEj=q&&!M?luzDeBusca(l):ejUno?luzDe(CATID[ejUno]):M?luzDe(M.e):{};pintarEstatua('',luzEj);
+  pintarEjDet();luzEj=q&&!M?luzDeBusca(l):ejUno?luzDe(CATID[ejUno]):M?luzDe(M.e):LUZ_INI;pintarEstatua(luzEj);
 }
 $('#ejZonas').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z,ya=b.getAttribute('aria-pressed')==='true';buscarEj(ya?'':enIdioma(z));$(`#ejZonas [data-z="${z}"]`)?.focus({preventScroll:true})};
 
@@ -4132,6 +4191,7 @@ if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'11.0',f:'23 de diciembre de 2026',t:'Busca y baja al detalle',p:['Calorías, Ejercicios y Rutinas abren con una sola pregunta. Pulsa Intro y la página baja sola a lo que has buscado.','Cada comida, ejercicio y rutina enseña mucho más: su figura, los músculos, cómo progresar y con qué cambiarlo.','Nefralis for Athletes: pasas de un deporte a otro con las flechas y una barra te lleva a cada apartado.']},
  {v:'10.2',f:'23 de diciembre de 2026',t:'También lo que comes fuera',p:['Calorías busca ya 1.264 productos de 17 cadenas, como McDonald’s, Burger King o KFC, y más de 77.000 de supermercado.','Cada cadena tiene su página, con calorías y macros por unidad.','La tabla de alimentos se ordena por proteína, por calorías o por la proteína que da cada caloría.','M:Calorías, Ejercicios y Rutinas empiezan con un buscador y nada más. Todo lo demás está al bajar.','M:Entrenadores y Gimnasios están en el menú.','A:El idioma no cambiaba en algunas pantallas.']},
  {v:'10.1',f:'22 de diciembre de 2026',t:'Escribe y te sale',p:['Calorías: escribe lo que has comido como lo dirías («200 g de pollo, 2 huevos y un plátano») y sale sumado.','Rutinas: di qué buscas («3 días en casa», «empezar a correr», «mi primera dominada») y te la da hecha.','También por zonas («brazos en casa con mancuernas») y con cuidado de lo que te duele: dilo o elígelo en la frase, y lo que molesta no sale.','Envía una rutina por WhatsApp, con un enlace, como imagen o en papel, con huecos para apuntar cuatro semanas.','Ejercicios: un solo buscador que entiende músculo, material y lugar («espalda con gomas»).','Escribe tu marca («press banca 100 x 5») y sale tu nivel. Y si preguntas «cuántas calorías necesito, peso 80 kg y mido 1,75», la calculadora se abre con tus datos.','Los 489 ejercicios de la app explican ya cómo se hacen: preparación, ejecución y errores, cada uno con su material.','2.118 alimentos y platos, casi cuatro veces los que había: cachopo, pad thai, tortilla con cebolla, curry de tofu, café con leche… Los platos caseros enseñan la receta con la que están calculados.','Casi 500 ejercicios más: gomas, TRX, fitball, kettlebell, balón medicinal, saco, pilates, en casa sin material, cardio y estiramientos, todos con cómo se hacen.','Los grupos de alimentos, el material y los tipos de rutina se eligen en losas de mármol, en lugar de en desplegables.','415 rutinas listas (antes 39), cada una con su página, día a día.','Si haces un deporte, pídele su fuerza («fuerza para correr, 2 días en casa»): se ajusta a tu material y a lo que te molesta.','M:Las gráficas se dibujan y las cifras corren hasta su valor.','M:La calculadora diaria empieza vacía: no enseña calorías hasta que pones tus datos.','M:Desde la página de un alimento puedes añadirlo a tu comida.','M:Las rutinas por tiempos dicen cuánto se trabaja y cuánto se descansa.','M:En el editor, quitar un día está junto a su nombre.','A:Las patatas fritas marcaban 158 kcal por 100 g, que es el dato de las de horno. Fritas en aceite son 312.']},
  {v:'10.0',f:'22 de diciembre de 2026',t:'Luz rasante',p:['La web entera, rediseñada: figuras talladas en piedra, una luz que las recorre y los colores de la app.','Cada sección tiene su propia pieza de mármol y la herramienta trabaja sobre ella.','En Ejercicios, la luz cae en el músculo que eliges. En «Tu fuerza», cuanto más fuerte eres, más se enciende.','M:Cada alimento enseña su reparto de proteína, hidratos y grasa en una barra.','M:Una pantalla por herramienta. Pestañas e índices en lugar de secciones plegadas.','Nefralis for Trainers y Nefralis for Gyms tienen su página, presentadas como lo que son: propuestas.','M:Las páginas de alimentos, ejercicios y rutinas comparten diseño con el resto y son mucho más cortas en el móvil.']},
@@ -6261,13 +6321,13 @@ const filaB=r=>r.tipo==='al'
   :`<a class="ib-f" href="${r.x.s?`ejercicios/${r.x.s}/`:'#ejercicios'}"${r.x.s?'':` data-pide="ficha" data-id="${r.x.id}"`}><img loading="lazy" src="${icono(r.x.m)}" alt="" width="40" height="40"><span class="ib-n"><b>${esc(r.x.n)}</b><small>${esc(r.x.m)}</small></span><span class="ib-t">Ejercicio</span></a>`;
 /* llevar lo escrito a su pantalla */
 function llevarPedido(tipo,texto,id){
-  if(tipo==='rutina'){const go=()=>{E.editandoId=null;E.borrador=null;subRut='crear';pasosAbiertos=false;$('#rutQ').value=texto;escribirPedido(texto);if(vistaActual==='rutinas')pintarRutinas();else location.hash='rutinas'};
+  if(tipo==='rutina'){const go=()=>{E.editandoId=null;E.borrador=null;subRut='crear';pasosAbiertos=false;$('#rutQ').value=texto;escribirPedido(texto);rutBaja=true;if(vistaActual==='rutinas')pintarRutinas();else location.hash='rutinas'};
     if(E.borrador)confirmar('Tienes una rutina sin guardar','Si haces otra, esa se pierde.',go,'Hacer otra');else go()}
   else if(tipo==='plato'){window.NefralisSitio.pendiente=texto;location.hash='calorias';dispatchEvent(new Event('nef-plato-texto'))}
   else if(tipo==='deMarca'){window.NefralisSitio.pendiente=SITIO_B.ma[id];location.hash='calorias';dispatchEvent(new Event('nef-plato-texto'))}
   else if(tipo==='cadena'){location.hash='calorias';setTimeout(()=>dispatchEvent(new CustomEvent('nef-cadena',{detail:NefralisSitio.cadenaDe(texto)})),350)}
   else if(tipo==='meta'){const n=NefralisSitio.leerNecesidad(texto);if(n)NefralisSitio.guardaNecesidad(n);location.hash='calorias';setTimeout(()=>$('#calMeta').scrollIntoView({behavior:'auto',block:'start'}),350)}
-  else if(tipo==='marca'){location.hash='ejercicios';setTimeout(()=>buscarEj(texto),60)}
+  else if(tipo==='marca'){location.hash='ejercicios';setTimeout(()=>{buscarEj(texto);const M=leerMarca(texto);if(M)eligeEj({marca:M})},60)}
   else if(tipo==='ficha'){location.hash='ejercicios';setTimeout(()=>abrirFicha(id),60)}
 }
 
@@ -7023,6 +7083,7 @@ if(document.readyState==='complete')setTimeout(abrirEnlaceDeHash,0);else addEven
 VISTAS.push('atletas');
 const ATL_NIV={princ:'Empezando',inter:'Intermedio',avanz:'Avanzado'};
 const fAtl=Object.assign({dep:'',temp:'pre',dias:3,nivel:'inter'},leerLS('fAtl',{}));
+const BLOQUE_PZ=['anillas','goma','esterilla','fuerza','trx'];   // si lo del bloque ya ha salido o es sin material
 const BLOQUE_ETQ={pot:'Potencia',inf:'Fuerza',sup:'Tren superior',uni:'Una pierna',prev:'Prevención',core:'Core'};
 
 /** El plan de un deporte con las respuestas de fAtl: un objeto de plan como los de PLANES (src.r con sus días). */
@@ -7053,49 +7114,74 @@ function planAtleta(dep,o=fAtl){
 }
 
 const FASE_ATL={fuera:'fuera de temporada',pre:'en pretemporada',en:'en temporada'};
-/* cada deporte es una metopa del friso: apagada hasta que la señalas (m- pequeña, g- grande) */
-const figAtl=(dep,t='m')=>`<img loading="lazy" src="assets/luz/${t}-${dep.f}.webp" alt="" width="${t==='m'?480:960}" height="${t==='m'?480:960}">`;
-
+/* v11 · La pantalla, como «Plantillas» en la web de ImpactWere: a la izquierda el título y un selector con flechas; a la derecha,
+   el friso de los doce deportes, que se desplaza y enciende el elegido. Debajo está siempre su detalle, y la barra de apartados
+   deja cambiar de deporte sin volver arriba. */
+const BLOQUE_TXT={pot:'Saltos, lanzamientos y levantamientos rápidos. Van al principio, sin cansancio.',inf:'Piernas y cadera con peso: la base de todo lo demás.',uni:'Casi todo lo que haces en tu deporte lo haces sobre una pierna.',sup:'Empujar y tirar, para chocar, lanzar o sostenerte.',prev:'Refuerza lo que más se lesiona en tu deporte.',core:'Un tronco firme pasa la fuerza de las piernas a los brazos.'};
+const FLECHA_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',FLECHA_D='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const maxAtl=['w_dp_futbol','w_dp_correr','w_dp_padel','w_dp_senderismo','w_dp_esqui','w_dp_golf'].map(id=>PLANES.find(p=>p.id===id)).filter(Boolean);
+const depAtl=()=>ATL.deportes.find(d=>d.id===fAtl.dep)||ATL.deportes.find(d=>d.id==='futbol');
+const selDep=()=>`<select data-dep-sel aria-label="Tu deporte">${ATL.deportes.map(d=>`<option value="${d.id}">${d.n}</option>`).join('')}</select>`;
+let atlBaja=false;
 function pintarAtletas(){
   const raiz=$('#atlRaiz');if(!raiz)return;
-  {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1]))fAtl.dep=h[1];history.replaceState(null,'','#atletas')}}
-  guardarLS('fAtl',fAtl);
-  const dep=ATL.deportes.find(d=>d.id===fAtl.dep);
-  raiz.innerHTML=`<section class="sala-atl${dep?' con-dep':''}"><div class="wrap"><h1>¿Qué deporte haces?</h1>${dep?'':'<p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p><p class="sala-nota">Gratis en la web. Formará parte de <a href="#precios">Nefralis Pro</a>.</p>'}</div>
-   <ul class="metopas${dep?' tira':''}" aria-label="Tu deporte">${ATL.deportes.map(d=>`<li${d.id===fAtl.dep?' class="tuyo"':''}><button type="button" data-dep="${d.id}" aria-pressed="${d.id===fAtl.dep}">${figAtl(d)}<b>${d.n}</b></button></li>`).join('')}</ul></section>
-   ${dep?`<section class="atl-plan" id="atlPlan">${htmlPlanAtleta(dep)}</section>`:`<section class="wrap baja" id="atlMas"><h2>Rutinas hechas, por deporte</h2><div class="planes">${maxAtl.map(p=>filaPlan(p,datosPlan(p),3)).join('')}</div><div class="al-pie"><span></span><button type="button" class="btn btn-sec" data-a="todas">Ver las ${PLANES.filter(p=>p.cat==='Deporte').length} rutinas</button></div></section>`}`;
-  /* las rutinas ya hechas también valen para deportes que no están en las figuras: esquí, golf, surf, montaña… */
-  {const s=$('#atlMas');if(s)s.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='todas'){catPlan='Deporte';guardarLS('catPlan',catPlan);location.hash='rutinas';setTimeout(()=>{irSub('planes');scrollTo({top:0,behavior:'auto'})},0);return}
-    const pl=PLANES.find(p=>p.id===b.closest('[data-p]').dataset.p);if(b.dataset.a==='ver')verPlan(pl);else{location.hash='rutinas';setTimeout(()=>cargarPlan(pl),0)}}}
-  {const s=$('.metopas.tira .tuyo',raiz),f=s?.parentNode;if(f&&f.scrollWidth>f.clientWidth)f.scrollLeft=s.offsetLeft-(f.clientWidth-s.offsetWidth)/2}
-  raiz.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{fAtl.dep=b.dataset.dep;pintarAtletas();$(`#atlRaiz [data-dep="${fAtl.dep}"]`)?.focus({preventScroll:true});$('#atlPlan').scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
-  raiz.querySelectorAll('select[data-g]').forEach(s=>s.onchange=()=>{const g=s.dataset.g;fAtl[g]=g==='dias'?+s.value:s.value;const y=scrollY;pintarAtletas();scrollTo({top:y,behavior:'auto'});$(`#atlRaiz [data-g="${g}"]`)?.focus({preventScroll:true})});
-  const pl=dep&&planAtleta(dep);
-  if(pl){
-    $('#atlUsar').onclick=()=>cargarPlan(pl);
-    $('#atlApp').onclick=()=>pasarAApp(rutinaDePlan(pl));
-    $('#atlVer').onclick=()=>verPlan(pl);
-    raiz.querySelectorAll('[data-ficha]').forEach(b=>b.onclick=()=>abrirFicha(b.dataset.ficha));
-  }
+  {const h=location.hash.match(/^#atletas=([a-z]+)/);if(h){if(ATL.deportes.some(d=>d.id===h[1])){fAtl.dep=h[1];atlBaja=true}history.replaceState(null,'','#atletas')}}
+  if(!$('#atlDet',raiz)){
+    raiz.innerHTML=`<header class="hall-atl"><div class="desfile" aria-hidden="true"><ul>${ATL.deportes.map(d=>`<li data-dep="${d.id}"><img ${d===depAtl()?`src="assets/luz/g-${d.f}.webp" fetchpriority="high"`:`src="assets/luz/m-${d.f}.webp" data-g="assets/luz/g-${d.f}.webp" loading="lazy" fetchpriority="low"`} alt="" width="960" height="960"></li>`).join('')}</ul></div>
+      <div class="wrap"><h1>¿Qué deporte haces?</h1><p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p>
+      <div class="elige"><button type="button" class="el-f" data-paso="-1" aria-label="Deporte anterior">${FLECHA_I}</button><div class="el-c">${selDep()}<button type="button" class="btn btn-pri" data-ver>Ver el plan</button></div><button type="button" class="el-f" data-paso="1" aria-label="Deporte siguiente">${FLECHA_D}</button></div></div>
+      <button type="button" class="mas-abajo" data-baja="#atlMas">Más deportes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></header>
+      <div id="atlDet"></div>
+      <section class="wrap baja" id="atlMas" data-guia="Más deportes"><h2>Rutinas hechas, por deporte</h2><div class="planes">${maxAtl.map(p=>filaPlan(p,datosPlan(p),3)).join('')}</div><div class="al-pie"><p class="nota">Gratis en la web. Formará parte de <a href="#precios">Nefralis Pro</a>.</p><button type="button" class="btn btn-sec" data-a="todas">Ver las ${PLANES.filter(p=>p.cat==='Deporte').length} rutinas</button></div></section>`;
+    $('#guiaDep').innerHTML=`<button type="button" class="el-f" data-paso="-1" aria-label="Deporte anterior">${FLECHA_I}</button>${selDep()}<button type="button" class="el-f" data-paso="1" aria-label="Deporte siguiente">${FLECHA_D}</button>`;
+    const h=$('.hall-atl',raiz),paso=n=>{const l=ATL.deportes,i=l.indexOf(depAtl());ponDep(l[(i+n+l.length)%l.length].id)};
+    [h,$('#guiaDep')].forEach(c=>{c.addEventListener('click',e=>{const p=e.target.closest('[data-paso]');if(p){paso(+p.dataset.paso);return}
+        if(e.target.closest('[data-ver]')){bajarA('#atlPlan');return}
+        const m=e.target.closest('li[data-dep]');if(m)m.dataset.dep===depAtl().id?bajarA('#atlPlan'):ponDep(m.dataset.dep)});
+      c.addEventListener('change',e=>{if(e.target.matches('[data-dep-sel]'))ponDep(e.target.value)})});
+    /* con el dedo, el friso se pasa como una galería */
+    let x0=null,y0=0;h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+    h.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)paso(dx<0?1:-1)},{passive:true});
+    /* las rutinas ya hechas también valen para deportes que no están en el friso: esquí, golf, surf, montaña… */
+    $('#atlMas').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='todas'){catPlan='Deporte';guardarLS('catPlan',catPlan);location.hash='rutinas';setTimeout(()=>{irSub('planes');scrollTo({top:0,behavior:'auto'})},0);return}
+      const pl=PLANES.find(p=>p.id===b.closest('[data-p]').dataset.p);if(b.dataset.a==='ver')verPlan(pl);else{location.hash='rutinas';setTimeout(()=>cargarPlan(pl),0)}}}
+  mueveFriso();pintarDep();
+  if(atlBaja){atlBaja=false;setTimeout(()=>bajarA('#atlPlan'),120)}
 }
-function htmlPlanAtleta(dep){
-  const pl=planAtleta(dep),rir=pl.src.r[0]?.ejs[0]?.rir;
-  const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(fAtl[g])?' selected':''}>${n}</option>`).join('')}</select>`;
-  return `<header class="sala sala-dep">${figAtl(dep,'g').replace('<img loading="lazy" ','<img loading="lazy" class="pieza" ')}<div class="wrap"><h2>${dep.n}</h2>
-      <p class="frase"><span>Estoy</span> ${sel('temp',Object.keys(ATL.temporadas).map(k=>[k,FASE_ATL[k]]),'Temporada')}<span>, voy al gimnasio</span> ${sel('dias',[1,2,3,4].map(n=>[n,n===1?'1 día':n+' días']),'Días de gimnasio por semana')} <span>por semana y mi nivel es</span> ${sel('nivel',Object.entries(ATL_NIV).map(([k,n])=>[k,n.toLowerCase()]),'Tu nivel en el gimnasio')}</p></div></header>
-    <div class="wrap atl-cuerpo"><div class="atl-dias">
-      ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
-      ${pl.src.r.map(d=>`<article class="atl-dia"><h3>${d.n}</h3><ol>${d.ejs.map(x=>{const e=CATID[x.id];return `<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${BLOQUE_ETQ[x.blq]}</span><b>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${e.t==='ISOMETRICO'?' s':''}</b></li>`}).join('')}</ol></article>`).join('')}
-      <div class="fila-btns atl-acciones"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">Pasar a la app</button><button type="button" class="btn btn-ter" id="atlVer">Ver la semana y los músculos</button></div>
-      <p class="nota">Termina cada serie con ${rir} repeticiones en reserva. Calienta 10 minutos y haz la potencia al principio. Si tienes una lesión o dolor, consulta antes con un profesional.</p>
-    </div>
-    <aside class="lado atl-perfil"><h3>Lo que pide</h3><ul>${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3>Lesiones que prevenimos</h3><ul>${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <h3>En tu semana</h3><p>${dep.semana}</p><p>${dep.club}</p></aside></div>`;
+/* cambiar de deporte: el friso se desplaza hasta él y el detalle cambia sin mover la página del apartado que se está leyendo */
+function ponDep(id){
+  const S=[...$$('#atlDet [data-guia]')],i=S.findIndex((s,k)=>s.getBoundingClientRect().bottom>200&&(k||s.getBoundingClientRect().top<=200)),dentro=i>=0&&S[0].getBoundingClientRect().top<=200;
+  fAtl.dep=id;guardarLS('fAtl',fAtl);mueveFriso();pintarDep();
+  if(dentro)$$('#atlDet [data-guia]')[i]?.scrollIntoView({behavior:'auto',block:'start'});
+  else if(scrollY>innerHeight)bajarA('#atlPlan',{foco:false})}
+function mueveFriso(){
+  const d=depAtl(),l=ATL.deportes,i=l.indexOf(d),f=$('#atlRaiz .desfile ul');f.style.setProperty('--i',i);
+  const grande=li=>{const m=li&&li.firstChild;if(m&&m.dataset.g){m.loading='eager';m.src=m.dataset.g;delete m.dataset.g}},suyo=f.children[i],vecinos=()=>{grande(f.children[i-1]);grande(f.children[i+1])};
+  [...f.children].forEach((li,k)=>li.classList.toggle('tuyo',k===i));grande(suyo);
+  /* las de al lado, en grande cuando la elegida ya se ve */
+  if(suyo.firstChild.complete)vecinos();else suyo.firstChild.addEventListener('load',vecinos,{once:true});
+  $$('[data-dep-sel]').forEach(s=>s.value=d.id)}
+function pintarDep(){
+  const c=$('#atlDet'),dep=depAtl(),pl=planAtleta(dep),r=rutinaDePlan(pl),a=analizar(r),rir=pl.src.r[0]?.ejs[0]?.rir;
+  const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(fAtl[g])?' selected':''}>${n}</option>`).join('')}</select>`,
+    lig=id=>`<button type="button" class="link-ej" data-ficha="${id}">${esc(CATID[id].n)}</button>`;
+  const yaMat=new Set();   // cada bloque, con un material que no haya salido ya
+  c.innerHTML=`<section class="wrap baja rt" id="atlPlan" data-guia="Tu plan" aria-labelledby="h-atlp"><div class="atl-cab"><div><h2 id="h-atlp" tabindex="-1">Fuerza para ${nomDep(dep.id)}</h2>
+      <p class="frase"><span>Estoy</span> ${sel('temp',Object.keys(ATL.temporadas).map(k=>[k,FASE_ATL[k]]),'Temporada')}<span>, voy al gimnasio</span> ${sel('dias',[1,2,3,4].map(n=>[n,n===1?'1 día':n+' días']),'Días de gimnasio por semana')} <span>por semana y mi nivel es</span> ${sel('nivel',Object.entries(ATL_NIV).map(([k,n])=>[k,n.toLowerCase()]),'Tu nivel en el gimnasio')}<span>.</span></p></div>
+      <div class="atl-pide"><h3>Lo que pide</h3><ul class="checks">${dep.pide.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+    ${fAtl.temp==='en'&&fAtl.dias>2?'<p class="aviso">En temporada, con 2 días basta para mantener la fuerza. Si haces más, que sean cortos.</p>':''}
+    <div class="rt-dias" style="--n:${pl.src.r.length}">${pl.src.r.map((d,i)=>`<article class="rt-dia" style="--i:${i}"><div class="rt-fig" aria-hidden="true">${figDia(r.dias[i])}</div><header><h3>${d.n}</h3></header>
+      <ol>${d.ejs.map(x=>`<li>${lig(x.id)}<span>${x.s} × ${x.r[0]===x.r[1]?x.r[0]:x.r[0]+'–'+x.r[1]}${CATID[x.id].t==='ISOMETRICO'?' s':''}</span></li>`).join('')}</ol><p>≈ ${a.mins[i]} min</p></article>`).join('')}</div>
+    <div class="rt-acc"><button type="button" class="btn btn-pri" id="atlUsar">Guardar en mis rutinas</button><button type="button" class="btn btn-sec" id="atlApp">Pasar a la app</button><button type="button" class="discreto" id="atlVer">Ver la semana y los músculos</button></div>
+    <p class="nota">Termina cada serie con ${rir} repeticiones en reserva. Calienta 10 minutos y haz la potencia al principio. Si tienes una lesión o dolor, consulta antes con un profesional.</p></section>
+  <section class="wrap baja" id="atlBloques" data-guia="Qué trabajas"><h2>Qué trabajas</h2><div class="filas-b">${['pot','inf','uni','sup','prev','core'].filter(b=>dep[b].some(id=>CATID[id])).map(b=>{const l=dep[b].map(id=>CATID[id]).filter(Boolean);const m=l.map(piezaMat).find(x=>x!=='esterilla'&&!yaMat.has(x))||BLOQUE_PZ.find(x=>!yaMat.has(x))||'esterilla';yaMat.add(m);return`<article><div><h3>${BLOQUE_ETQ[b]}</h3><p>${BLOQUE_TXT[b]}</p></div><ul>${l.map(e=>`<li>${lig(e.id)}</li>`).join('')}</ul><img src="assets/luz/${/^(running|ciclismo|natacion|boxeo)$/.test(m)?'m':'p'}-${m}.webp" alt="" width="480" height="480" loading="lazy"></article>`}).join('')}</div></section>
+  <section class="baja atl-les" id="atlLes" data-guia="Lesiones"><div class="wrap"><div><h2>Lesiones que prevenimos</h2><ul class="grande">${dep.lesiones.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="atl-fig" aria-hidden="true">${figDia({ejs:dep.prev.filter(id=>CATID[id]).map(id=>({id,series:3}))})}</div><div class="atl-prev"><h3>Con estos ejercicios</h3>${dep.prev.map(id=>CATID[id]).filter(Boolean).map(e=>`<button type="button" class="fila-r" data-ficha="${e.id}"><img src="assets/luz/f/${piezaMat(e)}.webp" alt="" width="72" height="72" loading="lazy"><b>${esc(e.n)}</b><small>${esc(e.m)}</small></button>`).join('')}</div></div></section>
+  <section class="baja atl-sem" id="atlSem" data-guia="En tu semana"><div class="fondo-h" aria-hidden="true"><img src="assets/luz/g-${dep.f}.webp" alt="" width="960" height="960" loading="lazy"></div><div class="wrap"><h2>En tu semana</h2><p>${dep.semana}</p><p>${dep.club}</p></div></section>`;
+  $$('select[data-g]',c).forEach(s=>s.onchange=()=>{const g=s.dataset.g,y=scrollY;fAtl[g]=g==='dias'?+s.value:s.value;guardarLS('fAtl',fAtl);pintarDep();scrollTo({top:y,behavior:'auto'});$(`#atlDet [data-g="${g}"]`)?.focus({preventScroll:true})});
+  $('#atlUsar').onclick=()=>cargarPlan(pl);$('#atlApp').onclick=()=>pasarAApp(rutinaDePlan(pl));$('#atlVer').onclick=()=>verPlan(pl);
+  c.onclick=e=>{const b=e.target.closest('[data-ficha]');if(b)abrirFicha(b.dataset.ficha)};
 }
 alEntrar.atletas=pintarAtletas;
-
 
 /* ═════════════ v10 · La luz de la portada ═════════════
    El relieve del busto se ilumina según el cursor. Es la misma cuenta que genera la imagen fija (assets/luz/busto.webp), así que
@@ -7162,6 +7248,50 @@ alEntrar.atletas=pintarAtletas;
   const _i=alEntrar.inicio;alEntrar.inicio=()=>{_i&&_i();antes=-1;pinta(false)};
   document.querySelector('.pie').addEventListener('click',e=>{const b=e.target.closest('[data-mas]');if(b)accionMas(b.dataset.mas)});
 })();
+
+/* ═════════════ v11 · La barra de apartados ═════════════
+   Como en la web de ImpactWere: al pasar la primera pantalla sale, bajo el menú, una línea con lo que hay en esta y dónde estás.
+   Los apartados son los [data-guia] que se ven; cada pantalla pone los suyos y aquí no hay que apuntar nada. */
+const GUIA=$('#guia'),guiaL=$('#guiaL'),GUIA_BUSCA={calorias:'Buscar comida',ejercicios:'Buscar ejercicio',rutinas:'Pedir otra rutina'};
+let guiaS=[],guiaTxt='',guiaAct=-1,guiaRaf=0,guiaVa=0;
+function pintarGuia(){
+  const v=$('.vista.activa');guiaS=v?[...v.querySelectorAll('[data-guia]')].filter(s=>!s.closest('[hidden]')):[];
+  const hay=guiaS.length>1,txt=hay?guiaS.map(s=>s.dataset.guia).join('|'):'';
+  document.documentElement.classList.toggle('con-guia',hay);
+  if(txt!==guiaTxt){guiaTxt=txt;guiaAct=-1;guiaL.innerHTML=hay?guiaS.map((s,i)=>`<li><button type="button" data-i="${i}">${s.dataset.guia}</button></li>`).join(''):''}
+  const b=GUIA_BUSCA[vistaActual],t=$('#guiaBusca span');$('#guiaBusca').hidden=!b;if(b&&t.dataset.t!==b){t.dataset.t=b;t.textContent=b}
+  $('#guiaDep').hidden=vistaActual!=='atletas';
+  mirarGuia();
+}
+function mirarGuia(){
+  guiaRaf=0;const hay=guiaS.length>1,alto=innerHeight,ve=hay&&guiaS[0].getBoundingClientRect().top<alto*.55;
+  if(GUIA.classList.contains('ve')!==ve){GUIA.classList.toggle('ve',ve);GUIA.inert=!ve}
+  if(!ve||performance.now()<guiaVa)return;   // al pulsar un apartado, la raya va a él y no pasa por los de en medio
+  let i=0;guiaS.forEach((s,k)=>{if(s.getBoundingClientRect().top<=Math.max(190,alto*.34))i=k});
+  if(scrollY+alto>=document.documentElement.scrollHeight-4)i=guiaS.length-1;
+  marcaGuia(i);
+}
+function marcaGuia(i){
+  if(i===guiaAct)return;guiaAct=i;
+  [...guiaL.children].forEach((l,k)=>{const b=l.firstChild;if(k!==i){b.removeAttribute('aria-current');return}
+    b.setAttribute('aria-current','true');if(guiaL.scrollWidth>guiaL.clientWidth)guiaL.scrollTo({left:l.offsetLeft-guiaL.offsetLeft-(guiaL.clientWidth-l.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
+}
+const pideGuia=()=>{if(!guiaRaf)guiaRaf=requestAnimationFrame(mirarGuia)};
+addEventListener('scroll',pideGuia,{passive:true});addEventListener('resize',pideGuia);
+let guiaPide=0;const pideGuiaS=()=>{if(!guiaPide)guiaPide=requestAnimationFrame(()=>{guiaPide=0;pintarGuia()})};
+/* un apartado que aparece, se va o cambia de nombre: la barra se rehace sola */
+const guiaToca=n=>n.nodeType===1&&(!!n.dataset?.guia||!!n.querySelector?.('[data-guia]'));
+new MutationObserver(m=>{if(m.some(x=>x.type==='attributes'||[...x.addedNodes,...x.removedNodes].some(guiaToca)))pideGuiaS()}).observe($('main')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-guia']});
+/* bajar a un apartado: la pantalla se mueve y el foco va detrás, para que quien usa teclado o lector siga donde mira */
+function bajarA(s,{foco=true}={}){
+  s=typeof s==='string'?$(s):s;if(!s||s.hidden)return;
+  s.scrollIntoView({behavior:sinMovimiento()?'auto':'smooth',block:'start'});
+  if(foco){const h=s.querySelector('h2')||s;if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+guiaL.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;guiaVa=performance.now()+900;marcaGuia(i);bajarA(guiaS[i])});
+$('#guiaBusca').addEventListener('click',()=>{const i=$('.vista.activa .hall .pide input');if(!i)return;scrollTo({top:0,behavior:sinMovimiento()?'auto':'smooth'});i.focus({preventScroll:true});i.select()});
+[...Object.keys(GUIA_BUSCA),'atletas'].forEach(v=>{const antes=alEntrar[v];alEntrar[v]=()=>{antes&&antes();pideGuiaS()}});
+addEventListener('hashchange',pideGuiaS);
 
 /* ═════════════ v8.0 · Calma: las cifras de la portada y la cuenta de rutinas ═════════════ */
 (function(){

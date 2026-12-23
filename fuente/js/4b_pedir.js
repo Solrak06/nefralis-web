@@ -220,16 +220,30 @@ function descansoTxt(d){
   const r=tLargo;
   if(b-a<=30)return`Descansa ${r(b)} entre serie y serie.`;
   return`Entre serie y serie, descansa ${n>0?`${r(b)} en ${n===1?'el primer ejercicio':`los ${n} primeros ejercicios`} y ${r(a)} en los demás`:`de ${r(a)} a ${r(b)}`}.`}
+/* la estatua de un día: encendido lo que trabaja, por la cara donde más trabaja. Un día por tiempos lleva su relieve */
+function figDia(d){
+  if(d.tiempos&&d.ejs.every(x=>{const e=CATID[x.id];return!e||e.box||!CARA_DE(e.m)}))return`<img class="relieve" src="assets/luz/m-${d.ejs.some(x=>CATID[x.id]?.box)?'boxeo':'running'}.webp" alt="" width="480" height="480" loading="lazy">`;
+  const vol=analizar({dias:[d]}).vol,v=valoresDeGrupos(vol,Math.max(3,...Object.values(vol))),suma=cara=>Object.keys(CUERPO[cara]).reduce((s,m)=>s+(v[m]||0),0);
+  return estatua(suma('espalda')>suma('frente')*1.05?'espalda':'frente',{valores:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,x>.12?.35+.65*x:0])),t:'p',toca:false})}
 function htmlDiasRutina(r,editable,nivel=3){
-  return`<div class="rt-dias" style="--n:${Math.min(r.dias.length,4)}">${r.dias.map((d,i)=>`<article class="rt-dia" style="--i:${i}"><header>${editable&&d.dia!=null?`<select data-dia-sem="${i}" aria-label="Día de «${esc(d.nombre)}»">${DIAS_LARGO.map((n,k)=>`<option value="${k}"${k===d.dia?' selected':''}>${n}</option>`).join('')}</select>`:d.dia!=null&&r.dias.length>1?`<span>${DIAS_LARGO[d.dia]}</span>`:''}<h3 aria-level="${nivel}">${esc(d.nombre)}</h3></header>
+  return`<div class="rt-dias" style="--n:${Math.min(r.dias.length,4)}">${r.dias.map((d,i)=>`<article class="rt-dia" style="--i:${i}"><div class="rt-fig" aria-hidden="true">${figDia(d)}</div><header>${editable&&d.dia!=null?`<select data-dia-sem="${i}" aria-label="Día de «${esc(d.nombre)}»">${DIAS_LARGO.map((n,k)=>`<option value="${k}"${k===d.dia?' selected':''}>${n}</option>`).join('')}</select>`:d.dia!=null&&r.dias.length>1?`<span>${DIAS_LARGO[d.dia]}</span>`:''}<h3 aria-level="${nivel}">${esc(d.nombre)}</h3></header>
     <ol>${d.ejs.map(x=>{const e=CATID[x.id]||{n:x.id};return`<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${d.tiempos?rondasTxt(x)+(x.series>1&&x.desc>=15?`<small>${tLargo(x.desc)} de pausa</small>`:''):repsTxt(x)}</span></li>`}).join('')}</ol><p>≈ ${minutosDia(d)} min${d.tiempos?'':`. <span>${descansoTxt(d)}</span>`}</p></article>`).join('')}</div>`}
 const filaPlan=(p,x,h)=>`<article class="plan" data-p="${p.id}"><div><h${h}><button type="button" data-a="ver">${esc(p.n)}</button></h${h}><p>${esc(p.d)}</p></div>
   <div>${semanaPlan(x.r)}<div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span></div></div><button class="btn btn-sec" type="button" data-a="cargar">Usar</button></article>`;
+/* las series de cada músculo a la semana, sobre la franja recomendada para quien entrena así (la misma cuenta que el editor) */
+const barrasVol=(cfg,a)=>GRUPOS.map(g=>{const v=a.vol[g],[lo,hi]=rangoGrupo(cfg,g),max=Math.max(hi*1.4,24),est=v<lo?'bajo':v>hi?'alto':'';
+  return `<div class="vol"><span>${g}</span><span class="pista"><span class="rango" style="left:${lo/max*100}%;width:${(hi-lo)/max*100}%"></span><span class="relleno ${est}" style="width:${Math.min(v/max,1)*100}%"></span></span><b>${fmt(v,v%1?1:0)}</b></div>`}).join('');
+/* subir de repeticiones y, al llegar arriba, de peso: con los números del primer ejercicio de la rutina */
+function htmlProgreso(r,pe){
+  const e=CATID[pe.id],[lo,hi]=pe.reps,n=Math.min(5,hi-lo+1),l=Array.from({length:n},(_,i)=>Math.round(lo+(hi-lo)*i/(n-1))),con=conPeso(e);
+  return `<section class="baja det-prog" data-guia="Cómo progresar"><div class="det-par"><div><h2>Cómo progresar</h2><p class="det-d">${con?'Empieza con un peso que te cueste en las últimas repeticiones. Suma una más cuando puedas y, al llegar arriba en todas las series, sube el peso.':'Suma una repetición cuando puedas y, al llegar arriba en todas las series, pasa a una variante más difícil.'}</p></div>
+    <figure class="prog"><figcaption>${esc(e.n)}</figcaption><ol>${l.map(x=>`<li style="--h:${(x/hi).toFixed(3)}"><b>${pe.series} × ${x}</b><i></i></li>`).join('')}<li class="sube" style="--h:${(lo/hi).toFixed(3)}"><b>${con?'Más peso':'Más difícil'}</b><i></i></li></ol></figure></div></section>`}
 let rutPedida=null;
 function pintarPedido(){
   const caja=$('#rtRes');if(!caja)return;const hay=hayPedido(),q=pedido.trim();
-  $('#salaRut').classList.toggle('con',hay);$('#rutEj').hidden=$('#rutPasos').hidden=hay;$('#rutX').hidden=!q;
-  if(!hay){rutPedida=null;caja.innerHTML=q.length>3?`<p class="rt-nada"><b>Todavía no sé qué quieres.</b> Dime qué buscas, cuántos días o dónde entrenas: «ganar fuerza», «3 días», «en casa».</p>`:'';pintarParecidas();return}
+  ponRutIr();caja.hidden=!hay;$('#rutNo').textContent='';
+  {const b=$('#salaRut .mas-abajo'),n=b.firstChild,x=hay?'Tu rutina':'Plantillas';b.dataset.baja=hay?'#rtRes':'#rtPlan';if(b.dataset.va!==x){b.dataset.va=x;n.data=x}}
+  if(!hay){rutPedida=null;caja.innerHTML='';pintarParecidas();return}
   const {r,pl,c,dep}=rutinaPedida(),a=analizar(r);rutPedida=r;
   const sel=(g,ops,l)=>`<select data-g="${g}" aria-label="${l}">${ops.map(([v,n])=>`<option value="${v}"${String(v)===String(c[g])?' selected':''}>${n}</option>`).join('')}</select>`;
   const quita=(g,v,t)=>`<button type="button" data-quita="${g}" data-v="${v}">${t}<i aria-hidden="true">×</i></button>`;
@@ -237,14 +251,16 @@ function pintarPedido(){
   const extra=[...c.prioridad.map(g=>quita('prioridad',g,`Más ${g.toLowerCase()}`))].join('');
   const diasSel=sel('dias',(dep?[1,2,3,4]:[1,2,3,4,5,6]).map(n=>[n,n===1?'1 día':n+' días']),'Días por semana'),varias=c.molestias.length>1;
   const mol=`<span class="fj"><select data-g="molestias" aria-label="Si te molesta algo">${varias?`<option value="varias" selected>Me molesta: ${c.molestias.map(m=>MOLESTIAS[m].toLowerCase()).join(', ')}</option>`:''}${Object.entries(FRASE_MOL).map(([v,n])=>`<option value="${v}"${!varias&&v===(c.molestias[0]||'')?' selected':''}>${n}</option>`).join('')}</select>.</span>`;
-  caja.innerHTML=(pl?`<h2 class="rt-nom">${esc(pl.n)}</h2><p class="rt-sub">${esc(pl.d)}</p>`:dep?`<p class="frase"><span>Quiero fuerza para</span> <span class="fj">${sel('deporte',ATL.deportes.map(d=>[d.id,d.n]),'Tu deporte')},</span> <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:F?`<p class="frase"><span>Quiero entrenar</span> ${sel('foco',Object.entries(FOCOS).map(([k,f])=>[k,minusIdioma(f.n)]),'Qué zona')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:`<p class="frase"><span>Quiero</span> ${sel('objetivo',Object.entries(FRASE_OBJ),'Qué buscas')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`)+
+  caja.innerHTML=`<h2 class="rt-nom" id="h-rt" tabindex="-1">${pl?esc(pl.n):dep?`Fuerza para ${nomDep(dep.id)}`:'Tu rutina'}</h2>`+(pl?`<p class="rt-sub">${esc(pl.d)}</p>`:dep?`<p class="frase"><span>Quiero fuerza para</span> <span class="fj">${sel('deporte',ATL.deportes.map(d=>[d.id,d.n]),'Tu deporte')},</span> <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:F?`<p class="frase"><span>Quiero entrenar</span> ${sel('foco',Object.entries(FOCOS).map(([k,f])=>[k,minusIdioma(f.n)]),'Qué zona')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`:`<p class="frase"><span>Quiero</span> ${sel('objetivo',Object.entries(FRASE_OBJ),'Qué buscas')} <span class="fj">${sel('material',Object.entries(FRASE_MAT),'Dónde y con qué')},</span> ${diasSel} <span>a la semana,</span> ${sel('minutos',MINUTOS.map(n=>[n,n+' minutos']),'Minutos por sesión')} <span>cada día.</span> <span class="fj">${sel('nivel',Object.entries(FRASE_NIV),'Cuánto llevas entrenando')}.</span> ${mol}</p>`)+
     (c.embarazo?'<p class="rt-ojo">En el embarazo, enséñasela antes a tu matrona o a tu ginecólogo.</p>':'')+(extra&&!pl?`<div class="rt-extra">${extra}</div>`:'')+
     `<div class="rt-acc"><button type="button" class="btn btn-pri" data-a="guardar">Guardar rutina</button><button type="button" class="btn btn-sec" data-a="editar">Cambiar ejercicios</button><button type="button" class="discreto" data-a="enviar">Compartir</button>${pl||dep?'':`<button type="button" class="discreto" data-a="otra">Otra versión</button><button type="button" class="discreto" data-a="pasos">Más ajustes</button>`}</div>
     ${pe?`<p class="nota rt-lee">${repsTxt(pe)} son ${pe.series} series de ${pe.reps[0]} a ${pe.reps[1]} repeticiones${!c.embarazo&&r.dias.some(d=>d.ejs.some(x=>conPeso(CATID[x.id])))?c.nivel==='princ'||pl?'. Elige un peso con el que te cuesten las últimas repeticiones':`, parando ${pe.rir===1?'una':pe.rir||2} antes de no poder más (RIR ${pe.rir||2})`:''}.</p>`:''}
     ${dep?`<p class="nota rt-lee">${dep.club} ${dep.semana}</p>`:''}
     ${c.molestias.length&&!pl?`<p class="nota rt-lee">${c.molestias.map(m=>SIN_ESO[m]).join(' ')}</p>`:''}
     ${htmlDiasRutina(r,!pl&&!(F&&c.dias===1),pl?3:2)}
-    <p class="nota">${r.dias.every(d=>d.tiempos)?'Al entrenar, la web lleva el reloj y te avisa de cuándo empezar y cuándo parar.':`${(c.molestias.length||c.embarazo)&&!pl?'Si algo te duele, para y consúltalo con tu médico o fisio. ':''}<a href="aprende/calentamiento-general/">Calienta cinco minutos</a> antes.${c.embarazo?'':` Cuando completes todas las series con las repeticiones más altas, ${r.dias.some(d=>d.ejs.some(x=>conPeso(CATID[x.id])))?'sube el peso':'pasa a una variante más difícil'}.`}`}</p>`;
+    <p class="nota rt-ojo2">${r.dias.every(d=>d.tiempos)?'Al entrenar, la web lleva el reloj y te avisa de cuándo empezar y cuándo parar.':`${(c.molestias.length||c.embarazo)&&!pl?'Si algo te duele, para y consúltalo con tu médico o fisio. ':''}<a href="aprende/calentamiento-general/">Calienta cinco minutos</a> antes.${c.embarazo?'':` Cuando completes todas las series con las repeticiones más altas, ${r.dias.some(d=>d.ejs.some(x=>conPeso(CATID[x.id])))?'sube el peso':'pasa a una variante más difícil'}.`}`}</p>`+
+    (a.series>0&&!r.dias.every(d=>d.tiempos)&&!F?`<section class="baja det-vol" data-guia="Por músculo"><div class="det-par"><div class="det-fig2">${mapaSVG({valores:valoresDeGrupos(a.vol,rangoGrupo(r.cfg||c,'Pecho')[1]||16),titulo:'Músculos que trabaja la semana'})}</div><div><h2>Series por músculo</h2><p class="det-d">En una semana. La franja marca lo recomendable para tu nivel.</p><div class="vol-lista">${barrasVol(r.cfg||c,a)}</div></div></div></section>`:'')+
+    (pe&&!c.embarazo?htmlProgreso(r,pe):'');
   pintarParecidas();
 }
 /* quien no sabe qué escribir contesta cinco preguntas y llega al mismo sitio */
@@ -260,10 +276,10 @@ function pintarParecidas(){
 }
 function pintarPide(){
   const mias=E.rutinas.slice(-3).reverse();
-  RC().innerHTML=`<div id="rtRes" class="rt" aria-live="polite"></div>
-    ${mias.length?`<section class="baja" id="rtMias"><h2>Tus rutinas</h2><div class="rt-filas">${mias.map(r=>`<button type="button" data-mia="${r.id}"><b>${esc(r.nombre)}</b><span>${r.dias.length} ${r.dias.length===1?'día':'días'}</span><em>Entrenar</em></button>`).join('')}</div></section>`:''}
-    <section class="baja" id="rtPlan" aria-labelledby="h-plan"><h2 id="h-plan">Plantillas</h2>${losas(LOSAS_PLAN,catIni,'Tipo de rutina')}<div class="planes"></div><div class="al-pie"><span></span><button type="button" class="btn btn-sec" data-a="planes">Ver las ${PLANES.length} plantillas</button></div></section>
-    <section class="baja rt-pega"><h2>¿Ya tienes una rutina?</h2><p>Pégala como la tengas escrita y la convertimos en días y ejercicios.</p><button type="button" class="btn btn-sec" data-a="pegar">Pegar mi rutina</button></section>`;
+  RC().innerHTML=`<section id="rtRes" class="rt baja det det-rut" data-guia="Tu rutina" aria-labelledby="h-rt" hidden></section>
+    ${mias.length?`<section class="baja" id="rtMias" data-guia="Mis rutinas"><h2>Tus rutinas</h2><div class="rt-filas">${mias.map(r=>`<button type="button" data-mia="${r.id}"><b>${esc(r.nombre)}</b><span>${r.dias.length} ${r.dias.length===1?'día':'días'}</span><em>Entrenar</em></button>`).join('')}</div></section>`:''}
+    <section class="baja" id="rtPlan" data-guia="Plantillas" aria-labelledby="h-plan"><h2 id="h-plan">Plantillas</h2>${losas(LOSAS_PLAN,catIni,'Tipo de rutina')}<div class="planes"></div><div class="al-pie"><span></span><button type="button" class="btn btn-sec" data-a="planes">Ver las ${PLANES.length} plantillas</button></div></section>
+    <section class="baja rt-otra" data-guia="Otras formas"><div><h2>¿Ya tienes una rutina?</h2><p>Pégala como la tengas escrita y la convertimos en días y ejercicios.</p><button type="button" class="btn btn-sec" data-a="pegar">Pegar mi rutina</button></div><div><h2>¿No sabes qué pedir?</h2><p>Cinco preguntas cortas y te la hacemos.</p><button type="button" class="btn btn-sec" data-a="pasos">Prefiero que me preguntes</button></div></section>`;
   pintarPedido();
   RC().onchange=e=>{const s=e.target;if(s.dataset.g){const v=s.value;if(v==='varias')return;ponerPedido(s.dataset.g,s.dataset.g==='molestias'?(v?[v]:[]):/dias|minutos/.test(s.dataset.g)?+v:v);$(`#rtRes [data-g="${s.dataset.g}"]`)?.focus({preventScroll:true})}
     else if(s.dataset.diaSem){const c=cfgPedido(),d=[...c.diasSel].sort((a,b)=>a-b),i=+s.dataset.diaSem,v=+s.value,j=d.indexOf(v);if(j>=0)d[j]=d[i];d[i]=v;aMano.dias=c.dias;aMano.diasSel=[...new Set(d)].sort((a,b)=>a-b);guardarLS('pedidoMano',aMano);pintarPedido()}};
@@ -284,13 +300,20 @@ function pintarPide(){
     if(a==='planes'||a==='pegar'){irSub(a);scrollTo({top:0,behavior:'auto'})}
   };
 }
+const ponRutIr=()=>{const v=$('#rutQ').value;$('#rutX').hidden=!v;$('#rutIr').hidden=!v.trim()};
+/* Intro o la flecha: si se entiende, la página baja a la rutina; si no, se dice aquí mismo qué falta */
+function bajaRut(){
+  const i=$('#rutQ');if(!i.value.trim())return;
+  if(!hayPedido()){$('#rutNo').innerHTML='<b>Todavía no sé qué quieres.</b> <span>Dime qué buscas, cuántos días o dónde entrenas: «ganar fuerza», «3 días», «en casa».</span> <button type="button" class="discreto">Prefiero que me preguntes</button>';return}
+  i.blur();setTimeout(()=>bajarA('#rtRes'),matchMedia('(pointer:coarse)').matches?160:40)}
+$('#rutNo').onclick=e=>{if(e.target.closest('button'))abrirPasos()};
 {const i=$('#rutQ');i.value=pedido;let t;
-  const lee=()=>{escribirPedido(i.value);pintarPedido()};
-  i.addEventListener('input',()=>{$('#rutX').hidden=!i.value;clearTimeout(t);t=setTimeout(lee,140)});
-  i.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(t);lee();if(matchMedia('(pointer:coarse)').matches)i.blur()}else if(e.key==='Escape'&&i.value){e.preventDefault();i.value='';lee()}});
+  i.addEventListener('focus',()=>['frente','espalda'].forEach(c=>{new Image().src=`assets/cuerpo/p/${c}.webp`}),{once:true});   // las estatuas de cada día, antes de que hagan falta
+  const lee=()=>{clearTimeout(t);escribirPedido(i.value);pintarPedido()};
+  i.addEventListener('input',()=>{ponRutIr();$('#rutNo').textContent='';clearTimeout(t);t=setTimeout(lee,140)});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lee();bajaRut()}else if(e.key==='Escape'&&i.value){e.preventDefault();i.value='';lee()}});
+  $('#rutIr').onclick=()=>{lee();bajaRut()};
   /* una rutina entera pegada en el campo (varias líneas) va a «Pegar mi rutina», ya leída */
   i.addEventListener('paste',e=>{const x=e.clipboardData?.getData('text')||'';if(x.trim().split(/\n/).length>2||x.includes('NEFRALIS_RUTINA_V1/')){e.preventDefault();textoPegar=x;guardarLS('textoPegar',x);irSub('pegar')}});
   $('#rutX').onclick=()=>{i.value='';lee();i.focus()};
-  $('#rutPasos').onclick=abrirPasos;
-  $('#rutEj').innerHTML=PIDE_EJ.slice(0,3).map(x=>`<button type="button">${x}</button>`).join('');
-  $('#rutEj').onclick=e=>{const b=e.target.closest('button');if(!b)return;i.value=b.textContent;lee()}}
+}

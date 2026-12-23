@@ -106,7 +106,7 @@ La web se escribe en español y `assets/i18n.js` la traduce al enseñarla con `a
 4. `python herramientas/i18n_comprobar.py <idioma> <n.º>` abre páginas al azar y lista lo que sigue en español;
    `node herramientas/i18n_estados.mjs <salida.json> --lang de` lo hace pulsándolo todo, y `node herramientas/i18n_uso.mjs de` usa cada pantalla (escribe,
    abre fichas, entrena, envía…) y dice qué textos no ha encontrado el traductor: es el que saca los avisos y las frases que se arman por trozos.
-   Lo que se traduzca a mano va en `herramientas/i18n/traducciones/partes/<idioma>_14.json` (de la 11 a la 19 no se podan) y luego `i18n_juntar.py`.
+   Lo que se traduzca a mano va en `herramientas/i18n/traducciones/partes/<idioma>_NN.json` (con el número siguiente; de la 10 a la 29 no se podan) y luego `i18n_juntar.py`.
 
 El idioma se decide antes de pintar: `?lang=xx`, el elegido (`nef_idioma`) o el del navegador. Las direcciones y el SEO siguen en español.
 
@@ -118,7 +118,7 @@ La web todavía no lo dice: falta la dirección. Se pega en `DESCARGA` (final de
 
 `fuente/js/9zf_atletas.js` y `datos/atletas.json`: 12 deportes, con lo que piden, sus lesiones típicas y sus ejercicios por bloques, todos del catálogo.
 Las series salen de la temporada; en «Empezando» se cambian los ejercicios técnicos por otros más fáciles (`facil`). `test_flujo.js` genera las 432
-combinaciones. `#atletas=<deporte>` abre ese plan.
+combinaciones. `#atletas=<deporte>` abre ese plan. Los apartados de la barra salen de los `[data-guia]` (`9zz3_guia.js`).
 
 ## Seguridad y letras
 

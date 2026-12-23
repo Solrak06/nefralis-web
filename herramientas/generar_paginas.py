@@ -187,25 +187,28 @@ def estatua(m=''):
     im = lambda a, x, y, w, h: f'<image href="{{R}}assets/cuerpo/g/{a}.webp" x="{x}" y="{y}" width="{w}" height="{h}"/>'
     return (f'<svg class="pieza s-est" viewBox="{512 - lado // 2} {y0} {lado} {lado}" aria-hidden="true"><g{" opacity=.5" if luz else ""}>{im(cara, 0, 0, 1024, 1536)}</g>'
             + ''.join(im(*i) for i in luz) + '</svg>')
+FLECHA_I, FLECHA_D = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>' % d for d in ('M15 5l-7 7 7 7', 'M9 5l7 7-7 7'))
 def cab(h1, lead='', lado='', mas='', cl='', pz='', junto=''):
     """cabecera con su pieza (pz). Si hay herramienta (lado), va en un panel a la derecha y lo primero que se lee (junto), a su izquierda."""
     txt = f'<h1{f" class={cl}" if cl else ""}>{h1}</h1>' + (f'<p class="s-lead">{lead}</p>' if lead else '') + mas
     return (f'<section class="s-cab sala">{pz}<div class="wrap">{{MIGAS}}<div class="s-tit">{txt}</div></div></section>\n'
             + (f'<div class="wrap s-dos"><aside class="lado">{lado}</aside><div class="s-iz">{junto}</div></div>\n' if lado else ''))
+IR = '<button type="button" class="pide-ir" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'
 def plato(cid='', ej=None):
-    """El campo de «Qué has comido», ya escrito en la página (el mismo que pinta sitio.js en wPlato)."""
-    l = ej or ['2 huevos', '200 g de pollo y 150 g de arroz', 'Un plátano']
+    """El campo de «Qué has comido», ya escrito en la página (el mismo que pinta sitio.js en wPlato). data-ej: lo que se escribe solo."""
+    l = ej or ['2 huevos', 'Una hamburguesa', 'Aguacate y pan', 'Un plátano']
     pon = ', '.join(l[:2]) + '…' if ej else '200 g de pollo, 2 huevos…'
     atr = f' data-cadena="{cid}" data-ej="{e("|".join(l))}"' if ej else ''
-    no = ' translate="no"' if ej else ''
-    return (f'<div class="cm" data-w="plato"{atr}><div class="pide"><label class="s-salto" for="wpB">Qué has comido</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="wpB" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" placeholder="{e(pon)}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div>'
-            f'<div class="pide-ej" id="wpQ"><span>Prueba con</span>' + ''.join(f'<button type="button"{no} data-ej="{e(x)}">{e(x)}</button>' for x in l) + '</div></div>')
+    return (f'<div class="cm" data-w="plato"{atr}><div class="pide"><label class="s-salto" for="wpB">Qué has comido</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="wpB" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="{e(pon)}" data-ej="{e("|".join(l))}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS">{IR}<button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div></div>')
 
 
 def hall(h1, campo, img, baja, cl=''):
-    """la primera pantalla de Calorías, Ejercicios y Rutinas: título, un campo, la pieza y el camino hacia abajo. El camino de migas va al final, en el pie de la tabla"""
-    fig = img if img.startswith('<') else f'<picture class="escena"><source media="(max-width:800px)" srcset="{{R}}assets/luz/{img}-c-m.webp" width="780" height="797"><img src="{{R}}assets/luz/{img}-c.webp" alt="" width="1600" height="920" fetchpriority="high"></picture>'
-    return (f'<header class="hall s-hall{cl}"><div class="wrap"><h1>{h1}</h1>{campo}{fig}</div>'
+    """la primera pantalla de Calorías, Ejercicios y Rutinas, igual que en la web: el relieve entero, título, un campo y el camino hacia abajo.
+    img: nombre del relieve (assets/luz) o '' para las dos estatuas. El camino de migas va al final, en el pie de la tabla"""
+    im = f'<img src="{{R}}assets/luz/{img}.webp" alt="" width="1248" height="832"'
+    fondo = (f'<div class="fondo-h" aria-hidden="true"><div class="lienzo">{im} fetchpriority="high">{im} class="viva"></div></div>' if img else
+             '<div class="fondo-h ej-est" aria-hidden="true"><img class="estatua ve" data-cara="frente" src="{R}assets/cuerpo/g/frente.webp" alt="" width="1024" height="1536" fetchpriority="high"><img class="estatua" data-cara="espalda" src="{R}assets/cuerpo/g/espalda.webp" alt="" width="1024" height="1536" loading="lazy"></div>')
+    return (f'<header class="hall s-hall{cl}">{fondo}<div class="wrap"><h1>{h1}</h1>{campo}</div>'
             f'<a class="mas-abajo" href="#todos">{baja}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></header>\n')
 def sec(h2, cuerpo, intro='', ident=''):
     return (f'<section class="s-sec"{f" id={ident}" if ident else ""}><div class="wrap"><div class="s-par"><header><h2>{h2}</h2>{f"<p>{intro}</p>" if intro else ""}</header>'
@@ -248,7 +251,7 @@ def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate([('Nefralis', '')] + migas)]}] + (ld or [])
     migas_html = '<ol class="s-migas"><li><a href="%s">Nefralis</a></li>%s</ol>' % (r, ''.join(
         f'<li><a href="{r}{u}">{e(n)}</a></li>' if i < len(migas) - 1 else f'<li aria-current="page">{e(n)}</li>' for i, (n, u) in enumerate(migas)))
-    nav = lambda icono: ''.join(f'<a href="{r}{u}"{" aria-current=page" if k == sec_ else ""}>{_svg(ic) if icono else ""}{n}</a>' for k, n, u, ic in NAV + ([] if icono else NAV_MAS))
+    nav = lambda icono: ''.join(f'<a href="{r}{u}"{" aria-current=page" if k == sec_ else ""}>{_svg(ic) if icono else ""}{n}</a>' for k, n, u, ic in (NAV if icono else [x for x in NAV if x[0] != 'app'] + NAV_MAS))   # arriba, «La app» va con las acciones
     doc = f'''<!DOCTYPE html>
 <html lang="es" class="sitio" data-raiz="{r}">
 <head>
@@ -285,6 +288,7 @@ def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
   <a class="marca nave-marca" href="{r}" aria-label="Nefralis, inicio"><img src="{r}assets/luz/logo.webp" alt="" width="36" height="36"><span>NEFRALIS</span></a>
   <nav class="nav-top" aria-label="Secciones">{nav(False)}</nav>
   <div class="acciones">
+    <a class="acc-app" href="{r}#app">La app</a>
     <a class="icon-btn" id="btnBuscar" href="{r}#buscar" aria-label="Buscar">{LUPA}</a>
     <a class="nave-cuenta" href="{r}#cuenta"><span class="nc-avatar" aria-hidden="true">{_svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.500 8-6.500s7.200 2.500 8 6.500"/>', '1.9')}</span><span class="nc-txt">Entrar</span></a>
     <button type="button" class="icon-btn btn-menu" popovertarget="menuMas" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -615,7 +619,7 @@ for r, corto, tit, intro, filtro, pide in MATS:
            [('Ejercicios', 'ejercicios/'), (corto, f'ejercicios/{r}/')])
 pagina('ejercicios/', 'ejercicios', 'Ejercicios de gimnasio: técnica y niveles de fuerza por peso | Nefralis',
        f'{len(EJ) + len(EX)} ejercicios de gimnasio y de casa, con cómo se hacen y sus niveles de fuerza. Calcula tu 1RM, descubre en qué escalón estás y a qué porcentaje de quienes entrenan superas.',
-       hall('Ejercicios de gimnasio, uno a uno', f'<label class="pide"><span class="s-salto">Busca un ejercicio, un músculo o un material</span>{LUPA}<input type="search" placeholder="Press, espalda, mancuernas…" autocomplete="off" autocapitalize="none" enterkeyhint="search" data-filtra="dirEj"></label>' + enlaces([('ejercicios/sin-material/', 'En casa'), ('ejercicios/con-mancuernas/', 'Con mancuernas'), ('ejercicios/con-gomas/', 'Con gomas')]), estatua().replace('class="pieza s-est"', 'class="escena s-est"'), 'Todos los ejercicios')
+       hall('Ejercicios de gimnasio, uno a uno', f'<div class="pide"><label class="s-salto" for="ejQ">Busca un ejercicio, un músculo o un material</label>{LUPA}<input id="ejQ" type="text" placeholder="Press, espalda, mancuernas…" data-ej="Press banca|Dominadas|Espalda|Kettlebell" autocomplete="off" autocapitalize="none" enterkeyhint="search" data-filtra="dirEj">{IR}</div><p class="pide-no" role="status"></p>', '', 'Todos los ejercicios', ' sala-ej')
        + ancha('Por músculo', '<div style="margin-top:32px">' + directorio('dirEj', [_grupo_m(m) for m in MUSCULOS], 'Ningún ejercicio coincide.', None) + '</div>', f'{len(EJ) + len(EX)} ejercicios. Entra en uno para ver cómo se hace.', 'todos')
        + sec('Por material', enlaces([(f'ejercicios/{r}/', c) for r, c, *_ in MATS]))
        + sec('¿Cuánto deberías levantar?', '<div data-w="fuerza"></div>' + enlaces([('ejercicios/calculadora-1rm/', 'Calculadora de 1RM')]), 'Escribe tu marca y mira en qué escalón estás y a cuánta gente superas.')
@@ -882,8 +886,11 @@ for dep in ATL['deportes']:
            cuerpo, [('Deportes', 'atletas/'), (dep['n'], f'atletas/{dep["id"]}/')], [fld])
 pagina('atletas/', 'atletas', 'Nefralis for Athletes: rutinas de gimnasio para tu deporte | Nefralis',
        f'Planes de gimnasio para {len(ATL["deportes"])} deportes: boxeo, running, fútbol, baloncesto, natación, escalada y más. Fuerza, potencia y prevención de lesiones según tu temporada.',
-       '<section class="sala-atl"><div class="wrap">{MIGAS}<h1>¿Qué deporte haces?</h1><p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones, ajustadas a tu temporada.</p><p class="sala-nota">Gratis en la web. Formará parte de <a href="{R}planes/">Nefralis Pro</a>.</p></div>'
-       + '<ul class="metopas">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/"><img src="{{R}}assets/luz/m-{d["f"]}.webp" alt="" width="480" height="480"{" loading=lazy" if i > 5 else ""}><b>{e(d["n"])}</b></a></li>' for i, d in enumerate(ATL['deportes'])) + '</ul></section>',
+       '<header class="hall-atl"><div class="desfile" aria-hidden="true"><ul>' + ''.join(f'<li{" class=tuyo" if not i else ""}><img src="{{R}}assets/luz/{"g" if not i else "m"}-{d["f"]}.webp" alt="" width="960" height="960"{" loading=lazy" if i > 2 else ""}></li>' for i, d in enumerate(ATL['deportes'])) + '</ul></div>'
+       + '<div class="wrap"><h1>¿Qué deporte haces?</h1><p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p>'
+       + f'<div class="elige" data-w="deporte"><button type="button" class="el-f" aria-label="Deporte anterior">{FLECHA_I}</button><div class="el-c"><select aria-label="Tu deporte">' + ''.join(f'<option value="{d["id"]}">{e(d["n"])}</option>' for d in ATL['deportes']) + f'</select><a class="btn btn-pri" href="{{R}}atletas/{ATL["deportes"][0]["id"]}/">Ver el plan</a></div><button type="button" class="el-f" aria-label="Deporte siguiente">{FLECHA_D}</button></div></div>'
+       + '<a class="mas-abajo" href="#todos">Los 12 deportes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></header>'
+       + '<section class="wrap baja" id="todos"><h2>Los 12 deportes</h2><ul class="metopas" style="margin-top:36px">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/"><img src="{{R}}assets/luz/m-{d["f"]}.webp" alt="" width="480" height="480" loading="lazy"><b>{e(d["n"])}</b></a></li>' for d in ATL['deportes']) + '</ul><p class="nota">Gratis en la web. Formará parte de <a href="{R}planes/">Nefralis Pro</a>.</p></section>',
        [('Deportes', 'atletas/')])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────

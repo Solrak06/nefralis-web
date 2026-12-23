@@ -28,7 +28,7 @@ extra = r'''
  // Athletes: cada deporte y cada opción, y el diálogo del plan
  location.hash='atletas';await sl(900);
  for(const id of [...document.querySelectorAll('[data-dep]')].map(b=>b.dataset.dep)){document.querySelector(`[data-dep="${id}"]`).click();await sl(150)}
- for(const k of [...document.querySelectorAll('#atlRaiz [data-g]')].map(b=>[b.dataset.g,b.dataset.v])){const b=document.querySelector(`#atlRaiz [data-g="${k[0]}"][data-v="${k[1]}"]`);if(b){b.click();await sl(120)}}
+ for(const [g,v] of [...document.querySelectorAll('#atlRaiz select[data-g]')].flatMap(s=>[...s.options].map(o=>[s.dataset.g,o.value]))){const s=document.querySelector(`#atlRaiz select[data-g="${g}"]`);if(s){s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));await sl(120)}}
  document.querySelector('#atlVer')?.click();await sl(600);document.querySelector('dialog[open]')?.close();
  document.querySelector('#nefIdioma')?.click();await sl(200);
  location.hash='inicio';await sl(600);

@@ -59,13 +59,13 @@ const filaB=r=>r.tipo==='al'
   :`<a class="ib-f" href="${r.x.s?`ejercicios/${r.x.s}/`:'#ejercicios'}"${r.x.s?'':` data-pide="ficha" data-id="${r.x.id}"`}><img src="${icono(r.x.m)}" alt="" width="40" height="40"><span class="ib-n"><b>${esc(r.x.n)}</b><small>${esc(r.x.m)}</small></span><span class="ib-t">Ejercicio</span></a>`;
 /* llevar lo escrito a su pantalla */
 function llevarPedido(tipo,texto,id){
-  if(tipo==='rutina'){const go=()=>{E.editandoId=null;E.borrador=null;subRut='crear';pasosAbiertos=false;$('#rutQ').value=texto;escribirPedido(texto);if(vistaActual==='rutinas')pintarRutinas();else location.hash='rutinas'};
+  if(tipo==='rutina'){const go=()=>{E.editandoId=null;E.borrador=null;subRut='crear';pasosAbiertos=false;$('#rutQ').value=texto;escribirPedido(texto);rutBaja=true;if(vistaActual==='rutinas')pintarRutinas();else location.hash='rutinas'};
     if(E.borrador)confirmar('Tienes una rutina sin guardar','Si haces otra, esa se pierde.',go,'Hacer otra');else go()}
   else if(tipo==='plato'){window.NefralisSitio.pendiente=texto;location.hash='calorias';dispatchEvent(new Event('nef-plato-texto'))}
   else if(tipo==='deMarca'){window.NefralisSitio.pendiente=SITIO_B.ma[id];location.hash='calorias';dispatchEvent(new Event('nef-plato-texto'))}
   else if(tipo==='cadena'){location.hash='calorias';setTimeout(()=>dispatchEvent(new CustomEvent('nef-cadena',{detail:NefralisSitio.cadenaDe(texto)})),350)}
   else if(tipo==='meta'){const n=NefralisSitio.leerNecesidad(texto);if(n)NefralisSitio.guardaNecesidad(n);location.hash='calorias';setTimeout(()=>$('#calMeta').scrollIntoView({behavior:'auto',block:'start'}),350)}
-  else if(tipo==='marca'){location.hash='ejercicios';setTimeout(()=>buscarEj(texto),60)}
+  else if(tipo==='marca'){location.hash='ejercicios';setTimeout(()=>{buscarEj(texto);const M=leerMarca(texto);if(M)eligeEj({marca:M})},60)}
   else if(tipo==='ficha'){location.hash='ejercicios';setTimeout(()=>abrirFicha(id),60)}
 }
 

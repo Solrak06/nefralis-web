@@ -78,7 +78,7 @@ def clases_de(t):
 
 def para_paginas():
     codigo = lee('herramientas', 'generar_paginas.py') + lee('assets', 'sitio.js') + lee('assets', 'i18n.js')
-    vivas = clases_de(codigo) | {'sitio'}
+    vivas = clases_de(codigo) | {'sitio', 'sala-ej'}
     css = re.sub(r'/\*.*?\*/', '', lee('fuente', 'nefralis.css') + '\n' + lee('fuente', 'sitio.css'), flags=re.S)
     css = poda(css, vivas).replace('url(assets/', 'url(')
     nombres = {m for m in re.findall(r'@keyframes ([\w-]+)', css)}

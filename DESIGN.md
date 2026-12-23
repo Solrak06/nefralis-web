@@ -1,4 +1,4 @@
-# Nefralis web · sistema de diseño (v10 «Luz rasante», 21/12/2026; «La sala», 22/12/2026)
+# Nefralis web · sistema de diseño (v10 «Luz rasante», 21/12/2026; «La sala», 22/12/2026; v11 «Como la portada», 23/12/2026)
 
 Elegida por el usuario entre tres maquetas, con una condición: que se vea como la app. «La sala» la eligió después, también entre
 tres, porque las pantallas interiores se quedaban «demasiado simples» al lado de la portada. Este archivo manda sobre el código.
@@ -56,10 +56,10 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 |---|---|
 | Calorías, alimentos, rankings | `bodegon`: ánfora, pan, pescado, uvas |
 | Ejercicios, fichas, músculos | la estatua (`assets/cuerpo/`): el músculo elegido se enciende y, si está detrás, se da la vuelta |
-| Rutinas | `rutinas` al crear, `entrenar` al entrenar, `historial` en Historial |
+| Rutinas | `rutinas-c` al pedir una, `entrenar` al entrenar, `historial` en Historial |
 | Calorías, Ejercicios, Rutinas y sus páginas sueltas | **losas**: el tipo se elige en piezas pequeñas (`losas()` en `1_core.js`) |
 | Página de un alimento o una rutina | la pieza de su grupo (`g-<pieza>`, 960 px); si el plato tiene figura propia (cuenco, taza, bocadillo, pizza, helado, tarta), la suya. Una figura que no es lo que dice el título parece un error |
-| Athletes | doce metopas (`m-<deporte>`); al elegir una, su relieve grande (`g-<deporte>`) |
+| Deportes | el relieve del deporte elegido (`g-<deporte>`) en un friso que se desliza; abajo, los demás en pequeño (`m-<deporte>`) |
 | La app | `hornacina`: un nicho de piedra con las capturas reales en el móvil |
 | Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` · `historial` · `entrenar` |
 
@@ -79,13 +79,29 @@ Datos con forma: los macros son **una barra** de tres colores (`.macros`), la se
 que importa va grande en Jost.
 
 ## La primera pantalla de cada sección
-Calorías, Ejercicios y Rutinas se abren con lo mínimo (`.hall`; en las páginas sueltas, `hall()`): **el título, un campo, tres ejemplos y su pieza,
-centrados**, y abajo un enlace a lo que hay debajo. Es la estructura de la web de ImpactWere que pidió el usuario, con nuestra piedra.
-- Al escribir, la pieza deja su sitio al resultado, en la misma pantalla. En Ejercicios la estatua se queda al lado: enciende el músculo.
-- Al bajar está el catálogo entero con sus filtros. En Calorías, tres pestañas: Alimentos, Restaurantes y Supermercado, con el mismo orden en las tres
-  (más habituales, más proteína, más proteína por caloría…).
-- Las piezas de esta pantalla (`bodegon-c`, `rutinas-c` y su copia `-m`) salen de `Recursos/relieves_2026-12-23/centra.py`: la pared se funde en óvalo con `--bg`.
-- La sala (abajo) sigue en las demás pantallas y en las fichas.
+Calorías, Ejercicios, Rutinas y Deportes se abren como la portada (`.hall`; en las páginas sueltas, `hall()`): **el título, un campo y su piedra a sangre**,
+y abajo un enlace a lo que hay después. Nada más: ni ejemplos en botones ni explicaciones. El usuario la eligió entre ocho versiones (la H).
+- El título y el campo van a la izquierda; en Ejercicios, en el centro, entre la estatua de frente y la de espaldas. En el móvil, título y campo arriba y la piedra debajo.
+- El ejemplo se escribe solo dentro del campo (`data-ej`) y se calla en cuanto se toca. La luz sigue al cursor (`.viva`); con «reducir movimiento», quieta.
+- **Intro baja sola al detalle** (`bajarA`): el título del resultado queda justo bajo el menú y el foco va con él. Si no se encuentra, la pantalla no se mueve
+  y lo dice debajo del campo. La flecha del campo hace lo mismo para quien no tiene Intro a mano.
+- El campo va antes que las estatuas en el orden del teclado, aunque se vea encima.
+
+## El detalle
+Lo que sale al bajar junta siempre **figura y texto** (`.det-par`), como las escenas de la web de ImpactWere: la figura se queda a la vista mientras se lee.
+
+| Pantalla | Primero | Después |
+|---|---|---|
+| Calorías | tu comida: total, macros, cuánto es de un día y cada línea editable; al lado, sus figuras con lo que pesa cada una | por qué cambiarlo, todos los alimentos y tu día |
+| Ejercicios | qué trabaja (encendido en la estatua), con qué, por dónde empezar y los pasos | cuánto levantas, alternativas, rutinas que lo llevan y la lista |
+| Rutinas | la frase que se puede cambiar y cada día con su estatua | series por músculo, cómo progresar, parecidas y otras formas |
+| Deportes | el plan de la semana, bloque a bloque | qué trabajas, lesiones, tu semana y más deportes |
+
+- **La barra de apartados** (`.aparta`, `9zz3_guia.js`) sale bajo el menú al pasar la primera pantalla: dice qué hay y dónde estás, y a la derecha lleva de
+  vuelta al buscador. Los apartados son los `[data-guia]` que se ven; no hay que apuntarlos en ningún sitio.
+- **En Deportes la barra lleva el selector**: se cambia de deporte desde cualquier punto sin perder el apartado. En la primera pantalla, flechas, lista y el
+  friso de figuras hacen lo mismo.
+- La sala (arriba) sigue en las demás pantallas y en las fichas.
 
 ## Escribir primero
 Calorías, Ejercicios y Rutinas funcionan igual: **un campo, el resultado debajo y lo demás al bajar**. La pregunta es el título

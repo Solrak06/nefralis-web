@@ -237,18 +237,34 @@ const necTxt=n=>[n.peso&&n1(n.peso)+' kg',n.alto&&n0(n.alto)+' cm',n.edad&&n.eda
 /* los datos dichos pasan a la calculadora diaria, que está al bajar en Calorías */
 function guardaNecesidad(n){const {pide,...d}=n;if(!Object.keys(d).length)return;LS.guardar('necesidades',Object.assign({},LS.leer('necesidades',{}),d,d.peso||d.alto||d.edad?{mio:true}:{}));dispatchEvent(new Event('nef-necesidad'))}
 
-/* ───────── tu comida: escribes, sale el resultado ───────── */
+/* ───────── tu comida: escribes, y la página baja al resultado ─────────
+   El campo está en la primera pantalla, que no cambia. Debajo, el detalle: la columna (un sillar por alimento, tan alto como sus
+   calorías), las cifras, las cantidades y por qué se puede cambiar lo que más pesa. */
 const EJEMPLOS=['2 huevos','200 g de pollo y 150 g de arroz','Un plátano'];
+const PIEZA_GR={'Carnes y aves':'carnes','Pescado y marisco':'pescado','Huevos':'huevos','Lácteos':'lacteos','Cereales, pan y féculas':'cereales','Legumbres':'legumbres','Verduras':'verduras','Frutas':'frutas','Frutos secos y grasas':'secos','Platos caseros':'caseros','Cocina del mundo':'mundo','Comida rápida y preparados':'rapida','Dulces y postres':'dulces','Bebidas':'bebidas','Salsas, especias y otros':'salsas'};
+const PIEZA_N=[[/pizza/,'pizza'],[/bocadillo|sandwich|wrap|kebab|burrito/,'bocadillo'],[/helado|sundae|mcflurry/,'helado'],[/tarta|bizcocho|brownie/,'tarta'],[/\b(cafe|te|capuchino|latte|infusion)\b/,'taza'],[/ramen|sopa|gazpacho|crema de|pure/,'cuenco'],[/cola|zumo|cerveza|fanta|agua|refresco|batido/,'bebidas'],[/hamburguesa|burger|nugget|patatas/,'rapida'],[/ensalada/,'verduras']];
+const piezaDe=a=>{const n=plano(a.n),x=PIEZA_N.find(([re])=>re.test(n));return x?x[1]:PIEZA_GR[a.gr]||(a.c?'rapida':'todos')};
+/* por qué se cambia cada cosa: solo por lo que cumple el mismo papel en el plato */
+const FAMI=['arroz_blanco arroz_integral pasta patata_cocida boniato quinoa cuscus patata_asada x_pure_de_patatas patatas_fritas','pan_blanco pan_integral pan_centeno tostada x_pan_de_pita tortilla_trigo bolleria',
+  'pollo_pechuga pollo_muslo pavo_pechuga ternera_filete carne_picada carne_picada_magra cerdo_lomo x_solomillo_de_cerdo x_conejo salchicha cordero x_costillas_de_cerdo','salmon atun_lata x_atun_en_aceite merluza gambas sardinas trucha calamares x_lubina x_lenguado mejillones pulpo',
+  'leche_entera leche_desnatada y_leche_semidesnatada bebida_soja bebida_almendra y_bebida_de_avena kefir','yogur_natural yogur_griego yogur_desnatado queso_fresco','queso_curado mozzarella feta queso_cabra queso_fresco parmesano x_queso_gouda x_ricotta',
+  'platano manzana naranja mandarina fresas uvas pera melocoton sandia melon pina kiwi mango','almendras nueces cacahuetes anacardos pistachos x_avellanas pipas x_castanas','lentejas garbanzos alubias hummus tofu x_edamame','refresco x_refresco_de_cola_light zumo_naranja x_tonica cerveza y_cerveza_sin_alcohol y_agua_con_gas',
+  'huevo huevo_frito huevo_revuelto y_tortilla_francesa clara','cereales granola avena y_copos_de_maiz','chocolate_negro galletas helado bolleria x_donut x_bizcocho x_brownie x_yogur_helado','mayonesa ketchup x_mostaza x_salsa_barbacoa salsa_tomate x_pesto y_mayonesa_light'].map(l=>l.split(' '));
+/* 2.000 kcal: la ingesta de referencia de un adulto medio en las etiquetas de la Unión Europea (Reglamento 1169/2011) */
+const DIA_MEDIO=2000;
 const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
 async function wPlato(el){
   /* en la página de una cadena, sus productos: de ejemplo y los primeros al buscar */
   const deC=el.dataset.cadena||'',EJ=deC?el.dataset.ej.split('|'):EJEMPLOS,PIDE=deC?EJ.slice(0,2).join(', ')+'…':'200 g de pollo, 2 huevos…';
-  el.classList.add('cm');el.classList.toggle('con',LS.leer('plato',[]).length>0);
-  /* el campo ya viene en la página, para que se pueda escribir antes de que llegue este archivo; aquí se le añade el resto */
-  const CAMPO=`<div class="pide"><label class="s-salto" for="wpB">Qué has comido</label>${LUPA}<input id="wpB" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="done" placeholder="${esc(PIDE)}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div>
-    <div class="pide-ej" id="wpQ"><span>Prueba con</span>${EJ.map(t=>`<button type="button"${deC?' translate="no"':''} data-ej="${esc(t)}">${esc(t)}</button>`).join('')}</div>`,RESTO=`<div class="cm-res" id="wpR" aria-live="polite"></div><div class="w-plato" id="wpL"></div>
-    <div class="cm-pie" id="wpA"><button type="button" data-ac="copiar">Copiar</button><button type="button" data-ac="vaciar">Vaciar</button><span>Datos del USDA, de cada cadena y de Open Food Facts. Se guarda en este navegador, sin cuenta.</span></div>`;
-  if($('#wpB',el))el.insertAdjacentHTML('beforeend',RESTO);else el.innerHTML=CAMPO+RESTO;
+  el.classList.add('cm');
+  /* el campo ya viene en la página, para que se pueda escribir antes de que llegue este archivo; el detalle va después de la primera pantalla */
+  const IR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    CAMPO=n=>`<div class="pide"><label class="s-salto" for="wpB${n}">${n?'Añadir otro alimento':'Qué has comido'}</label>${LUPA}<input id="wpB${n}" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="${esc(n?'Añade algo más…':PIDE)}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS${n}"><button type="button" class="pide-ir" hidden aria-label="Ver el resultado">${IR}</button><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS${n}" role="listbox" aria-label="Alimentos" hidden></div></div>`;
+  if(!$('#wpB',el))el.innerHTML=CAMPO('');
+  const hall=el.closest('.hall'),det=document.createElement('section');det.className='baja det det-cal';det.id='calTu';det.dataset.guia='Tu comida';det.hidden=true;det.setAttribute('aria-labelledby','h-tu');
+  det.innerHTML=`<div class="wrap det-par"><div class="estela" id="wpE" aria-hidden="true"></div><div class="det-txt"><h2 id="h-tu" tabindex="-1">Tu comida</h2><div class="cm-res" id="wpR" aria-live="polite"></div><div class="w-plato" id="wpL"></div>${CAMPO(2)}
+    <div class="cm-pie" id="wpA"><button type="button" data-ac="copiar">Copiar</button><button type="button" data-ac="vaciar">Vaciar</button><span>Datos del USDA, de cada cadena y de Open Food Facts. Se guarda en este navegador, sin cuenta.</span></div></div></div><div class="wrap cambios" id="wpC" data-guia="Cambios" hidden></div>`;
+  hall?hall.after(det):el.append(det);
   /* quien escribe antes de que lleguen los datos (red lenta) ve que se están cargando, y su Intro se cumple al llegar */
   let D,yaIntro=false;{const b=$('#wpB',el),s=$('#wpS',el),A=new AbortController(),o={signal:A.signal},di=()=>{if(b.value.trim()){s.innerHTML='<p>Cargando…</p>';s.hidden=false}else s.hidden=true};
     b.addEventListener('input',()=>{yaIntro=false;di()},o);b.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();yaIntro=!!b.value.trim()}},o);cargar().catch(()=>{}).then(()=>A.abort());if(b.value.trim())di()}
@@ -257,38 +273,65 @@ async function wPlato(el){
   /* lo de marca se guarda entero en el plato: así sale al volver, sin esperar a su catálogo */
   let plato=LS.leer('plato',[]).filter(x=>x&&(porId[x.id]||x.a&&x.a.n&&['k','p','h','g'].every(c=>x.a[c]>=0)));plato.forEach(x=>{if(!porId[x.id])porId[x.id]=x.a});
   const pesa=a=>a.x?100:1,ud=a=>a.x?'ud.':'g';
-  const b=$('#wpB',el),s=$('#wpS',el),X=$('.pide-x',el),L=$('#wpL',el),R=$('#wpR',el),A=$('#wpA',el);let act=-1,ops=[];
+  const L=$('#wpL',det),R=$('#wpR',det),E=$('#wpE',det),C=$('#wpC',det),campos=[],suave=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',tactil=()=>matchMedia('(pointer:coarse)').matches;
   /* el objetivo solo cuenta si la persona ha puesto sus datos: con los de partida sería una cifra ajena */
   const objetivo=()=>{if(!LS.leer('necesidades',{}).mio)return null;const M=LS.leer('metaMacros',null);return M&&M.k>0?M:null};
   const total=()=>plato.reduce((t,x)=>{const a=porId[x.id],f=x.g/100;t.k+=a.k*f;t.p+=a.p*f;t.h+=a.h*f;t.g+=a.g*f;return t},{k:0,p:0,h:0,g:0});
   const pintaTotal=()=>{
-    const t=total();dispatchEvent(new CustomEvent('nef-plato-total',{detail:{n:plato.length,k:t.k}}));
-    el.classList.toggle('con',!!plato.length);b.placeholder=plato.length||!deC?enIdioma(plato.length?'Añade algo más…':PIDE):PIDE;
-    if(!plato.length){R.innerHTML='';return}
+    const t=total(),hay=!!plato.length;det.hidden=!hay;dispatchEvent(new CustomEvent('nef-plato-total',{detail:{n:plato.length,k:t.k}}));
+    /* con comida apuntada, el camino hacia abajo lleva a ella */
+    const mas=hall&&$('.mas-abajo',hall);if(mas){const n=mas.firstChild;mas.dataset.de=mas.dataset.de||n.data;const x=hay?'Tu comida':mas.dataset.de;if(mas.dataset.va!==x){mas.dataset.va=x;n.data=x}if(mas.dataset.baja)mas.dataset.baja=hay?'#calTu':'#explAl';else mas.setAttribute('href',hay?'#calTu':'#todos')}
+    if(!hay){R.innerHTML=E.innerHTML=C.innerHTML='';C.hidden=true;return}
     const pc=pcts(t.p,t.h,t.g),M=objetivo(),aqui=document.getElementById('calMeta');
-    R.innerHTML=`<p class="w-kc"><b>${n0(t.k)}</b> kcal</p><div class="macros" role="img" aria-label="${pc[0]} % proteína, ${pc[1]} % hidratos, ${pc[2]} % grasa">${pc.map((p,i)=>p?`<i class="${'phg'[i]}" style="flex-grow:${p}"></i>`:'').join('')}</div><div class="w-macros">${[['p','Proteína',t.p],['h','Hidratos',t.h],['g','Grasa',t.g]].map(([c,n,gr])=>`<div class="w-mac ${c}"><b>${n1(gr)} g</b><span>${n}</span></div>`).join('')}</div>`+
-      (M?`<div class="w-obj">${barraObj('Calorías',t.k,M.k,'kcal')}${barraObj('Proteína',t.p,M.p,'g')}</div>`:aqui?'<button type="button" class="cm-meta" data-ac="meta">¿Cuánto necesitas al día?</button>':`<a class="cm-meta" href="${RAIZ}calorias/calculadora-calorias-diarias/">¿Cuánto necesitas al día?</a>`);
+    R.innerHTML=`<p class="w-kc"><b>${n0(t.k)}</b> kcal</p><div class="macros" role="img" aria-label="${pc[0]} % proteína, ${pc[1]} % hidratos, ${pc[2]} % grasa">${pc.map((p,i)=>p?`<i class="${'phg'[i]}" style="flex-grow:${p}"></i>`:'').join('')}</div><div class="w-macros">${[['p','Proteína',t.p],['h','Hidratos',t.h],['g','Grasa',t.g]].map(([c,n,gr],i)=>`<div class="w-mac ${c}"><b>${n1(gr)} g</b><span>${n}</span></div>`).join('')}</div>`+
+      `<div class="w-obj">${M?barraObj('Calorías',t.k,M.k,'kcal')+barraObj('Proteína',t.p,M.p,'g'):barraObj('De un día medio',t.k,DIA_MEDIO,'kcal')}</div>`+
+      (M?'':aqui?'<button type="button" class="cm-meta" data-ac="meta">¿Cuánto necesitas al día?</button>':`<a class="cm-meta" href="${RAIZ}calorias/calculadora-calorias-diarias/">¿Cuánto necesitas al día?</a>`);
+    pintaColumna(t.k);
   };
+  /* la columna: un sillar por alimento, de más a menos calorías; el alto dice cuánto pesa en el total */
+  const pintaColumna=k=>{
+    const l=plato.map(x=>({a:porId[x.id],k:porId[x.id].k*x.g/100})).sort((a,b)=>b.k-a.k),ve=l.slice(0,6),resto=l.slice(6).reduce((s,x)=>s+x.k,0),fila=(p,n,v,no)=>`<div class="sillar" style="--v:${Math.max(.07,k>0?v/k:1/l.length).toFixed(3)}">${p?`<img src="${RAIZ}assets/luz/g-${p}.webp" alt="" width="960" height="960">`:''}<b${no?' translate="no"':''}>${esc(n)}</b>${l.length>1&&k>0?`<span>${n0(v/k*100)} %</span>`:''}</div>`;
+    const html=ve.map(x=>fila(piezaDe(x.a),mayus(x.a.n),x.k,x.a.ma)).join('')+(resto?fila('','Lo demás',resto):'');
+    if(E.children.length===ve.length+(resto?1:0)&&[...E.children].every((d,i)=>ve[i]?$('b',d).textContent===enIdioma(mayus(ve[i].a.n))||$('b',d).textContent===mayus(ve[i].a.n):true))[...E.children].forEach((d,i)=>{const v=ve[i]?ve[i].k:resto;d.style.setProperty('--v',Math.max(.07,k>0?v/k:1).toFixed(3));const s=$('span',d);if(s)s.textContent=n0(v/k*100)+' %'});
+    else E.innerHTML=html};
+  /* lo que más calorías pone, por lo que hace el mismo papel: la misma medida (o la misma cantidad de piezas) */
+  const pintaCambios=()=>{
+    const pesa1=a=>a.u>=20||a.ra,l=plato.map((x,i)=>({x,i,a:porId[x.id],k:porId[x.id].k*x.g/100})).filter(o=>!o.a.ma&&o.k>=60).sort((a,b)=>b.k-a.k);const v=[];
+    for(const o of l){const f=FAMI.find(z=>z.includes(o.a.id));if(!f||v.some(z=>z.f===f))continue;const pieza=o.a.u>=20&&Math.abs(o.x.g/o.a.u-Math.round(o.x.g/o.a.u))<.01?o.x.g/o.a.u:0;
+      const alt=f.filter(id=>porId[id]&&!plato.some(z=>z.id===id)).map(id=>{const a=porId[id],g=pieza&&pesa1(a)?Math.round(pieza*(a.u>=20?a.u:a.ra)):o.x.g;return{a,g,k:a.k*g/100,p:a.p*g/100}}).filter(z=>Math.abs(z.k-o.k)>=8).sort((a,b)=>a.k-b.k);
+      const bajo=alt.filter(z=>z.k<o.k),alto=alt.filter(z=>z.k>o.k),e=[...bajo.slice(0,bajo.length>2&&alto.length?3:4),...alto.slice(0,1)];if(e.length)v.push({f,o,e});if(v.length===2)break}
+    C.hidden=!v.length;const max=Math.max(1,...v.flatMap(z=>[z.o.k,...z.e.map(q=>q.k)]));
+    C.innerHTML=v.length?`<h2>Cámbialo por</h2><div class="cb-par">${v.map(z=>`<section><h3>${esc(mayus(z.o.a.n))}<small>${n1(z.o.x.g)} g · ${n0(z.o.k)} kcal</small></h3><ul>${z.e.map(q=>`<li><span class="cb-n"><b>${esc(mayus(q.a.n))}</b>${q.g!==z.o.x.g?`<small>${n1(q.g)} g</small>`:''}</span><i style="--v:${(q.k/max).toFixed(3)}"></i><span class="cb-k"><b>${n0(q.k)} kcal</b><small class="${q.k<z.o.k?'baja-k':'sube-k'}">${q.k<z.o.k?'−':'+'}${n0(Math.abs(q.k-z.o.k))}</small></span><button type="button" class="btn btn-sec" data-cambia="${z.o.a.id}" data-por="${q.a.id}" data-g="${q.g}" aria-label="${esc(enIdioma('Cambiar por')+' '+enIdioma(q.a.n))}">Cambiar</button></li>`).join('')}</ul></section>`).join('')}</div>`:''};
+  C.addEventListener('click',e=>{const q=e.target.closest('[data-cambia]');if(!q)return;const i=plato.findIndex(x=>x.id===q.dataset.cambia);if(i<0)return;plato[i]={id:q.dataset.por,g:+q.dataset.g};guarda();pinta();$$('.w-linea',L)[i]?.classList.add('nueva');det.scrollIntoView({behavior:suave(),block:'start'});$('#h-tu',det).focus({preventScroll:true})});
   /* los gramos, dichos como los ve la persona: «1 ración», «2 unidades» */
   const medida=(a,g)=>{if(a.ma)return a.ma;const n=a.u>=20?g/a.u:a.ra?g/a.ra:0,q=a.u>=20?unidadDe(a):['ración','raciones'];return n===.5?'media '+q[0]:n>0&&n===Math.round(n)&&n<=20?`${n} ${n===1?q[0]:q[1]}`:''};
   /* los nombres de marca no se traducen; lo que los acompaña, sí */
   const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n),no=a.ma?' translate="no"':'',di=t=>a.ma?enIdioma(t):t;return `<div class="w-linea" data-i="${i}">${a.s||a.cs?`<a class="w-n"${no} href="${RAIZ}calorias/${a.s||a.cs}/">${esc(mayus(a.n))}</a>`:`<span class="w-n"${no}>${esc(mayus(a.n))}</span>`}
       <div class="w-cant"><small class="w-que${a.ma?' notranslate':''}">${esc(medida(a,x.g))}</small><button type="button" class="w-paso" data-d="-1"${no} aria-label="${di('Menos')} ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" value="${String(x.g/pesa(a)).replace('.',n1(.5)[1])}" ${no} aria-label="${di(a.x?'Unidades de':'Gramos de')} ${nom}"><span class="w-g" aria-hidden="true">${ud(a)}</span><button type="button" class="w-paso" data-d="1"${no} aria-label="${di('Más')} ${nom}">+</button></div>
       <output>${n0(a.k*x.g/100)} <small>kcal</small></output><button class="w-x" type="button"${no} aria-label="${di('Quitar')} ${nom}">×</button></div>`};
-  const pinta=()=>{L.innerHTML=plato.map(linea).join('');pintaTotal()};
+  const pinta=()=>{L.innerHTML=plato.map(linea).join('');pintaTotal();pintaCambios()};
   const guarda=()=>LS.guardar('plato',plato);
-  const cierra=()=>{s.hidden=true;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-activedescendant');act=-1};
   const kc=(a,g)=>n0(a.k*g/100);
   /* «caña» sale como «Cerveza»: se repite lo que ha escrito la persona para que lo reconozca */
   const dicho=({a,t})=>{if(!t||t.length>24||/^\d+([.,]\d+)? ?g\b/.test(t))return '';const q=raices(t);return [a.n,enIdioma(a.n)].some(n=>raices(n).some(w=>q.includes(w)))?'':esc(t)+' · '};
   /* lo genérico y lo de marca, a la vista a la vez */
   const variadas=l=>{const a=l.filter(x=>!x.ma),m=l.filter(x=>x.ma);return l[0].ma?[...m.slice(0,a.length?5:7),...a].slice(0,7):[...a.slice(0,m.length?4:7),...m].slice(0,7)};
+  /* si el alimento ya está, se suma a esa línea en lugar de repetirlo */
+  const anade=lista=>{
+    const tocadas=new Set();lista.forEach(({a,g})=>{const ya=plato.findIndex(x=>x.id===a.id);if(ya>=0)plato[ya].g=Math.round((plato[ya].g+g)*10)/10;else plato.push(a.ma?{id:a.id,g,a:{n:a.n,ma:a.ma,c:a.c,cs:a.cs,k:a.k,p:a.p,h:a.h,g:a.g,ra:a.ra,u:0,x:a.x,cu:a.cu}}:{id:a.id,g});if(!porId[a.id])porId[a.id]=a;tocadas.add(a.id)});
+    guarda();pinta();$$('.w-linea',L).forEach(l=>l.classList.toggle('nueva',tocadas.has(plato[+l.dataset.i].id)))};
+  const irMeta=()=>{const m=document.getElementById('calMeta');if(m)m.scrollIntoView({behavior:suave(),block:'start'});else location.href=RAIZ+'calorias/calculadora-calorias-diarias/'};
+  /* baja al detalle: el teclado del móvil se cierra antes, para que la pantalla ya tenga su alto */
+  const bajaTu=b=>{b&&b.blur();setTimeout(()=>{if(det.hidden)return;det.scrollIntoView({behavior:suave(),block:'start'});$('#h-tu',det).focus({preventScroll:true})},tactil()?160:40)};
+  const ponCampo=(caja,alto)=>{const b=$('input',caja),s=$('.w-sug',caja),X=$('.pide-x',caja),I=$('.pide-ir',caja),O=b.id==='wpB'?'wpO':'wpP';let act=-1,ops=[];
+  const cierra=()=>{s.hidden=true;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-activedescendant');act=-1};
+  const botones=()=>{X.hidden=!b.value;if(I)I.hidden=!b.value.trim()},vacia=()=>{b.value='';botones();cierra()};
   /* una cosa: las opciones que encajan, ya con su cantidad. Varias: primero «añadir todo» y debajo qué se ha entendido */
   const sugiere=()=>{
-    X.hidden=!b.value;const it=leerComida(b.value,D,deC),si=it.filter(x=>x.l),no=it.filter(x=>x.nada).map(x=>x.nada);
+    botones();const it=leerComida(b.value,D,deC),si=it.filter(x=>x.l),no=it.filter(x=>x.nada).map(x=>x.nada);
     if(!it.length){cierra();return}
-    const nec=leerNecesidad(b.value);if(nec){ops=[{nec}];s.dataset.no='';act=-1;s.innerHTML=`<button type="button" role="option" id="wpO0" tabindex="-1" data-i="0" class="todo"><b>Cuánto necesitas al día</b><span>${necTxt(nec)}</span></button>`;s.hidden=false;b.setAttribute('aria-expanded','true');return}
-    const fila=(o,i)=>o.cad?`<button type="button" role="option" id="wpO${i}" tabindex="-1" data-i="${i}" class="todo"><b>Toda la carta</b><small class="notranslate">${esc(o.cad.n)}</small><span>${o.cad.hay} productos</span></button>`:`<button type="button" role="option" id="wpO${i}" tabindex="-1" data-i="${i}"${o.todo?' class="todo"':''}>${o.todo?'<b>Añadir todo</b>':`<b${o.a.ma?' translate="no"':''}>${esc(mayus(o.a.n))}</b><small>${o.a.ma?`<i class="notranslate">${esc(o.a.ma)}</i> · `:dicho(o)}${n1(o.g/pesa(o.a))} ${ud(o.a)}${ops.length&&ops[0].todo?'':` · <span>${n0(o.a.p*o.g/100)} g de proteína</span>`}</small>`}<span>${n0(o.todo?o.todo.reduce((t,x)=>t+x.a.k*x.g/100,0):o.a.k*o.g/100)} kcal</span></button>`;
+    const nec=leerNecesidad(b.value);if(nec){ops=[{nec}];s.dataset.no='';act=-1;s.innerHTML=`<button type="button" role="option" id="${O}0" tabindex="-1" data-i="0" class="todo"><b>Cuánto necesitas al día</b><span>${necTxt(nec)}</span></button>`;s.hidden=false;b.setAttribute('aria-expanded','true');return}
+    const fila=(o,i)=>o.cad?`<button type="button" role="option" id="${O}${i}" tabindex="-1" data-i="${i}" class="todo"><b>Toda la carta</b><small class="notranslate">${esc(o.cad.n)}</small><span>${o.cad.hay} productos</span></button>`:`<button type="button" role="option" id="${O}${i}" tabindex="-1" data-i="${i}"${o.todo?' class="todo"':''}>${o.todo?'<b>Añadir todo</b>':`<b${o.a.ma?' translate="no"':''}>${esc(mayus(o.a.n))}</b><small>${o.a.ma?`<i class="notranslate">${esc(o.a.ma)}</i> · `:dicho(o)}${n1(o.g/pesa(o.a))} ${ud(o.a)}${ops.length&&ops[0].todo?'':` · <span>${n0(o.a.p*o.g/100)} g de proteína</span>`}</small>`}<span>${n0(o.todo?o.todo.reduce((t,x)=>t+x.a.k*x.g/100,0):o.a.k*o.g/100)} kcal</span></button>`;
     /* cada cosa, con las palabras de quien la escribe, si los trozos cuadran con lo entendido */
     const tr=[/[,;\n]+/,/[,;\n]+|\s(?:y|e|and|et|und)\s/i].map(re=>b.value.split(re).map(x=>x.trim()).filter(Boolean)).find(l=>l.length===it.length);
     const uno=it.map((x,i)=>x.l&&{a:x.l[0],g:gramosDe(x.l[0],x.n,x.f),t:tr?tr[i]:`${n1(gramosDe(x.l[0],x.n,x.f))} g ${x.t}`}).filter(Boolean);
@@ -298,57 +341,52 @@ async function wPlato(el){
     s.innerHTML=ops.map(fila).join('')+(no.length&&!ops[0]?.cad?`<p>${no.map(x=>`No encuentro «${esc(x)}».`).join(' ')} Prueba con otro nombre o con sus ingredientes.</p>`:'')+(mas?`<button type="button" class="ver" tabindex="-1" data-ver>${si[0].l.some(a=>a.ma)?'Ver todos en la tabla':`Ver los ${si[0].l.length} en la tabla`}</button>`:'');
     s.dataset.no=no.join(', ');s.hidden=false;b.setAttribute('aria-expanded','true');act=-1;b.removeAttribute('aria-activedescendant');
   };
-  /* si el alimento ya está, se suma a esa línea en lugar de repetirlo */
-  const anade=lista=>{
-    const tocadas=new Set();lista.forEach(({a,g})=>{const ya=plato.findIndex(x=>x.id===a.id);if(ya>=0)plato[ya].g=Math.round((plato[ya].g+g)*10)/10;else plato.push(a.ma?{id:a.id,g,a:{n:a.n,ma:a.ma,c:a.c,cs:a.cs,k:a.k,p:a.p,h:a.h,g:a.g,ra:a.ra,u:0,x:a.x,cu:a.cu}}:{id:a.id,g});if(!porId[a.id])porId[a.id]=a;tocadas.add(a.id)});
-    guarda();pinta();$$('.w-linea',L).forEach(l=>l.classList.toggle('nueva',tocadas.has(plato[+l.dataset.i].id)))};
-  const irMeta=()=>{const m=document.getElementById('calMeta');if(m)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});else location.href=RAIZ+'calorias/calculadora-calorias-diarias/'};
-  const elige=o=>{if(!o)return;if(o.cad){if(document.getElementById('explAl')){b.value='';X.hidden=true;cierra();b.blur();dispatchEvent(new CustomEvent('nef-cadena',{detail:o.cad}))}else location.href=RAIZ+'calorias/'+o.cad.s+'/';return}
-    if(o.nec){guardaNecesidad(o.nec);b.value='';X.hidden=true;cierra();b.blur();irMeta();return}/* de varias cosas toca una: las demás siguen escritas, para no perderlas sin avisar */
-    const queda=o.todo?s.dataset.no:ops[0]&&ops[0].todo?[...ops.slice(1).filter(x=>x!==o).map(x=>x.t),s.dataset.no].filter(Boolean).join(', '):'';anade(o.todo||[o]);b.value=queda||'';X.hidden=!b.value;
-    if(queda)sugiere();else cierra();
-    /* con teclado en pantalla, se cierra para que se vea el resultado */
-    if(matchMedia('(pointer:coarse)').matches)b.blur();else b.focus()};
+  const elige=o=>{if(!o)return;if(o.cad){if(document.getElementById('explAl')){vacia();b.blur();dispatchEvent(new CustomEvent('nef-cadena',{detail:o.cad}))}else location.href=RAIZ+'calorias/'+o.cad.s+'/';return}
+    if(o.nec){guardaNecesidad(o.nec);vacia();b.blur();irMeta();return}/* de varias cosas toca una: las demás siguen escritas, para no perderlas sin avisar */
+    const queda=o.todo?s.dataset.no:ops[0]&&ops[0].todo?[...ops.slice(1).filter(x=>x!==o).map(x=>x.t),s.dataset.no].filter(Boolean).join(', '):'';anade(o.todo||[o]);b.value=queda||'';botones();
+    if(queda){sugiere();b.focus();return}cierra();
+    /* desde la primera pantalla, la página baja sola al resultado; en el detalle se sigue apuntando */
+    if(alto)bajaTu(b);else if(tactil())b.blur();else b.focus()};
   b.addEventListener('input',()=>{pideMarcas();sugiere()});b.addEventListener('focus',()=>{marcas('cadenas').then(()=>marcas('super')).catch(()=>{});if(b.value)sugiere()});
   /* la segunda mitad del supermercado, solo si lo escrito no sale con la primera */
   const pideMarcas=()=>{if(MK.p.super2||b.value.trim().length<4||!MK.F.some(f=>f.que==='super'))return;const it=leerComida(b.value,D,deC);if(it.some(x=>x.nada||x.l.filter(a=>a.ma).length<4&&(x.l[0].ma||x.l.length<4)))marcas('super2').catch(()=>{})};
   addEventListener('nef-catalogo',()=>{if(document.activeElement===b&&b.value){pideMarcas();if(!s.hidden)sugiere()}});
-  (window.requestIdleCallback||setTimeout)(()=>marcas('cadenas').catch(()=>{}));
   /* Intro con una marca escrita («big mac») y su catálogo aún en camino: se espera por él, que si no se suma el genérico */
   const leido=()=>{const it=leerComida(b.value,D,deC);return !it.some(x=>x.nada)&&(!DE_MARCA.test(plano(b.value))||it.some(x=>x.l&&x.l[0].ma))},hayCat=()=>MK.F.some(f=>f.que==='cadenas')&&MK.F.some(f=>f.que==='super');
   const conIntro=async()=>{const t=b.value;if(!leido())marcas('super').catch(()=>{});for(const q of ['cadenas','super'])if(!leido()&&!MK.F.some(f=>f.que===q)){s.innerHTML='<p>Cargando…</p>';s.hidden=false;await marcas(q).catch(()=>{})}
     if(b.value===t){sugiere();if(ops.length)elige(ops[0])}};
   b.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){if(!s.hidden)cierra();else{b.value='';X.hidden=true}return}
+    if(e.key==='Escape'){if(!s.hidden)cierra();else{b.value='';botones()}return}
     if(e.key==='Enter'&&act<0&&b.value.trim()&&!hayCat()&&!leido()){e.preventDefault();conIntro();return}
     if(s.hidden||!ops.length)return;
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+ops.length+(act<0&&e.key==='ArrowUp'?1:0))%ops.length;$$('[role=option]',s).forEach((x,i)=>{x.classList.toggle('activa',i===act);x.setAttribute('aria-selected',i===act)});b.setAttribute('aria-activedescendant','wpO'+act)}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+ops.length+(act<0&&e.key==='ArrowUp'?1:0))%ops.length;$$('[role=option]',s).forEach((x,i)=>{x.classList.toggle('activa',i===act);x.setAttribute('aria-selected',i===act)});b.setAttribute('aria-activedescendant',O+act)}
     else if(e.key==='Enter'){e.preventDefault();elige(ops[Math.max(act,0)])}
   });
-  if(b.value.trim()){pideMarcas();if(yaIntro)conIntro();else sugiere()}
-  X.addEventListener('click',()=>{b.value='';X.hidden=true;cierra();b.focus()});
+  if(b.value.trim()){pideMarcas();if(alto&&yaIntro)conIntro();else sugiere()}
+  X.addEventListener('click',()=>{vacia();b.focus()});I&&I.addEventListener('click',()=>{if(!b.value.trim())return;sugiere();if(!leido()&&!hayCat())conIntro();else if(ops.length)elige(ops[Math.max(act,0)]);else b.focus()});
   s.addEventListener('mousedown',e=>e.preventDefault());
-  s.addEventListener('click',e=>{if(e.target.closest('[data-ver]')){const q=trozosDe(b.value).map(x=>x.w.join(' ')).join(' ');b.value='';X.hidden=true;cierra();b.blur();dispatchEvent(new CustomEvent('nef-plato-busca',{detail:q}));return}
+  s.addEventListener('click',e=>{if(e.target.closest('[data-ver]')){const q=trozosDe(b.value).map(x=>x.w.join(' ')).join(' ');vacia();b.blur();dispatchEvent(new CustomEvent('nef-plato-busca',{detail:q}));return}
     const x=e.target.closest('[data-i]');if(x)elige(ops[+x.dataset.i])});
-  $('#wpQ',el).addEventListener('click',e=>{const x=e.target.closest('[data-ej]');if(x)(deC?marcas('cadenas').catch(()=>{}):Promise.resolve()).then(()=>anade(leerComida(x.dataset.ej,D,deC).filter(i=>i.l).map(i=>({a:i.l[0],g:gramosDe(i.l[0],i.n,i.f)}))))});
-  document.addEventListener('click',e=>{if(!e.composedPath().includes(el))cierra()});
-  const ponGramos=(l,g)=>{const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*pesa(porId[x.id])*10)/10);guarda();$('output',l).innerHTML=`${kc(porId[x.id],x.g)} <small>kcal</small>`;$('.w-que',l).textContent=medida(porId[x.id],x.g);pintaTotal()};
+  document.addEventListener('click',e=>{if(!e.composedPath().includes(caja))cierra()});return b};
+  const alto=ponCampo($('.pide',el),true),bajo=ponCampo($('.pide',det),false);
+  (window.requestIdleCallback||setTimeout)(()=>marcas('cadenas').catch(()=>{}));
+  const ponGramos=(l,g)=>{const x=plato[+l.dataset.i];x.g=Math.max(0,Math.round(g*pesa(porId[x.id])*10)/10);guarda();$('output',l).innerHTML=`${kc(porId[x.id],x.g)} <small>kcal</small>`;$('.w-que',l).textContent=medida(porId[x.id],x.g);pintaTotal();clearTimeout(tc);tc=setTimeout(pintaCambios,500)};let tc=0;
   L.addEventListener('input',e=>{const l=e.target.closest('.w-linea');if(l&&e.target.matches('input'))ponGramos(l,num(e.target.value))});
   L.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
   L.addEventListener('click',e=>{
     const p=e.target.closest('.w-paso');
     if(p){const l=p.closest('.w-linea'),x=plato[+l.dataset.i],a=porId[x.id],paso=a.x?1:a.u>=20?a.u:a.c&&a.ra?a.ra:x.g>=100?25:x.g>=30?10:5,g=Math.max(0,x.g/pesa(a)+(+p.dataset.d)*paso);$('input',l).value=String(Math.round(g*10)/10).replace('.',n1(.5)[1]);ponGramos(l,g);return}
-    const q=e.target.closest('.w-x');if(!q)return;const i=+q.closest('.w-linea').dataset.i;plato.splice(i,1);guarda();pinta();($(`.w-linea[data-i="${Math.min(i,plato.length-1)}"] .w-x`,L)||b).focus({preventScroll:true})});
-  el.addEventListener('click',e=>{const a=e.target.closest('[data-ac]');if(!a)return;
-    if(a.dataset.ac==='vaciar'){plato=[];guarda();pinta();b.focus({preventScroll:true})}
+    const q=e.target.closest('.w-x');if(!q)return;const i=+q.closest('.w-linea').dataset.i;plato.splice(i,1);guarda();pinta();($(`.w-linea[data-i="${Math.min(i,plato.length-1)}"] .w-x`,L)||(plato.length?bajo:alto)).focus({preventScroll:true});if(!plato.length)scrollTo({top:0,behavior:suave()})});
+  det.addEventListener('click',e=>{const a=e.target.closest('[data-ac]');if(!a)return;
+    if(a.dataset.ac==='vaciar'){plato=[];guarda();pinta();scrollTo({top:0,behavior:suave()});alto.focus({preventScroll:true})}
     else if(a.dataset.ac==='meta')irMeta();
     else{const t=total(),txt=plato.map(x=>`${enIdioma(mayus(porId[x.id].n))}${porId[x.id].ma?` (${porId[x.id].ma})`:''} · ${n1(x.g/pesa(porId[x.id]))} ${ud(porId[x.id])} · ${kc(porId[x.id],x.g)} kcal`).join('\n')+`\n${n0(t.k)} kcal · P ${n1(t.p)} g · H ${n1(t.h)} g · G ${n1(t.g)} g\n(nefralis)`;
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{a.textContent='Copiado'},()=>{a.textContent='No se ha podido copiar'});setTimeout(()=>{a.textContent='Copiar'},1600)}});
   addEventListener('nef-meta',pintaTotal);
   /* otras partes de la página (la tabla de alimentos) añaden con este evento */
   /* un plato escrito en el buscador de la portada entra tal cual, esté ya esta pantalla abierta o no */
-  const llega=async()=>{const S=window.NefralisSitio,t=S&&S.pendiente;if(!t)return;S.pendiente='';if(t.ma){anade([{a:t,g:racion(t)}]);return}
-    await marcas('cadenas').catch(()=>{});const it=leerComida(t,D);if(it.some(x=>x.nada)||DE_MARCA.test(plano(t)))await marcas('super').catch(()=>{});anade(leerComida(t,D).filter(x=>x.l).map(x=>({a:x.l[0],g:gramosDe(x.l[0],x.n,x.f)})))};addEventListener('nef-plato-texto',llega);
+  const llega=async()=>{const S=window.NefralisSitio,t=S&&S.pendiente;if(!t)return;S.pendiente='';if(t.ma){anade([{a:t,g:racion(t)}]);bajaTu();return}
+    await marcas('cadenas').catch(()=>{});const it=leerComida(t,D);if(it.some(x=>x.nada)||DE_MARCA.test(plano(t)))await marcas('super').catch(()=>{});anade(leerComida(t,D).filter(x=>x.l).map(x=>({a:x.l[0],g:gramosDe(x.l[0],x.n,x.f)})));bajaTu()};addEventListener('nef-plato-texto',llega);
   addEventListener('nef-plato',e=>{const a=e.detail&&(e.detail.a||porId[e.detail.id]);if(a)anade([{a,g:e.detail.g||racion(a)}])});
   pinta();llega();
 }
@@ -430,13 +468,15 @@ async function wFuerza(el){
     $$('[data-solo]',el).forEach(x=>x.hidden=!peso);$('[data-reps]',el).textContent=e.t===2?'Segundos':'Repeticiones';
     const base=v.sexo==='h'?e.h:e.f,um=peso?base.map(x=>Math.round(x*v.pc*2)/2):base,uni=peso?'kg':e.t===2?'s':'reps';
     const rm=peso?(v.reps<=1?v.kg:v.kg*(1+v.reps/30)):v.reps;
+    /* qué pide cada escalón, a tu peso: se ve antes de escribir ninguna marca */
+    const peld=i=>fijo||peso&&!(v.pc>0)?'':`<ol class="w-peld">${D.esc.map((n,k)=>`<li${k===i?' class="aqui"':k<i?' class="hecho"':''}><b>${peso?n1(um[k]):n0(um[k])}</b><span>${esc(n)}</span></li>`).join('')}</ol><p class="w-peld-n">${peso?(v.pc>0?`Kilos a una repetición con ${n1(v.pc)} kg de peso corporal.`:''):e.t===2?'Segundos seguidos.':'Repeticiones seguidas.'}</p>`;
     if(!(rm>0)||!(v.reps>0)||(peso&&!(v.pc>0))){res.innerHTML=`<p class="w-ayuda w-falta">${peso?'Escribe cuántos kilos levantas y cuántas veces, y te sale aquí.':e.t===2?'Escribe cuántos segundos aguantas, y te sale aquí.':'Escribe cuántas haces seguidas, y te sale aquí.'}</p>
-      <div class="w-escalera" aria-hidden="true">${D.esc.map((n,i)=>`<i style="--h:${((i+2)/13).toFixed(3)}"></i>`).join('')}</div><div class="w-escala-pie"><span>Iniciado</span><span>Titán</span></div>`;if(v.mio)LS.guardar('fuerza',v);return}
+      <div class="w-escalera" aria-hidden="true">${D.esc.map((n,i)=>`<i style="--h:${((i+2)/13).toFixed(3)}"></i>`).join('')}</div>${peld(-1)||'<div class="w-escala-pie"><span>Iniciado</span><span>Titán</span></div>'}`;if(v.mio)LS.guardar('fuerza',v);return}
     const r=nivelDe(rm,um,D.top),nombre=D.esc[r.i];
     const falta=r.sig!=null?r.sig-rm:0;
     const gm=guardadas()[v.id],yaG=!!gm&&gm.reps===v.reps&&(!peso||gm.kg===v.kg);
     res.innerHTML=`<div class="w-nivel"><img src="${RAIZ}assets/escalones/m/${slugEsc(nombre)}.webp" alt="" width="96" height="96"><div>${fijo?'':`<em>${esc(e.n)}</em>`}<b>${esc(nombre)}</b><p>Superas al <strong>${fSup(100-r.top)} %</strong> de quienes entrenan</p>${peso?`<p>Tu máximo a una repetición: <b>${n1(rm)} kg</b> <small>(1RM, fórmula de Epley)</small></p>`:''}</div></div>
-      <div class="w-escalera" role="img" aria-label="Escalón ${r.i+1} de 12: ${esc(nombre)}">${D.esc.map((n,i)=>`<i class="${i<r.i?'hecho':i===r.i?'aqui':''}" style="--h:${((i+2)/13).toFixed(3)}" title="${esc(n)}: ${peso?n1(um[i])+' kg':n0(um[i])+' '+uni}">${i===r.i?`<em style="--f:${r.frac.toFixed(2)}"></em>`:''}</i>`).join('')}</div><div class="w-escala-pie"><span>Iniciado</span><span>Titán</span></div>
+      <div class="w-escalera" role="img" aria-label="Escalón ${r.i+1} de 12: ${esc(nombre)}">${D.esc.map((n,i)=>`<i class="${i<r.i?'hecho':i===r.i?'aqui':''}" style="--h:${((i+2)/13).toFixed(3)}" title="${esc(n)}: ${peso?n1(um[i])+' kg':n0(um[i])+' '+uni}">${i===r.i?`<em style="--f:${r.frac.toFixed(2)}"></em>`:''}</i>`).join('')}</div>${peld(r.i)||'<div class="w-escala-pie"><span>Iniciado</span><span>Titán</span></div>'}
       <p class="w-sig">${r.sig!=null?`<span>Siguiente: <b>${esc(D.esc[r.i+1])}</b>, a ${peso?n1(r.sig)+' kg de 1RM':n0(r.sig)+' '+uni}</span><span>Te ${!peso&&Math.ceil(falta)===1?'falta':'faltan'} <b>${peso?n1(falta)+' kg':n0(Math.ceil(falta))+' '+(Math.ceil(falta)===1?(e.t===2?'segundo':'rep'):(e.t===2?'segundos':'reps'))}</b></span>`:'<span>Último escalón: <b>Titán</b>. Menos del 0,1 % llega aquí.</span>'}</p>
       <div class="w-acciones"><button type="button" class="w-guardar" data-guardar aria-pressed="${yaG}">${yaG?'Guardada':'Guardar en mi perfil'}</button>
       ${fijo?'':`<a href="${RAIZ}ejercicios/${e.s}/">Ver la ficha</a>`}</div>`;
@@ -455,7 +495,7 @@ async function wFuerza(el){
     el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
     setTimeout(()=>{const f=$(porId[id].t===0?'[data-k="kg"]':'[data-k="reps"]',el);if(f){f.focus({preventScroll:true});f.select&&f.select()}},350)});
   /* «press banca 100 x 5» escrito en el buscador de Ejercicios */
-  if(!fijo){const pon=d=>{if(!d||!porId[d.id])return;v.id=d.id;if(d.kg>0)v.kg=d.kg;if(d.reps>0)v.reps=d.reps;const s=$('[data-k="id"]',el);if(s)s.value=d.id;$('[data-k="kg"]',el).value=v.kg;$('[data-k="reps"]',el).value=v.reps;pinta()};
+  if(!fijo){const pon=d=>{if(!d||!porId[d.id])return;if(v.id!==d.id&&!(d.reps>0)){const m=guardadas()[d.id];v.reps=m?m.reps:'';v.kg=m&&m.kg||''}v.id=d.id;if(d.kg>0)v.kg=d.kg;if(d.reps>0)v.reps=d.reps;const s=$('[data-k="id"]',el);if(s)s.value=d.id;$('[data-k="kg"]',el).value=v.kg;$('[data-k="reps"]',el).value=v.reps;pinta()};
     addEventListener('nef-marca',x=>pon(x.detail));if(MARCA){pon(MARCA);return}}
   pinta();
 }
@@ -505,7 +545,10 @@ function wFiltro(inp){
     bs.forEach(b=>b.setAttribute('aria-selected',String(!q&&b.dataset.grupo===elegido)));zona.dataset.ve=q?'busca':elegido;vacio.hidden=!!hay};
   const elige=id=>{if(!gs.some(g=>g.id===id))return false;elegido=id;inp.value='';pinta();const b=bs.find(x=>x.dataset.grupo===id),t=b.parentNode;if(t.scrollWidth>t.clientWidth)t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2});return true};
   zona.addEventListener('click',e=>{const b=e.target.closest('[data-grupo]');if(b)elige(b.dataset.grupo)});
-  inp.addEventListener('input',pinta);
+  const hall=inp.closest('.hall'),ir=hall&&$('.pide-ir',hall),no=hall&&$('.pide-no',hall),baja=()=>zona.closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  const dice=()=>{if(!hall)return;const q=!!inp.value.trim(),n=q?$$('.s-item:not([hidden])',zona).length:0;ir.hidden=!n;no.textContent=!q?'':n===1?'1 ejercicio':n?n0(n)+' ejercicios':vacio.textContent};
+  inp.addEventListener('input',()=>{pinta();dice()});
+  if(hall){ir.addEventListener('click',baja);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!ir.hidden){e.preventDefault();inp.blur();baja()}})}
   const deHash=()=>{if(elige(decodeURIComponent(location.hash.slice(1))))zona.closest('section').scrollIntoView()};
   addEventListener('hashchange',deHash);pinta();if(location.hash)deHash();
 }
@@ -546,15 +589,19 @@ function quemar(){
 
 /* ───────── la rutina se pide aquí y se abre hecha en la aplicación ───────── */
 function wRutina(el){
-  const EJ=['Ganar músculo, 4 días en el gimnasio','Empezar de cero','En casa con mancuernas, 3 días'];
   el.classList.remove('w');
-  el.innerHTML=`<form class="pide"><label class="s-salto" for="wrQ">Describe la rutina que quieres</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><input id="wrQ" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="Ganar músculo, 4 días…"></form>
-    <div class="pide-ej" role="group" aria-label="Ejemplos">${EJ.map(t=>`<button type="button">${t}</button>`).join('')}</div><button type="button" class="btn btn-pri wr-ok">Ver mi rutina</button>`;
+  el.innerHTML=`<form class="pide"><label class="s-salto" for="wrQ">Describe la rutina que quieres</label>${LUPA}<input id="wrQ" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="Ganar músculo, 4 días…" data-ej="Ganar músculo, 4 días|Empezar de cero, 3 días|Fuerza, 5 días|En casa, 2 días"><button type="submit" class="pide-ir" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
   const i=$('input',el),va=t=>{location.href=RAIZ+'#rutinas'+(t.trim()?'='+encodeURIComponent(t.trim()):'')};
-  $('form',el).addEventListener('submit',e=>{e.preventDefault();va(i.value)});$('.wr-ok',el).addEventListener('click',()=>va(i.value));
-  $('.pide-ej',el).addEventListener('click',e=>{const b=e.target.closest('button');if(b)va(b.textContent)});
+  $('form',el).addEventListener('submit',e=>{e.preventDefault();if(i.value.trim())va(i.value)});i.addEventListener('input',()=>{$('.pide-ir',el).hidden=!i.value.trim()});
 }
-const W={rutina:wRutina,gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza,rm:wRm,perfil:wPerfil};
+/* ───────── deportes: el friso se desplaza hasta el elegido y el botón lleva a su plan ───────── */
+function wDeporte(el){
+  el.classList.remove('w');const s=$('select',el),a=$('a',el),f=$$('.el-f',el),u=$('.desfile ul',el.closest('.hall-atl')),n=s.options.length;
+  const pon=i=>{i=(i+n)%n;s.selectedIndex=i;a.href=a.href.replace(/[^/]+\/$/,s.value+'/');u.style.setProperty('--i',i);[...u.children].forEach((li,k)=>{li.classList.toggle('tuyo',k===i);const m=li.firstChild;if(Math.abs(k-i)<2&&m.src.includes('/m-')){m.loading='eager';m.src=m.src.replace('/m-','/g-')}})};
+  s.addEventListener('change',()=>pon(s.selectedIndex));f.forEach((b,k)=>b.addEventListener('click',()=>pon(s.selectedIndex+(k?1:-1))));
+  [...u.children].forEach((li,k)=>li.addEventListener('click',()=>pon(k)));pon(Math.max(0,s.selectedIndex));
+}
+const W={deporte:wDeporte,rutina:wRutina,gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza,rm:wRm,perfil:wPerfil};
 function montar(raiz=document){
   $$('[data-w]',raiz).forEach(el=>{if(el.dataset.listo)return;el.dataset.listo='1';el.classList.add('w');W[el.dataset.w]&&W[el.dataset.w](el)});
   $$('[data-filtra]',raiz).forEach(i=>{if(i.dataset.listo)return;i.dataset.listo='1';wFiltro(i)});
@@ -646,6 +693,34 @@ function anuncios(){
   addEventListener('beforeprint',()=>{document.querySelectorAll('[data-corre]').forEach(x=>delete x.dataset.corre);document.getAnimations().forEach(a=>{try{a.finish()}catch(e){}})});
 })();
 
-const arranca=()=>{quemar();montar();anuncios()};
+/* ═════════════ La primera pantalla: la luz sigue al cursor y el campo enseña qué se puede escribir ═════════════
+   La luz cruza el relieve una vez al llegar y después solo se mueve con el cursor o el dedo. El campo escribe sus ejemplos una
+   vuelta y se queda en el primero. Con «menos movimiento» no pasa ninguna de las dos cosas. */
+const quieta=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('quieto');
+function primera(h){
+  const li=$('.lienzo',h),b=$('.pide input[data-ej]',h);let visto=false,luz=null;
+  if(li){let x=.46,y=.32,tx=x,ty=y,ini=0,suyo=false,raf=0;
+    const paso=t=>{raf=0;if(!visto||quieta())return;ini=ini||t;const s=t-ini,va=!suyo&&s<8400;
+      if(va){tx=.5-.24*Math.cos(s/8400*Math.PI*2)*(1-s/12000);ty=.36+.1*Math.sin(s/8400*Math.PI*2)}
+      x+=(tx-x)*.07;y+=(ty-y)*.07;li.style.setProperty('--x',(x*100).toFixed(1)+'%');li.style.setProperty('--y',(y*100).toFixed(1)+'%');
+      if(va||Math.abs(tx-x)+Math.abs(ty-y)>.002)luz()};
+    luz=()=>{if(!raf)raf=requestAnimationFrame(paso)};
+    h.addEventListener('pointermove',e=>{const r=li.getBoundingClientRect();suyo=true;tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;luz()},{passive:true})}
+  let escrito=false;
+  const espera=ms=>new Promise(r=>setTimeout(r,ms)),para=()=>!visto||!!b.value||document.activeElement===b,di=t=>dispatchEvent(new CustomEvent('nef-ejemplo',{detail:t}));
+  const escribe=async()=>{
+    if(escrito||!b||quieta()||b.value)return;escrito=true;const fijo=b.placeholder;await espera(2200);
+    for(const e of b.dataset.ej.split('|')){const t=enIdioma(e);
+      for(let i=1;i<=t.length&&!para();i++){b.placeholder=t.slice(0,i);await espera(52)}
+      if(para())break;di(t);await espera(2600);
+      for(let i=t.length;i>0&&!para();i-=2){b.placeholder=t.slice(0,i);await espera(20)}
+      if(para())break}
+    b.placeholder=fijo;if(!b.value)di('')};
+  new IntersectionObserver(l=>{visto=l[l.length-1].isIntersecting;if(visto){if(luz)luz();escribe()}},{threshold:.3}).observe(h);
+}
+/* encima del relieve la cabecera no tiene fondo; en cuanto se baja, sí */
+{const f=()=>document.documentElement.classList.toggle('bajado',scrollY>12);addEventListener('scroll',f,{passive:true});f()}
+
+const arranca=()=>{quemar();montar();$$('.hall').forEach(primera);anuncios()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',arranca):arranca();
 })();

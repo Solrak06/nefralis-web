@@ -224,8 +224,7 @@ function irA(v,{scroll=true}={}){
   const cambiar=()=>{
     $$('.vista').forEach(x=>x.classList.toggle('activa',x.dataset.vista===v));
     const enMas=['aprende','taller','app','versiones','privacidad','entrenadores','gimnasios','precios','marca'].includes(v);
-    $$('#navTop a,#navBajo a,.nf-sec').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    $('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches;
+    $$('#navTop a,.acc-app,#navBajo a,.nf-sec').forEach(a=>{if(a.dataset.v===v||(enMas&&a.dataset.v==='mas'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(antes!==v&&scroll)scrollTo({top:0,behavior:'auto'});
     alEntrar[v]&&alEntrar[v]();
     moverIndicador();
@@ -236,12 +235,12 @@ function irA(v,{scroll=true}={}){
 function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
   const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
 addEventListener('resize',()=>moverIndicador());
+let rutBaja=false;   /* se llega con la rutina ya pedida: al pintarla se baja a ella */
 function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';return 'rutinas'}if(['origen','mentores'].includes(h))return 'marca';if(h.startsWith('atletas='))return 'atletas';
   /* una rutina pedida desde otra página: #rutinas=3 días en casa */
-  if(h.startsWith('rutinas=')){let t='';try{t=decodeURIComponent(h.slice(8)).slice(0,300)}catch(e){}subRut='crear';pasosAbiertos=false;if(!E.borrador){$('#rutQ').value=t;escribirPedido(t)}history.replaceState(null,'','#rutinas');return 'rutinas'}
+  if(h.startsWith('rutinas=')){let t='';try{t=decodeURIComponent(h.slice(8)).slice(0,300)}catch(e){}subRut='crear';pasosAbiertos=false;if(!E.borrador){$('#rutQ').value=t;escribirPedido(t);rutBaja=true}history.replaceState(null,'','#rutinas');return 'rutinas'}
   return 'inicio'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);const v=vistaDeHash();irA(v,{scroll:!['origen','mentores'].includes(h)});if(['origen','mentores'].includes(h))setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:reducido?'auto':'smooth'}),30)});
-addEventListener('resize',()=>{$('#btnAppMovil').hidden=!matchMedia('(max-width:900px)').matches});
 
 /* ───────── Perfil ───────── */
 function abrirPerfil(despues){

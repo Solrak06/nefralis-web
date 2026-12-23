@@ -9,7 +9,7 @@ function marcarSub(){const s=TIT_RUT[subRut]&&!['planes','pegar'].includes(subRu
 function irSub(s){subRut=s;pasosAbiertos=false;try{sessionStorage.subRut=s}catch(e){}marcarSub();pintarRutinas();alaVista($('#subRut'))}
 $('#subRut').onclick=e=>{const b=e.target.closest('button');if(b)irSub(b.dataset.s)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#rutinas"]');if(!a)return;subRut=E.enCurso?'entrenar':'crear';pasosAbiertos=false;try{sessionStorage.subRut=subRut}catch(e){}if(vistaActual==='rutinas'){marcarSub();pintarRutinas()}},true);
-alEntrar.rutinas=()=>{marcarSub();pintarRutinas();alaVista($('#subRut'))};
+alEntrar.rutinas=()=>{marcarSub();pintarRutinas();alaVista($('#subRut'));if(rutBaja){rutBaja=false;setTimeout(()=>{if(hayPedido())bajarA('#rtRes')},120)}};
 function pintarRutinas(){
   $('#cuentaRut').textContent=E.rutinas.length;$('#cuentaRut').hidden=!E.rutinas.length;
   if(vistaActual!=='rutinas')return;
