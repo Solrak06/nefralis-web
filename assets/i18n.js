@@ -271,7 +271,8 @@
       const x = e.target.closest('[data-lang]'); if (!x) return;
       try { localStorage.setItem(CLAVE, x.dataset.lang); } catch (_) { }
       const u = new URL(location.href); u.searchParams.delete('lang');
-      location.replace(u.href);
+      /* con «#calorias» en la dirección, ir a la misma dirección no recarga: hay que pedirlo */
+      history.replaceState(null, '', u.href); location.reload();
     });
     menu.addEventListener('toggle', e => {
       if (e.newState !== 'open') return;
