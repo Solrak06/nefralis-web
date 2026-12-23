@@ -435,7 +435,7 @@ textarea.input,.input,.indicacion,.nota-dia{width:100%;padding:14px 16px;backgro
 /* la app */
 .sala-app{padding-top:0}
 .app-vit{display:grid;grid-template:auto 1fr/minmax(0,1fr) 540px minmax(0,1fr);gap:0 32px;align-items:center}
-.app-cab{align-self:end;padding:72px 0 32px}.sala-app h1{font-size:var(--t64);line-height:1.04}.app-cab p{margin:16px 0 0;color:var(--fg-3)}.app-cab .btn{margin-top:20px}
+.app-cab{align-self:end;padding:72px 0 32px}.sala-app h1{font-size:var(--t64);line-height:1.04}.app-cab p{margin:16px 0 0;color:var(--fg-3)}.app-cab .btn{margin-top:20px}.app-cab .app-prueba{margin-top:12px;font-size:var(--t14,14px)}
 .app-vit>.app-indice{grid-area:2/1;align-self:start}.app-vit>.app-txt{grid-area:1/3/3/3}
 /* el móvil, en su hornacina: el hueco y la sombra están calculados para este rectángulo */
 .hornacina{grid-area:1/2/3/2;position:relative;aspect-ratio:900/1440}.hornacina>img{position:absolute;inset:0;width:100%;height:100%}

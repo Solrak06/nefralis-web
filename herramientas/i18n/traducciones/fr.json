@@ -10620,5 +10620,15 @@
 "La app es <A>gratis</A>. Si más adelante hay planes de pago, lo diremos antes en la página de planes.": "L’appli est <A>gratuite</A>. S’il y a un jour des formules payantes, on le dira avant sur la page des formules.",
 "Gratis": "Gratuit",
 "La app es gratis, con todo lo que hace hoy: registro de sesiones, récords, rutinas, calorías, peso, calendario, los {n} escalones y la comunidad. Si más adelante hay planes de pago, lo diremos antes.": "L’appli est gratuite, avec tout ce qu’elle fait aujourd’hui : suivi des séances, records, programmes, calories, poids, calendrier, les {n} échelons et la communauté. S’il y a un jour des formules payantes, on le dira avant.",
-"La app de Nefralis es gratis. Nefralis Pro, en diseño, tiene un precio previsto de {n} € al mes. Y propuestas para entrenadores y gimnasios.": "L’appli Nefralis est gratuite. Nefralis Pro, en conception, a un prix prévu de {n} € par mois. Et des propositions pour les coachs et les salles."
+"La app de Nefralis es gratis. Nefralis Pro, en diseño, tiene un precio previsto de {n} € al mes. Y propuestas para entrenadores y gimnasios.": "L’appli Nefralis est gratuite. Nefralis Pro, en conception, a un prix prévu de {n} € par mois. Et des propositions pour les coachs et les salles.",
+"Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.": "Aucune offre payante n’est encore en vente. Ces prix sont ceux prévus et peuvent changer.",
+"al mes o {n} € al año, precio previsto": "par mois ou {n} € par an, prix prévu",
+"al mes por sala, precio previsto": "par mois et par salle, prix prévu",
+"Todavía no está a la venta. El precio previsto es de {n} € al mes.": "Pas encore en vente. Le prix prévu est de {n} € par mois.",
+"Todavía no está a la venta. El precio previsto es de {n} € al mes por sala.": "Pas encore en vente. Le prix prévu est de {n} € par mois et par salle.",
+"Los precios previstos son {n} € al mes para entrenadores y {n} € al mes por sala para gimnasios. Aún no están a la venta.": "Les prix prévus sont de {n} € par mois pour les coachs et de {n} € par mois et par salle. Ils ne sont pas encore en vente.",
+"La app es gratis; Pro, entrenadores y gimnasios, con precio previsto": "L’appli est gratuite ; Pro, coachs et salles, avec un prix prévu",
+"Unirme a la prueba": "Rejoindre le test",
+"Está en prueba cerrada: entran las cuentas de Google invitadas. <A>Pide tu invitación</A>": "Elle est en test fermé : seuls les comptes Google invités y ont accès. <A>Demande ton invitation</A>",
+"Nefralis está en prueba cerrada para <A>Android</A>: entran las cuentas de Google invitadas. Si no tienes invitación, pídela por TikTok.": "Nefralis est en test fermé sur <A>Android</A> : seuls les comptes Google invités y ont accès. Si tu n’as pas d’invitation, demande-la sur TikTok."
 }

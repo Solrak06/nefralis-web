@@ -759,7 +759,7 @@ ENT_PASOS_S = [('Activa el modo', 'En la app: Ajustes → Social → Modo Entren
 h_ent, ld_ent = faq([
     ('¿Cómo activo el modo entrenador en Nefralis?', 'En la app, en Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER ». Después tus alumnos te piden vincularte desde tu perfil.'),
     ('¿Qué ve el entrenador de su alumno?', 'Lo que el alumno decide compartir: sus entrenamientos, cuándo está entrenando y su progreso por músculo. Su peso corporal no se comparte salvo que lo active. Lo puede cambiar o retirar cuando quiera desde su móvil.'),
-    ('¿Cuánto cuesta el plan para entrenadores?', 'Aún no tiene precio. Lo publicaremos antes de que salga.'),
+    ('¿Cuánto cuesta el plan para entrenadores?', 'Todavía no está a la venta. El precio previsto es de 14,99 € al mes.'),
     ('¿Qué pasa si mi alumno deja de entrenar conmigo?', 'Puede desvincularte cuando quiera. Dejas de ver lo suyo y él conserva todos sus registros.')])
 pagina('entrenadores/', 'entrenadores', 'App para entrenadores personales: tus alumnos y sus series | Nefralis',
        'Nefralis for Trainers: tus alumnos, sus rutinas y su progreso, en un mismo sitio. Lo que el modo entrenador de la app ya hace y lo que proponemos.',
@@ -770,7 +770,7 @@ pagina('entrenadores/', 'entrenadores', 'App para entrenadores personales: tus a
        [('Entrenadores', 'entrenadores/')], ld=[ld_ent])
 h_gym, ld_gym = faq([
     ('¿El gimnasio verá mis entrenamientos?', 'No. El plan para gimnasios está en diseño y parte de esa regla: el gimnasio modera sus espacios, no tus mensajes ni tu historial.'),
-    ('¿Cuánto cuesta el plan para gimnasios?', 'Aún no tiene precio. Lo publicaremos antes de que salga.')])
+    ('¿Cuánto cuesta el plan para gimnasios?', 'Todavía no está a la venta. El precio previsto es de 59 € al mes por sala.')])
 pagina('gimnasios/', 'gimnasios', 'Nefralis for Gyms: la propuesta para gimnasios | Nefralis',
        'Nefralis for Gyms, la propuesta para gimnasios: tus socios entrenan con Nefralis y el gimnasio los acompaña. Qué existe ya en la app y qué proponemos.',
        propuesta('Nefralis for Gyms', 'gimnasio', 'Relieve de mármol con tres atletas entrenando', 'Para gimnasios: tus socios entrenan con Nefralis y el gimnasio los acompaña.',
@@ -781,18 +781,18 @@ pagina('gimnasios/', 'gimnasios', 'Nefralis for Gyms: la propuesta para gimnasio
 # ─────────── /planes/: lo mismo que #precios (PLANES_NEF en 9zb_ecosistema.js) ───────────
 # Solo información: nada está a la venta. Sin schema Product/Offer, que haría creer que se puede comprar.
 PLANES_S = [('Nefralis', 'La app de hoy', 'Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.', 'Gratis', '', '#app', 'Conocer la app'),
-            ('Nefralis Pro', 'En diseño', 'Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.', '4,99 €', 'al mes, precio previsto', '', ''),
-            ('Nefralis for Trainers', 'Propuesta', 'Para quien lleva a varios alumnos.', 'Por anunciar', '', 'entrenadores/', 'Ver la propuesta'),
-            ('Nefralis for Gyms', 'Propuesta', 'Para quien lleva una sala.', 'Por anunciar', '', 'gimnasios/', 'Ver la propuesta')]
+            ('Nefralis Pro', 'En diseño', 'Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.', '4,99 €', 'al mes o 39,99 € al año, precio previsto', '', ''),
+            ('Nefralis for Trainers', 'Propuesta', 'Para quien lleva a varios alumnos.', '14,99 €', 'al mes, precio previsto', 'entrenadores/', 'Ver la propuesta'),
+            ('Nefralis for Gyms', 'Propuesta', 'Para quien lleva una sala.', '59 €', 'al mes por sala, precio previsto', 'gimnasios/', 'Ver la propuesta')]
 h_pla, ld_pla = faq([
     ('¿Cuánto cuesta Nefralis?', 'La app es gratis, con todo lo que hace hoy: registro de sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad. Si más adelante hay planes de pago, lo diremos antes.'),
     ('¿Qué incluirá Nefralis Pro?', 'El modo gymbro para entrenar a la vez con un amigo, el análisis de las fotos de tus comidas con IA, subir tus propias rutinas y planes personalizados ampliados. Está en diseño.'),
     ('¿Ya se puede contratar Nefralis Pro?', 'Todavía no. Ningún plan de pago está a la venta. Lo anunciaremos en esta página antes de que salga.'),
     ('Si termino una suscripción, ¿pierdo mis registros?', 'No. Tu historial es tuyo: si terminas una suscripción, dejas a tu entrenador o cambias de gimnasio, tus registros siguen contigo.'),
-    ('¿Cuánto cuesta el plan para entrenadores o para gimnasios?', 'Aún no tienen precio. Los publicaremos antes de que salgan.')])
+    ('¿Cuánto cuesta el plan para entrenadores o para gimnasios?', 'Los precios previstos son 14,99 € al mes para entrenadores y 59 € al mes por sala para gimnasios. Aún no están a la venta.')])
 pagina('planes/', 'planes', 'Planes y precios: Nefralis y Nefralis Pro | Nefralis',
        'La app de Nefralis es gratis. Nefralis Pro, en diseño, tiene un precio previsto de 4,99 € al mes. Y propuestas para entrenadores y gimnasios.',
-       cab('Planes', 'Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.', pz=pieza('historial'))
+       cab('Planes', 'Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.', pz=pieza('historial'))
        + '<section class="wrap"><div class="pre-planes">' + ''.join(f'<article><div><h2>{n}</h2><span>{es_}</span></div><p>{d}</p><div class="pre-precio"><b>{p}</b>{f"<span>{per}</span>" if per else ""}</div>' + (f'<a class="enlace" href="{{R}}{u}">{t}</a>' if t else '<span></span>') + '</article>' for n, es_, d, p, per, u, t in PLANES_S)
        + '</div></section>' + h_pla, [('Planes', 'planes/')], ld=[ld_pla])
 

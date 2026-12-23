@@ -43,6 +43,7 @@ $('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],o
     <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
     <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
     <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p></div>`}).join('');
-/* La dirección para descargar la app. Vacía, el botón no sale: basta con pegarla aquí y construir. */
-const DESCARGA='';
+/* Prueba cerrada en Google Play: solo entran las cuentas invitadas. Cuando la app sea pública, poner aquí
+   https://play.google.com/store/apps/details?id=com.carlosrodriguezromero.nefralis, el botón «Descargar para Android» y quitar #appPrueba. */
+const DESCARGA='https://play.google.com/apps/testing/com.carlosrodriguezromero.nefralis';
 if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}

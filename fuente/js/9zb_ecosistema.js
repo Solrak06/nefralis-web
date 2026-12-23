@@ -1,6 +1,6 @@
 /* ═════════════ v10 · Gyms, Trainers y precios ═════════════
    Gyms y Trainers son propuestas: sus textos son los de ui/atletas/PropuestaScreen.kt de la app. Lo que no existe se dice.
-   Los planes de pago no tienen precio salvo Pro (4,99 €, previsto, decisión de Carlos). */
+   Precios previstos (23/12/2026): Pro 4,99 € al mes o 39,99 € al año, Trainers 14,99 € y Gyms 59 € por sala. Nada está a la venta. */
 VISTAS.push('gimnasios','precios');
 const TIKTOK_NEF='https://www.tiktok.com/@nefralis';
 const PROPUESTAS={
@@ -20,16 +20,16 @@ alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)r.innerHTML=htmlPropuesta(PRO
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes, precio previsto'],
-  ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','Por anunciar','#entrenadores','Ver la propuesta'],
-  ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','Por anunciar','#gimnasios','Ver la propuesta']
+  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','14,99 €','#entrenadores','Ver la propuesta','al mes, precio previsto'],
+  ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','59 €','#gimnasios','Ver la propuesta','al mes por sala, precio previsto']
 ];
 alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
-  r.innerHTML=`<header class="sala"><img class="pieza" src="assets/luz/historial.webp" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.</p></div></header><section class="wrap">
+  r.innerHTML=`<header class="sala"><img class="pieza" src="assets/luz/historial.webp" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">
    <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div><p>${d}</p><div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="enlace" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
    <p class="nota">Tu historial es tuyo: si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.</p></section>`};
 
 /* buscador de la web */
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();l.unshift(
-  {tipo:'Sección',t:'Precios y planes',d:'Nefralis Pro por 4,99 € al mes (previsto) y las propuestas para entrenadores y gimnasios',ir:()=>{location.hash='precios'}},
+  {tipo:'Sección',t:'Precios y planes',d:'La app es gratis; Pro, entrenadores y gimnasios, con precio previsto',ir:()=>{location.hash='precios'}},
   {tipo:'Sección',t:'Nefralis for Gyms',d:'La propuesta para gimnasios',ir:()=>{location.hash='gimnasios'}});return l}}

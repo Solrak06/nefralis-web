@@ -10780,5 +10780,15 @@
 "La app es <A>gratis</A>. Si más adelante hay planes de pago, lo diremos antes en la página de planes.": "The app is <A>free</A>. If there are paid plans later on, we'll say so beforehand on the plans page.",
 "Gratis": "Free",
 "La app es gratis, con todo lo que hace hoy: registro de sesiones, récords, rutinas, calorías, peso, calendario, los {n} escalones y la comunidad. Si más adelante hay planes de pago, lo diremos antes.": "The app is free, with everything it does today: session logging, records, routines, calories, weight, calendar, the {n} ranks and the community. If there are paid plans later on, we'll say so beforehand.",
-"La app de Nefralis es gratis. Nefralis Pro, en diseño, tiene un precio previsto de {n} € al mes. Y propuestas para entrenadores y gimnasios.": "The Nefralis app is free. Nefralis Pro, being designed, has a planned price of €{n} a month. Plus proposals for trainers and gyms."
+"La app de Nefralis es gratis. Nefralis Pro, en diseño, tiene un precio previsto de {n} € al mes. Y propuestas para entrenadores y gimnasios.": "The Nefralis app is free. Nefralis Pro, being designed, has a planned price of €{n} a month. Plus proposals for trainers and gyms.",
+"Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.": "No paid plan is on sale yet. These are the planned prices and they may change.",
+"al mes o {n} € al año, precio previsto": "a month or €{n} a year, planned price",
+"al mes por sala, precio previsto": "a month per gym, planned price",
+"Todavía no está a la venta. El precio previsto es de {n} € al mes.": "It's not on sale yet. The planned price is €{n} a month.",
+"Todavía no está a la venta. El precio previsto es de {n} € al mes por sala.": "It's not on sale yet. The planned price is €{n} a month per gym.",
+"Los precios previstos son {n} € al mes para entrenadores y {n} € al mes por sala para gimnasios. Aún no están a la venta.": "The planned prices are €{n} a month for trainers and €{n} a month per gym. They are not on sale yet.",
+"La app es gratis; Pro, entrenadores y gimnasios, con precio previsto": "The app is free; Pro, trainers and gyms, with planned prices",
+"Unirme a la prueba": "Join the test",
+"Está en prueba cerrada: entran las cuentas de Google invitadas. <A>Pide tu invitación</A>": "It's in closed testing: only invited Google accounts can join. <A>Ask for an invite</A>",
+"Nefralis está en prueba cerrada para <A>Android</A>: entran las cuentas de Google invitadas. Si no tienes invitación, pídela por TikTok.": "Nefralis is in closed testing for <A>Android</A>: only invited Google accounts can join. If you don't have an invite, ask for one on TikTok."
 }

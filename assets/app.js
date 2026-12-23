@@ -4092,8 +4092,9 @@ $('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],o
     <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
     <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
     <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p></div>`}).join('');
-/* La dirección para descargar la app. Vacía, el botón no sale: basta con pegarla aquí y construir. */
-const DESCARGA='';
+/* Prueba cerrada en Google Play: solo entran las cuentas invitadas. Cuando la app sea pública, poner aquí
+   https://play.google.com/store/apps/details?id=com.carlosrodriguezromero.nefralis, el botón «Descargar para Android» y quitar #appPrueba. */
+const DESCARGA='https://play.google.com/apps/testing/com.carlosrodriguezromero.nefralis';
 if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}
 
 /* ═════════════ Versiones, privacidad y menú «Más» ═════════════ */
@@ -5238,7 +5239,7 @@ const ASIS=(function(){
    [/significa|origen|por que se llama|de donde viene el nombre|nombre nefralis/,
     'Nefralis nació de una frase: <b>Don’t Be Afraid</b>. «NE» conserva la idea de negación y «FRA(L)IS» evoluciona desde el sonido de <i>afraid</i>. Es una derivación conceptual, no una etimología académica.\n\nNo porque el miedo desaparezca, sino porque no debería decidir por ti.',[['Ver la evolución',()=>{location.hash='origen'}]]],
    [/descarg|instalar|google play|play store|donde (la )?(consigo|bajo|encuentro)|apk|enlace de la app|disponible/,
-    'Nefralis está disponible para <b>Android</b>. El enlace de descarga está en la bio de nuestras redes.',['tiktok','youtube','app']],
+    'Nefralis está en prueba cerrada para <b>Android</b>: entran las cuentas de Google invitadas. Si no tienes invitación, pídela por TikTok.',['app','tiktok']],
    [/iphone|ios\b|apple|ipad/,'Por ahora Nefralis es una app nativa solo para <b>Android</b>. Esta web sí funciona en cualquier móvil u ordenador: puedes crear rutinas, consultar ejercicios y ver tu cuenta.',['rutina','cuenta']],
    [/precio|cuanto (cuesta|vale)|gratis|de pago|suscripcion|premium|coste|pagar/,
     'La app es <b>gratis</b>. Si más adelante hay planes de pago, lo diremos antes en la página de planes.',['precios','app']],
@@ -6376,7 +6377,7 @@ pintarMis=function(){
 
 /* ═════════════ v10 · Gyms, Trainers y precios ═════════════
    Gyms y Trainers son propuestas: sus textos son los de ui/atletas/PropuestaScreen.kt de la app. Lo que no existe se dice.
-   Los planes de pago no tienen precio salvo Pro (4,99 €, previsto, decisión de Carlos). */
+   Precios previstos (23/12/2026): Pro 4,99 € al mes o 39,99 € al año, Trainers 14,99 € y Gyms 59 € por sala. Nada está a la venta. */
 VISTAS.push('gimnasios','precios');
 const TIKTOK_NEF='https://www.tiktok.com/@nefralis';
 const PROPUESTAS={
@@ -6396,18 +6397,18 @@ alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)r.innerHTML=htmlPropuesta(PRO
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes, precio previsto'],
-  ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','Por anunciar','#entrenadores','Ver la propuesta'],
-  ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','Por anunciar','#gimnasios','Ver la propuesta']
+  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas y planes personalizados ampliados.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','14,99 €','#entrenadores','Ver la propuesta','al mes, precio previsto'],
+  ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','59 €','#gimnasios','Ver la propuesta','al mes por sala, precio previsto']
 ];
 alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
-  r.innerHTML=`<header class="sala"><img loading="lazy" class="pieza" src="assets/luz/historial.webp" srcset="assets/luz/historial-m.webp 800w,assets/luz/historial.webp 1248w" sizes="(max-width:800px) 260px,1248px" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Los precios se publicarán aquí antes de que salgan.</p></div></header><section class="wrap">
+  r.innerHTML=`<header class="sala"><img loading="lazy" class="pieza" src="assets/luz/historial.webp" srcset="assets/luz/historial-m.webp 800w,assets/luz/historial.webp 1248w" sizes="(max-width:800px) 260px,1248px" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">
    <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div><p>${d}</p><div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="enlace" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
    <p class="nota">Tu historial es tuyo: si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.</p></section>`};
 
 /* buscador de la web */
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();l.unshift(
-  {tipo:'Sección',t:'Precios y planes',d:'Nefralis Pro por 4,99 € al mes (previsto) y las propuestas para entrenadores y gimnasios',ir:()=>{location.hash='precios'}},
+  {tipo:'Sección',t:'Precios y planes',d:'La app es gratis; Pro, entrenadores y gimnasios, con precio previsto',ir:()=>{location.hash='precios'}},
   {tipo:'Sección',t:'Nefralis for Gyms',d:'La propuesta para gimnasios',ir:()=>{location.hash='gimnasios'}});return l}}
 
 /* ═════════════ v6.4 · «Necesitan un vistazo» también en la web (dosier §06, ENT-03) ═════════════

@@ -29,7 +29,7 @@ const ASIS=(function(){
    [/significa|origen|por que se llama|de donde viene el nombre|nombre nefralis/,
     'Nefralis nació de una frase: <b>Don’t Be Afraid</b>. «NE» conserva la idea de negación y «FRA(L)IS» evoluciona desde el sonido de <i>afraid</i>. Es una derivación conceptual, no una etimología académica.\n\nNo porque el miedo desaparezca, sino porque no debería decidir por ti.',[['Ver la evolución',()=>{location.hash='origen'}]]],
    [/descarg|instalar|google play|play store|donde (la )?(consigo|bajo|encuentro)|apk|enlace de la app|disponible/,
-    'Nefralis está disponible para <b>Android</b>. El enlace de descarga está en la bio de nuestras redes.',['tiktok','youtube','app']],
+    'Nefralis está en prueba cerrada para <b>Android</b>: entran las cuentas de Google invitadas. Si no tienes invitación, pídela por TikTok.',['app','tiktok']],
    [/iphone|ios\b|apple|ipad/,'Por ahora Nefralis es una app nativa solo para <b>Android</b>. Esta web sí funciona en cualquier móvil u ordenador: puedes crear rutinas, consultar ejercicios y ver tu cuenta.',['rutina','cuenta']],
    [/precio|cuanto (cuesta|vale)|gratis|de pago|suscripcion|premium|coste|pagar/,
     'La app es <b>gratis</b>. Si más adelante hay planes de pago, lo diremos antes en la página de planes.',['precios','app']],
