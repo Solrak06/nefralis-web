@@ -2,7 +2,7 @@
    Como en la web de ImpactWere: al pasar la primera pantalla sale, bajo el menú, una línea con lo que hay en esta y dónde estás.
    Los apartados son los [data-guia] que se ven; cada pantalla pone los suyos y aquí no hay que apuntar nada. */
 const GUIA=$('#guia'),guiaL=$('#guiaL'),GUIA_BUSCA={calorias:'Buscar comida',ejercicios:'Buscar ejercicio',rutinas:'Pedir otra rutina'};
-let guiaS=[],guiaTxt='',guiaAct=-1,guiaRaf=0,guiaVa=0;
+let guiaS=[],guiaTxt='',guiaAct=-1,guiaRaf=0,guiaVa=0,guiaY=0,guiaSube=0,guiaQuiere=0;
 function pintarGuia(){
   const v=$('.vista.activa');guiaS=v?[...v.querySelectorAll('[data-guia]')].filter(s=>!s.closest('[hidden]')):[];
   const hay=guiaS.length>1,txt=hay?guiaS.map(s=>s.dataset.guia).join('|'):'';
@@ -15,6 +15,10 @@ function pintarGuia(){
 function mirarGuia(){
   guiaRaf=0;const hay=guiaS.length>1,alto=innerHeight,ve=hay&&guiaS[0].getBoundingClientRect().top<alto*.55;
   if(GUIA.classList.contains('ve')!==ve){GUIA.classList.toggle('ve',ve);GUIA.inert=!ve}
+  /* mientras se baja queda una sola barra; el menú vuelve cuando la persona sube un poco (no cuando sube la página sola) */
+  const y=scrollY,d=y-guiaY,ahora=performance.now(),R=document.documentElement;guiaY=y;
+  if(d>0)guiaSube=0;else if(d<0)guiaSube=ahora-guiaQuiere<1200?guiaSube-d:0;
+  if(!ve||guiaSube>90)R.classList.remove('una-barra');else if(d>0)R.classList.add('una-barra');
   if(!ve||performance.now()<guiaVa)return;   // al pulsar un apartado, la raya va a él y no pasa por los de en medio
   let i=0;guiaS.forEach((s,k)=>{if(s.getBoundingClientRect().top<=Math.max(190,alto*.34))i=k});
   if(scrollY+alto>=document.documentElement.scrollHeight-4)i=guiaS.length-1;
@@ -26,7 +30,11 @@ function marcaGuia(i){
     b.setAttribute('aria-current','true');if(guiaL.scrollWidth>guiaL.clientWidth)guiaL.scrollTo({left:l.offsetLeft-guiaL.offsetLeft-(guiaL.clientWidth-l.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
 }
 const pideGuia=()=>{if(!guiaRaf)guiaRaf=requestAnimationFrame(mirarGuia)};
-addEventListener('scroll',pideGuia,{passive:true});addEventListener('resize',pideGuia);
+const quiereSubir=()=>{guiaQuiere=performance.now()};
+addEventListener('wheel',e=>{if(e.deltaY<0)quiereSubir()},{passive:true});addEventListener('keydown',e=>{if(/^(ArrowUp|PageUp|Home)$/.test(e.key)||e.key===' '&&e.shiftKey)quiereSubir()});addEventListener('touchmove',quiereSubir,{passive:true});
+/* la barra de desplazamiento también es de la persona */
+let guiaArr=0;addEventListener('mousedown',e=>{if(e.clientX>=document.documentElement.clientWidth)guiaArr=1});addEventListener('mouseup',()=>{guiaArr=0});
+addEventListener('scroll',()=>{if(guiaArr)quiereSubir();pideGuia()},{passive:true});addEventListener('resize',pideGuia);
 let guiaPide=0;const pideGuiaS=()=>{if(!guiaPide)guiaPide=requestAnimationFrame(()=>{guiaPide=0;pintarGuia()})};
 /* un apartado que aparece, se va o cambia de nombre: la barra se rehace sola */
 const guiaToca=n=>n.nodeType===1&&(!!n.dataset?.guia||!!n.querySelector?.('[data-guia]'));

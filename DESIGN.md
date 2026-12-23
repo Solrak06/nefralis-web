@@ -99,6 +99,12 @@ Lo que sale al bajar junta siempre **figura y texto** (`.det-par`), como las esc
 
 - **La barra de apartados** (`.aparta`, `9zz3_guia.js`) sale bajo el menú al pasar la primera pantalla: dice qué hay y dónde estás, y a la derecha lleva de
   vuelta al buscador. Los apartados son los `[data-guia]` que se ven; no hay que apuntarlos en ningún sitio.
+- **Una sola barra.** Al bajar en escritorio el menú se recoge y queda la de apartados; vuelve cuando la persona sube un poco (rueda, teclas o barra de
+  desplazamiento), no cuando sube la página sola. En las pantallas donde se busca, «Entrar» va sin marco: lo único enmarcado es el campo.
+- **La tira (móvil).** Lo que son iguales entre sí (días, bloques, alternativas, cambios, plantillas) se pasa con el pulgar: uno en pantalla y el siguiente
+  asomando 40 px. Lo que se lee seguido (los pasos de un ejercicio) va en vertical. Un listado enseña 8 o 12 filas y «Ver más».
+- **El móvil, de arriba abajo:** nombre, cifra o qué trabaja, y la figura al lado o en su línea; nunca una figura antes del nombre.
+- **Letra en el móvil:** 12 (barra de abajo), 14, 16, 18, 22, 30, 46 y la cifra grande. Ni un tamaño más.
 - **En Deportes la barra lleva el selector**: se cambia de deporte desde cualquier punto sin perder el apartado. En la primera pantalla, flechas, lista y el
   friso de figuras hacen lo mismo.
 - La sala (arriba) sigue en las demás pantallas y en las fichas.

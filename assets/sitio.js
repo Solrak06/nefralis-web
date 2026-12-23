@@ -290,7 +290,7 @@ async function wPlato(el){
   };
   /* la columna: un sillar por alimento, de más a menos calorías; el alto dice cuánto pesa en el total */
   const pintaColumna=k=>{
-    const l=plato.map(x=>({a:porId[x.id],k:porId[x.id].k*x.g/100})).sort((a,b)=>b.k-a.k),ve=l.slice(0,6),resto=l.slice(6).reduce((s,x)=>s+x.k,0),fila=(p,n,v,no)=>`<div class="sillar" style="--v:${Math.max(.07,k>0?v/k:1/l.length).toFixed(3)}">${p?`<img src="${RAIZ}assets/luz/g-${p}.webp" alt="" width="960" height="960">`:''}<b${no?' translate="no"':''}>${esc(n)}</b>${l.length>1&&k>0?`<span>${n0(v/k*100)} %</span>`:''}</div>`;
+    const l=plato.map(x=>({a:porId[x.id],k:porId[x.id].k*x.g/100})).sort((a,b)=>b.k-a.k),ve=l.slice(0,6),resto=l.slice(6).reduce((s,x)=>s+x.k,0),fila=(p,n,v,no)=>`<div class="sillar" style="--v:${Math.max(.07,k>0?v/k:1/l.length).toFixed(3)}">${p?`<img src="${RAIZ}assets/luz/g-${p}.webp" alt="" width="960" height="960" loading="lazy">`:''}<b${no?' translate="no"':''}>${esc(n)}</b>${l.length>1&&k>0?`<span>${n0(v/k*100)} %</span>`:''}</div>`;
     const html=ve.map(x=>fila(piezaDe(x.a),mayus(x.a.n),x.k,x.a.ma)).join('')+(resto?fila('','Lo demás',resto):'');
     if(E.children.length===ve.length+(resto?1:0)&&[...E.children].every((d,i)=>ve[i]?$('b',d).textContent===enIdioma(mayus(ve[i].a.n))||$('b',d).textContent===mayus(ve[i].a.n):true))[...E.children].forEach((d,i)=>{const v=ve[i]?ve[i].k:resto;d.style.setProperty('--v',Math.max(.07,k>0?v/k:1).toFixed(3));const s=$('span',d);if(s)s.textContent=n0(v/k*100)+' %'});
     else E.innerHTML=html};
@@ -306,7 +306,7 @@ async function wPlato(el){
   /* los gramos, dichos como los ve la persona: «1 ración», «2 unidades» */
   const medida=(a,g)=>{if(a.ma)return a.ma;const n=a.u>=20?g/a.u:a.ra?g/a.ra:0,q=a.u>=20?unidadDe(a):['ración','raciones'];return n===.5?'media '+q[0]:n>0&&n===Math.round(n)&&n<=20?`${n} ${n===1?q[0]:q[1]}`:''};
   /* los nombres de marca no se traducen; lo que los acompaña, sí */
-  const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n),no=a.ma?' translate="no"':'',di=t=>a.ma?enIdioma(t):t;return `<div class="w-linea" data-i="${i}">${a.s||a.cs?`<a class="w-n"${no} href="${RAIZ}calorias/${a.s||a.cs}/">${esc(mayus(a.n))}</a>`:`<span class="w-n"${no}>${esc(mayus(a.n))}</span>`}
+  const linea=(x,i)=>{const a=porId[x.id],nom=esc(a.n),no=a.ma?' translate="no"':'',di=t=>a.ma?enIdioma(t):t;return `<div class="w-linea" data-i="${i}"><img class="w-f" src="${RAIZ}assets/luz/p-${piezaDe(a)}.webp" alt="" width="480" height="480" loading="lazy">${a.s||a.cs?`<a class="w-n"${no} href="${RAIZ}calorias/${a.s||a.cs}/">${esc(mayus(a.n))}</a>`:`<span class="w-n"${no}>${esc(mayus(a.n))}</span>`}
       <div class="w-cant"><small class="w-que${a.ma?' notranslate':''}">${esc(medida(a,x.g))}</small><button type="button" class="w-paso" data-d="-1"${no} aria-label="${di('Menos')} ${nom}">−</button><input class="w-in" type="text" inputmode="decimal" autocomplete="off" value="${String(x.g/pesa(a)).replace('.',n1(.5)[1])}" ${no} aria-label="${di(a.x?'Unidades de':'Gramos de')} ${nom}"><span class="w-g" aria-hidden="true">${ud(a)}</span><button type="button" class="w-paso" data-d="1"${no} aria-label="${di('Más')} ${nom}">+</button></div>
       <output>${n0(a.k*x.g/100)} <small>kcal</small></output><button class="w-x" type="button"${no} aria-label="${di('Quitar')} ${nom}">×</button></div>`};
   const pinta=()=>{L.innerHTML=plato.map(linea).join('');pintaTotal();pintaCambios()};
@@ -601,10 +601,16 @@ function wDeporte(el){
   s.addEventListener('change',()=>pon(s.selectedIndex));f.forEach((b,k)=>b.addEventListener('click',()=>pon(s.selectedIndex+(k?1:-1))));
   [...u.children].forEach((li,k)=>li.addEventListener('click',()=>pon(k)));pon(Math.max(0,s.selectedIndex));
 }
+/* en el móvil, un listado largo enseña doce y se abre entero al pedirlo; los enlaces están siempre en la página */
+function acorta(raiz){
+  $$('.s-rejilla',raiz).forEach(r=>{if(r.dataset.corta||r.children.length<17)return;r.dataset.corta='si';
+    const b=document.createElement('button');b.type='button';b.className='btn btn-sec s-mas';b.textContent='Ver más';r.after(b);
+    b.addEventListener('click',()=>{r.dataset.corta='no';b.hidden=true;r.children[12].focus({preventScroll:true})})})}
 const W={deporte:wDeporte,rutina:wRutina,gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza,rm:wRm,perfil:wPerfil};
 function montar(raiz=document){
   $$('[data-w]',raiz).forEach(el=>{if(el.dataset.listo)return;el.dataset.listo='1';el.classList.add('w');W[el.dataset.w]&&W[el.dataset.w](el)});
   $$('[data-filtra]',raiz).forEach(i=>{if(i.dataset.listo)return;i.dataset.listo='1';wFiltro(i)});
+  if(raiz===document)acorta(raiz);
 }
 window.NefralisSitio={cadenaDe,marcas,buscaMarca,deMarca,MK,DE_MARCA,plano,leerNecesidad,necTxt,guardaNecesidad,montar,datos:cargar,nivelDe,leerComida,parecida,buscaAl,esComida,raices,gramosDe,racion,unidadDe};
 

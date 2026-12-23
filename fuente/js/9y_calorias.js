@@ -3,7 +3,7 @@
    de comida rápida (cadenas.json) y el supermercado (super.json y super2.json); los dos últimos los carga sitio.js cuando se abren.
    Se filtra por grupo o por cadena, se ordena por lo que se busque y tiene su propio campo.
    El botón + lo añade a la comida (evento nef-plato, lo escucha sitio.js); «Ver los N en la tabla» llega con nef-plato-busca. */
-const EXPL={d:null,fu:'al',q:'',gr:'',orden:'comun',ver:12,montado:false,ma:{}};
+const EXPL={d:null,fu:'al',q:'',gr:'',orden:'comun',ver:FILAS,montado:false,ma:{}};
 const EXPL_FU=[['al','Alimentos'],['cad','Restaurantes'],['super','Supermercado']];
 /* [clave, texto, orden, filtro, columna que destaca]; v = {k,p,h,g} de lo que enseña la fila */
 const EXPL_ORDEN=[
@@ -72,7 +72,7 @@ function pintarExpl(){
   const resto=l.length-EXPL.ver,mas=$('#exMas');mas.hidden=resto<=0;if(resto>0)mas.textContent=`Ver ${Math.min(24,resto)} más`;
 }
 function abrirCatalogo(fu){
-  EXPL.fu=fu;EXPL.gr='';EXPL.ver=12;pintarExpl();if(fu==='al')return;
+  EXPL.fu=fu;EXPL.gr='';EXPL.ver=FILAS;pintarExpl();if(fu==='al')return;
   const S=NefralisSitio,falla=()=>{if(EXPL.fu===fu)$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los productos. Recarga la página.</li>'};
   if(fu==='cad')S.marcas('cadenas').then(pintarExpl).catch(falla);else S.marcas('super').then(()=>{pintarExpl();return S.marcas('super2')}).then(pintarExpl).catch(falla)}
 function montarExpl(){
@@ -91,14 +91,14 @@ function montarExpl(){
   pintarExpl();
   NefralisSitio.datos().then(D=>{/* sin grupo elegido, lo más corriente de cada uno por turnos: pollo, salmón, huevo, leche, arroz… */const n={};EXPL.d=D.al.map(a=>({...a,i:(n[a.gr]=(n[a.gr]||0)+1)*20+EXPL_GRUPOS.findIndex(g=>g[0]===a.gr)}));pintarExpl()})
     .catch(()=>{$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
-  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>{EXPL.q=v;EXPL.ver=12;pintarExpl()},EXPL.fu==='super'?180:60)});
+  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>{EXPL.q=v;EXPL.ver=FILAS;pintarExpl()},EXPL.fu==='super'?180:60)});
   $('#exMas').addEventListener('click',()=>{EXPL.ver+=24;pintarExpl()});
   let kcal=0;addEventListener('nef-plato-total',e=>{kcal=e.detail.k});
   caja.addEventListener('click',e=>{
-    if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';$('#exQ').value='';if(EXPL.orden==='ppk')EXPL.orden='comun';EXPL.ver=12;pintarExpl();return}
+    if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';$('#exQ').value='';if(EXPL.orden==='ppk')EXPL.orden='comun';EXPL.ver=FILAS;pintarExpl();return}
     const fu=e.target.closest('[data-fu]');if(fu){if(fu.dataset.fu!==EXPL.fu)abrirCatalogo(fu.dataset.fu);return}
-    const o=e.target.closest('[data-o]');if(o){EXPL.orden=EXPL.orden===o.dataset.o?'comun':o.dataset.o;EXPL.ver=12;pintarExpl();return}
-    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=12;pintarExpl();c0(g.dataset.fr);return}
+    const o=e.target.closest('[data-o]');if(o){EXPL.orden=EXPL.orden===o.dataset.o?'comun':o.dataset.o;EXPL.ver=FILAS;pintarExpl();return}
+    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=FILAS;pintarExpl();c0(g.dataset.fr);return}
     const b=e.target.closest('[data-add]');if(!b)return;const v=deMarcas()&&EXPL.ma.pos.get(b.dataset.add),a=v?NefralisSitio.deMarca(v.f,v.j):EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
     dispatchEvent(new CustomEvent('nef-plato',{detail:v?{a}:{id:a.id}}));
     b.classList.add('hecho');setTimeout(()=>b.classList.remove('hecho'),900);

@@ -1,6 +1,7 @@
 /* ═════════════ Núcleo: utilidades, datos, apariencia, navegación, guardado ═════════════ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FILAS=matchMedia('(max-width:800px)').matches?8:12;   // lo que enseña una lista antes de «Ver más»
 // ancho de una gráfica: en el móvil se dibuja a su tamaño real y la letra no encoge
 const anchoGraf=max=>Math.min(max,Math.max(280,innerWidth-40));
 const tapada=()=>{const c=document.documentElement.classList;return c.contains('umbral-viva')&&!c.contains('umbral-posa')};   // mientras se ve la intro no se anima nada debajo: la portada arranca cuando la marca llega a su sitio

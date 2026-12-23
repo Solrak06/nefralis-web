@@ -128,6 +128,7 @@ window.__NEF_DATOS={frases:{"m":[{"id":"MARCO_AURELIO","n":"Marco Aurelio","p":"
 /* ═════════════ Núcleo: utilidades, datos, apariencia, navegación, guardado ═════════════ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FILAS=matchMedia('(max-width:800px)').matches?8:12;   // lo que enseña una lista antes de «Ver más»
 // ancho de una gráfica: en el móvil se dibuja a su tamaño real y la letra no encoge
 const anchoGraf=max=>Math.min(max,Math.max(280,innerWidth-40));
 const tapada=()=>{const c=document.documentElement.classList;return c.contains('umbral-viva')&&!c.contains('umbral-posa')};   // mientras se ve la intro no se anima nada debajo: la portada arranca cuando la marca llega a su sitio
@@ -3525,7 +3526,7 @@ function alternarFav(id){E.fav=E.fav||[];const i=E.fav.indexOf(id);if(i>=0)E.fav
 
 /* Todo sale de lo que se escribe: «espalda», «press banca», «piernas en casa con mancuernas». Las zonas, la estatua y otras
    pantallas escriben en el campo; el material y el orden solo afinan. */
-const fEj={q:'',eq:'',mat:'',max:12};
+const fEj={q:'',eq:'',mat:'',max:FILAS};
 const TODOS_EJ=[...CAT,...Object.values(CATID).filter(e=>e.box)];
 let caraMapa='',luzEj={};
 /* sin nada escrito, el pecho y la espalda encendidos: se entiende que la estatua contesta */
@@ -3547,7 +3548,7 @@ const MAT_EJ=[['bw','Sin material','esterilla'],['MANCUERNAS','Mancuernas','manc
 $('#ejMat').innerHTML=losas(MAT_EJ,'','Material','tira')+['‹','›'].map((f,i)=>`<button type="button" class="pasa" data-pasa="${i?1:-1}" aria-label="${i?'Más materiales':'Materiales anteriores'}">${f}</button>`).join('');
 {const caja=$('#mapaFiltroSvg'),listo=()=>encenderMapa(caja);caja.addEventListener('pointerenter',listo);caja.addEventListener('focusin',listo)}
 {const u=$('#ejMat .losas'),ve=()=>{$('#ejMat').classList.toggle('ini',u.scrollLeft<8);$('#ejMat').classList.toggle('fin',u.scrollLeft+u.clientWidth>u.scrollWidth-8)};u.addEventListener('scroll',ve,{passive:true});ve()}
-$('#ejMat').onclick=e=>{const p=e.target.closest('[data-pasa]');if(p){$('#ejMat .losas').scrollBy({left:p.dataset.pasa*408,behavior:reducido?'auto':'smooth'});return}const v=e.target.closest('[data-fr]')?.dataset.fr;if(!v)return;const ya=(fEj.mat||fEj.eq)===v;fEj.mat=!ya&&v==='bw'?v:'';fEj.eq=!ya&&v!=='bw'?v:'';fEj.max=12;pintarBiblioteca()};
+$('#ejMat').onclick=e=>{const p=e.target.closest('[data-pasa]');if(p){$('#ejMat .losas').scrollBy({left:p.dataset.pasa*408,behavior:reducido?'auto':'smooth'});return}const v=e.target.closest('[data-fr]')?.dataset.fr;if(!v)return;const ya=(fEj.mat||fEj.eq)===v;fEj.mat=!ya&&v==='bw'?v:'';fEj.eq=!ya&&v!=='bw'?v:'';fEj.max=FILAS;pintarBiblioteca()};
 $('#btnMasEj').onclick=()=>{fEj.max+=24;pintarBiblioteca()};
 $('#rejillaEj').onclick=e=>{const q=e.target.closest('[data-quitar]');if(q){quitarFiltroEj(q.dataset.quitar);return}const h=e.target.closest('[data-rutina]');if(h){location.hash='rutinas='+encodeURIComponent(h.dataset.rutina);return}const b=e.target.closest('[data-id]');if(b)abrirFicha(b.dataset.id)};
 /* ───────── buscar un ejercicio: se escribe, se elige (o Intro) y la página baja sola a su detalle ─────────
@@ -3570,7 +3571,7 @@ function sugiereEj(){
 const bajaEj=s=>{const i=$('#buscaEj');quitaSugEj();i.blur();setTimeout(()=>bajarA(s),matchMedia('(pointer:coarse)').matches?160:40)};
 const irListaEj=()=>bajaEj('#ejTodos');
 function eligeEj(o){if(!o)return;if(o.ver){irListaEj();return}
-  const i=$('#buscaEj'),M=o.marca,e=M?M.e:o.e;ejUno=M&&!M.resto?'':e.id;if(!M)i.value=enIdioma(e.n);ponIr();fEj.q='';fEj.max=12;pintarBiblioteca();
+  const i=$('#buscaEj'),M=o.marca,e=M?M.e:o.e;ejUno=M&&!M.resto?'':e.id;if(!M)i.value=enIdioma(e.n);ponIr();fEj.q='';fEj.max=FILAS;pintarBiblioteca();
   if(M||nivelable(e))dispatchEvent(new CustomEvent('nef-marca',{detail:M?{id:e.id,kg:M.kg,reps:M.reps}:{id:e.id}}));
   bajaEj(M?'#ejFuerzaSitio':'#ejDet')}
 const ponIr=()=>{const i=$('#buscaEj');$('#ejX').hidden=!i.value;$('#ejIr').hidden=!i.value.trim()};
@@ -3633,7 +3634,7 @@ $('#ejDet').onclick=ev=>{const a=ev.target.closest('[data-eu]');if(!a)return;if(
   $('#ejX').onclick=()=>{ejUno='';buscarEj('');quitaSugEj();i.focus()}}
 /* escribe en el campo (salvo que ya lo esté haciendo la persona) y enseña el resultado */
 function buscarEj(q,escribe=true){
-  fEj.q=q;fEj.max=12;const i=$('#buscaEj');if(escribe)i.value=q;ejUno='';ponIr();pintarBiblioteca()}
+  fEj.q=q;fEj.max=FILAS;const i=$('#buscaEj');if(escribe)i.value=q;ejUno='';ponIr();pintarBiblioteca()}
 /* otras pantallas (el asistente, el editor de rutinas) piden un músculo por su nombre */
 function filtrarMusculo(m){fEj.eq=fEj.mat='';buscarEj(m?enIdioma(m):'');if(vistaActual!=='ejercicios')location.hash='ejercicios'}
 enlazarMapa($('#mapaFiltroSvg'),m=>{const ya=leerBusqueda(fEj.q).solo===m;buscarEj(ya?'':enIdioma(m));if(ya)quitaSugEj();else sugiereEj()});
@@ -3735,7 +3736,7 @@ function htmlSinResultadosEj(){
   return`<div class="ej-vacio"><p><b>No encuentro «${esc(fEj.q.trim())}».</b> Prueba con el nombre del ejercicio o con la parte del cuerpo: «pecho», «sentadilla», «espalda en casa».</p>
     ${a.length?`<div class="ej-vacio-btns">${a.map(x=>`<button type="button" class="ej-quitar" data-quitar="${x.k}">Quitar ${x.t}<small>${x.n} ${x.n===1?'ejercicio':'ejercicios'}</small></button>`).join('')}</div>`:''}</div>`;
 }
-function quitarFiltroEj(k){fEj[k]='';fEj.max=12;pintarBiblioteca()}
+function quitarFiltroEj(k){fEj[k]='';fEj.max=FILAS;pintarBiblioteca()}
 const ZONAS_EJ=['En casa','Pecho','Espalda','Hombros','Brazos','Abdomen','Glúteos','Piernas','Cardio','Boxeo'];
 function pintarBiblioteca(){
   marcaLosas($('#ejMat .losas'),fEj.mat||fEj.eq);
@@ -4191,7 +4192,7 @@ if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
- {v:'11.0',f:'23 de diciembre de 2026',t:'Busca y baja al detalle',p:['Calorías, Ejercicios y Rutinas abren con una sola pregunta. Pulsa Intro y la página baja sola a lo que has buscado.','Cada comida, ejercicio y rutina enseña mucho más: su figura, los músculos, cómo progresar y con qué cambiarlo.','Nefralis for Athletes: pasas de un deporte a otro con las flechas y una barra te lleva a cada apartado.']},
+ {v:'11.0',f:'23 de diciembre de 2026',t:'Busca y baja al detalle',p:['Calorías, Ejercicios y Rutinas abren con una sola pregunta. Pulsa Intro y la página baja sola a lo que has buscado.','Cada comida, ejercicio y rutina enseña mucho más: su figura, los músculos, cómo progresar y con qué cambiarlo.','Nefralis for Athletes: pasas de un deporte a otro con las flechas y una barra te lleva a cada apartado.','En el móvil, los días, las alternativas y las plantillas se pasan con el dedo.']},
  {v:'10.2',f:'23 de diciembre de 2026',t:'También lo que comes fuera',p:['Calorías busca ya 1.264 productos de 17 cadenas, como McDonald’s, Burger King o KFC, y más de 77.000 de supermercado.','Cada cadena tiene su página, con calorías y macros por unidad.','La tabla de alimentos se ordena por proteína, por calorías o por la proteína que da cada caloría.','M:Calorías, Ejercicios y Rutinas empiezan con un buscador y nada más. Todo lo demás está al bajar.','M:Entrenadores y Gimnasios están en el menú.','A:El idioma no cambiaba en algunas pantallas.']},
  {v:'10.1',f:'22 de diciembre de 2026',t:'Escribe y te sale',p:['Calorías: escribe lo que has comido como lo dirías («200 g de pollo, 2 huevos y un plátano») y sale sumado.','Rutinas: di qué buscas («3 días en casa», «empezar a correr», «mi primera dominada») y te la da hecha.','También por zonas («brazos en casa con mancuernas») y con cuidado de lo que te duele: dilo o elígelo en la frase, y lo que molesta no sale.','Envía una rutina por WhatsApp, con un enlace, como imagen o en papel, con huecos para apuntar cuatro semanas.','Ejercicios: un solo buscador que entiende músculo, material y lugar («espalda con gomas»).','Escribe tu marca («press banca 100 x 5») y sale tu nivel. Y si preguntas «cuántas calorías necesito, peso 80 kg y mido 1,75», la calculadora se abre con tus datos.','Los 489 ejercicios de la app explican ya cómo se hacen: preparación, ejecución y errores, cada uno con su material.','2.118 alimentos y platos, casi cuatro veces los que había: cachopo, pad thai, tortilla con cebolla, curry de tofu, café con leche… Los platos caseros enseñan la receta con la que están calculados.','Casi 500 ejercicios más: gomas, TRX, fitball, kettlebell, balón medicinal, saco, pilates, en casa sin material, cardio y estiramientos, todos con cómo se hacen.','Los grupos de alimentos, el material y los tipos de rutina se eligen en losas de mármol, en lugar de en desplegables.','415 rutinas listas (antes 39), cada una con su página, día a día.','Si haces un deporte, pídele su fuerza («fuerza para correr, 2 días en casa»): se ajusta a tu material y a lo que te molesta.','M:Las gráficas se dibujan y las cifras corren hasta su valor.','M:La calculadora diaria empieza vacía: no enseña calorías hasta que pones tus datos.','M:Desde la página de un alimento puedes añadirlo a tu comida.','M:Las rutinas por tiempos dicen cuánto se trabaja y cuánto se descansa.','M:En el editor, quitar un día está junto a su nombre.','A:Las patatas fritas marcaban 158 kcal por 100 g, que es el dato de las de horno. Fritas en aceite son 312.']},
  {v:'10.0',f:'22 de diciembre de 2026',t:'Luz rasante',p:['La web entera, rediseñada: figuras talladas en piedra, una luz que las recorre y los colores de la app.','Cada sección tiene su propia pieza de mármol y la herramienta trabaja sobre ella.','En Ejercicios, la luz cae en el músculo que eliges. En «Tu fuerza», cuanto más fuerte eres, más se enciende.','M:Cada alimento enseña su reparto de proteína, hidratos y grasa en una barra.','M:Una pantalla por herramienta. Pestañas e índices en lugar de secciones plegadas.','Nefralis for Trainers y Nefralis for Gyms tienen su página, presentadas como lo que son: propuestas.','M:Las páginas de alimentos, ejercicios y rutinas comparten diseño con el resto y son mucho más cortas en el móvil.']},
@@ -6387,7 +6388,7 @@ function llevarPedido(tipo,texto,id){
    de comida rápida (cadenas.json) y el supermercado (super.json y super2.json); los dos últimos los carga sitio.js cuando se abren.
    Se filtra por grupo o por cadena, se ordena por lo que se busque y tiene su propio campo.
    El botón + lo añade a la comida (evento nef-plato, lo escucha sitio.js); «Ver los N en la tabla» llega con nef-plato-busca. */
-const EXPL={d:null,fu:'al',q:'',gr:'',orden:'comun',ver:12,montado:false,ma:{}};
+const EXPL={d:null,fu:'al',q:'',gr:'',orden:'comun',ver:FILAS,montado:false,ma:{}};
 const EXPL_FU=[['al','Alimentos'],['cad','Restaurantes'],['super','Supermercado']];
 /* [clave, texto, orden, filtro, columna que destaca]; v = {k,p,h,g} de lo que enseña la fila */
 const EXPL_ORDEN=[
@@ -6456,7 +6457,7 @@ function pintarExpl(){
   const resto=l.length-EXPL.ver,mas=$('#exMas');mas.hidden=resto<=0;if(resto>0)mas.textContent=`Ver ${Math.min(24,resto)} más`;
 }
 function abrirCatalogo(fu){
-  EXPL.fu=fu;EXPL.gr='';EXPL.ver=12;pintarExpl();if(fu==='al')return;
+  EXPL.fu=fu;EXPL.gr='';EXPL.ver=FILAS;pintarExpl();if(fu==='al')return;
   const S=NefralisSitio,falla=()=>{if(EXPL.fu===fu)$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los productos. Recarga la página.</li>'};
   if(fu==='cad')S.marcas('cadenas').then(pintarExpl).catch(falla);else S.marcas('super').then(()=>{pintarExpl();return S.marcas('super2')}).then(pintarExpl).catch(falla)}
 function montarExpl(){
@@ -6475,14 +6476,14 @@ function montarExpl(){
   pintarExpl();
   NefralisSitio.datos().then(D=>{/* sin grupo elegido, lo más corriente de cada uno por turnos: pollo, salmón, huevo, leche, arroz… */const n={};EXPL.d=D.al.map(a=>({...a,i:(n[a.gr]=(n[a.gr]||0)+1)*20+EXPL_GRUPOS.findIndex(g=>g[0]===a.gr)}));pintarExpl()})
     .catch(()=>{$('#exL').innerHTML='<li class="al-vacio">No se han podido cargar los alimentos. Recarga la página.</li>'});
-  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>{EXPL.q=v;EXPL.ver=12;pintarExpl()},EXPL.fu==='super'?180:60)});
+  let t;$('#exQ').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>{EXPL.q=v;EXPL.ver=FILAS;pintarExpl()},EXPL.fu==='super'?180:60)});
   $('#exMas').addEventListener('click',()=>{EXPL.ver+=24;pintarExpl()});
   let kcal=0;addEventListener('nef-plato-total',e=>{kcal=e.detail.k});
   caja.addEventListener('click',e=>{
-    if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';$('#exQ').value='';if(EXPL.orden==='ppk')EXPL.orden='comun';EXPL.ver=12;pintarExpl();return}
+    if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';$('#exQ').value='';if(EXPL.orden==='ppk')EXPL.orden='comun';EXPL.ver=FILAS;pintarExpl();return}
     const fu=e.target.closest('[data-fu]');if(fu){if(fu.dataset.fu!==EXPL.fu)abrirCatalogo(fu.dataset.fu);return}
-    const o=e.target.closest('[data-o]');if(o){EXPL.orden=EXPL.orden===o.dataset.o?'comun':o.dataset.o;EXPL.ver=12;pintarExpl();return}
-    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=12;pintarExpl();c0(g.dataset.fr);return}
+    const o=e.target.closest('[data-o]');if(o){EXPL.orden=EXPL.orden===o.dataset.o?'comun':o.dataset.o;EXPL.ver=FILAS;pintarExpl();return}
+    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=FILAS;pintarExpl();c0(g.dataset.fr);return}
     const b=e.target.closest('[data-add]');if(!b)return;const v=deMarcas()&&EXPL.ma.pos.get(b.dataset.add),a=v?NefralisSitio.deMarca(v.f,v.j):EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
     dispatchEvent(new CustomEvent('nef-plato',{detail:v?{a}:{id:a.id}}));
     b.classList.add('hecho');setTimeout(()=>b.classList.remove('hecho'),900);
@@ -7253,7 +7254,7 @@ alEntrar.atletas=pintarAtletas;
    Como en la web de ImpactWere: al pasar la primera pantalla sale, bajo el menú, una línea con lo que hay en esta y dónde estás.
    Los apartados son los [data-guia] que se ven; cada pantalla pone los suyos y aquí no hay que apuntar nada. */
 const GUIA=$('#guia'),guiaL=$('#guiaL'),GUIA_BUSCA={calorias:'Buscar comida',ejercicios:'Buscar ejercicio',rutinas:'Pedir otra rutina'};
-let guiaS=[],guiaTxt='',guiaAct=-1,guiaRaf=0,guiaVa=0;
+let guiaS=[],guiaTxt='',guiaAct=-1,guiaRaf=0,guiaVa=0,guiaY=0,guiaSube=0,guiaQuiere=0;
 function pintarGuia(){
   const v=$('.vista.activa');guiaS=v?[...v.querySelectorAll('[data-guia]')].filter(s=>!s.closest('[hidden]')):[];
   const hay=guiaS.length>1,txt=hay?guiaS.map(s=>s.dataset.guia).join('|'):'';
@@ -7266,6 +7267,10 @@ function pintarGuia(){
 function mirarGuia(){
   guiaRaf=0;const hay=guiaS.length>1,alto=innerHeight,ve=hay&&guiaS[0].getBoundingClientRect().top<alto*.55;
   if(GUIA.classList.contains('ve')!==ve){GUIA.classList.toggle('ve',ve);GUIA.inert=!ve}
+  /* mientras se baja queda una sola barra; el menú vuelve cuando la persona sube un poco (no cuando sube la página sola) */
+  const y=scrollY,d=y-guiaY,ahora=performance.now(),R=document.documentElement;guiaY=y;
+  if(d>0)guiaSube=0;else if(d<0)guiaSube=ahora-guiaQuiere<1200?guiaSube-d:0;
+  if(!ve||guiaSube>90)R.classList.remove('una-barra');else if(d>0)R.classList.add('una-barra');
   if(!ve||performance.now()<guiaVa)return;   // al pulsar un apartado, la raya va a él y no pasa por los de en medio
   let i=0;guiaS.forEach((s,k)=>{if(s.getBoundingClientRect().top<=Math.max(190,alto*.34))i=k});
   if(scrollY+alto>=document.documentElement.scrollHeight-4)i=guiaS.length-1;
@@ -7277,7 +7282,11 @@ function marcaGuia(i){
     b.setAttribute('aria-current','true');if(guiaL.scrollWidth>guiaL.clientWidth)guiaL.scrollTo({left:l.offsetLeft-guiaL.offsetLeft-(guiaL.clientWidth-l.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
 }
 const pideGuia=()=>{if(!guiaRaf)guiaRaf=requestAnimationFrame(mirarGuia)};
-addEventListener('scroll',pideGuia,{passive:true});addEventListener('resize',pideGuia);
+const quiereSubir=()=>{guiaQuiere=performance.now()};
+addEventListener('wheel',e=>{if(e.deltaY<0)quiereSubir()},{passive:true});addEventListener('keydown',e=>{if(/^(ArrowUp|PageUp|Home)$/.test(e.key)||e.key===' '&&e.shiftKey)quiereSubir()});addEventListener('touchmove',quiereSubir,{passive:true});
+/* la barra de desplazamiento también es de la persona */
+let guiaArr=0;addEventListener('mousedown',e=>{if(e.clientX>=document.documentElement.clientWidth)guiaArr=1});addEventListener('mouseup',()=>{guiaArr=0});
+addEventListener('scroll',()=>{if(guiaArr)quiereSubir();pideGuia()},{passive:true});addEventListener('resize',pideGuia);
 let guiaPide=0;const pideGuiaS=()=>{if(!guiaPide)guiaPide=requestAnimationFrame(()=>{guiaPide=0;pintarGuia()})};
 /* un apartado que aparece, se va o cambia de nombre: la barra se rehace sola */
 const guiaToca=n=>n.nodeType===1&&(!!n.dataset?.guia||!!n.querySelector?.('[data-guia]'));
