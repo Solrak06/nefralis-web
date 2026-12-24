@@ -220,6 +220,30 @@ function descansoTxt(d){
   const r=tLargo;
   if(b-a<=30)return`Descansa ${r(b)} entre serie y serie.`;
   return`Entre serie y serie, descansa ${n>0?`${r(b)} en ${n===1?'el primer ejercicio':`los ${n} primeros ejercicios`} y ${r(a)} en los demás`:`de ${r(a)} a ${r(b)}`}.`}
+/* la estampa de una plantilla: un primer plano de la estatua, con lo que la distingue de las demás encendido.
+   Si va de otra cosa (un deporte, correr, boxeo, kettlebell…), su pieza. Dos seguidas no llevan la misma */
+const PIEZA_PLAN=[[/futbol/,'futbol'],[/padel|tenis/,'tenis'],[/correr|run|maraton|10k|5k/,'running'],[/cicl|bici/,'ciclismo'],[/nata|nadar/,'natacion'],[/basket|baloncesto/,'baloncesto'],[/escalad/,'escalada'],[/voley|voleibol/,'voleibol']];
+const PIEZA_CAT={Kettlebell:'kettlebell','Gomas y TRX':'goma',Calistenia:'anillas','Pilates y yoga':'fitball'};
+/* cara, centro y ancho del encuadre, en los puntos de la estatua (1024 × 1536) */
+const ENCUADRE={Pecho:['frente',505,455,640],Espalda:['espalda',512,480,720],Hombros:['frente',340,420,560],'Bíceps':['frente',700,590,580],'Tríceps':['espalda',330,570,580],'Cuádriceps':['frente',505,1215,640],Femoral:['espalda',512,1235,640],'Glúteos':['espalda',512,985,700],Gemelos:['espalda',512,1320,580],Abdominales:['frente',505,700,660]};
+/* lo que pesa cada músculo en la plantilla media: medido sobre las 415 */
+const MEDIA_VOL={Pecho:.091,Espalda:.138,Hombros:.14,'Bíceps':.086,'Tríceps':.087,'Cuádriceps':.13,Femoral:.073,'Glúteos':.151,Gemelos:.05,Abdominales:.077};
+/* si la plantilla lo dice en su nombre o en su descripción, manda eso */
+const PISTA=[[/glute/,'Glúteos'],[/brazo|biceps/,'Bíceps'],[/triceps/,'Tríceps'],[/hombro/,'Hombros'],[/pecho|empuje/,'Pecho'],[/espalda|dominada|tiron|postura/,'Espalda'],[/abdom|core|lumbar/,'Abdominales'],[/femoral|isquio|peso muerto|cadera/,'Femoral'],[/gemelo|tobillo/,'Gemelos'],[/pierna|sentadilla|rodilla|cuadriceps/,'Cuádriceps']];
+const estampas={};let ultFig=[];
+const fam=k=>k==='Femoral'?'Cuádriceps':k,otraFig=l=>{const x=l.find(k=>!ultFig.includes(fam(k)))||l[0];ultFig=[fam(x),...ultFig].slice(0,2);return x};
+function figPlan(p,x){
+  const mismo=catPlan===p.cat||catIni===p.cat,k=p.id+mismo;if(estampas[k])return estampas[k];
+  const ejs=x.r.dias.flatMap(d=>d.ejs).map(e=>CATID[e.id]).filter(Boolean),cuenta=l=>Object.entries(l.reduce((o,v)=>(o[v]=(o[v]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+  const dep=(p.cat==='Deporte'||p.cat==='Cardio')&&(PIEZA_PLAN.find(([r])=>r.test(norm(p.n)))||[])[1];
+  const pieza=dep||(!mismo&&PIEZA_CAT[p.cat])||((p.cat==='Cardio'||p.cat==='Boxeo')&&otraFig([...cuenta(ejs.map(piezaMat).filter(m=>/^(running|ciclismo|natacion|boxeo|saco)$/.test(m))).slice(0,3),'running']));
+  if(pieza)return estampas[k]=`<div class="plan-fig pz" aria-hidden="true"><img src="assets/${/tenis|baloncesto|escalada|voleibol/.test(pieza)?'sala/mini-':'luz/f/'}${pieza}.webp" alt="" width="240" height="240" loading="lazy"></div>`;
+  let vol=x.a.vol,tot=Object.values(vol).reduce((s,v)=>s+v,0);
+  if(tot<4){vol={};ejs.forEach(e=>{const g=Object.keys(ZONAS_DE_GRUPO).find(g=>ZONAS_DE_GRUPO[g].includes(e.m));if(g)vol[g]=(vol[g]||0)+1});tot=Object.values(vol).reduce((s,v)=>s+v,0)||1}
+  const rel=g=>(vol[g]||0)/tot/MEDIA_VOL[g],l=Object.keys(ENCUADRE).filter(g=>(vol[g]||0)/tot>=.07).sort((a,b)=>rel(b)-rel(a)),pista=s=>PISTA.filter(([r])=>r.test(norm(s))).map(x=>x[1]),dice=[pista(p.n),pista(p.d)].find(x=>x.length),g=otraFig(dice||(l.length?l.filter(m=>rel(m)>=rel(l[0])*.7).slice(0,4):['Espalda']));
+  const [cara,cx,cy,w]=ENCUADRE[g],mas=Math.max(...Object.values(vol)),z=valoresDeGrupos(vol,mas),im=(n,s='',o='')=>`<img src="assets/cuerpo/g/${n}.webp" alt="" loading="lazy"${s?` style="${s}"`:''}${o}>`;
+  const luces=Object.entries(CUERPO[cara]).map(([m,[,l]])=>{const v=ZONAS_DE_GRUPO[g].includes(m)?1:z[m]>.6?.5:0;return v?l.map(([n,X,Y,A,H])=>im(n,`left:${(X/10.24).toFixed(2)}%;top:${(Y/15.36).toFixed(2)}%;width:${(A/10.24).toFixed(2)}%;height:${(H/15.36).toFixed(2)}%;opacity:${v}`)).join(''):''}).join('');
+  return estampas[k]=`<div class="plan-fig" aria-hidden="true"><div class="est-d" style="--k:${(1024/w).toFixed(3)};--cx:${(cx/10.24).toFixed(1)}%;--cy:${(cy/15.36).toFixed(1)}%">${im(cara)}${luces}</div></div>`}
 /* la estatua de un día: encendido lo que trabaja, por la cara donde más trabaja. Un día por tiempos lleva su relieve */
 function figDia(d){
   if(d.tiempos&&d.ejs.every(x=>{const e=CATID[x.id];return!e||e.box||!CARA_DE(e.m)}))return`<img class="relieve" src="assets/luz/m-${d.ejs.some(x=>CATID[x.id]?.box)?'boxeo':'running'}.webp" alt="" width="480" height="480" loading="lazy">`;
@@ -228,8 +252,8 @@ function figDia(d){
 function htmlDiasRutina(r,editable,nivel=3){
   return`<div class="rt-dias" style="--n:${Math.min(r.dias.length,4)}">${r.dias.map((d,i)=>`<article class="rt-dia" style="--i:${i}"><div class="rt-fig" aria-hidden="true">${figDia(d)}</div><header>${editable&&d.dia!=null?`<select data-dia-sem="${i}" aria-label="Día de «${esc(d.nombre)}»">${DIAS_LARGO.map((n,k)=>`<option value="${k}"${k===d.dia?' selected':''}>${n}</option>`).join('')}</select>`:d.dia!=null&&r.dias.length>1?`<span>${DIAS_LARGO[d.dia]}</span>`:''}<h3 aria-level="${nivel}">${esc(d.nombre)}</h3></header>
     <ol>${d.ejs.map(x=>{const e=CATID[x.id]||{n:x.id};return`<li><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button><span>${d.tiempos?rondasTxt(x)+(x.series>1&&x.desc>=15?`<small>${tLargo(x.desc)} de pausa</small>`:''):repsTxt(x)}</span></li>`}).join('')}</ol><p>≈ ${minutosDia(d)} min${d.tiempos?'':`. <span>${descansoTxt(d)}</span>`}</p></article>`).join('')}</div>`}
-const filaPlan=(p,x,h)=>`<article class="plan" data-p="${p.id}"><div><h${h}><button type="button" data-a="ver">${esc(p.n)}</button></h${h}><p>${esc(p.d)}</p></div>
-  <div>${semanaPlan(x.r)}<div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span></div></div><button class="btn btn-sec" type="button" data-a="cargar">Usar</button></article>`;
+const filaPlan=(p,x,h,por)=>`<article class="plan" data-p="${p.id}">${figPlan(p,x)}<h3 aria-level="${h}"><button type="button" data-a="ver">${esc(p.n)}</button></h3><p>${por||esc(p.d)}</p>
+  ${semanaPlan(x.r)}<div class="plan-pie"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><button class="btn btn-sec" type="button" data-a="cargar">Usar</button></div></article>`;
 /* las series de cada músculo a la semana, sobre la franja recomendada para quien entrena así (la misma cuenta que el editor) */
 const barrasVol=(cfg,a)=>GRUPOS.map(g=>{const v=a.vol[g],[lo,hi]=rangoGrupo(cfg,g),max=Math.max(hi*1.4,24),est=v<lo?'bajo':v>hi?'alto':'';
   return `<div class="vol"><span>${g}</span><span class="pista"><span class="rango" style="left:${lo/max*100}%;width:${(hi-lo)/max*100}%"></span><span class="relleno ${est}" style="width:${Math.min(v/max,1)*100}%"></span></span><b>${fmt(v,v%1?1:0)}</b></div>`}).join('');
@@ -268,7 +292,7 @@ function abrirPasos(){E.asistente=Object.assign({},CFG_DEF,cfgPedido(),{paso:0})
 let catIni='';   /* el tipo elegido en las losas de la primera pantalla */
 function pintarParecidas(){
   const s=$('#rtPlan');if(!s)return;const hay=hayPedido(),c=cfgPedido();s.hidden=!!c.embarazo;
-  const l=hay?planesParecidos(c,pedido).filter(x=>(x.p.cat!=='Boxeo'||/bo[xk]/i.test(pedido))&&x.p.id!==(rutPedida&&rutPedida.origen&&PLANES.find(p=>p.n===rutPedida.nombre)?.id)).slice(0,4):catIni?PLANES.map(p=>({p,x:datosPlan(p)})).filter(({p,x})=>deCat(p,x,catIni)).slice(0,6):['w_inicio','w_ul4','w_manc3','w_gluteo3','w_bw','a_boxeo_iniciacion'].map(id=>PLANES.find(p=>p.id===id)).filter(Boolean).map(p=>({p,x:datosPlan(p)}));
+  const l=hay?planesParecidos(c,pedido).filter(x=>(x.p.cat!=='Boxeo'||/bo[xk]/i.test(pedido))&&x.p.id!==(rutPedida&&rutPedida.origen&&PLANES.find(p=>p.n===rutPedida.nombre)?.id)).slice(0,3):catIni?PLANES.map(p=>({p,x:datosPlan(p)})).filter(({p,x})=>deCat(p,x,catIni)).slice(0,6):['w_inicio','w_ul4','w_manc3','w_gluteo3','w_bw','a_boxeo_iniciacion'].map(id=>PLANES.find(p=>p.id===id)).filter(Boolean).map(p=>({p,x:datosPlan(p)}));
   $('#h-plan').textContent=hay?'Plantillas parecidas':'Plantillas';
   $('.planes',s).innerHTML=l.map(({p,x})=>filaPlan(p,x,3)).join('');
   const f=$('.losas',s);f.hidden=hay;marcaLosas(f,catIni);

@@ -24,11 +24,7 @@ function pintarPlanes(){
      <label class="al-orden"><span class="s-salto">Duración</span><select id="pDur">${op(0,'Duración',!fPlan.dur)}${[45,60,75,90].map(n=>op(n,`Hasta ${n} min`,fPlan.dur===n)).join('')}</select></label>
     </div>
    <p class="resultados-n" style="margin-top:20px">${l.length} ${l.length===1?'plan':'planes'}${fPlan.dias||fPlan.dur||q||catPlan!=='Todos'?' · <button class="link-btn" type="button" data-a="limpiar">Quitar filtros</button>':''}</p>
-   <div class="planes">${l.slice(0,maxPlan).map(([p,x],i)=>`<article class="plan" data-p="${p.id}">
-      <div><h3 aria-level="2"><button type="button" data-a="ver">${esc(p.n)}</button></h3><p>${esc(p.d)}</p></div>
-      <div>${semanaPlan(x.r)}<div class="plan-cifras"><span><b>${x.dias}</b> ${x.dias===1?'día':'días'}</span><span><b>≈ ${x.min}</b> min</span><span><b>${x.a.series}</b> series/sem</span></div><div class="plan-cab">${cat===p.cat?'':p.cat+' · '}${NIV[x.nivel]}</div></div>
-      <button class="btn btn-sec" type="button" data-a="cargar">Usar</button>
-     </article>`).join('')||'<div class="tarjeta vacio"><h3 aria-level="2">Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
+   <div class="planes">${l.slice(0,maxPlan).map(([p,x])=>filaPlan(p,x,2)).join('')||'<div class="tarjeta vacio"><h3 aria-level="2">Ningún plan con esos filtros</h3><p>Quita algún filtro o crea el tuyo.</p><button class="btn btn-pri" type="button" data-a="crear">Crear mi rutina</button></div>'}</div>${l.length>maxPlan?`<div class="al-pie"><span></span><button class="btn btn-sec" type="button" data-mas-planes>Ver ${l.length-maxPlan} más</button></div>`:''}`;
   if(antes){$('#pLosas').append(antes);marcaLosas(antes,cat)}
   let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
   RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;pintarPlanes()};
@@ -49,21 +45,24 @@ function cargarPlan(pl){
 }
 function verPlan(pl){
   const {r,a,dias,min,ejs}=datosPlan(pl);
-  const c=abrirDialogo({titulo:esc(pl.n),ancho:'900px',cuerpo:`
-    <p class="tenue">${esc(pl.d)}</p>
-    <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><b>${dias}</b><span>${dias===1?'día':'días'}</span></div><div><b>≈ ${min}</b><span>min por sesión</span></div><div><b>${a.series}</b><span>series / semana</span></div><div><b>${ejs}</b><span>ejercicios</span></div></div>
-    <div class="plan-ficha">
-     <div><span class="sub">Semana sugerida</span><div class="ts-semana mini" style="margin-top:12px">${DIAS_SEM.map((d,i)=>{const dd=r.dias.find(x=>x.dia===i);return `<div class="${dd?'d-plan d-hecho':''}"><span>${d}</span><i></i><small>${dd?esc(dd.nombre.split(' ')[0]):''}</small></div>`}).join('')}</div>
-      <span class="sub" style="margin-top:18px">Músculos que trabaja</span>${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div>
-     <div class="plan-dias-lista">${r.dias.map(d=>`<div class="tarjeta" ><div class="dia-cab"><b>${esc(d.nombre)}</b>${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="meta num">≈ ${minutosDia(d)} min</span></div>
-      ${d.ejs.map(x=>{const e=CATID[x.id]||{};return `<div class="ej-min"><img src="${icono(e.m)}" alt="" width="44" height="44"><div><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button>${e.propio?' <span class="rol">Propio</span>':''}<br><small class="tenue">${d.tiempos?`${rondasTxt(x)}${x.series>1&&x.desc?` · ${tLargo(x.desc)} de pausa`:''}`:`${x.series} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''} · RIR ${x.rir}`}</small></div></div>`}).join('')}</div>`).join('')}</div>
-    </div>
+  const c=abrirDialogo({titulo:esc(pl.n),ancho:'1080px',cuerpo:`
+    <div class="vp"><div class="atl-fig vp-fig" aria-hidden="true">${estatua('frente',{toca:false,t:'g'})}${estatua('espalda',{toca:false,t:'g'})}<img src="assets/luz/f/running.webp" alt="" width="300" height="300"></div>
+     <div class="vp-t"><p class="vp-d">${esc(pl.d)}</p>
+      <p class="vp-n"><span><b>${dias}</b> ${dias===1?'día':'días'}</span><span><b>≈ ${min}</b> min</span><span><b>${ejs}</b> ejercicios</span></p>
+      <div class="atl-dias">${r.dias.length>1?`<div class="carril vp-dias" role="radiogroup" aria-label="Día">${r.dias.map((d,i)=>`<button type="button" role="radio" data-v="${i}" aria-checked="${!i}" tabindex="${i?-1:0}">${d.dia!=null?`<small>${DIAS_LARGO[d.dia]}</small>`:''}${esc(d.nombre)}</button>`).join('')}</div>`:`<h3>${esc(r.dias[0].nombre)}</h3>`}<div id="vpDia"></div></div></div></div>
     ${fichaPlantilla(pl,r)}
     ${pl.app?'<p class="nota">Esta plantilla ya existe dentro de la app (Rutinas → Plantillas). Aquí puedes ajustarla antes de pasarla.</p>':''}`,
     pie:`<button class="btn btn-sec btn-peq" type="button" id="vpImg">Imagen</button><button class="btn btn-sec btn-peq" type="button" id="vpApp">${svg('copiar',2)}A la app</button><button class="btn btn-pri btn-peq" type="button" id="vpUsar">Usar este plan</button>`});
   $('#vpUsar',c).onclick=()=>{cerrarDialogo();cargarPlan(pl)};$('#vpApp',c).onclick=()=>pasarAApp(r);
   $('#vpImg',c).onclick=()=>{toast('Preparando la imagen…');tarjetaRutina(r).then(cv=>compartirImagen(cv,'nefralis-plan.png'))};
-  c.querySelectorAll('[data-ficha]').forEach(b=>b.onclick=()=>abrirFicha(b.dataset.ficha));
+  /* un día a la vez: la lista cambia y la estatua enciende lo suyo; al pasar por un ejercicio, solo lo de ese ejercicio */
+  const fig=$('.vp-fig',c),pon=i=>{const d=r.dias[i],sin=d.ejs.every(x=>{const e=CATID[x.id];return!e||e.box||!CARA_DE(e.m)});
+    $('#vpDia',c).innerHTML=`<ol>${d.ejs.map(x=>{const e=CATID[x.id]||{n:x.id};return`<li data-e="${x.id}"><img src="assets/luz/f/${e.n&&e.m?piezaMat(e):'fuerza'}.webp" alt="" width="56" height="56"><div><button type="button" class="link-ej" data-ficha="${x.id}">${esc(e.n)}</button>${e.m?`<small>${esc(e.m)}</small>`:''}</div><span>${d.tiempos?rondasTxt(x):repsTxt(x)}</span></li>`}).join('')}</ol><p>≈ ${minutosDia(d)} min. ${d.tiempos?'':descansoTxt(d)}</p>`;
+    fig.classList.toggle('pieza-sola',sin);if(sin)$('img',fig).src=`assets/luz/f/${d.ejs.some(x=>CATID[x.id]?.box)?'boxeo':'running'}.webp`;else encenderFig(fig,d.ejs)};
+  let dia=0,uno='';pon(0);
+  c.onclick=e=>{const f=e.target.closest('[data-ficha]');if(f){abrirFicha(f.dataset.ficha);return}
+    const o=e.target.closest('.vp-dias [data-v]');if(!o)return;dia=+o.dataset.v;$$('[data-v]',o.parentNode).forEach(x=>{x.setAttribute('aria-checked',x===o);x.tabIndex=x===o?0:-1});pon(dia)};
+  const l=$('#vpDia',c);l.addEventListener('pointerover',e=>{const x=e.pointerType==='mouse'&&e.target.closest('li[data-e]');if(x&&uno!==x.dataset.e){uno=x.dataset.e;encenderFig(fig,[uno])}});l.addEventListener('pointerleave',()=>{if(uno){uno='';encenderFig(fig,r.dias[dia].ejs)}});
 }
 
 /* v6.5 · Dosier §13, «Rutinas de creadores»: «autor identificado, fecha, material y revisión de contenido… Compartir

@@ -89,8 +89,9 @@ function ponSala(){
   /* las de al lado, pedidas ya: al pasar de una a otra no se espera */
   const L=ATL.deportes,i=L.indexOf(d);setTimeout(()=>[1,-1].forEach(k=>{new Image().src=escenaDe(L[(i+k+L.length)%L.length])}),900)}
 /* la estatua del plan: las dos caras en el mismo sitio; se ve la que trabaja y se enciende lo que toca */
-function encenderAtl(ejs){
-  const f=$('#atlFig');if(!f)return;const v={};
+const encenderAtl=ejs=>{const f=$('#atlFig');f&&encenderFig(f,ejs)};
+function encenderFig(f,ejs){
+  const v={};
   ejs.forEach(x=>{const e=CATID[x.id||x];if(e)Object.entries(luzDe(e)).forEach(([z,k])=>{if(CARA_DE(z))v[z]=Math.max(v[z]||0,k)})});
   const suma=c=>Object.keys(CUERPO[c]).reduce((s,m)=>s+(v[m]||0),0),cara=suma('espalda')>suma('frente')*1.05?'espalda':'frente';
   encenderMapa(f);$$('.estatua',f).forEach(s=>s.classList.toggle('ve',s.dataset.cara===cara));
