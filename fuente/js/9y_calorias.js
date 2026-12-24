@@ -98,7 +98,7 @@ function montarExpl(){
     if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';$('#exQ').value='';if(EXPL.orden==='ppk')EXPL.orden='comun';EXPL.ver=FILAS;pintarExpl();return}
     const fu=e.target.closest('[data-fu]');if(fu){if(fu.dataset.fu!==EXPL.fu)abrirCatalogo(fu.dataset.fu);return}
     const o=e.target.closest('[data-o]');if(o){EXPL.orden=EXPL.orden===o.dataset.o?'comun':o.dataset.o;EXPL.ver=FILAS;pintarExpl();return}
-    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=FILAS;pintarExpl();c0(g.dataset.fr);return}
+    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=FILAS;pintarExpl();c0(g.dataset.fr);if(EXPL.gr)bajaA($('#exTabla'));return}
     const b=e.target.closest('[data-add]');if(!b)return;const v=deMarcas()&&EXPL.ma.pos.get(b.dataset.add),a=v?NefralisSitio.deMarca(v.f,v.j):EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
     dispatchEvent(new CustomEvent('nef-plato',{detail:v?{a}:{id:a.id}}));
     b.classList.add('hecho');setTimeout(()=>b.classList.remove('hecho'),900);

@@ -154,6 +154,8 @@ const icono=m=>`assets/musculos/${ICONO[m]||'pecho'}.webp`;
 const losas=(l,sel,nom,cl='')=>`<ul class="metopas losas${cl?' '+cl:''}${sel?' con':''}" aria-label="${nom}">${l.map(([v,t,f])=>`<li${v===sel?' class="tuyo"':''}><button type="button" data-fr="${v}" aria-pressed="${v===sel}"><img src="assets/luz/f/${f}.webp" alt="" width="300" height="300" loading="lazy"><b>${t}</b></button></li>`).join('')}</ul>`;
 /* al elegir solo cambian las marcas: las imágenes no se vuelven a pintar */
 const marcaLosas=(ul,sel)=>{if(!ul)return;ul.classList.toggle('con',!!sel);ul.querySelectorAll('[data-fr]').forEach(b=>{const si=b.dataset.fr===sel;b.setAttribute('aria-pressed',si);b.parentNode.classList.toggle('tuyo',si)})};
+/* en el móvil las categorías llenan la pantalla: al elegir una, la página baja a lo que ha salido, que si no parece que no pasa nada */
+const bajaA=e=>{if(e&&innerWidth<801&&e.getBoundingClientRect().top>innerHeight*.5)e.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})};
 /* un texto de la web en el idioma elegido (assets/i18n.js) */
 const enIdioma=s=>window.__nefTr?window.__nefTr(String(s)):String(s);
 const MATERIAL={BARRA:'Barra',MANCUERNAS:'Mancuernas',POLEA:'Polea',MAQUINA:'Máquina',MULTIPOWER:'Multipower',KETTLEBELL:'Kettlebell',PESO_CORPORAL:'Peso corporal',OTRO:'Otro'};
@@ -2557,7 +2559,7 @@ function pintarEditor({r,nueva}){
      <div class="fila-btns">${botonPegarDia(r)}<button class="btn btn-sec" type="button" data-a="addDia" ${r.dias.length>=7?'disabled':''}>${svg('mas',2)}Añadir día</button><button class="btn btn-sec" type="button" data-a="addDiaT" ${r.dias.length>=7?'disabled':''}>${svg('reloj',2)}Añadir día por tiempos</button></div>
      <p class="nota">Arrastra para reordenar, también entre días.${soloTiempos?'':(novato?'':' RIR son las repeticiones que te guardas antes de no poder más.')+' El eslabón une dos ejercicios seguidos, sin descanso (superserie).'}</p>
     </div>
-    <aside class="analisis" tabindex="0" aria-label="Análisis de la rutina">
+    <aside class="analisis" aria-label="Análisis de la rutina">
      <div class="an-parte"><span class="sub">Tu semana</span>
       <div class="semana">${sem}</div>
       <div class="kpis"><div><b>${r.dias.length}</b><span>${r.dias.length===1?'día':'días'}</span></div>${soloTiempos?'':`<div><b>${a.series}</b><span>series / semana</span></div>`}<div><b>≈ ${a.media}</b><span>min por sesión</span></div><div><b>${r.dias.reduce((s,d)=>s+d.ejs.length,0)}</b><span>ejercicios</span></div></div></div>
@@ -3074,7 +3076,7 @@ function pintarPide(){
     else if(s.dataset.diaSem){const c=cfgPedido(),d=[...c.diasSel].sort((a,b)=>a-b),i=+s.dataset.diaSem,v=+s.value,j=d.indexOf(v);if(j>=0)d[j]=d[i];d[i]=v;aMano.dias=c.dias;aMano.diasSel=[...new Set(d)].sort((a,b)=>a-b);guardarLS('pedidoMano',aMano);pintarPedido()}};
   RC().onclick=e=>{
     const f=e.target.closest('[data-ficha]');if(f){abrirFicha(f.dataset.ficha);return}
-    const fr=e.target.closest('[data-fr]');if(fr){catIni=catIni===fr.dataset.fr?'':fr.dataset.fr;pintarParecidas();return}
+    const fr=e.target.closest('[data-fr]');if(fr){catIni=catIni===fr.dataset.fr?'':fr.dataset.fr;pintarParecidas();if(catIni)bajaA($('#rtPlan .planes'));return}
     const mia=e.target.closest('[data-mia]');if(mia){E.activa=mia.dataset.mia;guardar();irSub('entrenar');return}
     const x=e.target.closest('[data-quita]');if(x){const k=x.dataset.quita;ponerPedido(k,cfgPedido()[k].filter(v=>v!==x.dataset.v));return}
     const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -3138,7 +3140,7 @@ function pintarPlanes(){
   let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
   RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;pintarPlanes()};
   RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}
-    const g=e.target.closest('[data-fr]');if(g){catPlan=catPlan===g.dataset.fr?'Todos':g.dataset.fr;guardarLS('catPlan',catPlan);maxPlan=12;pintarPlanes();g.focus({preventScroll:true});return}
+    const g=e.target.closest('[data-fr]');if(g){catPlan=catPlan===g.dataset.fr?'Todos':g.dataset.fr;guardarLS('catPlan',catPlan);maxPlan=12;pintarPlanes();g.focus({preventScroll:true});if(catPlan!=='Todos')bajaA($('.resultados-n',RC()));return}
     const b=e.target.closest('[data-a]');if(!b)return;
     if(b.dataset.a==='limpiar'){Object.assign(fPlan,{dias:0,dur:0,q:''});catPlan='Todos';guardarLS('catPlan',catPlan);pintarPlanes();return}
     if(b.dataset.a==='crear'){irSub('crear');return}
@@ -6521,7 +6523,7 @@ function montarExpl(){
     if(e.target.closest('[data-limpia]')){EXPL.gr='';EXPL.q='';$('#exQ').value='';if(EXPL.orden==='ppk')EXPL.orden='comun';EXPL.ver=FILAS;pintarExpl();return}
     const fu=e.target.closest('[data-fu]');if(fu){if(fu.dataset.fu!==EXPL.fu)abrirCatalogo(fu.dataset.fu);return}
     const o=e.target.closest('[data-o]');if(o){EXPL.orden=EXPL.orden===o.dataset.o?'comun':o.dataset.o;EXPL.ver=FILAS;pintarExpl();return}
-    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=FILAS;pintarExpl();c0(g.dataset.fr);return}
+    const g=e.target.closest('[data-fr]');if(g){EXPL.gr=EXPL.gr===g.dataset.fr?'':g.dataset.fr;EXPL.ver=FILAS;pintarExpl();c0(g.dataset.fr);if(EXPL.gr)bajaA($('#exTabla'));return}
     const b=e.target.closest('[data-add]');if(!b)return;const v=deMarcas()&&EXPL.ma.pos.get(b.dataset.add),a=v?NefralisSitio.deMarca(v.f,v.j):EXPL.d.find(x=>x.id===b.dataset.add);if(!a)return;
     dispatchEvent(new CustomEvent('nef-plato',{detail:v?{a}:{id:a.id}}));
     b.classList.add('hecho');setTimeout(()=>b.classList.remove('hecho'),900);

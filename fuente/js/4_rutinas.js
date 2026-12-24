@@ -185,7 +185,7 @@ function pintarEditor({r,nueva}){
      <div class="fila-btns">${botonPegarDia(r)}<button class="btn btn-sec" type="button" data-a="addDia" ${r.dias.length>=7?'disabled':''}>${svg('mas',2)}Añadir día</button><button class="btn btn-sec" type="button" data-a="addDiaT" ${r.dias.length>=7?'disabled':''}>${svg('reloj',2)}Añadir día por tiempos</button></div>
      <p class="nota">Arrastra para reordenar, también entre días.${soloTiempos?'':(novato?'':' RIR son las repeticiones que te guardas antes de no poder más.')+' El eslabón une dos ejercicios seguidos, sin descanso (superserie).'}</p>
     </div>
-    <aside class="analisis" tabindex="0" aria-label="Análisis de la rutina">
+    <aside class="analisis" aria-label="Análisis de la rutina">
      <div class="an-parte"><span class="sub">Tu semana</span>
       <div class="semana">${sem}</div>
       <div class="kpis"><div><b>${r.dias.length}</b><span>${r.dias.length===1?'día':'días'}</span></div>${soloTiempos?'':`<div><b>${a.series}</b><span>series / semana</span></div>`}<div><b>≈ ${a.media}</b><span>min por sesión</span></div><div><b>${r.dias.reduce((s,d)=>s+d.ejs.length,0)}</b><span>ejercicios</span></div></div></div>

@@ -29,7 +29,7 @@ function pintarPlanes(){
   let t=null;$('#pQ').oninput=e=>{fPlan.q=e.target.value;maxPlan=12;clearTimeout(t);t=setTimeout(()=>{const pos=e.target.selectionStart;pintarPlanes();const i=$('#pQ');i.focus();i.setSelectionRange(pos,pos)},200)};
   RC().onchange=e=>{const id=e.target.id;maxPlan=12;if(id==='pDias')fPlan.dias=+e.target.value;if(id==='pDur')fPlan.dur=+e.target.value;pintarPlanes()};
   RC().onclick=e=>{if(e.target.closest('[data-mas-planes]')){maxPlan+=12;const y=scrollY;pintarPlanes();scrollTo(0,y);return}
-    const g=e.target.closest('[data-fr]');if(g){catPlan=catPlan===g.dataset.fr?'Todos':g.dataset.fr;guardarLS('catPlan',catPlan);maxPlan=12;pintarPlanes();g.focus({preventScroll:true});return}
+    const g=e.target.closest('[data-fr]');if(g){catPlan=catPlan===g.dataset.fr?'Todos':g.dataset.fr;guardarLS('catPlan',catPlan);maxPlan=12;pintarPlanes();g.focus({preventScroll:true});if(catPlan!=='Todos')bajaA($('.resultados-n',RC()));return}
     const b=e.target.closest('[data-a]');if(!b)return;
     if(b.dataset.a==='limpiar'){Object.assign(fPlan,{dias:0,dur:0,q:''});catPlan='Todos';guardarLS('catPlan',catPlan);pintarPlanes();return}
     if(b.dataset.a==='crear'){irSub('crear');return}

@@ -27,6 +27,8 @@ const icono=m=>`assets/musculos/${ICONO[m]||'pecho'}.webp`;
 const losas=(l,sel,nom,cl='')=>`<ul class="metopas losas${cl?' '+cl:''}${sel?' con':''}" aria-label="${nom}">${l.map(([v,t,f])=>`<li${v===sel?' class="tuyo"':''}><button type="button" data-fr="${v}" aria-pressed="${v===sel}"><img src="assets/luz/f/${f}.webp" alt="" width="300" height="300" loading="lazy"><b>${t}</b></button></li>`).join('')}</ul>`;
 /* al elegir solo cambian las marcas: las imágenes no se vuelven a pintar */
 const marcaLosas=(ul,sel)=>{if(!ul)return;ul.classList.toggle('con',!!sel);ul.querySelectorAll('[data-fr]').forEach(b=>{const si=b.dataset.fr===sel;b.setAttribute('aria-pressed',si);b.parentNode.classList.toggle('tuyo',si)})};
+/* en el móvil las categorías llenan la pantalla: al elegir una, la página baja a lo que ha salido, que si no parece que no pasa nada */
+const bajaA=e=>{if(e&&innerWidth<801&&e.getBoundingClientRect().top>innerHeight*.5)e.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})};
 /* un texto de la web en el idioma elegido (assets/i18n.js) */
 const enIdioma=s=>window.__nefTr?window.__nefTr(String(s)):String(s);
 const MATERIAL={BARRA:'Barra',MANCUERNAS:'Mancuernas',POLEA:'Polea',MAQUINA:'Máquina',MULTIPOWER:'Multipower',KETTLEBELL:'Kettlebell',PESO_CORPORAL:'Peso corporal',OTRO:'Otro'};

@@ -311,7 +311,7 @@ function pintarPide(){
     else if(s.dataset.diaSem){const c=cfgPedido(),d=[...c.diasSel].sort((a,b)=>a-b),i=+s.dataset.diaSem,v=+s.value,j=d.indexOf(v);if(j>=0)d[j]=d[i];d[i]=v;aMano.dias=c.dias;aMano.diasSel=[...new Set(d)].sort((a,b)=>a-b);guardarLS('pedidoMano',aMano);pintarPedido()}};
   RC().onclick=e=>{
     const f=e.target.closest('[data-ficha]');if(f){abrirFicha(f.dataset.ficha);return}
-    const fr=e.target.closest('[data-fr]');if(fr){catIni=catIni===fr.dataset.fr?'':fr.dataset.fr;pintarParecidas();return}
+    const fr=e.target.closest('[data-fr]');if(fr){catIni=catIni===fr.dataset.fr?'':fr.dataset.fr;pintarParecidas();if(catIni)bajaA($('#rtPlan .planes'));return}
     const mia=e.target.closest('[data-mia]');if(mia){E.activa=mia.dataset.mia;guardar();irSub('entrenar');return}
     const x=e.target.closest('[data-quita]');if(x){const k=x.dataset.quita;ponerPedido(k,cfgPedido()[k].filter(v=>v!==x.dataset.v));return}
     const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
