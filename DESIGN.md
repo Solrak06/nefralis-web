@@ -1,4 +1,4 @@
-# Nefralis web · sistema de diseño (v10 «Luz rasante», 21/12/2026; «La sala», 22/12/2026; v11 «Como la portada», 23/12/2026)
+# Nefralis web · sistema de diseño (v10 «Luz rasante», 21/12/2026; «La sala», 22/12/2026; v11 «Como la portada», 23/12/2026; v12 «La piedra se toca», 24/12/2026)
 
 Elegida por el usuario entre tres maquetas, con una condición: que se vea como la app. «La sala» la eligió después, también entre
 tres, porque las pantallas interiores se quedaban «demasiado simples» al lado de la portada. Este archivo manda sobre el código.
@@ -8,6 +8,9 @@ La web está tallada en la misma piedra que la app, a oscuras, y **la luz señal
 
 - **Mundo:** una sala de esculturas de noche. Losa de mármol gris, relieve, un foco que se mueve.
 - **Carácter:** sobrio, firme, preciso.
+- **Desde la v12, la interfaz también es piedra:** lo que se pulsa sobresale, el carril por el que corre está hundido y los paneles son losas.
+  El usuario veía «cutre» y «feísimo el navego entre opciones» el texto suelto con rayas sobre negro. La construcción sale de la web de
+  ImpactWere: una escena por sección, menú flotante, selector con pista y tarjetas con la figura dentro.
 - **Referencias:** Teenage Engineering (relieves en una losa), Lusion (un objeto que responde), Le Labo (el objeto, a oscuras y
   grande, al lado del texto), Cereal (aire y poco texto). Y la
   app: `Theme.kt` y sus capturas.
@@ -25,8 +28,8 @@ La web está tallada en la misma piedra que la app, a oscuras, y **la luz señal
 | Bronce: escalones y récords | `--bronce` | `#D9A062` |
 | Raya | `--line` | texto al 11 % |
 
-Proteína, hidratos y grasa llevan los colores de la app, y solo en sus barras y puntos. Ningún degradado de un color a otro. La luz
-es una imagen, no un `gradient`.
+Proteína, hidratos y grasa llevan los colores de la app, y solo en sus barras y puntos. Ningún degradado de un color a otro: los de la piedra
+(`--piedra`, `--losa`) van del mismo gris a un punto más oscuro, como una arista que recibe la luz de arriba. La luz de las figuras es una imagen.
 
 ## Letra
 - **Jost** (OFL, propia en `assets/fuentes/`): titulares y cifras grandes. Tiene las proporciones de las capitales talladas.
@@ -37,9 +40,24 @@ es una imagen, no un `gradient`.
 
 ## Espacio y forma
 - Múltiplos de 4. Dentro de un grupo, 8–24; entre grupos, 40–64; entre secciones, 96–160.
-- Radios: 6 (controles pequeños), 12 (campos, botones y tarjetas, el de la app) y el círculo. Ninguno más.
-- Las listas van en filas con raya, no en tarjetas. Una tarjeta solo existe si se toca entera o si agrupa controles.
+- Radios, siempre por variable y concéntricos (lo de dentro, más cerrado que lo que lo rodea): `--r-peq` 6 (marcas), `--r` 12 (botones y
+  campos, el de la app), `--r-pista` 16 (carriles y campo grande), `--r-barra` 20 (menús y losas del móvil), `--r-losa` 28 (losas) y el círculo.
+- Las listas van en filas con raya **dentro de una losa**; nunca sueltas sobre el fondo. Una tarjeta solo existe si se toca entera o si agrupa controles.
 - Ancho máximo 1240 px; texto, 68 caracteres.
+
+## Las piezas de la interfaz (v12)
+| Pieza | Qué es | Dónde |
+|---|---|---|
+| **Pared** | `muro.webp`, piedra con grano, fija detrás de toda la página: nada flota sobre un negro plano | fondo de la web |
+| **Losa** (`--losa`, `--losa-s`) | panel de piedra pulida: canto claro arriba y sombra debajo. Un panel por asunto | resultados, tablas, cuenta, historial, planes |
+| **Pista** (`--hueco`, `--hundido`) | carril hundido con una pieza que sobresale y **se desliza** hasta la opción elegida | menú, apartados, días, meses, segmentos |
+| **Botón** (`--piedra`, `--canto`) | sobresale; al pulsar se hunde. En cian solo la acción principal de la pantalla | toda la web |
+| **Escena** | figura y texto en la misma composición, sin recuadro | cabeceras, Deportes, La app, Entrenadores, Gimnasios |
+| **Tarjeta con figura** | arriba, la estatua encendida en lo que distingue a esa rutina; abajo, nombre, semana y «Usar» | plantillas de rutina |
+
+- **Una figura nunca enseña el rectángulo de su foto.** O tiene transparencia (la estatua del cuerpo), o se funde multiplicando con la pared, o lleva
+  máscara en los cuatro lados. Se comprueba mirando los bordes a tamaño real, no en miniatura.
+- **La estatua no se repite igual en la misma pantalla**: cambia el encuadre o el músculo encendido.
 
 ## Gesto propio: lo tallado
 - El busto de la portada es un relieve que se ilumina según el cursor (`fuente/js/9zz1_luz.js`, WebGL). Sin WebGL, o con «reducir
@@ -99,8 +117,8 @@ Lo que sale al bajar junta siempre **figura y texto** (`.det-par`), como las esc
 
 - **La barra de apartados** (`.aparta`, `9zz3_guia.js`) sale bajo el menú al pasar la primera pantalla: dice qué hay y dónde estás, y a la derecha lleva de
   vuelta al buscador. Los apartados son los `[data-guia]` que se ven; no hay que apuntarlos en ningún sitio.
-- **Una sola barra.** Al bajar en escritorio el menú se recoge y queda la de apartados; vuelve cuando la persona sube un poco (rueda, teclas o barra de
-  desplazamiento), no cuando sube la página sola. En las pantallas donde se busca, «Entrar» va sin marco: lo único enmarcado es el campo.
+- **Una sola barra.** Al bajar en escritorio el menú deja su sitio a la de apartados, en la misma barra flotante; vuelve cuando la persona sube un poco (rueda,
+  teclas o barra de desplazamiento), no cuando sube la página sola. En las pantallas donde se busca, «Entrar» va sin marco: lo único enmarcado es el campo.
 - **La tira (móvil).** Lo que son iguales entre sí (días, bloques, alternativas, cambios, plantillas) se pasa con el pulgar: uno en pantalla y el siguiente
   asomando 40 px. Lo que se lee seguido (los pasos de un ejercicio) va en vertical. Un listado enseña 8 o 12 filas y «Ver más».
 - **El móvil, de arriba abajo:** nombre, cifra o qué trabaja, y la figura al lado o en su línea; nunca una figura antes del nombre.
@@ -108,6 +126,15 @@ Lo que sale al bajar junta siempre **figura y texto** (`.det-par`), como las esc
 - **En Deportes la barra lleva el selector**: se cambia de deporte desde cualquier punto sin perder el apartado. En la primera pantalla, flechas, lista y el
   friso de figuras hacen lo mismo.
 - La sala (arriba) sigue en las demás pantallas y en las fichas.
+
+## Tableta (801–1100 px)
+Tiene composición propia: ni la de escritorio encogida ni la del móvil estirada.
+- **En vertical, un cartel:** texto y campo arriba, y el relieve entero debajo. **En horizontal**, como el escritorio, con el buscador más estrecho.
+- El menú se ve entero; el botón de la cuenta se queda en su icono. «La app» pasa a dos columnas por debajo de 1220 px.
+
+## El vídeo de presentación
+Vive dentro del arco de piedra y **se puede ver por partes**: se pulsa «Récords» y va a ese momento, y se para al acabar. Está hecho con las mismas figuras,
+con una lámpara que las recorre (`Videos/044_presentacion_luz_rasante`). Cifras, solo de capturas reales. No suena hasta que se pide.
 
 ## Escribir primero
 Calorías, Ejercicios y Rutinas funcionan igual: **un campo, el resultado debajo y lo demás al bajar**. La pregunta es el título
@@ -159,10 +186,11 @@ Calorías, Ejercicios y Rutinas funcionan igual: **un campo, el resultado debajo
 - Con «reducir movimiento», nada se mueve.
 
 ## Marco
-- Cabecera: logo, 5 secciones (Calorías, Ejercicios, Rutinas, Deportes, La app), idioma, buscar y Entrar. Lo demás, en el pie.
-- La misma cabecera, la misma barra inferior y el mismo pie en la web y en las 1.700 páginas sueltas.
-- Nada flota encima del contenido.
+- Cabecera flotante: logo, seis secciones en una pista (Calorías, Ejercicios, Rutinas, Deportes, Entrenadores, Gimnasios) y, a la derecha, La app, idioma, buscar
+  y Entrar. Lo demás, en el pie. En el móvil, barra inferior con la misma pista.
+- La misma cabecera, la misma barra inferior y el mismo pie en la web y en las páginas sueltas.
+- Aparte de la barra, nada flota encima del contenido.
 
 ## No se hace
-Antetítulos, rejillas de tarjetas iguales, etiquetas flotantes sobre el móvil, haces, partículas, brillos, cristal, dos piezas en la misma pantalla, desplegables para
+Texto suelto con rayas sobre negro, figuras con el rectángulo de su foto, rayas de color a un lado, antetítulos, rejillas de tarjetas iguales, etiquetas flotantes sobre el móvil, haces, partículas, brillos, cristal, dos piezas en la misma pantalla, desplegables para
 esconder ruido, cifras de ejemplo presentadas como tuyas, «gratis» o «en Google Play» sin confirmar.

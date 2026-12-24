@@ -23,26 +23,30 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
 .atl-dia+.atl-dia{margin-top:48px}.atl-dia h3{margin:0 0 12px;font-size:var(--t30)}.atl-dia ol{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}.atl-dia li{display:grid;grid-template-columns:minmax(0,1fr) 128px 92px;gap:16px;align-items:center;min-height:56px;border-top:1px solid var(--line)}.atl-dia a{color:var(--fg);font-weight:500;text-decoration:none}.atl-dia a:hover{color:var(--accent)}.atl-dia li>span{color:var(--fg-3);font-size:var(--t14)}.atl-dia li>b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.atl-cuerpo{grid-template-columns:minmax(0,1fr)}}@media(max-width:800px){.atl-dia li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0}.atl-dia li>span{grid-area:2/1}.atl-dia li>b{grid-area:1/2/3/3}}
 /* lo que se lee, a la izquierda; la herramienta, en su panel */
-.s-dos{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:40px 72px;align-items:start}.s-dos>.lado{grid-area:1/2}.s-iz{grid-area:1/1;min-width:0}.s-iz .wrap{padding:0;max-width:none}.s-iz .s-par{grid-template-columns:minmax(0,1fr);gap:20px}.s-iz .s-par>header{position:static}.s-iz>.s-sec:first-child{margin-top:0}.s-iz>.s-sec:first-child .s-par{padding-top:0;border:0}
+.s-dos{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:40px 72px;align-items:start}.s-dos>.lado{grid-area:1/2}.s-iz{grid-area:1/1;min-width:0}.s-iz .wrap{padding:0;max-width:none}.s-iz .s-par{grid-template-columns:minmax(0,1fr);gap:20px}.s-iz .s-par>header{position:static}.s-iz>.s-sec:first-child{margin-top:0}
 .s-iz .s-ancha>h2{font-size:var(--t30)}.s-iz .s-tres{gap:28px 32px}.s-dos .w-fila-act{grid-template-columns:minmax(0,1fr)}.s-dos .w-cifras{grid-template-columns:repeat(3,auto);gap:20px 12px}.s-dos .w-cifra.k{grid-column:1/-1}.s-dos .w-cifra.k b{font-size:var(--t64);line-height:1}.s-dos .w-cifra:not(.k) b{font-size:var(--t22)}.s-dos .w-tit{flex-wrap:wrap;gap:4px 12px}.s-dos [data-w="gramos"] .w-tit span{display:none}.s-dos .w-nivel{grid-template-columns:80px 1fr;gap:16px}.s-dos .w-nivel img{width:80px;height:80px}.s-dos .w-nivel div>b{font-size:var(--t30)}
 
 /* cada sección: el título manda desde la izquierda y se queda a la vista mientras lees */
 .s-sec{margin-top:clamp(48px,6vw,88px)}
-.s-par{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 88px;align-items:start;padding-top:32px;border-top:1px solid var(--line)}
+.s-par{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 72px;align-items:start}
 .s-par>header{position:sticky;top:100px}.s-par>header h2{font-size:var(--t30);line-height:1.15}.s-par>header p{margin-top:12px;color:var(--fg-2)}
 .s-par>div{min-width:0}.s-par>div>h3{margin:44px 0 0;font-size:var(--t22)}.s-par>div>h3:first-child{margin-top:0}.s-par>div>h3+p{margin-top:8px;max-width:64ch;color:var(--fg-2)}
 .s-par h3 span{color:var(--fg-3);font:400 var(--t16)/1 var(--f-sans);letter-spacing:0}
 .s-ancha>h2{margin:0;font-size:var(--t44)}.s-ancha>h2+p{margin-top:12px;max-width:60ch;color:var(--fg-2);font-size:var(--t18)}
-.s-par .preguntas{margin:0;border:0}.s-par .preguntas>div{grid-template-columns:1fr;gap:8px}.s-par .preguntas>div:first-child{padding-top:0;border:0}
+.s-par .preguntas{margin:0}.s-par .preguntas>div{grid-template-columns:1fr;gap:8px}.s-par .preguntas>div:first-child{border:0}
 
 /* texto */
 .s-prosa{display:grid;gap:14px;max-width:66ch;color:var(--fg-2);font-size:var(--t18);line-height:1.6}.s-prosa b{color:var(--fg);font-weight:500}.s-prosa a{text-underline-offset:5px;text-decoration-thickness:1px}.s-prosa a:hover{color:var(--fg)}
-.s-lista{display:grid;margin:0;padding:0;list-style:none}.s-lista li{padding:14px 0;border-top:1px solid var(--line);color:var(--fg-2);font-size:var(--t18);line-height:1.5}
+.s-lista{display:grid;margin:0;padding:0;list-style:none}.s-lista li:first-child{border:0}.s-lista li{padding:14px 0;border-top:1px solid var(--line);color:var(--fg-2);font-size:var(--t18);line-height:1.5}
 .s-par>div>.s-lista:first-child li:first-child{padding-top:0;border:0}
-.s-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 56px;margin-top:32px}.s-tres h3{margin:0 0 12px;font-size:var(--t22)}.s-tres .s-lista li{font-size:var(--t16)}
+.s-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:24px}.s-tres h3{margin:0 0 12px;font-size:var(--t22)}.s-tres .s-lista li{font-size:var(--t16)}
 .nota a{color:var(--fg-2);text-underline-offset:4px}.nota a:hover{color:var(--fg)}
-.s-enlaces{display:flex;flex-wrap:wrap;gap:0 28px;margin:20px 0 0;padding:0;list-style:none}.s-enlaces a{display:inline-block;padding:10px 0;color:var(--accent);text-underline-offset:5px;text-decoration-thickness:1px}.s-enlaces a:hover{color:var(--fg)}.s-par>div>.s-enlaces:first-child{margin-top:-10px}.s-enlaces [aria-current]{color:var(--fg);text-decoration:none}
+/* enlaces a otras páginas: piezas de piedra, como los filtros de la web */
+.s-enlaces{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}.s-enlaces a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--piedra);border-radius:var(--r);box-shadow:var(--canto);color:var(--fg);font-size:var(--t14);line-height:1.3;text-decoration:none;transition:color var(--rapido)}.s-enlaces a:hover{background:var(--piedra-2);color:#fff}.s-par>div>.s-enlaces:first-child{margin-top:0}.s-enlaces [aria-current]{background:var(--hueco);box-shadow:var(--hundido);color:var(--fg-2)}
 
+/* todo lo que se consulta va en su losa: tablas, listas de páginas, técnica, macros */
+:is(.s-tabla-caja,.s-filas,.s-rejilla,.s-ejs,.s-tres,.s-ficha,.s-par>div>.s-nutri,.s-par>div>.s-quemar,.glosario,.atl-dia ol){padding:12px clamp(16px,2vw,32px);background:var(--losa);border:0;border-radius:var(--r-losa);box-shadow:var(--losa-s)}
+:is(.s-tres,.s-ficha,.s-par>div>.s-nutri,.s-par>div>.s-quemar){padding-block:clamp(20px,2vw,28px)}
 /* tablas */
 .s-tabla-caja{overflow-x:auto;scrollbar-width:thin}.s-tabla-caja+h3{margin-top:44px}.s-par h3+.s-tabla-caja,.s-par p+.s-tabla-caja{margin-top:16px}
 .s-tabla{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -64,10 +68,10 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
 .s-quemar-a svg{display:block;width:28px;height:28px;margin-bottom:12px;color:var(--fg-3)}.s-quemar-a b{display:block;font:500 var(--t30)/1.15 var(--f-display);white-space:nowrap}.s-quemar-a span{display:block;margin-top:4px}.s-quemar-a small{color:var(--fg-3);font-size:var(--t14)}
 
 /* filas que llevan a otra página */
-.s-filas{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}.s-ancha .s-filas{margin-top:40px}
+.s-filas{margin:0;list-style:none}.s-filas li:first-child a{border:0}.s-ancha .s-filas{margin-top:40px}
 .s-filas a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 200px;align-items:baseline;gap:4px 48px;padding:24px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}
 .s-filas b{font:500 var(--t22)/1.25 var(--f-display);transition:color var(--rapido)}.s-filas a:hover b{color:var(--accent)}.s-filas span{color:var(--fg-2)}.s-filas small{color:var(--fg-3);font-size:var(--t14);text-align:right}
-.s-par .s-filas a{grid-template-columns:minmax(0,1fr) auto}.s-par .s-filas li:first-child a{padding-top:0;border:0}.s-par .s-filas span{grid-column:1;max-width:60ch}.s-par .s-filas small{grid-column:2;grid-row:1}
+.s-par .s-filas a{grid-template-columns:minmax(0,1fr) auto}.s-par .s-filas span{grid-column:1;max-width:60ch}.s-par .s-filas small{grid-column:2;grid-row:1}
 
 /* directorio: un grupo cada vez; al buscar, todos */
 .s-dir{margin-top:40px}.s-ancha .al-busca{max-width:560px}
@@ -79,7 +83,7 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
 .s-item{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:8px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}.s-item b{font-weight:400;transition:color var(--rapido)}.s-item:hover b{color:var(--accent)}.s-item span{color:var(--fg-3);font-size:var(--t14);white-space:nowrap;font-variant-numeric:tabular-nums}.s-item strong{color:var(--fg);font-weight:400;font-size:var(--t16)}
 
 /* rutina */
-.s-ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 56px;margin:clamp(40px,5vw,64px) 0 0;padding-top:28px;border-top:1px solid var(--line)}.s-ficha dt{color:var(--fg-3);font-size:var(--t14)}.s-ficha dd{margin:6px 0 0;max-width:44ch;color:var(--fg-2)}
+.s-ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 56px;margin:clamp(32px,4vw,56px) 0 0}.s-ficha dt{color:var(--fg-3);font-size:var(--t14)}.s-ficha dd{margin:6px 0 0;max-width:44ch;color:var(--fg-2)}
 
 /* deportes */
 .atl-dia li a{color:var(--fg);text-decoration:none;transition:color var(--rapido)}.atl-dia li a:hover{color:var(--accent)}
@@ -101,3 +105,12 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
   .s-filas a{grid-template-columns:minmax(0,1fr);padding:20px 0}.s-filas small{text-align:left}.s-par .s-filas a{grid-template-columns:minmax(0,1fr)}.s-par .s-filas small{grid-column:1;grid-row:auto}
   .s-dir{margin-top:24px}
 }
+/* la ficha de un deporte: filas rectas dentro de su losa, y el panel por debajo de los pies de la figura */
+.atl-dia.atl-dia li{margin:0;padding:10px 0;border-radius:0}.atl-dia.atl-dia li:first-child{border:0}.atl-dia.atl-dia li:hover{background:none}
+@media(min-width:1001px){.sala-dep+.atl-cuerpo>.atl-perfil{margin-top:72px}.s-cab.sala-dep>.pieza[width="960"]{-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 82%,transparent),linear-gradient(#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 26%,#000 82%,transparent),linear-gradient(#000 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}}
+/* la primera fila de una lista no lleva raya encima: ya está el canto de la losa */
+.s-rejilla>:first-child,.s-ejs>:first-child{border-top-color:transparent}@media(min-width:801px){.s-rejilla>:nth-child(2),.s-ejs>:nth-child(2){border-top-color:transparent}}
+.en-losas>.indice-t.losas button{padding:10px 4px 12px}
+/* los doce deportes: la figura, su nombre y lo que pide */
+.s-filas.con-fig{margin-top:32px}.s-filas.con-fig a{grid-template-columns:72px minmax(0,1fr) minmax(0,2fr);align-items:center;gap:4px 28px;padding:12px 0}.s-filas.con-fig img{width:72px;height:72px;object-fit:contain;filter:brightness(.85) drop-shadow(0 4px 5px rgba(0,0,0,.6));transition:filter .3s ease-out}.s-filas.con-fig a:hover img{filter:brightness(1.15) drop-shadow(0 4px 5px rgba(0,0,0,.6))}
+@media(max-width:800px){.s-filas.con-fig a{grid-template-columns:60px minmax(0,1fr);gap:2px 16px}.s-filas.con-fig img{grid-row:1/3;width:60px;height:60px}.s-filas.con-fig b{align-self:end}.s-filas.con-fig span{align-self:start;font-size:var(--t14);line-height:1.4}}

@@ -300,7 +300,7 @@ def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
 {re.sub(r'(?<=[0-9]) (?=%|(?:g|kg|kcal|min|mg)' + chr(92) + 'b)', chr(160), cuerpo).replace('{MIGAS}', migas_html).replace('{R}', r)}
 </main>
 <footer class="pie"><div class="wrap">
-  <a class="marca nave-marca" href="{r}"><img src="{r}assets/luz/logo.webp" alt="" width="36" height="36" loading="lazy"><span>NEFRALIS</span></a>
+  <a class="marca nave-marca" href="{r}" aria-label="Nefralis, inicio"><img src="{r}assets/luz/logo.webp" alt="" width="36" height="36" loading="lazy"><span>NEFRALIS</span></a>
   <nav aria-label="Pie">{''.join(f'<a href="{r}{u}">{n}</a>' for u, n in PIE)}</nav>
   <p>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
@@ -886,11 +886,11 @@ for dep in ATL['deportes']:
            cuerpo, [('Deportes', 'atletas/'), (dep['n'], f'atletas/{dep["id"]}/')], [fld])
 pagina('atletas/', 'atletas', 'Nefralis for Athletes: rutinas de gimnasio para tu deporte | Nefralis',
        f'Planes de gimnasio para {len(ATL["deportes"])} deportes: boxeo, running, fútbol, baloncesto, natación, escalada y más. Fuerza, potencia y prevención de lesiones según tu temporada.',
-       '<header class="hall-atl"><div class="desfile" aria-hidden="true"><ul>' + ''.join(f'<li{" class=tuyo" if not i else ""}><img src="{{R}}assets/luz/{"g" if not i else "m"}-{d["f"]}.webp" alt="" width="960" height="960"{" loading=lazy" if i > 2 else ""}></li>' for i, d in enumerate(ATL['deportes'])) + '</ul></div>'
-       + '<div class="wrap"><h1>¿Qué deporte haces?</h1><p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p>'
-       + f'<div class="elige" data-w="deporte"><button type="button" class="el-f" aria-label="Deporte anterior">{FLECHA_I}</button><div class="el-c"><select aria-label="Tu deporte">' + ''.join(f'<option value="{d["id"]}">{e(d["n"])}</option>' for d in ATL['deportes']) + f'</select><a class="btn btn-pri" href="{{R}}atletas/{ATL["deportes"][0]["id"]}/">Ver el plan</a></div><button type="button" class="el-f" aria-label="Deporte siguiente">{FLECHA_D}</button></div></div>'
-       + '<a class="mas-abajo" href="#todos">Los 12 deportes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></header>'
-       + '<section class="wrap baja" id="todos"><h2>Los 12 deportes</h2><ul class="metopas" style="margin-top:36px">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/"><img src="{{R}}assets/luz/m-{d["f"]}.webp" alt="" width="480" height="480" loading="lazy"><b>{e(d["n"])}</b></a></li>' for d in ATL['deportes']) + '</ul><p class="nota">Gratis en la web. Formará parte de <a href="{R}planes/">Nefralis Pro</a>.</p></section>',
+       # la misma primera pantalla que en la web: la escena del primero y los doce en la cornisa, aquí como enlaces
+       '<header class="hall-atl"><div class="atl-esc" aria-hidden="true"><picture><source media="(max-width:800px),(max-width:1100px) and (orientation:portrait)" srcset="{R}assets/sala/' + ATL['deportes'][0]['f'] + '-m.webp"><img class="ve" src="{R}assets/sala/' + ATL['deportes'][0]['f'] + '.webp" alt="" fetchpriority="high" decoding="sync"></picture></div>'
+       + '<div class="wrap"><h1>¿Qué deporte haces?</h1><p>Elígelo y te damos la parte de gimnasio que le falta: fuerza, potencia y prevención de lesiones.</p><a class="btn btn-pri" href="#todos">Ver los 12 deportes</a></div>'
+       + '<div class="cornisa"><ul class="cor-l">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/"><img src="{{R}}assets/sala/mini-{d["f"]}.webp" alt="" width="240" height="240"><b>{e(d["n"])}</b></a></li>' for d in ATL['deportes']) + '</ul></div></header>'
+       + '<section class="wrap baja" id="todos"><h2>Qué te falta en el gimnasio</h2><ul class="s-filas con-fig">' + ''.join(f'<li><a href="{{R}}atletas/{d["id"]}/"><img src="{{R}}assets/sala/mini-{d["f"]}.webp" alt="" width="240" height="240" loading="lazy"><b>{e(d["n"])}</b><span>{e(". ".join(d["pide"]))}.</span></a></li>' for d in ATL['deportes']) + '</ul><p class="nota">Gratis en la web. Formará parte de <a href="{R}planes/">Nefralis Pro</a>.</p></section>',
        [('Deportes', 'atletas/')])
 
 # ─────────── página no encontrada (GitHub Pages sirve /404.html) ───────────

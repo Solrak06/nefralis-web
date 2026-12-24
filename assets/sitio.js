@@ -595,18 +595,12 @@ function wRutina(el){
   $('form',el).addEventListener('submit',e=>{e.preventDefault();if(i.value.trim())va(i.value)});i.addEventListener('input',()=>{$('.pide-ir',el).hidden=!i.value.trim()});
 }
 /* ───────── deportes: el friso se desplaza hasta el elegido y el botón lleva a su plan ───────── */
-function wDeporte(el){
-  el.classList.remove('w');const s=$('select',el),a=$('a',el),f=$$('.el-f',el),u=$('.desfile ul',el.closest('.hall-atl')),n=s.options.length;
-  const pon=i=>{i=(i+n)%n;s.selectedIndex=i;a.href=a.href.replace(/[^/]+\/$/,s.value+'/');u.style.setProperty('--i',i);[...u.children].forEach((li,k)=>{li.classList.toggle('tuyo',k===i);const m=li.firstChild;if(Math.abs(k-i)<2&&m.src.includes('/m-')){m.loading='eager';m.src=m.src.replace('/m-','/g-')}})};
-  s.addEventListener('change',()=>pon(s.selectedIndex));f.forEach((b,k)=>b.addEventListener('click',()=>pon(s.selectedIndex+(k?1:-1))));
-  [...u.children].forEach((li,k)=>li.addEventListener('click',()=>pon(k)));pon(Math.max(0,s.selectedIndex));
-}
 /* en el móvil, un listado largo enseña doce y se abre entero al pedirlo; los enlaces están siempre en la página */
 function acorta(raiz){
   $$('.s-rejilla',raiz).forEach(r=>{if(r.dataset.corta||r.children.length<17)return;r.dataset.corta='si';
     const b=document.createElement('button');b.type='button';b.className='btn btn-sec s-mas';b.textContent='Ver más';r.after(b);
     b.addEventListener('click',()=>{r.dataset.corta='no';b.hidden=true;r.children[12].focus({preventScroll:true})})})}
-const W={deporte:wDeporte,rutina:wRutina,gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza,rm:wRm,perfil:wPerfil};
+const W={rutina:wRutina,gramos:wGramos,plato:wPlato,necesidades:wNecesidades,fuerza:wFuerza,rm:wRm,perfil:wPerfil};
 function montar(raiz=document){
   $$('[data-w]',raiz).forEach(el=>{if(el.dataset.listo)return;el.dataset.listo='1';el.classList.add('w');W[el.dataset.w]&&W[el.dataset.w](el)});
   $$('[data-filtra]',raiz).forEach(i=>{if(i.dataset.listo)return;i.dataset.listo='1';wFiltro(i)});
