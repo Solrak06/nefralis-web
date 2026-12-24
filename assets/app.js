@@ -7153,7 +7153,7 @@ const BLOQUE_TXT={pot:'Saltos, lanzamientos y levantamientos rápidos. Van al pr
 const FLECHA_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',FLECHA_D='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const maxAtl=['w_dp_futbol','w_dp_correr','w_dp_padel','w_dp_senderismo','w_dp_esqui','w_dp_golf'].map(id=>PLANES.find(p=>p.id===id)).filter(Boolean);
 const depAtl=()=>ATL.deportes.find(d=>d.id===fAtl.dep)||ATL.deportes.find(d=>d.id==='futbol');
-const escenaDe=d=>`assets/sala/${d.f}${matchMedia('(max-width:800px)').matches?'-m':''}.webp`;
+const escenaDe=d=>`assets/sala/${d.f}${matchMedia('(max-width:800px),(max-width:1100px) and (orientation:portrait)').matches?'-m':''}.webp`;
 let atlBaja=false,atlDia=0,atlBlq='pot',atlFig='';
 /* un carril de opciones: se ve todo lo que hay y se elige con un toque */
 const carrilAtl=(g,ops,sel,nom)=>`<div class="carril" role="radiogroup" aria-label="${nom}" data-g="${g}">${ops.map(([v,n])=>`<button type="button" role="radio" data-v="${v}" aria-checked="${String(v)===String(sel)}" tabindex="${String(v)===String(sel)?0:-1}">${n}</button>`).join('')}</div>`;

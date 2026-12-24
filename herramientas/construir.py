@@ -40,9 +40,9 @@ IDIOMA_JS = ('(()=>{const L=["es","en","pt","fr","it","de"],h=document.documentE
              'if(!L.includes(l)){l="es";for(const x of navigator.languages||[navigator.language]){const c=(x||"").slice(0,2).toLowerCase();if(L.includes(c)){l=c;break}}}'
              'window.__NEF_LANG=l;window.__NEF_I18NV="' + _huella_dic() + '";h.lang=l;if(l!=="es")h.classList.add("i18n-espera")})()')
 # La pieza de la sección por la que se entra (y no el busto siempre): se pide ya, antes de que llegue app.js.
-PRECARGA = ('(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px)").matches?"luz/busto-m":"luz/busto",'
-            'm=b.slice(9),a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon",ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas",planes:"luz/rutinas",app:"luz/hornacina",aprende:"luz/aprende"+m,'
-            'atletas:"sala/"+a+m,taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m"}[v];if(p){const l=document.createElement("link");'
+PRECARGA = ('(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px),(max-width:1100px) and (orientation:portrait)").matches?"luz/busto-m":"luz/busto",'
+            'm=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon",ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas",planes:"luz/rutinas",app:"luz/hornacina",aprende:"luz/aprende"+m,'
+            'atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m"}[v];if(p){const l=document.createElement("link");'
             'l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}'
             '})()')
 umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)

@@ -612,6 +612,25 @@ select option:is(:hover,:focus-visible){background:rgba(255,255,255,.07);outline
 select option:checked{background:var(--piedra);box-shadow:var(--canto)}
 select option::checkmark{order:1;margin-left:auto;color:var(--accent)}
 select optgroup{padding:0;color:var(--fg-3)}}}
+@media(min-width:801px) and (max-width:1100px) and (orientation:portrait){.hall>.wrap{justify-content:flex-start;padding-top:calc(var(--cab) + 7svh)}
+.hall h1{width:auto}
+.hall .cm,.hall .pide{width:min(600px,100%)}
+.lienzo{--w:122vw;right:-10vw;bottom:0;-webkit-mask:linear-gradient(transparent,#000 24%,#000 88%,transparent);mask:linear-gradient(transparent,#000 24%,#000 88%,transparent)}
+.hall.sala-ej>.wrap{justify-content:flex-start;padding-top:calc(var(--cab) + 7svh)}
+.hall.sala-ej h1{width:auto}
+.hall .ej-est .estatua{top:auto;bottom:-7svh;height:80svh;min-height:0}
+.hall .ej-est .estatua[data-cara=frente]{left:calc(27vw - 26.7svh)}
+.hall .ej-est .estatua[data-cara=espalda]{right:calc(27vw - 26.7svh)}
+.prop-cab{align-items:start;min-height:min(100svh,980px);padding-top:calc(74px + 7svh)}
+.prop-cab :is(h1,h2){max-width:none}
+.prop-cab img{inset:auto 0 0;height:60%;object-fit:cover;object-position:70% center;-webkit-mask:linear-gradient(transparent,#000 26%,#000 84%,transparent);mask:linear-gradient(transparent,#000 26%,#000 84%,transparent)}
+.hall-atl>.wrap{justify-content:flex-start;padding-top:calc(74px + 6svh)}
+.hall-atl h1{width:auto}}
+@media(min-width:801px) and (max-width:1100px){.sala:not(.hall,.sala-marca,.sala-rut)>.pieza{-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 44%,#000 86%,transparent),linear-gradient(transparent,#000 24%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent 6%,#000 44%,#000 86%,transparent),linear-gradient(transparent,#000 24%,#000 78%,transparent)}
+.sala:not(.hall)>.wrap>p{max-width:30ch}
+.nave-cuenta{position:relative;justify-content:center;width:44px;margin-left:0;padding:0}
+.nave-cuenta>:not(.nc-avatar){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(min-width:801px) and (max-width:1100px) and (orientation:landscape){.hall .cm,.hall .pide{width:max(36vw,380px)}}
 html.sitio main{min-height:60svh}
 html.sitio .pie nav{max-width:none}
 .s-cab.sala>.wrap{align-content:normal;grid-template-rows:auto 1fr;min-height:500px;padding-top:clamp(20px,2.6vw,36px)}

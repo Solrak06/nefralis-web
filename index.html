@@ -59,12 +59,12 @@ vigila=setTimeout(function(){if(U.viva)vigila=setTimeout(function(){if(!U.quieta
 d.addEventListener('visibilitychange',function(){if(d.hidden&&U.viva)U.fuera('oculta')});
 })();
 </script>
-<script>(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px)").matches?"luz/busto-m":"luz/busto",m=b.slice(9),a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon",ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas",planes:"luz/rutinas",app:"luz/hornacina",aprende:"luz/aprende"+m,atletas:"sala/"+a+m,taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m"}[v];if(p){const l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}})()</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+XP9eN6G6mFTkrJcnYLLxwlNvzB8RzBgmQlxKGkmC38=' 'sha256-CMJYx46jyj9Gv9gVO3m8miqy3NTKdzB0j0hQJbOKPPc=' 'sha256-ti5MgWoMkXD1BAb5MxcLe5snYfCReOb9O6sMKHcxCT4=' 'sha256-0bYNVyiYGyb+t9wI5zIYTp25SOk2tYSjywal7J/D32U=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px),(max-width:1100px) and (orientation:portrait)").matches?"luz/busto-m":"luz/busto",m=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon",ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas",planes:"luz/rutinas",app:"luz/hornacina",aprende:"luz/aprende"+m,atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m"}[v];if(p){const l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}})()</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+XP9eN6G6mFTkrJcnYLLxwlNvzB8RzBgmQlxKGkmC38=' 'sha256-CMJYx46jyj9Gv9gVO3m8miqy3NTKdzB0j0hQJbOKPPc=' 'sha256-tbsNTenH2fquJ3i0jd3CJJzYp+nvNXYJQqGEoRONA2I=' 'sha256-0bYNVyiYGyb+t9wI5zIYTp25SOk2tYSjywal7J/D32U=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/jost-normal-6.woff2" crossorigin>
 <style>@font-face{font-family:'Cinzel';font-style:normal;font-weight:900;font-display:swap;src:url(assets/fuentes/cinzel-normal-0.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Roboto';font-style:normal;font-weight:400 700;font-display:swap;src:local('Roboto'),url(assets/fuentes/roboto-normal-4.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Jost';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fuentes/jost-normal-6.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<!-- construida 2026-12-24 03:31 -->
+<!-- construida 2026-12-24 03:38 -->
 <style>
 /* ═══════════ Nefralis v10 · «Luz rasante» ═══════════
    La única hoja de la web. Va dentro de index.html; las páginas sueltas usan la parte que necesitan (herramientas/podar.py).
@@ -531,7 +531,8 @@ textarea.input,.input,.indicacion,.nota-dia{width:100%;padding:14px 16px;backgro
 /* tu semana (portada) */
 #tuSemana{padding-top:56px}.tu-semana{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:40px 72px;align-items:start}.tu-semana>div{padding:0;background:none;border:0;border-radius:0;box-shadow:none}.ts-hoy,.ts-ult{display:grid;justify-items:start;gap:10px}.ts-hoy h3{margin:0;font-size:var(--t44)}.ts-hoy p{margin:0}.ts-ult b{font:500 var(--t22)/1.2 var(--f-display)}
 .tu-semana .ts-semana i{display:grid;place-items:center;height:44px;color:var(--on-accent);font-style:normal}.tu-semana .d-plan i{background:var(--line-2)}.tu-semana .d-hecho i{background:var(--accent)}.tu-semana .d-hoy span{color:var(--fg)}
-@media(max-width:1000px){.sala-dep>.pieza{height:520px;right:-72px}.sala-dep .frase{max-width:17em}.app-vit{grid-template:auto auto auto/minmax(0,1fr) 440px;gap:0 32px}.hornacina{grid-area:1/2/4/2}.app-vit>.app-txt{grid-area:3/1;align-self:start;padding-top:32px}.app-txt{grid-column:1/-1;min-height:0}.vitrina{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}.pre-planes article{grid-template-columns:1fr 1fr}.tu-semana{grid-template-columns:1fr 1fr}}
+@media(max-width:1220px){.app-vit{grid-template:auto auto auto/minmax(0,1fr) 440px;gap:0 32px}.hornacina{grid-area:1/2/4/2}.app-vit>.app-txt{grid-area:3/1;align-self:start;padding-top:32px}.app-txt{grid-column:1/-1;min-height:0}}
+@media(max-width:1000px){.sala-dep>.pieza{height:520px;right:-72px}.sala-dep .frase{max-width:17em}.vitrina{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}.pre-planes article{grid-template-columns:1fr 1fr}.tu-semana{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.pagina{padding-top:32px}.pagina h1,.prop-cab :is(h1,h2){font-size:var(--t44)}.atl-acciones .btn{flex:1 1 100%}
   .sala-dep>.wrap{min-height:0;padding:24px var(--m) 372px}.sala-dep:not(.s-cab)>.pieza{height:390px;right:50%;top:auto;bottom:0;transform:translateX(50%);-webkit-mask:linear-gradient(transparent,#000 16%,#000 80%,transparent);mask:linear-gradient(transparent,#000 16%,#000 80%,transparent)}.sala-dep .frase{font-size:var(--t18)}
   .sala-rut .pieza{height:290px}#v-rutinas:has(#rutContenido>.vacio) .sala-rut .pieza{height:300px}#rutContenido:has(>.vacio){padding-bottom:0}/* sin nada todavía: la pieza va al pie, debajo de lo que hay que hacer */#v-rutinas:has(#rutContenido>.vacio:last-child){position:relative;isolation:isolate;overflow-x:clip;min-height:calc(100svh - 126px)}#v-rutinas:has(#rutContenido>.vacio:last-child) .sala-rut{position:static;isolation:auto;overflow:visible}#v-rutinas #rutContenido:has(>.vacio:last-child){padding-bottom:300px}.en-sesion .sala-rut .subtabs{margin-top:4px}.en-sesion .sala-rut>.wrap{padding-top:0}
@@ -1006,6 +1007,17 @@ html.con-guia{--tope:92px}
   select option{display:flex;align-items:center;gap:16px;min-height:42px;padding:0 14px;background:none;border-radius:12px;font:400 var(--t16)/1.25 var(--f-sans);cursor:pointer}select option:is(:hover,:focus-visible){background:rgba(255,255,255,.07);outline:0}select option:checked{background:var(--piedra);box-shadow:var(--canto)}
   select option::checkmark{order:1;margin-left:auto;color:var(--accent)}select optgroup{padding:0;color:var(--fg-3)}
 }}
+/* tableta de pie: composición de cartel, el texto arriba y el relieve entero debajo */
+@media(min-width:801px) and (max-width:1100px) and (orientation:portrait){
+  .intro{align-items:start}.intro-txt{padding-block:clamp(40px,7svh,96px) 0}.intro h1{max-width:none}.luz{top:auto;height:74%;-webkit-mask:linear-gradient(transparent,#000 24%,#000 86%,transparent);mask:linear-gradient(transparent,#000 24%,#000 86%,transparent)}.luz img{object-position:center calc(100% + 10vh)}
+  .hall>.wrap{justify-content:flex-start;padding-top:calc(var(--cab) + 7svh)}.hall h1{width:auto}.hall .cm,.hall #rutPide,.hall .pide{width:min(600px,100%)}.lienzo{--w:122vw;right:-10vw;bottom:0;-webkit-mask:linear-gradient(transparent,#000 24%,#000 88%,transparent);mask:linear-gradient(transparent,#000 24%,#000 88%,transparent)}
+  .hall.sala-ej>.wrap{justify-content:flex-start;padding-top:calc(var(--cab) + 7svh)}.hall.sala-ej h1{width:auto}.hall .ej-est .estatua{top:auto;bottom:-7svh;height:80svh;min-height:0}.hall .ej-est .estatua[data-cara=frente]{left:calc(27vw - 26.7svh)}.hall .ej-est .estatua[data-cara=espalda]{right:calc(27vw - 26.7svh)}
+  .prop-cab{align-items:start;min-height:min(100svh,980px);padding-top:calc(74px + 7svh)}.prop-cab :is(h1,h2){max-width:none}.prop-cab img{inset:auto 0 0;height:60%;object-fit:cover;object-position:70% center;-webkit-mask:linear-gradient(transparent,#000 26%,#000 84%,transparent);mask:linear-gradient(transparent,#000 26%,#000 84%,transparent)}
+  .hall-atl>.wrap{justify-content:flex-start;padding-top:calc(74px + 6svh)}.hall-atl h1{width:auto}.atl-esc{inset:30% 0 calc(var(--cor) - 46px);-webkit-mask:linear-gradient(transparent,#000 20%,#000 84%,transparent);mask:linear-gradient(transparent,#000 20%,#000 84%,transparent)}.atl-esc img{object-position:50% 30%}.atl-esc i{background-position:50% 30%}
+}
+@media(min-width:801px) and (max-width:1100px){.sala:not(.hall,.sala-marca,.sala-rut)>.pieza{-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 44%,#000 86%,transparent),linear-gradient(transparent,#000 24%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent 6%,#000 44%,#000 86%,transparent),linear-gradient(transparent,#000 24%,#000 78%,transparent)}.sala:not(.hall)>.wrap>p{max-width:30ch}.nave-cuenta{position:relative;justify-content:center;width:44px;margin-left:0;padding:0}.nave-cuenta>:not(.nc-avatar){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(min-width:801px) and (max-width:1100px) and (orientation:landscape){.hall .cm,.hall #rutPide,.hall .pide{width:max(36vw,380px)}.intro h1{font-size:clamp(52px,6.4vw,72px)}.luz img,.luz canvas{object-position:calc(100% + 12vw) center}}
+@media(min-width:801px) and (max-width:1000px){.friso.esc12{width:100vw;max-width:none;margin-inline:0;padding-inline:0}.esc12 b{padding-inline:0;font-size:13px;letter-spacing:-.01em}.esc12 b small{font-size:13px}.ajustes>div{grid-template-columns:minmax(0,1fr)}.ajustes .carril{width:100%}.ajustes .carril>button{flex:1 0 auto;padding:0 12px}}
 
 </style>
 </head>
@@ -1050,7 +1062,7 @@ html.con-guia{--tope:92px}
 <!-- ═══════════════════ INICIO (v10 · Luz rasante) ═══════════════════ -->
 <div class="vista" data-vista="inicio" id="v-inicio">
   <section class="intro" id="intro" aria-labelledby="h-hero">
-    <picture class="luz" id="luz"><source media="(max-width:800px)" srcset="assets/luz/busto-m.webp" width="1024" height="1536"><img src="assets/luz/busto.webp" alt="" width="1536" height="1024" fetchpriority="high" loading="eager"></picture>
+    <picture class="luz" id="luz"><source media="(max-width:800px),(max-width:1100px) and (orientation:portrait)" srcset="assets/luz/busto-m.webp" width="1024" height="1536"><img src="assets/luz/busto.webp" alt="" width="1536" height="1024" fetchpriority="high" loading="eager"></picture>
     <div class="wrap intro-txt">
       <h1 id="h-hero"><span>Si no lo mides,</span> <span>no progresas.</span></h1>
       <p>Apunta lo que levantas y lo que comes. Nefralis te dice cuánto has subido.</p>
@@ -1333,7 +1345,7 @@ html.con-guia{--tope:92px}
 
 <footer class="pie">
   <div class="wrap">
-    <a class="marca nave-marca" href="#inicio"><img src="assets/luz/logo.webp" alt="" width="36" height="36" loading="lazy"><span>NEFRALIS</span></a>
+    <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img src="assets/luz/logo.webp" alt="" width="36" height="36" loading="lazy"><span>NEFRALIS</span></a>
     <nav aria-label="Pie"><a href="#app">La app</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a><a href="#marca">La marca</a><a href="#precios">Precios</a><a href="#entrenadores">Entrenadores</a><a href="#gimnasios">Gimnasios</a><a href="#versiones">Versiones</a><a href="#privacidad">Privacidad</a><button type="button" id="pieBuscar">Buscar</button><button type="button" data-mas="perfil">Tus medidas</button><button type="button" data-mas="apariencia">Apariencia</button><button type="button" data-mas="asistente">Asistente</button></nav>
     <div class="redes-fila" data-redes="iconos"></div>
     <p>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
@@ -1367,7 +1379,7 @@ html.con-guia{--tope:92px}
 <script>(()=>{const h=location.hash.slice(1).split(/[=&]/)[0];const v=document.getElementById("v-"+h)||document.getElementById("v-inicio");v&&v.classList.add("activa","primera")})()</script>
 
 <script src="assets/i18n.js?v=efff8fcf" defer></script>
-<script src="assets/app.js?v=b90e2aa5" defer></script>
+<script src="assets/app.js?v=10357468" defer></script>
 <script src="assets/sitio.js?v=60bc88ed" defer></script>
 </body>
 </html>
