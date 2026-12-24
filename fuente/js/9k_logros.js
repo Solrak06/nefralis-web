@@ -24,12 +24,7 @@ function insigniasReales(){
 function pintarVitrina(){
   const reales=E.sesiones.length>0;
   const lista=reales?insigniasReales():INS.map(x=>[...x,'']);
-  $('#vitrina').innerHTML=lista.map(([n,d,r,g,p,txt],i)=>{const [c1,c2,rn]=RANGOS_M[r],ok=p>=1,C=2*Math.PI*44;
-    return `<div class="insignia ${ok?'ganada':''}"><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="gm${i}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
-      <circle r="44" fill="none" stroke="#26282C" stroke-width="4"/>${ok?'':`<circle r="44" fill="none" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90)"/>`}
-      <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
-      <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
-      <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p>${txt?`<small class="num muy-tenue">${txt}</small>`:''}</div>`}).join('');
+  $('#vitrina').innerHTML=lista.map(insignia).join('');
   const t=$('#vitrinaNota');if(t)t.textContent=reales?'Calculadas con tus sesiones de esta web. En la app, además, cuentan las de nutrición y alguna más.':'Vitrina de ejemplo: en cuanto registres tu primera sesión, se calculan con tus datos.';
 }
 refrescos.push(pintarVitrina);

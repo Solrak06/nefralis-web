@@ -184,8 +184,9 @@ def estatua(m=''):
     if luz:
         arr, aba = min(i[2] for i in luz), max(i[2] + i[4] for i in luz)
         lado = max(820, min(1024, round((aba - arr) * 1.5))); y0 = max(0, min(1536 - lado, round((arr + aba) / 2 - lado * .48)))
+        if aba < 830: y0 = 0; lado = max(820, round(aba) + 90)   # de los hombros a la espalda cabe la cabeza entera; más abajo, el cuello se funde (s-corte)
     im = lambda a, x, y, w, h: f'<image href="{{R}}assets/cuerpo/g/{a}.webp" x="{x}" y="{y}" width="{w}" height="{h}"/>'
-    return (f'<svg class="pieza s-est" viewBox="{512 - lado // 2} {y0} {lado} {lado}" aria-hidden="true"><g{" opacity=.5" if luz else ""}>{im(cara, 0, 0, 1024, 1536)}</g>'
+    return (f'<svg class="pieza s-est{" s-corte" if y0 > 100 else ""}" viewBox="{512 - lado // 2} {y0} {lado} {lado}" aria-hidden="true"><g{" opacity=.5" if luz else ""}>{im(cara, 0, 0, 1024, 1536)}</g>'
             + ''.join(im(*i) for i in luz) + '</svg>')
 FLECHA_I, FLECHA_D = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>' % d for d in ('M15 5l-7 7 7 7', 'M9 5l7 7-7 7'))
 def cab(h1, lead='', lado='', mas='', cl='', pz='', junto=''):
@@ -874,7 +875,7 @@ for dep in ATL['deportes']:
     plan = plan_atl(dep)
     dias_html = ''
     dias_html = ''.join(f'<article class="atl-dia"><h3 aria-level="2">{e(n_d)}</h3><ol>' + ''.join(f'<li><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a><span>{BLQ[b]}</span><b>{se} × {r1 if r1 == r2 else f"{r1}–{r2}"}{" s" if x["t0"] == "ISOMETRICO" else ""}</b></li>' for b, x, se, r1, r2 in ejs) + '</ol></article>' for n_d, ejs in plan)
-    nl = dep['n'].lower()
+    nl = dep['n'].lower().replace('mma', 'MMA')
     fq, fld = faq([
         (f'¿Cuántos días de gimnasio necesito para {nl}?', 'Fuera de temporada y en pretemporada, entre 2 y 4. En temporada basta con 2 sesiones cortas para mantener la fuerza sin llegar cansado a los partidos.'),
         ('¿Qué lesiones previene este plan?', f'Las más típicas de este deporte: {", ".join(l.lower() for l in dep["lesiones"])}. Los ejercicios de prevención las trabajan cada semana.'),

@@ -3207,11 +3207,10 @@
 "Tus sesiones de pared siguen igual. Aquí va el empuje y la estabilidad que la pared no entrena. Este es el plan de pretemporada, {n} días, nivel intermedio.": "Le tue sessioni sulla parete restano uguali. Qui c'è la spinta e la stabilità che la parete non allena. Questo è il piano di pre-stagione, {n} giorni, livello intermedio.",
 "Las más típicas de este deporte: dedos y poleas, codo, hombro. Los ejercicios de prevención las trabajan cada semana.": "Le più tipiche di questo sport: dita e pulegge, gomito, spalla. Gli esercizi di prevenzione le lavorano ogni settimana.",
 "fútbol": "calcio",
-"mma y artes marciales": "mma e arti marziali",
 "La técnica, el sparring y el grappling siguen en tu club. Aquí va la fuerza que los sostiene. Este es el plan de pretemporada, {n} días, nivel intermedio.": "La tecnica, lo sparring e il grappling restano nel tuo club. Qui c'è la forza che li sostiene. Questo è il piano di pre-stagione, {n} giorni, livello intermedio.",
-"¿Cuántos días de gimnasio necesito para mma y artes marciales?": "Quanti giorni di palestra mi servono per mma e arti marziali?",
-"Gimnasio para <A>mma y artes marciales</A>": "Palestra per <A>mma e arti marziali</A>",
-"Rutina de gimnasio para mma y artes marciales: fuerza, potencia y prevención | Nefralis": "Routine da palestra per mma e arti marziali: forza, potenza e prevenzione | Nefralis",
+"¿Cuántos días de gimnasio necesito para MMA y artes marciales?": "Quanti giorni di palestra mi servono per MMA e arti marziali?",
+"Gimnasio para <A>MMA y artes marciales</A>": "Palestra per <A>MMA e arti marziali</A>",
+"Rutina de gimnasio para MMA y artes marciales: fuerza, potencia y prevención | Nefralis": "Routine da palestra per MMA e arti marziali: forza, potenza e prevenzione | Nefralis",
 "natación": "nuoto",
 "Tus metros en el agua siguen igual. Aquí va lo que te hace tirar más y proteger el hombro. Este es el plan de pretemporada, {n} días, nivel intermedio.": "I tuoi metri in acqua restano uguali. Qui c'è quello che ti fa tirare di più e proteggere la spalla. Questo è il piano di pre-stagione, {n} giorni, livello intermedio.",
 "rugby": "rugby",
@@ -10816,5 +10815,8 @@
 "Cada rutina se presenta con su estatua: se encienden los músculos de cada día y de cada ejercicio.": "Ogni scheda è presentata dalla sua statua: si accendono i muscoli di ogni giorno e di ogni esercizio.",
 "Vídeo de presentación nuevo, y se puede ver por partes.": "Nuovo video di presentazione, che si può vedere a parti.",
 "Ver los 12 deportes": "Vedi i 12 sport",
-"Qué te falta en el gimnasio": "Cosa ti manca in palestra"
+"Qué te falta en el gimnasio": "Cosa ti manca in palestra",
+"Los doce deportes, tallados de nuevo: se distingue cada músculo, y cada figura da su sombra en la pared.": "I dodici sport, scolpiti di nuovo: si distingue ogni muscolo, e ogni figura proietta la sua ombra sulla parete.",
+"Las medallas de la app son monedas de bronce, plata y oro, con su símbolo acuñado.": "Le medaglie dell’app sono monete di bronzo, argento e oro, con il loro simbolo coniato.",
+"La miniatura de cada ejercicio es la estatua con ese músculo encendido.": "La miniatura di ogni esercizio è la statua con quel muscolo illuminato."
 }

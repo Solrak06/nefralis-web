@@ -238,13 +238,16 @@ function irA(v,{scroll=true}={}){
    lleva aria-current, aria-selected, aria-pressed o aria-checked, y se coloca debajo */
 const CARRILES='.nav-top,.nav-bajo,.aparta ul,.subtabs,.segmento,.w-seg,.carril,.cta-pest,.blq-l,.caps,.indice-t:not(.losas)',ELEGIDA='[aria-current],[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"]';
 let pideCarril=0;
-function moverIndicador(){pideCarril=0;$$(CARRILES).forEach(c=>{
-  if(!c.offsetWidth)return;const a=c.querySelector(ELEGIDA);let p=c.querySelector(':scope>.pildora');
+/* si el carril sigue por un lado, por ese lado se funde: así se ve que hay más */
+function bordes(c){const m=c.scrollWidth-c.clientWidth,i=m>2&&c.scrollLeft>4,d=m>2&&c.scrollLeft<m-4;if(c.classList.contains('sigue-i')!==i)c.classList.toggle('sigue-i',i);if(c.classList.contains('sigue-d')!==d)c.classList.toggle('sigue-d',d)}
+document.addEventListener('scroll',e=>{const c=e.target;if(c.nodeType===1&&c.matches(CARRILES+',.app-indice'))bordes(c)},{capture:true,passive:true});
+function moverIndicador(){pideCarril=0;$$('.app-indice').forEach(bordes);$$(CARRILES).forEach(c=>{
+  if(!c.offsetWidth)return;bordes(c);const a=c.querySelector(ELEGIDA);let p=c.querySelector(':scope>.pildora');
   if(!a){p&&p.remove();c.classList.remove('con-pildora');return}
   if(!p){p=document.createElement(c.tagName==='UL'?'li':'i');p.className='pildora';p.setAttribute('aria-hidden','true');p.setAttribute('role','presentation');c.append(p);c.classList.add('con-pildora')}
   const x=a.offsetLeft+'px',w=a.offsetWidth+'px',y=a.offsetTop+'px',h=a.offsetHeight+'px',k=x+w+y+h;if(p.dataset.x===k)return;const primera=!p.dataset.x;p.dataset.x=k;
   /* los que van en vertical: la pastilla también baja */
-  if(c.matches('.blq-l,.caps,.indice-t')){p.classList.add('en-v');p.style.setProperty('--py',y);p.style.setProperty('--ph',h)}
+  if(c.matches('.blq-l,.caps,.indice-t,.varias')){p.classList.add('en-v');p.style.setProperty('--py',y);p.style.setProperty('--ph',h)}
   p.style.setProperty('--px',x);p.style.setProperty('--pw',w);if(primera)requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('ya')));
   /* lo elegido, siempre a la vista si el carril se desliza */
   if(c.scrollWidth>c.clientWidth+2)c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:primera||sinMovimiento()?'auto':'smooth'})})}

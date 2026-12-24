@@ -365,13 +365,16 @@ function irA(v,{scroll=true}={}){
    lleva aria-current, aria-selected, aria-pressed o aria-checked, y se coloca debajo */
 const CARRILES='.nav-top,.nav-bajo,.aparta ul,.subtabs,.segmento,.w-seg,.carril,.cta-pest,.blq-l,.caps,.indice-t:not(.losas)',ELEGIDA='[aria-current],[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"]';
 let pideCarril=0;
-function moverIndicador(){pideCarril=0;$$(CARRILES).forEach(c=>{
-  if(!c.offsetWidth)return;const a=c.querySelector(ELEGIDA);let p=c.querySelector(':scope>.pildora');
+/* si el carril sigue por un lado, por ese lado se funde: así se ve que hay más */
+function bordes(c){const m=c.scrollWidth-c.clientWidth,i=m>2&&c.scrollLeft>4,d=m>2&&c.scrollLeft<m-4;if(c.classList.contains('sigue-i')!==i)c.classList.toggle('sigue-i',i);if(c.classList.contains('sigue-d')!==d)c.classList.toggle('sigue-d',d)}
+document.addEventListener('scroll',e=>{const c=e.target;if(c.nodeType===1&&c.matches(CARRILES+',.app-indice'))bordes(c)},{capture:true,passive:true});
+function moverIndicador(){pideCarril=0;$$('.app-indice').forEach(bordes);$$(CARRILES).forEach(c=>{
+  if(!c.offsetWidth)return;bordes(c);const a=c.querySelector(ELEGIDA);let p=c.querySelector(':scope>.pildora');
   if(!a){p&&p.remove();c.classList.remove('con-pildora');return}
   if(!p){p=document.createElement(c.tagName==='UL'?'li':'i');p.className='pildora';p.setAttribute('aria-hidden','true');p.setAttribute('role','presentation');c.append(p);c.classList.add('con-pildora')}
   const x=a.offsetLeft+'px',w=a.offsetWidth+'px',y=a.offsetTop+'px',h=a.offsetHeight+'px',k=x+w+y+h;if(p.dataset.x===k)return;const primera=!p.dataset.x;p.dataset.x=k;
   /* los que van en vertical: la pastilla también baja */
-  if(c.matches('.blq-l,.caps,.indice-t')){p.classList.add('en-v');p.style.setProperty('--py',y);p.style.setProperty('--ph',h)}
+  if(c.matches('.blq-l,.caps,.indice-t,.varias')){p.classList.add('en-v');p.style.setProperty('--py',y);p.style.setProperty('--ph',h)}
   p.style.setProperty('--px',x);p.style.setProperty('--pw',w);if(primera)requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('ya')));
   /* lo elegido, siempre a la vista si el carril se desliza */
   if(c.scrollWidth>c.clientWidth+2)c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:primera||sinMovimiento()?'auto':'smooth'})})}
@@ -3341,8 +3344,9 @@ function pintarEntrenar(){
      <td><button class="check" type="button" data-a="check" aria-pressed="${z.hecha}" aria-label="Marcar serie ${j+1} como hecha">${svg('check',2.4)}</button>${z.pr?'<span class="pr-tag">PR</span>':''}</td></tr>`;
   const hechas=S.ejs.reduce((a,x)=>a+x.series.filter(z=>z.hecha).length,0),total=S.ejs.reduce((a,x)=>a+x.series.length,0);
   const foco=!!leerLS('modoFoco',matchMedia('(max-width:700px)').matches);const conRir=!!leerLS('rirSerie',false);S.focoI=Math.min(S.focoI||0,Math.max(0,S.ejs.length-1));
-  RC().innerHTML=`<div class="entreno-cab"><div><h2>${esc(S.diaNombre)}</h2><p class="tenue">${esc(S.rutinaNombre)}</p></div>
-     <div class="fila-btns"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">De uno en uno</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">Anotar esfuerzo</button>${S.meso!=null&&S.meso<5?`<span class="pill opc">Semana ${S.meso+1} · ${MESO[S.meso].n}</span>`:''}<span class="pill num" id="relojSes">0:00</span><button class="btn btn-sec btn-peq cab-fin" type="button" data-a="terminar">Terminar</button><span class="pill num series-hechas">${hechas}/${total} series</span></div></div>
+  RC().innerHTML=`<div class="entreno-cab"><div><h2>${esc(S.diaNombre)}</h2><p class="tenue">${esc(S.rutinaNombre)}${S.meso!=null&&S.meso<5?` · <span class="pill opc">Semana ${S.meso+1} · ${MESO[S.meso].n}</span>`:''}</p></div>
+     <div class="ses-est"><span class="num series-hechas">${hechas}/${total} series</span><span class="num" id="relojSes">0:00</span><button class="btn btn-sec btn-peq cab-fin" type="button" data-a="terminar">Terminar</button></div>
+     <div class="ses-op"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">De uno en uno</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">Anotar esfuerzo</button></div></div>
    ${S.notaDia?`<p class="aviso" style="margin-bottom:12px">${esc(S.notaDia)}</p>`:''}<div class="entreno"><div>
     ${foco&&S.ejs.length>1?`<div class="foco-nav"><button class="icon-btn" type="button" data-a="focoAnt" aria-label="Ejercicio anterior" ${S.focoI===0?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button><div class="foco-puntos">${S.ejs.map((x,i)=>`<button type="button" data-foco="${i}" class="${i===S.focoI?'on':''} ${x.series.every(z=>z.hecha)?'hecho':''}" aria-label="Ejercicio ${i+1}"></button>`).join('')}</div><button class="icon-btn" type="button" data-a="focoSig" aria-label="Ejercicio siguiente" ${S.focoI>=S.ejs.length-1?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>`:''}
     ${S.ejs.map((x,i)=>{if(foco&&i!==S.focoI)return '';const e=CATID[x.id]||{n:x.id,m:'Pecho'},sug=sugerencia(x),u=ultimaVez(x.id);
@@ -4214,14 +4218,11 @@ alEntrar.app=()=>{const l=$$('#pantalla img[data-src]');if(!l.length)return;
 
 /* insignias de la app (data/Insignia.kt) */
 const RANGOS_M={bronce:['#C98A55','#7A4A26','Bronce'],plata:['#E3E6EA','#8E959E','Plata'],oro:['#E6C77A','#9A7428','Oro'],platino:['#DDEFF5','#6FA3B5','Platino']};
-const GLIFO={diana:'<circle r="11"/><circle r="5"/><path d="M0-16v6M0 10v6M-16 0h6M10 0h6"/>',escudo:'<path d="M0-15 12-10v8c0 8-5 13-12 16-7-3-12-8-12-16v-8Z"/><path d="M0-9v18"/>',sol:'<circle cy="3" r="6"/><path d="M-14 11h28M0-12v5M-10-7l3 3M10-7l-3 3"/>',luna:'<path d="M5-12a12 12 0 1 0 7 17A10 10 0 0 1 5-12Z"/>',globo:'<circle r="12"/><path d="M-12 0h24M0-12c-6 6-6 18 0 24M0-12c6 6 6 18 0 24"/>',flecha:'<path d="M-12 10-3 0l5 5 10-13"/><path d="M5-8h7v7"/>',llama:'<path d="M0-14c2 6 9 8 9 16a9 9 0 0 1-18 0c0-5 3-6 4-10 1 3 3 4 4 4-1-4-1-6 1-10Z"/>',calendario:'<rect x="-11" y="-9" width="22" height="20" rx="3"/><path d="M-11-3h22M-5-13v6M5-13v6"/>',cuenco:'<path d="M-13-1h26a13 13 0 0 1-26 0Z"/><path d="M-4-6c0-4 4-6 8-6"/>'};
 const INS=[['Primer paso','Completa tu primera sesión','bronce','diana',1],['Semana de hierro','Entrena 7 días seguidos','plata','llama',1],['Madrugador','Termina 10 sesiones antes de las 8:00','plata','sol',1],['Búho','Termina 10 sesiones a partir de las 22:00','plata','luna',.4],['Cazador de récords','Supera 10 veces tu mejor 1RM estimado de un ejercicio','plata','flecha',.7],['Mesa en orden','Registra tus comidas 7 días seguidos','bronce','cuenco',1],['Trimestre de acero','Entrena al menos 3 días por semana durante 12 semanas seguidas','oro','calendario',.58],['Atlas','Levanta 1.000 toneladas en total','platino','globo',.31],['Espartano','Completa 500 sesiones','platino','escudo',.24]];
-$('#vitrina').innerHTML=INS.map(([n,d,r,g,p],i)=>{const [c1,c2,rn]=RANGOS_M[r],ok=p>=1,C=2*Math.PI*44;
-  return `<div class="insignia"><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="gm${i}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
-    <circle r="44" fill="none" stroke="#26282C" stroke-width="4"/>${ok?'':`<circle r="44" fill="none" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90)"/>`}
-    <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
-    <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
-    <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p></div>`}).join('');
+/* cada insignia, una moneda acuñada (assets/medallas, hechas con Recursos/…/guiones/medallas.py); las que faltan, sin su metal y con lo que llevas alrededor */
+const insignia=([n,d,r,g,p,txt])=>{const [c1,,rn]=RANGOS_M[r],ok=p>=1;return`<div class="insignia${ok?' ganada':''}"><span class="moneda"><img src="assets/medallas/${g}.webp" alt="" width="104" height="104" loading="lazy">${ok?'':`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="100" stroke-dasharray="${Math.round(p*100)} 100"/></svg>`}</span>
+    <span class="rango"${ok?` style="color:${c1}"`:''}>${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p>${txt?`<small class="num muy-tenue">${txt}</small>`:''}</div>`};
+$('#vitrina').innerHTML=INS.map(insignia).join('');
 /* Prueba cerrada en Google Play: solo entran las cuentas invitadas. Cuando la app sea pública, poner aquí
    https://play.google.com/store/apps/details?id=com.carlosrodriguezromero.nefralis, el botón «Descargar para Android» y quitar #appPrueba. */
 const DESCARGA='https://play.google.com/apps/testing/com.carlosrodriguezromero.nefralis';
@@ -4231,7 +4232,7 @@ if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
- {v:'12.0',f:'24 de diciembre de 2026',t:'Todo en la misma piedra',p:['Todas las pantallas comparten ya la misma pared de piedra, y las estatuas salen de ella sin recuadro.','M:Moverse es más fácil: opciones en relieve, y al bajar la barra de arriba cambia a los apartados de esa pantalla.','Cada rutina se presenta con su estatua: se encienden los músculos de cada día y de cada ejercicio.','Vídeo de presentación nuevo, y se puede ver por partes.']},
+ {v:'12.0',f:'24 de diciembre de 2026',t:'Todo en la misma piedra',p:['Todas las pantallas comparten ya la misma pared de piedra, y las estatuas salen de ella sin recuadro.','M:Moverse es más fácil: opciones en relieve, y al bajar la barra de arriba cambia a los apartados de esa pantalla.','Cada rutina se presenta con su estatua: se encienden los músculos de cada día y de cada ejercicio.','Vídeo de presentación nuevo, y se puede ver por partes.','Los doce deportes, tallados de nuevo: se distingue cada músculo, y cada figura da su sombra en la pared.','Las medallas de la app son monedas de bronce, plata y oro, con su símbolo acuñado.','M:La miniatura de cada ejercicio es la estatua con ese músculo encendido.']},
  {v:'11.0',f:'23 de diciembre de 2026',t:'Busca y baja al detalle',p:['Calorías, Ejercicios y Rutinas abren con una sola pregunta. Pulsa Intro y la página baja sola a lo que has buscado.','Cada comida, ejercicio y rutina enseña mucho más: su figura, los músculos, cómo progresar y con qué cambiarlo.','Nefralis for Athletes: pasas de un deporte a otro con las flechas y una barra te lleva a cada apartado.','En el móvil, los días, las alternativas y las plantillas se pasan con el dedo.']},
  {v:'10.2',f:'23 de diciembre de 2026',t:'También lo que comes fuera',p:['Calorías busca ya 1.264 productos de 17 cadenas, como McDonald’s, Burger King o KFC, y más de 77.000 de supermercado.','Cada cadena tiene su página, con calorías y macros por unidad.','La tabla de alimentos se ordena por proteína, por calorías o por la proteína que da cada caloría.','M:Calorías, Ejercicios y Rutinas empiezan con un buscador y nada más. Todo lo demás está al bajar.','M:Entrenadores y Gimnasios están en el menú.','A:El idioma no cambiaba en algunas pantallas.']},
  {v:'10.1',f:'22 de diciembre de 2026',t:'Escribe y te sale',p:['Calorías: escribe lo que has comido como lo dirías («200 g de pollo, 2 huevos y un plátano») y sale sumado.','Rutinas: di qué buscas («3 días en casa», «empezar a correr», «mi primera dominada») y te la da hecha.','También por zonas («brazos en casa con mancuernas») y con cuidado de lo que te duele: dilo o elígelo en la frase, y lo que molesta no sale.','Envía una rutina por WhatsApp, con un enlace, como imagen o en papel, con huecos para apuntar cuatro semanas.','Ejercicios: un solo buscador que entiende músculo, material y lugar («espalda con gomas»).','Escribe tu marca («press banca 100 x 5») y sale tu nivel. Y si preguntas «cuántas calorías necesito, peso 80 kg y mido 1,75», la calculadora se abre con tus datos.','Los 489 ejercicios de la app explican ya cómo se hacen: preparación, ejecución y errores, cada uno con su material.','2.118 alimentos y platos, casi cuatro veces los que había: cachopo, pad thai, tortilla con cebolla, curry de tofu, café con leche… Los platos caseros enseñan la receta con la que están calculados.','Casi 500 ejercicios más: gomas, TRX, fitball, kettlebell, balón medicinal, saco, pilates, en casa sin material, cardio y estiramientos, todos con cómo se hacen.','Los grupos de alimentos, el material y los tipos de rutina se eligen en losas de mármol, en lugar de en desplegables.','415 rutinas listas (antes 39), cada una con su página, día a día.','Si haces un deporte, pídele su fuerza («fuerza para correr, 2 días en casa»): se ajusta a tu material y a lo que te molesta.','M:Las gráficas se dibujan y las cifras corren hasta su valor.','M:La calculadora diaria empieza vacía: no enseña calorías hasta que pones tus datos.','M:Desde la página de un alimento puedes añadirlo a tu comida.','M:Las rutinas por tiempos dicen cuánto se trabaja y cuánto se descansa.','M:En el editor, quitar un día está junto a su nombre.','A:Las patatas fritas marcaban 158 kcal por 100 g, que es el dato de las de horno. Fritas en aceite son 312.']},
@@ -4978,12 +4979,7 @@ function insigniasReales(){
 function pintarVitrina(){
   const reales=E.sesiones.length>0;
   const lista=reales?insigniasReales():INS.map(x=>[...x,'']);
-  $('#vitrina').innerHTML=lista.map(([n,d,r,g,p,txt],i)=>{const [c1,c2,rn]=RANGOS_M[r],ok=p>=1,C=2*Math.PI*44;
-    return `<div class="insignia ${ok?'ganada':''}"><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="gm${i}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
-      <circle r="44" fill="none" stroke="#26282C" stroke-width="4"/>${ok?'':`<circle r="44" fill="none" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90)"/>`}
-      <circle r="36" fill="${ok?`url(#gm${i})`:'#2c2e33'}" stroke="${ok?c2:'#45484f'}" stroke-width="2"/>
-      <g fill="none" stroke="${ok?'rgba(20,16,10,.78)':'#8D939B'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${GLIFO[g]}</g></svg>
-      <span class="rango" style="color:${ok?c1:'var(--fg-3)'}">${ok?rn:Math.round(p*100)+' %'}</span><h3>${n}</h3><p>${d}</p>${txt?`<small class="num muy-tenue">${txt}</small>`:''}</div>`}).join('');
+  $('#vitrina').innerHTML=lista.map(insignia).join('');
   const t=$('#vitrinaNota');if(t)t.textContent=reales?'Calculadas con tus sesiones de esta web. En la app, además, cuentan las de nutrición y alguna más.':'Vitrina de ejemplo: en cuanto registres tu primera sesión, se calculan con tus datos.';
 }
 refrescos.push(pintarVitrina);
@@ -6479,7 +6475,7 @@ function pintarGrupos(){
   const c=$('#exGr'),F=NefralisSitio.MK.F.find(f=>f.que==='cadenas');
   if(EXPL.fu==='al'){if(!c.querySelector('.losas'))c.innerHTML=losas(EXPL_GRUPOS,EXPL.gr,'Grupos de alimentos');marcaLosas(c.querySelector('.losas'),EXPL.gr);return}
   const l=EXPL.fu==='cad'?(F?F.J.cad.map(x=>[x[0],x[1]]):[]):EXPL_GRUPOS.filter(g=>g[0]).map(g=>[g[0],g[1]]);
-  c.innerHTML=`<div class="pide-ej" role="group" aria-label="${EXPL.fu==='cad'?'Cadenas':'Grupos de alimentos'}">${l.map(([v,t])=>chipExpl('data-fr',v,t,v===EXPL.gr,EXPL.fu==='cad'?'notranslate':'')).join('')}</div>`;
+  c.innerHTML=`<div class="carril varias" role="group" aria-label="${EXPL.fu==='cad'?'Cadenas':'Grupos de alimentos'}">${l.map(([v,t])=>chipExpl('data-fr',v,t,v===EXPL.gr,EXPL.fu==='cad'?'notranslate':'')).join('')}</div>`;
 }
 const PIE_EXPL={al:()=>'Fuente: USDA FoodData Central',
   cad:()=>{const F=NefralisSitio.MK.F.find(f=>f.que==='cadenas'),c=F&&F.J.cad.find(x=>x[0]===EXPL.gr);return c?`<a href="calorias/${c[4]}/">${c[3]?'La carta completa, con datos de Estados Unidos':'La carta completa y su fuente'}</a>`:'<span>Datos publicados por cada cadena.</span> <span>Nefralis no tiene relación con ellas.</span>'},
@@ -6506,7 +6502,7 @@ function montarExpl(){
     <div class="subtabs" role="tablist" aria-label="Catálogo" id="exFu">${EXPL_FU.map(([v,t])=>`<button type="button" role="tab" data-fu="${v}" aria-selected="${v===EXPL.fu}">${t}</button>`).join('')}</div>
     <div id="exGr"></div>
     <div class="filtros"><label class="al-busca"><span class="s-salto">Buscar en la tabla</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="exQ" type="search" autocomplete="off" placeholder="Buscar en la tabla"></label>
-      <div class="pide-ej ex-orden" id="exOrden" role="group" aria-label="Ordenar por">${EXPL_ORDEN.map(([v,t])=>chipExpl('data-o',v,t,v===EXPL.orden)).join('')}</div></div>
+      <div class="carril ex-orden" id="exOrden" role="group" aria-label="Ordenar por">${EXPL_ORDEN.map(([v,t])=>chipExpl('data-o',v,t,v===EXPL.orden)).join('')}</div></div>
     <div class="al-tabla" id="exTabla" data-orden="p">
       <p class="ex-n" id="exN" role="status"></p>
       <div class="al-cab" aria-hidden="true"><span id="exPor">Por 100 g</span><div class="al-m"><span class="p" data-c="p">Prot.</span><span class="h" data-c="h">Hidr.</span><span class="g" data-c="g">Grasa</span></div><span class="al-k">kcal</span></div>

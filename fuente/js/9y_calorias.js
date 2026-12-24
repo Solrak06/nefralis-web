@@ -54,7 +54,7 @@ function pintarGrupos(){
   const c=$('#exGr'),F=NefralisSitio.MK.F.find(f=>f.que==='cadenas');
   if(EXPL.fu==='al'){if(!c.querySelector('.losas'))c.innerHTML=losas(EXPL_GRUPOS,EXPL.gr,'Grupos de alimentos');marcaLosas(c.querySelector('.losas'),EXPL.gr);return}
   const l=EXPL.fu==='cad'?(F?F.J.cad.map(x=>[x[0],x[1]]):[]):EXPL_GRUPOS.filter(g=>g[0]).map(g=>[g[0],g[1]]);
-  c.innerHTML=`<div class="pide-ej" role="group" aria-label="${EXPL.fu==='cad'?'Cadenas':'Grupos de alimentos'}">${l.map(([v,t])=>chipExpl('data-fr',v,t,v===EXPL.gr,EXPL.fu==='cad'?'notranslate':'')).join('')}</div>`;
+  c.innerHTML=`<div class="carril varias" role="group" aria-label="${EXPL.fu==='cad'?'Cadenas':'Grupos de alimentos'}">${l.map(([v,t])=>chipExpl('data-fr',v,t,v===EXPL.gr,EXPL.fu==='cad'?'notranslate':'')).join('')}</div>`;
 }
 const PIE_EXPL={al:()=>'Fuente: USDA FoodData Central',
   cad:()=>{const F=NefralisSitio.MK.F.find(f=>f.que==='cadenas'),c=F&&F.J.cad.find(x=>x[0]===EXPL.gr);return c?`<a href="calorias/${c[4]}/">${c[3]?'La carta completa, con datos de Estados Unidos':'La carta completa y su fuente'}</a>`:'<span>Datos publicados por cada cadena.</span> <span>Nefralis no tiene relación con ellas.</span>'},
@@ -81,7 +81,7 @@ function montarExpl(){
     <div class="subtabs" role="tablist" aria-label="Catálogo" id="exFu">${EXPL_FU.map(([v,t])=>`<button type="button" role="tab" data-fu="${v}" aria-selected="${v===EXPL.fu}">${t}</button>`).join('')}</div>
     <div id="exGr"></div>
     <div class="filtros"><label class="al-busca"><span class="s-salto">Buscar en la tabla</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="exQ" type="search" autocomplete="off" placeholder="Buscar en la tabla"></label>
-      <div class="pide-ej ex-orden" id="exOrden" role="group" aria-label="Ordenar por">${EXPL_ORDEN.map(([v,t])=>chipExpl('data-o',v,t,v===EXPL.orden)).join('')}</div></div>
+      <div class="carril ex-orden" id="exOrden" role="group" aria-label="Ordenar por">${EXPL_ORDEN.map(([v,t])=>chipExpl('data-o',v,t,v===EXPL.orden)).join('')}</div></div>
     <div class="al-tabla" id="exTabla" data-orden="p">
       <p class="ex-n" id="exN" role="status"></p>
       <div class="al-cab" aria-hidden="true"><span id="exPor">Por 100 g</span><div class="al-m"><span class="p" data-c="p">Prot.</span><span class="h" data-c="h">Hidr.</span><span class="g" data-c="g">Grasa</span></div><span class="al-k">kcal</span></div>

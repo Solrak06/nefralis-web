@@ -50,13 +50,18 @@ Proteína, hidratos y grasa llevan los colores de la app, y solo en sus barras y
 |---|---|---|
 | **Pared** | `muro.webp`, piedra con grano, fija detrás de toda la página: nada flota sobre un negro plano | fondo de la web |
 | **Losa** (`--losa`, `--losa-s`) | panel de piedra pulida: canto claro arriba y sombra debajo. Un panel por asunto | resultados, tablas, cuenta, historial, planes |
-| **Pista** (`--hueco`, `--hundido`) | carril hundido con una pieza que sobresale y **se desliza** hasta la opción elegida | menú, apartados, días, meses, segmentos |
-| **Botón** (`--piedra`, `--canto`) | sobresale; al pulsar se hunde. En cian solo la acción principal de la pantalla | toda la web |
+| **Pista** (`--hueco`, `--hundido`) | carril hundido con una pieza que sobresale y **se desliza** hasta la opción elegida | menú, apartados, días, meses, segmentos, zonas del cuerpo, orden de una tabla |
+| **Botón** (`--piedra`, `--canto`) | sobresale; al pulsar se hunde. En cian solo la acción principal de la pantalla; su sombra es de piedra, sin halo de color | toda la web |
 | **Escena** | figura y texto en la misma composición, sin recuadro | cabeceras, Deportes, La app, Entrenadores, Gimnasios |
+| **Moneda** (`assets/medallas/`) | medalla acuñada en bronce, plata, oro o platino, mate. Sin conseguir: la misma, sin metal y con el avance en un arco de bronce | logros de La app |
 | **Tarjeta con figura** | arriba, la estatua encendida en lo que distingue a esa rutina; abajo, nombre, semana y «Usar» | plantillas de rutina |
 
 - **Una figura nunca enseña el rectángulo de su foto.** O tiene transparencia (la estatua del cuerpo), o se funde multiplicando con la pared, o lleva
   máscara en los cuatro lados. Se comprueba mirando los bordes a tamaño real, no en miniatura.
+- **Ninguna figura se corta en seco ni se mete bajo el menú**: la cabeza entra entera o el cuello se funde (`s-corte` en las fichas), y las piernas se
+  funden con el suelo de la escena. Una figura no pisa la tarjeta de al lado.
+- **Elegir una entre varias es siempre una pista**, nunca botones sueltos con el elegido en cian. Si la pista sigue por un lado, por ese lado se funde
+  (`sigue-i` y `sigue-d`, los pone `bordes()` en `1_core.js`); con muchas opciones, en pantalla grande baja a otra línea (`.varias`).
 - **La estatua no se repite igual en la misma pantalla**: cambia el encuadre o el músculo encendido.
 
 ## Gesto propio: lo tallado
@@ -77,10 +82,16 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 | Rutinas | `rutinas-c` al pedir una, `entrenar` al entrenar, `historial` en Historial |
 | Calorías, Ejercicios, Rutinas y sus páginas sueltas | **losas**: el tipo se elige en piezas pequeñas (`losas()` en `1_core.js`) |
 | Página de un alimento o una rutina | la pieza de su grupo (`g-<pieza>`, 960 px); si el plato tiene figura propia (cuenco, taza, bocadillo, pizza, helado, tarta), la suya. Una figura que no es lo que dice el título parece un error |
-| Deportes | el relieve del deporte elegido (`g-<deporte>`) en un friso que se desliza; abajo, los demás en pequeño (`m-<deporte>`) |
+| Deportes | el relieve del deporte elegido (`g-<deporte>`) en un friso que se desliza; abajo, los demás en pequeño (`mini-<deporte>`) |
+| Listas de ejercicios | la miniatura es un primer plano de la estatua con ese músculo encendido (`assets/musculos/`, `herramientas/mini_musculos.py`) |
 | La app | `hornacina`: un nicho de piedra con las capturas reales en el móvil |
 | Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` · `historial` · `entrenar` |
 
+- **Cómo se tallan los relieves de Deportes** (`Recursos/versiones_deportes_2026-12-24/guiones/talla.py`): del dibujo de línea sale la altura (cada músculo se
+  hincha con ∇²u = −1), el trazo negro se adelgaza hasta ser un pliegue y una lámpara con tamaño da la sombra sobre la pared. Boxeo y running son de Gemini.
+  Las medallas salen del mismo sitio (`medallas.py`).
+- **El charco de luz muere antes del borde.** En las páginas de cada deporte la pared se apaga hasta negro dentro de la propia imagen (`talla.py losa`; boxeo y running, que son
+  imágenes con su pared, con `losa_foto.py`). Con la mezcla `lighten`, lo negro desaparece y no se ve dónde acaba la foto.
 - **La luz es un dato.** En la estatua, más luz es más series o más fuerza; en las metopas, la encendida es la tuya. Nunca se
   enciende algo por adorno.
 - **Las losas sustituyen a los desplegables.** Un filtro con pocas opciones que se pueden dibujar (carnes, mancuernas, yoga) se elige viendo

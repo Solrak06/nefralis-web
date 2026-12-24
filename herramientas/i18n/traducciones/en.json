@@ -3354,11 +3354,10 @@
 "Tus sesiones de pared siguen igual. Aquí va el empuje y la estabilidad que la pared no entrena. Este es el plan de pretemporada, {n} días, nivel intermedio.": "Your wall sessions stay the same. This is the pushing strength and stability the wall doesn't train. This is the preseason plan, {n} days, intermediate level.",
 "Las más típicas de este deporte: dedos y poleas, codo, hombro. Los ejercicios de prevención las trabajan cada semana.": "The most typical in this sport: fingers and pulleys, elbow, shoulder. The prevention exercises work on them every week.",
 "fútbol": "soccer",
-"mma y artes marciales": "mma and martial arts",
 "La técnica, el sparring y el grappling siguen en tu club. Aquí va la fuerza que los sostiene. Este es el plan de pretemporada, {n} días, nivel intermedio.": "Technique, sparring and grappling stay at your club. This is the strength that supports them. This is the preseason plan, {n} days, intermediate level.",
-"¿Cuántos días de gimnasio necesito para mma y artes marciales?": "How many gym days do I need for mma and martial arts?",
-"Gimnasio para <A>mma y artes marciales</A>": "Gym for <A>mma and martial arts</A>",
-"Rutina de gimnasio para mma y artes marciales: fuerza, potencia y prevención | Nefralis": "Gym routine for mma and martial arts: strength, power and prevention | Nefralis",
+"¿Cuántos días de gimnasio necesito para MMA y artes marciales?": "How many gym days do I need for MMA and martial arts?",
+"Gimnasio para <A>MMA y artes marciales</A>": "Gym for <A>MMA and martial arts</A>",
+"Rutina de gimnasio para MMA y artes marciales: fuerza, potencia y prevención | Nefralis": "Gym routine for MMA and martial arts: strength, power and prevention | Nefralis",
 "natación": "swimming",
 "Tus metros en el agua siguen igual. Aquí va lo que te hace tirar más y proteger el hombro. Este es el plan de pretemporada, {n} días, nivel intermedio.": "Your meters in the water stay the same. This is what helps you pull more and protect the shoulder. This is the preseason plan, {n} days, intermediate level.",
 "rugby": "rugby",
@@ -10969,5 +10968,8 @@
 "Cada rutina se presenta con su estatua: se encienden los músculos de cada día y de cada ejercicio.": "Each routine is introduced by its statue: the muscles of each day and each exercise light up.",
 "Vídeo de presentación nuevo, y se puede ver por partes.": "New presentation video, and you can watch it in parts.",
 "Ver los 12 deportes": "See all 12 sports",
-"Qué te falta en el gimnasio": "What you’re missing in the gym"
+"Qué te falta en el gimnasio": "What you’re missing in the gym",
+"Los doce deportes, tallados de nuevo: se distingue cada músculo, y cada figura da su sombra en la pared.": "All twelve sports, carved again: you can make out every muscle, and each figure casts its shadow on the wall.",
+"Las medallas de la app son monedas de bronce, plata y oro, con su símbolo acuñado.": "The app’s medals are bronze, silver and gold coins, each struck with its symbol.",
+"La miniatura de cada ejercicio es la estatua con ese músculo encendido.": "Each exercise’s thumbnail is the statue with that muscle lit up."
 }
