@@ -14,7 +14,7 @@
       if(!v.paused)raf=requestAnimationFrame(mira)};
     const empieza=()=>{if(!raf)raf=requestAnimationFrame(mira)};v.addEventListener('play',empieza);v.addEventListener('seeked',empieza);
     l.forEach(b=>b.addEventListener('click',()=>{l.forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));v._tope=+b.dataset.a;const ve=()=>{v.currentTime=+b.dataset.de+.03;juega(v)};if(v.readyState>0)ve();else{v.addEventListener('loadedmetadata',ve,{once:true});v.load()}
-      if(innerWidth<801)s.querySelector('.trailer-arco').scrollIntoView({block:'center',behavior:quieto?'auto':'smooth'})}))};
+      if(innerWidth<801)s.querySelector('.caps').scrollIntoView({block:'start',behavior:quieto?'auto':'smooth'})}))};
   const juega=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
     if(e.isIntersecting&&e.intersectionRatio>.45){if(!quieto||!v.muted)juega(v)}else if(!v.paused){v.pause();v.muted=true}

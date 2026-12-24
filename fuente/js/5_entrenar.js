@@ -57,8 +57,8 @@ function pintarEntrenar(){
     RC().innerHTML=`${deHoy.length?`<div class="hoy-toca">${deHoy.map(([r,d])=>`<div><p class="tenue">Hoy, ${DIAS_LARGO[hoy].toLowerCase()}</p><h2>${esc(d.nombre)}</h2><p>${d.ejs.length} ejercicios, ≈ ${minutosDia(d)} min</p></div><button class="btn btn-pri" type="button" data-r="${r.id}" data-d="${d.id}">Empezar</button>`).join('')}${yaHoy?'<p class="nota">Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.</p>':''}</div>`
       :'<p class="hoy-libre">Hoy no tienes ningún día asignado. Entrena cualquiera de estos o descansa: el descanso también cuenta.</p>'}
       <div class="fila-btns"><button class="btn btn-sec" type="button" data-x="libre">Sesión libre</button>${ultS?`<button class="btn btn-sec" type="button" data-x="repetir">Repetir «${esc(ultS.diaNombre)}»</button>`:''}</div>
-      <div class="lista-rutinas">${orden.map(r=>`<article class="rutina-card"><h2>${esc(r.nombre)}</h2><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
-        return boton(r,d,(d.dia!=null?DIAS_LARGO[d.dia]+', ':'')+(u?'última vez el '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'sin registrar todavía'))}).join('')}</div></article>`).join('')}</div>`;
+      <div class="lista-rutinas">${orden.map(r=>`<article class="rutina-card">${figRutina(r,analizar(r))}<div class="rut-t"><h2>${esc(r.nombre)}</h2><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
+        return boton(r,d,(d.dia!=null?DIAS_LARGO[d.dia]+', ':'')+(u?'última vez el '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'sin registrar todavía'))}).join('')}</div></div></article>`).join('')}</div>`;
     RC().onclick=e=>{const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='libre')empezarLibre();if(x.dataset.x==='repetir')repetirUltima();return}const b=e.target.closest('[data-r][data-d]');if(!b)return;const r=E.rutinas.find(x=>x.id===b.dataset.r);if(r)empezarSesion(r,b.dataset.d)};
     return;
   }

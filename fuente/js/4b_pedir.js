@@ -244,6 +244,8 @@ function figPlan(p,x){
   const [cara,cx,cy,w]=ENCUADRE[g],mas=Math.max(...Object.values(vol)),z=valoresDeGrupos(vol,mas),im=(n,s='',o='')=>`<img src="assets/cuerpo/g/${n}.webp" alt="" loading="lazy"${s?` style="${s}"`:''}${o}>`;
   const luces=Object.entries(CUERPO[cara]).map(([m,[,l]])=>{const v=ZONAS_DE_GRUPO[g].includes(m)?1:z[m]>.6?.5:0;return v?l.map(([n,X,Y,A,H])=>im(n,`left:${(X/10.24).toFixed(2)}%;top:${(Y/15.36).toFixed(2)}%;width:${(A/10.24).toFixed(2)}%;height:${(H/15.36).toFixed(2)}%;opacity:${v}`)).join(''):''}).join('');
   return estampas[k]=`<div class="plan-fig" aria-hidden="true"><div class="est-d" style="--k:${(1024/w).toFixed(3)};--cx:${(cx/10.24).toFixed(1)}%;--cy:${(cy/15.36).toFixed(1)}%">${im(cara)}${luces}</div></div>`}
+/* una rutina guardada: la misma estampa. Si cambian sus series, se vuelve a dibujar */
+const figRutina=(r,a)=>figPlan({id:r.id+'·'+a.series,n:r.nombre,d:'',cat:'·'},{r,a});
 /* la estatua de un día: encendido lo que trabaja, por la cara donde más trabaja. Un día por tiempos lleva su relieve */
 function figDia(d){
   if(d.tiempos&&d.ejs.every(x=>{const e=CATID[x.id];return!e||e.box||!CARA_DE(e.m)}))return`<img class="relieve" src="assets/luz/m-${d.ejs.some(x=>CATID[x.id]?.box)?'boxeo':'running'}.webp" alt="" width="480" height="480" loading="lazy">`;

@@ -2544,7 +2544,7 @@ function pintarEditor({r,nueva}){
    ${cfg.objetivo&&!r.origen?`<div class="fila-btns ed-cfg"><span class="pill acc">${OBJETIVOS[cfg.objetivo]?.n||''}</span><span class="pill">${NIVELES[cfg.nivel]?.n||''}</span><span class="pill">${MATERIALES[cfg.material]?.n||''}</span><span class="pill">${cfg.minutos||'—'} min/sesión</span></div>`:''}
    <div class="editor">
     <div class="dias-editor">
-     ${r.dias.length>1?`<div class="dias-tabs" role="tablist" aria-label="Día">${r.dias.map((d,di)=>`<button type="button" role="tab" data-dia="${di}" aria-selected="${di===diaEd}">${esc(d.nombre)}</button>`).join('')}</div>`:''}
+     ${r.dias.length>1?`<div class="dias-tabs carril" role="tablist" aria-label="Día">${r.dias.map((d,di)=>`<button type="button" role="tab" data-dia="${di}" aria-selected="${di===diaEd}">${esc(d.nombre)}</button>`).join('')}</div>`:''}
      ${r.dias.map((d,di)=>`<div class="dia${di===diaEd?' vis':''}" data-d="${d.id}">
        <div class="dia-cab"><label class="sr" for="dn-${d.id}">Nombre del día</label><input id="dn-${d.id}" data-c="dnombre" value="${esc(enCampo(d.nombre))}" maxlength="30">
         <span class="meta"><label class="sr" for="ds-${d.id}">Día de la semana</label><select id="ds-${d.id}" data-c="dsem"><option value="">Sin día</option>${DIAS_LARGO.map((n,i)=>`<option value="${i}" ${d.dia===i?'selected':''}>${n}</option>`).join('')}</select>
@@ -2679,14 +2679,13 @@ function pintarMis(){
     <div class="fila-btns" style="justify-content:center"><button class="btn btn-pri" type="button" data-a="crear">Crear rutina</button><button class="btn btn-sec" type="button" data-a="planes">Ver plantillas</button><button class="btn btn-sec" type="button" data-a="importarTxt">Traer una rutina</button></div></div>`;
     RC().onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='crear')irSub('crear');if(a==='importar')$('#fileImport').click();if(a==='importarTxt')importarTexto();if(a==='planes')irSub('planes')};return}
   RC().innerHTML=`<div class="mis-cab"><span class="estado-guardado"></span>${botonPegarRutina()}<button class="btn btn-sec" type="button" data-a="importarTxt">Traer una rutina</button><button class="btn btn-pri" type="button" data-a="crear">Nueva rutina</button></div>
-   <div class="lista-rutinas">${E.rutinas.map(r=>{const a=analizar(r),ss=E.sesiones.filter(s=>s.rutinaId===r.id),u=ss[ss.length-1];return `<article class="rutina-card" data-r="${r.id}">
+   <div class="lista-rutinas">${E.rutinas.map(r=>{const a=analizar(r),ss=E.sesiones.filter(s=>s.rutinaId===r.id),u=ss[ss.length-1];return `<article class="rutina-card" data-r="${r.id}">${figRutina(r,a)}<div class="rut-t">
      <div class="rut-cab"><h2>${esc(r.nombre)}</h2>${E.activa===r.id?'<span class="pill acc">Activa</span>':`<button class="link-btn" type="button" data-a="activa">Marcar activa</button>`}</div>
      ${avisoPlantilla(r)}${origenEnlace(r)}
-     <div class="rut-cuerpo"><div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)}<small>${d.dia!=null?DIAS_LARGO[d.dia]+', ':''}${d.ejs.length} ejercicios</small></span><em>Entrenar</em></button>`).join('')}</div>
-      <aside class="rut-lado"><div class="mapa-mini" aria-hidden="true">${mapaSVG({valores:valoresDeGrupos(a.vol,16)})}</div>
-       <ul>${r.cfg?.objetivo&&!r.origen?`<li>${OBJETIVOS[r.cfg.objetivo].n}</li>`:''}<li><b>${a.series}</b> series por semana</li><li><b>≈ ${a.media}</b> min por sesión</li><li>${ss.length?`<b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}`:'Sin estrenar todavía'}</li>${u?`<li>Última: ${new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</li>`:''}${r.meso?.inicio&&semanaMeso(r)<5?`<li>Bloque: semana ${semanaMeso(r)+1}</li>`:''}</ul></aside></div>
+     <div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)}<small>${d.dia!=null?DIAS_LARGO[d.dia]+', ':''}${d.ejs.length} ejercicios</small></span><em>Entrenar</em></button>`).join('')}</div>
+     <ul class="rut-datos">${r.cfg?.objetivo&&!r.origen?`<li>${OBJETIVOS[r.cfg.objetivo].n}</li>`:''}<li><b>${a.series}</b> series por semana</li><li><b>≈ ${a.media}</b> min por sesión</li><li>${ss.length?`<b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}`:'Sin estrenar todavía'}</li>${u?`<li>Última: ${new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</li>`:''}${r.meso?.inicio&&semanaMeso(r)<5?`<li>Bloque: semana ${semanaMeso(r)+1}</li>`:''}</ul>
      <div class="rut-acc"><button class="btn btn-pri" type="button" data-a="app">Pasar a la app</button><button class="btn btn-sec" type="button" data-a="editar">Editar</button>${[['enviar','Compartir'],['exportar','Exportar'],['copiarRut','Copiar'],['duplicar','Duplicar'],['borrar','Eliminar']].map(([k,n])=>`<button class="discreto" type="button" data-a="${k}">${n}</button>`).join('')}</div>
-    </article>`}).join('')}</div>`;
+    </div></article>`}).join('')}</div>`;
   pintarEstadoGuardado();
   RC().onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
     if(a==='crear'){E.editandoId=null;guardar();irSub('crear');scrollTo({top:0,behavior:'auto'});return}
@@ -3008,6 +3007,8 @@ function figPlan(p,x){
   const [cara,cx,cy,w]=ENCUADRE[g],mas=Math.max(...Object.values(vol)),z=valoresDeGrupos(vol,mas),im=(n,s='',o='')=>`<img src="assets/cuerpo/g/${n}.webp" alt="" loading="lazy"${s?` style="${s}"`:''}${o}>`;
   const luces=Object.entries(CUERPO[cara]).map(([m,[,l]])=>{const v=ZONAS_DE_GRUPO[g].includes(m)?1:z[m]>.6?.5:0;return v?l.map(([n,X,Y,A,H])=>im(n,`left:${(X/10.24).toFixed(2)}%;top:${(Y/15.36).toFixed(2)}%;width:${(A/10.24).toFixed(2)}%;height:${(H/15.36).toFixed(2)}%;opacity:${v}`)).join(''):''}).join('');
   return estampas[k]=`<div class="plan-fig" aria-hidden="true"><div class="est-d" style="--k:${(1024/w).toFixed(3)};--cx:${(cx/10.24).toFixed(1)}%;--cy:${(cy/15.36).toFixed(1)}%">${im(cara)}${luces}</div></div>`}
+/* una rutina guardada: la misma estampa. Si cambian sus series, se vuelve a dibujar */
+const figRutina=(r,a)=>figPlan({id:r.id+'·'+a.series,n:r.nombre,d:'',cat:'·'},{r,a});
 /* la estatua de un día: encendido lo que trabaja, por la cara donde más trabaja. Un día por tiempos lleva su relieve */
 function figDia(d){
   if(d.tiempos&&d.ejs.every(x=>{const e=CATID[x.id];return!e||e.box||!CARA_DE(e.m)}))return`<img loading="lazy" class="relieve" src="assets/luz/m-${d.ejs.some(x=>CATID[x.id]?.box)?'boxeo':'running'}.webp" alt="" width="480" height="480" loading="lazy">`;
@@ -3323,8 +3324,8 @@ function pintarEntrenar(){
     RC().innerHTML=`${deHoy.length?`<div class="hoy-toca">${deHoy.map(([r,d])=>`<div><p class="tenue">Hoy, ${DIAS_LARGO[hoy].toLowerCase()}</p><h2>${esc(d.nombre)}</h2><p>${d.ejs.length} ejercicios, ≈ ${minutosDia(d)} min</p></div><button class="btn btn-pri" type="button" data-r="${r.id}" data-d="${d.id}">Empezar</button>`).join('')}${yaHoy?'<p class="nota">Ya registraste una sesión hoy. Si vuelves, que sea porque quieres.</p>':''}</div>`
       :'<p class="hoy-libre">Hoy no tienes ningún día asignado. Entrena cualquiera de estos o descansa: el descanso también cuenta.</p>'}
       <div class="fila-btns"><button class="btn btn-sec" type="button" data-x="libre">Sesión libre</button>${ultS?`<button class="btn btn-sec" type="button" data-x="repetir">Repetir «${esc(ultS.diaNombre)}»</button>`:''}</div>
-      <div class="lista-rutinas">${orden.map(r=>`<article class="rutina-card"><h2>${esc(r.nombre)}</h2><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
-        return boton(r,d,(d.dia!=null?DIAS_LARGO[d.dia]+', ':'')+(u?'última vez el '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'sin registrar todavía'))}).join('')}</div></article>`).join('')}</div>`;
+      <div class="lista-rutinas">${orden.map(r=>`<article class="rutina-card">${figRutina(r,analizar(r))}<div class="rut-t"><h2>${esc(r.nombre)}</h2><div class="dias-l">${r.dias.map(d=>{const u=E.sesiones.filter(s=>s.diaId===d.id).pop();
+        return boton(r,d,(d.dia!=null?DIAS_LARGO[d.dia]+', ':'')+(u?'última vez el '+new Date(u.fin).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'sin registrar todavía'))}).join('')}</div></div></article>`).join('')}</div>`;
     RC().onclick=e=>{const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='libre')empezarLibre();if(x.dataset.x==='repetir')repetirUltima();return}const b=e.target.closest('[data-r][data-d]');if(!b)return;const r=E.rutinas.find(x=>x.id===b.dataset.r);if(r)empezarSesion(r,b.dataset.d)};
     return;
   }
@@ -4776,7 +4777,7 @@ refrescos.push(pintarTuSemana);
 /* ═════════════ Historial ampliado, peso corporal, copia de seguridad y primeros pasos ═════════════ */
 let histTab=leerLS('histTab','resumen');
 const HIST_TABS=[['resumen','Resumen'],['anio','Tu año'],['calendario','Calendario'],['records','Récords'],['comparar','Comparar'],['peso','Peso corporal']];
-function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}">${n}</button>`).join('')}</div>`}
+function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="carril hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" role="tab" data-ht="${k}" aria-selected="${histTab===k}">${n}</button>`).join('')}</div>`}
 function enlazarTabsHist(){RC().querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{histTab=b.dataset.ht;guardarLS('histTab',histTab);pintarHistorial()})}
 
 /* calendario mensual */
@@ -7378,7 +7379,7 @@ addEventListener('hashchange',pideGuiaS);
       if(!v.paused)raf=requestAnimationFrame(mira)};
     const empieza=()=>{if(!raf)raf=requestAnimationFrame(mira)};v.addEventListener('play',empieza);v.addEventListener('seeked',empieza);
     l.forEach(b=>b.addEventListener('click',()=>{l.forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));v._tope=+b.dataset.a;const ve=()=>{v.currentTime=+b.dataset.de+.03;juega(v)};if(v.readyState>0)ve();else{v.addEventListener('loadedmetadata',ve,{once:true});v.load()}
-      if(innerWidth<801)s.querySelector('.trailer-arco').scrollIntoView({block:'center',behavior:quieto?'auto':'smooth'})}))};
+      if(innerWidth<801)s.querySelector('.caps').scrollIntoView({block:'start',behavior:quieto?'auto':'smooth'})}))};
   const juega=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
     if(e.isIntersecting&&e.intersectionRatio>.45){if(!quieto||!v.muted)juega(v)}else if(!v.paused){v.pause();v.muted=true}

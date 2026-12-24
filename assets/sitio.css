@@ -414,7 +414,8 @@ select option,select optgroup{background:var(--surface);color:var(--fg)}
 ::view-transition-new(root){animation:vtNueva var(--rapido) linear both}
 @keyframes vtNueva{from{opacity:0}}
 .ej{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 20px;align-items:start;padding:20px 0 12px;background:none;border:0;border-bottom:1px solid var(--line)}
-.ej>img{width:44px;height:44px;border-radius:var(--r-peq);filter:grayscale(1);background:none}
+.ej:last-child{border-bottom:0}
+.ej>img{width:52px;height:52px;margin-left:-4px;filter:grayscale(1);mix-blend-mode:lighten;background:none}
 .ej[draggable="true"]{cursor:grab}
 @media(min-width:801px){.ej{grid-template-columns:44px minmax(0,1fr)}}
 @media(max-width:800px){.ej{grid-template-columns:36px minmax(0,1fr);gap:0 12px}

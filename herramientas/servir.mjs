@@ -15,7 +15,10 @@ export async function servir(puerto = 0) {
     if (!f.startsWith(WEB) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
     const ext = path.extname(f), h = { 'content-type': TIPOS[ext] || 'application/octet-stream', 'cache-control': 'no-cache' };
     if (/html|js|css|json|svg|xml/.test(ext) && /gzip/.test(q.headers['accept-encoding'] || '')) { const m = fs.statSync(f).mtimeMs, k = f + m; if (!cache.has(k)) cache.set(k, zlib.gzipSync(fs.readFileSync(f), { level: 6 })); const b = cache.get(k); r.writeHead(200, { ...h, 'content-encoding': 'gzip', 'content-length': b.length }); return r.end(b); }
-    r.writeHead(200, { ...h, 'content-length': fs.statSync(f).size }); fs.createReadStream(f).pipe(r);
+    // por trozos, como GitHub Pages: sin esto no se puede saltar a un punto de un vídeo
+    const tam = fs.statSync(f).size, tr = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range || ''); h['accept-ranges'] = 'bytes';
+    if (tr && +tr[1] < tam) { const de = +tr[1], a = Math.min(tr[2] ? +tr[2] : tam - 1, tam - 1); r.writeHead(206, { ...h, 'content-range': `bytes ${de}-${a}/${tam}`, 'content-length': a - de + 1 }); return fs.createReadStream(f, { start: de, end: a }).pipe(r); }
+    r.writeHead(200, { ...h, 'content-length': tam }); fs.createReadStream(f).pipe(r);
   });
   await new Promise((ok) => s.listen(puerto, '127.0.0.1', 1024, ok));
   return { base: `http://127.0.0.1:${s.address().port}/nefralis-web/`, cerrar: () => s.close() };

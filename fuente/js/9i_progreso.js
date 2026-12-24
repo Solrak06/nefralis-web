@@ -1,7 +1,7 @@
 /* ═════════════ Historial ampliado, peso corporal, copia de seguridad y primeros pasos ═════════════ */
 let histTab=leerLS('histTab','resumen');
 const HIST_TABS=[['resumen','Resumen'],['anio','Tu año'],['calendario','Calendario'],['records','Récords'],['comparar','Comparar'],['peso','Peso corporal']];
-function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="chips hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" class="chip" role="tab" data-ht="${k}" aria-selected="${histTab===k}">${n}</button>`).join('')}</div>`}
+function tabsHist(){requestAnimationFrame(()=>alaVista($('.hist-tabs')));return `<div class="carril hist-tabs" role="tablist" aria-label="Historial">${HIST_TABS.map(([k,n])=>`<button type="button" role="tab" data-ht="${k}" aria-selected="${histTab===k}">${n}</button>`).join('')}</div>`}
 function enlazarTabsHist(){RC().querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{histTab=b.dataset.ht;guardarLS('histTab',histTab);pintarHistorial()})}
 
 /* calendario mensual */
