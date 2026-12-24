@@ -4,7 +4,7 @@
 const GUIA=$('#guia'),guiaL=$('#guiaL'),GUIA_BUSCA={calorias:'Buscar comida',ejercicios:'Buscar ejercicio',rutinas:'Pedir otra rutina'};
 let guiaS=[],guiaTxt='',guiaAct=-1,guiaRaf=0,guiaVa=0,guiaY=0,guiaSube=0,guiaQuiere=0;
 function pintarGuia(){
-  const v=$('.vista.activa');guiaS=v?[...v.querySelectorAll('[data-guia]')].filter(s=>!s.closest('[hidden]')):[];
+  const v=$('.vista.activa');guiaS=v?[...v.querySelectorAll('[data-guia]:not(.guia)')].filter(s=>!s.closest('[hidden]')):[];
   const hay=guiaS.length>1,txt=hay?guiaS.map(s=>s.dataset.guia).join('|'):'';
   document.documentElement.classList.toggle('con-guia',hay);
   if(txt!==guiaTxt){guiaTxt=txt;guiaAct=-1;guiaL.innerHTML=hay?guiaS.map((s,i)=>`<li><button type="button" data-i="${i}">${s.dataset.guia}</button></li>`).join(''):''}
@@ -26,8 +26,7 @@ function mirarGuia(){
 }
 function marcaGuia(i){
   if(i===guiaAct)return;guiaAct=i;
-  [...guiaL.children].forEach((l,k)=>{const b=l.firstChild;if(k!==i){b.removeAttribute('aria-current');return}
-    b.setAttribute('aria-current','true');if(guiaL.scrollWidth>guiaL.clientWidth)guiaL.scrollTo({left:l.offsetLeft-guiaL.offsetLeft-(guiaL.clientWidth-l.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
+  $$('button',guiaL).forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
 }
 const pideGuia=()=>{if(!guiaRaf)guiaRaf=requestAnimationFrame(mirarGuia)};
 const quiereSubir=()=>{guiaQuiere=performance.now()};
@@ -37,7 +36,7 @@ let guiaArr=0;addEventListener('mousedown',e=>{if(e.clientX>=document.documentEl
 addEventListener('scroll',()=>{if(guiaArr)quiereSubir();pideGuia()},{passive:true});addEventListener('resize',pideGuia);
 let guiaPide=0;const pideGuiaS=()=>{if(!guiaPide)guiaPide=requestAnimationFrame(()=>{guiaPide=0;pintarGuia()})};
 /* un apartado que aparece, se va o cambia de nombre: la barra se rehace sola */
-const guiaToca=n=>n.nodeType===1&&(!!n.dataset?.guia||!!n.querySelector?.('[data-guia]'));
+const guiaToca=n=>n.nodeType===1&&(!!n.dataset?.guia||!!n.querySelector?.('[data-guia]:not(.guia)'));
 new MutationObserver(m=>{if(m.some(x=>x.type==='attributes'||[...x.addedNodes,...x.removedNodes].some(guiaToca)))pideGuiaS()}).observe($('main')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-guia']});
 /* bajar a un apartado: la pantalla se mueve y el foco va detrás, para que quien usa teclado o lector siga donde mira */
 function bajarA(s,{foco=true}={}){

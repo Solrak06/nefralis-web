@@ -232,10 +232,21 @@ function irA(v,{scroll=true}={}){
   };
   if(antes&&antes!==v&&document.startViewTransition&&!reducido&&!ap.quieto){try{const vt=document.startViewTransition(cambiar);[vt.ready,vt.finished,vt.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}))}catch(e){cambiar()}}else cambiar();
 }
-/* indicador deslizante bajo la pestaña activa */
-function moverIndicador(){const n=$('#navTop');if(!n)return;let ind=$('#navInd');if(!ind){ind=document.createElement('span');ind.id='navInd';ind.className='nav-ind';ind.setAttribute('aria-hidden','true');n.appendChild(ind)}
-  const a=n.querySelector('a[aria-current]');if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}
-addEventListener('resize',()=>moverIndicador());
+/* la pastilla: en cada carril (menú, apartados, pestañas) corre hasta lo elegido. Un solo código para todos: mira qué opción
+   lleva aria-current, aria-selected, aria-pressed o aria-checked, y se coloca debajo */
+const CARRILES='.nav-top,.nav-bajo,.aparta ul,.subtabs,.segmento,.w-seg,.carril,.cta-pest',ELEGIDA='[aria-current],[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"]';
+let pideCarril=0;
+function moverIndicador(){pideCarril=0;$$(CARRILES).forEach(c=>{
+  if(!c.offsetWidth)return;const a=c.querySelector(ELEGIDA);let p=c.querySelector(':scope>.pildora');
+  if(!a){p&&p.remove();c.classList.remove('con-pildora');return}
+  if(!p){p=document.createElement(c.tagName==='UL'?'li':'i');p.className='pildora';p.setAttribute('aria-hidden','true');p.setAttribute('role','presentation');c.append(p);c.classList.add('con-pildora')}
+  const x=a.offsetLeft+'px',w=a.offsetWidth+'px';if(p.dataset.x===x+w)return;const primera=!p.dataset.x;p.dataset.x=x+w;
+  p.style.setProperty('--px',x);p.style.setProperty('--pw',w);if(primera)requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('ya')));
+  /* lo elegido, siempre a la vista si el carril se desliza */
+  if(c.scrollWidth>c.clientWidth+2)c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:primera||sinMovimiento()?'auto':'smooth'})})}
+const pideIndicador=()=>{if(!pideCarril)pideCarril=requestAnimationFrame(moverIndicador)};
+addEventListener('resize',pideIndicador);document.fonts?.ready.then(pideIndicador);
+new MutationObserver(m=>{if(m.some(x=>x.type==='attributes'?x.target.closest?.(CARRILES)||x.attributeName==='hidden':[...x.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains('pildora')&&(n.matches(CARRILES)||n.querySelector(CARRILES)||n.closest(CARRILES)))))pideIndicador()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current','aria-selected','aria-pressed','aria-checked','hidden']});
 let rutBaja=false;   /* se llega con la rutina ya pedida: al pintarla se baja a ella */
 function vistaDeHash(){const h=(location.hash||'').slice(1);if(VISTAS.includes(h))return h;if(h==='planes'||h.startsWith('plan=')){subRut='planes';return 'rutinas'}if(h.startsWith('ver=')){subRut='mis';return 'rutinas'}if(['origen','mentores'].includes(h))return 'marca';if(h.startsWith('atletas='))return 'atletas';
   /* una rutina pedida desde otra página: #rutinas=3 días en casa */
