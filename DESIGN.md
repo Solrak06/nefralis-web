@@ -132,6 +132,7 @@ Lo que sale al bajar junta siempre **figura y texto** (`.det-par`), como las esc
   teclas o barra de desplazamiento), no cuando sube la página sola. En las pantallas donde se busca, «Entrar» va sin marco: lo único enmarcado es el campo.
 - **La tira (móvil).** Lo que son iguales entre sí (días, bloques, alternativas, cambios, plantillas) se pasa con el pulgar: uno en pantalla y el siguiente
   asomando 40 px. Lo que se lee seguido (los pasos de un ejercicio) va en vertical. Un listado enseña 8 o 12 filas y «Ver más».
+- **El móvil tumbado:** en un Android real, Chrome deja unos 308 px de alto (866 × 308), no los 390 de las medidas de escritorio. Ahí la barra baja a 54 px y el titular a 36 px: el campo o el botón se ven siempre sin bajar.
 - **El móvil, de arriba abajo:** nombre, cifra o qué trabaja, y la figura al lado o en su línea; nunca una figura antes del nombre.
 - **Letra en el móvil:** 12 (barra de abajo), 14, 16, 18, 22, 30, 46 y la cifra grande. Ni un tamaño más.
 - **En Deportes la barra lleva el selector**: se cambia de deporte desde cualquier punto sin perder el apartado. En la primera pantalla, flechas, lista y el

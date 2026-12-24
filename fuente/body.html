@@ -3,7 +3,7 @@
 
 <header class="topbar nave" id="nave">
   <div class="nave-barra">
-    <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img src="assets/luz/logo.webp" alt="" width="36" height="36"><span>NEFRALIS</span></a>
+    <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img loading="eager" src="assets/luz/logo.webp" alt="" width="36" height="36"><span>NEFRALIS</span></a>
     <nav class="nav-top" aria-label="Secciones" id="navTop">
       <a href="#calorias" data-v="calorias">Calorías</a>
       <a href="#ejercicios" data-v="ejercicios">Ejercicios</a>
@@ -32,6 +32,15 @@
   <nav class="aparta" id="guia" aria-label="En esta pantalla" inert><div class="guia-caja"><div class="guia-dep" id="guiaDep" hidden></div><ul id="guiaL"></ul><button type="button" class="guia-busca" id="guiaBusca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span></span></button></div></nav>
   <nav id="menuMas" class="menu-mas" popover aria-label="Más secciones"><a href="#entrenadores">Entrenadores</a><a href="#gimnasios">Gimnasios</a><a href="#precios">Precios</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a><a href="#marca">La marca</a></nav>
 </header>
+
+<!-- va antes de <main>: así se pinta desde el principio; las mismas cinco que en las páginas sueltas (generar_paginas.py) -->
+<nav class="nav-bajo" aria-label="Secciones" id="navBajo">
+  <a href="#calorias" data-v="calorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 4.5 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.5 2-5 3-8 .8 2 2 3 3 3-.8-3-.8-4.5.5-6.5Z"/></svg>Calorías</a>
+  <a href="#ejercicios" data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3.5 9.5v5M18 7v10M20.5 9.5v5M6 12h12"/></svg>Ejercicios</a>
+  <a href="#rutinas" data-v="rutinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Rutinas</a>
+  <a href="#atletas" data-v="atletas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="5.5"/><path d="M8.5 9.5 6 3h4l2 5 2-5h4l-2.5 6.5"/></svg>Deportes</a>
+  <a href="#app" data-v="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5h8A1.500 1.500 0 0 1 17.500 4v16a1.500 1.500 0 0 1-1.500 1.500H8A1.500 1.500 0 0 1 6.500 20V4A1.500 1.500 0 0 1 8 2.500ZM10.500 18.500h3"/></svg>La app</a>
+</nav>
 
 <main>
 <!-- ═══════════════════ INICIO (v10 · Luz rasante) ═══════════════════ -->
@@ -152,7 +161,7 @@
     <div class="fondo-h" aria-hidden="true"><div class="lienzo"><picture><source media="(max-width:800px)" srcset="assets/luz/bodegon-v.webp" width="728" height="832"><img src="assets/luz/bodegon.webp" alt="" width="1248" height="832"></picture><picture><source media="(max-width:800px)" srcset="assets/luz/bodegon-v.webp" width="728" height="832"><img class="viva" src="assets/luz/bodegon.webp" alt="" width="1248" height="832"></picture></div></div>
     <div class="wrap">
       <h1>¿Qué has comido?</h1>
-      <div class="cm" data-w="plato"><div class="pide"><label class="s-salto" for="wpB">Qué has comido</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="wpB" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="200 g de pollo, 2 huevos…" data-ej="2 huevos|Una hamburguesa|Aguacate y pan|Un plátano" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-ir" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div></div>
+      <div class="cm" data-w="plato"><div class="pide"><label class="s-salto" for="wpB">Qué has comido</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="wpB" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="200 g de pollo, 2 huevos…" data-ej="2 huevos|Una hamburguesa|Aguacate y pan|Un plátano" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-ir" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div></div>
     </div>
     <button type="button" class="mas-abajo" data-baja="#explAl">Todos los alimentos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
   </header>
@@ -175,7 +184,7 @@
       </div>
       <h1 id="h-rut">¿Qué rutina quieres?</h1>
       <div id="rutPide">
-        <div class="pide"><label class="s-salto" for="rutQ">Describe la rutina que quieres</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="rutQ" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="Ganar músculo, 4 días…" data-ej="Ganar músculo, 4 días|Empezar de cero, 3 días|Fuerza, 5 días|En casa, 2 días"><button type="button" class="pide-ir" id="rutIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="rutX" hidden aria-label="Borrar">×</button></div>
+        <div class="pide"><label class="s-salto" for="rutQ">Describe la rutina que quieres</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="rutQ" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="Ganar músculo, 4 días…" data-ej="Ganar músculo, 4 días|Empezar de cero, 3 días|Fuerza, 5 días|En casa, 2 días"><button type="button" class="pide-ir" id="rutIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="rutX" hidden aria-label="Borrar">×</button></div>
         <p class="pide-no" id="rutNo" role="status"></p>
       </div>
       </div>
@@ -189,7 +198,7 @@
   <header class="hall sala-ej" id="salaEj">
     <div class="wrap">
       <h1>¿Qué ejercicio buscas?</h1>
-      <div class="pide"><label class="s-salto" for="buscaEj">Buscar un ejercicio</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="buscaEj" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="Press banca, pecho, en casa…" data-ej="Press banca|Dominadas|Espalda|Kettlebell en casa" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ejSug"><button type="button" class="pide-ir" id="ejIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="ejX" hidden aria-label="Borrar">×</button><div class="w-sug" id="ejSug" role="listbox" aria-label="Ejercicios" hidden></div></div>
+      <div class="pide"><label class="s-salto" for="buscaEj">Buscar un ejercicio</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="buscaEj" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="Press banca, pecho, en casa…" data-ej="Press banca|Dominadas|Espalda|Kettlebell en casa" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ejSug"><button type="button" class="pide-ir" id="ejIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="ejX" hidden aria-label="Borrar">×</button><div class="w-sug" id="ejSug" role="listbox" aria-label="Ejercicios" hidden></div></div>
     </div>
     <div class="fondo-h ej-est" id="mapaFiltro" role="group" aria-label="Elegir en el mapa muscular"><div id="mapaFiltroSvg"><img class="estatua ve" data-cara="frente" src="assets/cuerpo/g/frente.webp" alt="" width="1024" height="1536"><img class="estatua" data-cara="espalda" src="assets/cuerpo/g/espalda.webp" alt="" width="1024" height="1536" loading="lazy"></div></div>
     <button type="button" class="mas-abajo" data-baja="#ejTodos">Todos los ejercicios<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
@@ -327,7 +336,6 @@
   </div>
 </footer>
 
-<nav class="nav-bajo" aria-label="Secciones" id="navBajo"></nav>
 
 <!-- panel de apariencia -->
 <div class="velo-fondo" id="veloPanel"></div>
@@ -351,4 +359,4 @@
 <dialog class="dlg" id="dlg"><div class="dlg-caja" id="dlgCaja"></div></dialog>
 <input type="file" id="fileImport" accept=".json,application/json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>(()=>{const h=location.hash.slice(1).split(/[=&]/)[0];const v=document.getElementById("v-"+h)||document.getElementById("v-inicio");v&&v.classList.add("activa","primera")})()</script>
+<script>(()=>{const h=location.hash.slice(1).split(/[=&]/)[0];const v=document.getElementById("v-"+h)||document.getElementById("v-inicio");v&&v.classList.add("activa","primera");delete document.documentElement.dataset.entra})()</script>

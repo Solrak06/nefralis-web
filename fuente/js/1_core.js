@@ -213,11 +213,8 @@ function copiarTexto(t,msg){
 
 /* ───────── Navegación entre vistas ───────── */
 const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad','marca'];
-/* v10: las mismas cinco que en la cabecera y en las páginas sueltas; lo demás está en el pie */
-const NAVB=[['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['atletas','Deportes','medalla'],['app','La app','movil']];
 /* «Todos los alimentos», «Plantillas»: de la primera pantalla a lo que hay debajo */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-baja]');if(b)$(b.dataset.baja)?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
-$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('');
 $('#menuMas').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.hidePopover?.()});
 const alEntrar={};
 let vistaActual=null;

@@ -726,3 +726,6 @@ const arranca=()=>{quemar();montar();$$('.hall').forEach(primera);anuncios()};
 const luego=()=>RAIZ&&!document.hidden?requestAnimationFrame(()=>window.requestIdleCallback?requestIdleCallback(arranca,{timeout:1200}):setTimeout(arranca,80)):arranca();
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',luego):luego();
 })();
+/* En un móvil lento se toca o se escribe en un campo antes de que llegue el código: aquí se recupera */
+(() => { const a = document.activeElement; if (!a || !a.matches('input:not([type=checkbox]):not([type=radio]),textarea')) return;
+  a.dispatchEvent(new FocusEvent('focus')); if (a.value) a.dispatchEvent(new Event('input', { bubbles: true })); })();

@@ -24,7 +24,7 @@
 <link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <script>(()=>{const L=["es","en","pt","fr","it","de"],h=document.documentElement;let l=new URLSearchParams(location.search).get("lang");try{if(L.includes(l))localStorage.setItem("nef_idioma",l);else l=localStorage.getItem("nef_idioma")}catch(e){}if(!L.includes(l)){l="es";for(const x of navigator.languages||[navigator.language]){const c=(x||"").slice(0,2).toLowerCase();if(L.includes(c)){l=c;break}}}window.__NEF_LANG=l;window.__NEF_I18NV="?v=62f7e086";h.lang=l;if(l!=="es")h.classList.add("i18n-espera")})()</script>
-<style>html.i18n-espera body{visibility:hidden}</style>
+<style>html.i18n-espera body{visibility:hidden}html[data-entra=inicio] #v-inicio,html[data-entra=marca] #v-marca,html[data-entra=calorias] #v-calorias,html[data-entra=rutinas] #v-rutinas,html[data-entra=ejercicios] #v-ejercicios,html[data-entra=aprende] #v-aprende,html[data-entra=taller] #v-taller,html[data-entra=versiones] #v-versiones,html[data-entra=atletas] #v-atletas,html[data-entra=entrenadores] #v-entrenadores,html[data-entra=gimnasios] #v-gimnasios,html[data-entra=precios] #v-precios,html[data-entra=cuenta] #v-cuenta,html[data-entra=privacidad] #v-privacidad,html[data-entra=app] #v-app{display:block}</style>
 <script>(function(){
 var d=document,h=d.documentElement,fuerza=/[?&]intro\b/.test(location.search);
 if(!fuerza||!('WebGL2RenderingContext' in window)||!window.createImageBitmap||!window.Promise)return;
@@ -59,12 +59,12 @@ vigila=setTimeout(function(){if(U.viva)vigila=setTimeout(function(){if(!U.quieta
 d.addEventListener('visibilitychange',function(){if(d.hidden&&U.viva)U.fuera('oculta')});
 })();
 </script>
-<script>(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px),(max-width:1100px) and (orientation:portrait)").matches?"luz/busto-m":"luz/busto",m=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon"+(m&&"-v"),ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas"+(m&&"-v"),planes:"luz/rutinas"+(m&&"-v"),app:"luz/hornacina",aprende:"luz/aprende"+m,atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m",gimnasios:"luz/gimnasio",entrenadores:"luz/entrenador"+(matchMedia("(max-width:480px)").matches?"-m":"")}[v];if(p){const l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}})()</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CXVBNQzTKoyHIO4zYpcjombxZdlFZgIpIsKQjzk6ubQ=' 'sha256-CMJYx46jyj9Gv9gVO3m8miqy3NTKdzB0j0hQJbOKPPc=' 'sha256-JfLoMnzPbwcrw8E8wcPjQei7J/tiDV7ivq/v6gZWXGM=' 'sha256-0bYNVyiYGyb+t9wI5zIYTp25SOk2tYSjywal7J/D32U=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px),(max-width:1100px) and (orientation:portrait)").matches?"luz/busto-m":"luz/busto",m=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon"+(m&&"-v"),ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas"+(m&&"-v"),planes:"luz/rutinas"+(m&&"-v"),app:"luz/hornacina",aprende:"luz/aprende"+m,atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m",gimnasios:"luz/gimnasio",entrenadores:"luz/entrenador"+(matchMedia("(max-width:480px)").matches?"-m":"")}[v];if(p){const l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}document.documentElement.dataset.entra=["inicio","marca","calorias","rutinas","ejercicios","aprende","taller","versiones","atletas","entrenadores","gimnasios","precios","cuenta","privacidad","app"].includes(v)?v:"inicio"})()</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CXVBNQzTKoyHIO4zYpcjombxZdlFZgIpIsKQjzk6ubQ=' 'sha256-CMJYx46jyj9Gv9gVO3m8miqy3NTKdzB0j0hQJbOKPPc=' 'sha256-GqqjbI9aEjxv1pfkPEyEuyh9HgUX2mrTdIgD/Uih8hc=' 'sha256-1knxr3CBXEC8cc713F2B53U80X5CXMwUoo4MCMXmqvA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fuentes/jost-normal-6.woff2" crossorigin>
 <style>@font-face{font-family:'Cinzel';font-style:normal;font-weight:900;font-display:swap;src:url(assets/fuentes/cinzel-normal-0.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Roboto';font-style:normal;font-weight:400 700;font-display:swap;src:local('Roboto'),url(assets/fuentes/roboto-normal-4.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Jost';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fuentes/jost-normal-6.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<!-- construida 2026-12-24 12:50 -->
+<!-- construida 2026-12-24 17:20 -->
 <style>
 /* ═══════════ Nefralis v10 · «Luz rasante» ═══════════
    La única hoja de la web. Va dentro de index.html; las páginas sueltas usan la parte que necesitan (herramientas/podar.py).
@@ -154,7 +154,7 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;letter-spacing:-.012em;
 .intro-txt{display:grid;justify-items:start;gap:24px;padding-block:40px 72px}
 .intro h1{max-width:min(46vw,680px);font-size:var(--t96);line-height:1;letter-spacing:-.025em;margin:0}.intro h1 span{display:block;color:inherit}
 .intro-txt>p{max-width:34ch;margin:0;font-size:var(--t22);line-height:1.45;color:var(--fg-2)}
-.intro-busca{position:relative;width:min(100%,500px);margin:8px 0 0;padding:0;background:none;border:0;box-shadow:none}
+.intro-busca{position:relative;width:min(100%,500px);margin:8px 0 0;scroll-margin-top:calc(var(--barra-h) + 24px);padding:0;background:none;border:0;box-shadow:none}
 .intro-busca>svg{position:absolute;left:18px;top:20px;width:20px;height:20px;color:var(--fg-3);pointer-events:none;z-index:1}
 .intro-busca input{width:100%;height:60px;padding:0 18px 0 50px;background:rgba(10,11,13,.72);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-pista);box-shadow:inset 0 2px 5px rgba(0,0,0,.6);color:var(--fg);font:400 var(--t16)/1.2 var(--f-sans)}
 .intro-busca input:focus{outline:0;border-color:var(--accent)}.intro-busca input::placeholder{color:var(--fg-3);opacity:1}
@@ -217,7 +217,7 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;letter-spacing:-.012em;
 
 @media(max-width:1000px){.nav-top a{padding:12px 6px;white-space:nowrap}.nav-top{gap:0;margin-left:0}.nave-barra{gap:16px}}
 @media(max-width:800px){
-  .topbar{position:relative}.nave-barra{height:60px}.nav-top{display:none}.acciones{margin-left:auto}.nave-cuenta{position:relative;justify-content:center;width:44px;margin-left:0;padding:0;border-color:transparent}.nave-cuenta>:not(.nc-avatar){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .topbar{position:relative}.nave-barra{height:60px;grid-template-columns:auto 1fr}.intro-busca{scroll-margin-top:12px}.nav-top{display:none}.acciones{margin-left:auto}.nave-cuenta{position:relative;justify-content:center;width:44px;margin-left:0;padding:0;border-color:transparent}.nave-cuenta>:not(.nc-avatar){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .intro{--alto:max(620px,calc(100svh - 122px));align-items:start;min-height:var(--alto)}.intro-txt{gap:16px;padding-block:32px calc(.61*(var(--alto) - 64px) + 8px)}.intro h1{max-width:none}.intro-txt>p{font-size:var(--t18)}.luz{top:auto;height:calc(var(--alto) - 64px);-webkit-mask:linear-gradient(transparent,#000 160px,#000 84%,transparent);mask:linear-gradient(transparent,#000 160px,#000 84%,transparent)}.luz img{object-position:center bottom}
   .cab-dos,.trailer-rej{grid-template-columns:1fr}.cab-dos{gap:16px}
   .esc12 b small{display:none}.friso.esc12{padding:110px 0 0;overflow:hidden}.esc12 li:has(~.tuyo) .tallado{opacity:0}.esc12 li .tallado{position:absolute;left:50%;bottom:calc(30px + var(--n)*13px);width:78px;height:78px;margin:0 0 0 -39px;opacity:0}.esc12 li:last-child .tallado{left:auto;right:0;opacity:.4}.esc12 .tuyo .tallado{opacity:1!important;transform:scale(1.25)}.esc12 b{height:calc(32px + var(--n)*13px);padding:0;font-size:0}.esc12 .tuyo::before{inset:-110px -70px 0}
@@ -390,7 +390,7 @@ select option,select optgroup{background:var(--surface);color:var(--fg)}
   .filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filtros select{padding-left:12px;padding-right:30px;background-position:right 10px center}.filtros .al-busca{grid-column:1/-1}.filtros:not(:has(.al-busca)) .al-orden:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}
   /* en el móvil, el nombre entero y las kcal en una línea; debajo, la barra de los macros a todo lo ancho */
   .al-cab{grid-template-columns:auto minmax(0,1fr);gap:0 16px}.al-cab .al-m{display:flex;justify-content:flex-end;gap:14px}.al-cab .al-m span::before{width:7px;height:7px}
-  .al-f{grid-template:"n k a" auto "m m a" auto/minmax(0,1fr) auto 44px;gap:0 14px;padding:12px 0 14px}.al-f>.al-n{grid-area:n;padding:2px 0 8px;font-size:var(--t18);line-height:1.25;white-space:normal}.al-f>.al-k{grid-area:k;align-self:start;padding-top:1px}.al-k b{font-size:var(--t22)}.al-f>.al-m{grid-area:m;gap:6px 8px}.al-f>.al-add{grid-area:a;margin-right:-8px}
+  .al-f{grid-template:"n k a" auto "m m a" auto/minmax(0,1fr) auto 44px;gap:0 14px;padding:2px 0 14px}.al-f>.al-n{grid-area:n;padding:12px 0 8px;font-size:var(--t18);line-height:1.25;white-space:normal}.al-f>.al-k{grid-area:k;align-self:start;padding-top:11px}.al-k b{font-size:var(--t22)}.al-f>.al-m{grid-area:m;gap:6px 8px}.al-f>.al-add{grid-area:a;margin-right:-8px}
   .ej-res{margin-top:24px}.ej-barra{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ej-barra p{grid-column:1/-1}.ej-barra select{padding-left:12px;padding-right:30px;background-position:right 10px center}.ej-card{grid-template-columns:52px minmax(0,1fr);gap:2px 16px;padding:12px 0}.ej-card:not(.ej-hecha) img{grid-row:1/3;width:52px;height:52px}.ej-card:not(.ej-hecha) b{align-self:end}.ej-card:not(.ej-hecha) small{align-self:start}.ej-card b{font-size:var(--t18)}
   .w-escalera i:last-child img{left:auto;right:0;transform:none}.al-pie{display:grid;justify-items:start}.w-fila{grid-template-columns:1fr 1fr}.w-fila-act{grid-template-columns:1fr}.w-cifras{grid-template-columns:1fr 1fr 1fr}.w-cifra.k{grid-column:1/-1}.w-com{grid-template-columns:88px 1fr 76px}.w-com small{display:none}.w-perfil-cab{grid-template-columns:88px 1fr;gap:16px}.w-nivel img,.w-perfil-cab img{width:88px;height:88px}
 }
@@ -1049,6 +1049,24 @@ html.con-guia{--tope:92px}
   /* el enlace de la portada cae sobre la piedra clara: en blanco se lee */
   #inicio .enlace[href="#app"],#v-inicio .enlace[href="#app"]{color:#fff;text-decoration-color:var(--accent);text-decoration-thickness:2px}
 }
+/* con el dedo: los enlaces de texto y el logo se pulsan en 44 px sin que cambie lo que se ve */
+@media(pointer:coarse){
+  .enlace,.link-ej,.nave-marca{position:relative}
+  .enlace::after{content:"";position:absolute;inset:-6px -4px}
+  .link-ej::after{content:"";position:absolute;inset:-10px -4px}
+  .nave-marca::after{content:"";position:absolute;inset:-6px 0}
+  .ej-sesion td input{min-height:44px}
+}
+/* móvil tumbado: Chrome deja unos 300 px de alto. Barra más baja, titular compacto y el campo o el botón siempre a la vista */
+@media(orientation:landscape) and (max-height:460px) and (min-width:560px){
+  :root{--barra-h:54px;--barra-y:4px}
+  .vista :is(.sala,.sala-app,.hall,.hall-atl,.intro) h1{font-size:36px;line-height:1.06}
+  .intro{--alto:max(340px,100svh);align-items:start;min-height:var(--alto)}.intro-txt{gap:12px;padding-block:6px 32px}.intro-txt>p{font-size:var(--t16)}.intro-busca{margin:0}.intro-busca input{height:52px}.intro-busca>svg{top:16px}
+  .hall{--alto:max(380px,100svh)}.hall>.wrap{justify-content:flex-start;padding-top:calc(var(--cab) + 14px);padding-bottom:72px}.hall .pide{margin-top:16px}.hall h1,.hall.sala-ej h1{width:min(460px,48vw)}
+  .hall.sala-ej>.wrap{padding-bottom:72px}.hall .ej-est .estatua{top:40px;height:470px;min-height:0}.hall .ej-est .estatua[data-cara=frente]{left:calc(50vw - 420px)}.hall .ej-est .estatua[data-cara=espalda]{right:calc(50vw - 420px)}
+  .hall-atl{--cor:150px;min-height:470px}.hall-atl>.wrap{justify-content:flex-start;padding-top:calc(var(--cab) + 8px)}.hall-atl p{margin:8px 0 12px;font-size:var(--t16)}.hall-atl h1{width:min(520px,48vw)}
+  .sala:not(.hall)>.wrap,.sala-app>.wrap{align-content:start;align-items:start;min-height:360px;padding-top:16px}.vista .prop-cab{align-items:start;min-height:340px;padding-top:76px}.vista .prop-cab h1{max-width:none;font-size:36px;line-height:1.06;white-space:nowrap}.vista .prop-cab p{margin:0 0 12px;font-size:var(--t16)}.luz img,.luz canvas{object-position:calc(100% + 12vw) 22%}.sala:not(.hall)>.wrap>p{margin-top:8px;font-size:var(--t16)}
+}
 
 </style>
 </head>
@@ -1059,7 +1077,7 @@ html.con-guia{--tope:92px}
 
 <header class="topbar nave" id="nave">
   <div class="nave-barra">
-    <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img loading="lazy" src="assets/luz/logo.webp" alt="" width="36" height="36"><span>NEFRALIS</span></a>
+    <a class="marca nave-marca" href="#inicio" aria-label="Nefralis, inicio"><img loading="eager" src="assets/luz/logo.webp" alt="" width="36" height="36"><span>NEFRALIS</span></a>
     <nav class="nav-top" aria-label="Secciones" id="navTop">
       <a href="#calorias" data-v="calorias">Calorías</a>
       <a href="#ejercicios" data-v="ejercicios">Ejercicios</a>
@@ -1088,6 +1106,15 @@ html.con-guia{--tope:92px}
   <nav class="aparta" id="guia" aria-label="En esta pantalla" inert><div class="guia-caja"><div class="guia-dep" id="guiaDep" hidden></div><ul id="guiaL"></ul><button type="button" class="guia-busca" id="guiaBusca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span></span></button></div></nav>
   <nav id="menuMas" class="menu-mas" popover aria-label="Más secciones"><a href="#entrenadores">Entrenadores</a><a href="#gimnasios">Gimnasios</a><a href="#precios">Precios</a><a href="#aprende">Aprende</a><a href="#taller">Taller</a><a href="#marca">La marca</a></nav>
 </header>
+
+<!-- va antes de <main>: así se pinta desde el principio; las mismas cinco que en las páginas sueltas (generar_paginas.py) -->
+<nav class="nav-bajo" aria-label="Secciones" id="navBajo">
+  <a href="#calorias" data-v="calorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 4.5 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.5 2-5 3-8 .8 2 2 3 3 3-.8-3-.8-4.5.5-6.5Z"/></svg>Calorías</a>
+  <a href="#ejercicios" data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3.5 9.5v5M18 7v10M20.5 9.5v5M6 12h12"/></svg>Ejercicios</a>
+  <a href="#rutinas" data-v="rutinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Rutinas</a>
+  <a href="#atletas" data-v="atletas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="5.5"/><path d="M8.5 9.5 6 3h4l2 5 2-5h4l-2.5 6.5"/></svg>Deportes</a>
+  <a href="#app" data-v="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5h8A1.500 1.500 0 0 1 17.500 4v16a1.500 1.500 0 0 1-1.500 1.500H8A1.500 1.500 0 0 1 6.500 20V4A1.500 1.500 0 0 1 8 2.500ZM10.500 18.500h3"/></svg>La app</a>
+</nav>
 
 <main>
 <!-- ═══════════════════ INICIO (v10 · Luz rasante) ═══════════════════ -->
@@ -1208,7 +1235,7 @@ html.con-guia{--tope:92px}
     <div class="fondo-h" aria-hidden="true"><div class="lienzo"><picture><source media="(max-width:800px)" srcset="assets/luz/bodegon-v.webp" width="728" height="832"><img loading="lazy" src="assets/luz/bodegon.webp" alt="" width="1248" height="832"></picture><picture><source media="(max-width:800px)" srcset="assets/luz/bodegon-v.webp" width="728" height="832"><img loading="lazy" class="viva" src="assets/luz/bodegon.webp" alt="" width="1248" height="832"></picture></div></div>
     <div class="wrap">
       <h1>¿Qué has comido?</h1>
-      <div class="cm" data-w="plato"><div class="pide"><label class="s-salto" for="wpB">Qué has comido</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="wpB" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="200 g de pollo, 2 huevos…" data-ej="2 huevos|Una hamburguesa|Aguacate y pan|Un plátano" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-ir" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div></div>
+      <div class="cm" data-w="plato"><div class="pide"><label class="s-salto" for="wpB">Qué has comido</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="wpB" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="200 g de pollo, 2 huevos…" data-ej="2 huevos|Una hamburguesa|Aguacate y pan|Un plátano" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="wpS"><button type="button" class="pide-ir" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" hidden aria-label="Borrar">×</button><div class="w-sug" id="wpS" role="listbox" aria-label="Alimentos" hidden></div></div></div>
     </div>
     <button type="button" class="mas-abajo" data-baja="#explAl">Todos los alimentos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
   </header>
@@ -1231,7 +1258,7 @@ html.con-guia{--tope:92px}
       </div>
       <h1 id="h-rut">¿Qué rutina quieres?</h1>
       <div id="rutPide">
-        <div class="pide"><label class="s-salto" for="rutQ">Describe la rutina que quieres</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="rutQ" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="Ganar músculo, 4 días…" data-ej="Ganar músculo, 4 días|Empezar de cero, 3 días|Fuerza, 5 días|En casa, 2 días"><button type="button" class="pide-ir" id="rutIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="rutX" hidden aria-label="Borrar">×</button></div>
+        <div class="pide"><label class="s-salto" for="rutQ">Describe la rutina que quieres</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="rutQ" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="Ganar músculo, 4 días…" data-ej="Ganar músculo, 4 días|Empezar de cero, 3 días|Fuerza, 5 días|En casa, 2 días"><button type="button" class="pide-ir" id="rutIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="rutX" hidden aria-label="Borrar">×</button></div>
         <p class="pide-no" id="rutNo" role="status"></p>
       </div>
       </div>
@@ -1245,7 +1272,7 @@ html.con-guia{--tope:92px}
   <header class="hall sala-ej" id="salaEj">
     <div class="wrap">
       <h1>¿Qué ejercicio buscas?</h1>
-      <div class="pide"><label class="s-salto" for="buscaEj">Buscar un ejercicio</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="buscaEj" type="text" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="Press banca, pecho, en casa…" data-ej="Press banca|Dominadas|Espalda|Kettlebell en casa" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ejSug"><button type="button" class="pide-ir" id="ejIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="ejX" hidden aria-label="Borrar">×</button><div class="w-sug" id="ejSug" role="listbox" aria-label="Ejercicios" hidden></div></div>
+      <div class="pide"><label class="s-salto" for="buscaEj">Buscar un ejercicio</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="buscaEj" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="search" placeholder="Press banca, pecho, en casa…" data-ej="Press banca|Dominadas|Espalda|Kettlebell en casa" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ejSug"><button type="button" class="pide-ir" id="ejIr" hidden aria-label="Ver el resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pide-x" id="ejX" hidden aria-label="Borrar">×</button><div class="w-sug" id="ejSug" role="listbox" aria-label="Ejercicios" hidden></div></div>
     </div>
     <div class="fondo-h ej-est" id="mapaFiltro" role="group" aria-label="Elegir en el mapa muscular"><div id="mapaFiltroSvg"><img loading="lazy" class="estatua ve" data-cara="frente" src="assets/cuerpo/g/frente.webp" alt="" width="1024" height="1536"><img class="estatua" data-cara="espalda" src="assets/cuerpo/g/espalda.webp" alt="" width="1024" height="1536" loading="lazy"></div></div>
     <button type="button" class="mas-abajo" data-baja="#ejTodos">Todos los ejercicios<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
@@ -1383,7 +1410,6 @@ html.con-guia{--tope:92px}
   </div>
 </footer>
 
-<nav class="nav-bajo" aria-label="Secciones" id="navBajo"></nav>
 
 <!-- panel de apariencia -->
 <div class="velo-fondo" id="veloPanel"></div>
@@ -1407,10 +1433,10 @@ html.con-guia{--tope:92px}
 <dialog class="dlg" id="dlg"><div class="dlg-caja" id="dlgCaja"></div></dialog>
 <input type="file" id="fileImport" accept=".json,application/json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>(()=>{const h=location.hash.slice(1).split(/[=&]/)[0];const v=document.getElementById("v-"+h)||document.getElementById("v-inicio");v&&v.classList.add("activa","primera")})()</script>
+<script>(()=>{const h=location.hash.slice(1).split(/[=&]/)[0];const v=document.getElementById("v-"+h)||document.getElementById("v-inicio");v&&v.classList.add("activa","primera");delete document.documentElement.dataset.entra})()</script>
 
 <script src="assets/i18n.js?v=efff8fcf" defer></script>
-<script src="assets/app.js?v=9c29e39d" defer></script>
-<script src="assets/sitio.js?v=2e47a117" defer></script>
+<script src="assets/app.js?v=835b594d" defer></script>
+<script src="assets/sitio.js?v=7f45508c" defer></script>
 </body>
 </html>

@@ -115,3 +115,10 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
 /* los doce deportes: la figura, su nombre y lo que pide */
 .s-filas.con-fig{margin-top:32px}.s-filas.con-fig a{grid-template-columns:72px minmax(0,1fr) minmax(0,2fr);align-items:center;gap:4px 28px;padding:12px 0}.s-filas.con-fig img{width:72px;height:72px;object-fit:contain;filter:brightness(.85) drop-shadow(0 4px 5px rgba(0,0,0,.6));transition:filter .3s ease-out}.s-filas.con-fig a:hover img{filter:brightness(1.15) drop-shadow(0 4px 5px rgba(0,0,0,.6))}
 @media(max-width:800px){.s-filas.con-fig a{grid-template-columns:60px minmax(0,1fr);gap:2px 16px}.s-filas.con-fig img{grid-row:1/3;width:60px;height:60px}.s-filas.con-fig b{align-self:end}.s-filas.con-fig span{align-self:start;font-size:var(--t14);line-height:1.4}}
+/* móvil tumbado (unos 300 px de alto): el nombre y la cifra, a la vista sin bajar */
+@media(orientation:landscape) and (max-height:460px) and (min-width:560px){
+  :root{--barra-h:54px;--barra-y:4px}
+  .s-cab.sala.sala>.wrap{grid-template-rows:auto auto;min-height:260px;padding-top:0;padding-bottom:24px!important}.s-cab .s-migas{margin-bottom:4px}.s-cab .s-tit{align-self:start;max-width:min(100%,56vw)}
+  .s-cab h1,.s-hall h1{font-size:36px;line-height:1.06}.s-cab h1.s-al{font-size:var(--t22)}.s-al .s-kcal{margin-top:4px;font-size:44px}.s-lead{margin-top:10px;font-size:var(--t16)}.s-cab .fila-btns{margin-top:16px}
+  .s-cab.s-cab.s-cab.s-cab.s-cab>.pieza{top:64px;right:0;bottom:auto;height:min(100%,300px);transform:none}
+}

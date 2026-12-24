@@ -340,11 +340,8 @@ function copiarTexto(t,msg){
 
 /* ───────── Navegación entre vistas ───────── */
 const VISTAS=['inicio','calorias','rutinas','ejercicios','aprende','taller','app','versiones','privacidad','marca'];
-/* v10: las mismas cinco que en la cabecera y en las páginas sueltas; lo demás está en el pie */
-const NAVB=[['calorias','Calorías','llama'],['ejercicios','Ejercicios','pesa'],['rutinas','Rutinas','rutina'],['atletas','Deportes','medalla'],['app','La app','movil']];
 /* «Todos los alimentos», «Plantillas»: de la primera pantalla a lo que hay debajo */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-baja]');if(b)$(b.dataset.baja)?.scrollIntoView({behavior:reducido?'auto':'smooth',block:'start'})});
-$('#navBajo').innerHTML=NAVB.map(([v,n,k])=>`<a href="#${v}" data-v="${v}">${svg(k)}${n}</a>`).join('');
 $('#menuMas').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.hidePopover?.()});
 const alEntrar={};
 let vistaActual=null;
@@ -6388,9 +6385,18 @@ function llevarPedido(tipo,texto,id){
   const carga=()=>{const n=++pedido;if(!SITIO_B.d)pinta();
     cargarSitioB().then(()=>{if(n===pedido&&document.activeElement===inp)pinta()})
       .catch(()=>{res.innerHTML='<p class="ib-nota">No se ha podido cargar el buscador. Ve a la <a href="calorias/">tabla de calorías</a> o a los <a href="ejercicios/">ejercicios</a>.</p>';abre(true)})};
-  /* si la lista no cabe debajo, sube el buscador hasta dejarle sitio */
-  const sitio=()=>{if(innerHeight-caja.getBoundingClientRect().bottom<340)caja.scrollIntoView({behavior:sinMovimiento()?'auto':'smooth',block:'start'})};
+  /* si la lista no cabe debajo, sube el buscador hasta dejarle sitio. En el móvil manda lo que deja libre el teclado,
+     que no cambia innerHeight: solo la ventana visual. La lista nunca pasa por debajo de él */
+  const libre=()=>{const v=window.visualViewport;return v?[v.height,v.offsetTop]:[innerHeight,0]};
+  const cabe=()=>{const[alto,corrido]=libre();res.style.maxHeight=Math.max(168,Math.min(420,alto+corrido-caja.getBoundingClientRect().bottom-20))+'px'};
+  const sitio=()=>{const[alto,corrido]=libre(),r=caja.getBoundingClientRect();
+    if(alto+corrido-r.bottom<340)scrollBy({top:r.top-corrido-(parseFloat(getComputedStyle(caja).scrollMarginTop)||0),behavior:sinMovimiento()?'auto':'smooth'});
+    cabe()};
+  const escribiendo=()=>document.activeElement===inp;
   inp.addEventListener('focus',()=>{carga();sitio()});
+  /* el navegador también mueve la página al salir el teclado: al parar, se mide otra vez */
+  document.addEventListener('scrollend',()=>{if(escribiendo())cabe()});
+  if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(escribiendo())sitio()});visualViewport.addEventListener('scroll',()=>{if(escribiendo())cabe()})}
   inp.addEventListener('input',()=>{if(SITIO_B.d)pinta();else carga()});
   addEventListener('nef-catalogo',()=>{if(document.activeElement===inp&&inp.value.trim()&&!res.hidden)pinta()});
   const enlaces=()=>$$('a',res);

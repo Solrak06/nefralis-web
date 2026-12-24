@@ -22,7 +22,7 @@ BASE = 'https://solrak06.github.io/nefralis-web/'   # la misma que en generar_pa
 
 # La intro de la portada: quien decide si se ve (fuente/umbral.js) va en la cabecera, antes de las hojas de estilo para
 # no esperar por ellas. Su paquete sale de intro/ (ver LEEME) y lleva la huella de los archivos para no quedarse en caché.
-import hashlib, re
+import hashlib, json, re
 huella = hashlib.sha1(b''.join(open(os.path.join(web, 'assets', 'intro', n), 'rb').read() for n in ('intro.js', 'contornos.webp', 'volumen.webp'))).hexdigest()[:8]
 # v10: una sola hoja (fuente/nefralis.css) dentro de index.html. La de las páginas sueltas es esa misma, recortada a lo que usan, más fuente/sitio.css.
 escribe = lambda n, t: open(os.path.join(web, 'assets', n), 'w', encoding='utf8', newline='\n').write(t)
@@ -40,11 +40,14 @@ IDIOMA_JS = ('(()=>{const L=["es","en","pt","fr","it","de"],h=document.documentE
              'if(!L.includes(l)){l="es";for(const x of navigator.languages||[navigator.language]){const c=(x||"").slice(0,2).toLowerCase();if(L.includes(c)){l=c;break}}}'
              'window.__NEF_LANG=l;window.__NEF_I18NV="' + _huella_dic() + '";h.lang=l;if(l!=="es")h.classList.add("i18n-espera")})()')
 # La pieza de la sección por la que se entra (y no el busto siempre): se pide ya, antes de que llegue app.js.
+# Y su vista se enseña según llega el HTML (data-entra), sin esperar al guion del final, que ya le pone «activa».
+_VISTAS = re.findall(r'data-vista="(\w+)"', leer(os.path.join(fuente, 'body.html')))
+ENTRA_CSS = ','.join(f'html[data-entra={v}] #v-{v}' for v in _VISTAS) + '{display:block}'
 PRECARGA = ('(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px),(max-width:1100px) and (orientation:portrait)").matches?"luz/busto-m":"luz/busto",'
             'm=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon"+(m&&"-v"),ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas"+(m&&"-v"),planes:"luz/rutinas"+(m&&"-v"),app:"luz/hornacina",aprende:"luz/aprende"+m,'
             'atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m",gimnasios:"luz/gimnasio",entrenadores:"luz/entrenador"+(matchMedia("(max-width:480px)").matches?"-m":"")}[v];if(p){const l=document.createElement("link");'
             'l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}'
-            '})()')
+            'document.documentElement.dataset.entra=' + json.dumps(_VISTAS, separators=(',', ':')) + '.includes(v)?v:"inicio"})()')
 umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)
 UMBRAL = ('<div id="umbral"><div class="umbral-brasa" aria-hidden="true"><i></i><i></i></div><div class="umbral-obra" aria-hidden="true"></div>'
           '<button type="button" class="umbral-salta">Saltar</button></div>\n')
@@ -88,7 +91,7 @@ cabeza = f'''<!DOCTYPE html>
 {ld_html}<link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">
 <script>{IDIOMA_JS}</script>
-<style>html.i18n-espera body{{visibility:hidden}}</style>
+<style>html.i18n-espera body{{visibility:hidden}}{ENTRA_CSS}</style>
 <script>{umbral}</script>
 <script>{PRECARGA}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
