@@ -45,7 +45,7 @@ ap.escala=leerLS('escala',1);ap.quieto=leerLS('quieto',false);
 function aplicarAcces(){document.documentElement.style.setProperty('--escala',ap.escala);document.documentElement.classList.toggle('quieto',!!ap.quieto);
   $$('#escalaSel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===ap.escala));const q=$('#quietoSel');if(q)q.checked=!!ap.quieto}
 (function(){const cuerpo=$('.panel-cuerpo');if(!cuerpo)return;const d=document.createElement('div');
-  d.innerHTML=`<span class="sub">Lectura</span><div class="segmento" id="escalaSel" style="margin-top:14px">${[[.9,'Pequeño'],[1,'Normal'],[1.1,'Grande'],[1.2,'Muy grande']].map(([e,n])=>`<button type="button" data-e="${e}" aria-pressed="false">${n}</button>`).join('')}</div>
+  d.innerHTML=`<h2 class="sub">Lectura</h2><div class="segmento" id="escalaSel" style="margin-top:14px">${[[.9,'Pequeño'],[1,'Normal'],[1.1,'Grande'],[1.2,'Muy grande']].map(([e,n])=>`<button type="button" data-e="${e}" aria-pressed="false">${n}</button>`).join('')}</div>
    <label class="tenue" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="quietoSel"> Reducir movimiento (sin brasas, rayos ni transiciones)</label>`;
   cuerpo.appendChild(d);
   $('#escalaSel').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;ap.escala=+b.dataset.e;guardarLS('escala',ap.escala);aplicarAcces()};

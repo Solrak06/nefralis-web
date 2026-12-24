@@ -82,8 +82,8 @@ cabeza = f'''<!DOCTYPE html>
 <meta property="og:title" content="Nefralis · Calorías, ejercicios y rutinas de gimnasio">
 <meta property="og:description" content="{DESCRIPCION}">
 <meta property="og:image" content="{BASE}assets/video/presentacion.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {ld_html}<link rel="icon" href="assets/logo64.png">
 <link rel="apple-touch-icon" href="assets/logo64.png">

@@ -98,13 +98,13 @@ function revisionDemo(){
 
 function htmlRevision(){
   if(!REVISION){cargarRevision();return `<div class="rev-caja"><div class="esqueleto" style="height:110px"></div></div>`}
-  if(REVISION.cargando)return `<div class="rev-caja"><div class="rev-cab"><span class="sub">Necesitan un vistazo</span></div><div class="esqueleto" style="height:90px;margin-top:12px"></div></div>`;
+  if(REVISION.cargando)return `<div class="rev-caja"><div class="rev-cab"><h2 class="sub">Necesitan un vistazo</h2></div><div class="esqueleto" style="height:90px;margin-top:12px"></div></div>`;
   const lista=revLeer(),ahora=Date.now();
   const filas=REVISION.avisos.map(a=>Object.assign({est:revEstado(a.uid,a.motivo,lista,ahora)},a));
   const vis=filas.filter(a=>!(a.est&&a.est.oculto)),apl=filas.filter(a=>a.est&&a.est.oculto);
   const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
   return `<div class="rev-caja">
-    <div class="rev-cab"><span class="sub">Necesitan un vistazo${vis.length?' · '+vis.length:''}</span><button type="button" class="rev-por" data-rev-por aria-expanded="false" aria-controls="revCrit${++revN}">¿Por qué?</button></div>
+    <div class="rev-cab"><h2 class="sub">Necesitan un vistazo${vis.length?' · '+vis.length:''}</h2><button type="button" class="rev-por" data-rev-por aria-expanded="false" aria-controls="revCrit${++revN}">¿Por qué?</button></div>
     <div class="rev-crit" id="revCrit${revN}" hidden><p>Estas son las tres únicas razones. Ninguna es una nota sobre el alumno: son cosas pendientes tuyas.</p><ul>${REV_CRITERIOS.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
     ${vis.length?`<ul class="rev-lista">${vis.map(a=>`<li class="rev-f m-${a.motivo.toLowerCase()}">
       <button type="button" class="rev-abrir" data-persona="${esc(a.uid)}" data-rol="alumno"><span class="pf">${pf(a)}</span><span class="rev-t"><b>${esc(a.nombre)}</b><small>${esc(a.texto)}</small>${a.est&&a.est.vuelve?`<em>Lo aplazaste el ${revFecha(a.est.ap.desde)} («${esc(revRazon(a.est.ap.r))}») y sigue igual</em>`:''}</span></button>
@@ -135,7 +135,7 @@ function htmlRespuestas(){
         <p class="resp-txt">${esc(r.respuesta)}</p>
         <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(r.uid)}" data-rol="alumno">Ver sus sesiones</button>${nueva?`<button type="button" class="btn-txt resp-leida" data-resp-leida="${esc(respClave(r))}">Marcar como leída</button>`:''}</div></div></li>`;
   return `<div class="rev-caja resp-caja">
-    <div class="rev-cab"><span class="sub">Respuestas de tus alumnos${nuevas.length?' · '+nuevas.length+(nuevas.length===1?' nueva':' nuevas'):''}</span></div>
+    <div class="rev-cab"><h2 class="sub">Respuestas de tus alumnos${nuevas.length?' · '+nuevas.length+(nuevas.length===1?' nueva':' nuevas'):''}</h2></div>
     ${nuevas.length?`<ul class="resp-lista">${nuevas.map(r=>fila(r,true)).join('')}</ul>`:'<p class="rev-vacio">Las has leído todas. Las nuevas aparecerán aquí, por delante de las sesiones antiguas.</p>'}
     ${viejas.length?`<details class="rev-apl"><summary>Ya leídas · ${viejas.length}</summary><ul class="resp-lista">${viejas.map(r=>fila(r,false)).join('')}</ul></details>`:''}
   </div>`;
@@ -159,7 +159,7 @@ function htmlPatrones(){
   if(!REVISION||REVISION.cargando||!(REVISION.patrones||[]).length)return'';
   const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
   return `<div class="rev-caja pat-caja">
-    <div class="rev-cab"><span class="sub">Cambios que se repiten · ${REVISION.patrones.length}</span></div>
+    <div class="rev-cab"><h2 class="sub">Cambios que se repiten · ${REVISION.patrones.length}</h2></div>
     <p class="pat-int">Ejercicios que tus alumnos cambian o encuentran ocupados una y otra vez. Antes de suponer nada, pregúntales.</p>
     <ul class="resp-lista">${REVISION.patrones.map(p=>`<li class="resp-f"><span class="pf">${pf(p)}</span><div class="resp-t"><b>${esc(p.nombre)}</b>
       ${p.cambios.slice(0,3).map(c=>`<p class="pat-l">Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b> en ${c.veces} sesiones</p>`).join('')}
@@ -185,10 +185,10 @@ function resumenSemanaDe(sesiones,ahora,dias=7,inicioHoy=new Date(ahora).setHour
 function htmlSemana(r){
   const dia=f=>new Date(f).toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}).replace('.','');
   const fechas=l=>`<div class="sem-f">${l.slice().sort((a,b)=>a-b).map(f=>`<button type="button" class="sem-d" data-sem-abrir="${f}">${esc(dia(f))}</button>`).join('')}</div>`;
-  if(!r.sesiones.length)return `<div class="sem-caja"><span class="sub">Últimos 7 días</span><p class="sem-t">Sin sesiones registradas estos 7 días.</p>
+  if(!r.sesiones.length)return `<div class="sem-caja"><h2 class="sub">Últimos 7 días</h2><p class="sem-t">Sin sesiones registradas estos 7 días.</p>
     <p class="tenue">Solo quiere decir que no hay registros: puede haber entrenado sin apuntarlo.${r.anterior?` La semana anterior: ${r.anterior}.`:''}</p></div>`;
   const n=r.sesiones.length,rep=r.cambios.find(c=>c.fechas.length>=2);
-  return `<div class="sem-caja"><span class="sub">Últimos 7 días</span>
+  return `<div class="sem-caja"><h2 class="sub">Últimos 7 días</h2>
     <p class="sem-t">${n===1?'1 sesión registrada':n+' sesiones registradas'} · ${r.series} series</p>
     <p class="tenue">${r.porRutina.map(([x,c])=>esc(x)+(c>1?' ×'+c:'')).join(', ')}</p><p class="tenue">La semana anterior: ${r.anterior}</p>${fechas(r.sesiones.map(s=>s.fecha))}
     ${r.cambios.slice(0,3).map(c=>`<div class="sem-b"><p>Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b>${c.fechas.length>1?` en ${c.fechas.length} sesiones`:''}</p>${c.conMotivo?'':'<p class="tenue">No hay ninguna nota en esas sesiones.</p>'}${fechas(c.fechas)}
@@ -225,7 +225,7 @@ const REVP_PREG=['¿Qué has podido completar esta semana?','¿Has tenido que ca
 function htmlPedirRevision(l,demo){
   const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   const pend=l.find(r=>!(Number(r.respondidaEn)>0)&&!(Number(r.omitidaEn)>0));
-  return `<section class="revp-pedir"><span class="sub">Pedirle una revisión de la semana</span>
+  return `<section class="revp-pedir"><h2 class="sub">Pedirle una revisión de la semana</h2>
     <p class="tenue">La verá la próxima vez que abra la app, donde ya te lee: no le suena ni le tapa nada. Con la versión que estamos probando, le llega con su semana precargada para corregirla y puede omitirla sin penalización.</p>
     ${pend?`<p class="revp-aviso">Tiene una sin contestar del ${esc(f(Number(pend.enviadaEn)||0))}. Si mandas otra, verá las dos.</p>`:''}
     ${REVP_PREG.map((q,i)=>`<label class="campo"><span class="etq">Pregunta ${i+1}</span><textarea class="input" rows="2" maxlength="120" data-revp-q>${esc(q)}</textarea></label>`).join('')}
@@ -273,7 +273,7 @@ function htmlInvitar(){
   if(!codigo&&CUENTA.estado!=='demo')return'';
   const c=codigo||'NEF-QW7X9Z';
   return `<div class="rev-caja inv-caja">
-    <div class="rev-cab"><span class="sub">Invita a tus alumnos</span></div>
+    <div class="rev-cab"><h2 class="sub">Invita a tus alumnos</h2></div>
     <p class="pat-int">Pásales tu código. Lo escriben en la app, en Social → «¿Tienes entrenador?», ven qué vas a ver de ellos y te llega su solicitud, aunque no seáis amigos.</p>
     <p class="inv-cod">${esc(c)}</p>
     <div class="fila-btns"><button type="button" class="btn btn-pri btn-peq" data-inv-copiar="msg">Copiar invitación</button><button type="button" class="btn btn-sec btn-peq" data-inv-copiar="cod">Copiar código</button></div>

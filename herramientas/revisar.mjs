@@ -19,7 +19,13 @@ const S = (h) => '?sinintro#' + h;
 // [nombre, ruta, acción opcional en la página antes de medir]
 const clic = (sel) => async (p) => { await p.evaluate((s) => document.querySelector(s)?.click(), sel); await espera(700); };
 const escribe = (sel, x, intro) => async (p) => { await p.focus(sel); await p.keyboard.type(x); if (intro) await p.keyboard.press('Enter'); await espera(900); };
+// varios clics por texto: [selector, texto]…
+const pulsa = (...l) => async (p) => { for (const [s, x] of l) { const r = await p.evaluate((s, x) => { const e = [...document.querySelectorAll(s)].find((e) => e.getClientRects().length && (!x || e.textContent.includes(x))); e?.click(); return !!e; }, s, x); if (!r) throw Error('no está «' + (x || s) + '»'); await espera(800); } };
+const GUARDADA = [['.plan .btn', 'Usar'], ['button', 'Guardar rutina']], EJEMPLO = [['#v-cuenta a,#v-cuenta button', 'Ver un ejemplo']];
 let VISTAS = [
+  ['editor', S('rutinas'), pulsa(GUARDADA[0])], ['mis', S('rutinas'), pulsa(...GUARDADA)], ['sesion', S('rutinas'), pulsa(...GUARDADA, ['.subtabs button', 'Entrenar'], ['.dias-l button'])],
+  ['historial-datos', S('rutinas'), pulsa(...GUARDADA, ['.subtabs button', 'Historial'], ['#v-rutinas button', 'Ver con datos'])], ['plan-abierto', S('rutinas'), pulsa(['.plan [data-a=ver]', ''])],
+  ...['Resumen', 'Sesiones', 'Marcas', 'Músculos', 'Amigos', 'Muro', 'Entrenador', 'Perfil'].map((x, i) => ['cta' + i, S('cuenta'), pulsa(...EJEMPLO, ['.cta-pest button', x])]),
   ['inicio', S('inicio')], ['calorias', S('calorias')], ['ejercicios', S('ejercicios')],
   ['rutinas-crear', S('rutinas')], ['rutinas-importar', S('rutinas'), clic('#rutContenido [data-a=pegar]')], ['rutinas-planes', S('rutinas'), clic('#rutContenido [data-a=planes]')],
   ['rutinas-pedida', S('rutinas'), escribe('#rutQ', 'ganar músculo, 4 días, en casa, más glúteo')], ['rutinas-pasos', S('rutinas'), clic('[data-a=pasos]')], ['rutinas-enviar', S('rutinas'), async (p) => { await escribe('#rutQ', 'glúteo y pierna 2 días, me molesta la zona lumbar')(p); await clic('[data-a=enviar]')(p); }], ['ejercicios-busca', S('ejercicios'), escribe('#buscaEj', 'espalda en casa')], ['calorias-plato', S('calorias'), escribe('#wpB', '200 g de pollo, 2 huevos y una manzana', true)],

@@ -11,7 +11,7 @@ const MESO=[
 function semanaMeso(r){if(!r?.meso?.inicio)return null;const s=Math.floor((Date.now()-r.meso.inicio)/(7*864e5));return s>=0&&s<5?s:s>=5?5:null}
 function tarjetaMeso(r){
   const s=semanaMeso(r);if(s==null&&r.cfg?.nivel==='princ')return'';   /* bloques y RIR, cuando ya se entrena */
-  return `<div class="an-parte"><span class="sub">Progresión de 5 semanas</span>
+  return `<div class="an-parte"><h2 class="sub">Progresión de 5 semanas</h2>
     <div class="meso">${MESO.map((m,i)=>`<div class="${s===i?'actual':s!=null&&i<s?'hecha':''}"><b>S${i+1}</b><span>${m.n}</span><small>RIR ${m.rir}</small></div>`).join('')}</div>
     <p class="nota">${s==null?'Entrenar ajusta series y RIR cada semana.':s<5?`Semana ${s+1}: ${MESO[s].d}`:'Bloque terminado. Empieza otro: con lo que has ganado, los pesos de partida serán algo mayores.'}</p>
     <div class="fila-btns">${s==null||s>=5?'<button class="btn btn-sec btn-peq" type="button" data-a="mesoIni">Empezar bloque hoy</button>':'<button class="link-btn" type="button" data-a="mesoFin">Quitar el bloque</button>'}</div></div>`;
@@ -43,7 +43,7 @@ function historialEjercicio(id){
     graf=`<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del 1RM estimado"><polygon points="${x(0)},${H-20} ${pts2} ${x(conRm.length-1)},${H-20}" style="fill:rgba(var(--accent-rgb),.15)"/><polyline points="${pts2}" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round"/>
       ${conRm.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.rm)}" r="${i===conRm.length-1?6:4}" style="fill:${i===conRm.length-1?'var(--ivory)':'var(--accent)'}"><title>${new Date(p.t).toLocaleDateString('es-ES')}: ${fmt(p.rm)} kg</title></circle>`).join('')}
       <text x="${x(conRm.length-1)}" y="${y(conRm[conRm.length-1].rm)-12}" text-anchor="end" style="fill:var(--fg);font:500 16px var(--f-sans)">${fmt(conRm[conRm.length-1].rm)} kg</text></svg>`}
-  return `<div><span class="sub">Tu historial</span>${graf}
+  return `<div><h2 class="sub">Tu historial</h2>${graf}
     <div class="hist-ej">${pts.slice(-5).reverse().map(p=>`<div><span class="muy-tenue">${new Date(p.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span><span>${p.series.map(z=>(z.kg?fmtKg(z.kg)+'×':'')+z.reps).join(', ')}</span>${p.rm?`<b>${fmt(p.rm)}</b>`:''}${p.nota?`<small>“${esc(p.nota)}”</small>`:''}</div>`).join('')}</div></div>`;
 }
 

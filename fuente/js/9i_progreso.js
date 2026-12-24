@@ -25,10 +25,10 @@ function histRecords(ses){
   const top=Object.entries(best).sort((a,b)=>b[1].rm-a[1].rm).slice(0,9);
   const meses={};eventos.forEach(e=>{const k=new Date(e.t).toISOString().slice(0,7);meses[k]=(meses[k]||0)+1});
   const ks=Object.keys(meses).sort().slice(-12),mx=Math.max(1,...ks.map(k=>meses[k]));
-  return `${(E.objetivos||[]).length?`<div><span class="sub">Tus objetivos</span>${tarjetaObjetivos()}</div>`:'<p class="nota">Fija objetivos de fuerza desde la ficha de cualquier ejercicio.</p>'}<div class="marcas en2">${top.map(([id,b])=>{const e=CATID[id]||{n:id,m:'Pecho'};return `<div class="marca-f fija sin-g"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><small>${b.serie?fmtKg(b.serie.kg)+' kg × '+b.serie.reps+', ':''}${new Date(b.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></span><span class="rm">${fmt(b.rm)}<i>kg 1RM</i></span></div>`}).join('')||'<p class="tenue">Aún no hay series con peso.</p>'}</div>
-   <div class="hist-grid"><div><span class="sub">Récords por mes</span>
+  return `${(E.objetivos||[]).length?`<div><h2 class="sub">Tus objetivos</h2>${tarjetaObjetivos()}</div>`:'<p class="nota">Fija objetivos de fuerza desde la ficha de cualquier ejercicio.</p>'}<div class="marcas en2">${top.map(([id,b])=>{const e=CATID[id]||{n:id,m:'Pecho'};return `<div class="marca-f fija sin-g"><img src="${icono(e.m)}" alt=""><span><b>${esc(e.n)}</b><small>${b.serie?fmtKg(b.serie.kg)+' kg × '+b.serie.reps+', ':''}${new Date(b.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></span><span class="rm">${fmt(b.rm)}<i>kg 1RM</i></span></div>`}).join('')||'<p class="tenue">Aún no hay series con peso.</p>'}</div>
+   <div class="hist-grid"><div><h2 class="sub">Récords por mes</h2>
      ${ks.length?`<div class="barras-mes">${ks.map(k=>`<div><i style="height:${meses[k]/mx*100}%"><span>${meses[k]}</span></i><small>${new Date(k+'-01').toLocaleDateString('es-ES',{month:'short'})}</small></div>`).join('')}</div>`:'<p class="tenue">Cuando superes una marca, aparecerá aquí.</p>'}</div>
-    <div><div><span class="sub">Últimos récords</span></div>
+    <div><div><h2 class="sub">Últimos récords</h2></div>
      ${eventos.slice(-12).reverse().map(e=>`<div class="pr-linea"><span>${esc(CATID[e.id]?.n||e.id)}</span><span class="num">${fmt(e.antes)} → <b>${fmt(e.rm)}</b> kg</span><small>${new Date(e.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})} · +${fmt((e.rm/e.antes-1)*100,1)} %</small></div>`).join('')||'<p class="tenue">Todavía no has batido ninguna marca registrada.</p>'}</div></div>`;
 }
 /* comparar periodos */
@@ -44,7 +44,7 @@ function histComparar(ses){
   return `<div class="fila-btns cmp-que"><span class="tenue">Comparar</span><div class="segmento" id="cmpSel">${[[7,'Semana'],[28,'4 semanas'],[91,'Trimestre'],[365,'Año']].map(([n,t])=>`<button type="button" data-cmp="${n}" aria-pressed="${cmpDias===n}">${t}</button>`).join('')}</div><span class="tenue">con el periodo anterior</span></div>
    <div class="hist-grid"><div><table class="records-t comparar-t"><thead><tr><th>Métrica</th><th style="text-align:right">Antes</th><th style="text-align:right">Ahora</th><th style="text-align:right">Cambio</th></tr></thead><tbody>
      ${fila('Sesiones',A.n,B.n)}${fila('Días entrenados',A.dias,B.dias)}${fila('Series',A.series,B.series)}${fila('Volumen (kg)',A.volumen,B.volumen,x=>Math.round(x).toLocaleString('es-ES'))}${fila('Récords',A.prs,B.prs)}${fila('Minutos entrenando',A.min,B.min)}</tbody></table></div>
-    <div><span class="sub">Series por músculo</span><div class="vol-lista cmp-vol">${GRUPOS.map(g=>{const mx=Math.max(8,A.vol[g],B.vol[g]);return `<div class="vol"><span>${g}</span><span class="pista doble"><span class="relleno antes" style="width:${B.vol[g]/mx*100}%"></span><span class="relleno" style="width:${A.vol[g]/mx*100}%"></span></span><b>${fmt(A.vol[g],A.vol[g]%1?1:0)}</b></div>`}).join('')}</div>
+    <div><h2 class="sub">Series por músculo</h2><div class="vol-lista cmp-vol">${GRUPOS.map(g=>{const mx=Math.max(8,A.vol[g],B.vol[g]);return `<div class="vol"><span>${g}</span><span class="pista doble"><span class="relleno antes" style="width:${B.vol[g]/mx*100}%"></span><span class="relleno" style="width:${A.vol[g]/mx*100}%"></span></span><b>${fmt(A.vol[g],A.vol[g]%1?1:0)}</b></div>`}).join('')}</div>
      <div class="leyenda"><span><i class="antes"></i>periodo anterior</span><span><i style="background:var(--accent)"></i>este periodo</span></div></div></div>`;
 }
 /* peso corporal */
@@ -60,11 +60,11 @@ function histPeso(){
       <polyline fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round" points="${medias.map(p=>`${x(p.t)},${y(p.kg)}`).join(' ')}"/></svg>`}
   const ult=l[l.length-1];
   return `<div class="hist-grid"><div class="hist-col">
-     <div><span class="sub">Apuntar peso</span><form class="campos" id="pesoForm"><div class="campo"><label for="pesoKg">Peso (kg)</label><input id="pesoKg" type="number" inputmode="decimal" step="0.1" min="30" max="250" value="${ult?ult.kg:E.perfil.peso}"></div><div class="campo"><label for="pesoF">Fecha</label><input id="pesoF" type="date" value="${new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)}"></div><button class="btn btn-pri" type="submit">Apuntar</button></form>
+     <div><h2 class="sub">Apuntar peso</h2><form class="campos" id="pesoForm"><div class="campo"><label for="pesoKg">Peso (kg)</label><input id="pesoKg" type="number" inputmode="decimal" step="0.1" min="30" max="250" value="${ult?ult.kg:E.perfil.peso}"></div><div class="campo"><label for="pesoF">Fecha</label><input id="pesoF" type="date" value="${new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)}"></div><button class="btn btn-pri" type="submit">Apuntar</button></form>
       <p class="nota">Pésate en condiciones parecidas: al levantarte, antes de comer. Lo que cuenta es la media de 7 días, no el dato de un día.</p></div>
-     <div><span class="sub">Evolución</span>${graf||'<p class="tenue">Con dos pesajes empieza la gráfica.</p>'}<div class="leyenda"><span><i style="background:rgba(232,234,236,.35)"></i>pesajes</span><span><i style="background:var(--accent)"></i>media de 7 días</span></div></div></div>
+     <div><h2 class="sub">Evolución</h2>${graf||'<p class="tenue">Con dos pesajes empieza la gráfica.</p>'}<div class="leyenda"><span><i style="background:rgba(232,234,236,.35)"></i>pesajes</span><span><i style="background:var(--accent)"></i>media de 7 días</span></div></div></div>
     <div class="hist-col"><div class="kpis peso-kpis"><div><b>${ult?fmt(medias[medias.length-1].kg,1):'—'}</b><span>media 7 días (kg)</span></div><div><b>${ritmo==null?'—':(ritmo>0?'+':'')+fmt(ritmo,2)}</b><span>kg por semana (4 sem.)</span></div><div><b>${l.length}</b><span>pesajes</span></div><div><b>${l.length>1?(ult.kg-l[0].kg>0?'+':'')+fmt(ult.kg-l[0].kg,1):'—'}</b><span>desde el primero</span></div></div>
-     <div><div><span class="sub">Últimos pesajes</span></div>${l.slice(-10).reverse().map(p=>`<div class="pr-linea peso-l"><span>${new Date(p.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</span><b class="num">${fmtKg(p.kg)} kg</b><button class="link-btn" type="button" data-borrar-peso="${p.t}" aria-label="Borrar pesaje">Borrar</button></div>`).join('')||'<p class="tenue">Sin pesajes todavía.</p>'}</div></div></div>`;
+     <div><div><h2 class="sub">Últimos pesajes</h2></div>${l.slice(-10).reverse().map(p=>`<div class="pr-linea peso-l"><span>${new Date(p.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</span><b class="num">${fmtKg(p.kg)} kg</b><button class="link-btn" type="button" data-borrar-peso="${p.t}" aria-label="Borrar pesaje">Borrar</button></div>`).join('')||'<p class="tenue">Sin pesajes todavía.</p>'}</div></div></div>`;
 }
 function pintarHistOtra(ses){
   const cont=RC().querySelector('#histOtra');if(!cont)return;
@@ -108,7 +108,7 @@ function pintarPrimerosPasos(){
   const hechos=pasos.filter(p=>p[2]).length;
   if(f.ocultarPasos||hechos===pasos.length||!hechos){c.hidden=true;return}   /* v8.0: a quien llega de nuevas no se le pone una lista de tareas */
   c.hidden=false;
-  c.innerHTML=`<div class="tarjeta primeros"><div class="fila-btns" style="justify-content:space-between"><span class="sub">Primeros pasos · ${hechos} de ${pasos.length}</span><button class="link-btn" type="button" data-pp="ocultar">Ocultar</button></div>
+  c.innerHTML=`<div class="tarjeta primeros"><div class="fila-btns" style="justify-content:space-between"><h2 class="sub">Primeros pasos · ${hechos} de ${pasos.length}</h2><button class="link-btn" type="button" data-pp="ocultar">Ocultar</button></div>
     <div class="pp-barra"><i style="width:${hechos/pasos.length*100}%"></i></div>
     <ol class="pp-lista">${pasos.map(([t,d,ok,k],i)=>`<li class="${ok?'ok':''}"><button type="button" data-pp="${k}" ${ok?'disabled':''}><span class="pp-n">${ok?'✓':i+1}</span><span><b>${t}</b><small>${d}</small></span></button></li>`).join('')}</ol></div>`;
   c.onclick=e=>{const b=e.target.closest('[data-pp]');if(!b)return;const k=b.dataset.pp;

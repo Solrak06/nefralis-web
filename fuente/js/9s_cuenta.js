@@ -247,7 +247,7 @@ const fmtSup=s=>s>=99?(Math.floor(s*100)/100).toLocaleString('es-ES'):s>=90?(Mat
 const escFila=(m,e)=>`<a class="esc-f" href="ejercicios/${e.slug}/" title="Técnica y tabla completa de ${esc(m.nombre)}"><img src="${e.img}" alt="" width="42" height="42" loading="lazy"><span class="esc-n"><b>${esc(m.nombre)}</b><small>${esc(e.nombre)} · escalón ${e.i+1} de 12</small></span><span class="esc-b" aria-hidden="true"><i style="width:${Math.round(e.frac*100)}%"></i></span><span class="esc-s">${e.sigNombre?`${fmtKg(Math.max(.5,Math.ceil(e.falta*2)/2))} kg para ${esc(e.sigNombre)}`:'Último escalón'}</span></a>`;
 function escalonesHTML(r,demo){
   if(!r.marcas.length)return '';
-  const cab='<span class="sub">Tus escalones</span>';
+  const cab='<h2 class="sub">Tus escalones</h2>';
   if(!ESCAL.d)return window.NefralisSitio?`<div class="cta-caja">${cab}<div class="esqueleto" style="height:170px;margin-top:12px"></div></div>`:'';
   const c=ESCAL.c;
   if(!c.pc||!c.sexo||ESCAL.editar)return `<div class="cta-caja">${cab}<p class="tenue">El baremo va en veces tu peso corporal, así que hacen falta tu peso y tu sexo para situar ${demo?'las marcas del ejemplo':'tus marcas'}.${demo?'':' Se guardan solo en este navegador.'}</p>
@@ -275,7 +275,7 @@ const SOCIAL_VACIO=()=>({amigos:null,alumnos:null,mentores:null,planes:null,soli
 const SOCIAL=SOCIAL_VACIO();
 
 function sesionHTML(s,abierta){const f=new Date(s.fecha);return `<details class="ses" data-fecha="${s.fecha}"${abierta?' open':''}><summary><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span>
-    <span><h4>${esc(s.rutinaNombre)}</h4><small>${f.toLocaleDateString('es-ES',{weekday:'long'})} · ${s.ejercicios.length} ejercicios · ${s.series} series${s.duracion?` · ${Math.round(s.duracion/60)} min`:''}${s.conGymbro?' · con gymbro':''}</small></span><span class="ton">${fmt(s.volumen/1000)} t</span></summary>
+    <span><h3>${esc(s.rutinaNombre)}</h3><small>${f.toLocaleDateString('es-ES',{weekday:'long'})} · ${s.ejercicios.length} ejercicios · ${s.series} series${s.duracion?` · ${Math.round(s.duracion/60)} min`:''}${s.conGymbro?' · con gymbro':''}</small></span><span class="ton">${fmt(s.volumen/1000)} t</span></summary>
     <div class="ses-cuerpo">${s.ejercicios.map(e=>`<div class="ses-ej"><b>${esc(e.nombre)}</b><div>${e.series.map(x=>`<span class="${x.cal?'cal':x.pr?'pr':''}"${x.pr?' title="Récord ese día"':x.cal?' title="Calentamiento"':''}>${x.peso?fmtKg(x.peso)+' kg × ':''}${x.reps}${x.pr?' ★':''}</span>`).join('')}</div></div>`).join('')}
       ${s.comentario?`<p class="ses-nota"><b>Tu entrenador:</b> ${esc(s.comentario)}</p>`:''}${s.respuesta?`<p class="ses-nota"><b>Respuesta:</b> ${esc(s.respuesta)}</p>`:''}
       <div class="ses-acc"><button class="link-btn" type="button" data-copiar-ses="${s.fecha}">Copiar como rutina</button></div></div></details>`}
@@ -295,36 +295,36 @@ function vistaPest(d,r,demo){
   const p=CUENTA.perfil||{};ESCAL.c=demo?(ESCAL.demo||{pc:80,sexo:'h'}):cuerpoMio();
   if(pestCta==='sesiones'){const q=norm(ctaBusca),l=d.sesiones.filter(s=>!q||norm(s.rutinaNombre).includes(q)||s.ejercicios.some(e=>norm(e.nombre).includes(q)));
     return `<div class="cta-barra"><div class="campo"><label for="ctaQ">Buscar</label><input id="ctaQ" type="search" placeholder="Rutina o ejercicio…" value="${esc(ctaBusca)}"></div><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Descargar CSV</button></div>
-      <div class="cta-caja"><div class="sesiones-l">${l.slice(0,ctaVer).map((s,i)=>sesionHTML(s,i===0&&!q)).join('')||'<p class="tenue">Ninguna sesión coincide.</p>'}</div>
+      <div class="cta-caja"><h2 class="sr">Sesiones</h2><div class="sesiones-l">${l.slice(0,ctaVer).map((s,i)=>sesionHTML(s,i===0&&!q)).join('')||'<p class="tenue">Ninguna sesión coincide.</p>'}</div>
       ${l.length>ctaVer?`<div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="ctaMas">Ver ${Math.min(20,l.length-ctaVer)} más · ${l.length} en total</button></div>`:''}</div>`}
   if(pestCta==='marcas'){const q=norm(ctaBusca),l=r.marcas.filter(m=>!q||norm(m.nombre).includes(q));
     return `<div class="cta-barra"><div class="campo"><label for="ctaQ">Buscar ejercicio</label><input id="ctaQ" type="search" placeholder="Press, sentadilla…" value="${esc(ctaBusca)}"></div></div>
       <div class="cta-caja"><div class="marcas">${l.map(m=>marcaHTML(m,r.marcas.indexOf(m))).join('')||'<p class="tenue">Aún no hay series con peso entre 1 y 12 repeticiones.</p>'}</div><p class="nota">1RM estimado con la media de Epley y Brzycki, como en la app. Toca una marca para ver su progresión.</p></div>`}
   if(pestCta==='musculos'){const ms=musculosDe(d,ctaDias),mmax=Math.max(...ms.map(x=>x[1]),1),vals={};ms.forEach(([m,n])=>vals[m]=n/mmax);
     return `<div class="cta-rejilla mus"><div class="cta-caja"><div class="cta-periodo" role="group" aria-label="Periodo">${[7,30,90].map(n=>`<button type="button" data-dias="${n}" aria-pressed="${ctaDias===n}">${n} días</button>`).join('')}</div>${mapaSVG({valores:vals,titulo:'Tus músculos trabajados'})}</div>
-      <div class="cta-caja"><span class="sub">Series por músculo</span><div class="musc-barras">${ms.map(([m,n])=>`<div class="musc-b"><img src="${icono(m)}" alt=""><span>${esc(m)}</span><span class="pista"><i style="width:${n/mmax*100}%"></i></span><span>${n} series</span></div>`).join('')||'<p class="tenue">Sin series en este periodo.</p>'}</div><p class="nota">Series de trabajo de los ejercicios que están en el catálogo, por su músculo principal.</p></div></div>`}
+      <div class="cta-caja"><h2 class="sub">Series por músculo</h2><div class="musc-barras">${ms.map(([m,n])=>`<div class="musc-b"><img src="${icono(m)}" alt=""><span>${esc(m)}</span><span class="pista"><i style="width:${n/mmax*100}%"></i></span><span>${n} series</span></div>`).join('')||'<p class="tenue">Sin series en este periodo.</p>'}</div><p class="nota">Series de trabajo de los ejercicios que están en el catálogo, por su músculo principal.</p></div></div>`}
   if(pestCta==='amigos')return vistaSocial(p);
   if(pestCta==='muro')return vistaMuro();
   if(pestCta==='perfil')return vistaPerfil(p,demo);
   if(pestCta==='entrenador'){
     if(SOCIAL.alumnos===null)return `<div class="cta-caja"><div class="esqueleto" style="height:150px"></div></div>`;
     let h='';
-    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas()+htmlPatrones():'')+`<div class="cta-caja"><span class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</span>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue">Todavía no tienes alumnos. Pásales tu código de abajo o que te lo pidan desde tu perfil en la app.</p>'}</div>`+htmlInvitar();
-    h+=`<div class="cta-caja"><span class="sub">Tu entrenador</span>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídele su código y escríbelo en la app, en Social → «¿Tienes entrenador?».</p>'}
+    if(p.modoEntrenador||CUENTA.estado==='demo')h+=(SOCIAL.alumnos.length?htmlRevision()+htmlRespuestas()+htmlPatrones():'')+`<div class="cta-caja"><h2 class="sub">Tus alumnos · ${SOCIAL.alumnos.length}</h2>${SOCIAL.alumnos.length?`<div class="personas">${SOCIAL.alumnos.map(a=>persona(a,'alumno')).join('')}</div><p class="nota">Toca a un alumno para revisar sus sesiones y sus marcas, comentarle un entreno o proponerle un plan de nutrición.</p>`:'<p class="tenue">Todavía no tienes alumnos. Pásales tu código de abajo o que te lo pidan desde tu perfil en la app.</p>'}</div>`+htmlInvitar();
+    h+=`<div class="cta-caja"><h2 class="sub">Tu entrenador</h2>${SOCIAL.mentores.length?`<div class="personas">${SOCIAL.mentores.map(a=>`<div class="persona fija"><span class="pf">${esc((String(a.nombre||'?')[0]||'?').toUpperCase())}</span><span><b>${esc(a.nombre||'Entrenador')}</b><small>Ve tus sesiones y te deja comentarios</small></span></div>`).join('')}</div>`:'<p class="tenue">No tienes entrenador vinculado. Si el tuyo usa Nefralis, pídele su código y escríbelo en la app, en Social → «¿Tienes entrenador?».</p>'}
       ${p.planEntrenador?`<div class="plan-ent"><span class="etq">Plan y objetivos</span><p>${esc(p.planEntrenador).replace(/\n/g,'<br>')}</p></div>`:''}
       ${(SOCIAL.planes||[]).map(n=>`<div class="plan-ent"><span class="etq">Plan de nutrición · ${esc(n.entrenadorNombre||'')} · ${n.estado==='pendiente'?'pendiente de aceptar en la app':esc(n.estado||'')}</span><div class="cifras mini"><div class="cifra"><small>Calorías</small><b>${n.kcalMin}–${n.kcalMax}</b></div><div class="cifra"><small>Proteína</small><b>${n.proteina}<i>g</i></b></div><div class="cifra"><small>Hidratos</small><b>${n.carbohidratos}<i>g</i></b></div><div class="cifra"><small>Grasas</small><b>${n.grasas}<i>g</i></b></div></div>${n.nota?`<p>${esc(n.nota)}</p>`:''}</div>`).join('')}</div>
-      <div class="cta-caja cta-enlace"><div><span class="sub">¿Eres entrenador personal?</span><p class="tenue">Mira cómo llevar a tus alumnos con Nefralis: sesiones, comentarios, rutinas y plan de nutrición.</p></div><a class="btn btn-pri btn-peq" href="#entrenadores">Nefralis para entrenadores</a></div>`;
+      <div class="cta-caja cta-enlace"><div><h2 class="sub">¿Eres entrenador personal?</h2><p class="tenue">Mira cómo llevar a tus alumnos con Nefralis: sesiones, comentarios, rutinas y plan de nutrición.</p></div><a class="btn btn-pri btn-peq" href="#entrenadores">Nefralis para entrenadores</a></div>`;
     return h}
   /* resumen */
   const u=r.ultima;
   return `<div class="cta-rejilla"><div class="cta-col">
       ${escalonesHTML(r,demo)}
-      <div class="cta-caja"><span class="sub">Volumen por semana</span><div class="barras">${barrasSemana(r)}</div><p class="nota">Kilos × repeticiones de las series de trabajo, últimas doce semanas.</p></div>
-      ${r.marcas.length?`<div class="cta-caja"><span class="sub">Tus mejores marcas</span><div class="marcas">${r.marcas.slice(0,3).map((m,i)=>marcaHTML(m,i)).join('')}</div>${r.marcas.length>3?`<button class="link-btn" type="button" data-pest="marcas">Ver las ${r.marcas.length} marcas</button>`:''}</div>`:''}
+      <div class="cta-caja"><h2 class="sub">Volumen por semana</h2><div class="barras">${barrasSemana(r)}</div><p class="nota">Kilos × repeticiones de las series de trabajo, últimas doce semanas.</p></div>
+      ${r.marcas.length?`<div class="cta-caja"><h2 class="sub">Tus mejores marcas</h2><div class="marcas">${r.marcas.slice(0,3).map((m,i)=>marcaHTML(m,i)).join('')}</div>${r.marcas.length>3?`<button class="link-btn" type="button" data-pest="marcas">Ver las ${r.marcas.length} marcas</button>`:''}</div>`:''}
     </div><div class="cta-col">
-      <div class="cta-caja"><span class="sub">Constancia</span>${calorHTML(r)}</div>
-      ${u?`<div class="cta-caja"><span class="sub">Última sesión</span><div class="sesiones-l">${sesionHTML(d.sesiones[0],false)}</div><div class="fila-btns"><button class="link-btn" type="button" data-pest="sesiones">Ver todas las sesiones</button></div></div>`:''}
-      <div class="cta-caja"><span class="sub">Sigue desde aquí</span><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear rutina</a><button class="btn btn-sec btn-peq" type="button" id="ctaPreguntar">Preguntar por mis datos</button><a class="btn btn-sec btn-peq" href="#taller">Taller</a></div></div>
+      <div class="cta-caja"><h2 class="sub">Constancia</h2>${calorHTML(r)}</div>
+      ${u?`<div class="cta-caja"><h2 class="sub">Última sesión</h2><div class="sesiones-l">${sesionHTML(d.sesiones[0],false)}</div><div class="fila-btns"><button class="link-btn" type="button" data-pest="sesiones">Ver todas las sesiones</button></div></div>`:''}
+      <div class="cta-caja"><h2 class="sub">Sigue desde aquí</h2><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear rutina</a><button class="btn btn-sec btn-peq" type="button" id="ctaPreguntar">Preguntar por mis datos</button><a class="btn btn-sec btn-peq" href="#taller">Taller</a></div></div>
     </div></div>`;
 }
 function pintarPanel(raiz){
@@ -338,11 +338,11 @@ function pintarPanel(raiz){
       <div><h1>${esc(nombre)}</h1><div class="datos">${pastillas}</div></div>
       <div class="acc">${demo?'':`<button class="btn btn-sec btn-peq" type="button" id="ctaRecargar">Actualizar</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir">Cerrar sesión</button>`}</div></div>
     ${r&&r.sesiones?`<dl class="atleta-cifras">
-      <div><dt>Sesiones</dt><dd class="cuenta-n" data-n="${r.sesiones}">${r.sesiones}</dd><small>${r.estaSemana} esta semana</small></div>
-      <div><dt>Peso movido</dt><dd>${fmt(r.toneladas)}<i>t</i></dd><small>${r.series.toLocaleString('es-ES')} series</small></div>
-      <div><dt>Racha</dt><dd>${r.racha}<i>${r.racha===1?'sem':'sem'}</i></dd><small>seguidas entrenando</small></div>
-      <div><dt>Tiempo</dt><dd>${r.horas}<i>h</i></dd><small>bajo la barra</small></div>
-      <div><dt>Marcas</dt><dd>${r.marcas.length}</dd><small>ejercicios con récord</small></div></dl>`:''}</header>`;
+      <div><dt>Sesiones<small>${r.estaSemana} esta semana</small></dt><dd class="cuenta-n" data-n="${r.sesiones}">${r.sesiones}</dd></div>
+      <div><dt>Peso movido<small>${r.series.toLocaleString('es-ES')} series</small></dt><dd>${fmt(r.toneladas)}<i>t</i></dd></div>
+      <div><dt>Racha<small>seguidas entrenando</small></dt><dd>${r.racha}<i>${r.racha===1?'sem':'sem'}</i></dd></div>
+      <div><dt>Tiempo<small>bajo la barra</small></dt><dd>${r.horas}<i>h</i></dd></div>
+      <div><dt>Marcas<small>ejercicios con récord</small></dt><dd>${r.marcas.length}</dd></div></dl>`:''}</header>`;
   if(CUENTA.estado==='cargando'||!d){
     h+=CUENTA.error?`<div class="cta-caja"><p class="acceso-error">${esc(CUENTA.error)}</p></div>`
       :`<div class="cta-rejilla"><div class="esqueleto" style="height:320px"></div><div class="esqueleto" style="height:320px"></div></div>`;
@@ -378,22 +378,22 @@ function vistaSocial(p){
   const am=SOCIAL.amigos,vivos=am.filter(a=>a.vivo),sol=SOCIAL.solicitudes||[],rec=SOCIAL.recibidas||[],ev=(SOCIAL.eventos||[]).filter(e=>Number(e.fechaInicio)>Date.now()-864e5).sort((a,b)=>a.fechaInicio-b.fechaInicio);
   let h='';
   if(sol.length)h+=`<div class="cta-aviso"><b>${sol.length} ${sol.length===1?'solicitud de amistad pendiente':'solicitudes de amistad pendientes'}</b><span>${sol.map(s=>esc(s.nombre||'Alguien')).join(', ')}. Acéptalas o recházalas en la app, en Social.</span></div>`;
-  if(vivos.length)h+=`<div class="cta-caja vivo-caja"><span class="sub">Entrenando ahora</span><div class="vivos">${vivos.map(a=>`<button type="button" class="ahora" data-persona="${esc(a.uid)}" data-rol="amigo"><span class="vf">${fotoDe(a.fotoPerfilUrl,a.nombre)}<i></i></span><span><b>${esc(a.nombre)}</b><small>${esc(a.vivo.rutinaNombre||'Sesión')} · ${hace(Number(a.vivo.iniciadaEn)||Date.now()).replace('hace ','desde hace ')}</small></span></button>`).join('')}</div></div>`;
-  h+=`<div class="cta-caja"><span class="sub">Tus amigos · ${am.length}</span>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
+  if(vivos.length)h+=`<div class="cta-caja vivo-caja"><h2 class="sub">Entrenando ahora</h2><div class="vivos">${vivos.map(a=>`<button type="button" class="ahora" data-persona="${esc(a.uid)}" data-rol="amigo"><span class="vf">${fotoDe(a.fotoPerfilUrl,a.nombre)}<i></i></span><span><b>${esc(a.nombre)}</b><small>${esc(a.vivo.rutinaNombre||'Sesión')} · ${hace(Number(a.vivo.iniciadaEn)||Date.now()).replace('hace ','desde hace ')}</small></span></button>`).join('')}</div></div>`;
+  h+=`<div class="cta-caja"><h2 class="sub">Tus amigos · ${am.length}</h2>${am.length?`<div class="personas">${am.map(a=>persona(a,'amigo')).join('')}</div><p class="nota">Toca a un amigo para ver sus últimas sesiones y comparar vuestras marcas. Solo ves lo que comparte contigo en la app.</p>`
     :`<div class="cta-vacio"><h3 aria-level="2">Aún no tienes amigos añadidos</h3><p>Añádelos en la app, en Social, con su código de amigo${p.friendCode?` (el tuyo es <b>${esc(p.friendCode)}</b>)`:''}.</p></div>`}</div>`;
   /* ranking */
   const tabla=SOCIAL.ranking;
   if(am.length){
-    if(!tabla)h+=`<div class="cta-caja"><span class="sub">Ranking entre amigos</span><div class="esqueleto" style="height:120px;margin-top:12px"></div></div>`;
+    if(!tabla)h+=`<div class="cta-caja"><h2 class="sub">Ranking entre amigos</h2><div class="esqueleto" style="height:120px;margin-top:12px"></div></div>`;
     else{const ejs=Object.keys(tabla).filter(k=>tabla[k].length>1).sort((a,b)=>tabla[b].length-tabla[a].length||a.localeCompare(b,'es'));
       if(!ejs.includes(ctaRank))ctaRank=ejs[0]||'';
       const fila=(tabla[ctaRank]||[]).slice().sort((a,b)=>b.pesoKg-a.pesoKg||b.reps-a.reps);
-      h+=`<div class="cta-caja"><div class="cta-barra"><span class="sub">Ranking entre amigos</span>${ejs.length?`<div class="campo"><label for="ctaRank" class="sr">Ejercicio</label><select id="ctaRank">${ejs.map(e=>`<option${e===ctaRank?' selected':''}>${esc(e)}</option>`).join('')}</select></div>`:''}</div>
+      h+=`<div class="cta-caja"><div class="cta-barra"><h2 class="sub">Ranking entre amigos</h2>${ejs.length?`<div class="campo"><label for="ctaRank" class="sr">Ejercicio</label><select id="ctaRank">${ejs.map(e=>`<option${e===ctaRank?' selected':''}>${esc(e)}</option>`).join('')}</select></div>`:''}</div>
         ${fila.length?`<ol class="ranking">${fila.map((r,i)=>`<li class="${r.yo?'yo':''}"><span class="pos">${i+1}</span><span class="pf">${fotoDe(r.foto,r.nombre)}</span><b>${esc(r.nombre)}${r.yo?' <i>tú</i>':''}</b><span class="marca">${fmtKg(r.pesoKg)} kg${r.reps?' × '+r.reps:''}</span></li>`).join('')}</ol><p class="nota">Mejor serie de cada uno en este ejercicio, según los récords que cada cuenta comparte.</p>`
         :'<p class="tenue">Todavía no hay un ejercicio con récord tuyo y de algún amigo a la vez.</p>'}</div>`}
   }
-  if(rec.length)h+=`<div class="cta-caja"><span class="sub">Rutinas que te han enviado · ${rec.length}</span><div class="recibidas">${rec.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).map((r,i)=>`<article class="recibida"><header><b>${esc(r.rutinaNombre||'Rutina')}</b><small>de ${esc(r.emisorNombre||'un amigo')} · ${hace(Number(r.timestamp)||0)}${r.estado?' · '+esc(r.estado):''}</small></header><ul>${(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`<li>${esc(e.nombre||'')}<span>${e.numSeries||3} series</span></li>`).join('')}</ul><button class="link-btn" type="button" data-copiar-rec="${i}">Copiar como rutina</button></article>`).join('')}</div></div>`;
-  if(ev.length)h+=`<div class="cta-caja"><span class="sub">Próximos eventos</span><div class="eventos">${ev.map(e=>{const f=new Date(Number(e.fechaInicio));return `<article class="evento"><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span><div><b>${esc(e.titulo||'Evento')}</b><small>${f.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}${e.gimnasio?' · '+esc(e.gimnasio):''} · ${esc(e.autorNombre||'')} · ${(e.asistentes||[]).length} van</small>${e.descripcion?`<p>${esc(e.descripcion)}</p>`:''}</div></article>`}).join('')}</div></div>`;
+  if(rec.length)h+=`<div class="cta-caja"><h2 class="sub">Rutinas que te han enviado · ${rec.length}</h2><div class="recibidas">${rec.slice().sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).map((r,i)=>`<article class="recibida"><header><b>${esc(r.rutinaNombre||'Rutina')}</b><small>de ${esc(r.emisorNombre||'un amigo')} · ${hace(Number(r.timestamp)||0)}${r.estado?' · '+esc(r.estado):''}</small></header><ul>${(r.ejercicios||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)).map(e=>`<li>${esc(e.nombre||'')}<span>${e.numSeries||3} series</span></li>`).join('')}</ul><button class="link-btn" type="button" data-copiar-rec="${i}">Copiar como rutina</button></article>`).join('')}</div></div>`;
+  if(ev.length)h+=`<div class="cta-caja"><h2 class="sub">Próximos eventos</h2><div class="eventos">${ev.map(e=>{const f=new Date(Number(e.fechaInicio));return `<article class="evento"><span class="dia"><b>${f.getDate()}</b><small>${f.toLocaleDateString('es-ES',{month:'short'}).replace('.','')}</small></span><div><b>${esc(e.titulo||'Evento')}</b><small>${f.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}${e.gimnasio?' · '+esc(e.gimnasio):''} · ${esc(e.autorNombre||'')} · ${(e.asistentes||[]).length} van</small>${e.descripcion?`<p>${esc(e.descripcion)}</p>`:''}</div></article>`}).join('')}</div></div>`;
   return h;
 }
 function vistaMuro(){
@@ -405,16 +405,16 @@ function vistaPerfil(p,demo){
   const u=CUENTA.usuario||{},prov=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'Correo y contraseña':x.providerId).join(' y ')||'—';
   const f=ms=>ms?new Date(ms).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'—';
   const fila=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  return `<div class="cta-rejilla"><div class="cta-col"><div class="cta-caja"><span class="sub">Tu cuenta</span><dl class="ficha-cta">
+  return `<div class="cta-rejilla"><div class="cta-col"><div class="cta-caja"><h2 class="sub">Tu cuenta</h2><dl class="ficha-cta">
       ${fila('Nombre',esc(nombreCuenta()))}${demo?'':fila('Correo',esc(u.email||'—'))}${demo?'':fila('Acceso con',esc(prov))}
       ${fila('Gimnasio',esc(p.gimnasio||'Sin indicar'))}${p.friendCode?fila('Código de amigo',`<button class="link-btn" type="button" id="ctaCodigo2">${esc(p.friendCode)} · copiar</button>`):''}
       ${fila('Cuenta',p.cuentaPrivada?'Privada':'Visible para tus amigos')}${fila('Modo entrenador',p.modoEntrenador?'Activado':'Desactivado')}
       ${typeof p.xp==='number'?fila('Experiencia',Math.round(p.xp).toLocaleString('es-ES')+' XP'):''}${(p.createdAt||u.metadata)?fila('En Nefralis desde',f(p.createdAt||(u.metadata&&Date.parse(u.metadata.creationTime)))):''}${demo?'':fila('Último acceso',f(u.metadata&&Date.parse(u.metadata.lastSignInTime)))}</dl>
       <p class="nota">El nombre, la foto, el gimnasio y la privacidad se cambian en la app, en tu perfil.</p></div></div>
-    <div class="cta-col"><div class="cta-caja"><span class="sub">Tus datos, a mano</span><p class="tenue">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
+    <div class="cta-col"><div class="cta-caja"><h2 class="sub">Tus datos, a mano</h2><p class="tenue">Llévate una copia de lo que esta página ha leído de tu cuenta.</p>
       <div class="fila-btns"><button class="btn btn-pri btn-peq" type="button" id="ctaJSON">Descargar todo (JSON)</button><button class="btn btn-sec btn-peq" type="button" id="ctaCSV">Sesiones en CSV</button></div></div>
-      ${demo?'':`<div class="cta-caja"><span class="sub">Seguridad</span><p class="tenue">La contraseña la gestiona Firebase: esta web no la ve ni la guarda. ${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Para cambiarla te enviamos un enlace a tu correo.':'Entras con Google; si quieres entrar también con correo y contraseña, te enviamos un enlace para crearla.'}</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="ctaClave">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Cambiar mi contraseña':'Crear una contraseña'}</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
-      <div class="cta-caja"><span class="sub">Qué lee esta web</span><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota">No publica ni cambia nada tuyo. Si eres entrenador, puedes comentar las sesiones de tus alumnos y proponerles un plan de nutrición. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
+      ${demo?'':`<div class="cta-caja"><h2 class="sub">Seguridad</h2><p class="tenue">La contraseña la gestiona Firebase: esta web no la ve ni la guarda. ${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Para cambiarla te enviamos un enlace a tu correo.':'Entras con Google; si quieres entrar también con correo y contraseña, te enviamos un enlace para crearla.'}</p><div class="fila-btns"><button class="btn btn-sec btn-peq" type="button" id="ctaClave">${/password/.test((u.providerData||[]).map(x=>x.providerId).join())?'Cambiar mi contraseña':'Crear una contraseña'}</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir2">Cerrar sesión</button></div></div>`}
+      <div class="cta-caja"><h2 class="sub">Qué lee esta web</h2><ul class="lee-lista"><li>Tu perfil y tus sesiones subidas.</li><li>Tus amigos, gymbro, solicitudes y eventos.</li><li>Las publicaciones y récords que tus amigos comparten contigo.</li><li>Tus alumnos o tu entrenador, si los tienes.</li></ul><p class="nota">No publica ni cambia nada tuyo. Si eres entrenador, puedes comentar las sesiones de tus alumnos y proponerles un plan de nutrición. Eliminar la cuenta se hace desde la app.</p></div></div></div>`;
 }
 async function cargarSocial(){
   if(CUENTA.estado==='demo'){
@@ -481,10 +481,10 @@ async function verPersona(uid,rol){
   cuerpo.innerHTML=!r.sesiones?'<p class="tenue">Todavía no tiene sesiones subidas.</p>':`
     <div class="cifras mini"><div class="cifra acc"><small>Sesiones</small><b>${r.sesiones}</b><span>${r.estaSemana} esta semana</span></div><div class="cifra oro"><small>Peso movido</small><b>${fmt(r.toneladas)}<i>t</i></b></div><div class="cifra"><small>Racha</small><b>${r.racha}<i>sem</i></b></div><div class="cifra"><small>Última</small><b>${fechaCorta(r.ultima.fecha)}</b></div></div>
     ${rol==='alumno'?htmlSemana(resumenSemanaDe(d.sesiones,Date.now()))+'<div class="revp-zona" data-revp></div>':''}
-    <span class="sub">Constancia</span>${calorHTML(r)}
-    ${rol!=='alumno'&&comunes.length?`<span class="sub">Frente a frente · 1RM estimado</span><div class="duelo">${comunes.map(([o,yo])=>{const t=Math.max(o.rm,yo.rm);return `<div class="duelo-f"><b>${esc(o.nombre)}</b><div><span class="yo" style="width:${yo.rm/t*100}%">Tú · ${fmt(yo.rm)}</span><span class="el" style="width:${o.rm/t*100}%">${esc(String(p.nombre||'').split(' ')[0])} · ${fmt(o.rm)}</span></div></div>`}).join('')}</div>`:''}
-    ${rol==='alumno'&&r.marcas.length?`<span class="sub">Mejores marcas</span><div class="marcas">${r.marcas.slice(0,5).map(m=>`<div class="marca-f fija"><img src="${icono((CAT_NOMBRE[norm(m.nombre)]||{m:'Pecho'}).m)}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></div>`).join('')}</div>`:''}
-    <span class="sub">Últimas sesiones</span><div class="sesiones-l">${d.sesiones.slice(0,8).map(s=>sesionHTML(s,false).replace(/<div class="ses-acc">.*?<\/div>/,'')).join('')}</div>`;
+    <h2 class="sub">Constancia</h2>${calorHTML(r)}
+    ${rol!=='alumno'&&comunes.length?`<h2 class="sub">Frente a frente · 1RM estimado</h2><div class="duelo">${comunes.map(([o,yo])=>{const t=Math.max(o.rm,yo.rm);return `<div class="duelo-f"><b>${esc(o.nombre)}</b><div><span class="yo" style="width:${yo.rm/t*100}%">Tú · ${fmt(yo.rm)}</span><span class="el" style="width:${o.rm/t*100}%">${esc(String(p.nombre||'').split(' ')[0])} · ${fmt(o.rm)}</span></div></div>`}).join('')}</div>`:''}
+    ${rol==='alumno'&&r.marcas.length?`<h2 class="sub">Mejores marcas</h2><div class="marcas">${r.marcas.slice(0,5).map(m=>`<div class="marca-f fija"><img src="${icono((CAT_NOMBRE[norm(m.nombre)]||{m:'Pecho'}).m)}" alt=""><span><b>${esc(m.nombre)}</b><small>${fmtKg(m.peso)} kg × ${m.reps} · ${fechaCorta(m.fecha)}</small></span>${chispa(m.hist)}<span class="rm">${fmt(m.rm)}<i>kg 1RM</i></span></div>`).join('')}</div>`:''}
+    <h2 class="sub">Últimas sesiones</h2><div class="sesiones-l">${d.sesiones.slice(0,8).map(s=>sesionHTML(s,false).replace(/<div class="ses-acc">.*?<\/div>/,'')).join('')}</div>`;
   if(rol==='alumno')pintarRevisionesPeriodicas($('[data-revp]',cuerpo),uid,!!p.demo);
 }
 function enlazarPanel(raiz){

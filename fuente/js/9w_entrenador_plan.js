@@ -15,7 +15,7 @@ verPersona=async function(uid,rol){
 }}
 async function panelEntrenador(z,uid){
   const {fs,db}=fb,yo=CUENTA.usuario.uid,nombre=nombreCuenta().slice(0,80),ref=fs.doc(db,'users',uid,'planNutricionAsignado',yo);
-  z.innerHTML=`<span class="sub">Plan de nutrición para tu alumno</span><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
+  z.innerHTML=`<h2 class="sub">Plan de nutrición para tu alumno</h2><div class="esqueleto" style="height:150px;margin-top:10px"></div>`;
   let plan=null,leido=true,ses=[];
   try{const d=await fs.getDoc(ref);plan=d.exists()?d.data():null}catch(e){leido=false}
   // Las sesiones para comentar, solo si las comparte contigo (dosier §12; el plan de nutrición no depende de eso, como en la app)
@@ -28,7 +28,7 @@ async function panelEntrenador(z,uid){
   const v=k=>plan&&plan[k]!=null?plan[k]:'';
   const campo=(k,t,ph,extra='')=>`<label class="campo"><span class="etq">${t}</span><input name="${k}" type="number" inputmode="numeric" step="1" min="${PLAN_LIM[k][0]}" max="${PLAN_LIM[k][1]}" value="${esc(v(k))}" placeholder="${ph}" ${extra}></label>`;
   const estado=plan?({pendiente:'Pendiente: tu alumno aún no ha respondido',aceptado:'Aceptado por tu alumno',aceptada:'Aceptado por tu alumno',rechazado:'Rechazado por tu alumno',rechazada:'Rechazado por tu alumno'}[plan.estado]||String(plan.estado||'')):'';
-  z.innerHTML=`<span class="sub">Plan de nutrición para tu alumno</span>
+  z.innerHTML=`<h2 class="sub">Plan de nutrición para tu alumno</h2>
     ${!leido?'<p class="acceso-error">No se ha podido comprobar si ya le has propuesto un plan. Puedes enviarlo igualmente.</p>':plan?`<p class="acceso-ok">Ya le has propuesto un plan. ${esc(estado)}. Si envías otro, sustituye al anterior y vuelve a quedar pendiente.</p>`:'<p class="tenue">Le llega a la app como propuesta: él decide si la acepta.</p>'}
     <form class="ent-plan" id="entPlan" novalidate>
       <div class="ent-plan-f">${campo('kcalMin','Calorías mínimas','2000')}${campo('kcalMax','Calorías máximas','2300')}${campo('proteina','Proteína (g)','150')}${campo('carbohidratos','Hidratos (g)','250')}${campo('grasas','Grasas (g)','70')}${campo('agua','Vasos de agua (opcional)','8')}</div>
@@ -38,9 +38,9 @@ async function panelEntrenador(z,uid){
       <div class="fila-btns"><button class="btn btn-pri btn-peq" type="submit">${plan?'Enviar plan nuevo':'Enviar propuesta'}</button>${plan?'<button class="btn btn-sec btn-peq" type="button" id="entPlanQuitar">Retirar mi plan</button>':''}</div>
     </form>
     <div data-prop-rut></div>
-    ${pats.length?`<div class="pat-ent"><span class="sub">Se repite en sus últimas sesiones</span>${pats.map((r,i)=>`<p class="pat-l">Cambió <b>${esc(r.de)}</b> por <b>${esc(r.a)}</b> en ${r.veces} sesiones.</p>
+    ${pats.length?`<div class="pat-ent"><h2 class="sub">Se repite en sus últimas sesiones</h2>${pats.map((r,i)=>`<p class="pat-l">Cambió <b>${esc(r.de)}</b> por <b>${esc(r.a)}</b> en ${r.veces} sesiones.</p>
       <button type="button" class="btn btn-sec btn-peq" data-pat-preguntar="${i}">Escribirle la pregunta</button>`).join('')}<p class="tenue">La pregunta se escribe en la sesión más reciente con ese cambio. Revísala y pulsa «Guardar comentario»: no se envía sola.</p></div>`:''}
-    ${sesC.length?`<span class="sub">Comenta sus últimas sesiones</span><div class="ent-coms">${sesC.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
+    ${sesC.length?`<h2 class="sub">Comenta sus últimas sesiones</h2><div class="ent-coms">${sesC.map(s=>`<div class="ent-com" data-id="${esc(s.id)}"><div class="ent-com-c"><b>${esc(String(s.rutinaNombre||'Sesión'))}</b><small>${Number(s.fecha)>0?new Date(Number(s.fecha)).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}):''}</small></div>
       <textarea class="input" rows="2" maxlength="500" placeholder="Escribe un comentario para tu alumno…">${esc(String(s.comentarioEntrenador||''))}</textarea>
       ${sustDe(s).length||ocupDe(s).length?`<div class="ent-cambios"><span>Cambios de ese día</span>${sustDe(s).map(c=>`<p>${esc(c.de)} → ${esc(c.a)}${c.fija?' · cambiado en su rutina':''}</p>`).join('')}${ocupDe(s).map(o=>`<p class="tenue">Estaba ocupado: ${esc(o)}</p>`).join('')}</div>`:''}
       ${s.respuestaAlumno?`<p class="ent-resp"><b>Su respuesta:</b> ${esc(String(s.respuestaAlumno))}</p>`:''}
@@ -99,7 +99,7 @@ function diasProponibles(rutinas){
 function propuestaDeDia(o){return {rutinaNombre:o.nombre,ejercicios:o.d.ejs.map((x,i)=>{const e=CATID[x.id]||{};return {nombre:String(e.n||x.id).slice(0,80),categoria:String(e.m||''),numSeries:Math.max(1,Math.min(20,Number(x.series)||3)),orden:i}})}}
 function htmlPropuestasEnviadas(l){
   if(!l.length)return '';
-  return `<div class="prop-env"><span class="sub">Lo que le has propuesto</span>${l.map(p=>{const est=String(p.estado||'pendiente').toLowerCase();
+  return `<div class="prop-env"><h2 class="sub">Lo que le has propuesto</h2>${l.map(p=>{const est=String(p.estado||'pendiente').toLowerCase();
     return `<div class="prop-env-f"><b>${esc(String(p.rutinaNombre||'Rutina'))}</b><small>${[p.timestamp?new Date(Number(p.timestamp)).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'',(p.ejercicios||[]).length+' ejercicios'].filter(Boolean).join(' · ')}</small>
       <span class="prop-est prop-${esc(est)}">${esc(PROP_ESTADO[est]||est)}</span>${est==='revision'&&String(p.notaDestinatario||'').trim()?`<p class="prop-nota">«${esc(String(p.notaDestinatario).slice(0,300))}»</p>`:''}</div>`}).join('')}</div>`}
 /* W18 · «Comparar antes de proponer» (dosier §06), como DiferenciasRutina.kt en la app (I204/I217):
@@ -134,7 +134,7 @@ async function pintarProponerRutina(z,uid){
   try{const q=await fs.getDocs(fs.query(col,fs.where('emisorUid','==',yo)));env=q.docs.map(x=>x.data()).sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5)}catch(e){leidas=false}
   if(!z.isConnected)return;
   const dias=diasProponibles(E.rutinas);
-  z.innerHTML=`<span class="sub">Proponerle una rutina</span>
+  z.innerHTML=`<h2 class="sub">Proponerle una rutina</h2>
     ${dias.length?`<label class="campo" style="margin-top:10px"><span class="etq">Uno de tus días guardados en Rutinas</span><select class="input" data-prop-sel>${dias.map(o=>`<option value="${esc(o.k)}">${esc(o.nombre)} · ${o.d.ejs.length} ejercicios</option>`).join('')}</select></label>
       <div data-prop-vista>${htmlVistaPropuesta(dias[0],env)}</div>
       <p class="tenue">Le llega a la app como propuesta: ve qué cambia frente a la rutina que ya tiene y la acepta, te pide cambios o la rechaza. Viajan los ejercicios y las series, como cuando la mandas desde la app. Para adaptarla antes, edítala en <button type="button" class="link-btn" style="padding:0" data-prop-ir>Rutinas</button>.</p>
