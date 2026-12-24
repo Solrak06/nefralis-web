@@ -190,6 +190,8 @@ Calorías, Ejercicios y Rutinas funcionan igual: **un campo, el resultado debajo
   y Entrar. Lo demás, en el pie. En el móvil, barra inferior con la misma pista.
 - La misma cabecera, la misma barra inferior y el mismo pie en la web y en las páginas sueltas.
 - Aparte de la barra, nada flota encima del contenido.
+- Ningún panel lleva barra de desplazamiento propia: el análisis del editor baja con la página y se queda quieto cuando ya se ha visto entero.
+- Cada pantalla baja solo su imagen de cabecera, y la adelanta (`PRECARGA` en `construir.py`). En móvil, su recorte (`-m`).
 
 ## No se hace
 Texto suelto con rayas sobre negro, figuras con el rectángulo de su foto, rayas de color a un lado, antetítulos, rejillas de tarjetas iguales, etiquetas flotantes sobre el móvil, haces, partículas, brillos, cristal, dos piezas en la misma pantalla, desplegables para

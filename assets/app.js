@@ -6121,9 +6121,9 @@ function pintarEntrenadores(){
   let panel='';
   if(esEnt&&al===null)panel='<div class="esqueleto" style="height:90px"></div>';
   else if(esEnt)panel=`<h1>Tus alumnos</h1>${al.length?`${htmlRevision()+htmlRespuestas()+htmlPatrones()}<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p class="tenue">Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}`;
-  raiz.innerHTML=`${panel?`<section class="pagina wrap ent-panel">${panel}</section>`:''}${htmlPropuesta(PROPUESTAS.ent,panel?'h2':'h1')}
+  ponPropuesta(raiz,`${panel?`<section class="pagina wrap ent-panel">${panel}</section>`:''}${htmlPropuesta(PROPUESTAS.ent,panel?'h2':'h1')}
   <section class="sec wrap"><div class="cab-dos"><h2>Empieza con el modo entrenador</h2><p>${esEnt?'Ya lo tienes activado.':dentro?'Tu cuenta todavía no lo tiene activado.':'Si ya lo usas, entra y verás a tus alumnos en esta página. <a class="enlace" href="#cuenta">Entrar</a>'}</p></div>
-   <ol class="pasos3">${ENT_PASOS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`;
+   <ol class="pasos3">${ENT_PASOS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`);
   $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
   if(esEnt&&al===null)cargarSocial();
 }
@@ -6572,10 +6572,12 @@ const PROPUESTAS={
 };
 function htmlPropuesta(p,h="h1"){
   const lista=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  return `<section class="prop-cab"><img loading="lazy" src="assets/luz/${p.f}.webp" alt="${p.alt}" width="1536" height="1024" decoding="async"><div class="wrap"><${h}>${p.n}</${h}><p>${p.d}</p><a class="btn btn-pri" href="${TIKTOK_NEF}" target="_blank" rel="noopener">Cuéntanos qué te parece</a></div></section>
+  return `<section class="prop-cab"><picture>${p.f==='entrenador'?'<source media="(max-width:480px)" srcset="assets/luz/entrenador-m.webp" width="860" height="881">':''}<img loading="lazy" src="assets/luz/${p.f}.webp" alt="${p.alt}" width="1536" height="1024" decoding="async"></picture><div class="wrap"><${h}>${p.n}</${h}><p>${p.d}</p><a class="btn btn-pri" href="${TIKTOK_NEF}" target="_blank" rel="noopener">Cuéntanos qué te parece</a></div></section>
   <section class="wrap prop-dos"><div><h2>Lo que ya tienes en la app</h2>${lista(p.ya)}</div><div><h2>Lo que proponemos</h2><p>Todavía no existe: dinos si te interesa y qué le pedirías.</p>${lista(p.prop)}</div></section>`;
 }
-alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)r.innerHTML=htmlPropuesta(PROPUESTAS.gym)};
+/* la primera pantalla ya viene en el HTML (construir.py la saca de PROPUESTAS): se conserva la misma pieza, sin parpadeo */
+function ponPropuesta(r,html){const v=$('.prop-cab:has(h1)',r);r.innerHTML=html;const n=$('.prop-cab:has(h1)',r);if(v&&n)n.replaceWith(v)}
+alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)ponPropuesta(r,htmlPropuesta(PROPUESTAS.gym))};
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Gratis','#app','Conocer la app'],

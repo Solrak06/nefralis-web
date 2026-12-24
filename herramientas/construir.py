@@ -41,8 +41,8 @@ IDIOMA_JS = ('(()=>{const L=["es","en","pt","fr","it","de"],h=document.documentE
              'window.__NEF_LANG=l;window.__NEF_I18NV="' + _huella_dic() + '";h.lang=l;if(l!=="es")h.classList.add("i18n-espera")})()')
 # La pieza de la sección por la que se entra (y no el busto siempre): se pide ya, antes de que llegue app.js.
 PRECARGA = ('(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px),(max-width:1100px) and (orientation:portrait)").matches?"luz/busto-m":"luz/busto",'
-            'm=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon",ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas",planes:"luz/rutinas",app:"luz/hornacina",aprende:"luz/aprende"+m,'
-            'atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m"}[v];if(p){const l=document.createElement("link");'
+            'm=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon"+(m&&"-v"),ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas"+(m&&"-v"),planes:"luz/rutinas"+(m&&"-v"),app:"luz/hornacina",aprende:"luz/aprende"+m,'
+            'atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m",gimnasios:"luz/gimnasio",entrenadores:"luz/entrenador"+(matchMedia("(max-width:480px)").matches?"-m":"")}[v];if(p){const l=document.createElement("link");'
             'l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}'
             '})()')
 umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)
@@ -114,6 +114,18 @@ APP = ('window.__NEF_DATOS={frases:' + leer(os.path.join(datos, 'frases.json')) 
        + ',extra:' + leer(os.path.join(datos, 'extra.json')) + ',atletas:' + leer(os.path.join(datos, 'atletas.json')) + ',u12:' + U12 + '};\n(()=>{"use strict";\n' + js + '\n})();\n')
 salida = ''.join(partes)
 import re as _re0
+# Entrenadores y Gimnasios: su primera pantalla va escrita en el HTML, con los textos de PROPUESTAS y la plantilla de htmlPropuesta
+_eco = leer(os.path.join(fuente, 'js', '9zb_ecosistema.js'))
+_tik = _re0.search(r"TIKTOK_NEF='([^']+)'", _eco)[1]
+_molde = _re0.search(r'return `(<section class="prop-cab">.*?</section>)', _eco, _re0.S)[1]
+_solo = _re0.search(r"[$][{]p[.]f==='entrenador'[?]'(.*?)':''[}]", _molde)
+for _k, _m in (('ent', 'PROP_ENT'), ('gym', 'PROP_GYM')):
+    _n, _f, _alt, _d = _re0.search(_k + r":[{]n:'([^']+)',f:'([^']+)',alt:'([^']+)',d:'([^']+)'", _eco).groups()
+    _t = _molde.replace(_solo[0], _solo[1] if _f == 'entrenador' else '')
+    for _a, _b in (('p.f', _f), ('p.alt', _alt), ('p.n', _n), ('p.d', _d), ('h', 'h1'), ('TIKTOK_NEF', _tik)):
+        _t = _t.replace('$' + '{' + _a + '}', _b)
+    assert '$' + '{' not in _t, _t
+    salida = salida.replace('%' + _m + '%', _t, 1)
 # las piezas de 1248 px tienen una copia de 800 (-m) para el móvil
 _dos = lambda t: _re0.sub(r'(<img class="pieza[^>]*?) (data-)?src="(assets/luz/(?:rutinas|aprende|historial|entrenar|bodegon))\.webp"', r'\1 \2src="\3.webp" \2srcset="\3-m.webp 800w,\3.webp 1248w" sizes="(max-width:800px) 260px,1248px"', t)
 salida, APP = _dos(salida), _dos(APP)

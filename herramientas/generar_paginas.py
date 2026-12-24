@@ -206,7 +206,8 @@ def hall(h1, campo, img, baja, cl=''):
     """la primera pantalla de Calorías, Ejercicios y Rutinas, igual que en la web: el relieve entero, título, un campo y el camino hacia abajo.
     img: nombre del relieve (assets/luz) o '' para las dos estatuas. El camino de migas va al final, en el pie de la tabla"""
     im = f'<img src="{{R}}assets/luz/{img}.webp" alt="" width="1248" height="832"'
-    fondo = (f'<div class="fondo-h" aria-hidden="true"><div class="lienzo">{im} fetchpriority="high">{im} class="viva"></div></div>' if img else
+    mv = f'<picture><source media="(max-width:800px)" srcset="{{R}}assets/luz/{img}-v.webp" width="728" height="832">'
+    fondo = (f'<div class="fondo-h" aria-hidden="true"><div class="lienzo">{mv}{im} fetchpriority="high"></picture>{mv}{im} class="viva"></picture></div></div>' if img else
              '<div class="fondo-h ej-est" aria-hidden="true"><img class="estatua ve" data-cara="frente" src="{R}assets/cuerpo/g/frente.webp" alt="" width="1024" height="1536" fetchpriority="high"><img class="estatua" data-cara="espalda" src="{R}assets/cuerpo/g/espalda.webp" alt="" width="1024" height="1536" loading="lazy"></div>')
     return (f'<header class="hall s-hall{cl}">{fondo}<div class="wrap"><h1>{h1}</h1>{campo}</div>'
             f'<a class="mas-abajo" href="#todos">{baja}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></header>\n')
@@ -800,9 +801,11 @@ pagina('aprende/', 'aprende', 'Aprende a entrenar: principios, guías y glosario
 # Lo mismo que #entrenadores y #gimnasios (9zb_ecosistema.js): los textos de ui/atletas/PropuestaScreen.kt de la app. Son
 # propuestas y lo dicen; lo que ya existe va aparte.
 TIKTOK = 'https://www.tiktok.com/@nefralis'
+MOVIL_ENT = '<source media="(max-width:480px)" srcset="{R}assets/luz/entrenador-m.webp" width="860" height="881">'
+
 def propuesta(n, f, alt, d, ya, prop):
     l = lambda x: '<ul>' + ''.join(f'<li>{e(a)}</li>' for a in x) + '</ul>'
-    return (f'<div class="wrap s-cab">{{MIGAS}}</div><section class="prop-cab"><img src="{{R}}assets/luz/{f}.webp" alt="{e(alt)}" width="1536" height="1024" decoding="async" fetchpriority="high"><div class="wrap"><h1>{n}</h1><p>{e(d)}</p>'
+    return (f'<div class="wrap s-cab">{{MIGAS}}</div><section class="prop-cab"><picture>{MOVIL_ENT if f=="entrenador" else ""}<img src="{{R}}assets/luz/{f}.webp" alt="{e(alt)}" width="1536" height="1024" decoding="async" fetchpriority="high"></picture><div class="wrap"><h1>{n}</h1><p>{e(d)}</p>'
             f'<a class="btn btn-pri" href="{TIKTOK}" target="_blank" rel="noopener">Cuéntanos qué te parece</a></div></section>'
             f'<section class="wrap prop-dos"><div><h2>Lo que ya tienes en la app</h2>{l(ya)}</div><div><h2>Lo que proponemos</h2><p>Todavía no existe: dinos si te interesa y qué le pedirías.</p>{l(prop)}</div></section>\n')
 ENT_PASOS_S = [('Activa el modo', 'En la app: Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).'),

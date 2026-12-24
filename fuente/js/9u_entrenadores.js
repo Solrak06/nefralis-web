@@ -14,9 +14,9 @@ function pintarEntrenadores(){
   let panel='';
   if(esEnt&&al===null)panel='<div class="esqueleto" style="height:90px"></div>';
   else if(esEnt)panel=`<h1>Tus alumnos</h1>${al.length?`${htmlRevision()+htmlRespuestas()+htmlPatrones()}<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p class="tenue">Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}`;
-  raiz.innerHTML=`${panel?`<section class="pagina wrap ent-panel">${panel}</section>`:''}${htmlPropuesta(PROPUESTAS.ent,panel?'h2':'h1')}
+  ponPropuesta(raiz,`${panel?`<section class="pagina wrap ent-panel">${panel}</section>`:''}${htmlPropuesta(PROPUESTAS.ent,panel?'h2':'h1')}
   <section class="sec wrap"><div class="cab-dos"><h2>Empieza con el modo entrenador</h2><p>${esEnt?'Ya lo tienes activado.':dentro?'Tu cuenta todavía no lo tiene activado.':'Si ya lo usas, entra y verás a tus alumnos en esta página. <a class="enlace" href="#cuenta">Entrar</a>'}</p></div>
-   <ol class="pasos3">${ENT_PASOS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`;
+   <ol class="pasos3">${ENT_PASOS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`);
   $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
   if(esEnt&&al===null)cargarSocial();
 }
