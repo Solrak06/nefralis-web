@@ -70,7 +70,8 @@ Si la web cambia de dirección, cambia `BASE` en `generar_paginas.py` y en `cons
   **Plantillas de la web**: `fuente/js/3b1_plantillas.js`. **Losas** (qué tipos hay y con qué figura): `EXPL_GRUPOS` en `9y_calorias.js`,
   `MAT_EJ` en `6_ejercicios.js` y `LOSAS_PLAN` en `4c_planes.js`. Las de comida se hacen con Blender en `Recursos/relieves_2026-12-23/`
   (`escenas.py` y después `tallar3d.py`): `p-*.webp` a 480 px, `g-*.webp` a 960 y `f/*.webp` a 300. Las de material y las de Rutinas,
-  en `Recursos/figuras_2026-12-24/`: `bash todas.sh <pieza>` (2-7 min cada una) y `python exporta.py ../../Web/assets/luz <pieza>`; los atletas, con `atleta_foto.py`.
+  en `Recursos/figuras_2026-12-24/`: `bash todas.sh <pieza>` (2-7 min cada una) y `python exporta.py ../../Web/assets/luz <pieza>`; los atletas,
+  con `bash genera.sh 768 <semilla> <deporte>` (dibujo → estatua; el encargo, en `atletas/prompt.txt` y `x.json`), a 1024 px en `atletas/`, y `atleta_foto.py`.
   Qué platos llevan figura propia: `PIEZA_NOMBRE` en `generar_paginas.py`. Al cambiarlos: `construir.py`, después `node herramientas/volcar_web.mjs`
   (los deja resueltos en `datos/web.json`) y por último `generar_paginas.py`. Los temas que entiende el campo de Rutinas, en `PIDE_TEMA` (`4b_pedir.js`).
 - La web exporta cada día con el formato de `RutinasViewModel.exportarRutinaComoTexto` (`NEFRALIS_RUTINA_V1/Rutina_Name="…"/…`; lunes = 1; el boxeo

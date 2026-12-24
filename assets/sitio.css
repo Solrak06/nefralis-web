@@ -275,7 +275,7 @@ select option,select optgroup{background:var(--surface);color:var(--fg)}
 :is(.sala,.sala-app) h1,.sala-dep h2{font-size:clamp(2.75rem,14vw,3.5rem)}
 .sala>.wrap>p{margin-top:12px;font-size:var(--t18)}
 .sala+.wrap{padding-top:16px}
-.sala:not(.hall,.sala-marca,.sala-rut)>.pieza{top:auto;bottom:0;height:262px}
+.sala:not(.hall,.sala-marca,.sala-rut)>.pieza{top:auto;bottom:0;height:262px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%,#000 88%,transparent),linear-gradient(transparent,#0004 5%,#000b 11%,#000 18%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 34%,#000 88%,transparent),linear-gradient(transparent,#0004 5%,#000b 11%,#000 18%,#000 78%,transparent)}
 .sala:not(.sala-cal,.sala-dep,.sala-rut)>.wrap{padding-bottom:264px}
 .sala:has(.subtabs):not(.sala-cal,.sala-rut)>.wrap{padding-bottom:0}
 .pieza{top:auto;bottom:0;right:-8px;height:300px;-webkit-mask:linear-gradient(transparent,#000 34%),linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(transparent,#000 34%),linear-gradient(90deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}

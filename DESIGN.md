@@ -88,7 +88,8 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 | Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` · `historial` · `entrenar` |
 
 - **Cómo se hacen los relieves de Deportes** (`Recursos/figuras_2026-12-24/`): una estatua de mármol con cara, dedos y telas de verdad, en la **misma postura** que el
-  dibujo original, recortada y puesta en nuestra pared con nuestra luz (`atleta_foto.py`, que saca las seis medidas). Boxeo y running son de Gemini. El método
+  dibujo original, recortada y puesta en nuestra pared con nuestra luz (`atleta_foto.py`, que saca las seis medidas). Boxeo es de Gemini, fútbol y rugby de FireRed y los
+  demás de FLUX.2 klein en este equipo (`genera.sh`, unos 8 min cada una). Se mira siempre de cerca manos, rodillas y pies, y si algo no es anatómico se repite. El método
   anterior (`versiones_deportes_2026-12-24/guiones/talla.py`, que hincha un dibujo de línea) queda solo para las medallas: en un cuerpo deja músculos de gusano y caras sin rasgos.
 - **El material se modela, no se dibuja** (`piedra.py`, `piezas.py`, `piezas2.py`, en Blender): cada objeto lleva lo que tiene el de verdad (moleteado, cierres, costuras,
   tornillos, hebillas, eslabones, los kilos en relieve) y **la marca una sola vez**. Piedra clara para el cuerpo del objeto y oscura para gomas, cintas y tapizados: así se
