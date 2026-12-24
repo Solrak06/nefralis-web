@@ -728,5 +728,7 @@ function primera(h){
 {const f=()=>document.documentElement.classList.toggle('bajado',scrollY>12);addEventListener('scroll',f,{passive:true});f()}
 
 const arranca=()=>{quemar();montar();$$('.hall').forEach(primera);anuncios()};
-document.readyState==='loading'?document.addEventListener('DOMContentLoaded',arranca):arranca();
+/* en las páginas sueltas, primero se pinta y después se arranca: el texto y la figura salen antes en móviles lentos */
+const luego=()=>RAIZ&&!document.hidden?requestAnimationFrame(()=>window.requestIdleCallback?requestIdleCallback(arranca,{timeout:1200}):setTimeout(arranca,80)):arranca();
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',luego):luego();
 })();

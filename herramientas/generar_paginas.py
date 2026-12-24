@@ -165,7 +165,7 @@ def enlaces(pares, actual=''):
 def pieza(f, w=1248, h=832):
     """la pieza tallada de cada sección (assets/luz), a la derecha de la cabecera"""
     dos = f' srcset="{{R}}assets/luz/{f}-m.webp 800w,{{R}}assets/luz/{f}.webp 1248w" sizes="(max-width:800px) 260px,1248px"' if w == 1248 else ''   # copia de 800 px para el móvil
-    return f'<img class="pieza" src="{{R}}assets/luz/{f}.webp"{dos} alt="" width="{w}" height="{h}" fetchpriority="high">'
+    return f'<img class="pieza" src="{{R}}assets/luz/{f}.webp"{dos} alt="" width="{w}" height="{h}" fetchpriority="high" decoding="sync">'
 # la pieza de cada grupo de alimentos (la misma de las losas de Calorías: EXPL_GRUPOS en 9y_calorias.js)
 # platos con figura propia: por cómo empieza el nombre. Los demás, la de su grupo
 PIEZA_NOMBRE = [('taza', r'(café|té|capuchino|cortado|infusi|manzanilla|chocolate caliente|leche con cacao|matcha)\b(?!.*(en polvo|instantáneo|soluble))'), ('helado', r'(helado|sorbete|polo de|granizado|cucurucho|bombón helado|yogur helado|sándwich de helado)'),
