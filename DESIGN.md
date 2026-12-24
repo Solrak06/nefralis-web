@@ -87,16 +87,19 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 | La app | `hornacina`: un nicho de piedra con las capturas reales en el móvil |
 | Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` · `historial` · `entrenar` |
 
-- **Cómo se tallan los relieves de Deportes** (`Recursos/versiones_deportes_2026-12-24/guiones/talla.py`): del dibujo de línea sale la altura (cada músculo se
-  hincha con ∇²u = −1), el trazo negro se adelgaza hasta ser un pliegue y una lámpara con tamaño da la sombra sobre la pared. Boxeo y running son de Gemini.
-  Las medallas salen del mismo sitio (`medallas.py`).
+- **Cómo se hacen los relieves de Deportes** (`Recursos/figuras_2026-12-24/`): una estatua de mármol con cara, dedos y telas de verdad, en la **misma postura** que el
+  dibujo original, recortada y puesta en nuestra pared con nuestra luz (`atleta_foto.py`, que saca las seis medidas). Boxeo y running son de Gemini. El método
+  anterior (`versiones_deportes_2026-12-24/guiones/talla.py`, que hincha un dibujo de línea) queda solo para las medallas: en un cuerpo deja músculos de gusano y caras sin rasgos.
+- **El material se modela, no se dibuja** (`piedra.py`, `piezas.py`, `piezas2.py`, en Blender): cada objeto lleva lo que tiene el de verdad (moleteado, cierres, costuras,
+  tornillos, hebillas, eslabones, los kilos en relieve) y **la marca una sola vez**. Piedra clara para el cuerpo del objeto y oscura para gomas, cintas y tapizados: así se
+  entiende a 100 px. Si a 92 px no se sabe qué es, se cambia la vista, no se añade detalle.
 - **El charco de luz muere antes del borde.** En las páginas de cada deporte la pared se apaga hasta negro dentro de la propia imagen (`talla.py losa`; boxeo y running, que son
   imágenes con su pared, con `losa_foto.py`). Con la mezcla `lighten`, lo negro desaparece y no se ve dónde acaba la foto.
 - **La luz es un dato.** En la estatua, más luz es más series o más fuerza; en las metopas, la encendida es la tuya. Nunca se
   enciende algo por adorno.
 - **Las losas sustituyen a los desplegables.** Un filtro con pocas opciones que se pueden dibujar (carnes, mancuernas, yoga) se elige viendo
   la figura, con su nombre siempre escrito. Una fila de 8 en escritorio y de 4 en el móvil; la elegida se enciende y lleva la raya cian. Es el
-  mismo gesto que las metopas de Deportes, no un estilo nuevo. Miniaturas de 300 px (`assets/luz/f/`, unos 4 KB cada una).
+  mismo gesto que las metopas de Deportes, no un estilo nuevo. Miniaturas de 300 px (`assets/luz/f/`, hasta 18 KB cada una, y se piden al llegar a ellas).
 - Una pieza por pantalla. La pieza nunca queda debajo de un texto largo ni de un campo; por debajo de 1.100 px se aparta y en el
   móvil va en su propia franja, bajo el título.
 - Se funde con `--bg` con máscaras, nunca con un velo encima. Misma piedra, misma luz (arriba a la izquierda) y mismo filete frío.

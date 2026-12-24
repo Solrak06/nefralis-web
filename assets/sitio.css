@@ -320,10 +320,10 @@ select option,select optgroup{background:var(--surface);color:var(--fg)}
 .prop-cab :is(h1,h2){margin:0;font-size:var(--t64);line-height:1.04;letter-spacing:-.02em}
 .metopas{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:28px 0 0;padding:0;list-style:none}
 .metopas :is(button,a){position:relative;display:grid;justify-items:center;align-content:start;gap:6px;width:100%;padding:10px 4px 14px;background:none;border:0;border-radius:var(--r-pista);color:var(--fg-2);text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--rapido),color var(--rapido)}
-.metopas img{display:block;width:min(100%,104px);height:auto;aspect-ratio:1;object-fit:contain;filter:brightness(.8);transition:filter .25s ease-out,transform .35s cubic-bezier(.2,0,0,1)}
+.metopas img{display:block;width:min(100%,104px);height:auto;aspect-ratio:1;object-fit:contain;filter:brightness(.92);transition:filter .25s ease-out,transform .35s cubic-bezier(.2,0,0,1)}
 .metopas b{font:500 var(--t14)/1.25 var(--f-sans)}
 .metopas :is(button,a):hover{background:rgba(255,255,255,.045);color:#fff}
-.metopas :is(button,a):hover img{filter:brightness(1.1)}
+.metopas :is(button,a):hover img{filter:brightness(1.16)}
 .metopas .con li:not(.tuyo) img{filter:brightness(.6)}
 .metopas [aria-selected="true"]{background:var(--piedra);box-shadow:var(--canto);color:#fff}
 .metopas [aria-selected="true"] img{filter:brightness(1.2);transform:scale(1.06)}
