@@ -361,13 +361,15 @@ function irA(v,{scroll=true}={}){
 }
 /* la pastilla: en cada carril (menú, apartados, pestañas) corre hasta lo elegido. Un solo código para todos: mira qué opción
    lleva aria-current, aria-selected, aria-pressed o aria-checked, y se coloca debajo */
-const CARRILES='.nav-top,.nav-bajo,.aparta ul,.subtabs,.segmento,.w-seg,.carril,.cta-pest',ELEGIDA='[aria-current],[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"]';
+const CARRILES='.nav-top,.nav-bajo,.aparta ul,.subtabs,.segmento,.w-seg,.carril,.cta-pest,.blq-l,.indice-t:not(.losas)',ELEGIDA='[aria-current],[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"]';
 let pideCarril=0;
 function moverIndicador(){pideCarril=0;$$(CARRILES).forEach(c=>{
   if(!c.offsetWidth)return;const a=c.querySelector(ELEGIDA);let p=c.querySelector(':scope>.pildora');
   if(!a){p&&p.remove();c.classList.remove('con-pildora');return}
   if(!p){p=document.createElement(c.tagName==='UL'?'li':'i');p.className='pildora';p.setAttribute('aria-hidden','true');p.setAttribute('role','presentation');c.append(p);c.classList.add('con-pildora')}
-  const x=a.offsetLeft+'px',w=a.offsetWidth+'px';if(p.dataset.x===x+w)return;const primera=!p.dataset.x;p.dataset.x=x+w;
+  const x=a.offsetLeft+'px',w=a.offsetWidth+'px',y=a.offsetTop+'px',h=a.offsetHeight+'px',k=x+w+y+h;if(p.dataset.x===k)return;const primera=!p.dataset.x;p.dataset.x=k;
+  /* los que van en vertical: la pastilla también baja */
+  if(c.matches('.blq-l,.indice-t')){p.classList.add('en-v');p.style.setProperty('--py',y);p.style.setProperty('--ph',h)}
   p.style.setProperty('--px',x);p.style.setProperty('--pw',w);if(primera)requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('ya')));
   /* lo elegido, siempre a la vista si el carril se desliza */
   if(c.scrollWidth>c.clientWidth+2)c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:primera||sinMovimiento()?'auto':'smooth'})})}
@@ -7173,7 +7175,7 @@ function ponSala(){
     const ya=()=>{if(c.dataset.src!==src)return;const viejas=[...c.children];c.append(im);im.offsetWidth;im.classList.add('ve');setTimeout(()=>viejas.forEach(v=>v.remove()),650)};
     im.decode?im.decode().then(ya,ya):im.onload=ya}
   const n=$('#atlN');if(n.textContent!==d.n){n.textContent=d.n;n.classList.toggle('largo',d.n.length>11);if(!sinMovimiento())n.animate([{opacity:0,transform:'translateY(.18em)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,0,0,1)'})}
-  const l=$('.cor-l');$$('[data-dep]',l).forEach(b=>{const s=b.dataset.dep===d.id;b.setAttribute('aria-checked',s);b.tabIndex=s?0:-1;if(s&&l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
+  const l=$('#atlRaiz .cor-l');$$('[data-dep]',l).forEach(b=>{const s=b.dataset.dep===d.id;b.setAttribute('aria-checked',s);b.tabIndex=s?0:-1;if(s&&l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
   const g=$('#guiaDep');$('img',g).src=`assets/sala/mini-${d.f}.webp`;$('.dep-act span',g).textContent=d.n;
   /* las de al lado, pedidas ya: al pasar de una a otra no se espera */
   const L=ATL.deportes,i=L.indexOf(d);setTimeout(()=>[1,-1].forEach(k=>{new Image().src=escenaDe(L[(i+k+L.length)%L.length])}),900)}
@@ -7262,11 +7264,14 @@ alEntrar.atletas=pintarAtletas;
   // en el móvil se desliza: que también se pueda con el teclado
   if(friso.scrollWidth>friso.clientWidth+4)friso.tabIndex=0;
   const N=[...friso.children].map(li=>li.querySelector('b').textContent),I={s:$('#esSexo'),w:$('#esPeso'),k:$('#esKg'),r:$('#esReps'),e:$('#esEj')};
+  /* en cada peldaño, los kilos a una repetición que pide a esa persona */
+  const kilos=[...friso.children].map(li=>{const s=document.createElement('small');s.className='notranslate';s.translate=false;li.querySelector('b').append(s);return s});
   const p=E.perfil||{};if(E.flags&&E.flags.perfil&&p.peso){I.w.value=p.peso;I.s.value=p.sexo==='f'?'f':'m'}
   const ancho=()=>CSS.supports('field-sizing','content')||[I.w,I.k,I.r].forEach(i=>i.style.width=Math.max(2,i.value.length+.6)+'ch');
   let antes=-1;
   function pinta(mueve){
-    ancho();const w=+I.w.value,k=+I.k.value,r=+I.r.value,u=umbrales12({id:I.e.value,u:'RATIO_PESO_CORPORAL'},I.s.value,w),max=w>=35&&w<=220&&k>0&&k<=500&&r>=1&&r<=12?r===1?k:k*(1+r/30):null;
+    ancho();const w=+I.w.value,k=+I.k.value,r=+I.r.value,u=umbrales12({id:I.e.value,u:'RATIO_PESO_CORPORAL'},I.s.value,w),sirve=w>=35&&w<=220,max=sirve&&k>0&&k<=500&&r>=1&&r<=12?r===1?k:k*(1+r/30):null;
+    kilos.forEach((s,i)=>{s.textContent=u&&sirve&&u[i]?fmtKg(u[i])+' kg':''});
     if(!u||!max){friso.querySelectorAll('.tuyo').forEach(x=>{x.classList.remove('tuyo');x.removeAttribute('aria-current')});antes=-1;res.innerHTML='<span>Escribe tu peso, los kilos y de 1 a 12 repeticiones.</span>';return}
     const n=u.filter(x=>max>=x).length-1,li=friso.children[n];
     if(n!==antes){friso.querySelectorAll('.tuyo').forEach(x=>{x.classList.remove('tuyo');x.removeAttribute('aria-current')});li.classList.add('tuyo');li.setAttribute('aria-current','true');

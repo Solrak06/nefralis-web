@@ -84,7 +84,7 @@ function ponSala(){
     const ya=()=>{if(c.dataset.src!==src)return;const viejas=[...c.children];c.append(im);im.offsetWidth;im.classList.add('ve');setTimeout(()=>viejas.forEach(v=>v.remove()),650)};
     im.decode?im.decode().then(ya,ya):im.onload=ya}
   const n=$('#atlN');if(n.textContent!==d.n){n.textContent=d.n;n.classList.toggle('largo',d.n.length>11);if(!sinMovimiento())n.animate([{opacity:0,transform:'translateY(.18em)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,0,0,1)'})}
-  const l=$('.cor-l');$$('[data-dep]',l).forEach(b=>{const s=b.dataset.dep===d.id;b.setAttribute('aria-checked',s);b.tabIndex=s?0:-1;if(s&&l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
+  const l=$('#atlRaiz .cor-l');$$('[data-dep]',l).forEach(b=>{const s=b.dataset.dep===d.id;b.setAttribute('aria-checked',s);b.tabIndex=s?0:-1;if(s&&l.scrollWidth>l.clientWidth)l.scrollTo({left:b.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:sinMovimiento()?'auto':'smooth'})});
   const g=$('#guiaDep');$('img',g).src=`assets/sala/mini-${d.f}.webp`;$('.dep-act span',g).textContent=d.n;
   /* las de al lado, pedidas ya: al pasar de una a otra no se espera */
   const L=ATL.deportes,i=L.indexOf(d);setTimeout(()=>[1,-1].forEach(k=>{new Image().src=escenaDe(L[(i+k+L.length)%L.length])}),900)}
