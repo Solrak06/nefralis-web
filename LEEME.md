@@ -48,6 +48,7 @@ Si la web cambia de dirección, cambia `BASE` en `generar_paginas.py` y en `cons
 
 - Catálogo: `extraer_catalogo.py`. Alimentos y umbrales: `extraer_nutricion.py`, `ampliar_alimentos.py`, `alimentos_mas.py` (USDA SR Legacy).
   Boxeo, plantillas y novedades: `extraer_app.py datos/extra.json`. Todos leen el proyecto Android sin tocarlo.
+  Al publicar una versión de la app, solo las versiones: `extraer_app.py datos/extra.json --novedades` (salen de la pestaña Novedades de la app; sin fecha = «Próximamente»).
 - **Platos y alimentos de la web** (de 562 a 2.118): `herramientas/alimentos_platos_*.txt` (alimentos del USDA con su nombre exacto),
   `alimentos_familias.txt` (familias enteras: crudo, asado, frito… El formato lo explica `alimentos_familias.py`),
   `alimentos_recetas.txt` (platos calculados con una receta tipo) y `alimentos_ajustes.txt` (retoques). `ampliar_platos.py` los convierte en
@@ -119,6 +120,7 @@ La web se escribe en español y `assets/i18n.js` la traduce al enseñarla con `a
    Lo que se traduzca a mano va en `herramientas/i18n/traducciones/partes/<idioma>_NN.json` (con el número siguiente; de la 10 a la 29 no se podan) y luego `i18n_juntar.py`.
 
 El idioma se decide antes de pintar: `?lang=xx`, el elegido (`nef_idioma`) o el del navegador. Las direcciones y el SEO siguen en español.
+- La cuenta, entera: `node herramientas/i18n_cuenta.mjs de` pulsa cada pestaña de la cuenta de ejemplo y lista lo que queda sin traducir.
 
 ## Dónde se descarga la app
 
