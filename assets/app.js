@@ -6599,7 +6599,7 @@ const PLANES_NEF=[
   ['Nefralis for Gyms','En pruebas','Tu ficha, tus máquinas, tu muro y tus retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.','59 €','#gimnasios','Ver Gyms','al mes por sala, precio previsto']
 ];
 alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
-  r.innerHTML=`<header class="sala"><img loading="lazy" class="pieza" src="assets/luz/columnas.webp" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">
+  r.innerHTML=`<header class="sala"><img loading="lazy" class="pieza" src="assets/luz/columnas.webp" srcset="assets/luz/columnas-m.webp 800w,assets/luz/columnas.webp 1248w" sizes="(max-width:800px) 260px,1248px" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">
    <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div><p>${d}</p><div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="btn ${p==='Gratis'?'btn-pri':'btn-sec'}" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
    <p class="nota">Tu historial es tuyo: si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.</p></section>`};
 

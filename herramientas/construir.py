@@ -129,7 +129,7 @@ for _k, _m in (('ent', 'PROP_ENT'), ('gym', 'PROP_GYM')):
     assert '$' + '{' not in _t, _t
     salida = salida.replace('%' + _m + '%', _t, 1)
 # las piezas de 1248 px tienen una copia de 800 (-m) para el móvil
-_dos = lambda t: _re0.sub(r'(<img class="pieza[^>]*?) (data-)?src="(assets/luz/(?:rutinas|aprende|historial|entrenar|bodegon))\.webp"', r'\1 \2src="\3.webp" \2srcset="\3-m.webp 800w,\3.webp 1248w" sizes="(max-width:800px) 260px,1248px"', t)
+_dos = lambda t: _re0.sub(r'(<img class="pieza[^>]*?) (data-)?src="(assets/luz/(?:rutinas|aprende|historial|entrenar|bodegon|columnas))\.webp"', r'\1 \2src="\3.webp" \2srcset="\3-m.webp 800w,\3.webp 1248w" sizes="(max-width:800px) 260px,1248px"', t)
 salida, APP = _dos(salida), _dos(APP)
 # v8.4: toda imagen sin «loading» se carga al acercarse (las vistas ocultas ya no descargan sus fotos al arrancar); el logo, no
 salida = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', salida)
