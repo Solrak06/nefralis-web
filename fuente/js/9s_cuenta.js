@@ -336,13 +336,13 @@ function pintarPanel(raiz){
   h+=`<header class="atleta">
     <div class="atleta-id">${demo?'':`<div class="cta-foto">${avatarHTML()}</div>`}
       <div><h1${nt(nombre)}>${esc(nombre)}</h1><div class="datos">${pastillas}</div></div>
-      <div class="acc">${demo?'':`<button class="btn btn-sec btn-peq" type="button" id="ctaRecargar">Actualizar</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir">Cerrar sesión</button>`}</div></div>
-    ${r&&r.sesiones?`<dl class="atleta-cifras">
+      <div class="acc">${demo?'':`<button class="btn btn-sec btn-peq" type="button" id="ctaRecargar">Actualizar</button><button class="btn btn-sec btn-peq" type="button" id="ctaSalir">Cerrar sesión</button>`}</div></div></header>`;
+  /* solo en Resumen: repetidas en cada pestaña empujaban Amigos o Muro fuera de la primera pantalla */
+  const cifras=r&&r.sesiones?`<dl class="atleta-cifras">
       <div><dt>Sesiones<small>${r.estaSemana} esta semana</small></dt><dd class="cuenta-n" data-n="${r.sesiones}">${r.sesiones}</dd></div>
       <div><dt>Peso movido<small>${r.series.toLocaleString('es-ES')} series</small></dt><dd>${fmt(r.toneladas)}<i>t</i></dd></div>
-      <div><dt>Racha<small>seguidas entrenando</small></dt><dd>${r.racha}<i>${r.racha===1?'sem':'sem'}</i></dd></div>
-      <div><dt>Tiempo<small>bajo la barra</small></dt><dd>${r.horas}<i>h</i></dd></div>
-      <div><dt>Marcas<small>ejercicios con récord</small></dt><dd>${r.marcas.length}</dd></div></dl>`:''}</header>`;
+      <div><dt>Racha<small>seguidas entrenando</small></dt><dd>${r.racha}<i>sem</i></dd></div>
+      <div><dt>Tiempo<small>bajo la barra</small></dt><dd>${r.horas}<i>h</i></dd></div></dl>`:'';
   if(CUENTA.estado==='cargando'||!d){
     h+=CUENTA.error?`<div class="cta-caja"><p class="acceso-error">${esc(CUENTA.error)}</p></div>`
       :`<div class="cta-rejilla"><div class="esqueleto" style="height:320px"></div><div class="esqueleto" style="height:320px"></div></div>`;
@@ -350,7 +350,7 @@ function pintarPanel(raiz){
   const sinSes=!r.sesiones;
   h+=`<div class="cta-pest" role="tablist" aria-label="Tu cuenta">${PEST.map(([id,n])=>`<button type="button" role="tab" data-pest="${id}" aria-selected="${pestCta===id}">${n}</button>`).join('')}</div><div class="cta-vista${pestCta!==pestPintada?' entra':''}" id="ctaVista">`;pestPintada=pestCta;
   if(sinSes&&!['amigos','entrenador','muro','perfil'].includes(pestCta))h+=`<div class="cta-caja"><div class="cta-vacio"><h3 aria-level="2">Todavía no hay sesiones en tu cuenta</h3><p>Cuando termines un entreno en la app con la sesión iniciada, aparecerá aquí.</p><div class="fila-btns"><a class="btn btn-pri btn-peq" href="#rutinas">Crear una rutina</a></div></div></div>`;
-  else h+=vistaPest(d,r,demo);
+  else h+=(pestCta==='resumen'?cifras:'')+vistaPest(d,r,demo);
   h+='</div>';
   raiz.innerHTML=h;enlazarPanel(raiz);
   if(['amigos','entrenador','muro'].includes(pestCta)&&SOCIAL.amigos===null)cargarSocial();
