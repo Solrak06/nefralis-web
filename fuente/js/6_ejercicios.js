@@ -75,7 +75,7 @@ const ponIr=()=>{const i=$('#buscaEj');$('#ejX').hidden=!i.value;$('#ejIr').hidd
 const nivelable=e=>!e.box&&!!umbrales12(e,E.perfil.sexo,E.perfil.peso);
 /* ───────── el detalle: la estatua con sus músculos encendidos se queda a la izquierda mientras se lee cómo se hace ───────── */
 const piezaMat=e=>e.box?({SACO_BOXEO:'saco',MANOPLAS:'boxeo',COMBA:'boxeo'}[e.eq]||'boxeo'):e.m==='Cardio'&&e.eq!=='MANCUERNAS'&&e.eq!=='KETTLEBELL'?(/bici|ciclo|spinning/.test(e.id)?'ciclismo':/nadar|aquagym/.test(e.id)?'natacion':'running'):(MAT_EJ.find(x=>x[0]===e.eq)||[])[2]||{MULTIPOWER:'maquina',TRINEO:'fuerza',OTRO:'fuerza'}[e.eq]||'esterilla';
-const figEj=e=>e.box||!CARA_DE(e.m)?`<img class="relieve" src="assets/luz/g-${piezaMat(e)}.webp" alt="" width="960" height="960">`:estatua(CARA_DE(e.m),{valores:luzDe(e),sel:e.m,t:'g',toca:false});
+const figEj=e=>e.box||!CARA_DE(e.m)?`<img class="relieve" src="assets/luz/g-${piezaMat(e)}.webp" srcset="assets/luz/g-${piezaMat(e)}-m.webp 560w,assets/luz/g-${piezaMat(e)}.webp 960w" sizes="(max-width:800px) 280px,480px" alt="" width="960" height="960">`:estatua(CARA_DE(e.m),{valores:luzDe(e),sel:e.m,t:'g',toca:false});
 const htmlPasos=fi=>fi?`<div class="pasos">${[['Preparación',fi[0],'ol'],['Ejecución',fi[1],'ol'],['Errores frecuentes',fi[2],'ul']].map(([n,l,q])=>`<section><h3>${n}</h3><${q}>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</${q}></section>`).join('')}</div><p class="nota">Indicaciones generales: no sustituyen a que alguien te mire haciéndolo.</p>`:'';
 let detDe='';
 function pintarEjDet(){

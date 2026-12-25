@@ -13,7 +13,7 @@ const DENTRO = `cargarSitioB().then(()=>NefralisSitio.marcas('cadenas')).then(()
   return ${JSON.stringify(L)}.map(([k,t])=>{try{return F[k](t)}catch(e){return 'ERROR '+e.message}})})`;
 const sv = await servir(), nav = await abrir(), p = await nav.newPage();
 await p.setRequestInterception(true);
-p.on('request', (r) => { if (!/assets\/app\.js/.test(r.url())) return r.continue(); const t = fs.readFileSync(path.join(WEB, 'assets/app.js'), 'utf8'), i = t.lastIndexOf('})()'); r.respond({ contentType: 'text/javascript', body: t.slice(0, i) + '\n;window.__e=x=>eval(x);' + t.slice(i) }); });
+p.on('request', (r) => { if (!/assets\/app\.js/.test(r.url())) return r.continue(); const t = fs.readFileSync(path.join(WEB, 'herramientas/app.legible.js'), 'utf8'), i = t.lastIndexOf('})()'); r.respond({ contentType: 'text/javascript', body: t.slice(0, i) + '\n;window.__e=x=>eval(x);' + t.slice(i) }); });
 await p.goto(sv.base + '?sinintro&lang=es#rutinas', { waitUntil: 'load' }); await espera(500);
 const R = await p.evaluate((x) => window.__e(x), DENTRO);
 const bien = ([k, , q], r) => k === 'rutina' ? (q.startsWith('plan:') ? r.startsWith(q) : q.split(' ').every((w) => r.split(' ').includes(w))) : k === 'buscar' || k === 'ejercicio' ? r.startsWith(q) : r === q;

@@ -10,7 +10,7 @@ const DENTRO = `cargarTecnica().then(()=>{const ej=CAT.filter(e=>e.web).map(({id
 const sv = await servir(), nav = await abrir(), p = await nav.newPage();
 p.on('pageerror', (e) => console.log('ERROR', e.message));
 await p.setRequestInterception(true);
-p.on('request', (r) => { if (!/assets\/app\.js/.test(r.url())) return r.continue(); const t = fs.readFileSync(path.join(WEB, 'assets/app.js'), 'utf8'), i = t.lastIndexOf('})()'); r.respond({ contentType: 'text/javascript', body: t.slice(0, i) + '\n;window.__e=x=>eval(x);' + t.slice(i) }); });
+p.on('request', (r) => { if (!/assets\/app\.js/.test(r.url())) return r.continue(); const t = fs.readFileSync(path.join(WEB, 'herramientas/app.legible.js'), 'utf8'), i = t.lastIndexOf('})()'); r.respond({ contentType: 'text/javascript', body: t.slice(0, i) + '\n;window.__e=x=>eval(x);' + t.slice(i) }); });
 await p.goto(sv.base + '?sinintro&lang=es#rutinas', { waitUntil: 'load' }); await espera(500);
 const d = JSON.parse(await p.evaluate((x) => window.__e(x), DENTRO));
 // un ejercicio o una plantilla por línea: así los cambios se ven bien en git

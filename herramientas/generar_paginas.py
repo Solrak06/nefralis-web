@@ -19,9 +19,15 @@ def _huella(rel):
         return hashlib.md5(f.read()).hexdigest()[:8]
 V_CSS, V_JS = _huella('assets/sitio.css'), _huella('assets/sitio.js')
 # v9.3: multilenguaje, el mismo traductor que la portada (assets/i18n.js) y su diccionario con huella
-V_ID, V_I18N = _huella('assets/idioma.js'), _huella('assets/i18n.js')
+V_I18N = _huella('assets/i18n.js')
 import glob as _glob
 V_DIC = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(_glob.glob(os.path.join(web, 'assets', 'i18n', '*.json'))))).hexdigest()[:8]
+# v12.2: el idioma va en línea (antes, assets/idioma.js: una petición que frenaba la primera pintura); la CSP lo autoriza por su huella
+import base64 as _b64
+IDIOMA_LINEA = re.sub(r'/\*.*?\*/', '', open(os.path.join(web, 'assets', 'idioma.js'), encoding='utf8').read(), flags=re.S).replace('\n', '').strip()
+IDIOMA_LINEA = IDIOMA_LINEA.replace('(document.currentScript&&document.currentScript.dataset.v)||""', f'"?v={V_DIC}"')
+assert 'currentScript' not in IDIOMA_LINEA
+IDIOMA_SHA = "'sha256-" + _b64.b64encode(hashlib.sha256(IDIOMA_LINEA.encode('utf8')).digest()).decode() + "'"
 FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
 FUENTES = ''.join(f for f in re.findall(r'@font-face\{.*?\}', FUENTES) if 'Roboto' in f or 'Jost' in f)
 cargar = lambda n: json.load(open(os.path.join(web, 'datos', n), encoding='utf8'))
@@ -165,6 +171,8 @@ def enlaces(pares, actual=''):
 def pieza(f, w=1248, h=832):
     """la pieza tallada de cada sección (assets/luz), a la derecha de la cabecera"""
     dos = f' srcset="{{R}}assets/luz/{f}-m.webp 800w,{{R}}assets/luz/{f}.webp 1248w" sizes="(max-width:800px) 260px,1248px"' if w == 1248 else ''   # copia de 800 px para el móvil
+    if w == 960:   # las figuras: la copia de 560 px la hace construir.py
+        dos = f' srcset="{{R}}assets/luz/{f}-m.webp 560w,{{R}}assets/luz/{f}.webp 960w" sizes="(max-width:800px) 280px,560px"'
     return f'<img class="pieza" src="{{R}}assets/luz/{f}.webp"{dos} alt="" width="{w}" height="{h}" fetchpriority="high" decoding="sync">'
 # la pieza de cada grupo de alimentos (la misma de las losas de Calorías: EXPL_GRUPOS en 9y_calorias.js)
 # platos con figura propia: por cómo empieza el nombre. Los demás, la de su grupo
@@ -185,9 +193,25 @@ def estatua(m=''):
         arr, aba = min(i[2] for i in luz), max(i[2] + i[4] for i in luz)
         lado = max(820, min(1024, round((aba - arr) * 1.5))); y0 = max(0, min(1536 - lado, round((arr + aba) / 2 - lado * .48)))
         if aba < 830: y0 = 0; lado = max(820, round(aba) + 90)   # de los hombros a la espalda cabe la cabeza entera; más abajo, el cuello se funde (s-corte)
-    im = lambda a, x, y, w, h: f'<image href="{{R}}assets/cuerpo/g/{a}.webp" x="{x}" y="{y}" width="{w}" height="{h}"/>'
-    return (f'<svg class="pieza s-est{" s-corte" if y0 > 100 else ""}" viewBox="{512 - lado // 2} {y0} {lado} {lado}" aria-hidden="true"><g{" opacity=.5" if luz else ""}>{im(cara, 0, 0, 1024, 1536)}</g>'
-            + ''.join(im(*i) for i in luz) + '</svg>')
+    # Una sola imagen ya montada por músculo (y otra pequeña para el móvil): antes se bajaba el cuerpo entero y cada músculo aparte.
+    n = f"{cara}-{unicodedata.normalize('NFKD', m or 'torso').encode('ascii', 'ignore').decode().lower().replace(' ', '-')}"
+    ruta = lambda sufijo: os.path.join(web, 'assets', 'cuerpo', 'r', n + sufijo + '.webp')
+    if not os.path.exists(ruta('')) or not os.path.getsize(ruta('')):
+        from PIL import Image
+        g = lambda a: Image.open(os.path.join(web, 'assets', 'cuerpo', 'g', a + '.webp')).convert('RGBA')
+        im = g(cara)
+        if im.size != (1024, 1536): im = im.resize((1024, 1536), Image.LANCZOS)
+        if luz: im.putalpha(im.getchannel('A').point(lambda v: v // 2))
+        for a, x, y, w, h in luz:
+            enc = g(a)
+            im.alpha_composite(enc if enc.size == (round(w), round(h)) else enc.resize((round(w), round(h)), Image.LANCZOS), (round(x), round(y)))
+        im = im.crop((512 - lado // 2, y0, 512 - lado // 2 + lado, y0 + lado))
+        os.makedirs(os.path.dirname(ruta('')), exist_ok=True)
+        for i, s, q in ((im.resize((560, 560), Image.LANCZOS), '-m', 80), (im, '', 82)):   # la grande, la última: si está, están las dos
+            i.save(ruta(s) + '.tmp', 'WEBP', quality=q, method=4); os.replace(ruta(s) + '.tmp', ruta(s))
+    r = f'{{R}}assets/cuerpo/r/{n}'
+    return (f'<img class="pieza s-est{" s-corte" if y0 > 100 else ""}" src="{r}.webp" srcset="{r}-m.webp 560w,{r}.webp {lado}w" sizes="(max-width:800px) 280px,560px"'
+            f' alt="" width="{lado}" height="{lado}" fetchpriority="high" decoding="sync">')
 FLECHA_I, FLECHA_D = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>' % d for d in ('M15 5l-7 7 7 7', 'M9 5l7 7-7 7'))
 def cab(h1, lead='', lado='', mas='', cl='', pz='', junto=''):
     """cabecera con su pieza (pz). Si hay herramienta (lado), va en un panel a la derecha y lo primero que se lee (junto), a su izquierda."""
@@ -275,9 +299,9 @@ def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="{r}assets/logo64.png">
-<script src="{r}assets/idioma.js?v={V_ID}" data-v="?v={V_DIC}"></script>
+<script>{IDIOMA_LINEA}</script>
 <style>html.i18n-espera body{{visibility:hidden}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' {IDIOMA_SHA} https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://nefralis-7e999.firebaseapp.com https://accounts.google.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="preload" as="font" type="font/woff2" href="{r}assets/fuentes/roboto-normal-4.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="{r}assets/fuentes/jost-normal-6.woff2" crossorigin>
 <style>{FUENTES.replace('url(assets/', 'url(' + r + 'assets/')}</style>
@@ -307,8 +331,8 @@ def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
   <p>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
 <nav class="nav-bajo" aria-label="Secciones">{nav(True)}</nav>
-<script src="{r}assets/i18n.js?v={V_I18N}" defer></script>
-<script src="{r}assets/sitio.js?v={V_JS}" defer></script>
+<script src="{r}assets/i18n.js?v={V_I18N}" defer fetchpriority="low"></script>
+<script src="{r}assets/sitio.js?v={V_JS}" defer fetchpriority="low"></script>
 </body>
 </html>
 '''

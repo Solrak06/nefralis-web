@@ -5,7 +5,7 @@ import fs from 'node:fs'; import path from 'node:path';
 import { WEB, servir, abrir, cerrar, espera } from './servir.mjs';
 const [lang, ...mas] = process.argv.slice(2);
 const sv = await servir(), nav = await abrir(); const T = new Map(), err = [];
-const APP = fs.readFileSync(path.join(WEB, 'assets/app.js'), 'utf8');
+const APP = fs.readFileSync(path.join(WEB, 'herramientas/app.legible.js'), 'utf8');
 async function pagina(v, ls = {}) {
   const c = await nav.createBrowserContext(), p = await c.newPage(); p.on('pageerror', e => err.push(v + ': ' + e.message.slice(0, 160)));
   await p.setViewport({ width: 1100, height: 900 }); await p.setRequestInterception(true);

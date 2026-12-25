@@ -10,6 +10,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import podar
 
 web = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# cada figura (assets/luz/g-*.webp) lleva su copia de 560 px para el móvil; se rehace si cambia la grande
+for _g in glob.glob(os.path.join(web, 'assets', 'luz', 'g-*.webp')):
+    _m = _g[:-5] + '-m.webp'
+    if not _g.endswith('-m.webp') and (not os.path.exists(_m) or os.path.getmtime(_m) < os.path.getmtime(_g)):
+        from PIL import Image as _I
+        _I.open(_g).convert('RGBA').resize((560, 560), _I.LANCZOS).save(_m + '.tmp', 'WEBP', quality=80, method=4)
+        os.replace(_m + '.tmp', _m)   # si se corta a medias, no queda una imagen rota
 FUENTES = open(os.path.join(web, 'assets', 'fuentes', 'fuentes.css'), encoding='utf8').read().replace('\n', '')
 fuente = os.path.join(web, 'fuente')
 datos = os.path.join(web, 'datos')
@@ -105,7 +112,7 @@ partes = [
     cabeza + sello,
     '<style>\n' + leer(os.path.join(fuente, 'nefralis.css')) + '\n</style>\n</head>\n<body>\n' + UMBRAL,
     leer(os.path.join(fuente, 'body.html')),
-    '\n<script src="assets/i18n.js' + vs['i18n.js'] + '" defer></script>\n<script src="assets/app.js%APPV%" defer></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer></script>\n</body>\n</html>\n',
+    '\n<script src="assets/i18n.js' + vs['i18n.js'] + '" defer fetchpriority="low"></script>\n<script src="assets/app.js%APPV%" defer fetchpriority="low"></script>\n<script src="assets/sitio.js' + vs['sitio.js'] + '" defer fetchpriority="low"></script>\n</body>\n</html>\n',
 ]
 # v8.5: el código y los datos van en assets/app.js (defer): el HTML pesa ~350 KB menos de lo que hay que analizar antes de
 # pintar, y el navegador guarda el script en caché entre visitas. La huella de su contenido evita versiones viejas.
@@ -134,6 +141,16 @@ salida, APP = _dos(salida), _dos(APP)
 # v8.4: toda imagen sin «loading» se carga al acercarse (las vistas ocultas ya no descargan sus fotos al arrancar); el logo, no
 salida = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', salida)
 APP = _re0.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo64)', '<img loading="lazy" ', APP)
+# v12.2: se publica minificado (~40 KB menos por la red). La copia legible es la que leen las pruebas. Si en este equipo no
+# está esbuild (viene con cualquier proyecto de Remotion), se publica la legible: funciona igual, solo pesa más.
+_leg = os.path.join(web, 'herramientas', 'app.legible.js')
+open(_leg, 'w', encoding='utf8', newline='\n').write(APP)
+import subprocess
+_esb = os.environ.get('ESBUILD') or next(iter(glob.glob(os.path.join(web, '..', 'Videos', '*', 'node_modules', '@esbuild', 'win32-x64', 'esbuild.exe'))), '')
+if _esb:
+    APP = subprocess.run([_esb, _leg, '--minify', '--charset=utf8', '--target=es2020', '--log-level=error'], capture_output=True, check=True).stdout.decode('utf8')
+else:
+    print('AVISO: sin esbuild, app.js va sin minificar')
 open(os.path.join(web, 'assets', 'app.js'), 'w', encoding='utf8', newline='\n').write(APP)
 salida = salida.replace('%APPV%', '?v=' + hashlib.sha1(APP.encode('utf8')).hexdigest()[:8], 1)
 # v8.4: la CSP no permite código en línea: cada <script> ejecutable se autoriza por su huella SHA-256.
