@@ -107,11 +107,11 @@ function htmlRevision(){
     <div class="rev-cab"><h2 class="sub">Necesitan un vistazo${vis.length?' · '+vis.length:''}</h2><button type="button" class="rev-por" data-rev-por aria-expanded="false" aria-controls="revCrit${++revN}">¿Por qué?</button></div>
     <div class="rev-crit" id="revCrit${revN}" hidden><p>Estas son las tres únicas razones. Ninguna es una nota sobre el alumno: son cosas pendientes tuyas.</p><ul>${REV_CRITERIOS.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
     ${vis.length?`<ul class="rev-lista">${vis.map(a=>`<li class="rev-f m-${a.motivo.toLowerCase()}">
-      <button type="button" class="rev-abrir" data-persona="${esc(a.uid)}" data-rol="alumno"><span class="pf">${pf(a)}</span><span class="rev-t"><b>${esc(a.nombre)}</b><small>${esc(a.texto)}</small>${a.est&&a.est.vuelve?`<em>Lo aplazaste el ${revFecha(a.est.ap.desde)} («${esc(revRazon(a.est.ap.r))}») y sigue igual</em>`:''}</span></button>
+      <button type="button" class="rev-abrir" data-persona="${esc(a.uid)}" data-rol="alumno"><span class="pf" translate="no">${pf(a)}</span><span class="rev-t"><b translate="no">${esc(a.nombre)}</b><small>${esc(a.texto)}</small>${a.est&&a.est.vuelve?`<em>Lo aplazaste el ${revFecha(a.est.ap.desde)} · ${esc(revRazon(a.est.ap.r))} · sigue igual</em>`:''}</span></button>
       <button type="button" class="btn btn-sec btn-peq" data-rev-aplazar="${esc(a.uid)}" data-motivo="${a.motivo}">Aplazar</button></li>`).join('')}</ul>`
       :`<p class="rev-vacio">${REVISION.avisos.length?'Lo que queda pendiente lo has aplazado tú.':'Todo al día: ninguno de tus alumnos cumple ahora ninguna de las tres razones.'}</p>`}
     ${REVISION.incompleta?'<p class="nota" style="margin-top:10px">De alguno de tus alumnos no se ha podido comprobar nada. Puede que falte red: la lista está incompleta.</p>':''}
-    ${(REVISION.enPausa||[]).length?`<p class="rev-pausa">En pausa planificada: ${REVISION.enPausa.map(p=>`${esc(String(p.nombre).trim().split(/\s+/)[0])} hasta el ${revFecha(p.hasta)}`).join(', ')}. Te lo avisó desde la app: mientras dure no sale aquí por no registrar.</p>`:''}
+    ${(REVISION.enPausa||[]).length?`<div class="rev-pausa">${REVISION.enPausa.map(p=>`<p><b translate="no">${esc(String(p.nombre).trim().split(/\s+/)[0])}</b> <span>en pausa · hasta el ${revFecha(p.hasta)}</span></p>`).join('')}</div>`:''}
     ${apl.length?`<details class="rev-apl"><summary>Revisiones aplazadas · ${apl.length}</summary><ul>${apl.map(a=>`<li><span><b>${esc(a.nombre)}</b><small>${esc(revRazon(a.est.ap.r))} · hasta el ${revFecha(a.est.ap.hasta)}</small></span><button type="button" class="btn btn-sec btn-peq" data-rev-mostrar="${esc(a.uid)}" data-motivo="${a.motivo}">Volver a mostrar</button></li>`).join('')}</ul></details>`:''}
   </div>`;
 }
@@ -129,8 +129,8 @@ function htmlRespuestas(){
   const leidas=new Set(respLeidas()),nuevas=REVISION.respuestas.filter(r=>!leidas.has(respClave(r))),viejas=REVISION.respuestas.filter(r=>leidas.has(respClave(r)));
   const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
   const fila=(r,nueva)=>`<li class="resp-f${nueva?' nueva':''}">
-      <span class="pf">${pf(r)}</span>
-      <div class="resp-t"><b>${esc(r.nombre)}</b> <small>respondió el ${revFecha(r.en)} a tu indicación del ${revFecha(r.fecha)}</small>
+      <span class="pf" translate="no">${pf(r)}</span>
+      <div class="resp-t"><b translate="no">${esc(r.nombre)}</b> <small>respondió el ${revFecha(r.en)} · a tu indicación del ${revFecha(r.fecha)}</small>
         <p class="resp-ind">«${esc(r.comentario.length>140?r.comentario.slice(0,137)+'…':r.comentario)}»</p>
         <p class="resp-txt">${esc(r.respuesta)}</p>
         <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(r.uid)}" data-rol="alumno">Ver sus sesiones</button>${nueva?`<button type="button" class="btn-txt resp-leida" data-resp-leida="${esc(respClave(r))}">Marcar como leída</button>`:''}</div></div></li>`;
@@ -161,7 +161,7 @@ function htmlPatrones(){
   return `<div class="rev-caja pat-caja">
     <div class="rev-cab"><h2 class="sub">Cambios que se repiten · ${REVISION.patrones.length}</h2></div>
     <p class="pat-int">Ejercicios que tus alumnos cambian o encuentran ocupados una y otra vez. Antes de suponer nada, pregúntales.</p>
-    <ul class="resp-lista">${REVISION.patrones.map(p=>`<li class="resp-f"><span class="pf">${pf(p)}</span><div class="resp-t"><b>${esc(p.nombre)}</b>
+    <ul class="resp-lista">${REVISION.patrones.map(p=>`<li class="resp-f"><span class="pf" translate="no">${pf(p)}</span><div class="resp-t"><b translate="no">${esc(p.nombre)}</b>
       ${p.cambios.slice(0,3).map(c=>`<p class="pat-l">Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b> en ${c.veces} sesiones</p>`).join('')}
       ${p.ocupados.slice(0,3).map(o=>`<p class="pat-l pat-o">${esc(o.e)} estaba ocupado en ${o.veces} sesiones</p>`).join('')}
       <div class="resp-acc"><button type="button" class="btn btn-sec btn-peq" data-persona="${esc(p.uid)}" data-rol="alumno">Ver sus sesiones y preguntarle</button></div></div></li>`).join('')}</ul>

@@ -191,7 +191,7 @@
     while ((m = rx.exec(t))) {
       if (m.index > i) frag.appendChild(document.createTextNode(t.slice(i, m.index)));
       const h = hijos[(m[1] || m[2]).charCodeAt(0) - 65];
-      if (h) { if (!m[1] && h.textContent !== m[3]) h.textContent = m[3]; frag.appendChild(h); }
+      if (h) { if (!m[1] && h.textContent !== m[3] && h.getAttribute('translate') !== 'no') h.textContent = m[3]; frag.appendChild(h); }
       i = rx.lastIndex;
     }
     if (i < t.length) frag.appendChild(document.createTextNode(t.slice(i)));
