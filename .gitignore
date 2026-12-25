@@ -26,6 +26,7 @@ herramientas/*
 !herramientas/frases.txt
 !herramientas/probar_frases.mjs
 !herramientas/i18n_uso.mjs
+!herramientas/i18n_pendiente.mjs
 # v9.3: idiomas (scripts y traducciones propias; lo intermedio no)
 !herramientas/i18n_recoger.py
 !herramientas/i18n_construir.py

@@ -799,56 +799,64 @@ pagina('aprende/', 'aprende', 'Aprende a entrenar: principios, guías y glosario
        [('Aprende', 'aprende/')])
 
 # ─────────── NEFRALIS FOR TRAINERS Y FOR GYMS ───────────
-# Lo mismo que #entrenadores y #gimnasios (9zb_ecosistema.js): los textos de ui/atletas/PropuestaScreen.kt de la app. Son
-# propuestas y lo dicen; lo que ya existe va aparte.
+# Lo mismo que #entrenadores y #gimnasios (9zb_ecosistema.js): los mismos textos, a mano en los dos sitios. Lo que aún no
+# existe va aparte y lo dice.
 TIKTOK = 'https://www.tiktok.com/@nefralis'
-MOVIL_ENT = '<source media="(max-width:480px)" srcset="{R}assets/luz/entrenador-m.webp" width="860" height="881">'
-
-def propuesta(n, f, alt, d, ya, prop):
+def propuesta(n, f, alt, d, ya, prop, w, h, mh, cta, tya, tprop, no, fig=()):
     l = lambda x: '<ul>' + ''.join(f'<li>{e(a)}</li>' for a in x) + '</ul>'
-    return (f'<div class="wrap s-cab">{{MIGAS}}</div><section class="prop-cab"><picture>{MOVIL_ENT if f=="entrenador" else ""}<img src="{{R}}assets/luz/{f}.webp" alt="{e(alt)}" width="1536" height="1024" decoding="async" fetchpriority="high"></picture><div class="wrap"><h1>{n}</h1><p>{e(d)}</p>'
-            f'<a class="btn btn-pri" href="{TIKTOK}" target="_blank" rel="noopener">Cuéntanos qué te parece</a></div></section>'
-            f'<section class="wrap prop-dos"><div><h2>Lo que ya tienes en la app</h2>{l(ya)}</div><div><h2>Lo que proponemos</h2><p>Todavía no existe: dinos si te interesa y qué le pedirías.</p>{l(prop)}</div></section>\n')
-ENT_PASOS_S = [('Activa el modo', 'En la app: Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).'),
-               ('Tu alumno te lo pide', 'Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.'),
-               ('Aceptas y empiezas', 'Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.')]
+    return (f'<div class="wrap s-cab">{{MIGAS}}</div><section class="prop-cab {"prop-gimnasio" if fig else "prop-entrenador"}"><picture><source media="(max-width:800px)" srcset="{{R}}assets/luz/{f}-m.webp" width="860" height="{mh}"><img src="{{R}}assets/luz/{f}.webp" alt="{e(alt)}" width="{w}" height="{h}" decoding="async" fetchpriority="high"></picture><div class="wrap"><h1>{n}</h1><p>{e(d)}</p>'
+            f'<a class="btn btn-pri" href="{TIKTOK}" target="_blank" rel="noopener">{cta}</a></div></section>'
+            + (f'<section class="wrap prop-ya"><h2>{tya}</h2>{l(ya)}</section><section class="wrap prop-friso"><div class="cab-dos"><h2>{tprop}</h2><p>{no}</p></div><ul>'
+               + ''.join(f'<li><img src="{{R}}assets/luz/p-{g}.webp" alt="" width="480" height="480" loading="lazy"><span>{e(a)}</span></li>' for a, g in zip(prop, fig)) + '</ul></section>\n' if fig else
+               f'<section class="wrap prop-tabla"><div><h2>{tya}</h2>{l(ya)}</div><div><h2>{tprop}</h2><p>{no}</p>{l(prop)}</div></section>\n'))
+ENT_PASOS_S = [('Activa el plan', 'En la app: menú → Planes → Entrenador. Tu insignia aparece en tu perfil al momento.'),
+               ('Tu alumno te encuentra', 'Le das tu código o te busca, y te pide entrenar contigo. Tú decides si lo aceptas.'),
+               ('Empezáis', 'Ves sus sesiones, las comentas y le mandas rutinas y su plan. Tu alumno elige qué te enseña y puede dejarlo cuando quiera.')]
 h_ent, ld_ent = faq([
-    ('¿Cómo activo el modo entrenador en Nefralis?', 'En la app, en Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER ». Después tus alumnos te piden vincularte desde tu perfil.'),
+    ('¿Cómo activo el modo entrenador en Nefralis?', 'Desde la próxima versión de la app, en el menú → Planes → Entrenador. Durante la prueba no se cobra. Después, tus alumnos te piden entrenar contigo con tu código o desde tu perfil.'),
     ('¿Qué ve el entrenador de su alumno?', 'Lo que el alumno decide compartir: sus entrenamientos, cuándo está entrenando y su progreso por músculo. Su peso corporal no se comparte salvo que lo active. Lo puede cambiar o retirar cuando quiera desde su móvil.'),
     ('¿Cuánto cuesta el plan para entrenadores?', 'Todavía no está a la venta. El precio previsto es de 14,99 € al mes.'),
     ('¿Qué pasa si mi alumno deja de entrenar conmigo?', 'Puede desvincularte cuando quiera. Dejas de ver lo suyo y él conserva todos sus registros.')])
 pagina('entrenadores/', 'entrenadores', 'App para entrenadores personales: tus alumnos y sus series | Nefralis',
-       'Nefralis for Trainers: tus alumnos, sus rutinas y su progreso, en un mismo sitio. Lo que el modo entrenador de la app ya hace y lo que proponemos.',
-       propuesta('Nefralis for Trainers', 'entrenador', 'Relieve de mármol con un entrenador que corrige la sentadilla de su alumna', 'Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.',
-                 ['Mis alumnos: invita con tu código y envía rutinas y planes de nutrición.', 'Revisión semanal y respuestas de tus alumnos en una bandeja.'],
-                 ['Un panel en el ordenador con todos tus alumnos a la vez.', 'Programas por semanas que envías a varios alumnos de golpe.', 'Tu nombre y tu logo en las rutinas que mandas.'])
-       + ancha('Empieza con el modo entrenador', '<ol class="pasos3">' + ''.join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in ENT_PASOS_S) + '</ol>') + h_ent,
+       'Nefralis for Trainers: tus alumnos, sus rutinas y su progreso, en un mismo sitio. Lo que hace el modo entrenador de la app y lo que viene después.',
+       propuesta('Nefralis for Trainers', 'entrenador', 'Escultura de mármol: un maestro talla con maza y cincel a un atleta que sale del bloque de piedra', 'Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.',
+                 ['Todo tu equipo en una lista: arriba, quien espera algo de ti.', 'Rutinas, planes de nutrición y revisiones para cada alumno.', 'Tu insignia de entrenador, en tu perfil y cuando te buscan.'],
+                 ['Un panel en el ordenador con todos tus alumnos a la vez.', 'Programas por semanas que envías a varios alumnos de golpe.', 'Tu nombre y tu logo en las rutinas que mandas.'], 1344, 896, 764, 'Cuéntanos qué te falta', 'Lo que hace la app', 'Lo que viene después', 'Todavía no existe. Dinos qué harías primero.')
+       + ancha('Empieza con el modo entrenador', '<ol class="talla3">' + ''.join(f'<li><img src="{{R}}assets/luz/talla-{i}.webp" alt="" width="560" height="640" loading="lazy"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(ENT_PASOS_S, 1)) + '</ol>', 'El plan llega con la próxima versión de la app.') + h_ent,
        [('Entrenadores', 'entrenadores/')], ld=[ld_ent])
+def gimnasios_dir():
+    """Los gimnasios comprobados (assets/gimnasios.json), como htmlGimnasios en 9zb_ecosistema.js. Sin ninguno, nada."""
+    l = json.load(open(os.path.join(web, 'assets', 'gimnasios.json'), encoding='utf-8'))
+    fila = lambda g: ('<li>' + (f'<img src="{{R}}{e(g["l"])}" alt="" width="72" height="72" loading="lazy">' if g.get('l') else f'<span aria-hidden="true">{e(g["n"][0])}</span>')
+                      + f'<div><h3>{e(g["n"])}</h3><p>{e(" · ".join(x for x in (g.get("c"), g.get("h")) if x))}</p></div>'
+                      + (f'<a class="enlace" href="{e(g["w"])}" target="_blank" rel="noopener nofollow">Su web</a>' if g.get('w') else '') + '</li>')
+    return f'<section class="wrap gym-dir"><h2>Gimnasios en Nefralis</h2><ul>{"".join(map(fila, l))}</ul></section>' if l else ''
 h_gym, ld_gym = faq([
-    ('¿El gimnasio verá mis entrenamientos?', 'No. El plan para gimnasios está en diseño y parte de esa regla: el gimnasio modera sus espacios, no tus mensajes ni tu historial.'),
-    ('¿Cuánto cuesta el plan para gimnasios?', 'Todavía no está a la venta. El precio previsto es de 59 € al mes por sala.')])
-pagina('gimnasios/', 'gimnasios', 'Nefralis for Gyms: la propuesta para gimnasios | Nefralis',
-       'Nefralis for Gyms, la propuesta para gimnasios: tus socios entrenan con Nefralis y el gimnasio los acompaña. Qué existe ya en la app y qué proponemos.',
-       propuesta('Nefralis for Gyms', 'gimnasio', 'Relieve de mármol con tres atletas entrenando', 'Para gimnasios: tus socios entrenan con Nefralis y el gimnasio los acompaña.',
-                 ['Cada socio apunta sus sesiones y sus récords con Nefralis.', 'Rutinas, progreso muscular y constancia de cada socio, en su móvil.'],
-                 ['Las máquinas del gimnasio, ya cargadas en la app de cada socio.', 'Rutinas del gimnasio que el socio guarda con un toque.', 'Retos y clasificaciones entre los socios.', 'Un panel con la constancia del gimnasio, sin datos personales de nadie.'])
-       + h_gym, [('Gimnasios', 'gimnasios/')], ld=[ld_gym])
+    ('¿El gimnasio verá mis entrenamientos?', 'No. Ve tu nombre y tu foto, como los demás socios, y cuántos días has entrenado este mes solo si quieres salir en la tabla. Tus sesiones, tus pesos y tus mensajes no.'),
+    ('¿Cuánto cuesta el plan para gimnasios?', 'Todavía no está a la venta. El precio previsto es de 59 € al mes por sala.'),
+    ('¿Cómo sabéis que el gimnasio es mío?', 'Lo comprobamos antes de recomendarlo, en la app y en esta página. Hasta entonces, tus socios ya pueden elegirlo con tu código.')])
+pagina('gimnasios/', 'gimnasios', 'App para gimnasios: muro, retos y tus máquinas | Nefralis for Gyms',
+       'Registra tu gimnasio en Nefralis: tus socios ven lo que se puede hacer en tu sala y tienen su muro, sus retos y quién va hoy. En pruebas.',
+       propuesta('Nefralis for Gyms', 'gimnasio', 'Fachada de un gimnasio griego de mármol, con un aparato entre cada par de columnas', 'Registra tu sala y dale a tus socios su muro, sus retos y tus máquinas, en la misma app con la que entrenan.',
+                 ['En Ejercicios, solo lo que se puede hacer en su sala.', 'Un muro con avisos, clases y averías, y quién va hoy.', 'Retos entre todos o para cada uno, que se cuentan solos.', 'Una tabla de constancia y los récords de la sala, solo con quien quiera salir.'],
+                 ['Tus máquinas en la app, también las que no están en ningún catálogo.', 'Tu ficha donde cada persona elige gimnasio, y un cartel con tu código para imprimir.', 'Un reto al mes con un toque, sin apuntar nada a mano.', 'Tu gimnasio recomendado en la app y en esta página, cuando comprobamos que es tuyo.'], 1920, 564, 826, 'Quiero registrar mi gimnasio', 'Lo que ganan tus socios', 'Lo que ganas tú', 'Está en pruebas y llega con la próxima versión de la app.', ('maquina', 'empezar', 'fuerza', 'salud'))
+       + gimnasios_dir() + h_gym, [('Gimnasios', 'gimnasios/')], ld=[ld_gym])
 
 # ─────────── /planes/: lo mismo que #precios (PLANES_NEF en 9zb_ecosistema.js) ───────────
 # Solo información: nada está a la venta. Sin schema Product/Offer, que haría creer que se puede comprar.
-PLANES_S = [('Nefralis', 'La app de hoy', 'Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.', 'Gratis', '', '#app', 'Conocer la app'),
-            ('Nefralis Pro', 'En diseño', 'Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas, planes personalizados ampliados y Nefralis for Athletes: el gimnasio pensado para tu deporte.', '4,99 €', 'al mes o 39,99 € al año, precio previsto', '', ''),
-            ('Nefralis for Trainers', 'Propuesta', 'Para quien lleva a varios alumnos.', '14,99 €', 'al mes, precio previsto', 'entrenadores/', 'Ver la propuesta'),
-            ('Nefralis for Gyms', 'Propuesta', 'Para quien lleva una sala.', '59 €', 'al mes por sala, precio previsto', 'gimnasios/', 'Ver la propuesta')]
+PLANES_S = [('Nefralis', 'La app de hoy', 'Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad de tu gimnasio.', 'Gratis', '', '#app', 'Conocer la app'),
+            ('Nefralis Pro', 'En pruebas', 'Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.', '4,99 €', 'al mes o 39,99 € al año, precio previsto', '', ''),
+            ('Nefralis for Trainers', 'En pruebas', 'Todos tus alumnos en una lista, con sus rutinas, su nutrición y sus revisiones, y tu insignia en el perfil. Pro, incluido.', '14,99 €', 'al mes, precio previsto', 'entrenadores/', 'Ver Trainers'),
+            ('Nefralis for Gyms', 'En pruebas', 'Tu ficha, tus máquinas, tu muro y tus retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.', '59 €', 'al mes por sala, precio previsto', 'gimnasios/', 'Ver Gyms')]
 h_pla, ld_pla = faq([
     ('¿Cuánto cuesta Nefralis?', 'La app es gratis, con todo lo que hace hoy: registro de sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad. Si más adelante hay planes de pago, lo diremos antes.'),
-    ('¿Qué incluirá Nefralis Pro?', 'El modo gymbro para entrenar a la vez con un amigo, el análisis de las fotos de tus comidas con IA, subir tus propias rutinas, planes personalizados ampliados y Nefralis for Athletes, con el entrenamiento de gimnasio de tu deporte. Está en diseño.'),
+    ('¿Qué incluirá Nefralis Pro?', 'Entrenar a la vez con tu gymbro, las comidas con IA, Nefralis for Athletes con el plan de gimnasio de tu deporte, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción. Está en pruebas.'),
     ('¿Ya se puede contratar Nefralis Pro?', 'Todavía no. Ningún plan de pago está a la venta. Lo anunciaremos en esta página antes de que salga.'),
     ('Si termino una suscripción, ¿pierdo mis registros?', 'No. Tu historial es tuyo: si terminas una suscripción, dejas a tu entrenador o cambias de gimnasio, tus registros siguen contigo.'),
     ('¿Cuánto cuesta el plan para entrenadores o para gimnasios?', 'Los precios previstos son 14,99 € al mes para entrenadores y 59 € al mes por sala para gimnasios. Aún no están a la venta.')])
 pagina('planes/', 'planes', 'Planes y precios: Nefralis y Nefralis Pro | Nefralis',
-       'La app de Nefralis es gratis. Nefralis Pro, en diseño, tiene un precio previsto de 4,99 € al mes. Y propuestas para entrenadores y gimnasios.',
-       cab('Planes', 'Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.', pz=pieza('historial'))
+       'La app de Nefralis es gratis. Nefralis Pro, en pruebas, tiene un precio previsto de 4,99 € al mes. Y planes para entrenadores y gimnasios.',
+       cab('Planes', 'Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.', pz=pieza('columnas'))
        + '<section class="wrap"><div class="pre-planes">' + ''.join(f'<article><div><h2>{n}</h2><span>{es_}</span></div><p>{d}</p><div class="pre-precio"><b>{p}</b>{f"<span>{per}</span>" if per else ""}</div>' + (f'<a class="enlace" href="{{R}}{u}">{t}</a>' if t else '<span></span>') + '</article>' for n, es_, d, p, per, u, t in PLANES_S)
        + '</div></section>' + h_pla, [('Planes', 'planes/')], ld=[ld_pla])
 
@@ -901,7 +909,7 @@ pagina('atletas/', 'atletas', 'Nefralis for Athletes: rutinas de gimnasio para t
 if SOLO: print('hechas', SITEMAP); raise SystemExit
 _n = len(SITEMAP)
 pagina('404/', 'nada', 'Página no encontrada | Nefralis', 'Esta página no existe. Busca un alimento, un ejercicio o una rutina.',
-       cab('Aquí no hay nada', 'La dirección no existe o ha cambiado. Prueba por aquí:', mas='<div class="fila-btns"><a class="btn btn-pri" href="{R}">Inicio</a><a class="btn btn-sec" href="{R}calorias/">Calorías</a><a class="btn btn-sec" href="{R}ejercicios/">Ejercicios</a><a class="btn btn-sec" href="{R}rutinas/">Rutinas</a></div>', pz=pieza('historial')),
+       cab('Aquí no hay nada', 'La dirección no existe o ha cambiado. Prueba por aquí:', mas='<div class="fila-btns"><a class="btn btn-pri" href="{R}">Inicio</a><a class="btn btn-sec" href="{R}calorias/">Calorías</a><a class="btn btn-sec" href="{R}ejercicios/">Ejercicios</a><a class="btn btn-sec" href="{R}rutinas/">Rutinas</a></div>', pz=pieza('columnas')),
        [('No encontrada', '404/')])
 del SITEMAP[_n:]
 _d = open(os.path.join(web, '404', 'index.html'), encoding='utf8').read().replace('"../', '"' + RAIZ).replace('url(../', 'url(' + RAIZ).replace(',../', ',' + RAIZ)

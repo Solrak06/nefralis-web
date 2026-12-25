@@ -43,14 +43,14 @@ function buscarSitio(texto,max=7){
 }
 const FILA_FLECHA='<svg class="ib-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const resumenPedido=c=>c.tema?PLANES.find(p=>p.id===c.tema[0])?.n||'':[c.deporte&&`Fuerza para ${nomDep(c.deporte)}`,c.foco&&FOCOS[c.foco].n,c.objetivo&&OBJETIVOS[c.objetivo].n,c.dias&&(c.dias===1?'1 día':c.dias+' días'),c.minutos&&c.minutos+' min',c.material&&MATERIALES[c.material].n,...(c.prioridad||[])].filter(Boolean).join(' · ');
-/* un alimento, con lo que se come de una vez: una unidad, una ración o 100 g */
-const porcion=x=>{const o=x.o||x,g=o.u>=20?o.u:o.ra||100;return{k:x.k*g/100,t:o.u>=20?`1 ${NefralisSitio.unidadDe(o)[0]} · ${g} g`:o.ra?`1 ración · ${g} g`:'100 g'}};
+/* un alimento lleva su figura y su nombre; las calorías, solo al abrir el que se busca */
+const figB=a=>`<img class="ib-fig" src="assets/luz/f/${NefralisSitio.piezaDe(a)}.webp" alt="" width="48" height="48">`;
 const filaB=r=>r.tipo==='al'
-  ?`<a class="ib-f" href="calorias/${r.x.s}/"><span class="ib-k"><b>${Math.round(porcion(r.x).k)}</b>kcal</span><span class="ib-n"><b>${esc(r.x.n)}</b><small>${porcion(r.x).t}</small></span><span class="ib-t">Alimento</span></a>`
-  :r.tipo==='deMarca'?(g=>`<a class="ib-f" href="#calorias" data-pide="deMarca" data-id="${r.x.id}"><span class="ib-k"><b>${Math.round(r.x.k*g/100)}</b>kcal</span><span class="ib-n"><b translate="no">${esc(r.x.n[0].toUpperCase()+r.x.n.slice(1))}</b><small translate="no">${esc(r.x.ma)}${r.x.x?'':` · ${fx1(g)} g`}</small></span><span class="ib-t">${r.x.c?'Restaurante':'Supermercado'}</span></a>`)(NefralisSitio.racion(r.x))
-  :r.tipo==='plato'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k"><b>${Math.round(r.k)}</b>kcal</span><span class="ib-n"><b>Sumar este plato</b><small>${r.n.map(esc).join(' · ')}</small></span><span class="ib-t">Calorías</span></a>`
+  ?`<a class="ib-f" href="calorias/${r.x.s}/">${figB(r.x.o)}<span class="ib-n"><b>${esc(r.x.n)}</b></span><span class="ib-t">Alimento</span></a>`
+  :r.tipo==='deMarca'?`<a class="ib-f" href="#calorias" data-pide="deMarca" data-id="${r.x.id}">${figB(r.x)}<span class="ib-n"><b translate="no">${esc(r.x.n[0].toUpperCase()+r.x.n.slice(1))}</b><small translate="no">${esc(r.x.ma)}</small></span><span class="ib-t">${r.x.c?'Restaurante':'Supermercado'}</span></a>`
+  :r.tipo==='plato'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Apuntar este plato</b><small>${r.n.map(esc).join(' · ')}</small></span><span class="ib-t">Calorías</span></a>`
   :r.tipo==='cadena'?`<a class="ib-f" href="#calorias" data-pide="cadena" data-id="${r.cd.id}"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Toda la carta</b><small><span class="notranslate">${esc(r.cd.n)}</span> · <span>${r.cd.hay} productos</span></small></span><span class="ib-t">Restaurante</span></a>`
-  :r.tipo==='suma'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Súmalo a tu comida</b><small>Con lo demás que comiste</small></span><span class="ib-t">Calorías</span></a>`
+  :r.tipo==='suma'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Apúntalo en Calorías</b><small>Con la cantidad que has comido</small></span><span class="ib-t">Calorías</span></a>`
   :r.tipo==='pantalla'?`<a class="ib-f" href="#${r.h}"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>${r.t}</b><small>${r.d}</small></span></a>`
   :r.tipo==='marca'&&!r.M.n?`<a class="ib-f" href="#ejercicios" data-pide="marca"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>¿Cuánto levantas?</b><small>${r.M.resto?esc(r.M.e.n):'Tu nivel según tu peso'}</small></span><span class="ib-t">Ejercicios</span></a>`
   :r.tipo==='meta'?`<a class="ib-f" href="#calorias" data-pide="meta"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Cuánto necesitas al día</b><small>${NefralisSitio.necTxt(r.nec)||'Según tu peso, tu altura y tu actividad'}</small></span><span class="ib-t">Calorías</span></a>`
@@ -122,9 +122,9 @@ function llevarPedido(tipo,texto,id){
 /* buscador global (Ctrl+K): también alimentos, y la sección de Calorías */
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();
   l.splice(1,0,{tipo:'Sección',t:'Calorías',d:'Tabla de calorías, tu plato y lo que necesitas al día',ir:()=>{location.hash='calorias'}});
-  if(SITIO_B.d)SITIO_B.d.al.forEach(a=>l.push({tipo:'Alimento',t:a.n,d:`${Math.round(a.k)} kcal por 100 g · ${a.gr}`,ir:()=>{location.href='calorias/'+a.s+'/'}}));
+  if(SITIO_B.d)SITIO_B.d.al.forEach(a=>l.push({tipo:'Alimento',t:a.n,d:a.gr,ir:()=>{location.href='calorias/'+a.s+'/'}}));
   /* los productos de las cadenas, y cada cadena con su página */
   const C=window.NefralisSitio&&NefralisSitio.MK.F.find(f=>f.J.cad);
   if(C){C.J.cad.forEach(c=>l.push({tipo:'Restaurante',t:c[1],d:'Sus productos, con calorías y macros',ir:()=>{location.href='calorias/'+c[4]+'/'}}));
-    C.al.forEach((r,i)=>{const a=NefralisSitio.deMarca(C,i);l.push({tipo:'Restaurante',t:a.n,d:`${Math.round(a.k*NefralisSitio.racion(a)/100)} kcal · ${a.ma}`,ir:()=>{SITIO_B.ma[a.id]=a;llevarPedido('deMarca','',a.id)}})})}
+    C.al.forEach((r,i)=>{const a=NefralisSitio.deMarca(C,i);l.push({tipo:'Restaurante',t:a.n,d:a.ma,ir:()=>{SITIO_B.ma[a.id]=a;llevarPedido('deMarca','',a.id)}})})}
   return l}}

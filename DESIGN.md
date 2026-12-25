@@ -77,15 +77,22 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 
 | Pantalla | Pieza (`assets/luz/`) |
 |---|---|
-| Calorías, alimentos, rankings | `bodegon`: ánfora, pan, pescado, uvas |
+| Calorías, alimentos, rankings | `bodegon`: un bodegón en su repisa (ánfora, pan, pescado, uvas). **La única repisa de la web** |
 | Ejercicios, fichas, músculos | la estatua (`assets/cuerpo/`): el músculo elegido se enciende y, si está detrás, se da la vuelta |
-| Rutinas | `rutinas-c` al pedir una, `entrenar` al entrenar, `historial` en Historial |
+| Rutinas | `rutinas`: una escalera de seis peldaños, cada uno con más peso que el anterior; `entrenar`: dos manos en la barra, de cerca; `historial`: el muro de los días, visto en fuga, con una corona por día entrenado |
+| Gimnasios | `gimnasio`: la fachada de un gimnasio griego, a todo lo ancho, con un aparato entre cada par de columnas y sin gente. Título centrado encima |
+| Entrenadores | `entrenador`: un escultor talla a su atleta, que sale de la roca. Título a la izquierda; los tres pasos son tres momentos de la talla (`talla-1..3`) |
 | Calorías, Ejercicios, Rutinas y sus páginas sueltas | **losas**: el tipo se elige en piezas pequeñas (`losas()` en `1_core.js`) |
 | Página de un alimento o una rutina | la pieza de su grupo (`g-<pieza>`, 960 px); si el plato tiene figura propia (cuenco, taza, bocadillo, pizza, helado, tarta), la suya. Una figura que no es lo que dice el título parece un error |
 | Deportes | el relieve del deporte elegido (`g-<deporte>`) en un friso que se desliza; abajo, los demás en pequeño (`mini-<deporte>`) |
 | Listas de ejercicios | la miniatura es un primer plano de la estatua con ese músculo encendido (`assets/musculos/`, `herramientas/mini_musculos.py`) |
 | La app | `hornacina`: un nicho de piedra con las capturas reales en el móvil |
-| Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` · `historial` · `entrenar` |
+| Aprende · Precios y 404 · Marca, Taller y 1RM | `aprende` (una lechuza que se posa con las alas abiertas) · `columnas` · `entrenar` |
+
+**Cada sección, su composición.** El usuario lo pidió el 24/12/2026: Gimnasios y Entrenadores eran la misma estatua en sentadilla con las mismas dos tarjetas. Dos
+pantallas no comparten motivo, ni encuadre (edificio de frente, dos figuras de cerca, escalera de perfil, muro en fuga, manos en primer plano, bodegón), ni el
+esqueleto de lo que va debajo. Lo que sí comparten, para que sea una sola web: la piedra, la luz de arriba a la izquierda, el fondo que se apaga y las letras.
+Antes de dar por buena una pieza se ponen todas juntas en una hoja y se miran a la vez.
 
 - **Cómo se hacen los relieves de Deportes** (`Recursos/figuras_2026-12-24/`): una estatua de mármol con cara, dedos y telas de verdad, en la **misma postura** que el
   dibujo original, recortada y puesta en nuestra pared con nuestra luz (`atleta_foto.py`, que saca las seis medidas). Boxeo es de Gemini, fútbol y rugby de FireRed y los
@@ -94,6 +101,9 @@ encima (`header.sala` + `img.pieza`; en las páginas sueltas, `cab()` y `pieza()
 - **El material se modela, no se dibuja** (`piedra.py`, `piezas.py`, `piezas2.py`, en Blender): cada objeto lleva lo que tiene el de verdad (moleteado, cierres, costuras,
   tornillos, hebillas, eslabones, los kilos en relieve) y **la marca una sola vez**. Piedra clara para el cuerpo del objeto y oscura para gomas, cintas y tapizados: así se
   entiende a 100 px. Si a 92 px no se sabe qué es, se cambia la vista, no se añade detalle.
+- **Las escenas se construyen** (`escenas.py` y `escenas_montaje.py`, en Blender, con las mismas piezas): la arquitectura en piedra oscura y los aparatos en piedra clara, para
+  que se lea primero lo que se usa. Las figuras humanas (el escultor, las tres fases de la talla) y la lechuza son de FLUX.2 klein en este equipo (`escena.sh`; los encargos, en `escenas/*.txt`),
+  y `publica.py` las iguala de tono. Nunca un desnudo: la roca o la tela cubren de la cintura para abajo.
 - **El charco de luz muere antes del borde.** En las páginas de cada deporte la pared se apaga hasta negro dentro de la propia imagen (`talla.py losa`; boxeo y running, que son
   imágenes con su pared, con `losa_foto.py`). Con la mezcla `lighten`, lo negro desaparece y no se ve dónde acaba la foto.
 - **La luz es un dato.** En la estatua, más luz es más series o más fuerza; en las metopas, la encendida es la tuya. Nunca se
@@ -125,11 +135,14 @@ Lo que sale al bajar junta siempre **figura y texto** (`.det-par`), como las esc
 
 | Pantalla | Primero | Después |
 |---|---|---|
-| Calorías | tu comida: total, macros, cuánto es de un día y cada línea editable; al lado, sus figuras con lo que pesa cada una | por qué cambiarlo, todos los alimentos y tu día |
+| Calorías | tu comida: total, macros, cuánto es de un día y cada línea editable; al lado, sus figuras con lo que pesa cada una | todos los alimentos y tu día |
 | Ejercicios | qué trabaja (encendido en la estatua), con qué, por dónde empezar y los pasos | cuánto levantas, alternativas, rutinas que lo llevan y la lista |
 | Rutinas | la frase que se puede cambiar y cada día con su estatua | series por músculo, cómo progresar, parecidas y otras formas |
 | Deportes | el plan de la semana, bloque a bloque | qué trabajas, lesiones, tu semana y más deportes |
 
+- **Calorías enseña solo lo que se ha pedido** (el usuario, 24/12/2026). La lista al escribir lleva nombres, sin cifras; al elegir, el título es ese alimento y las kcal son las suyas.
+  Una búsqueda nueva empieza de cero y lo anterior queda en «Sumar lo de antes», sin números. Ni comparaciones ni sugerencias con calorías de otra comida; la tabla
+  completa se aparta en cuanto hay una comida apuntada y vuelve con «Todos los alimentos» o al vaciar.
 - **La barra de apartados** (`.aparta`, `9zz3_guia.js`) sale bajo el menú al pasar la primera pantalla: dice qué hay y dónde estás, y a la derecha lleva de
   vuelta al buscador. Los apartados son los `[data-guia]` que se ven; no hay que apuntarlos en ningún sitio.
 - **Una sola barra.** Al bajar en escritorio el menú deja su sitio a la de apartados, en la misma barra flotante; vuelve cuando la persona sube un poco (rueda,

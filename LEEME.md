@@ -72,11 +72,17 @@ Si la web cambia de dirección, cambia `BASE` en `generar_paginas.py` y en `cons
   (`escenas.py` y después `tallar3d.py`): `p-*.webp` a 480 px, `g-*.webp` a 960 y `f/*.webp` a 300. Las de material y las de Rutinas,
   en `Recursos/figuras_2026-12-24/`: `bash todas.sh <pieza>` (2-7 min cada una) y `python exporta.py ../../Web/assets/luz <pieza>`; los atletas,
   con `bash genera.sh 768 <semilla> <deporte>` (dibujo → estatua; el encargo, en `atletas/prompt.txt` y `x.json`), a 1024 px en `atletas/`, y `atleta_foto.py`.
+  Las cabeceras (edificio, escalera, muro de días): `bash escena3d.sh <ancho> <muestras> <salida.png> <escena>[:encuadre] [nueva]`; las figuras, `bash escena.sh <ancho> <alto>
+  <encargo> <semilla>`; y `python publica.py` las deja en `assets/luz/` con sus copias para el móvil. No a la vez: cada una usa casi toda la memoria.
   Qué platos llevan figura propia: `PIEZA_NOMBRE` en `generar_paginas.py`. Al cambiarlos: `construir.py`, después `node herramientas/volcar_web.mjs`
   (los deja resueltos en `datos/web.json`) y por último `generar_paginas.py`. Los temas que entiende el campo de Rutinas, en `PIDE_TEMA` (`4b_pedir.js`).
 - La web exporta cada día con el formato de `RutinasViewModel.exportarRutinaComoTexto` (`NEFRALIS_RUTINA_V1/Rutina_Name="…"/…`; lunes = 1; el boxeo
   lleva `Rutina_Dinamica=1` y `Rutina_PorTiempos=1`). Si cambia en la app, cambia `diaAApp` y `appADia` en `fuente/js/3b_formatos.js`.
-- Los textos de Trainers y Gyms (`9zb_ecosistema.js` y `generar_paginas.py`) son los de `PropuestaScreen.kt`. Son propuestas: no se presentan como hechas.
+- Los textos de Trainers, Gyms y los planes (`9zb_ecosistema.js`, `9u_entrenadores.js` y `generar_paginas.py`) cuentan lo que hace la app: salen de
+  `data/PlanesNefralis.kt`. Cada una tiene su plantilla (`fig` = friso; sin `fig` = tabla). Lo que no existe va aparte y lo dice. Al publicar la versión
+  de la app que trae los planes, quita «En pruebas» y «llega con la próxima versión».
+- **Gimnasios comprobados:** `python herramientas/gimnasios.py` los trae de Firestore a `assets/gimnasios.json` (y sus logos, a 160 px). Pásalo cada vez que
+  compruebes uno, y después `generar_paginas.py`. Con la lista vacía, esa parte no se ve.
 - Capturas de La app: `assets/app/*.webp`, sacadas de `Imágenes/Capturas_PlayStore/originales/`. Para cambiar una, sustituye el archivo con el mismo nombre.
 
 ## Cuenta de la app
@@ -102,6 +108,8 @@ La web se escribe en español y `assets/i18n.js` la traduce al enseñarla con `a
 1. `python herramientas/i18n_recoger.py` y, con la web servida, `python herramientas/i18n_recoger_paginas.py`: apuntan todos los textos que se ven.
 2. `python herramientas/i18n_construir.py`: los cruza con `herramientas/i18n/traducciones/<idioma>.json` y con el diccionario de la app (solo lectura). Lo que
    falta queda en `herramientas/i18n/pendiente_<idioma>.json`; tradúcelo, añádelo a `traducciones/partes/<idioma>_NN.json`, pasa `i18n_juntar.py` y repite.
+   Esa lista apunta de más: `node herramientas/i18n_pendiente.mjs <salida.json>` pasa cada texto por el motor de verdad y deja solo los que casi seguro faltan
+   (los títulos «… : rutina día a día» y las listas con nombres de ejercicios que quedan los compone el motor al enseñarlos).
    Con un idioma como argumento hace solo ese: se pueden lanzar los cinco a la vez. Quita los textos que ya no están en el código y deja la técnica
    de los ejercicios en `<idioma>-tecnica.json`, que se baja al abrir uno.
 3. `construir.py` y `generar_paginas.py`.

@@ -45,7 +45,7 @@ _VISTAS = re.findall(r'data-vista="(\w+)"', leer(os.path.join(fuente, 'body.html
 ENTRA_CSS = ','.join(f'html[data-entra={v}] #v-{v}' for v in _VISTAS) + '{display:block}'
 PRECARGA = ('(()=>{const v=location.hash.slice(1).split(/[=/]/)[0]||"inicio",b=matchMedia("(max-width:800px),(max-width:1100px) and (orientation:portrait)").matches?"luz/busto-m":"luz/busto",'
             'm=matchMedia("(max-width:800px)").matches?"-m":"",a=(()=>{try{return(location.hash.match(/^#atletas=([a-z]+)$/)||[])[1]||JSON.parse(localStorage.nef_fAtl).dep||"futbol"}catch(e){return"futbol"}})(),p={inicio:b,calorias:"luz/bodegon"+(m&&"-v"),ejercicios:"cuerpo/g/frente",rutinas:"luz/rutinas"+(m&&"-v"),planes:"luz/rutinas"+(m&&"-v"),app:"luz/hornacina",aprende:"luz/aprende"+m,'
-            'atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/historial"+m,cuenta:"luz/busto-m",gimnasios:"luz/gimnasio",entrenadores:"luz/entrenador"+(matchMedia("(max-width:480px)").matches?"-m":"")}[v];if(p){const l=document.createElement("link");'
+            'atletas:"sala/"+a+b.slice(9),taller:"luz/entrenar"+m,marca:"luz/entrenar"+m,precios:"luz/columnas"+m,cuenta:"luz/busto-m",gimnasios:"luz/gimnasio"+m,entrenadores:"luz/entrenador"+m}[v];if(p){const l=document.createElement("link");'
             'l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/"+p+".webp";document.head.append(l);if(v==="atletas")document.documentElement.style.setProperty("--atl","url("+l.href+")")}'
             'document.documentElement.dataset.entra=' + json.dumps(_VISTAS, separators=(',', ':')) + '.includes(v)?v:"inicio"})()')
 umbral = re.sub(r'^\s+', '', re.sub(r'/\*.*?\*/', '', leer(os.path.join(fuente, 'umbral.js')), flags=re.S), flags=re.M).replace('%VERSION%', '?v=' + huella)
@@ -120,12 +120,11 @@ import re as _re0
 # Entrenadores y Gimnasios: su primera pantalla va escrita en el HTML, con los textos de PROPUESTAS y la plantilla de htmlPropuesta
 _eco = leer(os.path.join(fuente, 'js', '9zb_ecosistema.js'))
 _tik = _re0.search(r"TIKTOK_NEF='([^']+)'", _eco)[1]
-_molde = _re0.search(r'return `(<section class="prop-cab">.*?</section>)', _eco, _re0.S)[1]
-_solo = _re0.search(r"[$][{]p[.]f==='entrenador'[?]'(.*?)':''[}]", _molde)
+_molde = _re0.search(r'return `(<section class="prop-cab .*?</section>)', _eco, _re0.S)[1]
 for _k, _m in (('ent', 'PROP_ENT'), ('gym', 'PROP_GYM')):
-    _n, _f, _alt, _d = _re0.search(_k + r":[{]n:'([^']+)',f:'([^']+)',alt:'([^']+)',d:'([^']+)'", _eco).groups()
-    _t = _molde.replace(_solo[0], _solo[1] if _f == 'entrenador' else '')
-    for _a, _b in (('p.f', _f), ('p.alt', _alt), ('p.n', _n), ('p.d', _d), ('h', 'h1'), ('TIKTOK_NEF', _tik)):
+    _v = _re0.search(_k + r":[{]n:'([^']+)',f:'([^']+)',alt:'([^']+)',d:'([^']+)',w:(\d+),h:(\d+),mh:(\d+),cta:'([^']+)'", _eco).groups()
+    _t = _molde
+    for _a, _b in (*zip(('p.n', 'p.f', 'p.alt', 'p.d', 'p.w', 'p.h', 'p.mh', 'p.cta'), _v), ('h', 'h1'), ('TIKTOK_NEF', _tik)):
         _t = _t.replace('$' + '{' + _a + '}', _b)
     assert '$' + '{' not in _t, _t
     salida = salida.replace('%' + _m + '%', _t, 1)

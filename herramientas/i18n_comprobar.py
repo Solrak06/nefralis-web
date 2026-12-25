@@ -3,6 +3,7 @@
 Uso:  python herramientas/i18n_comprobar.py [idioma] [n.º de páginas]   (siempre mira además las vistas de la aplicación)
 """
 import os, re, sys, json, glob, random, subprocess, tempfile, collections
+sys.stdout.reconfigure(encoding='utf-8')
 d = os.path.dirname(os.path.abspath(__file__)); web = os.path.dirname(d)
 lang = sys.argv[1] if len(sys.argv) > 1 else 'en'
 n = int(sys.argv[2]) if len(sys.argv) > 2 else 40

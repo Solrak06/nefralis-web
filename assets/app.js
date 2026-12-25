@@ -4229,6 +4229,7 @@ if(DESCARGA){const b=$('#appBajar');b.href=DESCARGA;b.hidden=false}
 /* Historial de la web: se añade una entrada arriba con cada mejora publicada.
    Cada punto empieza por N: (nuevo), M: (mejora) o A: (arreglo). */
 const VERSIONES_WEB=[
+ {v:'12.1',f:'25 de diciembre de 2026',t:'Cada sección, su escena',p:['Cada sección tiene ya su propia escena: un taller en Entrenadores, un gimnasio griego en Gimnasios, la sala de las rutinas y un muro de días en Historial.','M:En Calorías, al pedir una comida salen solo sus datos, sin las de todo el día.','Los planes de Nefralis Pro, Entrenador y Gimnasio, que llegan con la próxima versión de la app.']},
  {v:'12.0',f:'24 de diciembre de 2026',t:'Todo en la misma piedra',p:['Todas las pantallas comparten ya la misma pared de piedra, y las estatuas salen de ella sin recuadro.','M:Moverse es más fácil: opciones en relieve, y al bajar la barra de arriba cambia a los apartados de esa pantalla.','Cada rutina se presenta con su estatua: se encienden los músculos de cada día y de cada ejercicio.','Vídeo de presentación nuevo, y se puede ver por partes.','Los doce deportes, tallados de nuevo: se distingue cada músculo, y cada figura da su sombra en la pared.','Las medallas de la app son monedas de bronce, plata y oro, con su símbolo acuñado.','M:La miniatura de cada ejercicio es la estatua con ese músculo encendido.']},
  {v:'11.0',f:'23 de diciembre de 2026',t:'Busca y baja al detalle',p:['Calorías, Ejercicios y Rutinas abren con una sola pregunta. Pulsa Intro y la página baja sola a lo que has buscado.','Cada comida, ejercicio y rutina enseña mucho más: su figura, los músculos, cómo progresar y con qué cambiarlo.','Nefralis for Athletes: pasas de un deporte a otro con las flechas y una barra te lleva a cada apartado.','En el móvil, los días, las alternativas y las plantillas se pasan con el dedo.']},
  {v:'10.2',f:'23 de diciembre de 2026',t:'También lo que comes fuera',p:['Calorías busca ya 1.264 productos de 17 cadenas, como McDonald’s, Burger King o KFC, y más de 77.000 de supermercado.','Cada cadena tiene su página, con calorías y macros por unidad.','La tabla de alimentos se ordena por proteína, por calorías o por la proteína que da cada caloría.','M:Calorías, Ejercicios y Rutinas empiezan con un buscador y nada más. Todo lo demás está al bajar.','M:Entrenadores y Gimnasios están en el menú.','A:El idioma no cambiaba en algunas pantallas.']},
@@ -4684,7 +4685,7 @@ function abrirBuscador(){
     if(q&&window.NefralisSitio){
       /* sin nada: se corrige la errata; y un plato entero o una rutina descrita van directos a su pantalla */
       if(!res.length){voc=voc||new Set(idx.flatMap(x=>(x.q+' '+x.q2).split(/[^a-z0-9]+/)).filter(w=>w.length>3));const c=q.split(' ').map(w=>voc.has(w)?w:NefralisSitio.parecida(w,voc)).join(' ');if(c!==q)res=da(c)}
-      const t=$('#gq',c).value,x=buscarSitio(t,7).filter(r=>/^(plato|rutina|marca|meta|cadena)$/.test(r.tipo))[0],F={cadena:['Restaurante','Toda la carta',x=>`${x.cd.n} · ${x.cd.hay} productos`],plato:['Calorías','Sumar este plato',x=>`≈ ${Math.round(x.k)} kcal · ${x.n.join(' · ')}`],rutina:['Rutina','Crear esta rutina',x=>resumenPedido(x.c)||t],marca:['Tu nivel','Ver qué nivel es',x=>x.M.e.n],meta:['Calorías','Cuánto necesitas al día',x=>NefralisSitio.necTxt(x.nec)||'Según tu peso, tu altura y tu actividad']};
+      const t=$('#gq',c).value,x=buscarSitio(t,7).filter(r=>/^(plato|rutina|marca|meta|cadena)$/.test(r.tipo))[0],F={cadena:['Restaurante','Toda la carta',x=>`${x.cd.n} · ${x.cd.hay} productos`],plato:['Calorías','Apuntar este plato',x=>x.n.join(' · ')],rutina:['Rutina','Crear esta rutina',x=>resumenPedido(x.c)||t],marca:['Tu nivel','Ver qué nivel es',x=>x.M.e.n],meta:['Calorías','Cuánto necesitas al día',x=>NefralisSitio.necTxt(x.nec)||'Según tu peso, tu altura y tu actividad']};
       if(x)res=[{tipo:F[x.tipo][0],t:F[x.tipo][1],d:F[x.tipo][2](x),ir:()=>llevarPedido(x.tipo,t)},...res].slice(0,24)}
     sel=Math.min(sel,Math.max(0,res.length-1));
     $('#gRes',c).innerHTML=res.map((x,i)=>`<button type="button" role="option" aria-selected="${i===sel}" data-i="${i}">${x.img?`<img loading="lazy" src="${x.img}" alt="">`:''}<span><b${x.tipo==='Restaurante'?' translate="no"':''}>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${x.tipo==='Sección'?'':`<span class="pill">${x.tipo}</span>`}</button>`).join('')||'<p class="tenue">Nada coincide.</p>'};
@@ -5384,7 +5385,7 @@ const ASIS=(function(){
    [/entrenador(es)? personal|soy entrenador|modo entrenador|mis alumnos|alumno|para entrenadores|trainer/,
     'Nefralis tiene un <b>Modo Entrenador Personal</b>. Se activa en la app (Ajustes → Social → Modo Entrenador Personal; tu nombre debe empezar por «TRAINER »). Tu alumno te lo pide desde tu perfil y, al aceptarlo, ves sus sesiones serie a serie, le dejas comentarios, le asignas rutinas y le propones su plan y su nutrición.\n\nEn esta web, entrando con tu cuenta, tienes a tus alumnos en pantalla grande.',[['Nefralis para entrenadores',ir('entrenadores')],'cuenta']],
    [/nefralis gym|tengo un gimnasio|mi gimnasio|llevo un gimnasio|dueno de un gimnasio|dueño de un gimnasio|para gimnasios|codigo qr|qr de la maquina|maquinas del gimnasio|ajustes de la maquina/,
-    '<b>Nefralis for Gyms</b> es una propuesta: todavía no existe. La idea es que cada socio tenga en su app las máquinas del gimnasio ya cargadas, las rutinas del gimnasio, retos y clasificaciones, y que el gimnasio vea la constancia en un panel, sin datos personales de nadie. Dinos si te interesa y qué le pedirías.',['gimnasios','precios']],
+    'Con <b>Nefralis for Gyms</b> registras tu sala y tus socios la eligen en la app: ven lo que se puede hacer con tu material y tienen su muro, sus retos y quién va hoy. Está en pruebas y llega con la próxima versión.',['gimnasios','precios']],
    [/gymbro|amigos|social|comunidad|entrenador|compartir|alumno|entrenar juntos/,
     'En <b>Social</b> puedes añadir amigos, elegir un <b>gymbro</b> para entrenar en directo y vincular a tu <b>entrenador</b>, que ve tus sesiones, te deja comentarios y te propone rutinas o un plan de nutrición que tú aceptas o rechazas. También puedes compartir resúmenes de tus entrenos.',['app','cuenta']],
    [/mentor|estoic|filosof|marco aurelio|seneca|epicteto/,
@@ -6099,13 +6100,13 @@ if(leerLS('sesionApp',false))setTimeout(()=>cargarFirebase().catch(sinServidor),
 {const _ib=indiceBusqueda;indiceBusqueda=function(){const l=_ib();l.unshift({tipo:'Sección',t:'Mi cuenta',d:'Entra con tu cuenta de la app y mira tus sesiones',ir:()=>{location.hash='cuenta'}});return l}}
 
 /* ═════════════ v5.1 · Nefralis para entrenadores personales ═════════════
-   Todo lo que se describe aquí es el Modo Entrenador Personal que ya tiene la app. La web añade,
+   Todo lo que se describe aquí es el modo entrenador de la app (plan Entrenador desde el 25/12/2026). La web añade,
    con la cuenta iniciada, la lista de alumnos y sus sesiones en solo lectura. */
 VISTAS.push('entrenadores');
 const ENT_PASOS=[
- ['Activa el modo','En la app: Ajustes → Social → Modo Entrenador Personal. Tu nombre de perfil tiene que empezar por «TRAINER » (por ejemplo, «TRAINER Carlos»).'],
- ['Tu alumno te lo pide','Desde tu perfil en la app pulsa para vincularte como su entrenador. Solo puede pedírselo a quien tiene el modo activado.'],
- ['Aceptas y empiezas','Desde ese momento ves sus sesiones y puedes comentar, asignar rutinas y proponerle su plan. Él puede desvincularte cuando quiera.']
+ ['Activa el plan','En la app: menú → Planes → Entrenador. Tu insignia aparece en tu perfil al momento.'],
+ ['Tu alumno te encuentra','Le das tu código o te busca, y te pide entrenar contigo. Tú decides si lo aceptas.'],
+ ['Empezáis','Ves sus sesiones, las comentas y le mandas rutinas y su plan. Tu alumno elige qué te enseña y puede dejarlo cuando quiera.']
 ];
 function pintarEntrenadores(){
   const raiz=$('#entRaiz');if(!raiz)return;
@@ -6115,13 +6116,13 @@ function pintarEntrenadores(){
   if(esEnt&&al===null)panel='<div class="esqueleto" style="height:90px"></div>';
   else if(esEnt)panel=`<h1>Tus alumnos</h1>${al.length?`${htmlRevision()+htmlRespuestas()+htmlPatrones()}<div class="personas">${al.map(a=>persona(a,'alumno')).join('')}</div>`:'<p class="tenue">Cuando un alumno te lo pida y lo aceptes, aparecerá aquí.</p>'}${htmlInvitar()}`;
   ponPropuesta(raiz,`${panel?`<section class="pagina wrap ent-panel">${panel}</section>`:''}${htmlPropuesta(PROPUESTAS.ent,panel?'h2':'h1')}
-  <section class="sec wrap"><div class="cab-dos"><h2>Empieza con el modo entrenador</h2><p>${esEnt?'Ya lo tienes activado.':dentro?'Tu cuenta todavía no lo tiene activado.':'Si ya lo usas, entra y verás a tus alumnos en esta página. <a class="enlace" href="#cuenta">Entrar</a>'}</p></div>
-   <ol class="pasos3">${ENT_PASOS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`);
+  <section class="sec wrap"><div class="cab-dos"><h2>Empieza con el modo entrenador</h2><p>${esEnt?'Ya lo tienes activado.':dentro?'El plan llega con la próxima versión de la app.':'El plan llega con la próxima versión de la app. Si ya llevas alumnos con Nefralis, entra y los verás aquí. <a class="enlace" href="#cuenta">Entrar</a>'}</p></div>
+   ${htmlPasosEnt(ENT_PASOS)}</section>`);
   $$('[data-persona]',raiz).forEach(b=>b.onclick=()=>verPersona(b.dataset.persona,b.dataset.rol));
   if(esEnt&&al===null)cargarSocial();
 }
 alEntrar.entrenadores=pintarEntrenadores;
-{const _ib2=indiceBusqueda;indiceBusqueda=function(){const l=_ib2();l.unshift({tipo:'Sección',t:'Nefralis for Trainers',d:'Modo entrenador, tus alumnos y la propuesta',ir:()=>{location.hash='entrenadores'}});return l}}
+{const _ib2=indiceBusqueda;indiceBusqueda=function(){const l=_ib2();l.unshift({tipo:'Sección',t:'Nefralis for Trainers',d:'Modo entrenador: tu equipo, sus rutinas y su progreso',ir:()=>{location.hash='entrenadores'}});return l}}
 
 /* ═════════════ v5.3 · Diálogos: arrastrar para cerrar y buscador sin espera ═════════════ */
 /* hoja del móvil: arrastrar la cabecera hacia abajo cierra el diálogo (distancia o velocidad) */
@@ -6339,14 +6340,14 @@ function buscarSitio(texto,max=7){
 }
 const FILA_FLECHA='<svg class="ib-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const resumenPedido=c=>c.tema?PLANES.find(p=>p.id===c.tema[0])?.n||'':[c.deporte&&`Fuerza para ${nomDep(c.deporte)}`,c.foco&&FOCOS[c.foco].n,c.objetivo&&OBJETIVOS[c.objetivo].n,c.dias&&(c.dias===1?'1 día':c.dias+' días'),c.minutos&&c.minutos+' min',c.material&&MATERIALES[c.material].n,...(c.prioridad||[])].filter(Boolean).join(' · ');
-/* un alimento, con lo que se come de una vez: una unidad, una ración o 100 g */
-const porcion=x=>{const o=x.o||x,g=o.u>=20?o.u:o.ra||100;return{k:x.k*g/100,t:o.u>=20?`1 ${NefralisSitio.unidadDe(o)[0]} · ${g} g`:o.ra?`1 ración · ${g} g`:'100 g'}};
+/* un alimento lleva su figura y su nombre; las calorías, solo al abrir el que se busca */
+const figB=a=>`<img loading="lazy" class="ib-fig" src="assets/luz/f/${NefralisSitio.piezaDe(a)}.webp" alt="" width="48" height="48">`;
 const filaB=r=>r.tipo==='al'
-  ?`<a class="ib-f" href="calorias/${r.x.s}/"><span class="ib-k"><b>${Math.round(porcion(r.x).k)}</b>kcal</span><span class="ib-n"><b>${esc(r.x.n)}</b><small>${porcion(r.x).t}</small></span><span class="ib-t">Alimento</span></a>`
-  :r.tipo==='deMarca'?(g=>`<a class="ib-f" href="#calorias" data-pide="deMarca" data-id="${r.x.id}"><span class="ib-k"><b>${Math.round(r.x.k*g/100)}</b>kcal</span><span class="ib-n"><b translate="no">${esc(r.x.n[0].toUpperCase()+r.x.n.slice(1))}</b><small translate="no">${esc(r.x.ma)}${r.x.x?'':` · ${fx1(g)} g`}</small></span><span class="ib-t">${r.x.c?'Restaurante':'Supermercado'}</span></a>`)(NefralisSitio.racion(r.x))
-  :r.tipo==='plato'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k"><b>${Math.round(r.k)}</b>kcal</span><span class="ib-n"><b>Sumar este plato</b><small>${r.n.map(esc).join(' · ')}</small></span><span class="ib-t">Calorías</span></a>`
+  ?`<a class="ib-f" href="calorias/${r.x.s}/">${figB(r.x.o)}<span class="ib-n"><b>${esc(r.x.n)}</b></span><span class="ib-t">Alimento</span></a>`
+  :r.tipo==='deMarca'?`<a class="ib-f" href="#calorias" data-pide="deMarca" data-id="${r.x.id}">${figB(r.x)}<span class="ib-n"><b translate="no">${esc(r.x.n[0].toUpperCase()+r.x.n.slice(1))}</b><small translate="no">${esc(r.x.ma)}</small></span><span class="ib-t">${r.x.c?'Restaurante':'Supermercado'}</span></a>`
+  :r.tipo==='plato'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Apuntar este plato</b><small>${r.n.map(esc).join(' · ')}</small></span><span class="ib-t">Calorías</span></a>`
   :r.tipo==='cadena'?`<a class="ib-f" href="#calorias" data-pide="cadena" data-id="${r.cd.id}"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Toda la carta</b><small><span class="notranslate">${esc(r.cd.n)}</span> · <span>${r.cd.hay} productos</span></small></span><span class="ib-t">Restaurante</span></a>`
-  :r.tipo==='suma'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Súmalo a tu comida</b><small>Con lo demás que comiste</small></span><span class="ib-t">Calorías</span></a>`
+  :r.tipo==='suma'?`<a class="ib-f" href="#calorias" data-pide="plato"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Apúntalo en Calorías</b><small>Con la cantidad que has comido</small></span><span class="ib-t">Calorías</span></a>`
   :r.tipo==='pantalla'?`<a class="ib-f" href="#${r.h}"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>${r.t}</b><small>${r.d}</small></span></a>`
   :r.tipo==='marca'&&!r.M.n?`<a class="ib-f" href="#ejercicios" data-pide="marca"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>¿Cuánto levantas?</b><small>${r.M.resto?esc(r.M.e.n):'Tu nivel según tu peso'}</small></span><span class="ib-t">Ejercicios</span></a>`
   :r.tipo==='meta'?`<a class="ib-f" href="#calorias" data-pide="meta"><span class="ib-k">${FILA_FLECHA}</span><span class="ib-n"><b>Cuánto necesitas al día</b><small>${NefralisSitio.necTxt(r.nec)||'Según tu peso, tu altura y tu actividad'}</small></span><span class="ib-t">Calorías</span></a>`
@@ -6418,11 +6419,11 @@ function llevarPedido(tipo,texto,id){
 /* buscador global (Ctrl+K): también alimentos, y la sección de Calorías */
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();
   l.splice(1,0,{tipo:'Sección',t:'Calorías',d:'Tabla de calorías, tu plato y lo que necesitas al día',ir:()=>{location.hash='calorias'}});
-  if(SITIO_B.d)SITIO_B.d.al.forEach(a=>l.push({tipo:'Alimento',t:a.n,d:`${Math.round(a.k)} kcal por 100 g · ${a.gr}`,ir:()=>{location.href='calorias/'+a.s+'/'}}));
+  if(SITIO_B.d)SITIO_B.d.al.forEach(a=>l.push({tipo:'Alimento',t:a.n,d:a.gr,ir:()=>{location.href='calorias/'+a.s+'/'}}));
   /* los productos de las cadenas, y cada cadena con su página */
   const C=window.NefralisSitio&&NefralisSitio.MK.F.find(f=>f.J.cad);
   if(C){C.J.cad.forEach(c=>l.push({tipo:'Restaurante',t:c[1],d:'Sus productos, con calorías y macros',ir:()=>{location.href='calorias/'+c[4]+'/'}}));
-    C.al.forEach((r,i)=>{const a=NefralisSitio.deMarca(C,i);l.push({tipo:'Restaurante',t:a.n,d:`${Math.round(a.k*NefralisSitio.racion(a)/100)} kcal · ${a.ma}`,ir:()=>{SITIO_B.ma[a.id]=a;llevarPedido('deMarca','',a.id)}})})}
+    C.al.forEach((r,i)=>{const a=NefralisSitio.deMarca(C,i);l.push({tipo:'Restaurante',t:a.n,d:a.ma,ir:()=>{SITIO_B.ma[a.id]=a;llevarPedido('deMarca','',a.id)}})})}
   return l}}
 
 /* ═════════════ Tabla de alimentos de la pantalla de Calorías (v11) ═════════════
@@ -6560,42 +6561,52 @@ pintarMis=function(){
 };
 
 /* ═════════════ v10 · Gyms, Trainers y precios ═════════════
-   Gyms y Trainers son propuestas: sus textos son los de ui/atletas/PropuestaScreen.kt de la app. Lo que no existe se dice.
-   Precios previstos (23/12/2026): Pro 4,99 € al mes o 39,99 € al año, Trainers 14,99 € y Gyms 59 € por sala. Nada está a la venta. */
+   Lo que dicen Gyms, Trainers y los planes es lo que hace la app (data/PlanesNefralis.kt). Lo que no existe se dice.
+   Los gimnasios comprobados salen de assets/gimnasios.json (herramientas/gimnasios.py); sin ninguno, esa parte no se pinta. */
+/* Precios previstos (23/12/2026): Pro 4,99 € al mes o 39,99 € al año, Trainers 14,99 € y Gyms 59 € por sala. Nada está a la venta. */
 VISTAS.push('gimnasios','precios');
 const TIKTOK_NEF='https://www.tiktok.com/@nefralis';
 const PROPUESTAS={
-  gym:{n:'Nefralis for Gyms',f:'gimnasio',alt:'Relieve de mármol con tres atletas entrenando',d:'Para gimnasios: tus socios entrenan con Nefralis y el gimnasio los acompaña.',
-    ya:['Cada socio apunta sus sesiones y sus récords con Nefralis.','Rutinas, progreso muscular y constancia de cada socio, en su móvil.'],
-    prop:['Las máquinas del gimnasio, ya cargadas en la app de cada socio.','Rutinas del gimnasio que el socio guarda con un toque.','Retos y clasificaciones entre los socios.','Un panel con la constancia del gimnasio, sin datos personales de nadie.']},
-  ent:{n:'Nefralis for Trainers',f:'entrenador',alt:'Relieve de mármol con un entrenador que corrige la sentadilla de su alumna',d:'Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.',
-    ya:['Mis alumnos: invita con tu código y envía rutinas y planes de nutrición.','Revisión semanal y respuestas de tus alumnos en una bandeja.'],
+  gym:{n:'Nefralis for Gyms',f:'gimnasio',alt:'Fachada de un gimnasio griego de mármol, con un aparato entre cada par de columnas',d:'Registra tu sala y dale a tus socios su muro, sus retos y tus máquinas, en la misma app con la que entrenan.',w:1920,h:564,mh:826,cta:'Quiero registrar mi gimnasio',
+    tya:'Lo que ganan tus socios',ya:['En Ejercicios, solo lo que se puede hacer en su sala.','Un muro con avisos, clases y averías, y quién va hoy.','Retos entre todos o para cada uno, que se cuentan solos.','Una tabla de constancia y los récords de la sala, solo con quien quiera salir.'],
+    tprop:'Lo que ganas tú',nota:'Está en pruebas y llega con la próxima versión de la app.',prop:['Tus máquinas en la app, también las que no están en ningún catálogo.','Tu ficha donde cada persona elige gimnasio, y un cartel con tu código para imprimir.','Un reto al mes con un toque, sin apuntar nada a mano.','Tu gimnasio recomendado en la app y en esta página, cuando comprobamos que es tuyo.'],fig:['maquina','empezar','fuerza','salud']},
+  ent:{n:'Nefralis for Trainers',f:'entrenador',alt:'Escultura de mármol: un maestro talla con maza y cincel a un atleta que sale del bloque de piedra',d:'Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.',w:1344,h:896,mh:764,cta:'Cuéntanos qué te falta',
+    tya:'Lo que hace la app',ya:['Todo tu equipo en una lista: arriba, quien espera algo de ti.','Rutinas, planes de nutrición y revisiones para cada alumno.','Tu insignia de entrenador, en tu perfil y cuando te buscan.'],tprop:'Lo que viene después',nota:'Todavía no existe. Dinos qué harías primero.',
     prop:['Un panel en el ordenador con todos tus alumnos a la vez.','Programas por semanas que envías a varios alumnos de golpe.','Tu nombre y tu logo en las rutinas que mandas.']}
 };
+/* cada una con su idea. Gyms es un edificio: el título encima y la fachada a todo lo ancho; debajo, un friso con una pieza por propuesta.
+   Trainers es el taller de un escultor: el alumno sale de la piedra; debajo, una sola tabla y los tres pasos como tres momentos de la talla */
 function htmlPropuesta(p,h="h1"){
   const lista=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  return `<section class="prop-cab"><picture>${p.f==='entrenador'?'<source media="(max-width:480px)" srcset="assets/luz/entrenador-m.webp" width="860" height="881">':''}<img loading="lazy" src="assets/luz/${p.f}.webp" alt="${p.alt}" width="1536" height="1024" decoding="async"></picture><div class="wrap"><${h}>${p.n}</${h}><p>${p.d}</p><a class="btn btn-pri" href="${TIKTOK_NEF}" target="_blank" rel="noopener">Cuéntanos qué te parece</a></div></section>
-  <section class="wrap prop-dos"><div><h2>Lo que ya tienes en la app</h2>${lista(p.ya)}</div><div><h2>Lo que proponemos</h2><p>Todavía no existe: dinos si te interesa y qué le pedirías.</p>${lista(p.prop)}</div></section>`;
+  return `<section class="prop-cab prop-${p.f}"><picture><source media="(max-width:800px)" srcset="assets/luz/${p.f}-m.webp" width="860" height="${p.mh}"><img loading="lazy" src="assets/luz/${p.f}.webp" alt="${p.alt}" width="${p.w}" height="${p.h}" decoding="async"></picture><div class="wrap"><${h}>${p.n}</${h}><p>${p.d}</p><a class="btn btn-pri" href="${TIKTOK_NEF}" target="_blank" rel="noopener">${p.cta}</a></div></section>
+  `+(p.fig?`<section class="wrap prop-ya"><h2>${p.tya}</h2>${lista(p.ya)}</section>
+  <section class="wrap prop-friso"><div class="cab-dos"><h2>${p.tprop}</h2><p>${p.nota}</p></div><ul>${p.prop.map((x,i)=>`<li><img src="assets/luz/p-${p.fig[i]}.webp" alt="" width="480" height="480" loading="lazy"><span>${x}</span></li>`).join('')}</ul></section>`
+  :`<section class="wrap prop-tabla"><div><h2>${p.tya}</h2>${lista(p.ya)}</div><div><h2>${p.tprop}</h2><p>${p.nota}</p>${lista(p.prop)}</div></section>`);
 }
+/* los tres pasos, como tres momentos de la misma talla: el bloque, el desbaste y la figura acabada */
+const htmlPasosEnt=l=>`<ol class="talla3">${l.map(([t,d],i)=>`<li><img src="assets/luz/talla-${i+1}.webp" alt="" width="560" height="640" loading="lazy"><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 /* la primera pantalla ya viene en el HTML (construir.py la saca de PROPUESTAS): se conserva la misma pieza, sin parpadeo */
 function ponPropuesta(r,html){const v=$('.prop-cab:has(h1)',r);r.innerHTML=html;const n=$('.prop-cab:has(h1)',r);if(v&&n)n.replaceWith(v)}
-alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(r)ponPropuesta(r,htmlPropuesta(PROPUESTAS.gym))};
+/* los gimnasios comprobados: un directorio, una línea por sala. Los datos los escribe otra persona: siempre con esc() */
+const htmlGimnasios=l=>`<section class="wrap gym-dir"><h2>Gimnasios en Nefralis</h2><ul>${l.map(g=>`<li>${g.l?`<img src="${esc(g.l)}" alt="" width="72" height="72" loading="lazy">`:`<span aria-hidden="true">${esc(g.n[0])}</span>`}<div><h3>${esc(g.n)}</h3><p>${esc([g.c,g.h].filter(Boolean).join(' · '))}</p></div>${g.w?`<a class="enlace" href="${esc(g.w)}" target="_blank" rel="noopener nofollow">Su web</a>`:''}</li>`).join('')}</ul></section>`;
+alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(!r)return;ponPropuesta(r,htmlPropuesta(PROPUESTAS.gym));
+  fetch('assets/gimnasios.json').then(x=>x.json()).then(l=>{if(l.length&&!$('.gym-dir',r))$('.prop-cab',r).insertAdjacentHTML('afterend',htmlGimnasios(l))}).catch(()=>{})};
 
 const PLANES_NEF=[
-  ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y las rutinas que te mande tu entrenador.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En diseño','Modo gymbro para entrenar a la vez, tus comidas analizadas con IA, tus propias rutinas, planes personalizados ampliados y Nefralis for Athletes: el gimnasio pensado para tu deporte.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
-  ['Nefralis for Trainers','Propuesta','Para quien lleva a varios alumnos.','14,99 €','#entrenadores','Ver la propuesta','al mes, precio previsto'],
-  ['Nefralis for Gyms','Propuesta','Para quien lleva una sala.','59 €','#gimnasios','Ver la propuesta','al mes por sala, precio previsto']
+  ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad de tu gimnasio.','Gratis','#app','Conocer la app'],
+  ['Nefralis Pro','En pruebas','Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis for Trainers','En pruebas','Todos tus alumnos en una lista, con sus rutinas, su nutrición y sus revisiones, y tu insignia en el perfil. Pro, incluido.','14,99 €','#entrenadores','Ver Trainers','al mes, precio previsto'],
+  ['Nefralis for Gyms','En pruebas','Tu ficha, tus máquinas, tu muro y tus retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.','59 €','#gimnasios','Ver Gyms','al mes por sala, precio previsto']
 ];
 alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
-  r.innerHTML=`<header class="sala"><img loading="lazy" class="pieza" src="assets/luz/historial.webp" srcset="assets/luz/historial-m.webp 800w,assets/luz/historial.webp 1248w" sizes="(max-width:800px) 260px,1248px" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">
+  r.innerHTML=`<header class="sala"><img loading="lazy" class="pieza" src="assets/luz/columnas.webp" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">
    <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div><p>${d}</p><div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="btn ${p==='Gratis'?'btn-pri':'btn-sec'}" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
    <p class="nota">Tu historial es tuyo: si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.</p></section>`};
 
 /* buscador de la web */
 {const _ib3=indiceBusqueda;indiceBusqueda=function(){const l=_ib3();l.unshift(
   {tipo:'Sección',t:'Precios y planes',d:'La app es gratis; Pro, entrenadores y gimnasios, con precio previsto',ir:()=>{location.hash='precios'}},
-  {tipo:'Sección',t:'Nefralis for Gyms',d:'La propuesta para gimnasios',ir:()=>{location.hash='gimnasios'}});return l}}
+  {tipo:'Sección',t:'Nefralis for Gyms',d:'Registra tu sala: muro, retos y tus máquinas en la app',ir:()=>{location.hash='gimnasios'}});return l}}
 
 /* ═════════════ v6.4 · «Necesitan un vistazo» también en la web (dosier §06, ENT-03) ═════════════
    Las mismas tres razones, el mismo orden y las mismas frases que RevisionAlumnos.kt en la app,
