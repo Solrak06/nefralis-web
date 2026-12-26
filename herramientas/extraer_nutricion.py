@@ -14,12 +14,15 @@ for l in leer(APP + '/herramientas/usda/mapa_alimentos.py').splitlines():
     m = re.match(r'\s*\("([a-z0-9_]+)"', l)
     if m: grupo[m.group(1)] = g
 al = []
-for m in re.finditer(r'A\("([a-z0-9_]+)", (\d+), listOf\((.*?)\), ([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+), (\d+), (true|false)\)', leer(J + 'alimentacion/data/TablaAlimentos.kt')):
+# Desde el 26/12/2026 la app ya no lleva TablaAlimentos.kt: usa la base grande, que sale de datos/alimentos.json (la lista de esta web)
+# con herramientas/alimentos/generar_base.py. Aquí solo quedan los umbrales de fuerza; con una app de antes, también la tabla.
+TABLA = J + 'alimentacion/data/TablaAlimentos.kt'
+for m in re.finditer(r'A\("([a-z0-9_]+)", (\d+), listOf\((.*?)\), ([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+), (\d+), (true|false)\)', leer(TABLA) if os.path.exists(TABLA) else ''):
     alias = re.findall(r'"([^"]+)"', m.group(3))
     al.append(dict(id=m.group(1), fdc=int(m.group(2)), n=alias[0], al=alias[1:], k=float(m.group(4)), p=float(m.group(5)),
                    h=float(m.group(6)), g=float(m.group(7)), u=float(m.group(8)), r=m.group(10) == 'true', gr=grupo.get(m.group(1), 'Otros')))
-json.dump(al, open(web + '/datos/alimentos.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-print('alimentos', len(al), sorted(set(a['gr'] for a in al)))
+if al: json.dump(al, open(web + '/datos/alimentos.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+if al: print('alimentos', len(al), sorted(set(a['gr'] for a in al)))
 
 um = {}
 for f in ('data/catalogo/UmbralesEscalones.kt', 'data/catalogo/CatalogoAmpliado.kt'):

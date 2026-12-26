@@ -6,10 +6,10 @@ VISTAS.push('gimnasios','precios');
 const TIKTOK_NEF='https://www.tiktok.com/@nefralis';
 const PROPUESTAS={
   gym:{n:'Nefralis for Gyms',f:'gimnasio',alt:'Fachada de un gimnasio griego de mármol, con un aparato entre cada par de columnas',d:'Registra tu sala y dale a tus socios su muro, sus retos y tus máquinas, en la misma app con la que entrenan.',w:1920,h:564,mh:826,cta:'Quiero registrar mi gimnasio',
-    tya:'Lo que ganan tus socios',ya:['En Ejercicios, solo lo que se puede hacer en su sala.','Un muro con avisos, clases y averías, y quién va hoy.','Retos entre todos o para cada uno, que se cuentan solos.','Una tabla de constancia y los récords de la sala, solo con quien quiera salir.'],
+    tya:'Lo que ganan tus socios',ya:['En Ejercicios, solo lo que se puede hacer en su sala.','Quién está dentro, quién va hoy y a qué horas hay sitio.','Un muro con avisos, clases y averías, y las rutinas de la sala.','Retos entre todos o para cada uno, que se cuentan solos.','Una tabla de constancia y los récords de la sala, solo con quien quiera salir.'],
     tprop:'Lo que ganas tú',nota:'Está en pruebas y llega con la próxima versión de la app.',prop:['Tus máquinas en la app, también las que no están en ningún catálogo.','Tu ficha donde cada persona elige gimnasio, y un cartel con tu código para imprimir.','Un reto al mes con un toque, sin apuntar nada a mano.','Tu gimnasio recomendado en la app y en esta página, cuando comprobamos que es tuyo.'],fig:['maquina','empezar','fuerza','salud']},
   ent:{n:'Nefralis for Trainers',f:'entrenador',alt:'Escultura de mármol: un maestro talla con maza y cincel a un atleta que sale del bloque de piedra',d:'Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.',w:1344,h:896,mh:764,cta:'Cuéntanos qué te falta',
-    tya:'Lo que hace la app',ya:['Todo tu equipo en una lista: arriba, quien espera algo de ti.','Rutinas, planes de nutrición y revisiones para cada alumno.','Tu insignia de entrenador, en tu perfil y cuando te buscan.'],tprop:'Lo que viene después',nota:'Todavía no existe. Dinos qué harías primero.',
+    tya:'Lo que hace la app',ya:['Todo tu equipo en una lista: arriba, quien espera algo de ti.','Rutinas para uno o para varios a la vez, nutrición, revisiones y cómo va de fuerza cada alumno.','Tu insignia de entrenador, en tu perfil y cuando te buscan.'],tprop:'Lo que viene después',nota:'Todavía no existe. Dinos qué harías primero.',
     prop:['Un panel en el ordenador con todos tus alumnos a la vez.','Programas por semanas que envías a varios alumnos de golpe.','Tu nombre y tu logo en las rutinas que mandas.']}
 };
 /* cada una con su idea. Gyms es un edificio: el título encima y la fachada a todo lo ancho; debajo, un friso con una pieza por propuesta.
@@ -32,9 +32,9 @@ alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(!r)return;ponPropuesta(r,htmlPr
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad de tu gimnasio.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En pruebas','Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis Pro','En pruebas','Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes con sus medallas, un informe de qué sube y qué se ha parado, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
   ['Nefralis for Trainers','En pruebas','Todos tus alumnos en una lista, con sus rutinas, su nutrición y sus revisiones, y tu insignia en el perfil. Pro, incluido.','14,99 €','#entrenadores','Ver Trainers','al mes, precio previsto'],
-  ['Nefralis for Gyms','En pruebas','Tu ficha, tus máquinas, tu muro y tus retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.','59 €','#gimnasios','Ver Gyms','al mes por sala, precio previsto']
+  ['Nefralis for Gyms','En pruebas','Tu catálogo, tus rutinas, tu horario y tus noticias, el muro y los retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.','59 €','#gimnasios','Ver Gyms','al mes por sala, precio previsto']
 ];
 alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
   r.innerHTML=`<header class="sala"><img class="pieza" src="assets/luz/columnas.webp" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">

@@ -340,7 +340,7 @@ def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
     d = os.path.join(web, ruta)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf8', newline='\n').write(doc)
-    SITEMAP.append(url)
+    SITEMAP.append(url); HUELLAS[url] = hashlib.sha1(doc[doc.index('<main'):doc.index('</main>')].encode('utf8')).hexdigest()[:10]
 
 def faq(pares):
     """todas las respuestas a la vista: nada plegado"""
@@ -348,6 +348,7 @@ def faq(pares):
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pares]}
     return sec('Preguntas frecuentes', h), ld
+HUELLAS = {}
 ANUNCIO = '<div class="wrap"><div class="anuncio" data-anuncio></div></div>\n'
 for c in ('calorias', 'ejercicios', 'rutinas', 'aprende', 'entrenadores', 'gimnasios', 'planes', 'atletas'):
     if not SOLO: shutil.rmtree(os.path.join(web, c), ignore_errors=True)
@@ -844,7 +845,7 @@ h_ent, ld_ent = faq([
 pagina('entrenadores/', 'entrenadores', 'App para entrenadores personales: tus alumnos y sus series | Nefralis',
        'Nefralis for Trainers: tus alumnos, sus rutinas y su progreso, en un mismo sitio. Lo que hace el modo entrenador de la app y lo que viene después.',
        propuesta('Nefralis for Trainers', 'entrenador', 'Escultura de mármol: un maestro talla con maza y cincel a un atleta que sale del bloque de piedra', 'Para entrenadores personales: tus alumnos, sus rutinas y su progreso, en un mismo sitio.',
-                 ['Todo tu equipo en una lista: arriba, quien espera algo de ti.', 'Rutinas, planes de nutrición y revisiones para cada alumno.', 'Tu insignia de entrenador, en tu perfil y cuando te buscan.'],
+                 ['Todo tu equipo en una lista: arriba, quien espera algo de ti.', 'Rutinas para uno o para varios a la vez, nutrición, revisiones y cómo va de fuerza cada alumno.', 'Tu insignia de entrenador, en tu perfil y cuando te buscan.'],
                  ['Un panel en el ordenador con todos tus alumnos a la vez.', 'Programas por semanas que envías a varios alumnos de golpe.', 'Tu nombre y tu logo en las rutinas que mandas.'], 1344, 896, 764, 'Cuéntanos qué te falta', 'Lo que hace la app', 'Lo que viene después', 'Todavía no existe. Dinos qué harías primero.')
        + ancha('Empieza con el modo entrenador', '<ol class="talla3">' + ''.join(f'<li><img src="{{R}}assets/luz/talla-{i}.webp" alt="" width="560" height="640" loading="lazy"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(ENT_PASOS_S, 1)) + '</ol>', 'El plan llega con la próxima versión de la app.') + h_ent,
        [('Entrenadores', 'entrenadores/')], ld=[ld_ent])
@@ -862,16 +863,16 @@ h_gym, ld_gym = faq([
 pagina('gimnasios/', 'gimnasios', 'App para gimnasios: muro, retos y tus máquinas | Nefralis for Gyms',
        'Registra tu gimnasio en Nefralis: tus socios ven lo que se puede hacer en tu sala y tienen su muro, sus retos y quién va hoy. En pruebas.',
        propuesta('Nefralis for Gyms', 'gimnasio', 'Fachada de un gimnasio griego de mármol, con un aparato entre cada par de columnas', 'Registra tu sala y dale a tus socios su muro, sus retos y tus máquinas, en la misma app con la que entrenan.',
-                 ['En Ejercicios, solo lo que se puede hacer en su sala.', 'Un muro con avisos, clases y averías, y quién va hoy.', 'Retos entre todos o para cada uno, que se cuentan solos.', 'Una tabla de constancia y los récords de la sala, solo con quien quiera salir.'],
+                 ['En Ejercicios, solo lo que se puede hacer en su sala.', 'Quién está dentro, quién va hoy y a qué horas hay sitio.', 'Un muro con avisos, clases y averías, y las rutinas de la sala.', 'Retos entre todos o para cada uno, que se cuentan solos.', 'Una tabla de constancia y los récords de la sala, solo con quien quiera salir.'],
                  ['Tus máquinas en la app, también las que no están en ningún catálogo.', 'Tu ficha donde cada persona elige gimnasio, y un cartel con tu código para imprimir.', 'Un reto al mes con un toque, sin apuntar nada a mano.', 'Tu gimnasio recomendado en la app y en esta página, cuando comprobamos que es tuyo.'], 1920, 564, 826, 'Quiero registrar mi gimnasio', 'Lo que ganan tus socios', 'Lo que ganas tú', 'Está en pruebas y llega con la próxima versión de la app.', ('maquina', 'empezar', 'fuerza', 'salud'))
        + gimnasios_dir() + h_gym, [('Gimnasios', 'gimnasios/')], ld=[ld_gym])
 
 # ─────────── /planes/: lo mismo que #precios (PLANES_NEF en 9zb_ecosistema.js) ───────────
 # Solo información: nada está a la venta. Sin schema Product/Offer, que haría creer que se puede comprar.
 PLANES_S = [('Nefralis', 'La app de hoy', 'Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad de tu gimnasio.', 'Gratis', '', '#app', 'Conocer la app'),
-            ('Nefralis Pro', 'En pruebas', 'Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.', '4,99 €', 'al mes o 39,99 € al año, precio previsto', '', ''),
+            ('Nefralis Pro', 'En pruebas', 'Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes con sus medallas, un informe de qué sube y qué se ha parado, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.', '4,99 €', 'al mes o 39,99 € al año, precio previsto', '', ''),
             ('Nefralis for Trainers', 'En pruebas', 'Todos tus alumnos en una lista, con sus rutinas, su nutrición y sus revisiones, y tu insignia en el perfil. Pro, incluido.', '14,99 €', 'al mes, precio previsto', 'entrenadores/', 'Ver Trainers'),
-            ('Nefralis for Gyms', 'En pruebas', 'Tu ficha, tus máquinas, tu muro y tus retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.', '59 €', 'al mes por sala, precio previsto', 'gimnasios/', 'Ver Gyms')]
+            ('Nefralis for Gyms', 'En pruebas', 'Tu catálogo, tus rutinas, tu horario y tus noticias, el muro y los retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.', '59 €', 'al mes por sala, precio previsto', 'gimnasios/', 'Ver Gyms')]
 h_pla, ld_pla = faq([
     ('¿Cuánto cuesta Nefralis?', 'La app es gratis, con todo lo que hace hoy: registro de sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad. Si más adelante hay planes de pago, lo diremos antes.'),
     ('¿Qué incluirá Nefralis Pro?', 'Entrenar a la vez con tu gymbro, las comidas con IA, Nefralis for Athletes con el plan de gimnasio de tu deporte, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción. Está en pruebas.'),
@@ -942,9 +943,16 @@ open(os.path.join(web, '404.html'), 'w', encoding='utf8', newline='\n').write(_d
 shutil.rmtree(os.path.join(web, '404'))
 
 # ─────────── sitemap y robots ───────────
+# La fecha de cada página es la del último día que cambió lo que dice, no la de hoy: si todas dicen «hoy», los buscadores dejan de creerlas.
 urls = [BASE] + SITEMAP
+_f = os.path.join(web, 'herramientas', 'sitemap_fechas.json')
+_antes = json.load(open(_f, encoding='utf8')) if os.path.exists(_f) else {}
+_s = open(os.path.join(web, 'index.html'), encoding='utf8').read()
+HUELLAS[BASE] = hashlib.sha1(_s[_s.index('<main'):_s.index('</main>')].encode('utf8')).hexdigest()[:10]
+FECHAS = {u: [HUELLAS[u], _antes[u][1] if _antes.get(u, [''])[0] == HUELLAS[u] else HOY] for u in urls}
+json.dump(FECHAS, open(_f, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=0)
 open(os.path.join(web, 'sitemap.xml'), 'w', encoding='utf8', newline='\n').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'<url><loc>{u}</loc><lastmod>{HOY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    ''.join(f'<url><loc>{u}</loc><lastmod>{FECHAS[u][1]}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(web, 'robots.txt'), 'w', encoding='utf8', newline='\n').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 print(len(urls), 'direcciones:', len(AL), 'alimentos,', len(RANKINGS), 'clasificaciones,', len(EJ), 'ejercicios con página y', len(EX), 'en las de material,', len(PL) + len(WEB['pl']), 'rutinas')
