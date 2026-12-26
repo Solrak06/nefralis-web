@@ -49,7 +49,7 @@ Si la web cambia de dirección, cambia `BASE` en `generar_paginas.py` y en `cons
 - Catálogo: `extraer_catalogo.py`. Alimentos y umbrales: `extraer_nutricion.py`, `ampliar_alimentos.py`, `alimentos_mas.py` (USDA SR Legacy).
   Boxeo, plantillas y novedades: `extraer_app.py datos/extra.json`. Todos leen el proyecto Android sin tocarlo.
   Al publicar una versión de la app, solo las versiones: `extraer_app.py datos/extra.json --novedades` (salen de la pestaña Novedades de la app; sin fecha = «Próximamente»).
-- **Platos y alimentos de la web** (de 562 a 2.118): `herramientas/alimentos_platos_*.txt` (alimentos del USDA con su nombre exacto),
+- **Platos y alimentos de la web** (de 562 a 2.118, y 2.158 desde el 26/12): `herramientas/alimentos_platos_*.txt` (alimentos del USDA con su nombre exacto),
   `alimentos_familias.txt` (familias enteras: crudo, asado, frito… El formato lo explica `alimentos_familias.py`),
   `alimentos_recetas.txt` (platos calculados con una receta tipo) y `alimentos_ajustes.txt` (retoques). `ampliar_platos.py` los convierte en
   `datos/alimentos_platos.json`; necesita los CSV del USDA (SR Legacy y FNDDS, dominio público).

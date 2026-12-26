@@ -16,7 +16,6 @@ const EXPL_ORDEN=[
 ];
 /* [grupo, texto corto, pieza] en el orden de un día: lo que más se come, delante */
 const EXPL_GRUPOS=[['Carnes y aves','Carnes','carnes'],['Pescado y marisco','Pescado','pescado'],['Huevos','Huevos','huevos'],['Lácteos','Lácteos','lacteos'],['Cereales, pan y féculas','Pan y cereales','cereales'],['Legumbres','Legumbres','legumbres'],['Verduras','Verduras','verduras'],['Frutas','Frutas','frutas'],['Frutos secos y grasas','Frutos secos','secos'],['Platos caseros','Platos caseros','caseros'],['Cocina del mundo','Cocina del mundo','mundo'],['Comida rápida y preparados','Comida rápida','rapida'],['Dulces y postres','Dulces','dulces'],['Bebidas','Bebidas','bebidas'],['Salsas, especias y otros','Salsas','salsas'],['','Todos','todos']];
-const EXPL_PIEZA=Object.fromEntries(EXPL_GRUPOS.map(([g,,f])=>[g,f]));
 const fx1=n=>(Math.round(n*10)/10).toLocaleString('es-ES',{maximumFractionDigits:1});
 const f0=n=>Math.round(n).toLocaleString("es-ES");
 const mayus1=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -42,7 +41,7 @@ const barraMacros=(p,h,g)=>{const v=[p*4,h*4,g*9],t=v[0]+v[1]+v[2]||1;return `<s
 const BOTON_MAS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 function filaExpl(v){
   const ma=!!v.f,a=ma?NefralisSitio.deMarca(v.f,v.j):v,nom=esc(mayus1(a.n));
-  const n=ma?`<div class="al-n notranslate"><span>${nom}</span><small>${esc(a.ma)}${a.c&&!a.x?` · ${fx1(a.ra)} g`:''}</small></div>`:`<img class="al-i" src="assets/luz/f/${EXPL_PIEZA[a.gr]}.webp" alt="" width="52" height="52" loading="lazy"><a class="al-n" href="calorias/${a.s}/">${nom}</a>`;
+  const n=ma?`<div class="al-n notranslate"><span>${nom}</span><small>${esc(a.ma)}${a.c&&!a.x?` · ${fx1(a.ra)} g`:''}</small></div>`:`<img class="al-i" src="assets/luz/f/${NefralisSitio.piezaDe(a)}.webp" alt="" width="52" height="52" loading="lazy"><a class="al-n" href="calorias/${a.s}/">${nom}</a>`;
   return `<li class="al-f${ma?' al-ma':''}">${n}
     <div class="al-m">${barraMacros(v.p,v.h,v.g)}<span class="al-v" data-c="p">${fx1(v.p)}</span><span class="al-v" data-c="h">${fx1(v.h)}</span><span class="al-v" data-c="g">${fx1(v.g)}</span></div>
     <span class="al-k" data-c="k"><b>${f0(v.k)}</b> kcal</span>
@@ -56,7 +55,7 @@ function pintarGrupos(){
   const l=EXPL.fu==='cad'?(F?F.J.cad.map(x=>[x[0],x[1]]):[]):EXPL_GRUPOS.filter(g=>g[0]).map(g=>[g[0],g[1]]);
   c.innerHTML=`<div class="carril varias" role="group" aria-label="${EXPL.fu==='cad'?'Cadenas':'Grupos de alimentos'}">${l.map(([v,t])=>chipExpl('data-fr',v,t,v===EXPL.gr,EXPL.fu==='cad'?'notranslate':'')).join('')}</div>`;
 }
-const PIE_EXPL={al:()=>'Fuentes: USDA FoodData Central y Open Food Facts',
+const PIE_EXPL={al:()=>'Fuentes: USDA FoodData Central, Open Food Facts y CIQUAL (Anses)',
   cad:()=>{const F=NefralisSitio.MK.F.find(f=>f.que==='cadenas'),c=F&&F.J.cad.find(x=>x[0]===EXPL.gr);return c?`<a href="calorias/${c[4]}/">${c[3]?'La carta completa, con datos de Estados Unidos':'La carta completa y su fuente'}</a>`:'<span>Datos publicados por cada cadena.</span> <span>Nefralis no tiene relación con ellas.</span>'},
   super:()=>'<span>Fuente:</span> <a href="https://es.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> <span>(licencia ODbL). Compruébalo en el envase.</span>'};
 function pintarExpl(){
