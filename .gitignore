@@ -8,6 +8,7 @@ herramientas/*
 !herramientas/pulsar.mjs
 !herramientas/peso.mjs
 !herramientas/generar_paginas.py
+!herramientas/sitemap_fechas.json
 !herramientas/extraer_nutricion.py
 !herramientas/ampliar_alimentos.py
 !herramientas/extraer_aprende.js
