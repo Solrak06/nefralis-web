@@ -32,7 +32,7 @@ alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(!r)return;ponPropuesta(r,htmlPr
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad de tu gimnasio.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En pruebas','Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes con sus medallas, un informe de qué sube y qué se ha parado, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis Pro','En pruebas','Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes con sus medallas, un informe de qué sube y qué se ha parado que cambia tus próximas sesiones con un toque, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
   ['Nefralis for Trainers','En pruebas','Todos tus alumnos en una lista, con sus rutinas, su nutrición y sus revisiones, y tu insignia en el perfil. Pro, incluido.','14,99 €','#entrenadores','Ver Trainers','al mes, precio previsto'],
   ['Nefralis for Gyms','En pruebas','Tu catálogo, tus rutinas, tu horario y tus noticias, el muro y los retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.','59 €','#gimnasios','Ver Gyms','al mes por sala, precio previsto']
 ];
