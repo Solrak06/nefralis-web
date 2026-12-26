@@ -48,7 +48,7 @@ def num(x, d=1):
 n0 = lambda x: num(x, 0)
 
 # ─────────── datos ───────────
-AL = cargar('alimentos.json'); _X = cargar('alimentos_extra.json'); _P = cargar('alimentos_platos.json'); AL += _X['nuevos'] + _P['nuevos']; MICRO = _X['micro'] | _P['micro']; UM = cargar('umbrales.json'); CAT = cargar('catalogo.json'); EXTRA = cargar('extra.json')
+AL = cargar('alimentos.json'); _X = cargar('alimentos_extra.json'); _P = cargar('alimentos_platos.json'); _E = cargar('alimentos_espana.json'); AL += _X['nuevos'] + _P['nuevos'] + _E['nuevos']; MICRO = _X['micro'] | _P['micro'] | _E['micro']; UM = cargar('umbrales.json'); CAT = cargar('catalogo.json'); EXTRA = cargar('extra.json')
 REGRUPO = {'Huevos': 'huevo clara huevo_frito huevo_revuelto',
   'Cereales, pan y féculas': 'avena_cocida pan_centeno tortitas gofre granola tortilla_maiz patata_asada',
   'Verduras': 'coliflor zanahoria_cocida esparragos pimiento_verde espinacas_crudas lechuga_iceberg col remolacha',
@@ -60,11 +60,17 @@ ORDEN_G = ['Carnes y aves', 'Pescado y marisco', 'Huevos', 'Lácteos', 'Cereales
            'Platos caseros', 'Cocina del mundo', 'Comida rápida y preparados', 'Dulces y postres', 'Bebidas', 'Salsas, especias y otros']
 if not os.environ.get('SOLO'): import marcas; marcas.escribir()
 CAD = json.load(open(os.path.join(web, 'assets', 'datos', 'cadenas.json'), encoding='utf8'))   # lo escribe herramientas/marcas.py
+def retoques(i):   # alimentos_ajustes.txt y, encima, lo que se vende aquí (alimentos_espana.txt)
+    x, y = _P['cambios'].get(i, {}), _E['cambios'].get(i, {}); c = x | y
+    for q in ('al+', 'al-'):
+        if q in x or q in y: c[q] = x.get(q, []) + y.get(q, [])
+    c['al+'] = [z for z in c.get('al+', []) if z not in y.get('al-', [])]
+    return c
 usados = set()
 for a in AL:
-    c = _P['cambios'].get(a['id'], {})   # retoques de herramientas/alimentos_ajustes.txt
+    c = retoques(a['id'])
     a['gr'] = c.get('gr') or reg.get(a['id'], 'Platos caseros' if a['gr'] == 'Platos' else a['gr'])
-    for q in ('u', 'ra', 'fdc', 'usda', 'k', 'p', 'h', 'g'):
+    for q in ('u', 'ra', 'fdc', 'usda', 'of', 'k', 'p', 'h', 'g'):
         if q in c: a[q] = c[q]
     a.setdefault('ra', 0)
     # sin pieza ni ración propia: lo que suele servirse de ese grupo
@@ -388,7 +394,7 @@ RANKINGS = [
  ('alimentos-ricos-en-hidratos', 'Alimentos ricos en hidratos', 'Alimentos con más hidratos de carbono por cada 100 g', lambda a: -a['h'], lambda a: a['h'] > 0, None,
   'Ordenados por gramos de hidratos de carbono en 100 g.'),
 ]
-FUENTE = 'Valores por 100 g de alimento tal y como se come. Fuente: USDA FoodData Central, conjuntos SR Legacy y FNDDS (dominio público). Las recetas caseras se calculan con una receta tipo y son orientativas.'
+FUENTE = 'Valores por 100 g de alimento tal y como se come. Fuente: USDA FoodData Central, conjuntos SR Legacy y FNDDS (dominio público). Los embutidos, yogures, dulces y conservas de aquí son la mediana de lo que se vende en España, según Open Food Facts (licencia ODbL). Las recetas caseras se calculan con una receta tipo y son orientativas.'
 
 # % de la ingesta de referencia de un adulto (Reglamento UE 1169/2011, anexo XIII; fibra: 25 g/día, EFSA)
 VR = {'fi': 25, 'az': 90, 'sat': 20, 'pot': 2000, 'ca': 800, 'fe': 14, 'mg': 375, 'vc': 80, 'sal': 6}
@@ -473,7 +479,7 @@ for a in AL:
             f'<div class="s-nutri">{macros(p, h, g, a["n"])}<div class="s-mac">' + ''.join(f'<div class="{c}"><b>{num(v)} g</b><span>{t}</span><small>{n0(pct[q])} % <span>de las calorías</span></small></div>' for c, v, t, q in (('p', p, 'Proteína', 'proteína'), ('h', h, 'Hidratos', 'hidratos'), ('g', g, 'Grasa', 'grasa'))) + '</div>'
             f'<div class="s-prosa"><p><b>{e(N)}</b> es {densidad(k)} y {prot_txt}: <b>{num(pk)} g de proteína por cada 100 kcal</b>. La mayor parte de su energía viene de {"la" if domina != "hidratos" else "los"} {domina} ({n0(pct[domina])} %).</p></div></div>')
       + sec(f'Calorías de {e(a["n"])} según la cantidad', tabla('<th>Cantidad</th><th>kcal</th><th>Proteína</th><th>Hidratos</th><th>Grasa</th>', cant_filas)
-            + f'<p class="nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else f"""Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> ({"FNDDS" if a["fdc"] > 2000000 else "SR Legacy"}, dominio público)."""}</p>'))
+            + f'<p class="nota">{"Valores orientativos calculados con una receta tipo a partir de sus ingredientes (datos del USDA): cada casa lo prepara a su manera." if a["r"] else "Calorías y macros: la mediana de lo que se vende en España, según Open Food Facts (licencia ODbL). Fibra, azúcares, grasas saturadas y sal: tablas del USDA y de la Anses." if a.get("of") else f"""Valores del alimento tal y como se come. Fuente: <a href="https://fdc.nal.usda.gov/food-details/{a["fdc"]}/nutrients" rel="nofollow noopener" target="_blank">USDA FoodData Central, n.º {a["fdc"]}</a> ({"FNDDS" if a["fdc"] > 2000000 else "SR Legacy"}, dominio público)."""}</p>'))
       + receta + mas + quemar + ANUNCIO
       + sec(f'{e(a["gr"])}: comparativa', tabla_al(cerca, yo=a) + enlaces([(f'calorias/#{slug(a["gr"])}', f'{a["gr"]} ({len(grupo)})')]),
             f'Por 100 g, de menos a más calorías. Ocupa el puesto {pos} de {len(grupo)}.')
@@ -517,7 +523,7 @@ for i, (cid, cn, cf, us, cs) in enumerate(CAD['cad']):
            [('Calorías', 'calorias/'), (cn, f'calorias/{cs}/')])
 
 fq, fld = faq([
- ('¿De dónde salen los datos?', 'Los alimentos, de USDA FoodData Central (conjuntos SR Legacy y FNDDS), la base de datos pública del Departamento de Agricultura de Estados Unidos. Los de restaurantes, de la información nutricional que publica cada cadena. Los de supermercado, de Open Food Facts, una base abierta que rellenan sus usuarios. Las recetas caseras se calculan sumando sus ingredientes y son orientativas.'),
+ ('¿De dónde salen los datos?', 'Los alimentos, de USDA FoodData Central (conjuntos SR Legacy y FNDDS), la base de datos pública del Departamento de Agricultura de Estados Unidos. Los embutidos, yogures, dulces y conservas de aquí son la mediana de lo que se vende en España, según Open Food Facts (licencia ODbL). Los de restaurantes, de la información nutricional que publica cada cadena. Los de supermercado, de Open Food Facts, una base abierta que rellenan sus usuarios. Las recetas caseras se calculan sumando sus ingredientes y son orientativas.'),
  ('¿Los valores son en crudo o cocinado?', 'Del alimento tal y como se come: el arroz, la pasta, la carne o las legumbres aparecen ya cocinados, porque es lo que pesas en el plato.'),
  ('¿Cómo se calculan mis calorías diarias?', 'Con la fórmula de Mifflin-St Jeor para el metabolismo basal, multiplicada por tu nivel de actividad. Para perder peso se resta un 15 % y para ganar se suma un 10 %. Es una estimación de partida: ajústala según cómo cambie tu peso.'),
  ('¿Necesito cuenta?', 'No. Todo funciona sin registrarte y lo que apuntas se queda en tu navegador. Si quieres llevar tus comidas cada día, con foto y con tu historial, eso lo hace la app.')])

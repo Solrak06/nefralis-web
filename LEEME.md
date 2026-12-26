@@ -53,6 +53,9 @@ Si la web cambia de dirección, cambia `BASE` en `generar_paginas.py` y en `cons
   `alimentos_familias.txt` (familias enteras: crudo, asado, frito… El formato lo explica `alimentos_familias.py`),
   `alimentos_recetas.txt` (platos calculados con una receta tipo) y `alimentos_ajustes.txt` (retoques). `ampliar_platos.py` los convierte en
   `datos/alimentos_platos.json`; necesita los CSV del USDA (SR Legacy y FNDDS, dominio público).
+- **Lo que se vende en España** (26/12/2026: 40 altas y 48 corregidos; 2.158 en total): `herramientas/alimentos_espana.txt` → `ampliar_espana.py` →
+  `datos/alimentos_espana.json`. Calorías y macros son la mediana de `datos/super.json` (Open Food Facts, ODbL: hay que citarlo, y la página de cada uno lo hace).
+  Después: `i18n_construir.py` de los cinco idiomas, `construir.py`, `generar_paginas.py` y, en la app, `herramientas/alimentos/generar_base.py`.
   **Ojo con el portugués:** las columnas `pt` de esos `.txt` están en portugués europeo y `herramientas/i18n/nombres_platos.json` ya está pasado a
   brasileño a mano. Si se regenera, hay que volver a pasarlo. Para un nombre suelto es mejor tocar `datos/alimentos_platos.json` y apuntarlo en `alimentos_ajustes.txt`.
 - **Restaurantes y supermercado** (Calorías): tres pasos, siempre en este orden.

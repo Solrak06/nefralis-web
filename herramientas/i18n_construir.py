@@ -47,7 +47,7 @@ for _c in _fr['f']: pon(_c[0]); pon(_c[2] if len(_c) > 2 else None)
 # alimentos: nombre y grupo, tal cual y con mayúscula (la web los enseña de las dos formas)
 al = json.load(open(os.path.join(web, 'datos', 'alimentos.json'), encoding='utf8'))
 ax = json.load(open(os.path.join(web, 'datos', 'alimentos_extra.json'), encoding='utf8'))
-ax['nuevos'] = ax.get('nuevos', []) + json.load(open(os.path.join(web, 'datos', 'alimentos_platos.json'), encoding='utf8'))['nuevos']
+ax['nuevos'] = ax.get('nuevos', []) + json.load(open(os.path.join(web, 'datos', 'alimentos_platos.json'), encoding='utf8'))['nuevos'] + json.load(open(os.path.join(web, 'datos', 'alimentos_espana.json'), encoding='utf8'))['nuevos']
 USDA = {}
 for a in al + ax.get('nuevos', []):
     for n in (a['n'], a['n'][:1].upper() + a['n'][1:]): pon(n)

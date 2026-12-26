@@ -56,7 +56,7 @@ function pintarGrupos(){
   const l=EXPL.fu==='cad'?(F?F.J.cad.map(x=>[x[0],x[1]]):[]):EXPL_GRUPOS.filter(g=>g[0]).map(g=>[g[0],g[1]]);
   c.innerHTML=`<div class="carril varias" role="group" aria-label="${EXPL.fu==='cad'?'Cadenas':'Grupos de alimentos'}">${l.map(([v,t])=>chipExpl('data-fr',v,t,v===EXPL.gr,EXPL.fu==='cad'?'notranslate':'')).join('')}</div>`;
 }
-const PIE_EXPL={al:()=>'Fuente: USDA FoodData Central',
+const PIE_EXPL={al:()=>'Fuentes: USDA FoodData Central y Open Food Facts',
   cad:()=>{const F=NefralisSitio.MK.F.find(f=>f.que==='cadenas'),c=F&&F.J.cad.find(x=>x[0]===EXPL.gr);return c?`<a href="calorias/${c[4]}/">${c[3]?'La carta completa, con datos de Estados Unidos':'La carta completa y su fuente'}</a>`:'<span>Datos publicados por cada cadena.</span> <span>Nefralis no tiene relación con ellas.</span>'},
   super:()=>'<span>Fuente:</span> <a href="https://es.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> <span>(licencia ODbL). Compruébalo en el envase.</span>'};
 function pintarExpl(){

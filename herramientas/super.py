@@ -116,7 +116,7 @@ def limpiar(ent):
         if aqui_: voc.update(set(ps))
         D.append((mk, nk, n, k, p, h, g, ra, cat, s, c, ps, aqui_))
     ES = set()                      # vocabulario: palabras de nuestros alimentos y de las marcas de aquí que se repiten
-    for f in ('alimentos.json', 'alimentos_extra.json', 'alimentos_platos.json'):
+    for f in ('alimentos.json', 'alimentos_extra.json', 'alimentos_platos.json', 'alimentos_espana.json'):
         x = json.load(open(os.path.join(web, 'datos', f), encoding='utf8')); x = x if isinstance(x, list) else x['nuevos']
         for a in x: ES |= {w for w in clave(' '.join([a['n'], *a.get('al', [])])).split() if len(w) > 2}
     ES |= {w for w, v in voc.items() if v >= 4}; ES -= AJENAS; M = {}
