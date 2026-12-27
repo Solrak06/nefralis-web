@@ -79,9 +79,10 @@ function enviarRutina(r){
     <div class="env-ops"><button class="btn btn-pri" type="button" data-e="wa">WhatsApp</button><button class="btn btn-sec" type="button" data-e="enlace">Copiar enlace</button><button class="btn btn-sec" type="button" data-e="imagen">Imagen</button><button class="btn btn-sec" type="button" data-e="papel">Imprimir</button></div>
     <div class="campo"><label for="enlNota">Una nota para quien la reciba (opcional)</label><textarea class="input" id="enlNota" maxlength="200" rows="2" placeholder="Descansa 2 min en los básicos"></textarea></div>
     <div class="campo"><label for="enlAutor">Tu nombre (opcional)</label><input id="enlAutor" maxlength="40" autocomplete="nickname" value="${esc(autorPrevio)}"></div>
-    <p class="nota">Quien la abra ve los ejercicios y puede copiarla. Tus pesos y tu cuenta no van.</p>`});
+    <p class="nota">Quien la abra ve los ejercicios y puede copiarla. Tus pesos y tu cuenta no van.</p><button class="link-btn" type="button" data-e="archivo">Guardar como archivo</button>`});
   const url=()=>{const a=$('#enlAutor',c).value,n=$('#enlNota',c).value;guardarLS(claveAutorEnlace(),ENL_TXT(a,40));return urlEnlace(paqueteEnlace(r,a,n))};
   c.onclick=async e=>{const k=e.target.closest('[data-e]')?.dataset.e;if(!k)return;
+    if(k==='archivo'){cerrarDialogo();exportarRutina(r);return}
     if(k==='papel'){const n=$('#enlNota',c).value;cerrarDialogo();imprimirRutina(r,ENL_TXT(n,200));return}
     if(k==='imagen'){cerrarDialogo();toast('Preparando la imagen…');tarjetaRutina(r).then(cv=>compartirImagen(cv,'nefralis-rutina.png'));return}
     /* la ventana se abre antes de esperar al enlace: si no, el navegador la toma por una emergente y la bloquea */

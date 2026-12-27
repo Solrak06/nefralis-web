@@ -7,13 +7,13 @@ Claves (textos en español):
   - los textos de datos/*.json (catálogo, alimentos, Aprende, frases, boxeo…) y los módulos que se pintan desde datos.
 Traducciones, por orden de preferencia:
   1. herramientas/i18n/traducciones/<idioma>.json, las propias de la web (manda sobre la app si la misma clave está en las dos);
-  2. el diccionario de la app (AndroidStudioProjects/Nefralis/app/src/main/assets/i18n/datos_<idioma>.tsv), solo lectura.
+  2. el diccionario de la app (AndroidStudioProjects/Nefralis/herramientas/i18n/tablas/datos_<idioma>.tsv), solo lectura.
 Lo que falta queda en herramientas/i18n/pendiente_<idioma>.json para traducirlo.
 """
 import os, json, re, glob, sys
 d = os.path.dirname(os.path.abspath(__file__))
 web = os.path.dirname(d)
-APP = r'C:/Users/lanza/AndroidStudioProjects/Nefralis/app/src/main/assets/i18n/datos_{}.tsv'
+APP = r'C:/Users/lanza/AndroidStudioProjects/Nefralis/herramientas/i18n/tablas/datos_{}.tsv'
 IDIOMAS = [x for x in sys.argv[1:] if len(x) == 2] or ['en', 'pt', 'fr', 'it', 'de']   # con argumentos, solo esos (se pueden lanzar a la vez)
 NUM = re.compile(r'\d+(?:[.,]\d+)*')
 LETRA = re.compile(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]')
@@ -99,7 +99,7 @@ for _k in EXTRA_CLAVES: claves.setdefault(_k, 1)
 def tsv(lang):
     t = {}
     p = APP.format(lang)
-    if not os.path.exists(p): return t
+    if not os.path.exists(p): sys.exit('Falta el diccionario de la app: ' + p + '. Sin él se perderían traducciones; no se ha escrito nada.')
     for line in open(p, encoding='utf8'):
         c = line.rstrip('\n').split('\t')
         if len(c) >= 3 and c[0] == 'E': t[norm(c[1])] = c[2]

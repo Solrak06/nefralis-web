@@ -160,7 +160,7 @@ function htmlPatrones(){
   const pf=a=>/^https:\/\//.test(a.fotoPerfilUrl||'')?`<img src="${esc(a.fotoPerfilUrl)}" alt="" referrerpolicy="no-referrer">`:esc((String(a.nombre||'?').trim()[0]||'?').toUpperCase());
   return `<div class="rev-caja pat-caja">
     <div class="rev-cab"><h2 class="sub">Cambios que se repiten · ${REVISION.patrones.length}</h2></div>
-    <p class="pat-int">Ejercicios que tus alumnos cambian o encuentran ocupados una y otra vez. Antes de suponer nada, pregúntales.</p>
+    <p class="pat-int">Ejercicios que tus alumnos cambian o encuentran ocupados a menudo.</p>
     <ul class="resp-lista">${REVISION.patrones.map(p=>`<li class="resp-f"><span class="pf" translate="no">${pf(p)}</span><div class="resp-t"><b translate="no">${esc(p.nombre)}</b>
       ${p.cambios.slice(0,3).map(c=>`<p class="pat-l">Cambió <b>${esc(c.de)}</b> por <b>${esc(c.a)}</b> en ${c.veces} sesiones</p>`).join('')}
       ${p.ocupados.slice(0,3).map(o=>`<p class="pat-l pat-o">${esc(o.e)} estaba ocupado en ${o.veces} sesiones</p>`).join('')}
@@ -226,7 +226,7 @@ function htmlPedirRevision(l,demo){
   const f=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   const pend=l.find(r=>!(Number(r.respondidaEn)>0)&&!(Number(r.omitidaEn)>0));
   return `<section class="revp-pedir"><h2 class="sub">Pedirle una revisión de la semana</h2>
-    <p class="tenue">La verá la próxima vez que abra la app, donde ya te lee: no le suena ni le tapa nada. Con la versión que estamos probando, le llega con su semana precargada para corregirla y puede omitirla sin penalización.</p>
+    <p class="tenue">La verá al abrir la app, con su semana ya puesta. Puede saltársela.</p>
     ${pend?`<p class="revp-aviso">Tiene una sin contestar del ${esc(f(Number(pend.enviadaEn)||0))}. Si mandas otra, verá las dos.</p>`:''}
     ${REVP_PREG.map((q,i)=>`<label class="campo"><span class="etq">Pregunta ${i+1}</span><textarea class="input" rows="2" maxlength="120" data-revp-q>${esc(q)}</textarea></label>`).join('')}
     <label class="revp-esc"><input type="checkbox" data-revp-escala> Añadir una escala del 1 al 5</label>

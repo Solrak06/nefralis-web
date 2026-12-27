@@ -116,7 +116,7 @@ ejercicio | pilates | w_pil_
 ejercicio | yoga | w_yoga_
 ejercicio | saco de arena | w_giro_saco
 ejercicio | foam roller | w_rodillo_
-ejercicio | gemelos sin material | w_gemelos_
+ejercicio | gemelos sin material | gemelos_bw
 ejercicio | suelo pélvico | w_suelo_pelvico
 rutina | yoga | plan:Yoga para empezar
 rutina | yoga para dormir | plan:Yoga antes de dormir

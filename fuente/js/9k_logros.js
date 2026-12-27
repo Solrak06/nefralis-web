@@ -41,7 +41,7 @@ function fijarObjetivo(id){
   const e=CATID[id],act=mejor1RM(id);
   const c=abrirDialogo({titulo:'Objetivo de fuerza',cuerpo:`<p class="tenue">${esc(e.n)}. Tu mejor 1RM estimado: <b>${act?fmt(act)+' kg':'sin registros todavía'}</b>.</p>
     <div class="campo"><label for="objKg">Quiero llegar a (1RM, kg)</label><input id="objKg" type="number" inputmode="decimal" step="2.5" value="${act?redondear(act*1.1):''}" placeholder="100"></div>
-    <p class="nota">Un objetivo realista suele estar entre un 5 y un 15 % por encima de tu marca para los próximos dos o tres meses. La estimación de plazo usa tu ritmo de las últimas ocho semanas.</p>`,
+    <p class="nota">Para dos o tres meses, lo realista es entre un 5 y un 15 % más que tu marca.</p>`,
     pie:`<button class="btn btn-pri btn-peq" type="button" id="objOk">Fijar objetivo</button>`});
   $('#objOk',c).onclick=()=>{const kg=+$('#objKg',c).value;if(!(kg>0)){toast('Escribe un peso');return}E.objetivos=(E.objetivos||[]).filter(o=>o.id!==id);E.objetivos.push({id,kg,creado:Date.now()});guardar();cerrarDialogo();toast('Objetivo fijado');refrescarTodo()};
 }

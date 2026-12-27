@@ -155,7 +155,7 @@ function pintarEditor({r,nueva}){
         <label class="sr" for="r-${x.u}">Repeticiones</label><select class="mini" id="r-${x.u}" data-c="reps">${ops.map(o=>`<option value="${o[0]}-${o[1]}" ${o[0]===x.reps[0]&&o[1]===x.reps[1]?'selected':''}>${o[0]===o[1]?o[0]:o[0]+'–'+o[1]}${x.seg?' s':''}</option>`).join('')}</select>${x.seg?'':'<span>reps</span>'}
         ${novato?'':`<label class="sr" for="i-${x.u}">RIR</label><select class="mini" id="i-${x.u}" data-c="rir">${RIR_OP.map(o=>`<option ${o===x.rir?'selected':''}>${o}</option>`).join('')}</select><span>RIR</span>`}
         <label class="sr" for="d-${x.u}">Descanso</label><select class="mini" id="d-${x.u}" data-c="desc">${(DESC_OP.includes(x.desc)||!x.desc?DESC_OP:[...DESC_OP,x.desc].sort((p,q)=>p-q)).map(o=>`<option value="${o}" ${o===x.desc?'selected':''}>${tDesc(o)}</option>`).join('')}</select><span>descanso</span>
-       </div><label class="sr" for="ind-${x.u}">Indicación</label><input class="indicacion" id="ind-${x.u}" data-c="ind" value="${esc(enCampo(x.ind||''))}" maxlength="80" placeholder="Añadir nota: agarre, tempo, pausa…"></div>
+       </div><label class="sr" for="ind-${x.u}">Indicación</label><input class="indicacion" id="ind-${x.u}" data-c="ind" value="${esc(enCampo(x.ind||''))}" maxlength="80" placeholder="+ Nota"></div>
       <div class="ej-acc">
        <button class="ej-txt" type="button" data-a="swap" aria-label="${esc('Cambiar '+e.n)}">Cambiar</button><button class="ej-txt" type="button" data-a="del" aria-label="${esc('Quitar '+e.n)}">Quitar</button>
        <button class="icon-btn peq" type="button" data-a="up" aria-label="Subir" ${i===0?'disabled':''}>${svg('arriba',2)}</button>
@@ -177,13 +177,13 @@ function pintarEditor({r,nueva}){
        <div class="dia-cab"><label class="sr" for="dn-${d.id}">Nombre del día</label><input id="dn-${d.id}" data-c="dnombre" value="${esc(enCampo(d.nombre))}" maxlength="30">
         <span class="meta"><label class="sr" for="ds-${d.id}">Día de la semana</label><select id="ds-${d.id}" data-c="dsem"><option value="">Sin día</option>${DIAS_LARGO.map((n,i)=>`<option value="${i}" ${d.dia===i?'selected':''}>${n}</option>`).join('')}</select>
         ${d.tiempos?'<span class="pill opc">Por tiempos</span>':''}<span class="num">≈ ${a.mins[di]} min</span>${d.tiempos?'':`<span class="num">${d.ejs.reduce((s,x)=>s+x.series,0)} series</span>`}${r.dias.length>1?`<span class="dia-orden"><button class="icon-btn peq" type="button" data-a="diaUp" aria-label="Subir «${esc(d.nombre)}»" title="Subir el día" ${di===0?'disabled':''}>${svg('arriba',2)}</button><button class="icon-btn peq" type="button" data-a="diaDown" aria-label="Bajar «${esc(d.nombre)}»" title="Bajar el día" ${di===r.dias.length-1?'disabled':''}>${svg('abajo',2)}</button><button class="icon-btn peq" type="button" data-a="delDia" aria-label="Quitar «${esc(d.nombre)}»" title="Quitar el día">${svg('borrar',2)}</button></span>`:''}</span></div>
-       <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(enCampo(d.nota||''))}" maxlength="200" placeholder="Nota del día">
+       <label class="sr" for="dno-${d.id}">Nota del día</label><input class="nota-dia" id="dno-${d.id}" data-c="dnota" value="${esc(enCampo(d.nota||''))}" maxlength="200" placeholder="+ Nota del día">
        <div class="ejs">${d.ejs.map((x,i)=>filaEj(x,i,d)).join('')||'<p class="tenue" style="padding:16px">Sin ejercicios. Añade el primero.</p>'}</div>
        <div class="dia-pie"><button class="btn btn-sec btn-peq" type="button" data-a="add">${svg('mas',2)}Añadir ejercicio</button>
         <div class="fila-btns">${d.ejs.some(x=>x.slot)?'<button class="link-btn" type="button" data-a="variar" title="Cambia cada ejercicio por otro del mismo patrón">Variar ejercicios</button>':''}${botonPegarAqui(d)}<button class="link-btn" type="button" data-a="copiarDia">Copiar día</button><button class="link-btn" type="button" data-a="dupDia">Duplicar día</button></div></div>
       </div>`).join('')}
      <div class="fila-btns">${botonPegarDia(r)}<button class="btn btn-sec" type="button" data-a="addDia" ${r.dias.length>=7?'disabled':''}>${svg('mas',2)}Añadir día</button><button class="btn btn-sec" type="button" data-a="addDiaT" ${r.dias.length>=7?'disabled':''}>${svg('reloj',2)}Añadir día por tiempos</button></div>
-     <p class="nota">Arrastra para reordenar, también entre días.${soloTiempos?'':(novato?'':' RIR son las repeticiones que te guardas antes de no poder más.')+' El eslabón une dos ejercicios seguidos, sin descanso (superserie).'}</p>
+     <p class="nota">Arrastra para reordenar.${soloTiempos?'':' El eslabón une dos ejercicios en superserie.'}</p>
     </div>
     <aside class="analisis" aria-label="Análisis de la rutina">
      <div class="an-parte"><span class="sub">Tu semana</span>
@@ -312,7 +312,7 @@ function pintarMis(){
      ${avisoPlantilla(r)}${origenEnlace(r)}
      <div class="dias-l">${r.dias.map(d=>`<button type="button" data-a="empezar" data-d="${d.id}"><span>${esc(d.nombre)}<small>${d.dia!=null?DIAS_LARGO[d.dia]+', ':''}${d.ejs.length} ejercicios</small></span><em>Entrenar</em></button>`).join('')}</div>
      <ul class="rut-datos">${r.cfg?.objetivo&&!r.origen?`<li>${OBJETIVOS[r.cfg.objetivo].n}</li>`:''}<li><b>${a.series}</b> series por semana</li><li><b>≈ ${a.media}</b> min por sesión</li><li>${ss.length?`<b>${ss.length}</b> ${ss.length===1?'sesión hecha':'sesiones hechas'}`:'Sin estrenar todavía'}</li>${u?`<li>Última: ${new Date(u.fin).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</li>`:''}${r.meso?.inicio&&semanaMeso(r)<5?`<li>Bloque: semana ${semanaMeso(r)+1}</li>`:''}</ul>
-     <div class="rut-acc"><button class="btn btn-pri" type="button" data-a="app">Pasar a la app</button><button class="btn btn-sec" type="button" data-a="editar">Editar</button>${[['enviar','Compartir'],['exportar','Exportar'],['copiarRut','Copiar'],['duplicar','Duplicar'],['borrar','Eliminar']].map(([k,n])=>`<button class="discreto" type="button" data-a="${k}">${n}</button>`).join('')}</div>
+     <div class="rut-acc"><button class="btn btn-pri" type="button" data-a="app">Pasar a la app</button><button class="btn btn-sec" type="button" data-a="editar">Editar</button>${[['enviar','Compartir'],['duplicar','Duplicar'],['borrar','Eliminar']].map(([k,n])=>`<button class="discreto" type="button" data-a="${k}">${n}</button>`).join('')}</div>
     </div></article>`}).join('')}</div>`;
   pintarEstadoGuardado();
   RC().onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -328,8 +328,6 @@ function pintarMis(){
     if(a==='empezar')empezarSesion(r,b.dataset.d);
     if(a==='duplicar'){const c=JSON.parse(JSON.stringify(r));c.id=uid();c.nombre+=' (copia)';c.creada=Date.now();c.dias.forEach(d=>{d.id=uid();d.ejs.forEach(x=>x.u=uid())});E.rutinas.push(c);guardar();pintarMis();toast('Rutina duplicada')}
     if(a==='borrar')confirmar('Eliminar rutina',`Se elimina “${esc(r.nombre)}”. Las sesiones que ya registraste se quedan en el historial.`,()=>{E.rutinas=E.rutinas.filter(x=>x!==r);if(E.activa===r.id)E.activa=E.rutinas[0]?.id||null;guardar();pintarMis();toast('Rutina eliminada')});
-    if(a==='copiarRut'){copiarAlClip('rutina',r,r.nombre);return}
-    if(a==='exportar')exportarRutina(r);
     if(a==='app')pasarAApp(r);
     if(a==='enviar'){enviarRutina(r);return}
   };
@@ -345,8 +343,7 @@ function rutinaATexto(r){
 }
 function exportarRutina(r){
   const nombre=norm(r.nombre).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rutina';
-  const c=abrirDialogo({titulo:'Exportar rutina',cuerpo:`<p class="tenue">Elige el formato. El texto sirve para pasarla a la app o compartirla; el archivo .json se puede volver a importar aquí.</p>
-    <pre class="codigo">${esc(rutinaATexto(r))}</pre>`,
+  const c=abrirDialogo({titulo:'Exportar rutina',cuerpo:`<pre class="codigo">${esc(rutinaATexto(r))}</pre>`,
     pie:`<button class="btn btn-sec btn-peq" type="button" data-x="app">${svg('copiar',2)}Para la app</button><button class="btn btn-sec btn-peq" type="button" data-x="copiar">${svg('copiar',2)}Copiar texto</button><button class="btn btn-sec btn-peq" type="button" data-x="txt">${svg('descargar',2)}.txt</button><button class="btn btn-pri btn-peq" type="button" data-x="json">${svg('descargar',2)}.json</button>`});
   c.onclick=e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;
     if(x==='app'){pasarAApp(r);return}

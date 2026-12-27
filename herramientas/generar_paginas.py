@@ -769,9 +769,9 @@ fq, fld = faq([
  ('¿Tengo que probar mi 1RM real?', 'No hace falta. Estimarlo con una serie de 3 a 6 repeticiones es más seguro y suficiente para programar.')])
 pagina('ejercicios/calculadora-1rm/', 'ejercicios', 'Calculadora de 1RM: repetición máxima y porcentajes | Nefralis',
        'Calcula tu 1RM (repetición máxima) a partir del peso y las repeticiones con las fórmulas de Epley y Brzycki, y la tabla de porcentajes para programar tus series.',
-       cab('Calculadora de <em>1RM</em>', 'Escribe el peso y las repeticiones de tu mejor serie y obtén tu repetición máxima estimada y los kilos de cada porcentaje.', '<div data-w="rm"></div>',
-           enlaces([('ejercicios/', '¿En qué nivel estoy?'), ('ejercicios/press-banca-con-barra/', 'Niveles de press banca'), ('ejercicios/sentadilla-con-barra/', 'Niveles de sentadilla')]), pz=pieza('entrenar'), junto=
-         sec('Cómo usar tu 1RM', '<div class="s-prosa"><p><b>Fuerza:</b> series de 1 a 5 repeticiones entre el 85 y el 95 % de tu 1RM, con descansos largos.</p><p><b>Músculo:</b> series de 6 a 12 repeticiones entre el 65 y el 85 %, cerca del fallo.</p><p><b>Resistencia:</b> más de 12 repeticiones por debajo del 65 %.</p><p>Vuelve a calcularlo cada pocas semanas: si con el mismo peso haces más repeticiones, tu 1RM ha subido.</p></div>'))
+       cab('Calculadora de <em>1RM</em>', 'Escribe tu mejor serie y te sale tu máximo, con los kilos de cada porcentaje.', '<div data-w="rm"></div>',
+           pz=pieza('entrenar'), junto=
+         sec('Cómo usar tu 1RM', '<div class="s-prosa"><p><b>Fuerza:</b> series de 1 a 5 repeticiones entre el 85 y el 95 % de tu 1RM, con descansos largos.</p><p><b>Músculo:</b> series de 6 a 12 repeticiones entre el 65 y el 85 %, cerca del fallo.</p><p><b>Resistencia:</b> más de 12 repeticiones por debajo del 65 %.</p><p>Vuelve a calcularlo cada pocas semanas: si con el mismo peso haces más repeticiones, tu 1RM ha subido.</p></div>') + enlaces([('ejercicios/', '¿En qué nivel estoy?'), ('ejercicios/press-banca-con-barra/', 'Niveles de press banca'), ('ejercicios/sentadilla-con-barra/', 'Niveles de sentadilla')]))
        + ANUNCIO + fq,
        [('Ejercicios', 'ejercicios/'), ('Calculadora de 1RM', 'ejercicios/calculadora-1rm/')], [fld])
 fq, fld = faq([
@@ -781,9 +781,9 @@ fq, fld = faq([
  ('¿Y los hidratos y la grasa?', 'La grasa, alrededor del 25 % de las calorías, con un mínimo de 0,6 g por kilo. Los hidratos, el resto.')])
 pagina('calorias/calculadora-calorias-diarias/', 'calorias', 'Calculadora de calorías diarias y macros | Nefralis',
        'Calcula cuántas calorías necesitas al día para perder, mantener o ganar peso, y tu reparto de proteína, hidratos y grasa. Fórmula de Mifflin-St Jeor. Sin cuenta.',
-       cab('Calorías diarias y <em>macros</em>', 'Tu gasto diario, las calorías de tu objetivo y cuánta proteína, hidratos y grasa te tocan. Después, suma tus comidas en el analizador.', '<div data-w="necesidades"></div>',
-           enlaces([('calorias/', 'Analizar una comida'), ('calorias/alimentos-con-mas-proteina-por-caloria/', 'Más proteína por caloría')]), pz=pieza('bodegon'), junto=
-         sec('Cómo se calcula', '<div class="s-prosa"><p><b>Metabolismo basal (Mifflin-St Jeor):</b> 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad, más 5 en hombres o menos 161 en mujeres.</p><p><b>Gasto diario:</b> el basal multiplicado por tu actividad: 1,2 sedentario, 1,375 ligero, 1,55 moderado, 1,725 alto y 1,9 muy alto.</p><p><b>Objetivo:</b> un 15 % menos para perder y un 10 % más para ganar.</p><p>Es un punto de partida. Pésate varios días por semana y, si en 2-3 semanas el peso no se mueve como esperas, sube o baja 100-200 kcal.</p></div>'))
+       cab('Calorías diarias y <em>macros</em>', 'Cuánto gastas al día y cuánta proteína, hidratos y grasa te tocan.', '<div data-w="necesidades"></div>',
+           pz=pieza('bodegon'), junto=
+         sec('Cómo se calcula', '<div class="s-prosa"><p><b>Metabolismo basal (Mifflin-St Jeor):</b> 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad, más 5 en hombres o menos 161 en mujeres.</p><p><b>Gasto diario:</b> el basal multiplicado por tu actividad: 1,2 sedentario, 1,375 ligero, 1,55 moderado, 1,725 alto y 1,9 muy alto.</p><p><b>Objetivo:</b> un 15 % menos para perder y un 10 % más para ganar.</p><p>Es un punto de partida. Pésate varios días por semana y, si en 2-3 semanas el peso no se mueve como esperas, sube o baja 100-200 kcal.</p></div>') + enlaces([('calorias/', 'Analizar una comida'), ('calorias/alimentos-con-mas-proteina-por-caloria/', 'Más proteína por caloría')]))
        + ANUNCIO + fq,
        [('Calorías', 'calorias/'), ('Calculadora de calorías diarias', 'calorias/calculadora-calorias-diarias/')], [fld])
 
@@ -876,7 +876,7 @@ pagina('gimnasios/', 'gimnasios', 'App para gimnasios: muro, retos y tus máquin
 # ─────────── /planes/: lo mismo que #precios (PLANES_NEF en 9zb_ecosistema.js) ───────────
 # Solo información: nada está a la venta. Sin schema Product/Offer, que haría creer que se puede comprar.
 PLANES_S = [('Nefralis', 'La app de hoy', 'Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad de tu gimnasio.', 'Gratis', '', '#app', 'Conocer la app'),
-            ('Nefralis Pro', 'En pruebas', 'Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes con sus medallas, un informe de qué sube y qué se ha parado, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.', '4,99 €', 'al mes o 39,99 € al año, precio previsto', '', ''),
+            ('Nefralis Pro', 'En pruebas', ['Entrenar a la vez con tu gymbro', 'Comidas con IA', 'Un plan para tu deporte, con sus medallas', 'Un informe que ajusta tus próximas sesiones', 'Un plan de nutrición que se ajusta solo', 'Importar rutinas y el vídeo de tu progreso', 'Ninguna promoción'], '4,99 €', 'al mes o 39,99 € al año, precio previsto', '', ''),
             ('Nefralis for Trainers', 'En pruebas', 'Todos tus alumnos en una lista, con sus rutinas, su nutrición y sus revisiones, y tu insignia en el perfil. Pro, incluido.', '14,99 €', 'al mes, precio previsto', 'entrenadores/', 'Ver Trainers'),
             ('Nefralis for Gyms', 'En pruebas', 'Tu catálogo, tus rutinas, tu horario y tus noticias, el muro y los retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.', '59 €', 'al mes por sala, precio previsto', 'gimnasios/', 'Ver Gyms')]
 h_pla, ld_pla = faq([
@@ -888,7 +888,7 @@ h_pla, ld_pla = faq([
 pagina('planes/', 'planes', 'Planes y precios: Nefralis y Nefralis Pro | Nefralis',
        'La app de Nefralis es gratis. Nefralis Pro, en pruebas, tiene un precio previsto de 4,99 € al mes. Y planes para entrenadores y gimnasios.',
        cab('Planes', 'Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.', pz=pieza('columnas'))
-       + '<section class="wrap"><div class="pre-planes">' + ''.join(f'<article><div><h2>{n}</h2><span>{es_}</span></div><p>{d}</p><div class="pre-precio"><b>{p}</b>{f"<span>{per}</span>" if per else ""}</div>' + (f'<a class="enlace" href="{{R}}{u}">{t}</a>' if t else '<span></span>') + '</article>' for n, es_, d, p, per, u, t in PLANES_S)
+       + '<section class="wrap"><div class="pre-planes">' + ''.join(f'<article><div><h2>{n}</h2><span>{es_}</span></div>{"<ul>" + "".join(f"<li>{x}</li>" for x in d) + "</ul>" if isinstance(d, list) else f"<p>{d}</p>"}<div class="pre-precio"><b>{p}</b>{f"<span>{per}</span>" if per else ""}</div>' + (f'<a class="enlace" href="{{R}}{u}">{t}</a>' if t else '<span></span>') + '</article>' for n, es_, d, p, per, u, t in PLANES_S)
        + '</div></section>' + h_pla, [('Planes', 'planes/')], ld=[ld_pla])
 
 # ─────────── v9.3 · Nefralis for Athletes: una página por deporte ───────────

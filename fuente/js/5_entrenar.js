@@ -72,27 +72,29 @@ function pintarEntrenar(){
      <td><button class="check" type="button" data-a="check" aria-pressed="${z.hecha}" aria-label="Marcar serie ${j+1} como hecha">${svg('check',2.4)}</button>${z.pr?'<span class="pr-tag">PR</span>':''}</td></tr>`;
   const hechas=S.ejs.reduce((a,x)=>a+x.series.filter(z=>z.hecha).length,0),total=S.ejs.reduce((a,x)=>a+x.series.length,0);
   const foco=!!leerLS('modoFoco',matchMedia('(max-width:700px)').matches);const conRir=!!leerLS('rirSerie',false);S.focoI=Math.min(S.focoI||0,Math.max(0,S.ejs.length-1));
+  /* la misma indicación («Primera vez: elige un peso…») se lee una vez por pantalla, no en cada ejercicio */
+  const leidas=new Set(),repetida=t=>leidas.has(t)||!leidas.add(t);
   RC().innerHTML=`<div class="entreno-cab"><div><h2>${esc(S.diaNombre)}</h2><p class="tenue">${esc(S.rutinaNombre)}${S.meso!=null&&S.meso<5?` · <span class="pill opc">Semana ${S.meso+1} · ${MESO[S.meso].n}</span>`:''}</p></div>
-     <div class="ses-est"><span class="num series-hechas">${hechas}/${total} series</span><span class="num" id="relojSes">0:00</span><button class="btn btn-sec btn-peq cab-fin" type="button" data-a="terminar">Terminar</button></div>
-     <div class="ses-op"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">De uno en uno</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">Anotar esfuerzo</button></div></div>
+     <div class="ses-est"><span class="num series-hechas">${hechas}/${total} series</span><span class="num" id="relojSes">0:00</span><button class="btn btn-sec btn-peq cab-fin" type="button" data-a="terminar">Terminar</button></div></div>
    ${S.notaDia?`<p class="aviso" style="margin-bottom:12px">${esc(S.notaDia)}</p>`:''}<div class="entreno"><div>
     ${foco&&S.ejs.length>1?`<div class="foco-nav"><button class="icon-btn" type="button" data-a="focoAnt" aria-label="Ejercicio anterior" ${S.focoI===0?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(-90deg)"')}</button><div class="foco-puntos">${S.ejs.map((x,i)=>`<button type="button" data-foco="${i}" class="${i===S.focoI?'on':''} ${x.series.every(z=>z.hecha)?'hecho':''}" aria-label="Ejercicio ${i+1}"></button>`).join('')}</div><button class="icon-btn" type="button" data-a="focoSig" aria-label="Ejercicio siguiente" ${S.focoI>=S.ejs.length-1?'disabled':''}>${svg('arriba',2).replace('<svg','<svg style="transform:rotate(90deg)"')}</button></div>`:''}
     ${S.ejs.map((x,i)=>{if(foco&&i!==S.focoI)return '';const e=CATID[x.id]||{n:x.id,m:'Pecho'},sug=sugerencia(x),u=ultimaVez(x.id);
       return `<div class="ej-sesion ${foco?'foco':''}" data-i="${i}"><div class="cab"><img src="${icono(e.m)}" alt="" width="46" height="46"><div style="flex:1;min-width:0"><h3 aria-level="2">${esc(e.n)}</h3><p>${x.series.length} × ${x.reps[0]}–${x.reps[1]}${x.seg?' s':''}${conRir?` · RIR ${x.rir}`:''} · descanso ${tLargo(x.desc)}${x.ss?' · <b class="ss-txt">superserie con el siguiente</b>':''}</p>${x.ind?`<p class="ind-ses">${esc(x.ind)}</p>`:''}</div>${e.t==='PESO_REPS'?`<button class="btn btn-sec btn-peq" type="button" data-a="calentar">Calentar</button>`:''}<button class="icon-btn peq" type="button" data-a="ficha" aria-label="Ver ficha">${svg('libro',2)}</button></div>
-       <p class="sugerencia">${sug.sube?'▲ ':''}${esc(sug.txt)}${(()=>{const n=u&&u.s.ejs.find(y=>y.id===x.id)?.nota;return n?`<br><span class="muy-tenue">Tu nota de la última vez: “${esc(n)}”</span>`:''})()}</p>
+       <p class="sugerencia">${sug.sube?'▲ ':''}${repetida(sug.txt)?'':esc(sug.txt)}${(()=>{const n=u&&u.s.ejs.find(y=>y.id===x.id)?.nota;return n?`<br><span class="muy-tenue">Tu nota de la última vez: “${esc(n)}”</span>`:''})()}</p>
        <div style="overflow-x:auto"><table class="series-t"><thead><tr><th>#</th><th>Anterior</th><th>Kg</th><th>${x.seg?'Seg':'Reps'}</th>${conRir?'<th>RIR</th>':''}<th><span class="sr">Hecha</span></th></tr></thead><tbody>
         ${x.series.map((z,j)=>filaSerie(x,j,z,u?.series[j],sug)).join('')}</tbody></table></div>
-       <div class="pie"><div class="fila-btns"><button class="link-btn" type="button" data-a="s+">+ Serie</button>${x.series.length>1?'<button class="link-btn" type="button" data-a="s-">− Serie</button>':''}</div><span class="muy-tenue">${mejor1RM(x.id)?'Mejor 1RM est.: '+fmt(mejor1RM(x.id))+' kg':''}</span></div>
-       <textarea class="input" rows="1" data-nota placeholder="Nota del ejercicio" aria-label="Nota de ${esc(e.n)}">${esc(x.nota||'')}</textarea></div>`}).join('')}
+       <div class="pie"><div class="fila-btns"><button class="link-btn" type="button" data-a="s+">+ Serie</button>${x.series.length>1?'<button class="link-btn" type="button" data-a="s-">− Serie</button>':''}</div>${x.nota?'':'<button class="link-btn" type="button" data-a="nota">+ Nota</button>'}</div>
+       <textarea class="input" rows="1" data-nota ${x.nota?'':'hidden '}placeholder="Nota del ejercicio" aria-label="Nota de ${esc(e.n)}">${esc(x.nota||'')}</textarea></div>`}).join('')}
     <button class="btn btn-sec anadir-ses" type="button" data-a="anadirEj">${svg('mas',2)}Añadir ejercicio a la sesión</button>
-    <div class="ses-fin"><label class="etq" for="notaSes">¿Cómo ha ido? (opcional)</label><textarea id="notaSes" class="input" rows="2" placeholder="Pesado pero limpio">${esc(S.nota)}</textarea>
-     <div class="fila-btns"><button class="link-btn discreto" type="button" data-a="descartar">Descartar</button><button class="btn btn-pri" type="button" data-a="terminar">${svg('check',2)}Terminar sesión</button></div></div>
+    <div class="ses-op"><button class="chip" type="button" data-a="foco" aria-pressed="${foco}" title="Un ejercicio cada vez">De uno en uno</button><button class="chip" type="button" data-a="rirSerie" aria-pressed="${conRir}" title="Apuntar las repeticiones en reserva de cada serie">Anotar esfuerzo</button></div>
+    <div class="ses-fin"><textarea id="notaSes" class="input" rows="2" ${S.nota?'':'hidden '}aria-label="Nota de la sesión" placeholder="Pesado pero limpio">${esc(S.nota)}</textarea>
+     <div class="fila-btns"><button class="link-btn discreto" type="button" data-a="descartar">Descartar</button>${S.nota?'':'<button class="link-btn" type="button" data-a="notaSes">+ Nota de la sesión</button>'}<button class="btn btn-pri" type="button" data-a="terminar">${svg('check',2)}Terminar sesión</button></div></div>
    </div>
    <div class="barra-ses" role="region" aria-label="Progreso de la sesión"><button type="button" class="bs-desc" data-a="d+" aria-label="Descanso, toca para sumar 15 segundos"><small>Descanso</small><b id="dTxt2" class="num">—</b></button><div class="bs-prog"><span class="num">${hechas}/${total} series</span><i><b style="width:${total?hechas/total*100:0}%"></b></i></div><button class="btn btn-pri btn-peq" type="button" data-a="terminar">${svg('check',2)}Terminar</button></div>
    <aside class="reloj-flot"><div><div class="reloj"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--inner)" stroke-width="9"/><circle id="dAro" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg>
       <div class="reloj-txt"><small>Descanso</small><b id="dTxt" aria-live="off">—</b><div class="fila-btns" style="gap:4px;margin-top:4px"><button class="link-btn" type="button" data-a="d-">−15</button><button class="link-btn" type="button" data-a="d+">+15</button></div></div></div></div>
     <div class="resumen-ses"><h2 class="sub">Esta sesión</h2><div class="kpis"><div><b class="num" id="kVol">0</b><span>kg de volumen</span></div><div><b class="num" id="kPr">0</b><span>récords</span></div></div>
-     <p class="nota" style="margin-top:10px">Al marcar una serie arranca el descanso. Si dejas un campo vacío, se usa el valor sugerido.</p></div></aside></div>`;
+     ${hechas?'':'<p class="nota" style="margin-top:10px">Al marcar una serie arranca el descanso. Si dejas un campo vacío, se usa el valor sugerido.</p>'}</div></aside></div>`;
   const pintaKpis=()=>{let v=0,p=0;S.ejs.forEach(x=>x.series.forEach(z=>{if(z.hecha){v+=(+z.kg||0)*(+z.reps||0);if(z.pr)p++}}));const kv=$('#kVol');if(kv){kv.textContent=Math.round(v).toLocaleString('es-ES');$('#kPr').textContent=p}};
   pintaKpis();
   const pintaReloj=()=>{const el=$('#relojSes');if(!el)return clearInterval(relojSes);const s=Math.floor((Date.now()-S.inicio)/1000);el.textContent=(s>=3600?Math.floor(s/3600)+':':'')+String(Math.floor(s/60)%60).padStart(s>=3600?2:1,'0')+':'+String(s%60).padStart(2,'0')};
@@ -108,10 +110,12 @@ function pintarEntrenar(){
     if(a==='terminar'){terminarSesion();return}
     if(a==='anadirEj'){anadirEnSesion();return}
     if(a==='foco'){guardarLS('modoFoco',!foco);pintarEntrenar();return}
+    if(a==='notaSes'){const n=$('#notaSes');n.hidden=false;b.remove();n.focus();return}
     if(a==='rirSerie'){guardarLS('rirSerie',!conRir);pintarEntrenar();return}
     if(a==='focoAnt'||a==='focoSig'){S.focoI=Math.max(0,Math.min(S.ejs.length-1,(S.focoI||0)+(a==='focoSig'?1:-1)));guardar();pintarEntrenar();return}
     const card=b.closest('[data-i]');if(!card)return;const i=+card.dataset.i,x=S.ejs[i];
     if(a==='ficha'){abrirFicha(x.id);return}
+    if(a==='nota'){const n=card.querySelector('[data-nota]');n.hidden=false;b.remove();n.focus();return}
     if(a==='calentar'){const sug=sugerencia(x);dialogoCalentar(x,+x.series[0].kg||sug.kg||0);return}
     if(a==='s+'){const ult=x.series[x.series.length-1];x.series.push({kg:ult?.kg||'',reps:'',hecha:false});guardar();pintarEntrenar();return}
     if(a==='s-'){x.series.pop();guardar();pintarEntrenar();return}

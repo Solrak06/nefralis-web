@@ -32,13 +32,13 @@ alEntrar.gimnasios=()=>{const r=$('#gymRaiz');if(!r)return;ponPropuesta(r,htmlPr
 
 const PLANES_NEF=[
   ['Nefralis','La app de hoy','Sesiones, récords, rutinas, calorías, peso, calendario, los 12 escalones y la comunidad de tu gimnasio.','Gratis','#app','Conocer la app'],
-  ['Nefralis Pro','En pruebas','Entrenar a la vez con tu gymbro, comidas con IA, Nefralis for Athletes con sus medallas, un informe de qué sube y qué se ha parado que cambia tus próximas sesiones con un toque, el plan de nutrición que se ajusta solo, importar rutinas, el vídeo de tu progreso y ninguna promoción.','4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
+  ['Nefralis Pro','En pruebas',['Entrenar a la vez con tu gymbro','Comidas con IA','Un plan para tu deporte, con sus medallas','Un informe que ajusta tus próximas sesiones','Un plan de nutrición que se ajusta solo','Importar rutinas y el vídeo de tu progreso','Ninguna promoción'],'4,99 €','#app','','al mes o 39,99 € al año, precio previsto'],
   ['Nefralis for Trainers','En pruebas','Todos tus alumnos en una lista, con sus rutinas, su nutrición y sus revisiones, y tu insignia en el perfil. Pro, incluido.','14,99 €','#entrenadores','Ver Trainers','al mes, precio previsto'],
   ['Nefralis for Gyms','En pruebas','Tu catálogo, tus rutinas, tu horario y tus noticias, el muro y los retos, y tu gimnasio recomendado en la app y en la web. Pro, incluido.','59 €','#gimnasios','Ver Gyms','al mes por sala, precio previsto']
 ];
 alEntrar.precios=()=>{const r=$('#preRaiz');if(!r)return;
   r.innerHTML=`<header class="sala"><img class="pieza" src="assets/luz/columnas.webp" alt="" width="1248" height="832"><div class="wrap"><h1>Planes</h1><p>Ningún plan de pago está a la venta todavía. Estos precios son los previstos y pueden cambiar.</p></div></header><section class="wrap">
-   <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div><p>${d}</p><div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="btn ${p==='Gratis'?'btn-pri':'btn-sec'}" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
+   <div class="pre-planes">${PLANES_NEF.map(([n,e,d,p,u,t,per])=>`<article><div><h2>${n}</h2><span>${e}</span></div>${Array.isArray(d)?`<ul>${d.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${d}</p>`}<div class="pre-precio"><b>${p}</b>${per?`<span>${per}</span>`:''}</div>${t?`<a class="btn ${p==='Gratis'?'btn-pri':'btn-sec'}" href="${u}">${t}</a>`:'<span></span>'}</article>`).join('')}</div>
    <p class="nota">Tu historial es tuyo: si dejas a tu entrenador, cambias de gimnasio o terminas una suscripción, tus registros siguen contigo.</p></section>`};
 
 /* buscador de la web */

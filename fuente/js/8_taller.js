@@ -88,7 +88,7 @@ function pintarHerr(id){
   }
   if(id==='nivel'){
     const ops=CAT.filter(e=>e.h&&e.u==='RATIO_PESO_CORPORAL'&&!e.b).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');
-    H.innerHTML=`<h3 aria-level="2">Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, calculados con tu sexo y tu peso corporal. Una referencia para ti, no una comparación entre cuerpos distintos.</p>
+    H.innerHTML=`<h3 aria-level="2">Nivel de fuerza</h3><p class="desc">Los 12 escalones de la app, con tu sexo y tu peso.</p>
     <div class="campos"><div class="campo" style="flex-basis:240px"><label for="nE">Ejercicio</label><select id="nE">${ops}</select></div>
     <div class="campo"><label for="nKg">Peso (kg)</label><input id="nKg" type="number" inputmode="decimal" value="${leerLS('nKg',100)}"></div>
     <div class="campo"><label for="nR">Repeticiones</label><input id="nR" type="number" inputmode="numeric" value="${leerLS('nR',1)}" min="1" max="12"></div></div>
@@ -194,14 +194,14 @@ function pintarHerr(id){
     let sx=p.sexo;
     const calc=()=>{const ed=+$('#kEdad').value,pe=+$('#kPeso').value,al=+$('#kAlt').value,act=+$('#kAct').value,ob=+$('#kObj').value,com=+$('#kCom').value;
       if(ed<18){$('#kRes').innerHTML='<p class="aviso" style="margin-top:20px">Por debajo de 18 años la app no calcula un plan. Consulta con un profesional.</p>';return}
-      if(!(ed<=90&&pe>=30&&pe<=250&&al>=120&&al<=230)){$('#kRes').innerHTML='<p class="aviso" style="margin-top:20px">Este cálculo cubre de 18 a 90 años, de 120 a 230 cm y de 30 a 250 kg. Fuera de ese rango no damos una cifra: sería inventada.</p>';return}
+      if(!(ed<=90&&pe>=30&&pe<=250&&al>=120&&al<=230)){$('#kRes').innerHTML='<p class="aviso" style="margin-top:20px">Vale de 18 a 90 años, de 120 a 230 cm y de 30 a 250 kg.</p>';return}
       const bmr=10*pe+6.25*al-5*ed+(sx==='m'?5:-161),k=bmr*act*(1+ob),lo=Math.round(k*.95/10)*10,hi=Math.round(k*1.05/10)*10;
       const prot=Math.round(pe*(ob<0?2:1.8)),gr=Math.round(k*.27/9),hc=Math.max(0,Math.round((k-prot*4-gr*9)/4));
       const tot=prot*4+gr*9+hc*4||1;
       $('#kRes').innerHTML=`<div class="kcal-res"><div><span>Calorías al día</span><b>${lo.toLocaleString('es-ES')}–${hi.toLocaleString('es-ES')}</b><span>kcal</span></div><div><span>Proteína</span><b>${Math.round(pe*1.6)}–${Math.round(pe*2.2)} g</b><span>1,6–2,2 g por kilo</span></div><div><span>Gasto en reposo</span><b>${Math.round(bmr).toLocaleString('es-ES')}</b><span>kcal (Mifflin-St Jeor)</span></div></div>
         <div class="reparto"><span class="sub">Un reparto posible</span><div class="barra-macros"><i style="width:${prot*4/tot*100}%;background:var(--protein)"></i><i style="width:${hc*4/tot*100}%;background:var(--carbs)"></i><i style="width:${gr*9/tot*100}%;background:var(--fat)"></i></div>
          <div class="macros-l"><span><i style="background:var(--protein)"></i>Proteína <b>${prot} g</b></span><span><i style="background:var(--carbs)"></i>Hidratos <b>${hc} g</b></span><span><i style="background:var(--fat)"></i>Grasas <b>${gr} g</b></span></div>
-         <p class="nota">Por comida, con ${com}: unas ${Math.round(k/com)} kcal y ${Math.round(prot/com)} g de proteína. Los mismos colores que la pestaña Nutrición de la app.</p></div>`};
+         <p class="nota">Por comida, con ${com}: unas ${Math.round(k/com)} kcal y ${Math.round(prot/com)} g de proteína.</p></div>`};
     H.oninput=calc;H.onchange=calc;$('#kS').onclick=e=>{const b=e.target.closest('button');if(!b)return;sx=b.dataset.v;$$('#kS button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()};calc();
   }
 }
