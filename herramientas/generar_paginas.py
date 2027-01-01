@@ -919,7 +919,7 @@ def plan_atl(dep, temp='pre', dias=3):
 for dep in ATL['deportes']:
     plan = plan_atl(dep)
     dias_html = ''
-    dias_html = ''.join(f'<article class="atl-dia"><h3 aria-level="2">{e(n_d)}</h3><ol>' + ''.join(f'<li><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a><span>{BLQ[b]}</span><b>{se} × {r1 if r1 == r2 else f"{r1}–{r2}"}{" s" if x["t0"] == "ISOMETRICO" else ""}</b></li>' for b, x, se, r1, r2 in ejs) + '</ol></article>' for n_d, ejs in plan)
+    dias_html = ''.join(f'<article class="atl-dia" data-guia="{e(n_d)}"><h3 aria-level="2">{e(n_d)}</h3><ol>' + ''.join(f'<li><a href="{{R}}ejercicios/{x["s"]}/">{e(x["n"])}</a><span>{BLQ[b]}</span><b>{se} × {r1 if r1 == r2 else f"{r1}–{r2}"}{" s" if x["t0"] == "ISOMETRICO" else ""}</b></li>' for b, x, se, r1, r2 in ejs) + '</ol></article>' for n_d, ejs in plan)
     nl = dep['n'].lower().replace('mma', 'MMA')
     fq, fld = faq([
         (f'¿Cuántos días de gimnasio necesito para {nl}?', 'Fuera de temporada y en pretemporada, entre 2 y 4. En temporada basta con 2 sesiones cortas para mantener la fuerza sin llegar cansado a los partidos.'),

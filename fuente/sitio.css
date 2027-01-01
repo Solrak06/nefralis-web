@@ -123,4 +123,4 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
   .s-cab h1,.s-hall h1{font-size:36px;line-height:1.06}.s-cab h1.s-al{font-size:var(--t22)}.s-al .s-kcal{margin-top:4px;font-size:44px}.s-lead{margin-top:10px;font-size:var(--t16)}.s-cab .fila-btns{margin-top:16px}
   .s-cab.s-cab.s-cab.s-cab.s-cab>.pieza{top:64px;right:0;bottom:auto;height:min(100%,300px);transform:none}
 }
-.s-par>header h2:focus,.s-ancha>h2:focus{outline:0}html.una-barra .s-par>header{top:88px}[data-guia]{scroll-margin-top:96px}
+.s-par>header h2:focus,.s-ancha>h2:focus,.atl-dia>h3:focus{outline:0}html.una-barra .s-par>header{top:88px}[data-guia]{scroll-margin-top:96px}
