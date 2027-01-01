@@ -230,3 +230,7 @@ Calorías, Ejercicios y Rutinas funcionan igual: **un campo, el resultado debajo
 ## No se hace
 Texto suelto con rayas sobre negro, figuras con el rectángulo de su foto, rayas de color a un lado, antetítulos, rejillas de tarjetas iguales, etiquetas flotantes sobre el móvil, haces, partículas, brillos, cristal, dos piezas en la misma pantalla, desplegables para
 esconder ruido, cifras de ejemplo presentadas como tuyas, «gratis» o «en Google Play» sin confirmar.
+
+## Fichas de alimentos y ejercicios: cada dato, una vez
+- Una pregunta frecuente solo entra si su respuesta no está ya en la cabecera, en una tabla o en la calculadora.
+- Alimento: 7 filas en la comparativa y las clasificaciones donde sale (hasta cinco en total si son pocas). Ejercicio: 6 alternativas por grupo, 4 con otro movimiento y 3 rutinas.

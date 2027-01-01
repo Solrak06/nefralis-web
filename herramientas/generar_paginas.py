@@ -170,7 +170,7 @@ PIE = [('#app', 'La app'), ('entrenadores/', 'Entrenadores'), ('gimnasios/', 'Gi
 PIE_G = [('Herramientas', [('calorias/', 'Calorías'), ('ejercicios/', 'Ejercicios'), ('rutinas/', 'Rutinas'), ('atletas/', 'Deportes'), ('aprende/', 'Aprende'), ('#taller', 'Taller')]),
   ('Nefralis', [('#app', 'La app'), ('planes/', 'Precios'), ('entrenadores/', 'Entrenadores'), ('gimnasios/', 'Gimnasios'), ('#marca', 'La marca'), ('#versiones', 'Versiones')]), ('Más', [('#buscar', 'Buscar'), ('#privacidad', 'Privacidad')])]
 # nombre corto de cada apartado para la barra que sale al bajar (assets/sitio.js, «El índice»)
-CORTOS = [('Valor nutricional', 'Valor nutricional'), (r'Calorías de .* según', 'Por cantidad'), ('Fibra, az', 'Fibra y minerales'), ('¿Cuánto ejercicio', 'Para quemarlas'), (r'.*: comparativa$', 'Comparativa'), ('Técnica de', 'Técnica'), (r'¿Cuánto .* es mucho', 'Niveles'), (r'.*kilos por peso', 'Por peso corporal'), ('Alternativas a', 'Alternativas'), ('Rutinas con', 'Rutinas'), ('Tabla de calorías', 'Alimentos')]
+CORTOS = [('Valor nutricional', 'Valor nutricional'), (r'Calorías de .* según', 'Por cantidad'), ('Fibra, az', 'Fibra y minerales'), ('¿Cuánto ejercicio', 'Para quemarlas'), (r'.*: comparativa$', 'Comparativa'), ('Técnica de', 'Técnica'), (r'¿.* engorda\?$', '¿Engorda?'), (r'¿Cuánto .* es mucho', 'Niveles'), (r'.*kilos por peso', 'Por peso corporal'), ('Alternativas a', 'Alternativas'), ('Rutinas con', 'Rutinas'), ('Tabla de calorías', 'Alimentos')]
 def guia(h2):
     t = re.sub('<[^>]+>', '', h2); return e(next((c for r, c in CORTOS if re.match(r, t)), t)).replace('"', '&quot;')
 SITEMAP = []
@@ -419,6 +419,11 @@ def mins(kcal, met, kg=70):
     m = max(1, round(kcal / (met * 3.5 * kg / 200)))
     return f'{m} min' if m < 60 else f'{m // 60} h {m % 60:02d} min'
 CLASIF = [(f'calorias/{x[0]}/', x[1]) for x in RANKINGS]
+# en la ficha de un alimento, solo las listas donde sale él (las 50 primeras) y, si son pocas, las más vistas hasta cinco
+EN_LISTA = [{x['id'] for x in sorted([x for x in AL if r[4](x)], key=r[3])[:50]} for r in RANKINGS]
+def clasif_de(a):
+    suyas = [c for c, l in zip(CLASIF, EN_LISTA) if a['id'] in l]
+    return (suyas + [c for c in CLASIF if c not in suyas][:max(0, 5 - len(suyas))])
 # el pan va en rebanadas y el queso o el jamón, en lonchas (igual que unidadDe en sitio.js)
 def unidad_de(s):
     if re.match(r'pan-(?!de-pita|de-hamburguesa|bao|naan)', s): return 'rebanada', 'rebanadas'
@@ -462,23 +467,17 @@ for a in AL:
                   '<p class="nota">Estimación del gasto total para una persona de <span data-q-pc>70</span> kg, con los valores MET del Compendio de Actividades Físicas.</p>')
     grupo = sorted([b for b in AL if b['gr'] == a['gr']], key=lambda b: b['k'])
     pos = grupo.index(a) + 1
-    pares = [(f'¿Cuántas calorías tienen 100 g de {a["n"]}?', f'100 g de {a["n"]} tienen {n0(k)} kcal, con {num(p)} g de proteína, {num(h)} g de hidratos de carbono y {num(g)} g de grasa.')]
-    if u:
-        pares.append((f'¿Cuántas calorías tiene 1 {U1} de {a["n"]}?', f'Una {U1} de {a["n"]} pesa unos {n0(u)} g y aporta {n0(k * u / 100)} kcal y {num(p * u / 100)} g de proteína. Dos {U2}: {n0(k * u / 50)} kcal.'))
-    pares.append((f'¿Cuánta proteína tiene {a["n"]}?', f'{N} tiene {num(p)} g de proteína por cada 100 g, es decir, {num(pk)} g de proteína por cada 100 kcal: {prot_txt}.'))
-    if 'fi' in mi and 'az' in mi:
-        pares.append((f'¿Cuánta fibra y cuánto azúcar tiene {a["n"]}?', f'Por cada 100 g, {a["n"]} tiene {num(mi["fi"])} g de fibra y {num(mi["az"])} g de azúcares' + (f', además de {n0(mi["na"])} mg de sodio ({num(mi["na"] * 2.5 / 1000, 2)} g de sal).' if 'na' in mi else '.')))
-    if kr >= 5:
-        pares.append((f'¿Cuánto ejercicio hace falta para quemar {rtxt}?', f'{may(rtxt)} aporta {n0(kr)} kcal. Una persona de 70 kg las gasta con unos {mins(kr, 3.5)} andando, {mins(kr, 9.8)} corriendo o {mins(kr, 6.0)} de pesas a ritmo intenso. Es una estimación con valores MET: depende de tu peso y de la intensidad.'))
+    # las demás preguntas (calorías, proteína, fibra, gasto) ya las contestan la cabecera y las tablas: no se repiten
+    pares = []
     pares.append((f'¿{N} engorda?', f'Ningún alimento engorda por sí solo: depende de las calorías totales del día. {N} es {densidad(k)} ({n0(k)} kcal por 100 g) y el {n0(pct[domina])} % de sus calorías viene de {"la" if domina != "hidratos" else "los"} {domina}.'))
-    fq, fld = faq(pares)
-    # la comparativa enseña los 11 más cercanos en calorías; el grupo entero está en el índice
-    ini = max(0, min(pos - 6, len(grupo) - 11)); cerca = grupo[ini:ini + 11]
+    _, fld = faq(pares); fq = sec(e(pares[0][0]), f'<div class="s-prosa"><p>{e(pares[0][1])}</p></div>')
+    # la comparativa enseña los 7 más cercanos en calorías; el grupo entero está en el índice
+    ini = max(0, min(pos - 4, len(grupo) - 7)); cerca = grupo[ini:ini + 7]
     # un plato se busca entero: primero la ración y después los 100 g; un alimento suelto, al revés
     gr1 = u if u >= 20 else a['ra']; de1 = f'por {U1 if u >= 20 else "ración"} de {n0(gr1)} g'
     plato_ = a['gr'] in ('Platos caseros', 'Cocina del mundo', 'Comida rápida y preparados') and gr1 not in (0, 100)
     cuerpo = (cab(f'{e(N)}: <em class="s-kcal">{n0(k * gr1 / 100)} kcal <small>{de1}</small></em>' if plato_ else f'{e(N)}: <em class="s-kcal">{n0(k)} kcal <small>por 100 g</small></em>',
-                  (f'Son <b>{n0(k)} kcal</b> por cada 100 g, con ' if plato_ else f'{"Una " + U1 if u >= 20 else "Una ración"} de {n0(gr1)} g tiene <b>{n0(k * gr1 / 100)} kcal</b>.</p><p class="s-lead">' if gr1 not in (0, 100) else '') + ('' if plato_ else f'Por 100 g de <b>{e(a["n"])}</b>: ') + f'<b>{num(p)} g</b> de proteína, <b>{num(h)} g</b> de hidratos y <b>{num(g)} g</b> de grasa.',
+                  (f'Son <b>{n0(k)} kcal</b> por cada 100 g, con ' if plato_ else f'{"Una " + U1 if u >= 20 else "Una ración"} de {n0(gr1)} g tiene <b>{n0(k * gr1 / 100)} kcal</b>.' if gr1 not in (0, 100) else '') + (f'<b>{num(p)} g</b> de proteína, <b>{num(h)} g</b> de hidratos y <b>{num(g)} g</b> de grasa.' if plato_ else f'Por 100 g de <b>{e(a["n"])}</b>: <b>{num(p)} g</b> de proteína, <b>{num(h)} g</b> de hidratos y <b>{num(g)} g</b> de grasa.' if gr1 in (0, 100) else ''),
                   f'<div data-w="gramos" data-id="{a["id"]}" data-s="{a["s"]}" data-n="{e(a["n"])}" data-k="{k}" data-p="{p}" data-h="{h}" data-g="{g}" data-u="{u}" data-ra="{a["ra"]}"></div>', pz=pieza('g-' + pieza_de(a), 960, 960), cl='s-al', mas=
                   ('<p class="s-alias"><span>También:</span> ' + ', '.join(f'<span>{e(x)}</span>' for x in a["es"][:5]) + '</p>') if a["es"] else '', junto=
         sec('Valor nutricional por 100 g',
@@ -490,7 +489,7 @@ for a in AL:
       + sec(f'{e(a["gr"])}: comparativa', tabla_al(cerca, yo=a) + enlaces([(f'calorias/#{slug(a["gr"])}', f'{a["gr"]} ({len(grupo)})')]),
             f'Por 100 g, de menos a más calorías. Ocupa el puesto {pos} de {len(grupo)}.')
       + fq
-      + sec('Clasificaciones', enlaces(CLASIF)))
+      + sec('Clasificaciones', enlaces(clasif_de(a))))
     pagina(f'calorias/{a["s"]}/', 'calorias', f'{N}: calorías y macros por 100 g | Nefralis',
            f'{N}: {n0(k)} kcal por 100 g, {num(p)} g de proteína, {num(h)} g de hidratos y {num(g)} g de grasa. Calcula las calorías de tu ración' + (f' o por {U1} ({n0(k * u / 100)} kcal).' if u else '.'),
            cuerpo, [('Calorías', 'calorias/'), (N, f'calorias/{a["s"]}/')], [fld])
@@ -558,7 +557,7 @@ for x in EJ:
     for y in EJ:
         if y['m'] == x['m'] and y['f'] != x['f'] and y['f'] not in _fams:
             _fams.add(y['f']); otro_mov.append(y)
-    otro_mov = otro_mov[:8]
+    otro_mov = otro_mov[:4]
     # …y enlace a una rutina compatible: las plantillas que lo usan
     en_pl = [q for q in PL if any((resolver_ej(z['n']) or {}).get('id') == x['id'] for d in q['r'] if not d.get('t') for z in d['ejs'])]
     base = porId.get(x['b']) if x.get('b') else None
@@ -573,16 +572,8 @@ for x in EJ:
     que = '1RM en kg' if t == 0 else 'segundos' if t == 2 else 'repeticiones seguidas'
     medio = f'{num(umbral(x, "h", 3, 80))} {uni(x)}'; medio_m = f'{num(umbral(x, "m", 3, 65))} {uni(x)}'
     bueno = f'{num(umbral(x, "h", 6, 80))} {uni(x)}'; bueno_m = f'{num(umbral(x, "m", 6, 65))} {uni(x)}'
-    if t == 0:
-        pares = [(f'¿Cuánto {n} debería levantar?', f'Según los escalones de Nefralis, un hombre de 80 kg entra en el nivel medio (Hoplita, la mitad de quienes entrenan) con un 1RM de {medio} y una mujer de 65 kg con {medio_m}. Un nivel alto (Gladiador, top 10 %) empieza en {bueno} y {bueno_m}.'),
-                 (f'¿Cuánto es un buen {n} para mi peso?', f'Depende de tu peso corporal: los umbrales se expresan en veces tu peso. En {n}, el nivel medio para un hombre es {num(x["uh"][3], 2)} × su peso y para una mujer {num(x["um"][3], 2)} × su peso. Usa la calculadora de arriba con tus datos.'),
-                 ('¿Cómo se calcula el 1RM?', 'Con la fórmula de Epley, la misma que usa la app: peso × (1 + repeticiones / 30). Con 1 repetición, el 1RM es el propio peso. Cuantas menos repeticiones, más fiable es la estimación.')]
-    else:
-        pares = [(f'¿Cuántas {"repeticiones" if t == 1 else "segundos"} de {n} son un buen nivel?', f'Según los escalones de Nefralis, el nivel medio (Hoplita) empieza en {medio} para un hombre y {medio_m} para una mujer. Un nivel alto (Gladiador, top 10 %) empieza en {bueno} y {bueno_m}.')]
-    if otro_mat or otro_mov:
-        _r = (f'Con otro material, el mismo movimiento: {", ".join(y["n"].lower() + " (" + EQ[y["eq"]].lower() + ")" for y in otro_mat[:3])}. ' if otro_mat else '') + \
-             (f'Si no puedes hacer ese gesto, para {x["m"].lower()} hay otros movimientos, como {", ".join(y["n"].lower() for y in otro_mov[:3])}; cambian el patrón, así que su peso no se compara con el de {n}.' if otro_mov else '')
-        pares.append((f'¿Qué puedo hacer en lugar de {n}?', _r.strip()))
+    # cuánto levantar y con qué cambiarlo ya lo dicen los niveles y las alternativas: aquí, solo lo que no sale en otro sitio
+    pares = [('¿Cómo se calcula el 1RM?', 'Con la fórmula de Epley, la misma que usa la app: peso × (1 + repeticiones / 30). Con 1 repetición, el 1RM es el propio peso. Cuantas menos repeticiones, más fiable es la estimación.')] if t == 0 else []
     pares.append((f'¿Qué músculo trabaja {n}?', f'El músculo principal de {n} es {x["m"].lower()}. Se hace con {EQ[x["eq"]].lower()}.' + (f' Es una variante de {base["n"].lower()}.' if base else '')))
     fq, fld = faq(pares)
     tecnica = ''
@@ -594,13 +585,13 @@ for x in EJ:
     if otro_mat or mismo_mat or otro_mov:
         bloques = ''
         if otro_mat:
-            bloques += f'<h3>{"El mismo movimiento con material" if x["eq"] in ("PESO_CORPORAL", "OTRO") else "El mismo movimiento con otro material"}</h3>{rej(otro_mat[:12])}'
+            bloques += f'<h3>{"El mismo movimiento con material" if x["eq"] in ("PESO_CORPORAL", "OTRO") else "El mismo movimiento con otro material"}</h3>{rej(otro_mat[:6])}'
         if mismo_mat:
-            bloques += f'<h3>{"Variantes" if x["eq"] == "OTRO" else "Variantes con " + EQ[x["eq"]].lower()}</h3>{rej(mismo_mat[:12])}'
+            bloques += f'<h3>{"Variantes" if x["eq"] == "OTRO" else "Variantes con " + EQ[x["eq"]].lower()}</h3>{rej(mismo_mat[:6])}'
         if otro_mov:
             bloques += f'<h3>Para {e(x["m"].lower())}, con otro movimiento</h3><p>Cambian el patrón: trabajan el mismo músculo con otro gesto. Su peso no se compara con el de {e(n)}.</p>{rej(otro_mov)}'
         variantes = sec(f'Alternativas a {e(n)}', bloques)
-    rutinas_con = sec(f'Rutinas con {e(n)}', filas([(f'rutinas/{q["s"]}/', q['n'], q['d'], f'{len(q["r"])} {"sesión" if len(q["r"]) == 1 else "sesiones"}') for q in en_pl[:6]])) if en_pl else ''
+    rutinas_con = sec(f'Rutinas con {e(n)}', filas([(f'rutinas/{q["s"]}/', q['n'], q['d'], f'{len(q["r"])} {"sesión" if len(q["r"]) == 1 else "sesiones"}') for q in en_pl[:3]])) if en_pl else ''
     con_musc = sum(1 for y in EJ if y['m'] == x['m']) >= 3
     datos_ = (f'<ul class="s-datos"><li><a href="{{R}}ejercicios/{"ejercicios-de-" + slug(x["m"]) + "/" if con_musc else "#" + slug(x["m"])}">{e(x["m"])}</a></li><li>{EQ[x["eq"]]}</li><li>{"Peso y repeticiones" if t == 0 else "Repeticiones" if t == 1 else "Tiempo"}</li>'
               + (f'<li><a href="{{R}}ejercicios/{base["s"]}/">Variante de {e(base["n"].lower())}</a></li>' if base else '') + '</ul>')
