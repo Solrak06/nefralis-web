@@ -11310,5 +11310,17 @@
 "Calendario de diciembre con los días entrenados marcados y la racha.": "December calendar with the training days marked and the streak.",
 "Nutrición de hoy: anillo de {n} kcal de un objetivo de {n} a {n}, macros y las tres comidas del día.": "Today’s nutrition: a ring at {n} kcal out of a {n} to {n} target, macros and the day’s three meals.",
 "Peso corporal: {n} kg de media, ha bajado {n} kg, con la gráfica de evolución y el rango saludable.": "Body weight: {n} kg on average, down {n} kg, with the progress chart and the healthy range.",
-"Entrenamientos, rutinas, ejercicios, comidas, peso corporal y fotos de progreso se guardan en la base de datos local de tu teléfono. Las tareas y el diario solo existen en versiones anteriores a la {n}, y el diario nunca se sube a ningún servidor.": "Workouts, routines, exercises, meals, body weight and progress photos are stored in your phone’s local database. Tasks and the diary only exist in versions before {n}, and the diary is never uploaded to any server."
+"Entrenamientos, rutinas, ejercicios, comidas, peso corporal y fotos de progreso se guardan en la base de datos local de tu teléfono. Las tareas y el diario solo existen en versiones anteriores a la {n}, y el diario nunca se sube a ningún servidor.": "Workouts, routines, exercises, meals, body weight and progress photos are stored in your phone’s local database. Tasks and the diary only exist in versions before {n}, and the diary is never uploaded to any server.",
+"Por cantidad": "By amount",
+"Fibra y minerales": "Fibre and minerals",
+"Para quemarlas": "To burn them",
+"Comparativa": "Comparison",
+"Niveles": "Levels",
+"Por peso corporal": "By body weight",
+"Valor nutricional": "Nutritional value",
+"La luz recorre la pared": "Light moves across the wall",
+"Las páginas de alimentos, ejercicios y deportes llevan su índice al bajar: saltas a cualquier apartado sin buscarlo.": "Food, exercise and sport pages now have their own index as you scroll: jump to any section without looking for it.",
+"La pared de piedra se ve de verdad, y la luz la recorre mientras bajas.": "The stone wall can really be seen now, and light moves across it as you scroll.",
+"Calculadoras y formularios van en su losa, y el pie está ordenado por temas.": "Calculators and forms sit on their own slab, and the footer is organised by topic.",
+"En la portada, algunas figuras dejaban ver el recuadro negro de su foto.": "On the home page, some figures showed the black box of their photo."
 }

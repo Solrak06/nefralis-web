@@ -1,7 +1,7 @@
 /* ═══════════ Nefralis v10 · páginas sueltas (una por alimento, ejercicio, rutina y deporte) ═══════════
    Solo lo que la web no tiene. Lo común (cabecera, pie, botones, campos, calculadoras) sale de nefralis.css.
    Regla de composición: a la izquierda, de qué se habla; a la derecha, la respuesta. */
-html.sitio main{min-height:60svh}html.sitio .pie nav{max-width:none}
+html.sitio main{min-height:60svh}
 .s-cab.sala>.wrap{align-content:normal;grid-template-rows:auto 1fr;min-height:500px;padding-top:clamp(20px,2.6vw,36px)}.s-cab .s-tit{align-self:end;max-width:640px}.s-cab>.pieza{height:min(100%,560px)}.s-cab .s-migas{margin-bottom:32px}
 
 /* la estatua, encuadrada en el músculo */
@@ -123,3 +123,4 @@ html:not([lang="es"]) .s-alias{display:none}.s-alias{margin:20px 0 0;max-width:5
   .s-cab h1,.s-hall h1{font-size:36px;line-height:1.06}.s-cab h1.s-al{font-size:var(--t22)}.s-al .s-kcal{margin-top:4px;font-size:44px}.s-lead{margin-top:10px;font-size:var(--t16)}.s-cab .fila-btns{margin-top:16px}
   .s-cab.s-cab.s-cab.s-cab.s-cab>.pieza{top:64px;right:0;bottom:auto;height:min(100%,300px);transform:none}
 }
+.s-par>header h2:focus,.s-ancha>h2:focus{outline:0}html.una-barra .s-par>header{top:88px}[data-guia]{scroll-margin-top:96px}

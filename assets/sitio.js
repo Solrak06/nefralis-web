@@ -718,7 +718,25 @@ function primera(h){
 /* encima del relieve la cabecera no tiene fondo; en cuanto se baja, sí */
 {const f=()=>document.documentElement.classList.toggle('bajado',scrollY>12);addEventListener('scroll',f,{passive:true});f()}
 
-const arranca=()=>{quemar();montar();$$('.hall').forEach(primera);anuncios()};
+/* El índice: en una página suelta, al pasar la cabecera sale la misma barra de apartados que en la web (9zz3_guia.js) */
+const indice=()=>{
+  const barra=document.querySelector('.topbar'),R=document.documentElement,S=$$('main [data-guia]');if(!RAIZ||!barra||S.length<3)return;
+  const n=document.createElement('nav');n.className='aparta';n.inert=true;n.setAttribute('aria-label','En esta pantalla');
+  n.innerHTML='<div class="guia-caja"><ul>'+S.map((s,i)=>`<li><button type="button" data-i="${i}"></button></li>`).join('')+'</ul></div>';
+  const B=$$('button',n),ul=n.querySelector('ul');B.forEach((b,i)=>{b.textContent=S[i].dataset.guia});barra.append(n);R.classList.add('con-guia');
+  const orilla=()=>{ul.classList.toggle('sigue-i',ul.scrollLeft>4);ul.classList.toggle('sigue-d',ul.scrollLeft+ul.clientWidth<ul.scrollWidth-4)};ul.addEventListener('scroll',orilla,{passive:true});addEventListener('resize',orilla);orilla();
+  let act=-1,y0=scrollY,sube=0,raf=0,fijo=0;
+  const marca=i=>{if(i===act)return;act=i;B.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+    const b=B[i];ul.scrollTo({left:b.offsetLeft-(ul.clientWidth-b.offsetWidth)/2,behavior:quieta()?'auto':'smooth'})};
+  const mira=()=>{raf=0;const y=scrollY,d=y-y0,ve=S[0].getBoundingClientRect().top<innerHeight*.4;y0=y;
+    n.classList.toggle('ve',ve);n.inert=!ve;sube=d<0?sube-d:d>0?0:sube;
+    if(!ve||(sube>90&&performance.now()>fijo))R.classList.remove('una-barra');else if(d>0)R.classList.add('una-barra');
+    if(performance.now()<fijo)return;let i=0;S.forEach((s,k)=>{if(s.getBoundingClientRect().top<=Math.max(190,innerHeight*.34))i=k});
+    if(y+innerHeight>=R.scrollHeight-4)i=S.length-1;marca(i)};
+  n.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=S[+b.dataset.i],h=s.querySelector('h2')||s;fijo=performance.now()+900;marca(+b.dataset.i);
+    s.scrollIntoView({behavior:quieta()?'auto':'smooth',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true})});
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(mira)},{passive:true});mira()};
+const arranca=()=>{quemar();montar();$$('.hall').forEach(primera);indice();anuncios()};
 /* en las páginas sueltas, primero se pinta y después se arranca: el texto y la figura salen antes en móviles lentos */
 const luego=()=>RAIZ&&!document.hidden?requestAnimationFrame(()=>window.requestIdleCallback?requestIdleCallback(arranca,{timeout:1200}):setTimeout(arranca,80)):arranca();
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',luego):luego();

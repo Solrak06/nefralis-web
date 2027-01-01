@@ -167,6 +167,12 @@ LUPA = _svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', '2')
 # solo arriba: en la barra del móvil caben cinco
 NAV_MAS = [('entrenadores', 'Entrenadores', 'entrenadores/', ''), ('gimnasios', 'Gimnasios', 'gimnasios/', '')]
 PIE = [('#app', 'La app'), ('entrenadores/', 'Entrenadores'), ('gimnasios/', 'Gimnasios'), ('planes/', 'Precios'), ('aprende/', 'Aprende'), ('#taller', 'Taller'), ('#marca', 'La marca'), ('#versiones', 'Versiones'), ('#privacidad', 'Privacidad')]
+PIE_G = [('Herramientas', [('calorias/', 'Calorías'), ('ejercicios/', 'Ejercicios'), ('rutinas/', 'Rutinas'), ('atletas/', 'Deportes'), ('aprende/', 'Aprende'), ('#taller', 'Taller')]),
+  ('Nefralis', [('#app', 'La app'), ('planes/', 'Precios'), ('entrenadores/', 'Entrenadores'), ('gimnasios/', 'Gimnasios'), ('#marca', 'La marca'), ('#versiones', 'Versiones')]), ('Más', [('#buscar', 'Buscar'), ('#privacidad', 'Privacidad')])]
+# nombre corto de cada apartado para la barra que sale al bajar (assets/sitio.js, «El índice»)
+CORTOS = [('Valor nutricional', 'Valor nutricional'), (r'Calorías de .* según', 'Por cantidad'), ('Fibra, az', 'Fibra y minerales'), ('¿Cuánto ejercicio', 'Para quemarlas'), (r'.*: comparativa$', 'Comparativa'), ('Técnica de', 'Técnica'), (r'¿Cuánto .* es mucho', 'Niveles'), (r'.*kilos por peso', 'Por peso corporal'), ('Alternativas a', 'Alternativas'), ('Rutinas con', 'Rutinas'), ('Tabla de calorías', 'Alimentos')]
+def guia(h2):
+    t = re.sub('<[^>]+>', '', h2); return e(next((c for r, c in CORTOS if re.match(r, t)), t)).replace('"', '&quot;')
 SITEMAP = []
 SOLO = os.environ.get('SOLO', '').split()
 
@@ -243,10 +249,10 @@ def hall(h1, campo, img, baja, cl=''):
     return (f'<header class="hall s-hall{cl}">{fondo}<div class="wrap"><h1>{h1}</h1>{campo}</div>'
             f'<a class="mas-abajo" href="#todos">{baja}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></header>\n')
 def sec(h2, cuerpo, intro='', ident=''):
-    return (f'<section class="s-sec"{f" id={ident}" if ident else ""}><div class="wrap"><div class="s-par"><header><h2>{h2}</h2>{f"<p>{intro}</p>" if intro else ""}</header>'
+    return (f'<section class="s-sec" data-guia="{guia(h2)}"{f" id={ident}" if ident else ""}><div class="wrap"><div class="s-par"><header><h2>{h2}</h2>{f"<p>{intro}</p>" if intro else ""}</header>'
             f'<div>{cuerpo}</div></div></div></section>\n')
 def ancha(h2, cuerpo, intro='', ident=''):
-    return f'<section class="s-sec"{f" id={ident}" if ident else ""}><div class="wrap s-ancha"><h2>{h2}</h2>{f"<p>{intro}</p>" if intro else ""}{cuerpo}</div></section>\n'
+    return f'<section class="s-sec" data-guia="{guia(h2)}"{f" id={ident}" if ident else ""}><div class="wrap s-ancha"><h2>{h2}</h2>{f"<p>{intro}</p>" if intro else ""}{cuerpo}</div></section>\n'
 def tabla(cab_, filas, atr=''):
     return f'<div class="s-tabla-caja" tabindex="0" role="region" aria-label="Tabla"><table class="s-tabla"{atr}><thead><tr>{cab_}</tr></thead><tbody>{filas}</tbody></table></div>'
 def filas(items):
@@ -333,7 +339,7 @@ def pagina(ruta, sec_, titulo, desc, cuerpo, migas, ld=None):
 </main>
 <footer class="pie"><div class="wrap">
   <a class="marca nave-marca" href="{r}" aria-label="Nefralis, inicio"><img src="{r}assets/luz/logo.webp" alt="" width="36" height="36" loading="lazy"><span>NEFRALIS</span></a>
-  <nav aria-label="Pie">{''.join(f'<a href="{r}{u}">{n}</a>' for u, n in PIE)}</nav>
+  <nav aria-label="Pie">{''.join(f'<div class="pie-g"><b>{t}</b>' + ''.join(f'<a href="{r}{u}">{n}</a>' for u, n in l) + '</div>' for t, l in PIE_G)}</nav>
   <p>Nefralis no sustituye el consejo de un profesional sanitario o deportivo.</p>
 </div></footer>
 <nav class="nav-bajo" aria-label="Secciones">{nav(True)}</nav>

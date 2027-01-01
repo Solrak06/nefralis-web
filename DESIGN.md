@@ -48,7 +48,7 @@ Proteína, hidratos y grasa llevan los colores de la app, y solo en sus barras y
 ## Las piezas de la interfaz (v12)
 | Pieza | Qué es | Dónde |
 |---|---|---|
-| **Pared** | `muro.webp`, piedra con grano, fija detrás de toda la página: nada flota sobre un negro plano | fondo de la web |
+| **Pared** | `muro-luz.webp`, piedra con grano, fija detrás de toda la página, y una luz que la recorre al bajar (`body::after`, ligada al desplazamiento; quieta con «reducir movimiento») | fondo de la web |
 | **Losa** (`--losa`, `--losa-s`) | panel de piedra pulida: canto claro arriba y sombra debajo. Un panel por asunto | resultados, tablas, cuenta, historial, planes |
 | **Pista** (`--hueco`, `--hundido`) | carril hundido con una pieza que sobresale y **se desliza** hasta la opción elegida | menú, apartados, días, meses, segmentos, zonas del cuerpo, orden de una tabla |
 | **Botón** (`--piedra`, `--canto`) | sobresale; al pulsar se hunde. En cian solo la acción principal de la pantalla; su sombra es de piedra, sin halo de color | toda la web |
@@ -63,6 +63,11 @@ Proteína, hidratos y grasa llevan los colores de la app, y solo en sus barras y
 - **Elegir una entre varias es siempre una pista**, nunca botones sueltos con el elegido en cian. Si la pista sigue por un lado, por ese lado se funde
   (`sigue-i` y `sigue-d`, los pone `bordes()` en `1_core.js`); con muchas opciones, en pantalla grande baja a otra línea (`.varias`).
 - **La estatua no se repite igual en la misma pantalla**: cambia el encuadre o el músculo encendido.
+
+- **Nada suelto sobre la pared** (v12.3): un formulario, una calculadora o un estado vacío van en su losa; el resultado, dentro, en un hueco.
+- **El índice** (v12.3): las páginas sueltas con tres apartados o más llevan la misma barra que la web. Sale de los `[data-guia]` que escribe `generar_paginas.py` (`CORTOS` da el nombre corto).
+- **El pie** agrupa por temas y acaba con el nombre tallado en la base de la pared.
+- **Mezcla `lighten`:** va en la capa que lleva la máscara, no en la imagen de dentro; si no, queda aislada y se ve el recuadro negro.
 
 ## Gesto propio: lo tallado
 - El busto de la portada es un relieve que se ilumina según el cursor (`fuente/js/9zz1_luz.js`, WebGL). Sin WebGL, o con «reducir
